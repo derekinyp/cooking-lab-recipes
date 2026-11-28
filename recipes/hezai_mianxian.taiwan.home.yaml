@@ -1,0 +1,393 @@
+schema_version: '1.0'
+recipe:
+  id: hezai_mianxian.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hezai_mianxian
+  name:
+    zh_hant: 蚵仔麵線
+    zh_hans: 蚵仔面线
+    en: Oyster Vermicelli, Taiwanese Home Style
+  variant: 台式家常版
+  summary: 柴魚與紅蔥酥熬出的湯底勾成濃稠羹湯，鋪上裹粉汆燙的飽滿蚵仔與軟滑紅麵線，淋烏醋、撒香菜，就是台灣最熟悉的碗裝小吃。
+  cuisine:
+  - id: cuisine/taiwanese.home
+    basis: 台灣家庭與小吃攤常見的麵線羹做法
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 台灣各地小吃攤與家庭都有的傳統小吃
+    claim: primary
+    evidence: S1
+  - id: cuisine/taiwanese
+    basis: 屬台灣小吃中的麵線羹類
+    claim: secondary
+    evidence: S2
+  servings:
+    value: 4
+    status: inferred
+    note: 補寫依據：主來源未寫份數，依高湯 1200cc 與每人份湯 250–300 毫升估算為 4 人份。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈大腸蚵仔麵線(1)〉
+    url: https://www.ytower.com.tw/recipe/G02-487
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 主來源；材料份量與工序順序都照此頁，取蚵仔麵線版本，不加大腸。 主來源。
+  - id: S2
+    title: Baku Kitchen〈Oyster Vermicelli（蚵仔麵線）〉
+    url: https://bakukitchen.com/oyster-vermicelli/
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：英文台灣小吃介紹與食譜，含蚵仔與豬大腸。份量與工序仍以 S1 楊桃為準，不混拼。
+  extracted_by:
+  - doubao
+  changelog:
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書依主來源補上初稿漏列的豬大腸與高湯；步驟改回楊桃作法；S2 改為 Baku Kitchen 對照，份量不混拼。
+    by: secretary
+ingredients:
+- id: i_noodle
+  concept: ing/red_mianxian
+  label: 紅麵線
+  role: 主料
+  qty:
+    value: 120
+    unit: g
+    raw_text: 紅麵線120g
+    evidence: S1
+    status: sourced
+- id: i_oyster
+  concept: ing/oyster
+  label: 蚵仔
+  role: 主料
+  qty:
+    value: 150
+    unit: g
+    raw_text: 蚵仔150g
+    evidence: S1
+    status: sourced
+- id: i_intestine
+  concept: ing/pork_intestine
+  label: 豬大腸
+  role: 主料
+  qty:
+    value: 200
+    unit: g
+    raw_text: 豬大腸 200g
+    evidence: S1
+    status: sourced
+  note: 主來源菜名與材料表都有豬大腸；初稿漏列，秘書依主來源補上。來源寫放入滷水中煮滾後浸泡約 1 小時，但沒給滷水配方。家庭可用現成滷汁蓋過大腸。
+- id: i_water
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty:
+    value: 1200
+    unit: ml
+    raw_text: 高湯 1200cc
+    evidence: S1
+    status: sourced
+- id: i_bonito
+  concept: ing/bonito_flakes
+  label: 柴魚片
+  role: 輔料
+  qty:
+    value: 10
+    unit: g
+    raw_text: 柴魚片10g
+    evidence: S1
+    status: sourced
+- id: i_fried_shallot
+  concept: ing/fried_shallot
+  label: 紅蔥酥
+  role: 香料
+  qty:
+    value: 10
+    unit: g
+    raw_text: 紅蔥酥10g
+    evidence: S1
+    status: sourced
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 2
+    unit: tsp
+    raw_text: 醬油2茶匙
+    evidence: S1
+    status: sourced
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: 味精1/4茶匙
+    evidence: S1
+    status: sourced
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: 糖1/4茶匙
+    evidence: S1
+    status: sourced
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 太白粉2大匙
+    evidence: S1
+    status: sourced
+- id: i_starch_water
+  concept: ing/water
+  label: 水（勾芡用）
+  role: 液體
+  qty:
+    value: 3
+    unit: tbsp
+    raw_text: 水3大匙
+    evidence: S1
+    status: sourced
+- id: i_sweet_potato_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty:
+    value: 3
+    unit: tbsp
+    raw_text: 地瓜粉適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：主來源只寫「適量」，依每粒蚵仔薄裹一層估算約 3 大匙。
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty:
+    value: 2
+    unit: stalk
+    raw_text: 香菜少許
+    evidence: S1
+    status: inferred
+    note: 補寫依據：主來源只寫「少許」，依一小把香菜估算約 2 枝。
+- id: i_black_vinegar
+  concept: ing/black_vinegar
+  label: 烏醋
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 烏醋適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：主來源只寫「適量」，依上桌每人自行淋一圈估算約 1 大匙。
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 香料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: 胡椒粉適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：主來源只寫「適量」，依上桌撒一圈估算約 1/4 小匙。
+- id: i_lu
+  concept: ing/braising_sauce
+  label: 現成滷汁（滷大腸用）
+  role: 液體
+  qty:
+    value: 500
+    unit: ml
+    status: inferred
+    note: 補寫依據：來源只寫滷水蓋過並浸泡，沒給用量；200 公克大腸用現成滷汁約 500 毫升可蓋過。
+states:
+- id: s_intestine
+  label: 滷軟切段的豬大腸
+  role: intermediate
+- id: s_oyster
+  label: 汆燙好的蚵仔
+  role: intermediate
+- id: s_noodle
+  label: 泡過泡掉鹹味的紅麵線
+  role: intermediate
+- id: s_starch_water
+  label: 太白粉水
+  role: intermediate
+- id: s_soup
+  label: 加了麵線與調味的湯
+  role: intermediate
+- id: s_thick
+  label: 勾芡完成的麵線羹
+  role: intermediate
+- id: s_final
+  label: 蚵仔麵線
+  role: final
+actions:
+- id: a1
+  technique: tech/lu
+  tool: tool/stock_pot
+  term: 把清洗過的豬大腸放入現成滷汁裡，煮到滾就關火，浸泡約 1 小時到夠軟，取出切小段。
+  inputs:
+  - i_intestine
+  - i_lu
+  outputs:
+  - s_intestine
+  params:
+    heat:
+      level: heat/high
+      raw: 煮至滾沸即熄火
+      evidence: S1
+    duration:
+      min_s: 3600
+      max_s: 3600
+      raw: 浸泡約1小時
+      evidence: S1
+      status: sourced
+      is_guide: false
+  completion:
+  - method: 試咬
+    observe: 大腸
+    target: 夠軟爛
+    evidence: S1
+- id: a2
+  technique: tech/blanch
+  tool: tool/stock_pot
+  term: 蚵仔洗乾淨，外層裹薄薄一層地瓜粉，放入滾水汆燙到外層凝固就撈起。不要燙太久，否則會縮。
+  inputs:
+  - i_oyster
+  - i_sweet_potato_starch
+  outputs:
+  - s_oyster
+  params:
+    heat:
+      level: heat/high
+      raw: 放入滾水中
+      evidence: S1
+  completion:
+  - method: 目測
+    observe: 蚵仔
+    target: 外層凝固
+    evidence: S1
+  note: 來源提醒：川燙蚵仔不要太久，否則就會縮掉。
+- id: a3
+  technique: tech/cut
+  tool: tool/knife
+  term: 紅麵線先泡水 10 分鐘泡掉鹹味，瀝乾後切成小段。
+  inputs:
+  - i_noodle
+  outputs:
+  - s_noodle
+  params:
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: 泡水10分鐘
+      evidence: S1
+      status: sourced
+- id: a4
+  technique: tech/combine
+  tool: tool/bowl
+  term: 太白粉加 3 大匙水調成太白粉水。
+  inputs:
+  - i_potato_starch
+  - i_starch_water
+  outputs:
+  - s_starch_water
+- id: a5
+  technique: tech/simmer
+  tool: tool/stock_pot
+  term: 湯鍋倒入高湯，放入柴魚片和麵線略煮一下，再加入紅蔥酥、醬油、味精、糖，煮到湯汁微滾後轉小火。
+  inputs:
+  - i_water
+  - i_bonito
+  - s_noodle
+  - i_fried_shallot
+  - i_soy_sauce
+  - i_msg
+  - i_sugar
+  outputs:
+  - s_soup
+  params:
+    heat:
+      level: heat/medium
+      raw: 煮至湯汁微滾時轉小火
+      evidence: S1
+    duration:
+      min_s: 60
+      max_s: 180
+      is_guide: true
+      status: inferred
+  note: 補寫依據：來源寫略煮一下、再調味煮至湯汁微滾後轉小火，依家常煮麵線抓 1–3 分鐘。
+  completion:
+  - method: 目測
+    observe: 湯汁
+    target: 微滾
+    evidence: S1
+- id: a6
+  technique: tech/thicken
+  tool: tool/stock_pot
+  term: 邊倒入太白粉水邊用湯勺攪拌，勾成琉璃芡。
+  inputs:
+  - s_soup
+  - s_starch_water
+  outputs:
+  - s_thick
+  params:
+    heat:
+      level: heat/low
+      raw: 轉小火
+      evidence: S1
+    duration:
+      min_s: 30
+      max_s: 120
+      is_guide: true
+      status: inferred
+  note: 補寫依據：來源寫勾成琉璃芡，未給秒數；小火邊倒邊攪約 30–120 秒。
+  completion:
+  - method: 目測
+    observe: 湯
+    target: 琉璃芡
+    evidence: S1
+- id: a7
+  technique: tech/combine
+  tool: tool/stock_pot
+  term: 放入大腸與蚵仔，盛碗後依喜好加烏醋、香菜和胡椒粉。
+  inputs:
+  - s_thick
+  - s_intestine
+  - s_oyster
+  - i_black_vinegar
+  - i_cilantro
+  - i_pepper
+  outputs:
+  - s_final
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 盛碗後趁熱上桌
+    method: null
+    evidence: null
+    note: 補寫依據：羹湯放涼會再變稠、蚵仔久放會出水，盛碗後 10 分鐘內吃完。
+  sensory_target:
+    color: 琥珀色的濃稠羹湯
+    taste: 柴魚與紅蔥的香氣、烏醋微酸
+    texture: 麵線軟滑、湯汁濃稠、蚵仔飽滿
+notes:
+  total_min: '25'
+  time_basis: 補寫依據：備料約 8 分鐘；煮高湯 5 分鐘、汆燙蚵仔 1 分鐘、煮麵線湯底 7 分鐘、勾芡 2 分鐘、拌入盛碗 2 分鐘；泡麵線的 10
+    分鐘與煮高湯同時進行，合計約 25 分鐘，平日可做。
