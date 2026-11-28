@@ -1,0 +1,310 @@
+schema_version: '1.0'
+recipe:
+  id: sungan_kongrou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/sungan_kongrou
+  name:
+    zh_hant: 筍乾焢肉
+    zh_hans: 笋干焢肉
+    en: Braised Pork Belly with Dried Bamboo Shoots, Taiwanese Home Style
+  variant: 台式家常版
+  summary: 五花肉整塊煎香後，與筍乾、白蘿蔔用醬油、冰糖、米酒滷到軟嫩，筍乾吸飽肉汁、蘿蔔甘甜，是配白飯的台式家常菜。
+  cuisine:
+  - id: cuisine/taiwanese.home
+    basis: 以醬油、冰糖、米酒滷三層肉，是台灣家庭常見的滷肉作法
+    claim: primary
+    evidence: S1
+  - id: cuisine/taiwanese
+    basis: 筍乾與三層肉同鍋滷製，屬台式年節與家常菜色
+    claim: secondary
+    evidence: S1
+  - id: region/taiwan
+    basis: 食譜出自台灣主婦聯盟生活消費合作社的年菜食譜專題
+    claim: primary
+    evidence: S1
+  servings:
+    value: 5
+    status: inferred
+    note: 補寫依據：主料五花肉 600 公克，依每人份肉類主菜 100–120 公克估算，約 5 人份。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 台灣主婦聯盟生活消費合作社〈筍干封肉好彩頭〉
+    url: https://www.hucc-coop.tw/recipe/newyear/10010
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 主來源：年菜食譜，材料為筍茸 200 公克、五花肉 600 公克、蘿蔔 1 根，作法四步；份量與工序以此份為準。
+  - id: S2
+    title: 育正肉品行〈筍乾爌肉〉
+    url: https://www.123a.com.tw/product-detail-279656.html
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：同名菜色的台灣肉品行食譜，另含滷包、油炸與電鍋蒸等工序，份量未採用。
+  extracted_by:
+  - doubao
+  changelog:
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書依檢查清單修正：八角列入滷製步驟；白蘿蔔改用既有詞表 ing/white_radish；補筍乾詞表；切蘿蔔依來源只寫洗淨切塊。
+    by: secretary
+ingredients:
+- id: i_pork
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty:
+    value: 600
+    unit: g
+    raw_text: 五花肉600公克
+    evidence: S1
+    status: sourced
+- id: i_shoot
+  concept: ing/dried_bamboo_shoots
+  label: 筍乾
+  role: 主料
+  qty:
+    value: 200
+    unit: g
+    raw_text: 筍茸200公克
+    evidence: S1
+    status: sourced
+- id: i_radish
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 輔料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: 蘿蔔1根
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty:
+    value: 5
+    unit: clove
+    raw_text: 蒜頭數粒
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫數粒，依一般家常滷肉抓 5 粒。
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty:
+    value: 3
+    unit: slice
+    raw_text: 薑片少許
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫少許，依一般家常抓 3 片。
+- id: i_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty:
+    value: 0.5
+    unit: piece
+    raw_text: 八角半粒
+    evidence: S1
+    status: sourced
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 1
+    unit: cup
+    raw_text: 醬油、冰糖、米酒各適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，依 600 公克五花肉與蓋過材料的水量，抓 1 杯醬油。
+- id: i_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 醬油、冰糖、米酒各適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，依台式滷肉甜度抓 2 大匙。
+- id: i_wine
+  concept: ing/rice_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 0.5
+    unit: cup
+    raw_text: 醬油、冰糖、米酒各適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，依一般家常抓半杯去腥。
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 1200
+    unit: ml
+    raw_text: 加水蓋過材料
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫加水蓋過材料，依 600 公克肉、200 公克筍乾與 1 根蘿蔔的鍋量估算約 1200 毫升。
+states:
+- id: s_shoot
+  label: 燙軟的筍乾
+  role: intermediate
+- id: s_radish
+  label: 切塊的白蘿蔔
+  role: intermediate
+- id: s_pork
+  label: 煎香的五花肉
+  role: intermediate
+- id: s_pork_aromatic
+  label: 爆香後的肉與蒜薑
+  role: intermediate
+- id: s_final
+  label: 筍乾焢肉
+  role: final
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 筍乾抓洗 3 至 4 次，放入湯鍋加水蓋過，煮滾 20 分鐘後撈出瀝乾。
+  inputs:
+  - i_shoot
+  outputs:
+  - s_shoot
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/high
+      raw: 煮滾
+      evidence: S1
+    duration:
+      min_s: 1200
+      max_s: 1200
+      raw: 20分鐘
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 筍乾
+    target: 筍片變軟、可以掰斷，吃起來不酸、沒有苦味
+    method: 手折與試吃
+  note: 來源寫「筍茸抓洗3至4遍…煮滾20分鐘」，次數、時間與火力照原文。
+- id: a2
+  technique: tech/cut
+  term: 白蘿蔔洗淨，切成大小相近的大塊。
+  inputs:
+  - i_radish
+  outputs:
+  - s_radish
+  tool: tool/knife
+  completion:
+  - observe: 白蘿蔔
+    target: 每塊約一口大小、大小相近
+    method: 目測
+  note: 來源寫蘿蔔洗淨切大塊；去皮與大小為家庭處理習慣。
+- id: a3
+  technique: tech/pan_fry
+  term: 五花肉整塊用紙巾擦乾，平底鍋放少許油，中火把表皮煎到金黃。
+  inputs:
+  - i_pork
+  outputs:
+  - s_pork
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium
+      raw: null
+      evidence: null
+    duration:
+      min_s: 240
+      max_s: 360
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 五花肉表皮
+    target: 整塊表皮金黃、邊緣微微焦香
+    method: 目測
+  note: 補寫依據：來源只寫以少許油煎至表皮呈金黃色，未寫火力與時間；依一般家庭煎整塊五花肉抓中火 4–6 分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 原鍋放入蒜頭與薑片，用鍋裡的油炒到香味出來。
+  inputs:
+  - s_pork
+  - i_garlic
+  - i_ginger
+  outputs:
+  - s_pork_aromatic
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium_low
+      raw: null
+      evidence: null
+    duration:
+      min_s: 30
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 蒜頭與薑片
+    target: 香氣出來、蒜頭邊緣微上色
+    method: 聞與目測
+  note: 補寫依據：來源只寫入蒜頭、薑片炒香，未寫火力與時間；依爆香常識抓小火至中火 30–120 秒。
+- id: a5
+  technique: tech/lu
+  term: 肉、筍乾、蘿蔔、八角與醬油、冰糖、米酒、水一起放進湯鍋，煮滾後改小火滷到肉軟爛。
+  inputs:
+  - s_pork_aromatic
+  - s_shoot
+  - s_radish
+  - i_soy
+  - i_sugar
+  - i_wine
+  - i_water
+  - i_anise
+  outputs:
+  - s_final
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/low
+      raw: 煮滾後改小火
+      evidence: S1
+    duration:
+      min_s: 3600
+      max_s: 5400
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 五花肉
+    target: 筷子戳得穿、肉皮軟黏，筍乾入味
+    method: 筷子戳與試吃
+  note: 補寫依據：來源只寫煮滾後改小火煮至肉軟爛，未寫時間；依燉滷常識抓小火 60–90 分鐘。
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 趁熱盛盤上桌，放涼前吃完
+    method: null
+    evidence: null
+    note: 補寫依據：滷肉放涼後油脂凝結、風味走失，建議起鍋後趁熱上桌。
+  sensory_target:
+    color: 醬色油亮
+    taste: 鹹香帶甘、筍香濃厚
+    texture: 五花肉軟嫩、皮軟黏、筍乾爽脆
+notes:
+  total_min: '120'
+  time_basis: 補寫依據：備料 15 分鐘＋筍乾煮 20 分鐘＋煎約 5 分鐘＋爆香約 1 分鐘＋小火滷 60–90 分鐘，合計約 100–130 分鐘，取
+    120 分鐘；屬需長時間燉滷的菜色，非平日 30 分鐘內可完成。
