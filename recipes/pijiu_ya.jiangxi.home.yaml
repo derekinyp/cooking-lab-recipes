@@ -1,0 +1,137 @@
+schema_version: '1.0'
+recipe:
+  id: pijiu_ya.jiangxi.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pijiu_ya
+  name: {zh_hant: 啤酒鴨, zh_hans: 啤酒鸭, en: "Beer-Braised Duck, Jiangxi Home Style"}
+  variant: 贛式家常版
+  summary: "半隻鴨汆燙後用醬油、冰糖與整罐啤酒燜燒，收成濃稠醬汁，鴨肉軟嫩、表皮油亮，帶麥香與醬香。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "依贛式家常做法整理成台灣家庭廚房能照著做的版本", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "以台灣家庭常見的炒鍋、罐裝啤酒與醬油燒法呈現", claim: secondary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：來源未寫份量，半隻鴨約 800 公克，去骨後可食肉約 500 公克，依每人約 120 公克生重估算為 4 人份"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "潯陽晚報〈九江啤酒鴨〉（掌中九江轉載）", url: 'https://www.jjcbw.com/v2/news/article/365923.html', level: C, type: web, accessed: 2026-11-29, note: "主來源：九江在地晚報專欄，完整寫出汆燙、嗆鍋、燜燒的火候與時間；流程與時間全照此篇，份量未寫，另依一般家庭做法估算"}
+  - {id: S2, title: "楊桃美食網〈辣味啤酒鴨〉（楊桃文化 2018）", url: 'https://www.ytower.com.tw/videos/mov-1968', level: C, type: web, accessed: 2026-11-29, note: "對照來源：台灣食譜網站，含份量（鴨肉 900 公克、啤酒 1 罐、醬油 2 大匙、冰糖 1 小匙）；用來核對啤酒與調味的比例，步驟與時間仍以 S1 為準，不混拼"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_duck, concept: ing/duck, label: "鴨肉（帶骨，剁塊）", role: 主料, qty: {value: 900, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 沒寫份量；S2 同類做法用鴨肉 900 公克，約半隻鴨，取 900 公克（帶骨）。"}}
+- {id: i_scallion, concept: ing/scallion, label: "蔥", role: 香料, qty: {value: 3, unit: stalk, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源寫「蔥薑水」與「放蔥薑蒜」，依一般家庭做法取 3 支，兩支汆燙、一支切段下鍋"}}
+- {id: i_ginger, concept: ing/ginger, label: "薑", role: 香料, qty: {value: 5, unit: slice, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源寫「蔥薑水」與「蔥薑蒜」，依一般家庭做法取 5 片"}}
+- {id: i_garlic, concept: ing/garlic, label: "蒜", role: 香料, qty: {value: 5, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫「放蔥薑蒜」，依一般家庭做法取 5 瓣"}}
+- {id: i_star_anise, concept: ing/star_anise, label: "八角", role: 香料, qty: {value: 2, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫「放八角、桂皮嗆鍋」，依一般家庭做法取 2 顆"}}
+- {id: i_cinnamon, concept: ing/cinnamon_stick, label: "肉桂", role: 香料, qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 只寫「放八角、桂皮嗆鍋」，依一般家庭做法取一小段；S2 肉桂 5 公克。"}}
+- {id: i_chili, concept: ing/chili_fresh, label: "小辣椒", role: 香料, optional: true, qty: {value: 3, unit: stalk, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 寫「放幾個小辣椒」，依一般家庭做法取 3 支。"}, note: "預設不放。想吃辣可加 3 支，與八角、肉桂一起嗆鍋。"}
+- {id: i_oil, concept: ing/cooking_oil, label: "食用油", role: 油脂, qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫「鍋裡倒少許油」，依一般家庭做法取 2 大匙"}}
+- {id: i_beer, concept: ing/beer, label: "啤酒", role: 液體, qty: {value: 500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 只寫「倒入啤酒」；S2 用啤酒 1 罐，取 1 罐 500 毫升的清爽型啤酒。"}}
+- {id: i_soy, concept: ing/soy_sauce, label: "醬油", role: 調料, qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 只寫「放醬油、冰糖、鹽等佐料」；S2 醬油 2 大匙配鴨肉 900 公克，取 2 大匙。"}}
+- {id: i_sugar, concept: ing/rock_sugar, label: "冰糖", role: 調料, qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 只寫「冰糖」；S2 冰糖 1 小匙，取 1 小匙。"}}
+- {id: i_salt, concept: ing/salt, label: "鹽", role: 調料, qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 只寫「鹽等佐料」；醬油已有鹹味，先放 1/2 小匙，起鍋前試味道再增減。"}}
+- {id: i_water, concept: ing/water, label: "水", role: 液體, qty: {value: 8, unit: cup, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫「燒開的蔥薑水」，依湯鍋要蓋過半隻鴨的量取 8 杯"}}
+states:
+- {id: s_duck_raw, label: "擦乾切塊的鴨肉", role: intermediate}
+- {id: s_spiced_oil, label: "嗆香的香料油", role: intermediate}
+- {id: s_duck_blanched, label: "汆燙瀝乾的鴨塊", role: intermediate}
+- {id: s_duck_seared, label: "炒到焦黃的鴨塊", role: intermediate}
+- {id: s_braising, label: "啤酒醬汁燜煮中的鴨塊", role: intermediate}
+- {id: s_liquid_reduced, label: "收乾水分的鴨塊", role: intermediate}
+- {id: s_coated, label: "醬汁包覆的鴨塊", role: intermediate}
+- {id: s_final, label: "啤酒鴨", role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "鴨肉用紙巾擦乾後剁成適口塊狀；薑切片、蔥切段、蒜拍碎。"
+  inputs: [i_duck, i_ginger, i_scallion, i_garlic]
+  outputs: [s_duck_raw]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 鴨肉與配料, target: "鴨肉表面乾爽、塊頭大小相近，配料都切好備用", method: 目測}]
+  note: "補寫依據：剁半隻鴨與切配料依一般家庭速度約 4 分鐘；生肉只用紙巾擦乾、不沖洗。"
+- id: a2
+  technique: tech/blanch
+  term: "湯鍋把水加蔥段與薑片燒開，放入鴨塊汆燙 3 分鐘，撈起瀝乾並用紙巾吸乾表面。"
+  inputs: [s_duck_raw, i_water, i_scallion, i_ginger]
+  outputs: [s_duck_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "放入燒開的蔥薑水裡燙3分鐘", evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: "燙3分鐘", is_guide: false, status: sourced}
+  completion: [{observe: 鴨肉表面, target: "由紅轉白、看不到血色，血沫浮起", method: 目測}]
+  note: "補寫依據：火力照來源「燒開的蔥薑水」以大火；熟度用目測肉面轉白判斷，後台記錄禽肉中心應達 74°C，家中無溫度計故不以溫度判斷。"
+- id: a3
+  technique: tech/aromatics
+  term: "炒鍋放油，小火放入八角與肉桂嗆鍋（想吃辣可一起放小辣椒），炒到香味出來。"
+  inputs: [i_oil, i_star_anise, i_cinnamon]
+  outputs: [s_spiced_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 香料與油脂, target: "香味明顯、沒有焦黑", method: "嗅聞與目測"}]
+  note: "補寫依據：來源寫「放八角、桂皮嗆鍋，放幾個小辣椒」未寫火力與時間，依常識表爆香用小火至中火 30–120 秒。"
+- id: a4
+  technique: tech/stir_fry
+  term: "放入鴨塊，中大火翻炒到表面焦黃發乾、鴨油冒出、鍋裡的油變清澈。"
+  inputs: [s_duck_blanched, s_spiced_oil]
+  outputs: [s_duck_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 鴨塊表面與鍋中油脂, target: "表面焦黃發乾、鍋底油脂清澈不再混濁", method: 目測}]
+  note: "補寫依據：來源寫「炒到鴨塊表面焦黃發干，鴨油開始滋滋外冒」未寫火力與時間，依常識表炒用中大火至大火 60–300 秒，取 3–5 分鐘讓鴨皮出油。"
+- id: a5
+  technique: tech/men
+  term: "放蔥段、薑片與蒜，倒入啤酒，加入醬油、冰糖與鹽拌勻，加蓋轉小火燜 5 分鐘。"
+  inputs: [s_duck_seared, i_scallion, i_ginger, i_garlic, i_beer, i_soy, i_sugar, i_salt]
+  outputs: [s_braising]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: "蓋上蓋子小火燜煮燜燒5分鐘", evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: "小火燜煮燜燒5分鐘", is_guide: false, status: sourced}
+  completion: [{observe: 鍋中醬汁, target: "小滾狀態、麥香與醬香明顯", method: "目測與嗅聞"}]
+  note: "補寫依據：火力與時間照來源「蓋上蓋子小火燜煮燜燒5分鐘」；加蓋前先把啤酒與醬料拌勻。"
+- id: a6
+  technique: tech/stir_fry
+  term: "掀開鍋蓋，中大火翻炒到鍋裡鴨塊滲出的水分全部蒸發。"
+  inputs: [s_braising]
+  outputs: [s_liquid_reduced]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 鍋底, target: "水分收乾、只剩油脂與醬色", method: 目測}]
+  note: "補寫依據：來源只寫「翻炒至鍋中鴨塊中滲出的水分全部蒸發」未寫火力與時間，依常識表炒用中大火 60–300 秒，取 2–3 分鐘。"
+- id: a7
+  technique: tech/stir_fry
+  term: "轉中小火翻炒均勻，再轉大火炒 2 分鐘，讓味道吃進鴨肉。"
+  inputs: [s_liquid_reduced]
+  outputs: [s_coated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: "再轉大火炒兩分鐘", evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: "再轉大火炒兩分鐘", is_guide: false, status: sourced}
+  completion: [{observe: 鴨塊, target: "醬色均勻、表面油亮", method: 目測}]
+  note: "補寫依據：火力照來源「轉中小火，翻炒均勻，再轉大火炒兩分鐘」。"
+- id: a8
+  technique: tech/braise_red
+  term: "加蓋以大火燜燒 10 分鐘，燒到只剩少量濃稠湯汁、鴨塊表面發亮。"
+  inputs: [s_coated]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: "大火燜燒10分鐘", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "大火燜燒10分鐘", is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯汁, target: "濃稠到會掛在鴨塊上、鍋底只剩少量", method: 目測}
+  - {observe: 鴨肉, target: "筷子戳得穿、戳出的汁液清澈沒有血水", method: 筷子戳測}
+  note: "補寫依據：火力與時間照來源「大火燜燒10分鐘，待只剩少量黏稠湯汁時即可，燒到鴨塊表面發亮就可以出鍋了」；後台記錄禽肉中心應達 74°C，家中改以筷子戳穿與汁液清澈判斷。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: "熱騰騰上桌，離鍋後 20 分鐘內吃完", method: null, evidence: null, note: "補寫依據：依一般家庭上菜習慣，熱食最佳，放久醬汁會收乾、鴨皮失去油亮。"}]
+  sensory_target: {color: "深琥珀醬色、表面油亮", taste: "醬香濃郁、帶啤酒麥香與微甜尾韻", texture: "鴨肉軟嫩、筷子一戳就穿，皮帶彈性"}
+notes:
+  total_min: '30'
+  time_basis: "補寫依據：備料 4 分＋汆燙 3 分＋嗆鍋約 1 分＋炒鴨塊 3 分＋燜煮 5 分＋翻炒收水 2 分＋大火炒 2 分＋燜燒 10 分＝30 分，平日可做。"
