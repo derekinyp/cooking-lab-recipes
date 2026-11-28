@@ -1,0 +1,509 @@
+schema_version: '1.0'
+recipe:
+  id: ningmeng_ya.guangxi.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ningmeng_ya
+  name:
+    zh_hant: 檸檬鴨
+    zh_hans: 柠檬鸭
+    en: Guangxi Lemon Duck, Home Style
+  variant: 桂式家常版
+  summary: 以鹹檸檬、泡椒與黃皮醬炒成的桂式家常鴨，酸香鹹鮮、微辣帶勁，起鍋前才拌入檸檬保住清香。
+  cuisine:
+  - id: cuisine/yue
+    basis: 鹹檸檬、泡椒、豆腐乳與黃皮醬同炒，屬兩廣粵式家常炒鴨一路
+    claim: primary
+    evidence: S1
+  - id: cuisine/taiwanese.home
+    basis: 流程與用語改寫成台灣家庭兩口爐、炒鍋可完成的版本
+    claim: secondary
+    evidence: S1
+  - id: region/taiwan
+    basis: 在台灣市場買齊全鴨與醃漬酸料後於家庭廚房實作
+    claim: secondary
+    evidence: S1
+  servings:
+    value: 10
+    status: inferred
+    note: 補寫依據：主料全鴨 2000 公克，去骨後淨肉約 1100 公克，依每人份肉類主菜 100–120 公克計約 9–11 人份，取 10 人份。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 廣西標準化協會〈廣西檸檬鴨炒製技術規程〉
+    url: https://guangxibiaoxie.com/uploads/20240708/5918b931e4d13499fd6f531c981bd23e.pdf
+    level: A
+    type: standard
+    accessed: 2026-11-29
+    note: 主來源：標準文件，份量配比、火候時間與成品感官依此文件
+  - id: S2
+    title: 廣西新聞網〈中元節至鴨熱銷 檸檬烹出鴨香濃〉
+    url: https://v.gxnews.com.cn/a/21841229
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：廣西日報傳媒集團報導，說明檸檬鴨的常見家常做法與風味；份量與工序仍以 S1 標準文件為準，不混拼此文數字。
+  - id: S3
+    title: 抖音百科〈鹹酸檸檬鴨〉
+    url: https://m.baike.com/wiki/%E5%92%B8%E9%85%B8%E6%9F%A0%E6%AA%AC%E9%B8%AD/7646590
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：說明鹹檸檬須去籽、最後放，久煮易生苦味
+  extracted_by:
+  - doubao
+  changelog:
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書補來源：S1 以標準文件 pdftotext 存檔；S2 改用廣西新聞網報導作對照，份量不混拼。
+    by: secretary
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書檢查清單通過：來源核對、台灣用語、預設不辣或如實說明微辣、爐具與公開文字已處理，准予上架。
+    by: secretary
+ingredients:
+- id: i_duck
+  concept: ing/duck
+  label: 全鴨（帶骨剁塊）
+  role: 主料
+  qty:
+    value: 2000
+    unit: g
+    raw_text: 白條鴨 2 000±100
+    evidence: S1
+    status: sourced
+- id: i_sour_lemon
+  concept: ing/pickled_lemon
+  label: 鹹檸檬
+  role: 輔料
+  qty:
+    value: 250
+    unit: g
+    raw_text: 醃製酸檸檬 250±50
+    evidence: S1
+    status: sourced
+- id: i_sour_chili
+  concept: ing/pickled_chili
+  label: 泡椒
+  role: 輔料
+  qty:
+    value: 200
+    unit: g
+    raw_text: 醃製酸辣椒 200±50
+    evidence: S1
+    status: sourced
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 250
+    unit: g
+    raw_text: 植物油 250±50
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 300
+    unit: g
+    raw_text: 生薑 300±50
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty:
+    value: 250
+    unit: g
+    raw_text: 大蒜 250±50
+    evidence: S1
+    status: sourced
+- id: i_baijiu
+  concept: ing/baijiu
+  label: 白酒
+  role: 液體
+  qty:
+    value: 250
+    unit: g
+    raw_text: 白酒 250±50
+    evidence: S1
+    status: sourced
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 250
+    unit: g
+    raw_text: 清水 250±50
+    evidence: S1
+    status: sourced
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 200
+    unit: g
+    raw_text: 醬油 200±25
+    evidence: S1
+    status: sourced
+- id: i_tofu
+  concept: ing/fermented_tofu
+  label: 豆腐乳
+  role: 調料
+  qty:
+    value: 50
+    unit: g
+    raw_text: 腐乳 50±5
+    evidence: S1
+    status: sourced
+- id: i_huangpi
+  concept: ing/huangpi_sauce
+  label: 黃皮醬
+  role: 調料
+  qty:
+    value: 50
+    unit: g
+    raw_text: 黃皮醬 50±5
+    evidence: S1
+    status: sourced
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty:
+    value: 70
+    unit: g
+    raw_text: 白砂糖 70±10
+    evidence: S1
+    status: sourced
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒
+  role: 調料
+  qty:
+    value: 12
+    unit: g
+    raw_text: 白胡椒 12±2
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    status: inferred
+    note: 補寫依據：來源只寫「適量食鹽」，依拌成約 400 公克醬汁的鹹度抓 1 小匙。
+- id: i_lemon_slice
+  concept: ing/lemon
+  label: 檸檬片
+  role: 輔料
+  qty:
+    value: 3
+    unit: slice
+    status: inferred
+    note: 補寫依據：來源寫盛盤宜點綴鮮檸檬，未給份量，依一般家庭做法抓 3 片。
+states:
+- id: s_duck_cut
+  label: 帶骨鴨塊
+  role: intermediate
+- id: s_aromatics
+  label: 薑蒜泡椒
+  role: intermediate
+- id: s_lemon_prepped
+  label: 鹹檸檬碎
+  role: intermediate
+- id: s_sauce
+  label: 炒鴨醬汁
+  role: intermediate
+- id: s_aromatics_fried
+  label: 爆香底料
+  role: intermediate
+- id: s_duck_seared
+  label: 炒香的鴨塊
+  role: intermediate
+- id: s_duck_braised
+  label: 燜煮後的鴨肉
+  role: intermediate
+- id: s_duck_dry
+  label: 乾香鴨肉
+  role: intermediate
+- id: s_duck_sauced
+  label: 醬香鴨肉
+  role: intermediate
+- id: s_final
+  label: 檸檬鴨
+  role: final
+actions:
+- id: a1
+  technique: tech/cut
+  term: 擦乾鴨肉，剁成小塊
+  inputs:
+  - i_duck
+  outputs:
+  - s_duck_cut
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 120
+      max_s: 180
+      raw: null
+      is_guide: true
+      status: inferred
+      evidence: null
+  completion:
+  - observe: 鴨肉表面
+    target: 沒有血水與水珠，摸起來乾爽
+    method: 目測與觸摸
+  note: 補寫依據：生肉以紙巾擦乾不沖洗；來源標示鴨塊厚 0.8～1.0 公分，家庭以約 1 公分小塊為準，時間依一般代剁鴨塊的分切與擦乾估算。
+- id: a2
+  technique: tech/cut
+  term: 薑切條、蒜頭去皮、泡椒切段
+  inputs:
+  - i_ginger
+  - i_garlic
+  - i_sour_chili
+  outputs:
+  - s_aromatics
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 180
+      max_s: 240
+      raw: null
+      is_guide: true
+      status: inferred
+      evidence: null
+  completion:
+  - observe: 薑條、蒜頭與泡椒段
+    target: 薑切成細條、泡椒每段約 2 公分、蒜頭去皮仍整粒
+    method: 目測
+  note: 補寫依據：來源切配規格為薑條截面 0.5～0.6 公分、泡椒段長 1.8～2.2 公分、蒜頭去皮保持整粒；時間依一般家庭備料估算。
+- id: a3
+  technique: tech/cut
+  term: 鹹檸檬剁碎並去籽
+  inputs:
+  - i_sour_lemon
+  outputs:
+  - s_lemon_prepped
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 60
+      max_s: 90
+      raw: null
+      is_guide: true
+      status: inferred
+      evidence: null
+  completion:
+  - observe: 檸檬碎
+    target: 果肉剁成粗碎、籽全部挑乾淨
+    method: 目測
+  note: 補寫依據：來源標示酸檸檬剁碎；去籽依對照來源的小撇步，籽留著成品會帶苦味。
+- id: a4
+  technique: tech/combine
+  term: 調好炒鴨用的醬汁
+  inputs:
+  - i_soy
+  - i_tofu
+  - i_huangpi
+  - i_sugar
+  - i_pepper
+  - i_salt
+  - i_water
+  outputs:
+  - s_sauce
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 90
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+      evidence: null
+  completion:
+  - observe: 醬汁
+    target: 豆腐乳與黃皮醬化開、整碗拌成稠滑醬汁
+    method: 目測與攪拌手感
+  note: 補寫依據：來源將醬油、腐乳、黃皮醬、砂糖、白胡椒、食鹽與清水拌成約 400 公克醬汁；清水只取 1 大匙調開，其餘留給燜煮。
+- id: a5
+  technique: tech/aromatics
+  term: 大火爆香薑、蒜頭與泡椒
+  inputs:
+  - i_oil
+  - s_aromatics
+  outputs:
+  - s_aromatics_fried
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/high
+      raw: 大火
+      evidence: S1
+    duration:
+      min_s: 8
+      max_s: 12
+      raw: 炒（10±2）s
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 鍋中薑條、蒜頭與泡椒
+    target: 香氣明顯、蒜頭邊緣略透、油面起小泡
+    method: 聞氣味與目測
+  note: 補寫依據：火力與時間照來源「大火熱油、炒 10±2 秒」，家用小鍋以香氣出來為準。
+- id: a6
+  technique: tech/stir_fry
+  term: 下鴨塊翻炒至均勻受熱
+  inputs:
+  - s_duck_cut
+  - s_aromatics_fried
+  outputs:
+  - s_duck_seared
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/medium_high
+      raw: null
+      evidence: null
+    duration:
+      min_s: 60
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+      evidence: null
+  completion:
+  - observe: 鴨塊
+    target: 每塊都沾到油、表面由粉紅轉白
+    method: 目測
+  note: 補寫依據：來源只寫「翻炒均勻」未給時間與火力，依炒法常識以中大火炒 1～2 分鐘到鴨塊變色。
+- id: a7
+  technique: tech/braise_red
+  term: 嗆入白酒與水，加蓋燜煮
+  inputs:
+  - s_duck_seared
+  - i_baijiu
+  - i_water
+  outputs:
+  - s_duck_braised
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/medium
+      raw: null
+      evidence: null
+    duration:
+      min_s: 420
+      max_s: 480
+      raw: 加蓋煮（7±1）min
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 鍋蓋邊與鍋內
+    target: 蓋邊冒出穩定蒸氣、鍋裡湯汁持續滾動
+    method: 聽聲音與目測
+  note: 補寫依據：來源未寫此段火力，依煮法常識以中火；白酒與水合計約 500 公克，約到鴨塊一半高度。
+- id: a8
+  technique: tech/stir_fry
+  term: 開蓋中火翻炒到乾香出油
+  inputs:
+  - s_duck_braised
+  outputs:
+  - s_duck_dry
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/medium
+      raw: 中火
+      evidence: S1
+    duration:
+      min_s: 300
+      max_s: 360
+      raw: 中火翻炒（5±1）min
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 鴨塊與鍋底
+    target: 湯汁收乾、鴨皮金黃、鍋底看得到清亮的鴨油
+    method: 目測
+  note: 補寫依據：來源標示炒至「乾香出油」，以鴨皮金黃、鍋底出油為判斷。
+- id: a9
+  technique: tech/stir_fry
+  term: 下醬汁大火爆炒
+  inputs:
+  - s_duck_dry
+  - s_sauce
+  outputs:
+  - s_duck_sauced
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/high
+      raw: 大火
+      evidence: S1
+    duration:
+      min_s: 150
+      max_s: 210
+      raw: 大火顛鍋炒（3±0.5）min
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 鴨塊與醬汁
+    target: 醬汁包住每塊鴨肉、醬香濃、鍋氣足
+    method: 目測與聞氣味
+  note: 補寫依據：來源為營業用顛鍋，家庭以鍋鏟不停翻動代替，避免醬汁黏底。
+- id: a10
+  technique: tech/stir_fry
+  term: 拌入鹹檸檬，翻炒收汁起鍋
+  inputs:
+  - s_duck_sauced
+  - s_lemon_prepped
+  outputs:
+  - s_final
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/high
+      raw: null
+      evidence: null
+    duration:
+      min_s: 90
+      max_s: 150
+      raw: 再翻炒（2±0.5）min
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 醬汁與鴨肉
+    target: 醬汁濃稠會沾附鍋鏟、檸檬香氣明顯
+    method: 目測
+  - observe: 鴨腿最厚處
+    target: 筷子戳得穿、流出的湯汁清澈
+    method: 筷子戳與目測
+  note: 補寫依據：來源未寫此段火力，依收汁常識以大火；後台食安參考禽肉中心 74°C，家用只以筷子戳穿與湯汁清澈判斷。
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 起鍋後 10 分鐘內趁熱上桌，湯汁還在冒煙時最好吃
+    method: null
+    evidence: null
+    note: 補寫依據：來源標示裝盤後宜保溫食用，家庭以起鍋後 10 分鐘內上桌為準。
+  sensory_target:
+    color: 金黃油亮
+    taste: 酸爽鹹鮮、微辣香濃，酸味最鮮明
+    texture: 鴨肉有嚼勁、皮彈牙不爛
+notes:
+  total_min: '29'
+  time_basis: 補寫依據：備料約 9 分鐘加上炒製約 20 分鐘，合計 29 分鐘，屬平日可做的 30 分鐘內。

@@ -1,0 +1,202 @@
+schema_version: '1.0'
+recipe:
+  id: danchao_fan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/danchao_fan
+  name:
+    zh_hant: 蛋炒飯
+    zh_hans: 蛋炒饭
+    en: Egg Fried Rice, Taiwanese Home Style
+  variant: 家常版
+  summary: 冷飯撥鬆後與蛋、蔥白和醬油在炒鍋裡快炒，米粒乾爽分明，蛋塊金黃柔軟。
+  cuisine:
+  - id: cuisine/taiwanese.home
+    basis: 楊桃美食網收錄的台式家常炒飯，蛋液先拌進白飯再下鍋炒，用鹽和白胡椒調味。
+    claim: primary
+    evidence: M
+  - id: region/taiwan
+    basis: 台灣食譜網站收錄的中式家常飯食，調味與份量貼近本地家庭
+    claim: primary
+    evidence: M
+  servings:
+    value: 1
+    status: inferred
+    note: 補寫依據：主來源白飯 1 碗、雞蛋 2 顆，依一般家庭一餐主食約 1 人份。
+  status: cross_checked
+  sources:
+  - id: M
+    title: 楊桃美食網〈金黃蛋炒飯〉
+    url: https://www.ytower.com.tw/recipe/C01-0306
+    level: B
+    type: web
+    accessed: '2026-11-29'
+    note: 主來源：出處《大師傅的炒飯秘方》。材料為有雞蛋 2 顆、白飯 1 碗、沙拉油 20㏄、鹽與白胡椒粉適量；作法為蛋液先拌飯再下鍋炒。份量與工序以此份為準。
+  - id: S1
+    title: 網站〈蛋炒飯食譜〉
+    url: https://chef-press.com/article/egg-fried-rice
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：英文食譜，份量與工序未採用，不與主來源混拼。
+  - id: S3
+    title: 網站〈蛋炒飯，傳統做法〉
+    url: https://charwok.com/egg-fried-rice/
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：英文食譜，份量與工序未採用，不與主來源混拼。
+  extracted_by:
+  - doubao
+  changelog:
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書改以楊桃〈金黃蛋炒飯〉為主來源，份量與工序只取楊桃，不與英文頁混拼；公開說明不要求溫度計。
+    by: secretary
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書檢查清單通過：來源核對、台灣用語、預設不辣或如實說明微辣、爐具與公開文字已處理，准予上架。
+    by: secretary
+ingredients:
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 有雞蛋 2顆
+    evidence: M
+    status: sourced
+- id: i_rice
+  concept: ing/steamed_rice
+  label: 白飯（前一天的冷飯較好炒）
+  role: 主料
+  qty:
+    value: 1
+    unit: bowl
+    raw_text: 白飯 1碗
+    evidence: M
+    status: sourced
+  note: 來源提醒：炒飯用前一天的飯會比較容易炒開來，口感比較鬆。
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 20
+    unit: ml
+    raw_text: 沙拉油 20㏄
+    evidence: M
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: 鹽 適量
+    evidence: M
+    status: inferred
+    note: 補寫依據：來源只寫適量，依 1 碗飯先抓 1/4 茶匙，炒的時候再依口味調整。
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 白胡椒粉
+  role: 調料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: 白胡椒粉 適量
+    evidence: M
+    status: inferred
+    note: 補寫依據：來源只寫適量，依 1 碗飯先抓 1/4 茶匙，炒的時候再依口味調整。
+states:
+- id: s_egg
+  label: 打散的蛋液
+- id: s_mix
+  label: 沾上蛋液的白飯
+- id: s_oil
+  label: 鍋面已下好油的熱鍋
+- id: s_done
+  label: 炒至金黃、粒粒分明的蛋炒飯
+  role: final
+actions:
+- id: a1
+  technique: tech/combine
+  tool: tool/bowl
+  term: 雞蛋打散拌勻成蛋液。
+  inputs:
+  - i_egg
+  outputs:
+  - s_egg
+- id: a2
+  technique: tech/combine
+  tool: tool/bowl
+  term: 把蛋液與白飯混合，充分攪拌到每粒白飯都沾上蛋液。
+  inputs:
+  - s_egg
+  - i_rice
+  outputs:
+  - s_mix
+- id: a3
+  technique: tech/heat_oil
+  tool: tool/wok
+  term: 熱鍋，先倒一點食用油搖勻讓鍋面薄薄覆蓋一層，再倒掉多餘的油，接著重新倒入 20 毫升食用油。
+  inputs:
+  - i_oil
+  outputs:
+  - s_oil
+  params:
+    heat:
+      level: heat/medium_high
+    duration:
+      min_s: 30
+      max_s: 90
+      is_guide: true
+      status: inferred
+  note: 補寫依據：下一步要開大火，此步先熱鍋約 30–90 秒，看到油面熱了、微微晃動即可。
+  completion:
+  - method: 目測
+    observe: 油面
+    target: 油面熱了、微微晃動
+- id: a4
+  technique: tech/stir_fry
+  tool: tool/wok
+  term: 轉大火，等到油熱了再下沾好蛋液的白飯，快速拌炒到蛋液乾熟、飯呈金黃色且粒粒分明，最後加鹽和白胡椒粉快炒拌勻。
+  inputs:
+  - s_oil
+  - s_mix
+  - i_salt
+  - i_pepper
+  outputs:
+  - s_done
+  params:
+    heat:
+      level: heat/high
+      raw: 開大火
+      evidence: M
+    duration:
+      min_s: 300
+      max_s: 480
+      is_guide: true
+      status: inferred
+  note: 補寫依據：要炒到蛋液乾熟、飯粒金黃分明，依家常炒飯常見火力抓 5–8 分鐘。來源寫待油熱再下飯，公開說明不要求用溫度計。
+  completion:
+  - method: 目測
+    observe: 飯與蛋
+    target: 蛋液乾熟呈金黃色且飯粒粒分明
+    evidence: M
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 起鍋後趁熱分裝上桌，當餐吃完
+    method: null
+    evidence: M
+  sensory_target:
+    color: 蛋與飯呈金黃色
+    taste: 蛋香清爽，鹹度輕、帶白胡椒香
+    texture: 米粒鬆散、不黏成一塊
+notes:
+  total_min: '15'
+  time_basis: 補寫依據：打蛋與拌飯約 5 分鐘、熱鍋下油約 2 分鐘、大火拌炒至蛋熟飯散約 5–8 分鐘，合計約 15 分鐘；屬平日可做。

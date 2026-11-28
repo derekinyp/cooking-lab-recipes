@@ -1,0 +1,571 @@
+schema_version: '1.0'
+recipe:
+  id: hongshao_niurou_mian.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hongshao_niurou_mian
+  name:
+    zh_hant: 紅燒牛肉麵
+    zh_hans: 红烧牛肉面
+    en: Red-Braised Beef Noodle Soup, Taiwanese Home Style
+  variant: 台式家常版
+  summary: 牛小腿肉與番茄、洋蔥、豆瓣醬、八角慢燉，湯色紅褐、鹹香回甘，配粗麵與青江菜上桌。
+  cuisine:
+  - id: cuisine/taiwanese.home
+    basis: 台式家庭常做的紅燒路線，醬油與豆瓣醬並用，湯頭帶番茄的微酸
+    claim: primary
+    evidence: S1
+  - id: cuisine/taiwanese
+    basis: 紅燒牛肉麵是台灣代表麵食，分紅燒、清燉、番茄三種路線
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 做法與配料組合見於台灣家庭與麵店，配酸菜與青江菜
+    claim: primary
+    evidence: S1
+  servings:
+    value: 4
+    status: sourced
+    note: 來源標明 4 人份。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 世界餐桌紀行〈台灣牛肉麵做法〉
+    url: https://sekaigohan.com/zh-CN/recipes/east-asia/taiwan/beef-noodle-soup
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 主來源：4 人份、7 個步驟，火力與時間完整，材料份量全部採用此份。
+  - id: S2
+    title: Red House Spice〈Taiwanese Beef Noodle Soup〉
+    url: https://redhousespice.com/taiwanese-beef-noodle-soup/
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：確認汆燙、炒豆瓣醬、小火燉 1.5 至 2 小時的流程，未採用其份量。
+  - id: S3
+    title: 通之廚房〈紅燒牛肉麵〉
+    url: https://tonykarenkitchen.com/wprm_print/%E7%B4%85%E7%87%92%E7%89%9B%E8%82%89%E9%BA%B5
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：確認炒糖色與兩段燉煮的家庭做法，未採用其份量。
+  extracted_by:
+  - doubao
+  changelog:
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書補來源（WebFetch 寫入 manual）並把 raw_text 改回主來源逐字；蔭油改顯示蔭油；油顯示食用油；辣油標可選。
+    by: secretary
+  - version: '1.0'
+    date: '2026-11-29'
+    change: 秘書檢查清單通過：來源核對、台灣用語、預設不辣或如實說明微辣、爐具與公開文字已處理，准予上架。
+    by: secretary
+ingredients:
+- id: i_beef
+  concept: ing/beef_shank
+  label: 牛小腿肉
+  role: 主料
+  qty:
+    value: 1300
+    unit: g
+    raw_text: 牛腱子 1.3kg
+    evidence: S1
+    status: sourced
+- id: i_ginger_blanch
+  concept: ing/ginger
+  label: 薑（汆燙用）
+  role: 香料
+  qty:
+    value: 3
+    unit: slice
+    raw_text: 姜（焯水用） 3片
+    evidence: S1
+    status: sourced
+- id: i_water_blanch
+  concept: ing/water
+  label: 水（汆燙用）
+  role: 液體
+  qty:
+    value: 2400
+    unit: ml
+    raw_text: 水（焯水用） 2.4L
+    evidence: S1
+    status: sourced
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 八角 2個
+    evidence: S1
+    status: sourced
+- id: i_coriander_seed
+  concept: ing/coriander_seed
+  label: 香菜籽
+  role: 香料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: 芫荽籽 1小匙
+    evidence: S1
+    status: sourced
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty:
+    value: 2
+    unit: slice
+    raw_text: 月桂葉 2片
+    evidence: S1
+    status: sourced
+- id: i_cinnamon_stick
+  concept: ing/cinnamon_stick
+  label: 肉桂棒
+  role: 香料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: 肉桂棒 1根
+    evidence: S1
+    status: sourced
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 番茄 大2個
+    evidence: S1
+    status: sourced
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: 洋蔥 1個
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty:
+    value: 6
+    unit: clove
+    raw_text: 大蒜 6瓣
+    evidence: S1
+    status: sourced
+- id: i_ginger_braise
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 3
+    unit: slice
+    raw_text: 姜 3片
+    evidence: S1
+    status: sourced
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty:
+    value: 6
+    unit: stalk
+    raw_text: 小葱（青葱） 6根
+    evidence: S1
+    status: sourced
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾紅辣椒
+  role: 香料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 干红辣椒 2個
+    evidence: S1
+    status: sourced
+- id: i_doubanjiang
+  concept: ing/pixian_doubanjiang
+  label: 豆瓣醬
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 豆瓣醬 1大匙
+    evidence: S1
+    status: sourced
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄醬
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 番茄醬（濃縮番茄泥） 1大匙
+    evidence: S1
+    status: sourced
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 冰糖 1大匙
+    evidence: S1
+    status: sourced
+- id: i_shaoxing
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 液體
+  qty:
+    value: 120
+    unit: ml
+    raw_text: 紹興酒 120ml
+    evidence: S1
+    status: sourced
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 60
+    unit: ml
+    raw_text: 醬油 60ml
+    evidence: S1
+    status: sourced
+- id: i_dark_soy
+  concept: ing/soy_sauce_dark
+  label: 蔭油
+  role: 調料
+  qty:
+    value: 3
+    unit: tbsp
+    raw_text: 老抽 3大匙
+    evidence: S1
+    status: sourced
+- id: i_water_braise
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 1300
+    unit: ml
+    raw_text: 水 1.2～1.4L
+    evidence: S1
+    status: sourced
+    note: 來源寫 1.2～1.4 公升，取中間值 1.3 公升。
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 色拉油 2大匙
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: null
+    unit: null
+    raw_text: 盐 少许
+    evidence: S1
+    status: sourced
+    note: 來源寫少許，最後嘗味調整，不另補數字。
+- id: i_noodles
+  concept: ing/wheat_noodles
+  label: 中式麵條
+  role: 主料
+  qty:
+    value: 4
+    unit: piece
+    raw_text: 中式面条（小麦面） 4份
+    evidence: S1
+    status: sourced
+- id: i_bok_choy
+  concept: ing/bok_choy
+  label: 青江菜
+  role: 輔料
+  qty:
+    value: 450
+    unit: g
+    raw_text: 青江菜 450g
+    evidence: S1
+    status: sourced
+- id: i_pickled_mustard
+  concept: ing/pickled_mustard_greens
+  label: 酸菜
+  role: 輔料
+  qty:
+    value: 4
+    unit: tbsp
+    raw_text: 酸菜（醃高菜） 4大匙
+    evidence: S1
+    status: sourced
+states:
+- id: s_beef_blanched
+  label: 汆燙牛小腿肉
+  role: intermediate
+- id: s_spice_bag
+  label: 香料袋
+  role: intermediate
+- id: s_veggie_base
+  label: 炒香蔬菜底
+  role: intermediate
+- id: s_beef_in_paste
+  label: 裹醬牛小腿肉
+  role: intermediate
+- id: s_braised_broth
+  label: 紅燒牛肉湯
+  role: intermediate
+- id: s_seasoned_broth
+  label: 調味牛肉湯
+  role: intermediate
+- id: s_noodles_greens
+  label: 麵條與青江菜
+  role: intermediate
+- id: s_final
+  label: 紅燒牛肉麵
+  role: final
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 牛小腿肉切成 4 公分見方，冷水下鍋，大火煮 5 分鐘汆燙去雜質
+  inputs:
+  - i_beef
+  - i_ginger_blanch
+  - i_water_blanch
+  outputs:
+  - s_beef_blanched
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/high
+      raw: 用大火
+      evidence: S1
+    duration:
+      min_s: 300
+      max_s: 300
+      raw: 煮5分鐘
+      is_guide: false
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 牛小腿肉表面
+    target: 浮沫大量浮起、肉色轉淡白
+    method: 目測
+  note: 補寫依據：來源寫汆燙後以流水沖洗，依家庭做法改為撈起後用紙巾擦乾表面浮沫，不再沖洗；火力與時間依來源。
+- id: a2
+  technique: tech/stir_fry
+  term: 乾鍋炒香香料，八角與香菜籽裝進香料袋
+  inputs:
+  - i_star_anise
+  - i_coriander_seed
+  - i_bay_leaf
+  - i_cinnamon_stick
+  outputs:
+  - s_spice_bag
+  tool: tool/heavy_pot
+  params:
+    heat:
+      level: heat/medium
+      raw: 厚鍋用中火
+      evidence: S1
+    duration:
+      min_s: 60
+      max_s: 120
+      raw: 炒1～2分鐘
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 香料
+    target: 香氣出來、八角顏色略深
+    method: 嗅覺與目測
+  note: 補寫依據：香料袋做法依來源，不放油乾炒後將八角與香菜籽裝袋扎緊，月桂葉與肉桂棒留在鍋外備用。
+- id: a3
+  technique: tech/stir_fry
+  term: 番茄切 8 等份、洋蔥切 2.5 公分方塊、蔥白切 5 公分，與蒜、薑、乾辣椒炒香
+  inputs:
+  - i_tomato
+  - i_onion
+  - i_garlic
+  - i_ginger_braise
+  - i_scallion
+  - i_dried_chili
+  - i_oil
+  - i_salt
+  outputs:
+  - s_veggie_base
+  tool: tool/heavy_pot
+  params:
+    heat:
+      level: heat/medium_high
+      raw: 火力比中火稍強
+      evidence: S1
+    duration:
+      min_s: 180
+      max_s: 180
+      raw: 炒約3分鐘
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 番茄與洋蔥
+    target: 番茄邊角變圓、洋蔥邊緣略透明
+    method: 目測
+  note: 補寫依據：來源寫撒一小撮鹽、火力比中火稍強、炒約 3 分鐘，不炒出焦色。
+- id: a4
+  technique: tech/stir_fry
+  term: 下豆瓣醬、番茄醬與冰糖炒到油色轉紅，再下牛小腿肉裹醬
+  inputs:
+  - s_veggie_base
+  - i_doubanjiang
+  - i_tomato_paste
+  - i_rock_sugar
+  - s_beef_blanched
+  outputs:
+  - s_beef_in_paste
+  tool: tool/heavy_pot
+  params:
+    heat:
+      level: heat/medium
+      raw: 保持中火
+      evidence: S1
+    duration:
+      min_s: 120
+      max_s: 120
+      raw: 翻炒2分鐘左右
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 醬料與牛小腿肉
+    target: 油色轉紅、牛肉表面均勻裹上醬料
+    method: 目測
+  note: 補寫依據：來源寫豆瓣醬易焦，鍋底快發黑時轉小火；翻炒時間依來源 2 分鐘。
+- id: a5
+  technique: tech/braise_red
+  term: 加香料袋、紹興酒、醬油、蔭油與水，煮滾後小火燉 2 小時
+  inputs:
+  - s_beef_in_paste
+  - s_spice_bag
+  - i_shaoxing
+  - i_soy_sauce
+  - i_dark_soy
+  - i_water_braise
+  outputs:
+  - s_braised_broth
+  tool: tool/heavy_pot
+  params:
+    heat:
+      level: heat/low
+      raw: 大火煮沸，撇去浮起的浮沫後轉小火
+      evidence: S1
+    duration:
+      min_s: 7200
+      max_s: 7200
+      raw: 燉約2小時
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 牛小腿肉
+    target: 筷子輕輕一壓就分開
+    method: 筷子測試
+  note: 補寫依據：來源寫水加到蓋過食材約 2.5 公分，全程保持表面偶爾晃動，不讓湯大滾。
+- id: a6
+  technique: tech/combine
+  term: 取出香料袋、肉桂棒與月桂葉，撇油後試味調整
+  inputs:
+  - s_braised_broth
+  - i_salt
+  - i_dark_soy
+  outputs:
+  - s_seasoned_broth
+  tool: tool/heavy_pot
+  params:
+    heat:
+      level: heat/low
+      raw: 轉小火
+      evidence: S1
+    duration:
+      min_s: 300
+      max_s: 300
+      raw: 花5分鐘左右
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 湯頭
+    target: 單喝略偏濃、表面浮油已撇除
+    method: 試喝
+  note: 補寫依據：來源寫鹹味不夠加鹽，顏色或甜味不足時每次加蔭油 1 小匙。
+- id: a7
+  technique: tech/blanch
+  term: 另一鍋燒水，麵條與青江菜一起煮 4 分鐘
+  inputs:
+  - i_noodles
+  - i_bok_choy
+  outputs:
+  - s_noodles_greens
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/medium_high
+      raw: null
+      evidence: S1
+    duration:
+      min_s: 240
+      max_s: 240
+      raw: 煮約4分鐘
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 麵條與青江菜
+    target: 麵條散開、青江菜莖轉鮮綠
+    method: 目測
+  note: 補寫依據：來源只寫燒足量的水與煮約 4 分鐘，未寫火力，依常識表「煮」以中大火補。
+- id: a8
+  technique: tech/combine
+  term: 麵與青江菜盛碗，淋上牛肉與熱湯，配蔥花、5 毫米酸菜碎與辣油
+  inputs:
+  - s_seasoned_broth
+  - s_noodles_greens
+  - i_scallion
+  - i_pickled_mustard
+  outputs:
+  - s_final
+  tool: tool/bowl
+  completion:
+  - observe: 湯面
+    target: 熱湯蓋過麵條、牛肉放在麵上
+    method: 目測
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 湯麵冒熱氣，盛好後 10 分鐘內吃完
+    method: null
+    evidence: null
+    note: 補寫依據：麵條會吸湯、青菜會軟，依一般家庭做法訂 10 分鐘內上桌。
+  sensory_target:
+    color: 湯色紅褐油亮
+    taste: 鹹香帶甘、後味微辣
+    texture: 牛小腿肉軟嫩帶筋、麵條彈牙
+notes:
+  total_min: '164'
+  time_basis: 補寫依據：備料 20 分鐘＋汆燙 5＋乾炒香料 2＋炒蔬菜 3＋炒醬與牛肉 2＋燉 120＋調味 5＋煮麵 4＋盛碗 3＝164 分鐘；超過
+    30 分鐘，非平日可一次做完，較適合假日或分兩段完成。

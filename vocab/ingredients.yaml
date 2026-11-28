@@ -178,3 +178,19 @@ concepts:
   - {id: ing/wheat_noodles, zh: 白麵條, alt: [陽春麵, 白麵], note: "麻醬麵"}
   - {id: ing/white_sesame_paste, zh: 白芝麻醬, alt: [芝麻醬, 麻醬], note: "麻醬麵"}
   - {id: ing/peanut_butter, zh: 花生醬, alt: [], note: "麻醬麵"}
+
+  - {id: ing/duck, zh: 鴨, alt: [全鴨, 白條鴨], note: "檸檬鴨"}
+  - {id: ing/pickled_lemon, zh: 鹹檸檬, alt: [醃製酸檸檬], note: "檸檬鴨"}
+  - {id: ing/pickled_chili, zh: 泡椒, alt: [醃製酸辣椒], note: "檸檬鴨"}
+  - {id: ing/baijiu, zh: 白酒, alt: [], note: "檸檬鴨"}
+  - {id: ing/fermented_tofu, zh: 豆腐乳, alt: [腐乳], note: "檸檬鴨"}
+  - {id: ing/huangpi_sauce, zh: 黃皮醬, alt: [山黃皮醬], note: "檸檬鴨"}
+  - {id: ing/soybean_paste, zh: 黃豆醬, alt: [黃豆醬、黃醬], note: "炸醬麵；CharWok yellow bean paste"}
+  - {id: ing/red_radish, zh: 小紅蘿蔔, alt: [櫻桃蘿蔔], note: "炸醬麵配菜"}
+  - {id: ing/edamame, zh: 毛豆仁, alt: [毛豆], note: "炸醬麵配菜"}
+  - {id: ing/bean_sprouts, zh: 綠豆芽, alt: [豆芽], note: "炸醬麵配菜"}
+  - {id: ing/beef_shank, zh: 牛腱, alt: [牛小腿肉, 牛腱子], note: "紅燒牛肉麵；公開頁稱牛小腿肉"}
+  - {id: ing/coriander_seed, zh: 香菜籽, alt: [芫荽籽], note: "紅燒牛肉麵"}
+  - {id: ing/bay_leaf, zh: 月桂葉, alt: [], note: "紅燒牛肉麵"}
+  - {id: ing/cinnamon_stick, zh: 肉桂棒, alt: [桂皮], note: "紅燒牛肉麵"}
+  - {id: ing/pickled_mustard_greens, zh: 酸菜, alt: [醃酸菜, 鹹酸菜], note: "紅燒牛肉麵配料"}
