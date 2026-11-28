@@ -52,7 +52,7 @@ recipe:
       by: codex
 
 ingredients:
-  - {id: i_intestine, concept: ing/pork_intestine, label: 豬小腸, role: 主料, qty: {value: 100, unit: g, raw_text: "豬小腸100公克", evidence: M, status: sourced}}
+  - {id: i_intestine, concept: ing/pork_small_intestine, label: 豬小腸, role: 主料, qty: {value: 100, unit: g, raw_text: "豬小腸100公克", evidence: M, status: sourced}}
   - {id: i_fuling, concept: ing/poria_cocos, label: 茯苓, role: 輔料, qty: {value: 30, unit: g, raw_text: "茯苓30公克", evidence: M, status: sourced}}
   - {id: i_huai_shan, concept: ing/huai_shan, label: 淮山, role: 輔料, qty: {value: 50, unit: g, raw_text: "淮山50公克", evidence: M, status: sourced}}
   - {id: i_qianshi, concept: ing/euryale_seed, label: 芡實, role: 輔料, qty: {value: 20, unit: g, raw_text: "芡實20公克", evidence: M, status: sourced}}

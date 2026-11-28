@@ -196,6 +196,7 @@ concepts:
   - {id: ing/pickled_mustard_greens, zh: 酸菜, alt: [醃酸菜, 鹹酸菜], note: "紅燒牛肉麵配料"}
   - {id: ing/red_mianxian, zh: 紅麵線, alt: [麵線], note: "蚵仔麵線"}
   - {id: ing/pork_intestine, zh: 豬大腸, alt: [大腸], note: "蚵仔麵線"}
+  - {id: ing/pork_small_intestine, zh: 豬小腸, alt: [小腸], note: "四神湯"}
   - {id: ing/bonito_flakes, zh: 柴魚片, alt: [柴魚], note: "蚵仔麵線"}
   - {id: ing/potato_starch, zh: 太白粉, alt: [], note: "蚵仔麵線"}
   - {id: ing/sweet_potato_starch, zh: 地瓜粉, alt: [], note: "蚵仔麵線"}
