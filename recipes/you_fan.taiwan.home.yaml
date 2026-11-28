@@ -1,0 +1,149 @@
+schema_version: '1.0'
+recipe:
+  id: you_fan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/you_fan
+  name: {zh_hant: 油飯, zh_hans: 油饭, en: "Taiwanese Sticky Rice, Home Style"}
+  variant: 台式家常版
+  summary: 長糯米泡軟蒸透後，拌上紅蔥頭、香菇、蝦米與五花肉炒出的鹹香醬汁，米粒油亮、軟糯帶勁。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭以糯米拌炒乾貨與五花肉的家常米食，滿月與廟會也常見, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese, basis: 台式油飯的基本配料是紅蔥頭、香菇、蝦米與五花肉，最後淋甜辣醬, claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: 食譜以台灣小吃油飯為題，做法為台灣家庭版本, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源未寫份數，250 公克長糯米約合 1.5 米杯、煮熟約 2 大碗，搭配 50 公克五花肉，估 2 人份。}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 下廚房〈台式油飯〉, url: 'https://m.xiachufang.com/recipe/263724/', level: C, type: web, accessed: 2026-11-29, note: 主來源，份量、配料、火候與時間均取自本頁，逐字引用}
+  - {id: S2, title: eckitchensg〈阿嬤的古早味福建油飯〉, url: 'https://www.eckitchensg.com/post/grandma-s-hokkien-glutinous-rice-%E9%98%BF%E5%AC%B7%E7%9A%84%E5%8F%A4%E6%97%A9%E5%91%B3%E7%A6%8F%E5%BB%BA%E6%B2%B9%E9%A5%AD', level: C, type: web, accessed: 2026-11-29, note: 佐證油飯以糯米、香菇、蝦米、五花肉為基本配料，屬台灣節慶與家常米食}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_rice, concept: ing/glutinous_rice, label: 長糯米, role: 主料, qty: {value: 250, unit: g, raw_text: 長粒糯米 250g, evidence: S1, status: sourced}}
+- {id: i_pork, concept: ing/pork_belly, label: 帶皮五花肉, role: 輔料, qty: {value: 50, unit: g, raw_text: 帶皮五花肉 50g, evidence: S1, status: sourced}}
+- {id: i_shallot, concept: ing/shallot, label: 紅蔥頭, role: 香料, qty: {value: 3, unit: piece, raw_text: 紅蔥頭 3個, evidence: S1, status: sourced}}
+- {id: i_mushroom, concept: ing/shiitake_dried, label: 乾香菇, role: 輔料, qty: {value: 15, unit: g, raw_text: 干香菇 15g, evidence: S1, status: sourced}}
+- {id: i_shrimp, concept: ing/dried_shrimp, label: 蝦米, role: 輔料, qty: {value: 15, unit: g, raw_text: 海米 15g, evidence: S1, status: sourced}}
+- {id: i_five_spice, concept: ing/five_spice_powder, label: 五香粉, role: 香料, qty: {value: 2, unit: g, raw_text: 五香粉 2g, evidence: S1, status: sourced}}
+- {id: i_white_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {value: 3, unit: g, raw_text: 胡椒粉 3g, evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 15, unit: ml, raw_text: 芝麻油 15ml, evidence: S1, status: sourced}}
+- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 15, unit: ml, raw_text: 廣東米酒 15ml, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 20, unit: ml, raw_text: 生抽 20ml, evidence: S1, status: sourced}}
+- {id: i_coriander, concept: ing/cilantro, label: 香菜, role: 輔料, qty: {value: 1, unit: piece, raw_text: 香菜 1棵, evidence: S1, status: sourced}}
+- {id: i_sweet_chili, concept: ing/sweet_chili_sauce, label: 甜辣醬, role: 調料, optional: true, qty: {value: 30, unit: g, raw_text: 甜辣醬 30g, evidence: S1, status: sourced}}
+- {id: i_veg_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 2, unit: tbsp, status: inferred, note: 補寫依據：來源只寫「炒鍋倒入植物油」未給份量，以家用炒鍋炒紅蔥頭片約 2 大匙估算。}}
+states:
+- {id: s_rice_soaked, label: 泡好的長糯米, role: intermediate}
+- {id: s_dry_soaked, label: 泡發的乾香菇與蝦米, role: intermediate}
+- {id: s_prepped, label: 切好的配料, role: intermediate}
+- {id: s_steamed_rice, label: 蒸熟的糯米飯, role: intermediate}
+- {id: s_shallot_crisp, label: 油蔥酥, role: intermediate}
+- {id: s_shallot_oil, label: 蔥油, role: intermediate}
+- {id: s_pork_fried, label: 炒熟的五花肉, role: intermediate}
+- {id: s_aromatics_fried, label: 炒香的香菇蝦米與油蔥酥, role: intermediate}
+- {id: s_seasoned, label: 調好味的炒料, role: intermediate}
+- {id: s_rice_mixed, label: 拌勻上色的油飯, role: intermediate}
+- {id: s_final, label: 油飯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 長糯米快速洗兩三遍，加水蓋過米，泡 4 小時後瀝乾
+  inputs: [i_rice]
+  outputs: [s_rice_soaked]
+  tool: tool/bowl
+  completion: [{observe: 米粒, target: 整粒吸水變白、用手指捏得斷, method: 目測}]
+  note: 補寫依據：來源寫「清水浸泡糯米 4 小時」，泡米屬前置作業，不計入當日 30 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 乾香菇以溫水泡 15 分鐘至完全泡發、沖去沙土；蝦米以熱水泡至回軟後瀝乾
+  inputs: [i_mushroom, i_shrimp]
+  outputs: [s_dry_soaked]
+  tool: tool/bowl
+  completion: [{observe: 香菇, target: 整朵軟化、捏起來有彈性, method: 觸摸}]
+  note: 補寫依據：浸泡屬前置作業未計入 30 分鐘；香菇 15 分鐘依來源，蝦米泡至回軟即瀝乾。
+- id: a3
+  technique: tech/cut
+  term: 五花肉以紙巾擦乾後切 1 公分小薄片；香菇擠乾切細絲；紅蔥頭去皮切片；香菜洗淨切碎
+  inputs: [s_dry_soaked, i_pork, i_shallot, i_coriander]
+  outputs: [s_prepped]
+  tool: tool/knife
+  completion: [{observe: 五花肉片, target: 厚度一致、約 1 公分大小, method: 目測}]
+  note: 補寫依據：生肉以紙巾擦乾取代沖洗，避免水花污染檯面；切法與大小依來源。
+- id: a4
+  technique: tech/combine
+  term: 瀝乾的糯米放入電鍋內鍋，外鍋加 1 量米杯水後按下開關，蒸約 20 分鐘至無白芯，趁熱打散
+  inputs: [s_rice_soaked]
+  outputs: [s_steamed_rice]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 隔水用中火蒸20分鐘, is_guide: false, status: sourced}
+  completion: [{observe: 米粒, target: 無白芯、粒粒熟透，趁熱打散不結塊, method: 目測}]
+  note: 補寫依據：S1 用蒸鍋隔水中火蒸 20 分鐘；家中無蒸籠，改以電鍋內鍋隔水蒸（家庭改法，推論），時間照來源；外鍋 1 量米杯水為推論，開關跳起後若米心還有白芯，再加半杯水續蒸；蒸好趁熱打散依來源小貼士。
+- id: a5
+  technique: tech/aromatics
+  term: 炒鍋倒食用油，油熱後下紅蔥頭片，小火翻炒至金黃撈起成油蔥酥，蔥油留鍋
+  inputs: [s_prepped, i_veg_oil]
+  outputs: [s_shallot_crisp, s_shallot_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 用小火翻炒至蔥片變成金黃色, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 紅蔥頭片, target: 整片金黃、邊緣微酥, method: 目測}]
+  note: 補寫依據：來源未給時間，依常識表爆香 30–120 秒取 1–2 分鐘，實際以轉金黃為準。
+- id: a6
+  technique: tech/stir_fry
+  term: 原鍋加香油，燒至六成熱下五花肉片炒熟
+  inputs: [s_shallot_oil, s_prepped, i_sesame_oil]
+  outputs: [s_pork_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 燒至六成熱時將五花肉片放入炒熟, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 五花肉片, target: 邊緣金黃、油脂釋出、切面沒有粉紅色, method: 目測}]
+  note: 補寫依據：來源只寫六成熱下肉炒熟，未給火力與時間；六成熱以中火對應，時間依常識表炒 60–300 秒取 2–3 分鐘。食安參考：整塊豬肉中心 63°C，家中以目測與試吃判斷。
+- id: a7
+  technique: tech/stir_fry
+  term: 下香菇絲、蝦米與油蔥酥翻炒片刻
+  inputs: [s_pork_fried, s_prepped, s_shallot_crisp]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 香菇絲, target: 邊緣微焦、香菇與蝦米香氣明顯, method: 目測與聞氣味}]
+  note: 補寫依據：來源僅寫「翻炒片刻」未給火力時間，火力取中大火、時間依常識表炒 60–300 秒取 1–2 分鐘。
+- id: a8
+  technique: tech/stir_fry
+  term: 調入米酒、醬油、白胡椒粉、五香粉炒勻
+  inputs: [s_aromatics_fried, i_rice_wine, i_soy, i_white_pepper, i_five_spice]
+  outputs: [s_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 醬汁, target: 滾起冒泡、醬香與酒氣散出, method: 目測與聞氣味}]
+  note: 補寫依據：來源未寫這段的火力時間，依常識表炒 60–300 秒取約 1 分鐘，中大火收汁較快。
+- id: a9
+  technique: tech/stir_fry
+  term: 加入蒸好的糯米飯，翻炒至每粒米均勻上色
+  inputs: [s_seasoned, s_steamed_rice]
+  outputs: [s_rice_mixed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 米粒, target: 粒粒裹上醬色、看不到白色米粒、鍋底沒有湯汁, method: 目測}]
+  note: 補寫依據：來源只寫「翻炒均勻」；拌糯米怕黏鍋焦底，改中小火拌 1.5–2 分鐘，以均勻上色為準。
+- id: a10
+  technique: tech/combine
+  term: 盛入碗中，依口味淋甜辣醬、撒香菜碎
+  inputs: [s_rice_mixed, i_sweet_chili, i_coriander]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion: [{observe: 甜辣醬, target: 只淋在要吃辣的那一碗, method: 目測}]
+  note: 補寫依據：甜辣醬依來源最後淋上，改成分碗淋，不吃辣的那碗省略。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 趁熱盛兩碗上桌，未淋甜辣醬的那碗先分出來，室溫放超過 2 小時就不要再吃, method: null, evidence: null, note: 補寫依據：油飯含糯米與豬肉，溫熱時口感最好，置於室溫不宜超過 2 小時。}]
+  sensory_target: {color: 醬油與蔥油拌出的琥珀色, taste: 鹹香帶香菇與蝦米的鮮味，尾韻微甜, texture: 米粒軟糯帶勁不爛，五花肉片軟嫩}
+notes:
+  total_min: '270'
+  time_basis: 補寫依據：泡米 4 小時（S1）；泡香菇 15 分鐘與備料約 8 分鐘可在泡米期間做；電鍋蒸米 20 分鐘的同時炒料約 8 分鐘，最後拌飯約 2 分鐘；合計約 4 小時 30 分鐘，其中動手約 30 分鐘。

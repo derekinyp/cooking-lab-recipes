@@ -203,3 +203,5 @@ concepts:
   - {id: ing/cilantro, zh: 香菜, alt: [芫荽], note: "蚵仔麵線"}
   - {id: ing/braising_sauce, zh: 滷汁, alt: [滷水], note: "蚵仔麵線；來源沒給配方，用現成滷汁"}
   - {id: ing/beer, zh: 啤酒, alt: [], note: "啤酒鴨"}
+  - {id: ing/glutinous_rice, zh: 長糯米, alt: [糯米], note: "油飯"}
+  - {id: ing/sweet_chili_sauce, zh: 甜辣醬, alt: [], note: "油飯；最後依口味淋"}
