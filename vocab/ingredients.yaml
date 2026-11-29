@@ -11,7 +11,7 @@ concepts:
   - {id: ing/garlic, zh: 蒜}
   - {id: ing/scallion, zh: 蔥}
   - {id: ing/salt, zh: 鹽}
-  - {id: ing/cooking_wine, zh: 米酒, alt: [料酒, 紹興酒]}
+  - {id: ing/cooking_wine, zh: 米酒, alt: [料酒, 台灣米酒]}
   - {id: ing/starch_slurry_1to1, zh: 太白粉水（太白粉:水 1:1）, alt: [水澱粉]}
   - {id: ing/cooking_oil, zh: 食用油}
   - {id: ing/white_sugar, zh: 砂糖, alt: [白糖, 白砂糖]}
@@ -34,8 +34,8 @@ concepts:
   - {id: ing/celery, zh: 芹菜}
   - {id: ing/evoo, zh: 特級初榨橄欖油}
   # ── P1 新增（2026-11-20）：依據寫在 note；中菜依 DB51/T 1728（DB51）、西菜依各自來源 ──
-  - {id: ing/tofu_gypsum, zh: 石膏豆腐, alt: [豆腐], note: "DB51 表 4：豆腐應選用石膏製作成的豆腐"}
-  - {id: ing/beef_lean, zh: 淨瘦牛肉, alt: [牛肉], note: "DB51 表 4 麻婆豆腐：牛肉應選用淨瘦肉"}
+  - {id: ing/tofu_gypsum, zh: 石膏豆腐, alt: [石膏板豆腐], broader: ing/tofu, note: "DB51 表 4：豆腐應選用石膏製作成的豆腐"}
+  - {id: ing/beef_lean, zh: 淨瘦牛肉, alt: [淨瘦肉], broader: ing/beef, note: "DB51 表 4 麻婆豆腐：牛肉應選用淨瘦肉"}
   - {id: ing/garlic_sprout, zh: 蒜苗, alt: [青蒜, 蒜苗葉], note: DB51}
   - {id: ing/pixian_doubanjiang, zh: 郫縣豆瓣, alt: [豆瓣醬, 辣豆瓣], note: "DB51；產品標準 DB51/T 391"}
   - {id: ing/chili_powder, zh: 辣椒粉, alt: [辣椒麵], note: DB51}
@@ -79,13 +79,13 @@ concepts:
   - {id: ing/green_pepper, zh: 青椒, alt: [], note: "P3 糖醋排骨；WDA 302-2"}
   - {id: ing/tomato, zh: 番茄, alt: [蕃茄, 西紅柿], note: "P3 糖醋排骨"}
   - {id: ing/ketchup, zh: 番茄醬, alt: [蕃茄醬], note: "P3 糖醋排骨"}
-  - {id: ing/starch, zh: 太白粉／玉米粉, alt: [太白粉, 玉米粉, 澱粉], note: "P3 糖醋排骨醃料；水澱粉另見 ing/starch_slurry_1to1"}
+  - {id: ing/starch, zh: 太白粉／玉米粉, alt: [玉米粉, 澱粉], note: "P3 糖醋排骨醃料；專指「太白粉或玉米粉皆可」。純太白粉見 ing/potato_starch，水澱粉見 ing/starch_slurry_1to1"}
   - {id: ing/pork_spare_rib, zh: 小排骨, alt: [排骨, 豬小排], broader: ing/pork, note: "P3 糖醋排骨；WDA 302-2"}
   - {id: ing/pork_belly, zh: 五花肉, alt: [三層肉], broader: ing/pork, note: "P3 滷肉飯"}
   - {id: ing/pork_skin, zh: 豬皮, alt: [], broader: ing/pork, note: "P3 滷肉飯"}
   - {id: ing/soy_paste, zh: 醬油膏, alt: [], broader: ing/soy_sauce, note: "P3 滷肉飯、三杯雞"}
   - {id: ing/rock_sugar, zh: 冰糖, alt: [], note: "P3 滷肉飯、三杯雞"}
-  - {id: ing/rice_wine, zh: 米酒, alt: [台灣米酒], broader: ing/cooking_wine, note: "P3 三杯雞"}
+  - {id: ing/rice_wine, zh: 米酒, alt: [台灣米酒], alias_of: ing/cooking_wine, broader: ing/cooking_wine, note: "已併入 ing/cooking_wine，保留此代號以免舊檔失效。原註：P3 三杯雞"}
   - {id: ing/five_spice_powder, zh: 五香粉, alt: [], note: "P3 滷肉飯"}
   - {id: ing/cinnamon_powder, zh: 肉桂粉, alt: [], note: "P3 滷肉飯"}
   - {id: ing/white_pepper_powder, zh: 白胡椒粉, alt: [胡椒粉], note: "P3 滷肉飯、菜脯蛋"}
@@ -99,7 +99,7 @@ concepts:
 
   # ── P2 新增 2026-11-21 ──
   - {id: ing/pork_salted, zh: 鹹肉, alt: [鹹腿肉, 腌肉], broader: ing/pork, note: "P2 新增 2026-11-21；醃篤鮮主來源《食品與生活》楊周彝文作『咸腿肉』"}
-  - {id: ing/bamboo_shoot_spring, zh: 春筍, alt: [竹筍, 雷筍], note: "P2 新增 2026-11-21；醃篤鮮主來源寫春筍，並提醒不要用冬筍或筍乾代替"}
+  - {id: ing/bamboo_shoot_spring, zh: 春筍, alt: [雷筍], broader: ing/bamboo_shoot, note: "P2 新增 2026-11-21；醃篤鮮主來源寫春筍，並提醒不要用冬筍或筍乾代替"}
   - {id: ing/baiyejie, zh: 百葉結, alt: [百頁結, 千張結, 豆腐皮結], note: "P2 新增 2026-11-21；豆皮／薄百葉摺疊打結。主來源寫百葉結"}
   - {id: ing/penne, zh: 筆管麵, alt: [通心粉], note: "P2 新增 2026-11-21；白醬義大利麵主來源 penne pasta"}
   - {id: ing/all_purpose_flour, zh: 中筋麵粉, alt: [all-purpose flour, 中筋, 麵粉], note: "P2 新增 2026-11-21；白醬義大利麵主來源 all-purpose flour（maida）選項"}
@@ -110,7 +110,7 @@ concepts:
   - {id: ing/cheddar, zh: 切達起司, alt: [cheddar cheese], note: "P2 新增 2026-11-21；白醬義大利麵主來源可選配料，本檔主體未採用"}
 
   - {id: ing/rice_raw, zh: 白米（生米）, alt: [生米, 米], note: "粥 2026-11-21"}
-  - {id: ing/shrimp_shell_on, zh: 帶殼鮮蝦, alt: [鮮蝦, 蝦子, 蝦仁], note: "粥 2026-11-21；殼頭留作湯底"}
+  - {id: ing/shrimp_shell_on, zh: 帶殼鮮蝦, alt: [鮮蝦, 蝦子], note: "粥 2026-11-21；殼頭留作湯底。蝦仁見 ing/shrimp"}
   - {id: ing/century_egg, zh: 皮蛋, alt: [century egg], note: "粥 2026-11-21"}
   - {id: ing/salted_egg_yolk, zh: 鹹蛋黃, alt: [鹹鴨蛋黃], note: "粥 2026-11-21"}
   - {id: ing/bok_choy, zh: 青江菜, alt: [湯匙菜], note: "粥 2026-11-21"}
@@ -129,7 +129,7 @@ concepts:
   - {id: ing/potato, zh: 馬鈴薯, alt: [洋芋], note: "W48 西班牙馬鈴薯烘蛋"}
   # ── W48 每週新增續（2026-11-24）──
   - {id: ing/wood_ear, zh: 木耳, alt: [水發木耳, 黑木耳], note: "W48 魚香肉絲；DB51 表 A.4『水发木耳』"}
-  - {id: ing/paolajiao, zh: 泡辣椒, alt: [泡椒, 泡辣椒末], note: "W48 魚香肉絲；DB51 表 A.4『泡辣椒末』，不同於乾辣椒與郫縣豆瓣"}
+  - {id: ing/paolajiao, zh: 泡辣椒, alt: [泡辣椒末], note: "W48 魚香肉絲；DB51 表 A.4『泡辣椒末』，不同於乾辣椒與郫縣豆瓣。檸檬鴨的泡椒見 ing/pickled_chili"}
   - {id: ing/beef, zh: 牛肉, alt: [牛肉絲, 牛肉片], note: "W48 蔥爆牛肉；主來源只寫『牛肉絲』，未寫部位或肥瘦"}
   - {id: ing/clam, zh: 蛤蜊, alt: [蛤仔, 文蛤], note: "W48 蛤蜊蒸蛋"}
   - {id: ing/goji, zh: 枸杞, alt: [枸杞子], note: "W48 蛤蜊蒸蛋"}
@@ -149,7 +149,7 @@ concepts:
   - {id: ing/spicy_soybean_paste, zh: 辣豆醬, note: "W49 塔香茄子 M1 spicy soybean paste（taucheo 類）"}
   - {id: ing/fried_shallot, zh: 油蔥酥, note: "W49 塔香茄子點綴"}
   - {id: ing/soy_sauce_dark, zh: 蔭油, alt: [老抽, 深色醬油], broader: ing/soy_sauce}
-  - {id: ing/soy_sauce_light, zh: 醬油, alt: [生抽], broader: ing/soy_sauce}
+  - {id: ing/soy_sauce_light, zh: 生抽, alt: [淡色醬油], alias_of: ing/soy_sauce, broader: ing/soy_sauce, note: "已併入 ing/soy_sauce（台灣一般醬油）。保留此代號以免舊檔失效"}
   - {id: ing/gai_lan, zh: 芥藍, alt: [芥蘭, 芥蘭菜], note: "W49 蠔油芥藍"}
   - {id: ing/cauliflower, zh: 花椰菜, alt: [白花菜, 花菜, 椰菜花, 菜花], note: "W49 乾鍋花菜"}
   - {id: ing/white_pepper, zh: 白胡椒, note: "不預設是粒或粉；W49 胡椒蝦「即磨白胡椒」"}
@@ -192,8 +192,8 @@ concepts:
   - {id: ing/beef_shank, zh: 牛腱, alt: [牛小腿肉, 牛腱子], note: "紅燒牛肉麵；公開頁稱牛小腿肉"}
   - {id: ing/coriander_seed, zh: 香菜籽, alt: [芫荽籽], note: "紅燒牛肉麵"}
   - {id: ing/bay_leaf, zh: 月桂葉, alt: [], note: "紅燒牛肉麵"}
-  - {id: ing/cinnamon_stick, zh: 肉桂棒, alt: [桂皮], note: "紅燒牛肉麵"}
-  - {id: ing/pickled_mustard_greens, zh: 酸菜, alt: [醃酸菜, 鹹酸菜], note: "紅燒牛肉麵配料"}
+  - {id: ing/cinnamon_stick, zh: 肉桂棒, alt: [肉桂枝], note: "紅燒牛肉麵；塊狀或碎桂皮見 ing/cassia_bark"}
+  - {id: ing/pickled_mustard_greens, zh: 醃高菜, alt: [高菜酸菜, 鹹酸菜], note: "紅燒牛肉麵配料；來源寫酸菜（醃高菜），與酸菜肚片湯用的酸菜（酸白菜類）不是同一樣東西，故不合併"}
   - {id: ing/red_mianxian, zh: 紅麵線, alt: [麵線], note: "蚵仔麵線"}
   - {id: ing/pork_intestine, zh: 豬大腸, alt: [大腸], note: "蚵仔麵線"}
   - {id: ing/pork_small_intestine, zh: 豬小腸, alt: [小腸], note: "四神湯"}
@@ -210,10 +210,10 @@ concepts:
   - {id: ing/lard, zh: 豬油, alt: [], note: "蔥油餅"}
   - {id: ing/chicken_breast_bone_in, zh: 帶骨雞胸肉, alt: [帶骨雞胸], broader: ing/chicken_breast, note: "雞肉飯；帶皮帶骨，雞皮扒下煉油"}
   - {id: ing/silken_tofu, zh: 嫩豆腐, alt: [涼拌豆腐, 盒裝豆腐], note: "皮蛋豆腐 2026-11-29"}
-  - {id: ing/white_sesame, zh: 白芝麻, alt: [熟白芝麻], note: "皮蛋豆腐 2026-11-29"}
+  - {id: ing/white_sesame, zh: 白芝麻, alt: [芝麻粒], note: "皮蛋豆腐 2026-11-29；已炒香的熟白芝麻見 ing/toasted_sesame"}
   - {id: ing/black_tea_bag, zh: 紅茶包, alt: [紅茶茶包, 紅茶], note: "茶葉蛋 2026-11-29"}
   - {id: ing/loofah, zh: 絲瓜, alt: [角瓜, 澎湖絲瓜], note: "絲瓜蛤蜊 2026-11-29"}
-  - {id: ing/bamboo_shoot, zh: 竹筍, alt: [筍子, 綠竹筍, 筍絲], note: "酸辣湯 2026-11-29"}
+  - {id: ing/bamboo_shoot, zh: 竹筍, alt: [筍子], note: "酸辣湯 2026-11-29；綠竹筍、筍絲、春筍另有獨立代號"}
   - {id: ing/enoki, zh: 金針菇, alt: [金珍菇], note: "酸辣湯 2026-11-29"}
   - {id: ing/pork_blood, zh: 豬血, alt: [豬血糕, 豬血塊], note: "酸辣湯 2026-11-29"}
   - {id: ing/squid, zh: 中卷, alt: [透抽, 小卷, 軟絲], note: "芹菜炒中卷 2026-11-29"}
@@ -233,7 +233,7 @@ concepts:
   - {id: ing/shaoxing_wine, zh: 紹興酒, alt: [花雕酒], note: "京醬肉絲 2026-11-29；來源註明可用米酒代替"}
   - {id: ing/scallion_white, zh: 蔥白, alt: [蔥白段], note: "京醬肉絲 2026-11-29"}
   - {id: ing/shacha_sauce, zh: 沙茶醬, alt: [沙茶], note: "沙茶牛肉 2026-11-29"}
-  - {id: ing/red_carrot, zh: 紅蘿蔔, alt: [胡蘿蔔], note: "台式泡菜 2026-11-29；購物清單用台灣說法紅蘿蔔"}
+  - {id: ing/red_carrot, zh: 紅蘿蔔, alt: [胡蘿蔔], alias_of: ing/carrot, broader: ing/carrot, note: "已併入 ing/carrot，保留此代號以免舊檔失效。原註：台式泡菜 2026-11-29"}
   - {id: ing/firm_tofu, zh: 板豆腐, alt: [老豆腐, 硬豆腐], note: "椒鹽豆腐 2026-11-29"}
   - {id: ing/olive_oil, zh: 橄欖油, alt: [純橄欖油], note: "椒鹽豆腐 2026-11-29"}
   - {id: ing/chicken_thigh, zh: 雞腿肉, alt: [去骨雞腿, 去骨雞腿肉], broader: ing/chicken_thigh_breast, note: "親子丼 2026-11-29；去骨雞腿肉"}
@@ -247,7 +247,7 @@ concepts:
   - {id: ing/mackerel, zh: 鯖魚, alt: [鯖魚塊, 青花魚], note: "味噌煮鯖魚 2026-11-29"}
   - {id: ing/dashi_powder, zh: 日式高湯粉, alt: [日式高湯調味料, 高湯粉], note: "日式馬鈴薯燉肉 2026-11-29"}
   - {id: ing/button_mushroom, zh: 洋菇, alt: [蘑菇], note: "韓式烤牛肉 2026-11-29"}
-  - {id: ing/toasted_sesame, zh: 熟白芝麻, alt: [白芝麻, 芝麻], note: "韓式烤牛肉 2026-11-29"}
+  - {id: ing/toasted_sesame, zh: 熟白芝麻, alt: [炒香白芝麻, 芝麻], note: "韓式烤牛肉 2026-11-29；生白芝麻見 ing/white_sesame"}
   - {id: ing/yellow_sugar, zh: 黃糖, alt: [黃砂糖], note: "韓式烤牛肉 2026-11-29"}
   - {id: ing/chicken_wing, zh: 雞翅, alt: [雞翅膀], broader: ing/chicken, note: "關東煮 2026-11-29"}
   - {id: ing/boiled_egg, zh: 水煮蛋, alt: [白煮蛋], broader: ing/egg, note: "關東煮 2026-11-29；已煮熟去殼的蛋"}
@@ -274,7 +274,7 @@ concepts:
   - {id: ing/ssamjang, zh: 韓式包飯醬, alt: [包飯醬, 쌈장], note: "韓式烤五花肉 2026-11-29；大醬與辣椒醬混合的沾醬，預設可省"}
   - {id: ing/perilla_leaf, zh: 芝麻葉, alt: [韓式紫蘇葉, 蘇子葉, 깻잎], note: "韓式烤五花肉 2026-11-29；包肉用的韓式芝麻葉，可省"}
 
-  - {id: ing/ground_beef, zh: 牛絞肉, alt: [牛肉碎, 絞肉], broader: ing/beef, note: "石鍋拌飯 2026-11-29"}
+  - {id: ing/ground_beef, zh: 牛絞肉, alt: [牛肉碎], broader: ing/beef, note: "石鍋拌飯 2026-11-29"}
   - {id: ing/gochujang, zh: 韓式辣椒醬, alt: [韓式辣醬, 辣椒醬, 고추장], note: "石鍋拌飯 2026-11-29；預設可省"}
 
   - {id: ing/young_chicken, zh: 春雞, alt: [幼雞, 童子雞, 小隻全雞], broader: ing/chicken, note: "蔘雞湯 2026-11-29"}
@@ -285,3 +285,11 @@ concepts:
   - {id: ing/garlic_powder, zh: 蒜粉, note: "韓式海鮮煎餅 2026-11-29"}
   - {id: ing/baking_powder, zh: 泡打粉, note: "韓式海鮮煎餅 2026-11-29"}
 
+  - {id: ing/coix_seed, zh: 薏仁, alt: [薏苡仁, 薏米], note: "四神湯 2026-11-29"}
+  - {id: ing/euryale_seed, zh: 芡實, alt: [雞頭米], note: "四神湯 2026-11-29"}
+  - {id: ing/huai_shan, zh: 淮山, alt: [山藥, 淮山藥], note: "四神湯 2026-11-29"}
+  - {id: ing/lotus_seed, zh: 蓮子, alt: [蓮子乾], note: "四神湯 2026-11-29"}
+  - {id: ing/poria_cocos, zh: 茯苓, alt: [白茯苓], note: "四神湯 2026-11-29"}
+  - {id: ing/garlic_crisp, zh: 蒜酥, alt: [炸蒜, 炸蒜酥], note: "香菇肉羹 2026-11-29"}
+  - {id: ing/tomato_paste, zh: 番茄醬, alt: [濃縮番茄泥, 番茄膏], note: "紅燒牛肉麵 2026-11-29；普通番茄醬／濃縮番茄泥，與雙倍濃縮番茄膏 ing/tomato_paste_double 不同"}
+  - {id: ing/sugar, zh: 砂糖, alt: [糖, 白糖], alias_of: ing/white_sugar, broader: ing/white_sugar, note: "已併入 ing/white_sugar，保留此代號以免舊檔失效"}
