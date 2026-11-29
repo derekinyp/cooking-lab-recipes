@@ -1,0 +1,89 @@
+schema_version: '1.0'
+recipe:
+  id: mu_xu_rou.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mu_xu_rou
+  name: {zh_hant: 木須肉, zh_hans: 木须肉, en: "Moo Shu Pork, Shandong Home Style"}
+  variant: 魯式家常版
+  summary: "豬瘦肉絲與炒散的蛋塊、木耳、小黃瓜大火同炒，米酒醬油調味，起鍋前淋香油，鹹香清爽、配白飯剛好。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "以台灣家庭廚房條件重寫的魯式家常炒菜，一口炒鍋完成", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "調味與用語採台灣家庭慣用（米酒、小黃瓜、太白粉水概念不涉），份量以家用一盤計", claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: "補寫依據：豬瘦肉 150 公克、雞蛋 150 公克，配白飯約為 2 人份的一盤家常菜"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "抖音百科〈木須肉：魯菜菜系的傳統名菜〉做法一", url: 'https://m.baike.com/wiki/%E6%9C%A8%E9%A1%BB%E8%82%89/1059682', level: C, type: web, accessed: 2026-11-30, note: "主來源。採做法一的份量與材料組合（豬瘦肉、雞蛋、乾木耳、小黃瓜、鹽、醬油、米酒、油、香油、蔥、薑），只用其數字，不與其他版本混拼；其步驟未寫火力與時間，依常識表補。"}
+  - {id: S2, title: "Tea & Oranges〈木須肉 Mu Xu Rou〉", url: 'https://www.teaoranges.com/meat/mu-xu-rou', level: C, type: web, accessed: 2026-11-30, note: "交叉參考。確認炒蛋先盛出、肉片大火快炒、起鍋淋香油的技法順序；份量與材料未採用。"}
+  - {id: S3, title: "Cookidoo〈木須肉〉", url: 'https://cookidoo.co.uk/recipes/recipe/en/r543677', level: B, type: web, accessed: 2026-11-30, note: "交叉參考。官方料理平台的繁中版本，確認豬肉絲、木耳、小黃瓜、米酒、醬油的組合；份量與機器流程未採用。"}
+  extracted_by: [doubao]
+
+ingredients:
+- {id: i_pork, concept: ing/pork_strips, label: 豬瘦肉, role: 主料, qty: {value: 150, unit: g, raw_text: "豬瘦肉150克", evidence: S1, status: sourced}}
+- {id: i_egg, concept: ing/egg, label: "雞蛋（約 3 顆）", role: 主料, qty: {value: 150, unit: g, raw_text: "雞蛋150克", evidence: S1, status: sourced}}
+- {id: i_mushroom, concept: ing/wood_ear, label: 乾木耳, role: 輔料, qty: {value: 5, unit: g, raw_text: "乾木耳5克", evidence: S1, status: sourced}}
+- {id: i_cucumber, concept: ing/cucumber, label: 小黃瓜, role: 輔料, qty: {value: 50, unit: g, raw_text: "黃瓜50克", evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥, role: 香料, qty: {value: 1, unit: piece, raw_text: "蔥一段", evidence: S1, status: sourced, note: "補寫依據：來源寫蔥一段，以 1 段計，切絲"}}
+- {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 1, unit: piece, raw_text: "薑一小塊", evidence: S1, status: inferred, note: "補寫依據：來源只寫薑一小塊，以 1 小塊（約拇指大）計，切絲"}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 5, unit: g, raw_text: "鹽5克", evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 3, unit: g, raw_text: "醬油3克", evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 5, unit: g, raw_text: "料酒5克", evidence: S1, status: sourced, note: "補寫依據：來源寫料酒，台灣家庭以米酒替代，份量照來源 5 克不變"}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 80, unit: g, raw_text: "油80克", evidence: S1, status: sourced}}
+- {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {qualitative: 少許, raw_text: "香油少許", evidence: S1, status: sourced, note: "補寫依據：來源寫香油少許，起鍋前淋入。"}}
+
+states:
+- {id: s_prepped, label: "切好與泡開的備料", role: intermediate}
+- {id: s_egg, label: "炒散的蛋塊", role: intermediate}
+- {id: s_pork_seared, label: "炒至變白的肉絲", role: intermediate}
+- {id: s_final, label: 木須肉, role: final}
+
+actions:
+- id: a1
+  technique: tech/cut
+  term: "備料：肉切絲、蛋打散、木耳泡開、小黃瓜切片、蔥薑切絲"
+  inputs: [i_pork, i_egg, i_mushroom, i_cucumber, i_scallion, i_ginger]
+  outputs: [s_prepped]
+  tool: tool/knife
+  completion: [{observe: 備料, target: "肉絲粗細一致、木耳撕成一口大小、小黃瓜成菱形片", method: 目測}]
+  note: "補寫依據：備料順序依來源步驟 1、2；木耳以熱水泡 5 分鐘後去硬蒂撕小塊，肉絲切細、小黃瓜斜切段再切片成菱形"
+- id: a2
+  technique: tech/stir_fry
+  term: "炒蛋"
+  inputs: [s_prepped, i_oil]
+  outputs: [s_egg]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 蛋液, target: "凝結成不規則小塊、表面不再流動", method: 目測}]
+  note: "補寫依據：來源只寫油燒熱後下蛋液炒散，未寫火力與時間；依常識表炒法取中大火 60–120 秒，凝結即盛出"
+- id: a3
+  technique: tech/stir_fry
+  term: "炒肉絲，下蔥薑與米酒醬油鹽調味"
+  inputs: [s_prepped, i_oil, i_wine, i_soy, i_salt]
+  outputs: [s_pork_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 肉絲, target: "由粉紅轉白、沒有血色，蔥薑香氣出來、醬色均勻", method: 目測}]
+  note: "補寫依據：來源寫肉色變白後下蔥薑同炒、八成熟時下調味；未寫火力與時間，依常識表炒法取大火 120–240 秒"
+- id: a4
+  technique: tech/stir_fry
+  term: "下木耳、小黃瓜與蛋塊同炒，起鍋前淋香油"
+  inputs: [s_pork_seared, s_egg, s_prepped, i_sesame]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 木耳與小黃瓜, target: "受熱均勻、木耳油亮、小黃瓜仍帶脆度，鍋底不積水", method: 目測}, {observe: 味道, target: "鹹香帶米酒香、不死鹹", method: 試吃}]
+  note: "補寫依據：來源寫下木耳、小黃瓜與蛋塊同炒、炒熟後淋香油；未寫火力與時間，依常識表炒法取大火 120–180 秒"
+
+serving:
+  completion: [{observe: "上桌溫度與時限", target: "趁熱上桌，現炒現吃", method: null, evidence: null, note: "補寫依據：炒蔬菜類現做現吃，放久會出水、口感變軟"}]
+  sensory_target: {color: "蛋塊金黃、木耳黑亮、小黃瓜翠綠，整體裹一層淡醬色", taste: "鹹香鮮、帶米酒香氣，不辣不麻", texture: "肉絲滑嫩、木耳爽脆、蛋塊蓬鬆"}
+
+notes:
+  total_min: '20'
+  time_basis: "補寫依據：備料約 10 分鐘（切肉絲、打蛋、木耳泡 5 分鐘、切小黃瓜與蔥薑），加炒蛋 2 分鐘、炒肉 3 分鐘、合炒 3 分鐘，約 20 分鐘"
