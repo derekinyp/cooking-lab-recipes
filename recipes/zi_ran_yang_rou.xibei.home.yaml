@@ -1,0 +1,99 @@
+schema_version: '1.0'
+recipe:
+  id: zi_ran_yang_rou.xibei.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zi_ran_yang_rou
+  name: {zh_hant: 孜然羊肉, zh_hans: 孜然羊肉, en: "Cumin Lamb, Northwestern Home-Style"}
+  variant: 西北家常版
+  summary: '羊肉先以孜然粉醃入味，再下鍋大火快炒，拌入洋蔥、青椒與孜然粒，起鍋前分出一份不辣的，再加紅辣椒與香菜拌香。'
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: '以台灣家庭兩口瓦斯爐、一只炒鍋就能完成的家常快炒，調味改用醬油、紹興酒與香菜。', claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese, basis: '孜然羊肉源自西北，在台灣家庭常做成配白飯的家常炒菜。', claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: '以台灣常見的炒鍋、洋蔥、青椒與香菜實作，份量與調味貼近本地家常口味。', claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: '補寫依據：主料羊肉 300 公克，依肉類主菜每人 100–120 公克生重推算約 2.5–3 人份，取 3 人份。'}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 'DayDayCook〈孜然羊肉〉', url: 'https://www.daydaycook.com/zh-Hant/recipe/stir-fried-cumin-lamb', level: C, type: web, accessed: 2026-11-30, note: '主來源：材料份量與六步炒法完整，僅步驟五寫大火、醃半小時，官網標示時間 15–30 分鐘。'}
+  - {id: S2, title: 'Open Spicebox〈Zi Ran Yang Rou (Cumin Lamb)〉', url: 'https://openspicebox.com/en/recipes/cumin-lamb', level: C, type: web, accessed: 2026-11-30, note: '對照來源：英文孜然羊肉食譜，羊肉 1 磅、4 人份，用於核對大火快炒與孜然粒乾鍋焙香的技法，份量未採用。'}
+  - {id: S3, title: 'Cookidoo 台灣〈孜然羊肉飯〉', url: 'https://cookidoo.com.au/recipes/recipe/en-NZ/r170029', level: C, type: web, accessed: 2026-11-30, note: '對照來源：同為 300 公克羊肉片，標示 4 人份配飯、備料 15 分鐘、總時間 40 分鐘，份量未採用。'}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_lamb, concept: ing/lamb, label: 羊肉, role: 主料, qty: {value: 300, unit: g, raw_text: '羊肉300 g', evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 1, unit: piece, raw_text: '洋蔥1 pc', evidence: S1, status: sourced}}
+- {id: i_green_pepper, concept: ing/green_pepper, label: 青椒, role: 輔料, qty: {value: 1, unit: piece, raw_text: '青椒1 pc', evidence: S1, status: sourced}}
+- {id: i_cilantro, concept: ing/cilantro, label: 香菜, role: 輔料, qty: {value: 1, unit: stalk, raw_text: '芫茜1 strip', evidence: S1, status: sourced}}
+- {id: i_red_chili, concept: ing/chili_fresh, label: 紅辣椒, role: 輔料, qty: {value: 2, unit: piece, raw_text: '紅尖椒2 strip', evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 2, unit: clove, raw_text: '蒜2', evidence: S1, status: sourced}}
+- {id: i_cumin_seed, concept: ing/cumin_seed, label: 孜然粒, role: 香料, qty: {value: 10, unit: g, raw_text: '孜然10 g', evidence: S1, status: sourced}}
+- {id: i_cumin_powder, concept: ing/cumin_powder, label: 孜然粉, role: 香料, qty: {value: 5, unit: g, raw_text: '孜然粉5 g', evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 3, unit: g, raw_text: '鹽3 g', evidence: S1, status: sourced}}
+- {id: i_shaoxing, concept: ing/shaoxing_wine, label: 紹興酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: '紹興酒1 tbsp', evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: '生抽1 tbsp', evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 油, role: 油脂, qty: {value: 1.5, unit: tbsp, status: inferred, note: '補寫依據：來源步驟只寫加少許油，未列分量；依一般家庭炒鍋快炒 300 公克肉片補為 1.5 大匙。'}}
+states:
+- {id: s_lamb_marinated, label: 醃好的羊肉條, role: intermediate}
+- {id: s_veggies_prepared, label: 切好的配料, role: intermediate}
+- {id: s_lamb_seared, label: 炒至變色的羊肉, role: intermediate}
+- {id: s_dish_base, label: 未加辣的孜然羊肉, role: intermediate}
+- {id: s_final, label: 孜然羊肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: '羊肉用紙巾擦乾後切成約 0.5 公分粗的條，放入碗中，加孜然粉、紹興酒與醬油拌勻，靜置醃半小時。'
+  inputs: [i_lamb, i_cumin_powder, i_shaoxing, i_soy]
+  outputs: [s_lamb_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: '醃半小時', is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: '羊肉', target: '每條都均勻沾上醬料，碗底留一點醬汁', method: '目測'}]
+  note: '補寫依據：來源寫羊肉洗淨切條，依生肉不沖洗原則改為紙巾擦乾；切條粗細來源未寫，依家庭快炒補為約 0.5 公分粗；醃料與醃漬時間依來源。'
+- id: a2
+  technique: tech/cut
+  term: '洋蔥切粗條，青椒切條，蒜頭切片，紅辣椒切小段，香菜切碎，分開放好。'
+  inputs: [i_onion, i_green_pepper, i_garlic, i_red_chili, i_cilantro]
+  outputs: [s_veggies_prepared]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: '配料', target: '大小一致，分區放好備用', method: '目測'}]
+  note: '補寫依據：來源僅寫切配料，未給時間；依一般家庭刀工補為 4–5 分鐘。'
+- id: a3
+  technique: tech/stir_fry
+  term: '炒鍋燒熱後下油，放入醃好的羊肉，以大火快速翻炒至表面變色。'
+  inputs: [s_lamb_marinated, i_oil]
+  outputs: [s_lamb_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: '羊肉表面', target: '由紅轉灰白，邊緣開始上色', method: '目測'}]
+  note: '補寫依據：來源只寫燒熱鍋、加少許油後快炒，未寫火力與時間；依炒的常識（中大火至大火 60–300 秒）補為大火 90–180 秒。'
+- id: a4
+  technique: tech/stir_fry
+  term: '把蒜片、洋蔥與青椒下鍋，與羊肉一起以大火翻炒，撒入孜然粉、孜然粒與鹽拌勻。'
+  inputs: [s_lamb_seared, s_veggies_prepared, i_cumin_powder, i_cumin_seed, i_salt]
+  outputs: [s_dish_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: '加入青椒、洋蔥用大火炒勻', evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: '洋蔥與青椒', target: '洋蔥邊緣透亮、青椒仍翠綠，鍋底沒有出水', method: '目測'}]
+  note: '補寫依據：來源為孜然粉、蒜片先下鍋炒勻，再下青椒、洋蔥大火炒勻並加鹽，這裡合併成同一段快炒；孜然粉 5 公克分兩次用，一半醃肉、一半此時下鍋；孜然粒來源只列在材料、未寫下鍋時機，依一般家常做法在鍋中撒入拌香；時間依炒的常識補為 120–180 秒。'
+- id: a5
+  technique: tech/stir_fry
+  term: '先盛出不吃辣的那一份，鍋中下紅辣椒與香菜，大火快速拌炒出香氣後起鍋。'
+  inputs: [s_dish_base, i_red_chili, i_cilantro]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 45, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: '香菜與辣椒', target: '香菜微軟、香氣出來，羊肉仍帶汁', method: '目測與試吃'}]
+  note: '補寫依據：來源把紅尖椒與蒜片同時下鍋、香菜最後撒上；為讓家中不吃辣的一份能分開，改成先盛出不辣的一份，再下紅辣椒與香菜拌香；火力與時間依炒的常識補為大火 30–45 秒。'
+serving:
+  completion: [{observe: '上桌溫度與時限', target: '趁熱盛盤，5 分鐘內上桌', method: null, evidence: null, note: '補寫依據：快炒菜起鍋後香氣與脆度會隨時間下降，依一般家常做法建議趁熱上桌。'}]
+  sensory_target: {color: '羊肉外層金黃帶紅棕，青椒翠綠、洋蔥透亮', taste: '孜然香突出、鹹鮮夠味，辣度可自行增減', texture: '羊肉嫩而帶咬勁，洋蔥脆、青椒爽口'}
+notes:
+  total_min: '40'
+  time_basis: '補寫依據：切配料 5 分鐘＋醃 30 分鐘＋下鍋快炒 5 分鐘，共約 40 分鐘；扣掉等待醃漬的時間，實際操作約 10 分鐘，平日可做。'
