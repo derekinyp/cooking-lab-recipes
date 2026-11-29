@@ -35,4 +35,4 @@ technique_ignore: [tech/aromatics, tech/render, tech/reheat, tech/melt_butter, t
   tech/thicken, tech/pour_sauce_thicken, tech/reduce, tech/drizzle_hot_oil, tech/combine, tech/deglaze]
 
 # 菜系名稱在篩選上的顯示（比較好懂的說法）
-cuisine_labels: {本幫菜: 上海本幫菜}
+cuisine_labels: {本幫菜: 上海本幫菜, 日本料理: 日本, 韓國料理: 韓國}
