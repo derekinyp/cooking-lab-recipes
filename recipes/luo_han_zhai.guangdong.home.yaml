@@ -1,0 +1,124 @@
+schema_version: '1.0'
+recipe:
+  id: luo_han_zhai.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/luo_han_zhai
+  name: {zh_hant: 羅漢齋, zh_hans: 罗汉斋, en: "Buddha's Delight, Cantonese Home Style"}
+  variant: 廣式家常版
+  summary: "南乳、腐竹與冬粉同燜的廣式家常齋菜，湯汁鹹香濃稠，配白飯最對味。"
+  cuisine:
+  - {id: cuisine/yue, basis: "以南乳調味，腐竹、冬粉與大白菜同燜，屬廣東與香港一帶的家常齋菜。", claim: primary, evidence: S1}
+  - {id: region/hongkong, basis: "南乳燜齋是香港家庭年初一與平日都常煮的齋菜。", claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese.home, basis: "份量與火候按台灣家庭兩口爐、炒鍋的條件調整。", claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: "食材選用台灣市場常見的大白菜、香菇、炸豆包與冬粉。", claim: secondary, evidence: S1}
+  servings: {value: 4, status: sourced}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "〈Cantonese Buddha's Delight 廣東羅漢齋〉", url: 'https://www.goldendennis.com/en/recipe-cantonese-buddhas-delight.html', level: C, type: web, accessed: 2026-11-30, note: "主來源：4 人份，所有份量、火力與時間均取自本頁；頁面列總時間 65 分，含腐竹泡發與冬粉浸泡。"}
+  - {id: S2, title: "李錦記香港〈包羅萬有（羅漢齋）〉", url: 'https://hk.lkk.com/zh-hk/recipes/stir-fry-vegetables---buddhas-delight', level: B, type: web, accessed: 2026-11-30, note: "對照用：確認廣式齋菜以冬菇、木耳、筍、豆製品與素蠔油組合，未採用其份量。"}
+  - {id: S3, title: "下廚房〈兒時的味道·廣東羅漢齋〉", url: 'https://m.xiachufang.com/recipe/106117724/', level: C, type: web, accessed: 2026-11-30, note: "對照用：確認廣東家常以三塊南乳、冬菇、腐竹與冬粉燜煮，未採用其份量。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_cabbage, concept: ing/napa_cabbage, label: 大白菜, role: 主料, qty: {value: 300, unit: g, raw_text: "300 g napa cabbage", evidence: S1, status: sourced}}
+- {id: i_shiitake, concept: ing/shiitake, label: 新鮮香菇, role: 主料, qty: {value: 150, unit: g, raw_text: "150 g fresh shiitake mushrooms", evidence: S1, status: sourced}}
+- {id: i_wood_ear, concept: ing/wood_ear, label: 新鮮黑木耳, role: 主料, qty: {value: 100, unit: g, raw_text: "100 g fresh black wood ear fungus", evidence: S1, status: sourced}}
+- {id: i_carrot, concept: ing/carrot, label: 紅蘿蔔, role: 主料, qty: {value: 1, unit: piece, raw_text: "1, about 150 g carrot", evidence: S1, status: sourced}}
+- {id: i_tofu_stick, concept: ing/dried_tofu_stick, label: 乾腐竹, role: 主料, qty: {value: 80, unit: g, raw_text: "80 g dried bean curd sticks", evidence: S1, status: sourced, note: "補寫依據：來源只寫浸泡約 30 分鐘；台灣家庭可前一晚泡軟放冰箱，當天直接切段下鍋，泡發不佔當日工時。"}}
+- {id: i_tofu_puff, concept: ing/fried_tofu_puff, label: 炸豆包, role: 主料, qty: {value: 120, unit: g, raw_text: "120 g tofu puffs", evidence: S1, status: sourced}}
+- {id: i_noodles, concept: ing/glass_noodles, label: 冬粉, role: 主料, qty: {value: 60, unit: g, raw_text: "60 g mung bean glass noodles", evidence: S1, status: sourced, note: "補寫依據：來源寫浸泡 10 分鐘；可與燜煮同時進行，泡到能彎折即可。"}}
+- {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 20, unit: g, raw_text: "20 g ginger", evidence: S1, status: sourced}}
+- {id: i_nam_yu, concept: ing/red_fermented_tofu, label: 南乳, role: 調料, qty: {value: 2, unit: piece, raw_text: "2 cubes, about 35 g red fermented bean curd", evidence: S1, status: sourced, note: "補寫依據：用叉子壓成泥，確認沒有整塊殘留。"}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "1 tbsp light soy sauce", evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "1 tsp sugar", evidence: S1, status: sourced}}
+- {id: i_water_sauce, concept: ing/water, label: 水, role: 液體, qty: {value: 100, unit: ml, raw_text: "mix in soy sauce, sugar and 100 ml water", evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 200, unit: ml, raw_text: "Pour in red curd sauce and remaining 200 ml water", evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "1 tbsp neutral cooking oil", evidence: S1, status: sourced}}
+states:
+- {id: s_prepped, label: 切好的材料, role: intermediate}
+- {id: s_sauce, label: 南乳醬汁, role: intermediate}
+- {id: s_aromatics, label: 薑香底油, role: intermediate}
+- {id: s_base, label: 炒香的香菇與木耳, role: intermediate}
+- {id: s_vegetables, label: 加入大白菜與豆製品的鍋料, role: intermediate}
+- {id: s_braised, label: 燜好的齋料, role: intermediate}
+- {id: s_final, label: 羅漢齋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 備料與切料
+  inputs: [i_cabbage, i_shiitake, i_wood_ear, i_carrot, i_tofu_stick, i_tofu_puff, i_ginger]
+  outputs: [s_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 材料, target: 大小一致，菜梗與菜葉分開放, method: 目測}]
+  note: "補寫依據：來源未寫切料時間，依一般家庭備料約 8 分；泡軟的腐竹切約 5 公分長段。"
+- id: a2
+  technique: tech/combine
+  term: 調南乳醬汁
+  inputs: [i_nam_yu, i_soy, i_sugar, i_water_sauce]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 醬汁, target: 沒有顆粒，呈均勻的紅褐色, method: 目測}]
+  note: "補寫依據：來源只寫拌勻、未給時間，依一般調醬約 2 分。"
+- id: a3
+  technique: tech/aromatics
+  term: 爆香薑片
+  inputs: [i_oil, s_prepped]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: "Heat oil in a wok over medium heat and stir-fry ginger slices about 30 seconds.", evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: "stir-fry ginger slices about 30 seconds", is_guide: true, status: sourced}
+  completion: [{observe: 薑片, target: 邊緣略透明，飄出薑香, method: 目測與嗅覺}]
+- id: a4
+  technique: tech/stir_fry
+  term: 炒香紅蘿蔔、香菇與木耳
+  inputs: [s_aromatics, s_prepped]
+  outputs: [s_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: "stir-fry about 3 minutes", is_guide: true, status: sourced}
+  completion: [{observe: 木耳與香菇, target: 木耳邊緣微捲，香菇表面油亮, method: 目測}]
+  note: "補寫依據：來源未寫火力，蔬菜快炒依常識表中大火 60 至 300 秒；時間照來源 3 分。"
+- id: a5
+  technique: tech/stir_fry
+  term: 加入大白菜、腐竹與炸豆包
+  inputs: [s_base, s_prepped]
+  outputs: [s_vegetables]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: "stir-fry about 2 minutes until cabbage softens slightly", is_guide: true, status: sourced}
+  completion: [{observe: 大白菜梗, target: 略微軟化，腐竹表面沾上醬色, method: 目測}]
+  note: "補寫依據：來源未寫火力，依常識表中大火快炒，時間照來源 2 分。"
+- id: a6
+  technique: tech/braise_red
+  term: 倒入醬汁加水，煮滾後加蓋燜
+  inputs: [s_vegetables, s_sauce, i_water]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: "Cover, lower to medium-low heat and braise about 10 minutes until vegetables are cooked and bean curd sticks are soft.", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "braise about 10 minutes", is_guide: true, status: sourced}
+  completion: [{observe: 大白菜梗與腐竹, target: 菜梗轉透明，筷子可戳穿腐竹, method: 目測與筷子測試}]
+- id: a7
+  technique: tech/combine
+  term: 拌入冬粉收汁
+  inputs: [s_braised, i_noodles]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: "toss about 3 minutes until cooked and saucy", is_guide: true, status: sourced}
+  completion: [{observe: 冬粉, target: 轉為透明，鍋底仍留少許湯汁, method: 目測}]
+  note: "補寫依據：來源未寫火力，拌煮以中火，避免湯汁收乾讓冬粉黏鍋。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 趁熱上桌，湯汁還冒煙時最好吃, method: null, evidence: null, note: "補寫依據：齋菜放涼後冬粉會把湯汁吸乾，依一般家庭做法起鍋後儘快上桌。"}]
+  sensory_target: {color: 醬色深紅帶光澤, taste: 鹹香帶南乳發酵的豆香, texture: 腐竹軟Q、冬粉滑順、菜梗仍帶脆}
+notes:
+  total_min: '29'
+  time_basis: "補寫依據：備料 480 秒＋調醬 120 秒＋爆香 30 秒＋炒 180 秒＋炒 120 秒＋燜 600 秒＋拌冬粉 180 秒＝1710 秒，約 29 分，平日可做。"

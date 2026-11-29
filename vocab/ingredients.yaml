@@ -302,3 +302,8 @@ concepts:
   - {id: ing/wheat_gluten, zh: 烤麩, alt: [燒麩, 麵筋], note: "紅燒烤麩 2026-11-30"}
   - {id: ing/dried_lily_bud, zh: 金針菜, alt: [金針, 黃花菜], note: "紅燒烤麩 2026-11-30"}
 
+  - {id: ing/dried_tofu_stick, zh: 腐竹, alt: [乾腐竹], note: "羅漢齋 2026-11-30"}
+  - {id: ing/fried_tofu_puff, zh: 炸豆包, alt: [豆包, 油豆腐], note: "羅漢齋 2026-11-30"}
+  - {id: ing/glass_noodles, zh: 冬粉, alt: [綠豆冬粉, 粉絲], note: "羅漢齋 2026-11-30；綠豆澱粉冬粉，與韓式地瓜冬粉不同"}
+  - {id: ing/red_fermented_tofu, zh: 南乳, alt: [紅腐乳], broader: ing/fermented_tofu, note: "羅漢齋 2026-11-30"}
+  - {id: ing/xuecai, zh: 雪菜, alt: [雪裡紅, 雪裡蕻], note: "雪菜百頁毛豆 2026-11-30"}
