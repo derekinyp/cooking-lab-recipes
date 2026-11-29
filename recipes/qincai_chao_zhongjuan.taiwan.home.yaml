@@ -1,0 +1,109 @@
+schema_version: '1.0'
+recipe:
+  id: qincai_chao_zhongjuan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qincai_chao_zhongjuan
+  name: {zh_hant: 芹菜炒中卷, zh_hans: 芹菜炒中卷, en: "Stir-Fried Squid with Celery, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: "中卷切片汆燙後與芹菜大火快炒，以蒜末、鹽、糖、米酒調味；想吃辣再拌入辣椒片。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "台式家常快炒，材料是市場常見的中卷與芹菜，取自台灣食譜書《一星期菜錢700元》", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "台灣家常菜，來源為台灣食譜網站收錄的食譜書內容", claim: primary, evidence: S1}
+  servings: {value: 1, status: inferred, note: "補寫依據：主料中卷100公克，依肉類主菜每人份100–120公克推算約1人份，芹菜80公克亦約1人份。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "楊桃美食網〈芹菜炒中卷〉", url: 'https://www.ytower.com.tw/recipe/B04-0279', level: C, type: web, accessed: 2026-11-29, note: "主來源：出自《一星期菜錢700元》，材料、調味料與作法完整，份量全部照此份食譜。"}
+  - {id: S2, title: "楊桃美食網〈芹菜炒透抽(1)〉", url: 'https://www.ytower.com.tw/recipe/B04-0693', level: C, type: web, accessed: 2026-11-29, note: "對照來源：出自《快樂廚房雜誌第108期》，僅用來核對作法順序，份量與調味料未採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_zhongjuan, concept: ing/squid, label: 中卷, role: 主料, qty: {value: 100, unit: g, raw_text: "中卷100公克", evidence: S1, status: sourced}}
+- {id: i_celery, concept: ing/celery, label: 芹菜, role: 輔料, qty: {value: 80, unit: g, raw_text: "芹菜80公克", evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 3, unit: g, raw_text: "蒜末3公克", evidence: S1, status: sourced}}
+- {id: i_chili, concept: ing/chili_fresh, label: 辣椒片, role: 香料, optional: true, qty: {value: 5, unit: g, raw_text: "辣椒片5公克", evidence: S1, status: sourced}, note: "來源預設與蒜末一起爆香；家常預設不辣，改為起鍋前可選。"}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "取鍋燒熱後加入1大匙油", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽少許", evidence: S1, status: inferred, note: "補寫依據：來源只寫「鹽少許」未給數字，依一般家常海鮮快炒口味補為1/4小匙。"}}
+- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "糖少許", evidence: S1, status: inferred, note: "補寫依據：來源只寫「糖少許」未給數字，依一般家常快炒提味補為1/4小匙。"}}
+- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 液體, qty: {value: 1, unit: tsp, raw_text: "米酒1小匙", evidence: S1, status: sourced}}
+states:
+- {id: s_squid_cut, label: 中卷片, role: intermediate}
+- {id: s_squid_blanched, label: 汆燙過的中卷片, role: intermediate}
+- {id: s_celery_cut, label: 芹菜段, role: intermediate}
+- {id: s_aromatics, label: 爆香蒜油, role: intermediate}
+- {id: s_celery_stirred, label: 炒過的芹菜段, role: intermediate}
+- {id: s_final, label: 芹菜炒中卷, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 中卷洗淨切片
+  inputs: [i_zhongjuan]
+  outputs: [s_squid_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 中卷片, target: "每片約一口大小、厚薄一致", method: 目測}]
+  note: "補寫依據：來源未寫洗切時間，依一般家庭備料約2分鐘估列。"
+- id: a2
+  technique: tech/blanch
+  term: 中卷汆燙後撈出
+  inputs: [s_squid_cut]
+  outputs: [s_squid_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "放入沸水中汆燙", evidence: S1}
+    duration: {min_s: 20, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 中卷片, target: "由透明轉為白色、邊緣微微捲起", method: 目測}]
+  note: "補寫依據：來源寫「汆燙一下立即撈出」未給秒數，依汆燙常識大火20–60秒補寫，燙久肉質會變硬。"
+- id: a3
+  technique: tech/cut
+  term: 芹菜去頭葉切段
+  inputs: [i_celery]
+  outputs: [s_celery_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 芹菜段, target: "長短一致，與中卷片長度相近", method: 目測}]
+  note: "補寫依據：來源未寫切段時間，依一般家庭備料約2分鐘估列。"
+- id: a4
+  technique: tech/aromatics
+  term: 中小火爆香蒜末
+  inputs: [i_oil, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 40, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 蒜末, target: "香味散出、邊緣轉金黃而沒有焦黑", method: "聞香與目測"}]
+  note: "補寫依據：來源只寫「爆香」未給火力與時間，依爆香常識小火至中火30–120秒，蒜末量少取40–90秒並用中小火避免焦苦；辣椒片改到起鍋前才下，方便分出不辣的一份。"
+- id: a5
+  technique: tech/stir_fry
+  term: 大火炒芹菜段
+  inputs: [s_aromatics, s_celery_cut]
+  outputs: [s_celery_stirred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 芹菜段, target: "顏色轉翠綠、梗仍挺立不軟塌", method: 目測}]
+  note: "補寫依據：來源寫「炒數下」未給火力與時間，依炒青菜常識中大火至大火60–300秒，取前段60–120秒保持脆度。"
+- id: a6
+  technique: tech/stir_fry
+  term: 下中卷與調味料拌炒，起鍋前拌入辣椒片
+  inputs: [s_squid_blanched, s_celery_stirred, i_salt, i_sugar, i_rice_wine, i_chili]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 45, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: "湯汁略收、材料拌炒均勻", method: 目測}
+  - {observe: 中卷, target: "咬下彈牙不硬、中心仍濕潤", method: 試吃}
+  note: "補寫依據：來源寫「均勻拌炒至入味」未給火力與時間，依快炒常識大火45–90秒；辣椒片最後才下，先盛出不吃辣的一份再拌辣椒，辣度可自行控制。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: "趁熱上桌，起鍋後盡快食用，不要放涼", method: null, evidence: null, note: "補寫依據：海鮮快炒涼了口感變硬，依一般家庭做法以起鍋後立即上桌為準。"}
+  optional_branch: {at: 起鍋前, action: "想吃辣再拌入辣椒片 5 公克。"}
+  sensory_target: {color: "中卷潔白透亮、芹菜翠綠", taste: "鹹鮮帶米酒香與一點甜味", texture: "中卷彈牙、芹菜脆口"}
+notes:
+  total_min: '10'
+  time_basis: "補寫依據：中卷洗切約2分鐘、汆燙1分鐘、芹菜切段約2分鐘、爆香90秒、炒芹菜2分鐘、拌炒90秒，合計約10分鐘，屬平日可做的30分鐘內家常菜。"
