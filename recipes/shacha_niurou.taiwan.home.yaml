@@ -1,0 +1,76 @@
+schema_version: '1.0'
+recipe:
+  id: shacha_niurou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shacha_niurou
+  name: {zh_hant: 沙茶牛肉, zh_hans: 沙茶牛肉, en: "Sa Cha Beef, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 沙茶醬先醃牛肉，再和洋蔥、蔥段、蒜末大火快炒，醬香濃郁、肉片滑嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以沙茶醬、洋蔥與快炒組成的台灣家庭常備菜, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese, basis: 沙茶醬是台灣家常熱炒常見的調味, claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: 這道菜見於台灣家常食譜, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: "補寫依據：牛肉片 300 公克，依肉類主菜每人 100–120 公克估算，約 3 人份。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 楊桃美食網〈沙茶牛肉〉, url: 'https://www.ytower.com.tw/recipe/A01-145', level: C, type: web, accessed: 2026-11-29, note: 主來源，出自《微波爐電磁爐輕鬆料理》；本篇只採用電磁爐／爐火快炒作法與全部份量，不用微波作法。}
+  - {id: S2, title: CharWok〈沙茶牛肉〉, url: 'https://charwok.com/zh/sha-cha-beef/', level: C, type: web, accessed: 2026-11-29, note: 對照來源：逆紋切薄片、沙茶醬與粉漿醃漬、大火快炒的做法可對照；份量與時間全部只取主來源楊桃，不與本頁混拼。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_beef, concept: ing/beef, label: 牛肉片, role: 主料, qty: {value: 300, unit: g, raw_text: 牛肉片300g, evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: 洋蔥1/2個, evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥, role: 香料, qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 7, unit: g, raw_text: 蒜碎7g, evidence: S1, status: sourced}}
+- {id: i_cooking_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 30, unit: ml, raw_text: 沙拉油30㏄, evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 45, unit: ml, raw_text: 水45㏄, evidence: S1, status: sourced}}
+- {id: i_shacha, concept: ing/shacha_sauce, label: 沙茶醬, role: 調料, qty: {value: 30, unit: g, raw_text: 沙茶醬30g, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 30, unit: ml, raw_text: 醬油30㏄, evidence: S1, status: sourced}}
+- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 15, unit: ml, raw_text: 米酒15㏄, evidence: S1, status: sourced}}
+- {id: i_marinade_oil, concept: ing/cooking_oil, label: 食用油（醃料用）, role: 油脂, qty: {value: 15, unit: ml, raw_text: 沙拉油15㏄, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/sugar, label: 糖, role: 調料, qty: {value: 10, unit: g, raw_text: 糖10g, evidence: S1, status: sourced}}
+- {id: i_cornstarch, concept: ing/potato_starch, label: 太白粉, role: 芡粉, qty: {value: 15, unit: g, raw_text: 太白粉15g, evidence: S1, status: sourced}}
+states:
+- {id: s_marinated_beef, label: 醃好的牛肉片, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥、蔥段與蒜末, role: intermediate}
+- {id: s_final, label: 沙茶牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛肉片用紙巾擦乾，不要沖洗；先把太白粉與水調開，再加入沙茶醬、醬油、米酒、食用油、糖拌成醃料，放入牛肉抓拌，放冰箱醃 20 分鐘。
+  inputs: [i_beef, i_water, i_shacha, i_soy, i_rice_wine, i_marinade_oil, i_sugar, i_cornstarch]
+  outputs: [s_marinated_beef]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 醃20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 牛肉片與醃料, target: "醃料均勻裹附，牛肉表面濕潤但不滴水", method: 目測}]
+  note: "補寫依據：牛肉先擦乾不沖洗；太白粉與水先調開再拌，較不易結塊；放冰箱醃 20 分鐘，洋蔥、蔥、蒜趁空檔切好。"
+- id: a2
+  technique: tech/stir_fry
+  term: 平底鍋燒熱，加入食用油，放入洋蔥絲、蔥段、蒜末，以強火拌炒 2 分鐘。
+  inputs: [i_onion, i_scallion, i_garlic, i_cooking_oil]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 強火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 拌炒2分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 洋蔥、蔥段與蒜末, target: "洋蔥邊緣略透明、香氣出來，沒有焦黑", method: 目測與嗅覺}]
+  note: "補寫依據：來源寫強火拌炒 2 分鐘；洋蔥量不多，以邊緣微透、香氣出來且不焦黑為完成。"
+- id: a3
+  technique: tech/stir_fry
+  term: 放入醃好的牛肉，與鍋中的洋蔥、蔥段、蒜末一起以強火拌炒 5 分鐘，炒到牛肉全熟、醬汁收乾附著。
+  inputs: [s_aromatics, s_marinated_beef]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 強火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 拌炒5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 牛肉片與醬汁, target: "牛肉全部變色、沒有粉紅，筷子戳得穿，醬汁收乾附在肉片上", method: 目測與試吃}]
+  note: "補寫依據：來源寫強火拌炒 5 分鐘；牛肉為薄片，依 USDA 建議整塊牛肉中心達 63°C，家中以全熟、無粉紅、汁液清澈與筷子戳得穿判斷。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: "趁熱上桌，起鍋後 10 分鐘內食用", method: null, evidence: null, note: "補寫依據：熱炒菜放涼後醬汁與油脂會凝結，建議趁熱吃完。"}
+  sensory_target: {color: "醬色油亮、洋蔥呈半透明", taste: "沙茶香濃、鹹鮮甘甜", texture: "牛肉滑嫩、洋蔥柔軟帶脆"}
+notes:
+  total_min: '30'
+  time_basis: "補寫依據：備料 3 分鐘，牛肉醃 20 分鐘、炒香 2 分鐘、炒 5 分鐘，合計 30 分鐘，平日可做。"
