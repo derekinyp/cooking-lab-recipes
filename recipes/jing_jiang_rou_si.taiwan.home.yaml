@@ -1,0 +1,147 @@
+schema_version: '1.0'
+recipe:
+  id: jing_jiang_rou_si.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jing_jiang_rou_si
+  name: {zh_hant: 京醬肉絲, zh_hans: 京酱肉丝, en: "Peking Shredded Pork with Sweet Bean Sauce, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 豬里肌切細絲上漿後大火快炒，再裹上甜麵醬、紹興酒與糖煮成的濃醬，鹹甜醬香，配蔥白、小黃瓜與豆腐皮一起上桌。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以台灣家庭買得到的豬里肌、甜麵醬與豆腐皮，用家用炒鍋快炒完成, claim: primary, evidence: S1}
+  - {id: cuisine/jing, basis: 北京菜以甜麵醬快炒肉絲的經典做法, claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: 在台灣家庭廚房以本地材料實作, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, raw_text: 食材（4 人份）, evidence: S1}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: CharWok〈京醬肉絲〉
+    url: 'https://charwok.com/zh/peking-shredded-pork/'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 主來源，材料、份量與步驟完整，本篇數字全部取自這份。原文註明紹興酒可用米酒代替。
+  - id: S2
+    title: Cookpad〈京醬肉絲〉by 玉屋廚坊
+    url: 'https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15293744'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：里肌肉絲上漿、甜麵醬加糖與水調開再與肉絲拌炒的做法可對照；份量與時間全部只取主來源，不與本頁混拼。
+  extracted_by: [doubao]
+ingredients:
+- {id: i_pork, concept: ing/pork_tenderloin, label: 豬里肌, role: 主料, qty: {value: 400, unit: g, raw_text: 豬小里肌肉（pork tenderloin，即里脊肉／豬菲力）400 公克（約 14 盎司）, evidence: S1, status: sourced}}
+- {id: i_soy_light, concept: ing/soy_sauce, label: 淡色醬油, role: 調料, qty: {value: 2, unit: tsp, raw_text: 淡色醬油 2 茶匙, evidence: S1, status: sourced}}
+- {id: i_shaoxing, concept: ing/shaoxing_wine, label: 紹興酒, role: 調料, qty: {value: 2, unit: tsp, raw_text: 紹興酒 2 茶匙, evidence: S1, status: sourced, note: '補寫依據：主來源寫紹興酒，並註明米酒可代。'}}
+- {id: i_starch, concept: ing/potato_starch, label: 太白粉, role: 芡粉, qty: {value: 1, unit: tsp, raw_text: 玉米粉（或太白粉） 1 茶匙, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 鹽 1/4 茶匙, evidence: S1, status: sourced}}
+- {id: i_white_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {raw_text: 白胡椒粉 1 小撮, evidence: S1, status: sourced}}
+- {id: i_water_marinade, concept: ing/water, label: 水, role: 液體, qty: {value: 2, unit: tbsp, raw_text: 清水（或無鹽高湯） 2 大匙, evidence: S1, status: sourced}}
+- {id: i_oil_marinade, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: 中性植物油 1 茶匙, evidence: S1, status: sourced}}
+- {id: i_sweet_bean_sauce, concept: ing/sweet_bean_paste, label: 甜麵醬, role: 調料, qty: {value: 3, unit: tbsp, raw_text: 甜麵醬 3 大匙, evidence: S1, status: sourced}}
+- {id: i_shaoxing_sauce, concept: ing/shaoxing_wine, label: 紹興酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 紹興酒（調醬用） 1 大匙, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/sugar, label: 糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 糖 1 大匙, evidence: S1, status: sourced}}
+- {id: i_water_sauce, concept: ing/water, label: 水, role: 液體, qty: {value: 2, unit: tbsp, raw_text: 清水（調醬用） 2 大匙, evidence: S1, status: sourced}}
+- {id: i_oil_fry, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 3, unit: tbsp, raw_text: 中性植物油（炒用） 3 大匙, evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥白, role: 輔料, qty: {value: 3, unit: stalk, raw_text: 蔥白 3 根, evidence: S1, status: sourced}}
+- {id: i_cucumber, concept: ing/cucumber, label: 小黃瓜, role: 輔料, qty: {value: 1, unit: piece, raw_text: 小黃瓜 1 根, evidence: S1, status: sourced}}
+- {id: i_tofu_skin, concept: ing/tofu_skin, label: 豆腐皮, role: 輔料, optional: true, qty: {raw_text: 豆腐皮（千張）適量, evidence: S1, status: sourced}, note: 來源寫適量，沒有豆腐皮也可以改配白飯。}
+states:
+- {id: s_pork_cut, label: 切好的肉絲, role: intermediate}
+- {id: s_pork_marinated, label: 醃好的肉絲, role: intermediate}
+- {id: s_sauce_mixed, label: 調好的醬汁, role: intermediate}
+- {id: s_veg_prepped, label: 蔥絲與小黃瓜絲, role: intermediate}
+- {id: s_tofu_blanched, label: 汆燙好的豆腐皮, role: intermediate}
+- {id: s_pork_seared, label: 炒白的肉絲, role: intermediate}
+- {id: s_sauce_thickened, label: 濃稠醬汁, role: intermediate}
+- {id: s_pork_coated, label: 裹好醬的肉絲, role: intermediate}
+- {id: s_final, label: 京醬肉絲, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬里肌表面用紙巾擦乾，先冷凍至半凍硬，再逆紋切成筷子前端粗細的細絲
+  inputs: [i_pork]
+  outputs: [s_pork_cut]
+  tool: tool/knife
+  completion: [{observe: 肉絲, target: 長短粗細一致、約筷子前端粗細, method: 目測}]
+  note: 補寫依據：主來源寫可先丟冷凍庫大約 1 小時到半冷凍，逆紋切成筷子尖端粗細。
+- id: a2
+  technique: tech/marinate
+  term: 肉絲加淡色醬油、紹興酒、太白粉、鹽、白胡椒粉與水抓拌到黏手，再加食用油拌勻，醃 10 分鐘
+  inputs: [s_pork_cut, i_soy_light, i_shaoxing, i_starch, i_salt, i_white_pepper, i_water_marinade, i_oil_marinade]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 放著醃 10 分鐘左右即可, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 醃好的肉絲, target: 水分被吸收、抓起來黏手、每條均勻裹上醃料, method: 目測與手觸}]
+- id: a3
+  technique: tech/combine
+  term: 甜麵醬、紹興酒、糖與水拌成滑順醬汁
+  inputs: [i_sweet_bean_sauce, i_shaoxing_sauce, i_sugar, i_water_sauce]
+  outputs: [s_sauce_mixed]
+  tool: tool/bowl
+  completion: [{observe: 醬汁, target: 沒有醬塊、糖融化、質地均勻滑順, method: 目測}]
+- id: a4
+  technique: tech/cut
+  term: 蔥白切細絲；小黃瓜削皮去籽後切細絲
+  inputs: [i_scallion, i_cucumber]
+  outputs: [s_veg_prepped]
+  tool: tool/knife
+  completion: [{observe: 蔥絲與小黃瓜絲, target: 粗細一致、長度相近, method: 目測}]
+- id: a5
+  technique: tech/blanch
+  term: 豆腐皮切成方塊，放入滾水汆燙後瀝乾
+  inputs: [i_tofu_skin]
+  outputs: [s_tofu_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾水氽燙 2 分鐘後撈起瀝乾攤開, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 滾水氽燙 2 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 汆燙後的豆腐皮, target: 變軟、豆味變淡、表面不黏手, method: 目測與試吃}]
+  note: 補寫依據：主來源寫滾水氽燙 2 分鐘；沒有豆腐皮可省略此步，改配白飯。
+- id: a6
+  technique: tech/stir_fry
+  term: 炒鍋燒熱後下食用油，放入醃好的肉絲快速撥散，肉色轉白立刻起鍋
+  inputs: [s_pork_marinated, i_oil_fry]
+  outputs: [s_pork_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 鍋燒到手放在上方感覺明顯熱氣，才下 3 大匙油, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 肉絲, target: 由粉紅轉白、條條分明不結團、表面不見生肉色, method: 目測}]
+  note: 補寫依據：來源只寫肉色從粉紅轉白、表面還帶一點光澤就馬上盛出、未給秒數，依炒法中大火 60–300 秒取 1–3 分鐘。
+- id: a7
+  technique: tech/stir_fry
+  term: 原鍋轉小火，倒入調好的醬汁煮到開始濃稠
+  inputs: [s_sauce_mixed]
+  outputs: [s_sauce_thickened]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 醬汁, target: 起泡變稠、刮過鍋底會留下痕跡, method: 目測}]
+  note: 補寫依據：來源只寫醬先煸到冒泡變稠、未給時間，依一般家庭小火收醬經驗約 1–3 分鐘。
+- id: a8
+  technique: tech/stir_fry
+  term: 肉絲回鍋快速翻拌，讓每條肉絲均勻裹上醬汁
+  inputs: [s_pork_seared, s_sauce_thickened]
+  outputs: [s_pork_coated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 回鍋裹醬均勻即起, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 肉絲與醬汁, target: 顏色均勻、醬汁緊附肉絲、鍋底不留流動醬汁, method: 目測}]
+  note: 補寫依據：來源只寫回鍋裹醬均勻即起、未給秒數，依炒法 60–300 秒取 1–2 分鐘。
+- id: a9
+  technique: tech/combine
+  term: 肉絲盛盤，豆腐皮、蔥絲與小黃瓜絲排在一旁，以豆腐皮包肉絲與蔬菜一起入口
+  inputs: [s_pork_coated, s_veg_prepped, s_tofu_blanched]
+  outputs: [s_final]
+  completion: [{observe: 整盤, target: 肉絲置中、配料分列、豆腐皮完整不破, method: 目測}]
+  note: 補寫依據：主來源也寫簡單版本可把肉絲鋪在蔥絲上；沒有豆腐皮就這樣吃或配白飯。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 趁熱上桌、包好就吃，放超過 20 分鐘醬汁會出水走味, method: null, evidence: null, note: "補寫依據：依一般家庭上菜經驗，熱食醬汁類以 20 分鐘內為宜"}]
+  sensory_target: {color: 醬色深褐油亮, taste: 鹹甜帶醬香、不死鹹, texture: 肉絲滑嫩、豆腐皮柔軟、小黃瓜爽脆}
+notes:
+  total_min: '20'
+  time_basis: 補寫依據：主來源寫從備料到上桌約 20 分鐘就能完成，屬平日 30 分鐘內可做。
