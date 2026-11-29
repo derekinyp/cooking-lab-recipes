@@ -1,0 +1,94 @@
+schema_version: '1.0'
+recipe:
+  id: shou_xi_shao.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shou_xi_shao
+  name: {zh_hant: 壽喜燒, zh_hans: 寿喜烧, en: "Sukiyaki (Kansai Style), Japanese Home Style"}
+  variant: 關西式家常版
+  summary: 牛肉片先在平底鍋裡煎香，加二砂糖、米酒與醬油煮成甜鹹醬汁，再下大白菜、洋蔥、菇類、板豆腐與蒟蒻麵煮軟，配白飯上桌。生蛋液可省。
+  cuisine:
+  - {id: cuisine/japanese, basis: 台灣主婦聯盟生活消費合作社〈關西式壽喜燒〉，是在家用平底鍋完成的日式關西風壽喜燒, claim: primary, evidence: S1}
+  - {id: region/japan, basis: 壽喜燒是日本家常鍋物；本篇依台灣中文食譜的份量與關西式作法，用平底鍋完成, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：來源沒標份數；牛肉火鍋片 300 公克，依肉類主菜每人約 100 公克估算 3 人份。}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 台灣主婦聯盟生活消費合作社〈關西式壽喜燒〉, url: 'https://www.hucc-coop.tw/recipe/soup/22243', level: B, type: web, accessed: 2026-11-29, note: 主來源，材料與步驟齊全，醬汁比例糖：料理酒：醬油＝1：1：2，烹調時間 20 分鐘；本篇份量與步驟全部取自此頁。}
+  - {id: S2, title: 北投之家〈牛肉壽喜燒做法〉, url: 'https://meat.beitouhome.com/meat-recipes/beef/beef-sukiyaki/', level: C, type: web, accessed: 2026-11-29, note: 對照來源：牛肉片、洋蔥、白菜、菇類、豆腐與蒟蒻搭配甜鹹醬汁的做法可對照；份量與時間全部只取主來源，不與本頁混拼。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_beef, concept: ing/beef, label: 牛肉火鍋片, role: 主料, qty: {value: 300, unit: g, raw_text: 優質牛肉火鍋片- - - 300g 1包, evidence: S1, status: sourced}}
+- {id: i_cabbage, concept: ing/napa_cabbage, label: 大白菜, role: 輔料, qty: {value: 1, unit: piece, raw_text: 大白菜- - - - - - - - -1顆, evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 1, unit: piece, raw_text: 洋蔥 - - - - - - - - - -1顆, evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥, role: 輔料, qty: {value: 1, unit: pack, raw_text: 蔥 - - - - - - - - - - - 1包, evidence: S1, status: sourced}}
+- {id: i_mushroom, concept: ing/shiitake, label: 香菇, role: 輔料, qty: {value: 1, unit: pack, raw_text: 香菇 - - - - - - - - - -1包, evidence: S1, status: sourced}}
+- {id: i_enoki, concept: ing/enoki, label: 金針菇, role: 輔料, qty: {value: 1, unit: pack, raw_text: 金針菇- - - - - - - - -1包, evidence: S1, status: sourced}}
+- {id: i_tofu, concept: ing/firm_tofu, label: 板豆腐, role: 輔料, qty: {value: 1, unit: box, raw_text: 板豆腐- - - - - - - - -1盒, evidence: S1, status: sourced}}
+- {id: i_konjac, concept: ing/konjac_noodle, label: 蒟蒻麵, role: 輔料, qty: {value: 1, unit: box, raw_text: 蒟蒻麵- - - - - - - - -1盒, evidence: S1, status: sourced}}
+- {id: i_egg, concept: ing/egg, label: 生食級雞蛋, role: 輔料, optional: true, qty: {raw_text: 生食級雞蛋 - - - - - -適量（※吃肉時沾著食用，可依照個人吃法準備這項食材）, evidence: S1, status: sourced}, note: 來源寫適量、可依個人吃法準備，預設可省略；想沾蛋再準備可生食的雞蛋。}
+- {id: i_sugar, concept: ing/nisato_sugar, label: 二砂糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 加入一大匙砂糖，與肉片煎至冒泡, evidence: S1, status: sourced, note: 材料表寫台灣二砂糖，步驟寫一大匙砂糖；沒有二砂糖時一般砂糖也可。}}
+- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced, note: 來源用豆麥醬油，一般醬油也可。}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 取一鍋加油適量, evidence: S1, status: inferred, note: 補寫依據：來源寫加油適量，沒給數字；依煎 300 公克牛肉片先放 1 大匙。}}
+states:
+- {id: s_beef, label: 煎香並加了糖的牛肉, role: intermediate}
+- {id: s_sauce, label: 收濃的壽喜燒醬汁, role: intermediate}
+- {id: s_veg, label: 大白菜與洋蔥煮軟的鍋底, role: intermediate}
+- {id: s_final, label: 壽喜燒, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 牛肉片擦乾後下鍋煎到變色，再加二砂糖煎到冒泡
+  inputs: [i_beef, i_oil, i_sugar]
+  outputs: [s_beef]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 牛肉片, target: 由紅轉褐、邊緣微微捲起，糖與肉汁冒泡, method: 目測}
+  note: 補寫依據：來源寫放入牛肉片煎炒，待肉片變色，加入一大匙砂糖，與肉片煎至冒泡，沒寫火力與時間；依煎的常識表用中火約 2 到 3 分鐘。牛肉片下鍋前用廚房紙巾擦乾，不要沖洗。
+- id: a2
+  technique: tech/reduce
+  term: 加米酒與醬油，煮到醬汁濃稠焦糖化
+  inputs: [s_beef, i_wine, i_soy]
+  outputs: [s_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中醬汁, target: 冒泡變濃、顏色轉深並帶焦糖香, method: 目測}
+  note: 補寫依據：來源寫需煮至濃稠焦糖化，沒寫火力與時間；依醬汁收濃抓中火 2 到 3 分鐘。糖分高，火不要太大，以免鍋底燒焦。
+- id: a3
+  technique: tech/simmer
+  term: 大白菜與洋蔥下鍋，煮到出水變軟
+  inputs: [s_sauce, i_cabbage, i_onion]
+  outputs: [s_veg]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 大白菜梗與洋蔥, target: 梗部由白轉半透明、鍋底明顯出水, method: 目測}
+  note: 補寫依據：來源寫待鍋底出水後才續下其他食材，沒寫火力與時間；依蔬菜出水煮軟抓中火 3 到 5 分鐘。
+- id: a4
+  technique: tech/simmer
+  term: 續下香菇、蔥、金針菇、板豆腐與蒟蒻麵，慢慢煮到熟軟
+  inputs: [s_veg, i_mushroom, i_scallion, i_enoki, i_tofu, i_konjac]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 較難熟的食材讓它慢慢煮, evidence: S1}
+    duration: {min_s: 300, max_s: 540, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 香菇與蒟蒻麵, target: 香菇傘面軟、筷子戳得穿，蒟蒻麵熱透不結塊, method: 筷子戳或試吃}
+  - {observe: 豆腐, target: 中心熱透、輕壓有彈性, method: 試吃}
+  note: 補寫依據：來源寫較難熟的食材讓它慢慢煮，沒寫時間；依鍋物煮軟抓中小火 5 到 9 分鐘。來源也寫邊吃邊可再依糖、米酒、醬油 1：1：2 的比例補醬汁。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 醬汁微滾時上桌，當餐吃完；隔餐再加熱一次, method: null, evidence: null, note: 補寫依據：來源寫食材都放入後就可以從肉開始吃；生蛋液另外打散沾著吃，可省略。}
+  sensory_target: {color: 醬色深褐帶光澤, taste: 甜鹹平衡、醬香與牛肉香明顯, texture: 牛肉軟嫩、蔬菜吸汁但仍保有口感}
+notes:
+  total_min: '30'
+  time_basis: 補寫依據：備料約 10 分鐘，加上來源標示的烹調時間 20 分鐘，合計約 30 分鐘。

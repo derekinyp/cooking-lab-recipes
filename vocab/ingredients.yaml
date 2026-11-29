@@ -258,3 +258,6 @@ concepts:
   - {id: ing/usukuchi_soy, zh: 薄口醬油, alt: [淡口醬油, 清淡醬油], broader: ing/soy_sauce, note: "關東煮 2026-11-29；日式薄口醬油，顏色較淡、鹹味較重"}
   - {id: ing/karashi_mustard, zh: 黃芥末, alt: [日式黃芥末, 和芥末, からし], note: "關東煮 2026-11-29；日式黃芥末，與青芥末不同"}
 
+  - {id: ing/konjac_noodle, zh: 蒟蒻麵, alt: [蒟蒻絲], broader: ing/konnyaku, note: "壽喜燒 2026-11-29"}
+  - {id: ing/nisato_sugar, zh: 二砂糖, alt: [台灣二砂糖], note: "壽喜燒 2026-11-29；台灣二砂糖，顏色比白砂糖深、比黑糖淺"}
+
