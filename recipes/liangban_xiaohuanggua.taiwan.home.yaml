@@ -1,0 +1,83 @@
+schema_version: '1.0'
+recipe:
+  id: liangban_xiaohuanggua.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/liangban_xiaohuanggua
+  name: {zh_hant: 涼拌小黃瓜, zh_hans: 凉拌小黄瓜, en: "Cold-Tossed Cucumber, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 小黃瓜拍裂切段，用鹽搓揉殺出水後擠乾，拌入蒜片和醬油、烏醋、砂糖、香油調成的醬汁，冷藏入味後清爽開胃。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "台灣家庭與小麵攤常見的涼拌小菜，醬油、烏醋、糖、蒜頭調味", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "兩份來源都是台灣網站的家常作法，S2 並說明這是台灣眷村風味的拍黃瓜", claim: primary, evidence: S2}
+  servings: {value: 3, status: sourced, note: "兩份來源都以 3 根（條）小黃瓜、3 人份為準，份量沿用 S1。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "愛料理〈涼拌小黃瓜〉（堯媽咪小廚房，2021）", url: 'https://icook.tw/recipes/375423', level: C, type: web, accessed: 2026-11-29, note: "主來源：小黃瓜 3 根、蒜頭 3 瓣；用刀面拍開切 3 公分段，加一大匙鹽巴搓揉靜置約 15 分鐘出水、擠乾；醬油、香油、烏醋、糖比例 1:1:1:1，拌好冷藏入味。"}
+  - {id: S2, title: "食貨誌〈涼拌小黃瓜〉（ohmylife，2022）", url: 'https://foodieat.tw/%e6%b6%bc%e6%8b%8c%e5%b0%8f%e9%bb%83%e7%93%9c/', level: C, type: web, accessed: 2026-11-29, note: "對照來源：台灣眷村風味拍黃瓜，3 人份；醃汁醬油 1 大匙、醋 1 大匙、糖 1 大匙、香油少許；辣椒可省略。S2 的糖脫水與冷藏一晚做法不採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_cucumber, concept: ing/cucumber, label: 小黃瓜, role: 主料, qty: {value: 3, unit: piece, raw_text: "小黃瓜 3根", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "加一大匙鹽巴", evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 3, unit: clove, raw_text: "蒜頭 3瓣", evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油：1大匙", evidence: S2, status: sourced}}
+- {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醋：1大匙", evidence: S2, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "糖：1大匙", evidence: S2, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "芝麻香油：少許", evidence: S2, status: inferred, note: "補寫依據：S2 寫少許、S1 寫比例 1:1:1:1 可依口味調整，沒有給確切量；取 1 小匙，3 人份拌起來有香氣又不膩。"}}
+states:
+- {id: s_cut, label: 拍裂切段的小黃瓜, role: intermediate}
+- {id: s_salted, label: 鹽搓出水並擠乾的小黃瓜, role: intermediate}
+- {id: s_garlic, label: 蒜片, role: intermediate}
+- {id: s_sauce, label: 涼拌醬汁, role: intermediate}
+- {id: s_final, label: 涼拌小黃瓜, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: "小黃瓜洗淨，用冷開水沖過、擦乾，用刀面拍裂，切成約 3 公分的段"
+  inputs: [i_cucumber]
+  outputs: [s_cut]
+  tool: tool/knife
+  completion: [{observe: 小黃瓜段, target: "表面裂開不規則，每段約 3 公分", method: 目測}]
+  note: "來源 S1：洗乾淨用冷開水沖過、紙巾擦乾，用刀面用力拍開，切約 3 公分段，太大塊的再用刀切開；拍出不規則裂面比較容易吸附醬汁。"
+- id: a2
+  technique: tech/marinate
+  term: "小黃瓜段加鹽搓揉，靜置約 15 分鐘出水後，擠乾水分"
+  inputs: [s_cut, i_salt]
+  outputs: [s_salted]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: "靜置約15分鐘", is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 小黃瓜段, target: "出了不少水，用手擠到不再滴水", method: 目測}]
+  note: "來源 S1 用乾淨塑膠袋裝瓜加鹽搖勻，靜置約 15 分鐘後從袋底剪口讓水流出再擠乾；家裡用調理碗也可以，最後把水倒掉、用手擠乾。"
+- id: a3
+  technique: tech/cut
+  term: "蒜頭去膜切片"
+  inputs: [i_garlic]
+  outputs: [s_garlic]
+  tool: tool/knife
+  completion: [{observe: 蒜片, target: "薄厚均勻", method: 目測}]
+  note: "來源 S1 第 1 步：蒜頭去膜切片。"
+- id: a4
+  technique: tech/combine
+  term: "醬油、烏醋、砂糖、香油與蒜片拌成醬汁"
+  inputs: [i_soy, i_vinegar, i_sugar, i_sesame_oil, s_garlic]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion: [{observe: 醬汁, target: "糖拌到看不見顆粒", method: 目測}]
+  note: "來源 S1：醬油、香油、烏醋、糖比例大致 1:1:1:1，可依口味調整；S2 的量為醬油、醋、糖各 1 大匙。"
+- id: a5
+  technique: tech/combine
+  term: "擠乾的小黃瓜倒入醬汁拌勻，放進保鮮盒冷藏入味"
+  inputs: [s_salted, s_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: "冷藏入味（S2 寫最少四小時；這裡取 30 分鐘快速版）", is_guide: true, status: inferred}
+  completion: [{observe: 小黃瓜, target: "表面均勻沾上醬汁，嘗一塊酸甜鹹適中", method: 試吃}]
+  note: "來源 S1：倒入黃瓜拌勻，放入乾淨的保鮮盒，冷藏入味後即可食用。補寫依據：S1 沒寫時間、S2 寫最少四小時；想快點吃，冷藏 30 分鐘就有味道，放越久越入味。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: "冰涼上桌，當餐或隔餐吃完", method: null, evidence: null, note: "補寫依據：來源只寫冷藏入味後食用，沒有時限；涼拌小黃瓜放久會出水變軟，取當餐或隔餐吃完。"}]
+  sensory_target: {color: "瓜皮翠綠、醬汁深褐帶蒜片", taste: "酸甜帶鹹、蒜香與香油味明顯", texture: "清脆多汁"}
+notes:
+  total_min: '55'
+  time_basis: "補寫依據：備料約 10 分鐘 + 鹽殺水 15 分鐘 + 冷藏入味 30 分鐘，合計約 55 分鐘；實際動手只有前面約 25 分鐘。"
