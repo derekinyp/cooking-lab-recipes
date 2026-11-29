@@ -269,3 +269,8 @@ concepts:
   - {id: ing/kombu, zh: 昆布, alt: [高湯昆布], note: "韓式大醬湯 2026-11-29"}
   - {id: ing/dried_anchovy, zh: 小魚乾, alt: [煮高湯的小魚乾, 小魚干], note: "韓式大醬湯 2026-11-29"}
 
+  - {id: ing/lettuce, zh: 生菜, alt: [葉用生菜, 蘿美生菜], note: "韓式烤五花肉 2026-11-29"}
+  - {id: ing/kimchi, zh: 韓式泡菜, alt: [泡菜, 酸泡菜], note: "韓式烤五花肉 2026-11-29；韓式發酵白菜泡菜，和台式泡菜不同"}
+  - {id: ing/ssamjang, zh: 韓式包飯醬, alt: [包飯醬, 쌈장], note: "韓式烤五花肉 2026-11-29；大醬與辣椒醬混合的沾醬，預設可省"}
+  - {id: ing/perilla_leaf, zh: 芝麻葉, alt: [韓式紫蘇葉, 蘇子葉, 깻잎], note: "韓式烤五花肉 2026-11-29；包肉用的韓式芝麻葉，可省"}
+

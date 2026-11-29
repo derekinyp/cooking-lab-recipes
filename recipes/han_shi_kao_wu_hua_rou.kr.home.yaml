@@ -1,0 +1,67 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_kao_wu_hua_rou.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_kao_wu_hua_rou
+  name: {zh_hant: 韓式烤五花肉, zh_hans: 韩式烤五花肉, en: "Samgyeopsal (Pan-Grilled Pork Belly), Korean Home Style"}
+  variant: 韓式家常版
+  summary: 去皮五花肉切厚片，用不加油的平底鍋中火煎到兩面金黃，配生菜、芝麻油加鹽，包著吃。包飯醬、泡菜和芝麻葉都可省，預設不辣。
+  cuisine:
+  - {id: cuisine/korean, basis: 韓式烤五花肉（samgyeopsal）是韓國常見的原味煎五花，本篇依食譜頁的份量、用平底鍋完成, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 這是韓國家常吃法；佐證可見台灣中文頁的平底鍋煎法與生菜包肉, claim: primary, evidence: S2}
+  servings: {value: 4, status: sourced, note: 來源寫 800 公克、約每人 200 公克，按 4 人份準備。}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 'KoreaKorea〈Samgyeopsal Recipe: the 8 Steps to Grill Pork Belly at Home〉', url: 'https://koreankorea.com/samgyeopsal-recipe-home/', level: C, type: web, accessed: 2026-11-29, note: 主來源，材料與步驟齊全，五花肉 800 公克、4 人份、切 5 至 7 公釐、中火每面 2 至 3 分鐘、芝麻油 4 大匙與鹽 1 小匙都取自此頁。公開頁只用平底鍋，不寫烤箱或氣炸鍋。}
+  - {id: S2, title: 究好豬〈韓式煎豬五花〉, url: 'https://www.choho.com.tw/recipe-detail/117/', level: C, type: web, accessed: 2026-11-29, note: 對照來源：台灣中文頁，可核對平底鍋煎五花、剪成適口、搭配生菜與蒜頭的吃法；本頁有醃製，份量與是否醃製全部只取主來源，不與本頁混拼。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_pork, concept: ing/pork_belly, label: 去皮五花肉, role: 主料, qty: {value: 800, unit: g, raw_text: 800 g (about 200 g per person), evidence: S1, status: sourced, note: 來源寫新鮮、未醃漬、去皮五花肉，切 5 至 7 公釐厚。}}
+- {id: i_lettuce, concept: ing/lettuce, label: 生菜, role: 輔料, qty: {value: 2, unit: piece, raw_text: 2 heads, leaves separated, evidence: S1, status: sourced}}
+- {id: i_perilla, concept: ing/perilla_leaf, label: 芝麻葉, role: 輔料, optional: true, qty: {value: 20, unit: piece, raw_text: Perilla leaves (kkaennip) — optional 20-30 leaves, evidence: S1, status: sourced, note: 來源寫 20 至 30 片，購物清單取下限 20 片，可省略。}}
+- {id: i_kimchi, concept: ing/kimchi, label: 韓式泡菜, role: 輔料, optional: true, qty: {value: 200, unit: g, raw_text: about 200 g if available — optional, evidence: S1, status: sourced, note: 來源寫可省；用出油在鍋邊煎。}}
+- {id: i_ssamjang, concept: ing/ssamjang, label: 韓式包飯醬, role: 調料, optional: true, qty: {value: 100, unit: g, raw_text: about 100 g, evidence: S1, status: sourced, note: 來源寫約 100 公克。包飯醬本身偏辣，預設可省略；沒有現成的，可用大醬與韓式辣椒醬約 2：1，再加芝麻油和蒜末拌。}}
+- {id: i_sesame, concept: ing/sesame_oil, label: 芝麻油, role: 油脂, qty: {value: 4, unit: tbsp, raw_text: 4 tbsp toasted sesame oil, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: 1 tsp fine salt, evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 2, unit: piece, raw_text: 2 heads (1 whole for grilling, 2-3 cloves minced for paste), evidence: S1, status: sourced, note: 來源寫 2 顆（head），1 顆整顆下鍋煎，2 至 3 瓣切末（若要拌包飯醬）。}}
+states:
+- {id: s_sliced, label: 切好並回溫的五花肉片, role: intermediate}
+- {id: s_dip, label: 芝麻油鹽沾醬, role: intermediate}
+- {id: s_final, label: 韓式烤五花肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 去皮五花肉切成 5 到 7 公釐厚片，從冰箱取出後先放在室溫
+  inputs: [i_pork]
+  outputs: [s_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: rest it 15-20 minutes at room temperature, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 肉片, target: 厚度大致均勻，肥邊若會捲可以劃幾刀, method: 目測}]
+  note: 來源寫不要先醃、不要先撒鹽。表面用廚房紙巾擦乾，不要沖洗。
+- id: a2
+  technique: tech/combine
+  term: 芝麻油與鹽拌成沾醬；生菜剝成單片洗淨瀝乾
+  inputs: [i_sesame, i_salt, i_lettuce]
+  outputs: [s_dip]
+  tool: tool/bowl
+  completion: [{observe: 沾醬, target: 鹽大致溶解在芝麻油裡, method: 目測}]
+  note: 這是預設的不辣沾醬。包飯醬、泡菜和芝麻葉另外準備，可省略。
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋不加油，中火預熱後把肉片平鋪下去，每面煎 2 到 3 分鐘，分批煎到兩面金黃
+  inputs: [s_sliced, i_garlic, i_kimchi]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: Heat a dry cast-iron or heavy pan over medium heat, evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: grill 2-3 minutes per side, about 4-6 minutes total, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 五花肉, target: 兩面金黃、油脂逼出，肥邊焦香, method: 目測}]
+  note: 來源寫不加油，脂肪會自己逼出來。一次不要排太滿，會蒸到而不是煎上色。1 顆蒜頭可以整顆放鍋邊一起煎；泡菜可省，若要用就放在鍋邊用逼出的油煎。兩面金黃後再撒少許鹽。家中用平底鍋即可。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 趁熱用生菜包著吃，當餐吃完, method: null, evidence: S1, note: 來源寫立刻配芝麻油鹽、包飯醬和生菜上桌。包飯醬可省。}]
+  sensory_target: {color: 兩面金黃、油脂透亮, taste: 肉本身鹹香，沾芝麻油鹽更香, texture: 外層微焦、裡面油潤不柴}
+notes:
+  total_min: '40'
+  time_basis: 補寫依據：回溫 15 到 20 分鐘，加切配與分批煎（4 人份約 3 到 4 批，每批 4 到 6 分鐘），合計約 40 分鐘。
