@@ -31,7 +31,7 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - {id: i_pork, concept: ing/pork_chop, label: 豬肉排, role: 主料, qty: {value: 2, unit: slice, raw_text: '豬肉排2片', evidence: S1, status: sourced}}
-- {id: i_garlic_paste, concept: ing/garlic, label: 蒜泥, role: 香料, qty: {value: 15, unit: g, raw_text: '蒜泥15公克', evidence: S1, status: sourced}}
+- {id: i_garlic_paste, concept: ing/garlic_paste, label: 蒜泥, role: 香料, qty: {value: 15, unit: g, raw_text: '蒜泥15公克', evidence: S1, status: sourced}}
 - {id: i_sweet_potato_starch, concept: ing/sweet_potato_starch, label: 地瓜粉, role: 芡粉, qty: {value: 30, unit: g, raw_text: '地瓜粉30公克', evidence: S1, status: sourced}}
 - {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tsp, raw_text: '醬油1茶匙', evidence: S1, status: sourced}}
 - {id: i_five_spice, concept: ing/five_spice_powder, label: 五香粉, role: 香料, qty: {value: 0.25, unit: tsp, raw_text: '五香粉1/4茶匙', evidence: S1, status: sourced}}
