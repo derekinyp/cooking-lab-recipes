@@ -1,0 +1,285 @@
+schema_version: '1.0'
+recipe:
+  id: zhao_shao_ji.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhao_shao_ji
+  name:
+    zh_hant: 照燒雞
+    zh_hans: 照烧鸡
+    en: Teriyaki Chicken, Japanese Home Style
+  variant: 日式家常版
+  summary: 雞皮先煎至金黃，再用醬油、味醂、米酒調成的照燒醬收成亮汁，鹹甜下飯的家常菜。
+  cuisine:
+  - id: cuisine/japanese
+    basis: 照燒是日本家常醬汁做法；本篇以台灣中文食譜頁的平底鍋煎法呈現
+    claim: primary
+    evidence: S1
+  - id: region/japan
+    basis: 照燒雞腿是日本家常料理，本篇依台灣中文食譜的份量實作
+    claim: primary
+    evidence: S1
+  servings:
+    value: 2
+    status: sourced
+    note: 來源標示約2人份，使用2片去骨帶皮雞腿排
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 北投之家肉品買賣平台〈照燒雞腿〉
+    url: https://meat.beitouhome.com/meat-recipes/chicken/teriyaki-chicken-leg/
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 主來源：2人份材料、6個步驟、每步時間與火力皆有標示，份量與時間全部採用此頁
+  - id: S2
+    title: Anncoo Journal〈Teriyaki Chicken 照燒雞腿〉
+    url: https://www.anncoojournal.com/teriyaki-chicken/amp/
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：僅核對雞皮朝下乾煎、醬汁最後下鍋收亮汁的手法，未採用其份量。
+  extracted_by:
+  - doubao
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_thigh
+  label: 去骨帶皮雞腿排
+  role: 主料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 2片，約400～500公克
+    evidence: S1
+    status: sourced
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 醬油 2大匙
+    evidence: S1
+    status: sourced
+- id: i_mirin
+  concept: ing/mirin
+  label: 味醂
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 味醂 2大匙
+    evidence: S1
+    status: sourced
+- id: i_rice_wine
+  concept: ing/rice_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 米酒或料理酒 2大匙
+    evidence: S1
+    status: sourced
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: 糖1小匙、水1～2大匙
+    evidence: S1
+    status: sourced
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 糖1小匙、水1～2大匙
+    evidence: S1
+    status: sourced
+    note: 來源寫1～2大匙，取1大匙，醬汁較快收濃
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: 食用油1小匙、黑胡椒少許
+    evidence: S1
+    status: sourced
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty:
+    raw_text: 食用油1小匙、黑胡椒少許
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源寫少許，不另計量。
+states:
+- id: s_chicken_ready
+  label: 擦乾的雞腿排
+  role: intermediate
+- id: s_sauce
+  label: 照燒醬汁
+  role: intermediate
+- id: s_chicken_seared
+  label: 雞皮煎香的雞腿排
+  role: intermediate
+- id: s_chicken_cooked
+  label: 煎熟的雞腿排
+  role: intermediate
+- id: s_glazed
+  label: 裹上照燒醬汁的雞腿排
+  role: intermediate
+- id: s_final
+  label: 照燒雞
+  role: final
+actions:
+- id: a1
+  technique: tech/cut
+  term: 檢查碎骨並擦乾雞皮
+  inputs:
+  - i_chicken
+  outputs:
+  - s_chicken_ready
+  tool: tool/knife
+  completion:
+  - observe: 雞皮表面
+    target: 乾爽不滴水、摸起來不滑手
+    method: 目測與觸摸
+  - observe: 雞腿排厚度
+    target: 較厚的肉面已攤平、沒有碎骨
+    method: 目測與手摸
+  note: 補寫依據：來源標示整理約3～5分鐘，此步只做檢查與擦乾，不需加熱。
+- id: a2
+  technique: tech/combine
+  term: 調勻照燒醬汁
+  inputs:
+  - i_soy_sauce
+  - i_mirin
+  - i_rice_wine
+  - i_sugar
+  - i_water
+  outputs:
+  - s_sauce
+  tool: tool/bowl
+  completion:
+  - observe: 醬汁
+    target: 糖粒完全化開、顏色均勻一致
+    method: 目測
+  note: 補寫依據：來源標示調製約2～3分鐘，只需拌到糖粒化開。
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋加少量油，中小火將雞皮朝下煎至金黃；黑胡椒少許可在下鍋前撒上
+  inputs:
+  - s_chicken_ready
+  - i_oil
+  - i_pepper
+  outputs:
+  - s_chicken_seared
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium_low
+      raw: 中小火
+      evidence: S1
+    duration:
+      min_s: 360
+      max_s: 540
+      raw: 約6～9分鐘
+      is_guide: true
+      evidence: S1
+      status: sourced
+  completion:
+  - observe: 雞皮
+    target: 呈金黃酥香、鍋裡不再出水
+    method: 目測
+  note: 補寫依據：來源寫「平底鍋加少量油，以中小火將雞皮朝下煎至金黃，過程中避免頻繁翻動」。
+- id: a4
+  technique: tech/pan_fry
+  term: 翻面煎至熟透
+  inputs:
+  - s_chicken_seared
+  outputs:
+  - s_chicken_cooked
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium_low
+      raw: null
+      evidence: null
+    duration:
+      min_s: 240
+      max_s: 360
+      raw: 約4～6分鐘
+      is_guide: true
+      evidence: S1
+      status: sourced
+  completion:
+  - observe: 雞肉最厚處
+    target: 筷子戳得穿、切開的汁液清澈不帶血水
+    method: 筷子戳測與目測
+  note: 補寫依據：來源只寫翻面繼續煎、較厚可短暫加蓋，未寫火力；依一般家庭煎雞腿排做法以中小火續煎，避免外焦內生。禽肉中心應達74°C（USDA），此處只以感官判斷。
+- id: a5
+  technique: tech/braise_red
+  term: 倒入醬汁收濃裹面
+  inputs:
+  - s_chicken_cooked
+  - s_sauce
+  outputs:
+  - s_glazed
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium_low
+      raw: 中小火
+      evidence: S1
+    duration:
+      min_s: 120
+      max_s: 240
+      raw: 約2～4分鐘
+      is_guide: true
+      evidence: S1
+      status: sourced
+  completion:
+  - observe: 醬汁
+    target: 濃稠到能薄薄裹住雞腿排、鍋底留少量亮汁
+    method: 目測
+  note: 補寫依據：來源寫「倒入照燒醬汁，以中小火煮至略微濃稠，翻動雞腿排讓兩面均勻裹上醬汁」；醬汁含糖，火力過大會焦黑。
+- id: a6
+  technique: tech/cut
+  term: 靜置後切片盛盤
+  inputs:
+  - s_glazed
+  outputs:
+  - s_final
+  tool: tool/knife
+  completion:
+  - observe: 切片斷面
+    target: 肉色均勻熟白、肉汁清澈
+    method: 目測
+  - observe: 醬汁
+    target: 每片表面都沾到薄薄一層亮汁
+    method: 目測
+  note: 補寫依據：來源標示約3～5分鐘，取出後先靜置再切片，不計入加熱時間。
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 起鍋後趁熱上桌，放涼前吃完
+    method: null
+    evidence: null
+    note: 補寫依據：照燒醬含糖，放涼後醬汁會黏結成塊，建議趁熱享用
+  sensory_target:
+    color: 醬色油亮呈琥珀紅
+    taste: 鹹甜平衡、醬香明顯
+    texture: 雞皮微酥、雞肉多汁不乾柴
+notes:
+  total_min: '27'
+  time_basis: 補寫依據：整理雞腿排約3～5分鐘、調醬汁約2～3分鐘、雞皮煎香約6～9分鐘、翻面煎熟約4～6分鐘、收汁約2～4分鐘，取各段上限合計27分鐘，平日可做。
