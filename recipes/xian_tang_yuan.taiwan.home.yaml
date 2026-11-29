@@ -1,0 +1,99 @@
+schema_version: '1.0'
+recipe:
+  id: xian_tang_yuan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xian_tang_yuan
+  name: {zh_hant: 鹹湯圓, zh_hans: 咸汤圆, en: "Savory Tangyuan Soup, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 紅蔥頭油爆香香菇、蝦米和豬肉絲，倒入高湯煨煮，另鍋把小湯圓煮到浮起後放入湯鍋，最後加小白菜、芹菜調味，鹹香暖胃。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣冬至與客家家庭常見的鹹湯圓，用家用湯鍋與炒鍋即可完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣品牌食譜的客家鹹湯圓做法，食材與調味貼近台灣市場, claim: primary, evidence: S1}
+  servings: {value: 3, status: sourced, raw_text: '適用人數： 3', evidence: S1}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 究好豬〈客家鹹湯圓〉, url: 'https://www.choho.com.tw/recipe-detail/1__6/', level: C, type: web, accessed: 2026-11-29, note: 主來源，材料與份量完整，本篇數字全部取自這份。}
+  - {id: S2, title: 山崎〈鹹湯圓〉, url: 'https://www.recipe.yamasakitw.com/cooking-recipes/salty-glutinous-rice-balls', level: C, type: web, accessed: 2026-11-29, note: 交叉參考香菇、蝦米、豬肉絲炒香後下湯圓的順序。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_pork, concept: ing/pork_strips, label: 豬肉絲, role: 主料, qty: {value: 100, unit: g, raw_text: 黃金比例肉絲100g, evidence: S1, status: sourced}}
+- {id: i_tangyuan, concept: ing/tangyuan, label: 紅白小湯圓, role: 主料, qty: {value: 1, unit: bowl, raw_text: 紅白小湯圓1碗, evidence: S1, status: sourced}}
+- {id: i_shallot, concept: ing/shallot, label: 紅蔥頭, role: 香料, qty: {value: 36, unit: g, raw_text: 紅蔥頭36g, evidence: S1, status: sourced}}
+- {id: i_shrimp, concept: ing/dried_shrimp, label: 蝦米, role: 輔料, qty: {raw_text: 蝦米1小碗（洗淨泡水）, evidence: S1, status: sourced}}
+- {id: i_mushroom, concept: ing/shiitake_dried, label: 乾香菇, role: 輔料, qty: {value: 3, unit: piece, raw_text: 乾香菇3朵（洗淨泡水，去蒂頭）, evidence: S1, status: sourced}}
+- {id: i_celery, concept: ing/celery, label: 芹菜, role: 輔料, qty: {value: 3, unit: stalk, raw_text: 芹菜3支, evidence: S1, status: sourced}}
+- {id: i_bok, concept: ing/xiao_bai_cai, label: 小白菜, role: 輔料, qty: {value: 1, unit: bunch, raw_text: 小白菜1把, evidence: S1, status: sourced}}
+- {id: i_chive, concept: ing/chives, label: 韭菜, role: 輔料, optional: true, qty: {raw_text: 韭菜1小把（視個人喜好添加）, evidence: S1, status: sourced}, note: 來源寫視個人喜好添加，預設可省略。}
+- {id: i_stock, concept: ing/stock_light, label: 高湯, role: 調料, qty: {value: 300, unit: ml, raw_text: 高湯300c.c., evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 60, unit: ml, raw_text: 植物油60ml, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tsp, raw_text: 醬油1小匙, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: 鹽巴1茶匙, evidence: S1, status: sourced}}
+- {id: i_salt_water, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: 1茶匙鹽, evidence: S1, status: sourced}, note: 用來煮湯圓的滾水調味。}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: 糖1茶匙, evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {raw_text: 胡椒粉少許, evidence: S1, status: sourced}}
+states:
+- {id: s_shallot_oil, label: 紅蔥油與紅蔥酥, role: intermediate}
+- {id: s_cut, label: 切好的配料, role: intermediate}
+- {id: s_pork, label: 抓醃的豬肉絲, role: intermediate}
+- {id: s_soup, label: 煨好的湯底, role: intermediate}
+- {id: s_tangyuan, label: 煮至浮起的湯圓, role: intermediate}
+- {id: s_final, label: 鹹湯圓, role: final}
+actions:
+- id: a1
+  technique: tech/deep_fry
+  term: 起鍋加入植物油，加入去皮切末之紅蔥頭，以中小火不停拌炒，顏色開始變黃後轉小火，炸至略黃後撈起，放涼後再倒回油中。
+  inputs: [i_oil, i_shallot]
+  outputs: [s_shallot_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+  completion: [{observe: 紅蔥頭, target: 炸至略黃後撈起, method: 目測, evidence: S1}]
+- id: a2
+  technique: tech/cut
+  term: 乾香菇切絲、蝦米切細碎、小白菜切段、芹菜切珠備用。
+  inputs: [i_mushroom, i_shrimp, i_bok, i_celery, i_chive]
+  outputs: [s_cut]
+  tool: tool/board
+  completion: [{observe: 配料, target: 香菇切絲、蝦米切碎、蔬菜切好, method: 目測, evidence: S1}]
+- id: a3
+  technique: tech/marinate
+  term: 將豬肉絲放入醬油、胡椒粉抓醃後備用。
+  inputs: [i_pork, i_soy, i_pepper]
+  outputs: [s_pork]
+  tool: tool/bowl
+  completion: [{observe: 豬肉絲, target: 醬油與胡椒粉抓勻, method: 目測, evidence: S1}]
+- id: a4
+  technique: tech/stir_fry
+  term: 起鍋乾煸香菇絲、蝦米，炒香後加入紅蔥頭油，倒入豬肉絲翻炒入味，再放入小白菜梗段、芹菜珠與紅蔥酥，將高湯、香菇水、蝦米水倒入鍋中煨煮。
+  inputs: [s_cut, s_pork, s_shallot_oil, i_stock]
+  outputs: [s_soup]
+  tool: tool/pot
+  params:
+    heat: {level: heat/medium, raw: 煨煮, evidence: S1}
+  completion: [{observe: 湯, target: 高湯與香菇水、蝦米水煨煮入味, method: 嗅聞, evidence: S1}]
+- id: a5
+  technique: tech/boil
+  term: 起滾水鍋放入1茶匙鹽，將小湯圓入鍋煮至浮起後撈起，放入湯鍋中煨煮入味。
+  inputs: [i_tangyuan, i_salt_water, s_soup]
+  outputs: [s_tangyuan]
+  tool: tool/pot
+  params:
+    heat: {level: heat/high, raw: 起滾水鍋, evidence: S1}
+  completion: [{observe: 湯圓, target: 煮至浮起後撈起，放入湯鍋, method: 目測, evidence: S1}]
+- id: a6
+  technique: tech/season
+  term: 最後加入鹽巴1茶匙、糖1茶匙、米酒1大匙、胡椒粉少許提味，接著放入小白菜葉、紅蔥酥、紅蔥油拌煮入味即完成。
+  inputs: [s_tangyuan, i_salt, i_sugar, i_wine, i_pepper]
+  outputs: [s_final]
+  tool: tool/pot
+  params:
+    heat: {level: heat/medium, raw: 拌煮入味, evidence: S1}
+  completion: [{observe: 湯與青菜, target: 小白菜葉軟熟、湯味鹹香, method: 目測與試味, evidence: S1}]
+serving:
+  completion: [{observe: 上桌時機, target: 起鍋後趁熱上桌, method: null, evidence: S1}]
+  sensory_target: {color: 湯色金黃、紅白湯圓分明, taste: 紅蔥、香菇與蝦米的鹹香, texture: 湯圓Q彈、豬肉絲軟嫩、青菜清脆}
+notes:
+  total_min: '20'
+  time_basis: 來源標示料理時間 20 分鐘。
