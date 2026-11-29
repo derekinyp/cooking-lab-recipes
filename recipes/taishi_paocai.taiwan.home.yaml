@@ -1,0 +1,113 @@
+schema_version: '1.0'
+recipe:
+  id: taishi_paocai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/taishi_paocai
+  name: {zh_hant: 台式泡菜, zh_hans: 台式泡菜, en: "Taiwanese Pickled Cabbage, Home Style"}
+  variant: 台式家常版
+  summary: 高麗菜撕片鹽漬去生澀，拌入白醋、砂糖與蒜頭調成的糖醋水，冷藏半天就成酸甜脆口的小菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的涼拌醃菜，用盆與保鮮盒就能完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣小吃店與家庭餐桌常見的配菜, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: '補寫依據：主料高麗菜約 900 公克，以每人份蔬菜 100–150 公克估算約 6–9 人份，取 8 人份。'}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Amanda生活美食料理〈台式泡菜〉
+    url: 'https://amanda.tw/archives/254'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 主來源，材料、鹽漬時間、糖醋水與保存說明完整，本篇數字全部取自這份。辣椒標可省，預設可不加。
+  - id: S2
+    title: 夢幻廚房在我家〈台式泡菜〉
+    url: 'https://dreamchefhome.com/%e5%8f%b0%e5%bc%8f%e6%b3%a1%e8%8f%9c/'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：高麗菜鹽漬後拌糖醋水、冷藏入味的做法可對照；份量與時間全部只取主來源，不與本頁混拼。
+  extracted_by: [doubao]
+ingredients:
+- {id: i_cabbage, concept: ing/cabbage, label: 高麗菜, role: 主料, qty: {value: 900, unit: g, raw_text: '中型高麗菜一顆(約900g)', evidence: S1, status: sourced}}
+- {id: i_carrot, concept: ing/red_carrot, label: 紅蘿蔔, role: 輔料, qty: {value: 1, unit: stalk, raw_text: 紅蘿蔔1根, evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {min: 3, max: 5, unit: piece, raw_text: 蒜頭約3-5顆, evidence: S1, status: sourced}}
+- {id: i_chili, concept: ing/chili_fresh, label: 辣椒, role: 香料, optional: true, qty: {raw_text: 辣椒適量, evidence: S1, status: sourced}, note: 來源寫適量，預設可省略，想吃辣再加。}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {min: 7, max: 9, unit: tbsp, raw_text: 白沙糖約7-9大匙, evidence: S1, status: sourced}}
+- {id: i_vinegar, concept: ing/white_vinegar, label: 白醋, role: 調料, qty: {value: 300, unit: ml, raw_text: '白醋至少一小罐(300ml)', evidence: S1, status: sourced, note: '補寫依據：主來源寫白醋，並註明可用糯米醋或水果醋代替。'}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {min: 2, max: 3, unit: tbsp, raw_text: 鹽約2-3大匙, evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 冷開水, role: 液體, qty: {raw_text: 冷開水一大鍋（或純淨過濾水）, evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, optional: true, qty: {raw_text: 少許香油, evidence: S1, status: sourced}, note: 來源寫食用時再拌入少許，可省略。}
+states:
+- {id: s_veg_raw, label: 撕片削梗的高麗菜與紅蘿蔔絲, role: intermediate}
+- {id: s_veg_salted, label: 鹽漬出水的高麗菜, role: intermediate}
+- {id: s_veg_drained, label: 沖洗擠乾的高麗菜, role: intermediate}
+- {id: s_brine, label: 糖醋水, role: intermediate}
+- {id: s_paocai_jar, label: 裝罐拌好的泡菜, role: intermediate}
+- {id: s_paocai, label: 冷藏入味的台式泡菜, role: intermediate}
+- {id: s_final, label: 台式泡菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 高麗菜剝葉撕片、菜梗削薄，紅蘿蔔去皮刨絲
+  inputs: [i_cabbage, i_carrot]
+  outputs: [s_veg_raw]
+  tool: tool/knife
+  completion: [{observe: 高麗菜, target: 葉片撕成約 5 公分寬的大片，菜梗削成薄片，紅蘿蔔成細絲, method: 目測}]
+  note: 補寫依據：主來源寫撕成約 5cm 寬、菜梗削薄、紅蘿蔔去皮刨絲。
+- id: a2
+  technique: tech/marinate
+  term: 灑鹽拌勻後靜置，讓高麗菜出水並去掉生澀味
+  inputs: [s_veg_raw, i_salt]
+  outputs: [s_veg_salted]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1800, raw: 冬天的蔬菜口感好約鹽漬20-30分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 高麗菜, target: 菜葉變軟、體積縮小、盆底有出水, method: 目測}]
+  note: 補寫依據：來源寫冬天約鹽漬 20–30 分鐘、夏天至少 40 分鐘至 1 小時；此處取冬天時間，天氣熱或菜較硬時再延長。
+- id: a3
+  technique: tech/combine
+  term: 用冷開水清洗掉鹽分，再盡量擠乾水分
+  inputs: [s_veg_salted, i_water]
+  outputs: [s_veg_drained]
+  tool: tool/bowl
+  completion: [{observe: 高麗菜, target: 嘗起來不再死鹹，抓起來不會滴水, method: 試吃}]
+  note: 補寫依據：來源寫「鹽漬好的高麗菜用冷開水清洗乾淨，盡量擠乾水分」。
+- id: a4
+  technique: tech/combine
+  term: 白醋、砂糖放入罐子，加冷開水到罐子的三分之一，攪到糖完全融化
+  inputs: [i_vinegar, i_sugar, i_water]
+  outputs: [s_brine]
+  tool: tool/bowl
+  completion: [{observe: 糖醋水, target: 砂糖完全溶化，嚐起來酸一點、甜一點, method: 目測與試吃}]
+  note: 補寫依據：主來源預設是在罐子裡加冷開水拌溶，不必開火。若覺醋味太嗆，可依來源改用少許水加醋，小火煮開 1–2 分鐘再放涼使用。
+- id: a5
+  technique: tech/combine
+  term: 把擠乾的菜、蒜頭與辣椒裝罐，倒入糖醋水拌勻，讓湯汁淹過高麗菜
+  inputs: [s_veg_drained, s_brine, i_garlic, i_chili]
+  outputs: [s_paocai_jar]
+  tool: tool/bowl
+  completion: [{observe: 泡菜, target: 糖醋水淹過高麗菜，菜葉均勻沾到湯汁, method: 目測}]
+  note: 補寫依據：來源寫糖醋水必須淹過高麗菜，不足必須再添加；辣椒可依口味增減或整份省略。
+- id: a6
+  technique: tech/marinate
+  term: 加蓋放冰箱冷藏，讓菜葉入味
+  inputs: [s_paocai_jar]
+  outputs: [s_paocai]
+  params:
+    duration: {min_s: 43200, max_s: 604800, raw: 放入冰箱半天以上既可食用, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 泡菜, target: 菜葉呈半透明、湯汁酸甜，咬下清脆, method: 試吃}]
+  note: 補寫依據：來源寫放入冰箱半天以上既可食用，並建議一週內吃完。
+- id: a7
+  technique: tech/combine
+  term: 用乾淨器具取出要吃的份量盛盤，可拌入少許香油
+  inputs: [s_paocai, i_sesame_oil]
+  outputs: [s_final]
+  completion: [{observe: 泡菜, target: 每片菜葉可沾到薄薄一層香油, method: 目測}]
+  note: 補寫依據：來源寫食用時用乾燥器具取出，再拌入少許香油會更加可口；香油可省略。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 冰涼時上桌，取出後儘快吃完，不要長時間放在室溫, method: null, evidence: null, note: '補寫依據：來源寫冷藏半天以上食用、平時冷藏保存，故以冰涼上桌。'}]
+  sensory_target: {color: 高麗菜白綠相間、紅蘿蔔絲橘紅、湯汁清澈, taste: 酸中帶甜、帶蒜香，吃來開胃, texture: 菜葉脆口、菜梗有嚼勁}
+notes:
+  total_min: '20'
+  time_basis: 補寫依據：處理蔬菜、調糖醋水與裝罐動手約 20 分鐘；鹽漬 20–30 分鐘與冷藏半天為等待時間不計入，平日可做。
