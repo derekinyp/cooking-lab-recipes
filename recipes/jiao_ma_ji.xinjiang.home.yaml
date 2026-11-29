@@ -1,0 +1,131 @@
+schema_version: '1.0'
+recipe:
+  id: jiao_ma_ji.xinjiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiao_ma_ji
+  name: {zh_hant: 椒麻雞, zh_hans: 椒麻鸡, en: "Xinjiang-Style Pepper Chicken, Home Version"}
+  variant: 新疆家常版
+  summary: 土雞先抹鹽略醃，再和香料一起煮到剛好熟、放涼後手撕，與洋蔥、青蔥拌勻；花椒與辣椒煉成的椒麻油可另外加，不吃麻辣的人也能吃。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: '以台灣家庭兩口瓦斯爐、湯鍋與炒鍋實作的新疆家常涼拌版，雞煮熟放涼後手撕拌勻。', claim: primary, evidence: S1}
+  - {id: region/xinjiang, basis: '椒麻雞是新疆昌吉一帶的家常涼菜，本頁依公開家庭作法改寫。', claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: '在台灣家庭廚房用湯鍋與炒鍋完成，辣與麻預設可省。', claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: '補寫依據：主料土雞 1200 公克，整隻去骨後約 600–750 公克可食部分，依肉類主菜每人 120–150 公克估算，取 5 人份。'}
+  status: cross_checked
+  sources:
+  - {id: S1, title: '搜狐／边疆時空轉載天山網〈新疆椒麻雞的做法，簡單又好學〉', url: 'https://www.sohu.com/a/423607232_523177', level: C, type: web, accessed: 2026-11-30, note: '主來源：天山網家庭版，主料土雞 1200 公克、洋蔥 1 個、線辣椒 30 公克，輔料份量齊全；作法為煮熟放涼、手撕後拌椒麻油。原引下廚房頁 2026-11-30 無法核對，改以此頁為準。公開步驟不寫沖洗生雞。'}
+  - {id: S2, title: '大廚網〈大新疆椒麻雞（家常版）〉', url: 'https://zh.dachu.co/recipe/211864', level: C, type: web, accessed: 2026-11-30, note: '對照來源：同樣是整隻雞煮熟放涼手撕，再與花椒、乾辣椒煉油和原湯拌勻；份量多為一把、適量，數字不採用。'}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_chicken, concept: ing/chicken, label: 土雞, role: 主料, qty: {value: 1200, unit: g, raw_text: '土鸡1200g', evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 1, unit: piece, raw_text: '白色洋葱1个', evidence: S1, status: sourced}}
+- {id: i_chili, concept: ing/chili_fresh, label: 線辣椒, role: 輔料, optional: true, qty: {value: 30, unit: g, raw_text: '线辣椒30g', evidence: S1, status: sourced, note: '預設可省；想吃辣再加。'}}
+- {id: i_chili_oil, concept: ing/chili_oil, label: 麻椒紅油, role: 調料, optional: true, qty: {qualitative: 適量, raw_text: '自制麻椒红油适量', evidence: S1, status: sourced, note: '預設可省；不吃辣的那份不要加。'}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {qualitative: 適量, raw_text: '盐适量', evidence: S1, status: sourced, note: '補寫依據：來源寫適量，醃雞、煮雞與煉油時分次放，最後以試吃調整。'}}
+- {id: i_peppercorn, concept: ing/sichuan_pepper, label: 花椒粒, role: 香料, optional: true, qty: {value: 20, unit: g, raw_text: '花椒粒20g', evidence: S1, status: sourced, note: '預設可省；不吃麻可省略，或減量。'}}
+- {id: i_majiao, concept: ing/sichuan_pepper, label: 麻椒粒, role: 香料, optional: true, qty: {value: 50, unit: g, raw_text: '麻椒粒50g', evidence: S1, status: sourced, note: '預設可省；麻味主要來自這一項，不吃麻不要放。'}}
+- {id: i_pepper_powder, concept: ing/sichuan_pepper_powder, label: 花椒粉, role: 香料, optional: true, qty: {value: 10, unit: g, raw_text: '花椒粉10g', evidence: S1, status: sourced, note: '預設可省；來源用來抹在雞上醃味。'}}
+- {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 10, unit: g, raw_text: '姜10g', evidence: S1, status: sourced}}
+- {id: i_peppercorn_w, concept: ing/white_peppercorn, label: 胡椒粒, role: 香料, qty: {value: 10, unit: g, raw_text: '胡椒粒10g', evidence: S1, status: sourced}}
+- {id: i_star, concept: ing/star_anise, label: 八角, role: 香料, qty: {value: 2, unit: piece, raw_text: '八角2个', evidence: S1, status: sourced}}
+- {id: i_bay, concept: ing/bay_leaf, label: 月桂葉, role: 香料, qty: {value: 5, unit: piece, raw_text: '香叶5片', evidence: S1, status: sourced}}
+- {id: i_baizhi, concept: ing/bai_zhi, label: 白芷, role: 香料, qty: {value: 5, unit: piece, raw_text: '白芷5个', evidence: S1, status: sourced}}
+- {id: i_caoguo, concept: ing/caoguo, label: 草果, role: 香料, qty: {value: 1, unit: piece, raw_text: '草果1个', evidence: S1, status: sourced}}
+- {id: i_dangshen, concept: ing/dangshen, label: 黨參, role: 香料, qty: {value: 5, unit: g, raw_text: '党参5g', evidence: S1, status: sourced}}
+- {id: i_jujube, concept: ing/dried_jujube, label: 紅棗, role: 香料, qty: {value: 3, unit: piece, raw_text: '和田大枣3个', evidence: S1, status: sourced}}
+- {id: i_goji, concept: ing/goji, label: 枸杞, role: 香料, qty: {value: 5, unit: g, raw_text: '枸杞5g', evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 青蔥, role: 輔料, qty: {value: 2, unit: stalk, raw_text: '大葱2根', evidence: S1, status: sourced}}
+- {id: i_cassia, concept: ing/cassia_bark, label: 肉桂, role: 香料, qty: {value: 1, unit: piece, raw_text: '桂皮1小块', evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, optional: true, qty: {qualitative: 適量, raw_text: '油烧到7成热左右', evidence: S1, status: sourced, note: '補寫依據：來源只寫油燒到七成熱後澆在料渣上煉椒麻油，未給用量；不煉油可省略。家庭炒鍋約 80–120 毫升就夠澆。'}}
+- {id: i_water, concept: ing/water, label: 煮雞用水, role: 液體, qty: {qualitative: 適量, raw_text: '锅里加水', evidence: S1, status: sourced, note: '補寫依據：來源只寫鍋裡加水，水量要能大致蓋過雞。'}}
+states:
+- {id: s_chicken_marinated, label: 醃好的土雞, role: intermediate}
+- {id: s_chili_soaked, label: 泡好的線辣椒, role: intermediate}
+- {id: s_cut, label: 切好的薑蔥與洋蔥, role: intermediate}
+- {id: s_spice_broth, label: 煮香的料水, role: intermediate}
+- {id: s_chicken_cooked, label: 煮熟放涼的土雞, role: intermediate}
+- {id: s_pepper_oil, label: 椒麻油, role: intermediate}
+- {id: s_chicken_torn, label: 手撕雞肉, role: intermediate}
+- {id: s_final, label: 椒麻雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 土雞用紙巾擦乾，全身抹上鹽，想吃麻再抹花椒粉，靜置醃 20 分鐘。
+  inputs: [i_chicken, i_salt, i_pepper_powder]
+  outputs: [s_chicken_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: '腌制20分钟', is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 雞表面, target: '鹽已均勻附著，表面沒有水珠', method: 目測}]
+  note: '補寫依據：來源寫把土雞洗淨後抹鹽和花椒粉醃 20 分鐘；依生肉不沖洗原則改為紙巾擦乾。花椒粉可省。'
+- id: a2
+  technique: tech/cut
+  term: 想吃辣的話，線辣椒先用清水泡 2 小時，撈出瀝乾，剪成小段。
+  inputs: [i_chili]
+  outputs: [s_chili_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: '线辣椒泡2小时', is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 線辣椒, target: '變軟、剪得開', method: 目測}]
+  note: '補寫依據：來源寫線辣椒泡 2 小時再剪成小塊；不吃辣可整步省略。可與醃雞同時進行。'
+- id: a3
+  technique: tech/cut
+  term: 薑切片，青蔥一部分切段入煮雞鍋，一部分切段留著拌菜；洋蔥切絲。
+  inputs: [i_ginger, i_scallion, i_onion]
+  outputs: [s_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 配料, target: '薑片、蔥段、洋蔥絲分開放好', method: 目測}]
+  note: '補寫依據：來源寫薑切片、大蔥切段，後來又寫大蔥切段、洋蔥切絲；未給時間，依刀工補 3–5 分鐘。'
+- id: a4
+  technique: tech/boil
+  term: 湯鍋加水，放入花椒粒、胡椒粒、麻椒粒、八角、月桂葉、草果、白芷、黨參、肉桂、蔥段、薑片和線辣椒，大火煮到香味出來。
+  inputs: [i_water, i_peppercorn, i_peppercorn_w, i_majiao, i_star, i_bay, i_caoguo, i_baizhi, i_dangshen, i_cassia, i_jujube, i_goji, s_cut, s_chili_soaked]
+  outputs: [s_spice_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: '大火烧开，煮到香味出来', evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: '煮到香味出来', is_guide: true, evidence: S1, status: inferred}
+  completion: [{observe: 鍋中湯, target: '水已大滾，聞到香料味', method: 目測與聞香}]
+  note: '補寫依據：來源寫大火燒開煮到香味出來，未給分鐘；依香料煮香常識補 3–5 分鐘。不吃麻、不吃辣可不放花椒、麻椒和線椒。來源輔料另有紅棗、枸杞，一併放入料水。'
+- id: a5
+  technique: tech/boil
+  term: 放入醃好的土雞，加鹽，大火煮開後轉小火，煮到九成熟，撈出徹底放涼。
+  inputs: [s_spice_broth, s_chicken_marinated, i_salt]
+  outputs: [s_chicken_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: '转小火煮到土鸡9成熟', evidence: S1}
+    duration: {min_s: 1500, max_s: 2100, raw: '煮到土鸡9成熟', is_guide: true, evidence: S1, status: inferred}
+  completion: [{observe: 雞腿最厚處, target: '筷子能夠穿過，流出的汁液澄清、沒有血水', method: 目測}]
+  note: '補寫依據：來源寫大火煮開後轉小火煮到九成熟，未給分鐘；依 1200 公克整隻土雞補小火 25–35 分鐘，以筷子能穿過、沒有血水為準，不要用溫度計。雞湯留著拌菜。'
+- id: a6
+  technique: tech/stir_fry
+  term: 想吃麻辣再煉椒麻油：炒鍋小火把線辣椒、麻椒粒和花椒粒炒香，撈出放碗裡加少許鹽；油燒熱後澆上去，放涼。
+  inputs: [s_chili_soaked, i_majiao, i_peppercorn, i_oil, i_salt]
+  outputs: [s_pepper_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: '热锅小火把线辣椒、麻椒粒，花椒粒炒出香味', evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 花椒與辣椒, target: '香氣出來、顏色轉深但沒有焦黑', method: 目測與聞香}]
+  note: '補寫依據：來源寫小火炒香後撈出加少許鹽，再把七成熱的油澆上；未寫炒製時間，依煉花椒油常識補 1–2 分鐘。不吃麻辣可整步省略。油熱程度看油麵微微搖動、筷子下油冒細泡即可，不必用溫度計。'
+- id: a7
+  technique: tech/ban
+  term: 雞肉手撕成小塊，加洋蔥絲、蔥段和少許雞湯拌勻；不吃麻辣的先盛出，其餘再加椒麻油和麻椒紅油拌勻。
+  inputs: [s_chicken_cooked, s_cut, s_pepper_oil, i_chili_oil]
+  outputs: [s_chicken_torn, s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 雞肉, target: '撕成小塊，湯汁和配料拌勻；不辣的那份沒有淋椒麻油', method: 目測}]
+  note: '補寫依據：來源寫雞徹底涼透後手撕，加洋蔥絲、大蔥、雞湯汁、椒麻油和自制麻椒紅油拌勻；未給時間，依手撕與拌料補 5–10 分鐘。公開做法預設先拌出不辣的一份。'
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: '完全放涼後再拌、再上桌，當餐吃完；隔餐冷藏，隔日內吃完', method: null, evidence: null, note: '補寫依據：來源寫撈出徹底涼透再拌；這是涼菜，放涼後風味較穩。'}
+  sensory_target: {color: '雞肉白色、洋蔥與青蔥翠綠', taste: '先吃得到雞的鹹鮮和洋蔥甜味；加上椒麻油才有麻與辣', texture: '雞肉緊實、雞皮有彈性，配菜清脆'}
+notes:
+  total_min: '150'
+  time_basis: '補寫依據：線辣椒浸泡 120 分鐘（可與醃雞重疊），醃製 20 分鐘，備料與煮雞約 35–45 分鐘，放涼與手撕約 15–20 分鐘，合計約 150 分鐘；不泡辣椒、不煉椒麻油時，動手大約 60–80 分鐘。'

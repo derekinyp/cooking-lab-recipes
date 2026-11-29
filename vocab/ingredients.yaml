@@ -191,7 +191,7 @@ concepts:
   - {id: ing/bean_sprouts, zh: 綠豆芽, alt: [豆芽], note: "炸醬麵配菜"}
   - {id: ing/beef_shank, zh: 牛腱, alt: [牛小腿肉, 牛腱子], note: "紅燒牛肉麵；公開頁稱牛小腿肉"}
   - {id: ing/coriander_seed, zh: 香菜籽, alt: [芫荽籽], note: "紅燒牛肉麵"}
-  - {id: ing/bay_leaf, zh: 月桂葉, alt: [], note: "紅燒牛肉麵"}
+  - {id: ing/bay_leaf, zh: 月桂葉, alt: [香葉], note: "紅燒牛肉麵；椒麻雞來源稱香葉"}
   - {id: ing/cinnamon_stick, zh: 肉桂棒, alt: [肉桂枝], note: "紅燒牛肉麵；塊狀或碎桂皮見 ing/cassia_bark"}
   - {id: ing/pickled_mustard_greens, zh: 醃高菜, alt: [高菜酸菜, 鹹酸菜], note: "紅燒牛肉麵配料；來源寫酸菜（醃高菜），與酸菜肚片湯用的酸菜（酸白菜類）不是同一樣東西，故不合併"}
   - {id: ing/red_mianxian, zh: 紅麵線, alt: [麵線], note: "蚵仔麵線"}
@@ -308,3 +308,6 @@ concepts:
   - {id: ing/red_fermented_tofu, zh: 南乳, alt: [紅腐乳], broader: ing/fermented_tofu, note: "羅漢齋 2026-11-30"}
   - {id: ing/xuecai, zh: 雪菜, alt: [雪裡紅, 雪裡蕻], note: "雪菜百頁毛豆 2026-11-30"}
   - {id: ing/sakura_shrimp, zh: 櫻花蝦, alt: [櫻花蝦米], note: "韭菜盒子 2026-11-30"}
+
+  - {id: ing/dangshen, zh: 黨參, alt: [党参], note: "椒麻雞 2026-11-30"}
+  - {id: ing/bai_zhi, zh: 白芷, note: "椒麻雞 2026-11-30"}
