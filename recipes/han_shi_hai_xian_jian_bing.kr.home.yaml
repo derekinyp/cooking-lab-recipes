@@ -1,0 +1,108 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_hai_xian_jian_bing.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_hai_xian_jian_bing
+  name: {zh_hant: 韓式海鮮煎餅, zh_hans: 韩式海鲜煎饼, en: "Haemul Pajeon, Korean Seafood Scallion Pancake"}
+  variant: 韓式家常版
+  summary: 花枝和蝦先快速燙過，再和蔥、麵糊用平底鍋煎到兩面金黃、邊緣酥脆。沾醬裡的辣椒粉可省，預設不辣。
+  cuisine:
+  - {id: cuisine/korean, basis: 巧兒灶咖〈韓式海鮮煎餅〉，是韓國家常的海鮮蔥煎餅, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 海鮮煎餅是韓國家常點心；本篇依台灣網站食譜，用平底鍋完成, claim: primary, evidence: S1}
+  servings: {value: 3, status: sourced, note: 來源標示份量 3 人，約可做 24 公分煎餅 3 張}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 巧兒灶咖〈外脆內Q韓式海鮮煎餅＆沾醬〉, url: 'https://ciao.kitchen/korean-seafood-pancake/', level: C, type: web, accessed: 2026-11-29, note: 主來源，3 人份、材料與步驟齊全；本篇份量全部取自此頁。}
+  - {id: S2, title: 愛料理〈韓式海鮮煎餅〉, url: 'https://icook.tw/recipes/459683', level: C, type: web, accessed: 2026-11-29, note: 對照來源：同樣用中筋麵粉調麵糊，搭配蝦與花枝，兩面煎到金黃再配沾醬；份量與時間全部只取主來源。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_flour, concept: ing/all_purpose_flour, label: 中筋麵粉, role: 主料, qty: {value: 150, unit: g, raw_text: 150 g中筋麵粉 / all-purpose flour, evidence: S1, status: sourced}}
+- {id: i_rice_flour, concept: ing/rice_flour, label: 在來米粉, role: 主料, qty: {value: 20, unit: g, raw_text: 20 g在來米粉 / rice flour, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 1/2小匙 鹽 / salt, evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/black_pepper, label: 黑胡椒, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 1/2小匙 黑胡椒 / black pepper, evidence: S1, status: sourced}}
+- {id: i_garlic_p, concept: ing/garlic_powder, label: 蒜粉, role: 香料, qty: {value: 0.5, unit: tsp, raw_text: 1/2小匙 蒜粉 / garlic powder, evidence: S1, status: sourced}}
+- {id: i_bp, concept: ing/baking_powder, label: 泡打粉, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 1/2小匙 泡打粉 / baking powder, evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水（燙海鮮、留高湯用）, role: 液體, qty: {value: 500, unit: ml, raw_text: 準備500cc. 水，加上兩大匙的米酒，煮滾。, evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 加上兩大匙的米酒，煮滾。, evidence: S1, status: sourced}}
+- {id: i_squid, concept: ing/squid, label: 花枝, role: 主料, qty: {value: 1, unit: cup, raw_text: 各1杯 花枝、蝦 / cuttlefish, shrimp（或是其他個人喜愛的海鮮料）, evidence: S1, status: sourced}}
+- {id: i_shrimp, concept: ing/shrimp, label: 蝦仁, role: 主料, qty: {value: 1, unit: cup, raw_text: 各1杯 花枝、蝦 / cuttlefish, shrimp（或是其他個人喜愛的海鮮料）, evidence: S1, status: sourced}}
+- {id: i_chives, concept: ing/chives, label: 韭菜, role: 輔料, optional: true, qty: {value: 1, unit: piece, raw_text: 1小束韭菜 / chives（選擇性）, evidence: S1, status: sourced, note: 來源標選擇性，可省略。}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥, role: 輔料, qty: {value: 8, unit: stalk, raw_text: 7～8支 蔥 / scallion, evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 1大匙 橄欖油 / extra virgin olive oil, evidence: S1, status: sourced, note: 來源寫橄欖油，用一般食用油即可。}}
+- {id: i_sesame, concept: ing/sesame_oil, label: 芝麻油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: 1小匙麻油 / sesame oil, evidence: S1, status: sourced}}
+- {id: i_egg, concept: ing/egg, label: 雞蛋, role: 主料, qty: {value: 2, unit: piece, raw_text: 2 pc 全蛋 / whole egg（額外裝盆打散）, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 2大匙醬油 / soy sauce, evidence: S1, status: sourced}}
+- {id: i_vinegar, concept: ing/vinegar, label: 醋, role: 調料, qty: {value: 4, unit: tsp, raw_text: 4小匙醋 / vinegar, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: 1小匙砂糖 / sugar, evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 20, unit: g, raw_text: 20 g大蒜 / garlic (約4瓣大蒜磨成泥）, evidence: S1, status: sourced}}
+- {id: i_sesame_seed, concept: ing/white_sesame, label: 白芝麻, role: 香料, qty: {value: 2, unit: tsp, raw_text: 2小匙白芝麻粒 / white sesame, evidence: S1, status: sourced}}
+- {id: i_chili, concept: ing/chili_powder, label: 辣椒粉, role: 調料, optional: true, qty: {value: 1, unit: tsp, raw_text: 1小匙辣椒粉 / chili powder, evidence: S1, status: sourced, note: 沾醬用，預設可省。}}
+states:
+- {id: s_cut, label: 切好的蔥、韭菜與海鮮, role: intermediate}
+- {id: s_blanch, label: 燙好瀝乾的海鮮與放涼的高湯, role: intermediate}
+- {id: s_batter, label: 拌好海鮮的麵糊, role: intermediate}
+- {id: s_sauce, label: 煎餅沾醬, role: intermediate}
+- {id: s_side1, label: 已煎好第一面的煎餅, role: intermediate}
+- {id: s_final, label: 韓式海鮮煎餅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 花枝切成 1 公分條、蝦剝殼，蔥與韭菜切成煎鍋長度或約 5 公分段
+  inputs: [i_squid, i_shrimp, i_scallion, i_chives]
+  outputs: [s_cut]
+  tool: tool/knife
+  completion: [{observe: 材料, target: 花枝成條、蝦已剝殼，蔥與韭菜長度一致, method: 目測}]
+- id: a2
+  technique: tech/blanch
+  term: 500 毫升水加 2 大匙米酒煮滾，花枝與蝦下鍋燙約 30 秒撈起瀝乾，高湯留 250 毫升放涼
+  inputs: [s_cut, i_water, i_wine]
+  outputs: [s_blanch]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 加上兩大匙的米酒，煮滾。, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 快速汆燙約30秒撈起瀝乾備用。, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 海鮮, target: 表面變色、已瀝乾；高湯已分出 250 毫升並放涼, method: 目測}]
+  note: 補寫依據：來源寫高湯放涼 5 到 10 分鐘再拌粉，避免熱湯把麵糊燙熟。
+- id: a3
+  technique: tech/combine
+  term: 中筋麵粉與在來米粉加鹽、黑胡椒、蒜粉、泡打粉拌勻，倒入放涼的高湯拌成麵糊，再拌入海鮮
+  inputs: [i_flour, i_rice_flour, i_salt, i_pepper, i_garlic_p, i_bp, s_blanch]
+  outputs: [s_batter]
+  tool: tool/bowl
+  completion: [{observe: 麵糊, target: 濃稠度像鬆餅麵糊，舀起會緩緩落下, method: 目測}]
+  note: 麵糊調好後盡快下鍋，以免出筋。
+- id: a4
+  technique: tech/combine
+  term: 蒜磨成泥，與醬油、醋、砂糖、白芝麻拌成沾醬；辣椒粉可省
+  inputs: [i_garlic, i_soy, i_vinegar, i_sugar, i_sesame_seed, i_chili]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion: [{observe: 醬汁, target: 砂糖溶解、材料拌勻, method: 目測}]
+- id: a5
+  technique: tech/pan_fry
+  term: 平底鍋中火熱油，先下蔥與韭菜，再倒入三分之一麵糊與部分蛋液，煎約 4 分鐘至底面金黃
+  inputs: [s_batter, i_oil, i_egg, s_cut]
+  outputs: [s_side1]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 放入1大匙橄欖油，以中火預熱。, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: 以中火煎約4分鐘至表面金黃色後，翻面。, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 底面, target: 表面定型、底面金黃, method: 目測}]
+  note: 這份材料約可做 3 張。蛋液分攤在每張表面。煎的時候不要蓋鍋蓋，才不會積水氣、邊緣才脆。
+- id: a6
+  technique: tech/pan_fry
+  term: 翻面後在邊緣淋一圈芝麻油，轉中小火再煎 4 到 5 分鐘至金黃，同樣做法煎完其餘兩張，切塊配沾醬
+  inputs: [s_side1, i_sesame, s_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 翻面後，可稍微將火力轉小一點，再煎4~5分鐘至金黃色即可起鍋, evidence: S1}
+    duration: {min_s: 240, max_s: 300, raw: 再煎4~5分鐘至金黃色即可起鍋, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 煎餅, target: 兩面金黃、邊緣酥脆, method: 目測}]
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 切成塊趁熱配沾醬吃，當餐吃完, method: null, evidence: S1}]
+  sensory_target: {color: 兩面金黃，邊緣更焦香, taste: 海鮮鮮甜、蔥香，沾醬鹹酸；辣椒粉可省, texture: 邊緣酥脆，中間軟Q，花枝有咬勁}
+notes:
+  total_min: '35'
+  time_basis: 來源標示準備 10 分鐘、料理 25 分鐘，合計 35 分鐘。

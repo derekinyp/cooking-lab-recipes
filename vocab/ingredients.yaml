@@ -281,3 +281,7 @@ concepts:
   - {id: ing/dried_jujube, zh: 紅棗, alt: [棗, 紅棗乾], note: "蔘雞湯 2026-11-29"}
   - {id: ing/ginseng, zh: 人蔘, alt: [人參, 高麗蔘, 蔘鬚], note: "蔘雞湯 2026-11-29"}
 
+  - {id: ing/rice_flour, zh: 在來米粉, alt: [粘米粉], note: "韓式海鮮煎餅 2026-11-29"}
+  - {id: ing/garlic_powder, zh: 蒜粉, note: "韓式海鮮煎餅 2026-11-29"}
+  - {id: ing/baking_powder, zh: 泡打粉, note: "韓式海鮮煎餅 2026-11-29"}
+
