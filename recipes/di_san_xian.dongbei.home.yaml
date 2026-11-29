@@ -1,0 +1,108 @@
+schema_version: '1.0'
+recipe:
+  id: di_san_xian.dongbei.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/di_san_xian
+  name: {zh_hant: 地三鮮, zh_hans: 地三鲜, en: "Di San Xian, Northeastern Home Style"}
+  variant: 東北家常版
+  summary: 馬鈴薯和茄子先炸到金黃，再與青椒、蒜末和蠔油芡汁一起快炒，三樣蔬菜各有口感，是東北最常見的家常素菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: '以台灣家庭兩口瓦斯爐、一只炒鍋就能完成的東北家常版，調味用台灣買得到的蠔油、芝麻油與太白粉。', claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: '份量與用語依台灣家庭廚房條件調整，主料名稱用馬鈴薯、青椒。', claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: '補寫依據：主來源標示 4 人份。'}
+  status: cross_checked
+  sources:
+  - {id: S1, title: '李錦記香港〈地三鮮〉', url: 'https://hk.lkk.com/zh-hk/recipes/stir-fried-eggplant-potato-and-green-bell-pepper', level: C, type: web, accessed: 2026-11-30, note: '主來源：繁體中文頁，主料與調味都有公克或湯匙份量，並標示 4 人份、準備 10 分鐘、烹煮 10 分鐘；份量全部取自這份。原引下廚房頁 2026-11-30 無法核對，改以此頁為準。'}
+  - {id: S2, title: '美食天下〈【地三鮮】我家飯桌上常有的家常菜〉', url: 'https://home.meishichina.com/recipe-78982.html', level: C, type: web, accessed: 2026-11-30, note: '對照來源：同樣是茄子、馬鈴薯、青椒分開炸再與蒜、芡汁同炒；主料以個數計，份量不採用。'}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_potato, concept: ing/potato, label: 馬鈴薯, role: 主料, qty: {value: 140, unit: g, raw_text: '馬鈴薯 (去皮，切滾刀塊 ) 140 克', evidence: S1, status: sourced}}
+- {id: i_eggplant, concept: ing/eggplant, label: 茄子, role: 主料, qty: {value: 140, unit: g, raw_text: '茄子 (切滾刀塊) 140 克', evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/green_pepper, label: 青椒, role: 主料, qty: {value: 140, unit: g, raw_text: '甜青椒 (切塊) 140 克', evidence: S1, status: sourced, note: '補寫依據：來源寫甜青椒，指不辣、肉厚的青椒或甜椒。'}}
+- {id: i_oil_stir, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: '食用油 1 湯匙', evidence: S1, status: sourced, note: '補寫依據：來源材料表 1 湯匙油，作法寫用來爆香蒜蓉、炒青椒。'}}
+- {id: i_oil_fry, concept: ing/cooking_oil, label: '食用油（炸用）', role: 油脂, qty: {qualitative: 適量, raw_text: '將薯塊及茄子用熱油分別炸至金黃色', evidence: S1, status: sourced, note: '補寫依據：來源只寫用熱油分別炸，未給炸油用量；用炒鍋、油量能大致蓋過材料即可。'}}
+- {id: i_oyster, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: '李錦記舊庄特級蠔油 2 湯匙', evidence: S1, status: sourced}}
+- {id: i_sesame, concept: ing/sesame_oil, label: 芝麻油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: '李錦記純香芝麻油 1 茶匙', evidence: S1, status: sourced}}
+- {id: i_starch, concept: ing/potato_starch, label: 太白粉, role: 芡粉, qty: {value: 1, unit: tsp, raw_text: '太白粉 1 茶匙', evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 4, unit: tbsp, raw_text: '水 4 湯匙', evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 1, unit: tbsp, raw_text: '李錦記蒜蓉 1 湯匙', evidence: S1, status: sourced, note: '補寫依據：來源用現成蒜蓉 1 湯匙；家裡可改用新鮮蒜末約 1 湯匙。'}}
+states:
+- {id: s_cut, label: 切好的三樣蔬菜, role: intermediate}
+- {id: s_sauce, label: 調好的芡汁, role: intermediate}
+- {id: s_potato_fried, label: 炸好的馬鈴薯, role: intermediate}
+- {id: s_eggplant_fried, label: 炸好的茄子, role: intermediate}
+- {id: s_pepper_fried, label: 炒香的青椒與蒜末, role: intermediate}
+- {id: s_final, label: 地三鮮, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 馬鈴薯去皮切滾刀塊，茄子切滾刀塊，青椒切塊，蒜末備好。
+  inputs: [i_potato, i_eggplant, i_pepper, i_garlic]
+  outputs: [s_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: '準備時間 10 分鐘', is_guide: true, evidence: S1, status: inferred}
+  completion: [{observe: 三樣蔬菜, target: 大小接近、表面擦乾，比較不噴油, method: 目測}]
+  note: '補寫依據：來源材料已註明切法，準備時間標 10 分鐘；切料約佔其中 8–10 分鐘。'
+- id: a2
+  technique: tech/combine
+  term: 把蠔油、芝麻油、太白粉和水在碗裡拌成芡汁。
+  inputs: [i_oyster, i_sesame, i_starch, i_water]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 芡汁, target: 太白粉完全化開、沒有顆粒, method: 目測}]
+  note: '補寫依據：來源在最後一步寫下芡汁，未單獨寫調汁時間；依一般調碗汁補 30–60 秒。'
+- id: a3
+  technique: tech/deep_fry
+  term: 炒鍋倒入適量油燒熱，先把馬鈴薯塊炸到表面金黃，撈出瀝油。
+  inputs: [s_cut, i_oil_fry]
+  outputs: [s_potato_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: '用熱油分別炸至金黃色', evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 馬鈴薯塊, target: 表面金黃、用筷子能戳得動, method: 目測}]
+  note: '補寫依據：來源寫用熱油分別炸至金黃，未寫火力和時間；依家常炸塊狀馬鈴薯補中大火 3–5 分鐘。不要用溫度計，油麵看到持續小泡即可下鍋。'
+- id: a4
+  technique: tech/deep_fry
+  term: 同一鍋熱油裡把茄子塊炸到表面金黃，撈出瀝油。
+  inputs: [s_cut, i_oil_fry]
+  outputs: [s_eggplant_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: '用熱油分別炸至金黃色', evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 茄子塊, target: 表面金黃、外皮定型, method: 目測}]
+  note: '補寫依據：來源寫茄子同樣炸至金黃瀝油，未寫時間；依家常炸茄塊補 2–4 分鐘，油溫不夠會吸油。'
+- id: a5
+  technique: tech/stir_fry
+  term: 倒掉多餘炸油，鍋中留 1 湯匙油，爆香蒜末後放入青椒翻炒。
+  inputs: [s_cut, i_oil_stir, i_garlic]
+  outputs: [s_pepper_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: '用 1 湯匙油爆香蒜蓉，加入甜青椒翻炒', evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 青椒, target: 顏色轉亮、還帶脆, method: 目測}]
+  note: '補寫依據：來源寫 1 湯匙油爆香蒜末再炒青椒，未寫時間；依快炒常識補 30–60 秒。'
+- id: a6
+  technique: tech/liu
+  term: 放進炸好的馬鈴薯和茄子，倒入芡汁炒勻至全熟。
+  inputs: [s_pepper_fried, s_potato_fried, s_eggplant_fried, s_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: '放進薯塊及茄子，下芡汁炒勻至全熟', evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 整鍋菜, target: 芡汁均勻裹住三樣蔬菜、馬鈴薯已熟透, method: 試吃與目測}]
+  note: '補寫依據：來源寫炒勻至全熟，未寫火力與時間；依溜炒收汁常識補大火 30–60 秒。'
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: '起鍋後趁熱上桌，10 分鐘內吃完', method: null, evidence: null, note: '補寫依據：炸過的蔬菜與勾芡醬汁放涼後口感會變軟，依一般家常做法建議趁熱食用。'}
+  sensory_target: {color: '蠔油醬色油亮、青椒還看得到翠綠', taste: '鹹鮮帶一點蠔油的甜香和蒜香', texture: '馬鈴薯鬆軟、茄子軟滑、青椒仍帶脆'}
+notes:
+  total_min: '20'
+  time_basis: '補寫依據：主來源標示準備 10 分鐘、烹煮 10 分鐘，合計約 20 分鐘；家裡分批炸製若油溫回升較慢，可能再多 3–5 分鐘。'
