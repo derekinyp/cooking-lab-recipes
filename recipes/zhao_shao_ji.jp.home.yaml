@@ -73,7 +73,7 @@ ingredients:
     evidence: S1
     status: sourced
 - id: i_rice_wine
-  concept: ing/rice_wine
+  concept: ing/cooking_wine
   label: 米酒
   role: 調料
   qty:
@@ -119,6 +119,7 @@ ingredients:
   role: 香料
   qty:
     raw_text: 食用油1小匙、黑胡椒少許
+    qualitative: 少許
     evidence: S1
     status: sourced
     note: 補寫依據：來源寫少許，不另計量。

@@ -14,6 +14,7 @@ recipe:
   - {id: cuisine/taiwanese.home, basis: "台灣小吃店與家庭常見的湯品做法，材料好買、一鍋到底", claim: primary, evidence: S1}
   - {id: cuisine/taiwanese, basis: "辣味來自白胡椒粉而非辣椒，酸味來自烏醋，是台式調味邏輯", claim: secondary, evidence: S1}
   - {id: region/taiwan, basis: "台灣小吃店常與水餃、鍋貼一起上桌", claim: primary, evidence: S1}
+  flavor_template: {ref: flavor/suanla, basis: "菜名為酸辣湯，味型範本 flavor/suanla 的例菜含酸辣湯；調味以烏醋與白胡椒為主", evidence: S1}
   servings: {value: 4, status: sourced, note: "來源標示 4 人份；高湯 1000 毫升，每份約 250 毫升"}
   status: cross_checked
   sources:
@@ -40,7 +41,7 @@ ingredients:
 - {id: i_black_vinegar, concept: ing/black_vinegar, label: "烏醋", role: 調料, qty: {value: 3, unit: tbsp, raw_text: "烏醋 3 tbsp", evidence: S1, status: sourced}}
 - {id: i_white_pepper, concept: ing/white_pepper_powder, label: "白胡椒粉", role: 香料, qty: {value: 1, unit: tsp, raw_text: "白胡椒粉 1 tsp", evidence: S1, status: sourced}}
 - {id: i_sesame_oil, concept: ing/sesame_oil, label: "香油", role: 油脂, qty: {value: 1, unit: tsp, raw_text: "香油 1 tsp", evidence: S1, status: sourced}}
-- {id: i_scallion, concept: ing/scallion, label: "蔥花", role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥花 少許", status: inferred, note: "補寫依據：來源只寫少許，以青蔥 1 根切蔥花、約 1 大匙計"}}
+- {id: i_scallion, concept: ing/scallion, label: "蔥花", role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥花 少許", status: inferred, note: "補寫依據：來源只寫少許，以青蔥 1 根切蔥花、約 1 大匙計", qualitative: 少許}}
 states:
 - {id: s_pork_ready, label: "醃好的豬肉絲", role: intermediate}
 - {id: s_veg_ready, label: "切好的蔬菜絲", role: intermediate}

@@ -64,10 +64,10 @@ ingredients:
   - {id: i_soy_a, concept: ing/soy_sauce, label: 醬油（調味料A）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油1大匙", evidence: M, status: sourced}}
   - {id: i_sweet_bean, concept: ing/sweet_bean_paste, label: 甜麵醬（調味料A）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "甜麵醬1大匙", evidence: M, status: sourced, note: "vocab 無對應食材概念"}}
   - {id: i_sugar_a, concept: ing/white_sugar, label: 糖（調味料A）, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "糖2大匙", evidence: M, status: sourced}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒（調味料A）, role: 調料, qty: {value: 4, unit: tbsp, raw_text: "米酒4大匙", evidence: M, status: sourced}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒（調味料A）, role: 調料, qty: {value: 4, unit: tbsp, raw_text: "米酒4大匙", evidence: M, status: sourced}}
   - {id: i_star_anise, concept: ing/star_anise, label: 八角（調味料B）, role: 香料, qty: {value: 4, unit: piece, raw_text: "八角4粒", evidence: M, status: sourced, note: "原文計數單位「粒」，暫對應 unit/piece；見「建議新增詞」"}}
   - {id: i_sugar_b, concept: ing/white_sugar, label: 糖（調味料B，梅乾菜用）, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "糖2大匙", evidence: M, status: sourced}}
-  - {id: i_soy_c, concept: ing/soy_sauce, label: 醬油（調味料C，塗肉皮用）, role: 調料, qty: {value: 1, unit: tsp, raw_text: "醬油少許", evidence: M, status: inferred, note: 補寫依據：塗豬皮只需薄薄一層，依一般家庭做法以 1 茶匙醬油均勻塗抹。}}
+  - {id: i_soy_c, concept: ing/soy_sauce, label: 醬油（調味料C，塗肉皮用）, role: 調料, qty: {value: 1, unit: tsp, raw_text: "醬油少許", evidence: M, status: inferred, note: 補寫依據：塗豬皮只需薄薄一層，依一般家庭做法以 1 茶匙醬油均勻塗抹。, qualitative: 少許}}
 
 states:
   - {id: s_pork_boiled, label: 滾水煮過的整塊五花肉}

@@ -36,28 +36,28 @@ states:
 - {id: s_final, label: 煮熟的蛋餃, role: final}
 actions:
 - id: a1
-  technique: tech/mix
+  technique: tech/combine
   term: 將白胡椒粉、蒜泥加入豬絞肉中拌勻，反覆揉捏摔打到肉產生黏性，再加入麻油、烏醋、醬油拌勻。
   inputs: [i_pork, i_pepper, i_garlic, i_sesame, i_vinegar, i_soy]
   outputs: [s_filling]
   tool: tool/bowl
   completion: [{observe: 肉餡, target: 醬料吸收、肉產生黏性, method: 觸感, evidence: S1}]
 - id: a2
-  technique: tech/mix
+  technique: tech/combine
   term: 將水加入玉米粉中，均勻混合至無粉粒。
   inputs: [i_starch, i_water]
   outputs: [s_starch_water]
   tool: tool/bowl
   completion: [{observe: 玉米粉水, target: 無粉粒, method: 目測, evidence: S1}]
 - id: a3
-  technique: tech/mix
+  technique: tech/combine
   term: 將蛋打散，加入玉米粉水混和均勻，過篩後備用。
   inputs: [i_egg, s_starch_water]
   outputs: [s_egg_mix]
   tool: tool/bowl
   completion: [{observe: 蛋液, target: 過篩後均勻細緻, method: 目測, evidence: S1}]
 - id: a4
-  technique: tech/portion
+  technique: tech/plate
   term: 將肉餡先分好大約一個 5 克的份量。
   inputs: [s_filling]
   outputs: [s_portioned]

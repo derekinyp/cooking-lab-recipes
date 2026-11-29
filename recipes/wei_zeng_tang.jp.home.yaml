@@ -104,7 +104,7 @@ ingredients:
     evidence: S1
     status: sourced
 - id: i_rice_wine
-  concept: ing/rice_wine
+  concept: ing/cooking_wine
   label: 米酒
   role: 調料
   qty:

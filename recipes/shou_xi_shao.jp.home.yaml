@@ -27,9 +27,9 @@ ingredients:
 - {id: i_konjac, concept: ing/konjac_noodle, label: 蒟蒻麵, role: 輔料, qty: {value: 1, unit: box, raw_text: 蒟蒻麵- - - - - - - - -1盒, evidence: S1, status: sourced}}
 - {id: i_egg, concept: ing/egg, label: 生食級雞蛋, role: 輔料, optional: true, qty: {raw_text: 生食級雞蛋 - - - - - -適量（※吃肉時沾著食用，可依照個人吃法準備這項食材）, evidence: S1, status: sourced}, note: 來源寫適量、可依個人吃法準備，預設可省略；想沾蛋再準備可生食的雞蛋。}
 - {id: i_sugar, concept: ing/nisato_sugar, label: 二砂糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 加入一大匙砂糖，與肉片煎至冒泡, evidence: S1, status: sourced, note: 材料表寫台灣二砂糖，步驟寫一大匙砂糖；沒有二砂糖時一般砂糖也可。}}
-- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced, note: 來源用豆麥醬油，一般醬油也可。}}
-- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 取一鍋加油適量, evidence: S1, status: inferred, note: 補寫依據：來源寫加油適量，沒給數字；依煎 300 公克牛肉片先放 1 大匙。}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 取一鍋加油適量, evidence: S1, status: inferred, note: 補寫依據：來源寫加油適量，沒給數字；依煎 300 公克牛肉片先放 1 大匙。, qualitative: 適量}}
 states:
 - {id: s_beef, label: 煎香並加了糖的牛肉, role: intermediate}
 - {id: s_sauce, label: 收濃的壽喜燒醬汁, role: intermediate}

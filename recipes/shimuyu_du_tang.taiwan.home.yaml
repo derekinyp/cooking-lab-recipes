@@ -63,7 +63,7 @@ ingredients:
   - {id: i_ginger, concept: ing/ginger, label: 薑絲, form: 絲, role: 香料, qty: {value: 25, unit: g, raw_text: "薑 約 25 公克，切絲", evidence: M, status: sourced, note: "M 原量。分兩次下：一半先煮湯底，另一半起鍋前放（M 作法 2、6）"}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥花, form: 蔥花, role: 輔料, qty: {value: 2, unit: stalk, raw_text: "青蔥 2 支，切蔥花", evidence: M, status: sourced}}
   - {id: i_water, concept: ing/water, label: 清水, role: 液體, qty: {value: 1000, unit: ml, raw_text: "清水 約 1,000 毫升", evidence: M, status: sourced}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒 1 大匙", evidence: M, status: sourced, note: "M 作法 6 最後調味時下，不在湯底階段下"}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒 1 大匙", evidence: M, status: sourced, note: "M 作法 6 最後調味時下，不在湯底階段下"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: null, unit: null, qualitative: 適量, raw_text: "鹽 適量", evidence: M, status: sourced, note: "M 原量為「適量」；M 建議魚肚熟成後先試味道再逐步加鹽"}}
   - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, optional: true, qty: {value: null, unit: null, qualitative: 少許, raw_text: "白胡椒 少許，可省略", evidence: M, status: sourced, note: "M 原量；可省略"}}
   - {id: i_celery, concept: ing/celery, label: 芹菜珠, role: 輔料, optional: true, qty: {value: 10, unit: g, raw_text: null, status: inferred, note: "M 作法 6「撒上蔥花或芹菜珠」，芹菜珠份量原文沒寫；與蔥花二擇一或並用皆依原文；補寫依據：芹菜珠作為撒在湯面的配料，依一般家庭少量點綴抓 10 公克；蔥花可改用芹菜珠，不必兩者都加。"}}

@@ -50,14 +50,14 @@ recipe:
 ingredients:
   - {id: i_shrimp, concept: ing/shrimp, label: 海蝦（處理成蝦仁）, form: 去腸（M 步驟寫「蝦仁去腸」）, role: 主料, qty: {value: 6, unit: liang, raw_text: "海蝦 6兩", evidence: M, status: sourced, note: "M 材料寫『海蝦 6兩』，步驟稱『蝦仁去腸』；是否帶殼購買、蝦仁大小原文沒寫。『兩』照原文保留，不換算克數（港制／市制兩重量原文沒寫）。"}}
   - {id: i_egg, concept: ing/egg, label: 雞蛋, role: 主料, qty: {value: 5, unit: piece, raw_text: "雞蛋 5隻", evidence: M, status: sourced}}
-  - {id: i_scallion, concept: ing/scallion, label: 蔥（上桌撒）, role: 輔料, qty: {value: 1, unit: tbsp, raw_text: "蔥 少許", evidence: M, status: inferred, note: "M 步驟 6『放上蔥，即成』；蔥的切法原文沒寫；補寫依據：蔥只用來上桌提香，切成蔥花約 1 大匙即可，屬一般家庭調味用量。"}}
+  - {id: i_scallion, concept: ing/scallion, label: 蔥（上桌撒）, role: 輔料, qty: {value: 1, unit: tbsp, raw_text: "蔥 少許", evidence: M, status: inferred, note: "M 步驟 6『放上蔥，即成』；蔥的切法原文沒寫；補寫依據：蔥只用來上桌提香，切成蔥花約 1 大匙即可，屬一般家庭調味用量。", qualitative: 少許}}
   - {id: i_oil_shrimp, concept: ing/cooking_oil, label: 油（炒蝦仁）, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "下油約1湯匙", evidence: M, status: sourced, note: "M 步驟 3；『約』為原文語氣，量照原文 1 湯匙記。"}}
   - {id: i_oil_egg, concept: ing/cooking_oil, label: 油（炒蛋）, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "下油約1湯匙", evidence: M, status: sourced, note: "M 步驟 5；第二次下油。"}}
   - {id: i_salt_mar, concept: ing/salt, label: 鹽（醃蝦仁）, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "鹽 1/2 茶匙", evidence: M, status: sourced, note: "M 醃料。"}}
   - {id: i_wp_mar, concept: ing/white_pepper_powder, label: 白胡椒粉（醃蝦仁）, role: 香料, qty: {value: 0.5, unit: tsp, raw_text: "白胡椒粉 1/2 茶匙", evidence: M, status: sourced, note: "M 醃料；M 貼士四：白胡椒粉可去蝦的腥味。"}}
   - {id: i_starch_mar, concept: ing/starch, label: 太白粉（醃蝦仁）, role: 芡粉, qty: {value: 0.5, unit: tsp, raw_text: "生粉 1/2 茶匙", evidence: M, status: sourced, note: "M 醃料；生粉是否先調水原文沒寫。"}}
   - {id: i_salt_egg, concept: ing/salt, label: 鹽（入蛋液）, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "鹽 1/2 茶匙", evidence: M, status: sourced, note: "M 調味料，步驟 4 加入蛋液。"}}
-  - {id: i_starch_egg, concept: ing/starch, label: 太白粉（入蛋液）, role: 芡粉, qty: {value: 0.25, unit: tsp, raw_text: "生粉 少許", evidence: M, status: inferred, note: "M 調味料；M 貼士三：雞蛋打勻後加入少許生粉，可令蝦仁炒蛋減少出水；補寫依據：蛋液加少許太白粉幫助減少出水，以 5 顆蛋加入 1/4 小匙作少量使用。"}}
+  - {id: i_starch_egg, concept: ing/starch, label: 太白粉（入蛋液）, role: 芡粉, qty: {value: 0.25, unit: tsp, raw_text: "生粉 少許", evidence: M, status: inferred, note: "M 調味料；M 貼士三：雞蛋打勻後加入少許生粉，可令蝦仁炒蛋減少出水；補寫依據：蛋液加少許太白粉幫助減少出水，以 5 顆蛋加入 1/4 小匙作少量使用。", qualitative: 少許}}
 
 states:
   - {id: s_egg_beaten, label: 打勻的蛋液}

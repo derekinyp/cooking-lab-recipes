@@ -58,7 +58,7 @@ ingredients:
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油（調味）, role: 調料, qty: {value: 1, unit: mid_spoon, raw_text: "醬油 1中匙", evidence: M, status: sourced, note: "「中匙」容量原文沒寫，不換算"}}
   - {id: i_oyster, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 1, unit: tsp, raw_text: "蠔油 1小匙", evidence: M, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 砂糖（調味）, role: 調料, qty: {value: 1, unit: tsp, raw_text: "糖 1小匙", evidence: M, status: sourced, note: "M 只寫「糖」，白糖或紅糖原文沒寫"}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒（調味）, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: M, status: sourced}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒（調味）, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: M, status: sourced}}
   - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, optional: true, qty: {value: null, unit: null, qualitative: 適量, raw_text: "白胡椒粉 適量", evidence: M, status: sourced, note: "最後起鍋前加"}}
   - {id: i_oil, concept: ing/cooking_oil, label: 油, role: 油脂, qty: {value: null, unit: null, qualitative: 適量, raw_text: "油 適量", evidence: M, status: sourced}}
   - {id: i_starch, concept: ing/starch, label: 太白粉（肉絲醃好後上漿）, role: 芡粉, qty: {value: 1, unit: mid_spoon, raw_text: "太白粉 1中匙", evidence: M, status: sourced}}
@@ -80,7 +80,7 @@ components:
         - {id: j_sugar, concept: ing/white_sugar, label: 糖（醃）, role: 調料, qty: {value: 1, unit: tsp, raw_text: "糖 1小匙", evidence: M, status: sourced}}
         - {id: j_garlic, concept: ing/garlic, label: 蒜泥（醃）, form: 泥, role: 香料, qty: {value: 1, unit: clove, raw_text: "蒜泥 1小瓣", evidence: M, status: sourced}}
         - {id: j_soy, concept: ing/soy_sauce, label: 醬油（醃）, role: 調料, qty: {value: 1, unit: tsp, raw_text: "醬油 1小匙", evidence: M, status: sourced}}
-        - {id: j_wine, concept: ing/rice_wine, label: 米酒（醃）, role: 調料, qty: {value: 1, unit: mid_spoon, raw_text: "米酒 1中匙", evidence: M, status: sourced}}
+        - {id: j_wine, concept: ing/cooking_wine, label: 米酒（醃）, role: 調料, qty: {value: 1, unit: mid_spoon, raw_text: "米酒 1中匙", evidence: M, status: sourced}}
         - {id: j_sesame, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: null, unit: null, qualitative: 適量, raw_text: "香油 適量", evidence: M, status: sourced}}
       actions:
         - id: ja1

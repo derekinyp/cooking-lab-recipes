@@ -103,6 +103,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：來源寫少許，依一般家常抓 3 片。
+    qualitative: 少許
 - id: i_anise
   concept: ing/star_anise
   label: 八角
@@ -124,6 +125,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：來源只寫適量，依 600 公克五花肉與蓋過材料的水量，抓 1 杯醬油。
+    qualitative: 適量
 - id: i_sugar
   concept: ing/rock_sugar
   label: 冰糖
@@ -135,8 +137,9 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：來源只寫適量，依台式滷肉甜度抓 2 大匙。
+    qualitative: 適量
 - id: i_wine
-  concept: ing/rice_wine
+  concept: ing/cooking_wine
   label: 米酒
   role: 調料
   qty:
@@ -146,6 +149,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：來源只寫適量，依一般家常抓半杯去腥。
+    qualitative: 適量
 - id: i_water
   concept: ing/water
   label: 水

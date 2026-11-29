@@ -119,7 +119,7 @@ ingredients:
     evidence: S1
     status: sourced
 - id: i_shaoxing_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty:

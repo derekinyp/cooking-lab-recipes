@@ -23,7 +23,7 @@ ingredients:
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油：1大匙", evidence: S2, status: sourced}}
 - {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醋：1大匙", evidence: S2, status: sourced}}
 - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "糖：1大匙", evidence: S2, status: sourced}}
-- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "芝麻香油：少許", evidence: S2, status: inferred, note: "補寫依據：S2 寫少許、S1 寫比例 1:1:1:1 可依口味調整，沒有給確切量；取 1 小匙，3 人份拌起來有香氣又不膩。"}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "芝麻香油：少許", evidence: S2, status: inferred, note: "補寫依據：S2 寫少許、S1 寫比例 1:1:1:1 可依口味調整，沒有給確切量；取 1 小匙，3 人份拌起來有香氣又不膩。", qualitative: 少許}}
 states:
 - {id: s_cut, label: 拍裂切段的小黃瓜, role: intermediate}
 - {id: s_salted, label: 鹽搓出水並擠乾的小黃瓜, role: intermediate}

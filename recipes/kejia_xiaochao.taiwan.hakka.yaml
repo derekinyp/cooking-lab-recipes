@@ -41,7 +41,7 @@ ingredients:
   - {id: i_chili, concept: ing/chili_fresh, label: 辣椒（最後分開加）, form: 段, role: 香料, qty: {value: 10, unit: g, raw_text: "辣椒 10克", evidence: M, status: sourced, note: "M 原量。M 原文辣椒與芹菜、蔥段同步拌入；本檔依家庭條件改為最後分開加（見 notes.spicy_split），不辣那份不放"}}
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油 1大匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_oyster, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "蠔油 1大匙", evidence: M, status: sourced, note: "M 原量"}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: M, status: sourced, note: "M 原量"}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: spoon, raw_text: "糖 1匙", evidence: M, status: sourced, note: "M 原文為『1匙』，未註明大匙或小匙，單位照原文『匙』保留，不自行指定大小"}}
   - {id: i_pepper, concept: ing/white_pepper_powder, label: 胡椒粉, role: 香料, qty: {value: 1, unit: spoon, raw_text: "胡椒粉 1匙", evidence: M, status: sourced, note: "M 原文為『胡椒粉 1匙』，未註明白／黑或大匙小匙，單位照原文『匙』保留"}}
   - {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋（起鍋前鍋邊嗆）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "烏醋 1大匙", evidence: M, status: sourced, note: "M 食材表為 1大匙，但步驟寫『嗆少許烏醋』，兩處不一致（見 (E)）"}}

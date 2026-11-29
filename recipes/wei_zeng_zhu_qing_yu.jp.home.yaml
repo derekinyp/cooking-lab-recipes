@@ -71,6 +71,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：主來源寫「適量」，依兩塊鯖魚的份量補為 1 小匙，約 5 公克，撒完靜置後擦掉。
+    qualitative: 適量
 - id: i_scallion
   concept: ing/scallion
   label: 蔥

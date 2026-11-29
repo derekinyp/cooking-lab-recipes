@@ -53,8 +53,8 @@ ingredients:
   - {id: i_ginger, concept: ing/ginger, label: 薑, form: 絲, role: 香料, qty: {value: 1, unit: slice, raw_text: "薑1片", evidence: M, status: sourced, note: "M 食材表寫 1 片；步驟 2 把薑切絲"}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜末（瓶裝）, form: 蓉, role: 輔料, product: true, qty: {value: 3, unit: tsp, raw_text: "李錦記蒜蓉3茶匙", evidence: M, status: sourced}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "鹽½ 茶匙", evidence: M, status: sourced}}
-  - {id: i_wine, concept: ing/cooking_wine, label: 紹興酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "紹興酒1湯匙", evidence: M, status: sourced}}
-  - {id: i_soy, concept: ing/soy_sauce_light, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "李錦記特鮮生抽2湯匙", evidence: M, status: sourced}}
+  - {id: i_wine, concept: ing/shaoxing_wine, label: 紹興酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "紹興酒1湯匙", evidence: M, status: sourced}}
+  - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "李錦記特鮮生抽2湯匙", evidence: M, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥花, form: 蔥花, role: 輔料, qty: {value: 2, unit: tbsp, raw_text: "蔥花2湯匙", evidence: M, status: sourced}}
   - {id: i_oil, concept: ing/cooking_oil, label: 油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: null, status: inferred, note: "M 食材表未列油；步驟寫「以中火燒熱油」，用量原文沒寫，不補估。M 無奶油、無糖；補寫依據：炒鍋先熱油後炒薑蒜，10 隻蝦約用 1 大匙油即可潤鍋，屬一般家庭做法。"}}
 

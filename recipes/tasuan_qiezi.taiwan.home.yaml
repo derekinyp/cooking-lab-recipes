@@ -224,7 +224,7 @@ components:
             evidence: M1
             status: sourced
         - id: j_soy_light
-          concept: ing/soy_sauce_light
+          concept: ing/soy_sauce
           label: 醬油（一般醬油，調味用）
           role: 調料
           qty:

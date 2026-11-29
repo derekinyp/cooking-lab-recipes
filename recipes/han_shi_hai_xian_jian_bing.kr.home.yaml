@@ -24,7 +24,7 @@ ingredients:
 - {id: i_garlic_p, concept: ing/garlic_powder, label: 蒜粉, role: 香料, qty: {value: 0.5, unit: tsp, raw_text: 1/2小匙 蒜粉 / garlic powder, evidence: S1, status: sourced}}
 - {id: i_bp, concept: ing/baking_powder, label: 泡打粉, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 1/2小匙 泡打粉 / baking powder, evidence: S1, status: sourced}}
 - {id: i_water, concept: ing/water, label: 水（燙海鮮、留高湯用）, role: 液體, qty: {value: 500, unit: ml, raw_text: 準備500cc. 水，加上兩大匙的米酒，煮滾。, evidence: S1, status: sourced}}
-- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 加上兩大匙的米酒，煮滾。, evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 加上兩大匙的米酒，煮滾。, evidence: S1, status: sourced}}
 - {id: i_squid, concept: ing/squid, label: 花枝, role: 主料, qty: {value: 1, unit: cup, raw_text: 各1杯 花枝、蝦 / cuttlefish, shrimp（或是其他個人喜愛的海鮮料）, evidence: S1, status: sourced}}
 - {id: i_shrimp, concept: ing/shrimp, label: 蝦仁, role: 主料, qty: {value: 1, unit: cup, raw_text: 各1杯 花枝、蝦 / cuttlefish, shrimp（或是其他個人喜愛的海鮮料）, evidence: S1, status: sourced}}
 - {id: i_chives, concept: ing/chives, label: 韭菜, role: 輔料, optional: true, qty: {value: 1, unit: piece, raw_text: 1小束韭菜 / chives（選擇性）, evidence: S1, status: sourced, note: 來源標選擇性，可省略。}}

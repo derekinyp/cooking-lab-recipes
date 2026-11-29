@@ -59,7 +59,7 @@ ingredients:
   - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "香油 1大匙", evidence: C1, status: sourced}}
   - {id: i_mayou, concept: ing/black_sesame_oil, label: 麻油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "麻油 1大匙", evidence: C1, status: sourced, note: "C1 在『翻炒拌勻』與『最後鍋邊淋上』兩處用麻油，分配原文沒寫"}}
   - {id: i_soypaste, concept: ing/soy_paste, label: 醬油膏, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油膏 2大匙", evidence: C1, status: sourced}}
-  - {id: i_wine_finish, concept: ing/rice_wine, label: 米酒（鍋邊淋）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "最後鍋邊淋上米酒、麻油即可上桌", status: inferred, note: "食材表的米酒 2 大匙在三杯醬汁裡；最後淋的米酒量原文沒寫；補寫依據：食材表三杯醬汁中的米酒為 2 大匙，另留 1 大匙於起鍋前鍋邊淋入，依一般家庭做法分配。"}}
+  - {id: i_wine_finish, concept: ing/cooking_wine, label: 米酒（鍋邊淋）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "最後鍋邊淋上米酒、麻油即可上桌", status: inferred, note: "食材表的米酒 2 大匙在三杯醬汁裡；最後淋的米酒量原文沒寫；補寫依據：食材表三杯醬汁中的米酒為 2 大匙，另留 1 大匙於起鍋前鍋邊淋入，依一般家庭做法分配。"}}
 
 components:
   - id: c_sauce
@@ -77,7 +77,7 @@ components:
       ingredients:
         - {id: j_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油 1大匙", evidence: C1, status: sourced}}
         - {id: j_sugar, concept: ing/rock_sugar, label: 冰糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "冰糖 1大匙", evidence: C1, status: sourced}}
-        - {id: j_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: C1, status: sourced}}
+        - {id: j_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: C1, status: sourced}}
         - {id: j_water, concept: ing/water, label: 水, role: 液體, qty: {value: 60, unit: ml, raw_text: "水 60cc", evidence: C1, status: sourced}}
       actions:
         - id: j1

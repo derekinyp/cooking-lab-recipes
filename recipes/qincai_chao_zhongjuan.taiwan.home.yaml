@@ -22,9 +22,9 @@ ingredients:
 - {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 3, unit: g, raw_text: "蒜末3公克", evidence: S1, status: sourced}}
 - {id: i_chili, concept: ing/chili_fresh, label: 辣椒片, role: 香料, optional: true, qty: {value: 5, unit: g, raw_text: "辣椒片5公克", evidence: S1, status: sourced}, note: "來源預設與蒜末一起爆香；家常預設不辣，改為起鍋前可選。"}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "取鍋燒熱後加入1大匙油", evidence: S1, status: sourced}}
-- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽少許", evidence: S1, status: inferred, note: "補寫依據：來源只寫「鹽少許」未給數字，依一般家常海鮮快炒口味補為1/4小匙。"}}
-- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "糖少許", evidence: S1, status: inferred, note: "補寫依據：來源只寫「糖少許」未給數字，依一般家常快炒提味補為1/4小匙。"}}
-- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 液體, qty: {value: 1, unit: tsp, raw_text: "米酒1小匙", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽少許", evidence: S1, status: inferred, note: "補寫依據：來源只寫「鹽少許」未給數字，依一般家常海鮮快炒口味補為1/4小匙。", qualitative: 少許}}
+- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "糖少許", evidence: S1, status: inferred, note: "補寫依據：來源只寫「糖少許」未給數字，依一般家常快炒提味補為1/4小匙。", qualitative: 少許}}
+- {id: i_rice_wine, concept: ing/cooking_wine, label: 米酒, role: 液體, qty: {value: 1, unit: tsp, raw_text: "米酒1小匙", evidence: S1, status: sourced}}
 states:
 - {id: s_squid_cut, label: 中卷片, role: intermediate}
 - {id: s_squid_blanched, label: 汆燙過的中卷片, role: intermediate}

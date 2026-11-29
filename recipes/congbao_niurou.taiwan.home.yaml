@@ -63,7 +63,7 @@ ingredients:
   - {id: i_m_starch, concept: ing/starch, label: 太白粉（最後拌入）, role: 芡粉, qty: {value: 0.5, unit: tsp, raw_text: "太白粉1/2小匙", evidence: S1, status: sourced}, note: "S1 小撇步：先讓肉絲吸收醬汁風味，最後才加太白粉，避免阻斷入味、並形成保護膜使口感軟嫩"}
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油（調味）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油1大匙", evidence: S1, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 細砂糖（調味）, role: 調料, qty: {value: 1, unit: tsp, raw_text: "細砂糖1小匙", evidence: S1, status: sourced}}
-  - {id: i_oil, concept: ing/cooking_oil, label: 沙拉油（爆香用）, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "倒入少許沙拉油", evidence: S1, status: inferred, note: 補寫依據：150 公克牛肉以不過油方式直接拌炒，少量油足以潤鍋並爆香蒜片，取 1 小匙。}, note: "S1 只寫『少許』，沒給量；對照：S2『3大匙的油』、S3『1大匙的油』"}
+  - {id: i_oil, concept: ing/cooking_oil, label: 沙拉油（爆香用）, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "倒入少許沙拉油", evidence: S1, status: inferred, note: 補寫依據：150 公克牛肉以不過油方式直接拌炒，少量油足以潤鍋並爆香蒜片，取 1 小匙。, qualitative: 少許}, note: "S1 只寫『少許』，沒給量；對照：S2『3大匙的油』、S3『1大匙的油』"}
 
 states:
   - {id: s_veg_cut, label: 切段的青蔥、去籽切絲的紅辣椒、蒜片}

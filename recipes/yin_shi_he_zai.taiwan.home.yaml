@@ -18,14 +18,14 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - {id: i_oyster, concept: ing/oyster, label: 蚵仔, role: 主料, qty: {value: 200, unit: g, raw_text: 蚵仔200公克, evidence: S1, status: sourced}}
-- {id: i_tofu, concept: ing/silken_tofu, label: 盒裝豆腐, role: 配料, qty: {value: 1, unit: piece, raw_text: 盒裝豆腐1盒, evidence: S1, status: sourced}}
+- {id: i_tofu, concept: ing/silken_tofu, label: 盒裝豆腐, role: 輔料, qty: {value: 1, unit: piece, raw_text: 盒裝豆腐1盒, evidence: S1, status: sourced}}
 - {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 10, unit: g, raw_text: 薑末10公克, evidence: S1, status: sourced}}
 - {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 8, unit: g, raw_text: 蒜末8公克, evidence: S1, status: sourced}}
 - {id: i_chili, concept: ing/chili_fresh, label: 辣椒, role: 香料, optional: true, qty: {value: 10, unit: g, raw_text: 辣椒末10公克, evidence: S1, status: sourced}, note: 來源預設與蒜末一起爆香；家常預設不辣，改為可另加。}
 - {id: i_douchi, concept: ing/douchi, label: 豆豉, role: 主料, qty: {value: 20, unit: g, raw_text: 豆豉20公克, evidence: S1, status: sourced}}
-- {id: i_scallion, concept: ing/scallion, label: 蔥花, role: 配料, qty: {value: 30, unit: g, raw_text: 蔥花30公克, evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥花, role: 輔料, qty: {value: 30, unit: g, raw_text: 蔥花30公克, evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 熱鍋下1大匙油, evidence: S1, status: sourced}}
-- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tsp, raw_text: 米酒1茶匙, evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tsp, raw_text: 米酒1茶匙, evidence: S1, status: sourced}}
 - {id: i_paste, concept: ing/soy_paste, label: 醬油膏, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 醬油膏2大匙, evidence: S1, status: sourced}}
 - {id: i_sugar, concept: ing/white_sugar, label: 細砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: 細糖1茶匙, evidence: S1, status: sourced}}
 - {id: i_water, concept: ing/water, label: 水, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}}

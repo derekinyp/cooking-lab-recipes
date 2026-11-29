@@ -58,7 +58,7 @@ ingredients:
   - {id: i_garlic, concept: ing/garlic, label: 蒜（切片）, form: 片, role: 輔料, qty: {value: 3, unit: clove, raw_text: "Garlic cloves, sliced 3 cloves", evidence: H1, status: sourced}}
   - {id: i_ginger, concept: ing/ginger, label: 薑片, form: 片, role: 輔料, qty: {value: 3, unit: slice, raw_text: "Ginger slices 3 slices", evidence: H1, status: sourced}}
   - {id: i_douban, concept: ing/pixian_doubanjiang, label: 豆瓣醬（郫縣豆瓣／辣豆瓣）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "Doubanjiang (chili bean paste) 1 tbsp", evidence: H1, status: sourced, note: "H1：Pixian doubanjiang is the gold standard"}}
-  - {id: i_soy_light, concept: ing/soy_sauce_light, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "Light soy sauce 1 tbsp", evidence: H1, status: sourced}}
+  - {id: i_soy_light, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "Light soy sauce 1 tbsp", evidence: H1, status: sourced}}
   - {id: i_soy_dark, concept: ing/soy_sauce_dark, label: 蔭油（深色醬油，上色用）, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "Dark soy sauce 1/2 tsp", evidence: H1, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "Sugar 1/2 tsp", evidence: H1, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥（蔥段）, form: 段, role: 輔料, qty: {value: 2, unit: stalk, raw_text: "Scallions 2 stalks", evidence: H1, status: sourced}}

@@ -23,7 +23,7 @@ ingredients:
 - {id: i_shrimp, concept: ing/dried_shrimp, label: 蝦米, role: 輔料, qty: {raw_text: 蝦米1小碗（洗淨泡水）, evidence: S1, status: sourced}}
 - {id: i_mushroom, concept: ing/shiitake_dried, label: 乾香菇, role: 輔料, qty: {value: 3, unit: piece, raw_text: 乾香菇3朵（洗淨泡水，去蒂頭）, evidence: S1, status: sourced}}
 - {id: i_celery, concept: ing/celery, label: 芹菜, role: 輔料, qty: {value: 3, unit: stalk, raw_text: 芹菜3支, evidence: S1, status: sourced}}
-- {id: i_bok, concept: ing/xiao_bai_cai, label: 小白菜, role: 輔料, qty: {value: 1, unit: bunch, raw_text: 小白菜1把, evidence: S1, status: sourced}}
+- {id: i_bok, concept: ing/xiao_bai_cai, label: 小白菜, role: 輔料, qty: {value: 1, unit: handful, raw_text: 小白菜1把, evidence: S1, status: sourced}}
 - {id: i_chive, concept: ing/chives, label: 韭菜, role: 輔料, optional: true, qty: {raw_text: 韭菜1小把（視個人喜好添加）, evidence: S1, status: sourced}, note: 來源寫視個人喜好添加，預設可省略。}
 - {id: i_stock, concept: ing/stock_light, label: 高湯, role: 調料, qty: {value: 300, unit: ml, raw_text: 高湯300c.c., evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 60, unit: ml, raw_text: 植物油60ml, evidence: S1, status: sourced}}
@@ -31,8 +31,8 @@ ingredients:
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: 鹽巴1茶匙, evidence: S1, status: sourced}}
 - {id: i_salt_water, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: 1茶匙鹽, evidence: S1, status: sourced}, note: 用來煮湯圓的滾水調味。}
 - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: 糖1茶匙, evidence: S1, status: sourced}}
-- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}}
-- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {raw_text: 胡椒粉少許, evidence: S1, status: sourced}}
+- {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {raw_text: 胡椒粉少許, evidence: S1, status: sourced, qualitative: 少許}}
 states:
 - {id: s_shallot_oil, label: 紅蔥油與紅蔥酥, role: intermediate}
 - {id: s_cut, label: 切好的配料, role: intermediate}

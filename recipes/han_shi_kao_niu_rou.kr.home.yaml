@@ -103,6 +103,7 @@ ingredients:
     note: 補寫依據：來源寫「沙拉油適量」，沒給數字，依一般家常炒肉用量補為 1 大匙。
     raw_text: 沙拉油適量
     evidence: S1
+    qualitative: 適量
 - id: i_sugar
   concept: ing/yellow_sugar
   label: 黃糖
@@ -124,7 +125,7 @@ ingredients:
     evidence: S1
     status: sourced
 - id: i_rice_wine
-  concept: ing/rice_wine
+  concept: ing/cooking_wine
   label: 米酒
   role: 調料
   qty:

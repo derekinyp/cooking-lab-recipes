@@ -80,7 +80,7 @@ ingredients:
   - {id: i_tomato, concept: ing/tomato, label: 番茄, role: 輔料, qty: {value: 2, unit: piece, raw_text: "蕃茄 2 顆", evidence: C1, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥, role: 輔料, qty: {value: 3, unit: stalk, raw_text: "蔥 3 根", evidence: C1, status: sourced}}
   - {id: i_oil_fry, concept: ing/cooking_oil, label: 油（煎排骨）, role: 油脂, qty: {value: 30, unit: ml, raw_text: "平底鍋放入比平時炒菜要多一點的油", evidence: C1, status: inferred, note: "C1 沒給量；補寫依據：煎 500 公克排骨使用平底鍋少油煎，油量抓約 2 大匙（30 毫升），依一般家庭煎肉用油量。"}}
-  - {id: i_oil_stir, concept: ing/cooking_oil, label: 油（炒料）, role: 油脂, qty: {value: 15, unit: ml, raw_text: "炒鍋燒熱後加入少許油", evidence: C1, status: inferred, note: "C1 沒給量；補寫依據：炒洋蔥與蔥白用少許油，抓約 1 大匙（15 毫升），依一般家庭炒料用油量。"}}
+  - {id: i_oil_stir, concept: ing/cooking_oil, label: 油（炒料）, role: 油脂, qty: {value: 15, unit: ml, raw_text: "炒鍋燒熱後加入少許油", evidence: C1, status: inferred, note: "C1 沒給量；補寫依據：炒洋蔥與蔥白用少許油，抓約 1 大匙（15 毫升），依一般家庭炒料用油量。", qualitative: 少許}}
 
 components:
   - id: c_marinade

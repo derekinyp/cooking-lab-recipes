@@ -38,7 +38,7 @@ ingredients:
   - {id: i_shiitake, concept: ing/shiitake_fresh, label: 新鮮香菇（去蒂對切）, role: 輔料, qty: {value: 10, unit: piece, raw_text: "新鮮香菇10朵", evidence: M, status: sourced, note: "M 用鮮香菇，無泡發步驟；對照 S2 寫香菇「稍微泡水一下」，未註明鮮、乾"}}
   - {id: i_ginger, concept: ing/ginger, label: 薑片, form: 片, role: 香料, qty: {value: 5, unit: slice, raw_text: "薑片5片", evidence: M, status: sourced}}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 8, unit: cup, raw_text: "水8杯", evidence: M, status: sourced, note: "M 原量；『杯』容量 M 沒定義，不換算（M 作法第 4 步也寫『將8杯水倒入湯鍋中』）"}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: null, unit: cup, qualitative: "1/3杯", raw_text: "米酒1/3杯", evidence: M, status: sourced, note: "原文是分數 1/3，數值欄存不了分數，所以用文字欄照原文記「1/3杯」，不轉成小數；杯容量不換算"}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: null, unit: cup, qualitative: "1/3杯", raw_text: "米酒1/3杯", evidence: M, status: sourced, note: "原文是分數 1/3，數值欄存不了分數，所以用文字欄照原文記「1/3杯」，不轉成小數；杯容量不換算"}}
   - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 調料, qty: {value: null, unit: tbsp, qualitative: "1/3大匙", raw_text: "香油1/3大匙", evidence: M, status: sourced, note: "原文是分數 1/3，用文字欄照原文記，不轉成小數"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: null, unit: tbsp, qualitative: "1/3大匙", raw_text: "鹽1/3大匙", evidence: M, status: sourced, note: "原文是分數 1/3，用文字欄照原文記，不轉成小數"}}
   - {id: i_dashi_msg, concept: ing/msg, label: 柴魚味精, role: 調料, qty: {value: null, unit: tbsp, qualitative: "1/3大匙", raw_text: "柴魚味精1/3大匙", evidence: M, status: sourced, note: "原文是分數 1/3，用文字欄照原文記，不轉成小數。vocab 只有 ing/msg（味精），柴魚味精列建議新增詞"}}

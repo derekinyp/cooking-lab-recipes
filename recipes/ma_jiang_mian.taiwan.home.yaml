@@ -115,6 +115,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：來源寫適量，依 4 人份拌麵抓 2 瓣。
+    qualitative: 適量
 - id: i_sesame_oil
   concept: ing/sesame_oil
   label: 香油（或麻油）
@@ -137,6 +138,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：來源寫適量，依 4 人份抓 1 條切絲。
+    qualitative: 適量
 states:
 - id: s_garlic
   label: 蒜末

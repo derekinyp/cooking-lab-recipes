@@ -60,9 +60,9 @@ ingredients:
   - {id: i_ginger, concept: ing/ginger, label: 薑片, form: 片, role: 輔料, qty: {value: 10, unit: g, raw_text: "薑片10公克", evidence: M, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥段, form: 段, role: 輔料, qty: {value: 10, unit: g, raw_text: "蔥段10公克", evidence: M, status: sourced}, note: "M 分兩處用：汆燙沸水放一部分、煮湯放「部分蔥段」；各用多少原文沒寫"}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 1500, unit: ml, raw_text: "水1500cc", evidence: M, status: sourced}, note: "原文單位 cc；vocab 無 cc 條，量值對應 ml，raw_text 保留原文 cc，不換算"}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽1小匙", evidence: M, status: sourced}}
-  - {id: i_sugar, concept: ing/rock_sugar, label: 冰糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "冰糖少許", evidence: M, status: inferred, note: 補寫依據：原配方標示冰糖少許；以 1500 毫升湯和 60 公克新鮮鳳梨的清甜湯底，先用 1 小匙冰糖調味，再依口味微調。}}
+  - {id: i_sugar, concept: ing/rock_sugar, label: 冰糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "冰糖少許", evidence: M, status: inferred, note: 補寫依據：原配方標示冰糖少許；以 1500 毫升湯和 60 公克新鮮鳳梨的清甜湯底，先用 1 小匙冰糖調味，再依口味微調。, qualitative: 少許}}
 
 states:
   - {id: s_chicken_blanched, label: 汆燙撈出的雞肉塊}

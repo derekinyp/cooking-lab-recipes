@@ -10,6 +10,7 @@ recipe:
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台灣常見的眷村家常小炒，用白醋、醬油與花椒，在家用炒鍋即可完成, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 愛料理台灣食譜作者分享的家常版本，食材與調味貼近台灣市場, claim: primary, evidence: S1}
+  flavor_template: {ref: flavor/suanla, basis: "菜名為酸辣馬鈴薯絲，味型範本 flavor/suanla 的例菜含酸辣土豆絲；調味以白醋、醬油與花椒為主", evidence: S1}
   servings: {value: 4, status: sourced, raw_text: 4 人份, evidence: S1}
   status: cross_checked
   sources:
@@ -21,11 +22,11 @@ ingredients:
 - {id: i_chili, concept: ing/chili_fresh, label: 辣椒, role: 香料, optional: true, qty: {value: 1, unit: piece, raw_text: 辣椒 1條, evidence: S1, status: sourced}, note: 來源預設下鍋爆香；家常預設不辣，改為可另加。}
 - {id: i_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, qty: {value: 1, unit: pinch, raw_text: 花椒 1撮, evidence: S1, status: sourced}}
 - {id: i_bell, concept: ing/bell_pepper, label: 紅甜椒, role: 輔料, qty: {value: 1, unit: piece, raw_text: 紅甜椒 1小片, evidence: S1, status: sourced}}
-- {id: i_scallion, concept: ing/scallion, label: 青蔥, role: 輔料, qty: {raw_text: 青蔥 一些, evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 青蔥, role: 輔料, qty: {raw_text: 青蔥 一些, evidence: S1, status: sourced, qualitative: 一些}}
 - {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 1, unit: clove, raw_text: 大蒜 1瓣, evidence: S1, status: sourced}}
 - {id: i_vinegar, concept: ing/white_vinegar, label: 白醋, role: 調料, qty: {value: 4, unit: tbsp, raw_text: 白醋 4大匙, evidence: S1, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 醬油 1大匙, evidence: S1, status: sourced}}
-- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {raw_text: 鹽 少許, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {raw_text: 鹽 少許, evidence: S1, status: sourced, qualitative: 少許}}
 - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 糖 0.5小匙, evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 2, unit: tbsp, status: inferred, note: 補寫依據：來源只寫加油，未給份量，依一般家常快炒取 2 大匙。}}
 states:
@@ -45,7 +46,7 @@ actions:
   tool: tool/board
   completion: [{observe: 馬鈴薯絲, target: 粗細均勻的細絲, method: 目測, evidence: S1}]
 - id: a2
-  technique: tech/soak
+  technique: tech/wash_soak
   term: 將馬鈴薯絲泡在加了1大匙白醋的清水中，洗去表面的澱粉。
   inputs: [s_potato_cut, i_vinegar]
   outputs: [s_potato_soaked]

@@ -53,9 +53,9 @@ ingredients:
   - {id: i_scallion, concept: ing/scallion, label: 蔥末, form: 末, role: 輔料, qty: {value: 5, unit: g, raw_text: "蔥末5公克", evidence: M, status: sourced}}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 600, unit: ml, raw_text: "水600㏄", evidence: M, status: sourced, note: "M 原量；㏄ 照原文保留，等同毫升。此為煮湯用水"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽1/4小匙", evidence: M, status: sourced}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
-  - {id: i_powder, concept: ing/chicken_powder, label: 鮮雞粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鮮雞粉少許", evidence: M, status: inferred, note: "M 原量；vocab ing/chicken_powder 中文名為雞粉，「鮮雞粉」為別名（見 D）；補寫依據：水 600 毫升煮成約 3 人份清湯，雞粉以一般家庭做法先加 1/4 小匙提鮮。"}}
-  - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {value: 0.125, unit: tsp, raw_text: "白胡椒粉少許", evidence: M, status: inferred, note: 補寫依據：白胡椒粉以一般家庭做法先加 1/8 小匙提香，不蓋過蛤蜊味。}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
+  - {id: i_powder, concept: ing/chicken_powder, label: 鮮雞粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鮮雞粉少許", evidence: M, status: inferred, note: "M 原量；vocab ing/chicken_powder 中文名為雞粉，「鮮雞粉」為別名（見 D）；補寫依據：水 600 毫升煮成約 3 人份清湯，雞粉以一般家庭做法先加 1/4 小匙提鮮。", qualitative: 少許}}
+  - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {value: 0.125, unit: tsp, raw_text: "白胡椒粉少許", evidence: M, status: inferred, note: 補寫依據：白胡椒粉以一般家庭做法先加 1/8 小匙提香，不蓋過蛤蜊味。, qualitative: 少許}}
 
 states:
   - {id: s_clam_soaked, label: 泡水吐沙、洗淨備用的蛤蜊}

@@ -61,7 +61,7 @@ ingredients:
   - {id: i_ginger, concept: ing/ginger, label: 薑片, form: 片, role: 輔料, qty: {value: 20, unit: g, raw_text: "薑片20公克", evidence: M, status: sourced}}
   - {id: i_meat_sauce, concept: ing/red_scallion_meat_sauce, label: 紅蔥肉燥, role: 調料, qty: {value: 5, unit: tbsp, raw_text: "牛頭牌紅蔥肉燥5大匙", evidence: M, status: sourced}}
   - {id: i_stock, concept: ing/stock_light, label: 原味高湯, role: 液體, qty: {value: 200, unit: ml, raw_text: "牛頭牌原味高湯200㏄", evidence: M, status: sourced}}
-  - {id: i_oil, concept: ing/cooking_oil, label: 油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "熱鍋下少許油", evidence: M, status: inferred, note: "M 只寫「少許油」，無數字；補寫依據：一般家庭做法以 1 小匙油潤鍋，足以爆香蔥段、薑片與蔬菜。"}}
+  - {id: i_oil, concept: ing/cooking_oil, label: 油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "熱鍋下少許油", evidence: M, status: inferred, note: "M 只寫「少許油」，無數字；補寫依據：一般家庭做法以 1 小匙油潤鍋，足以爆香蔥段、薑片與蔬菜。", qualitative: 少許}}
 
 states:
   - {id: s_cabbage_cut, label: 切大塊的大白菜}

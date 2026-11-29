@@ -100,6 +100,7 @@ ingredients:
     evidence: M
     status: inferred
     note: 補寫依據：來源只寫適量，依 1 碗飯先抓 1/4 茶匙，炒的時候再依口味調整。
+    qualitative: 適量
 - id: i_pepper
   concept: ing/white_pepper_powder
   label: 白胡椒粉
@@ -111,6 +112,7 @@ ingredients:
     evidence: M
     status: inferred
     note: 補寫依據：來源只寫適量，依 1 碗飯先抓 1/4 茶匙，炒的時候再依口味調整。
+    qualitative: 適量
 states:
 - id: s_egg
   label: 打散的蛋液

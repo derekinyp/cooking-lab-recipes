@@ -51,10 +51,10 @@ ingredients:
   - {id: i_tripe, concept: ing/pork_tripe, label: 豬肚, role: 主料, qty: {value: 0.5, unit: piece, raw_text: "豬肚1/2個", evidence: M, status: sourced, note: "M 原量；1/2 為分數，數值欄存 0.5，原句照留 raw_text。"}}
   - {id: i_suancai, concept: ing/suancai, label: 酸菜, form: 斜片, role: 主料, qty: {value: 2, unit: slice, raw_text: "酸菜2片", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_ginger_shred, concept: ing/ginger, label: 薑絲, form: 絲, role: 輔料, qty: {value: 50, unit: g, raw_text: "薑絲50公克", evidence: M, status: sourced}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced, note: "M 材料 B，用於煮豬肚去膻"}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced, note: "M 材料 B，用於煮豬肚去膻"}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥, form: 段, role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥1支", evidence: M, status: sourced, note: "M 材料 B"}}
   - {id: i_ginger_slice, concept: ing/ginger, label: 薑片, form: 片, role: 香料, qty: {value: 2, unit: slice, raw_text: "薑片2片", evidence: M, status: sourced, note: "M 材料 B"}}
-  - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽少許", evidence: M, status: inferred, note: '補寫依據：鹽原為少許，煮湯用水 2,000 毫升，先以 1 茶匙調味再試味，依一般家庭清湯調味方式。'}}
+  - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽少許", evidence: M, status: inferred, note: '補寫依據：鹽原為少許，煮湯用水 2,000 毫升，先以 1 茶匙調味再試味，依一般家庭清湯調味方式。', qualitative: 少許}}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 2000, unit: ml, raw_text: "水2000cc", evidence: M, status: sourced, note: "M 原量；來源原文作 cc；結構化單位使用 ml。此為煮湯用水；煮豬肚的用水 M 未計量，不計入此量（推論）"}}
 
 states:

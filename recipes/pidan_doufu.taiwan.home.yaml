@@ -20,9 +20,9 @@ ingredients:
 - {id: i_tofu, concept: ing/silken_tofu, label: 豆腐, role: 主料, qty: {value: 1, unit: box, raw_text: "涼拌豆腐 1盒", evidence: S1, status: sourced}}
 - {id: i_egg, concept: ing/century_egg, label: 皮蛋, role: 主料, qty: {value: 3, unit: piece, raw_text: "皮蛋 3顆", evidence: S1, status: sourced}}
 - {id: i_bonito, concept: ing/bonito_flakes, label: 柴魚片, role: 輔料, qty: {value: 1, unit: handful, raw_text: "柴魚片 1把", evidence: S1, status: sourced}}
-- {id: i_sesame, concept: ing/white_sesame, label: 白芝麻, role: 輔料, qty: {value: 1, unit: tsp, raw_text: "白芝麻 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；家常撒在豆腐上取 1 小匙。"}}
-- {id: i_scallion, concept: ing/scallion, label: 蔥花, form: 花, role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥花 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；取 1 根青蔥切成蔥花，足夠撒滿 2 人份。"}}
-- {id: i_garlic, concept: ing/garlic, label: 蒜末, form: 末, role: 香料, qty: {value: 2, unit: clove, raw_text: "蒜末 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；取 2 瓣蒜切末，調進蒜蓉醬。"}}
+- {id: i_sesame, concept: ing/white_sesame, label: 白芝麻, role: 輔料, qty: {value: 1, unit: tsp, raw_text: "白芝麻 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；家常撒在豆腐上取 1 小匙。", qualitative: 少許}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥花, form: 花, role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥花 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；取 1 根青蔥切成蔥花，足夠撒滿 2 人份。", qualitative: 少許}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜末, form: 末, role: 香料, qty: {value: 2, unit: clove, raw_text: "蒜末 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；取 2 瓣蒜切末，調進蒜蓉醬。", qualitative: 少許}}
 - {id: i_soypaste, concept: ing/soy_paste, label: 醬油膏, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油膏 2大匙", evidence: S1, status: sourced}}
 - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 0.5, unit: tbsp, raw_text: "糖 1/2大匙", evidence: S1, status: sourced}}
 - {id: i_water, concept: ing/water, label: 冷開水, role: 液體, qty: {value: 1, unit: tbsp, raw_text: "冷開水 1大匙", evidence: S1, status: sourced}}

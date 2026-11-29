@@ -46,7 +46,7 @@ ingredients:
   - {id: p_babycorn, concept: ing/baby_corn, label: 玉米筍, form: 小塊, role: 輔料, qty: {value: 4, unit: stalk, raw_text: "玉米筍 4根", evidence: M, status: sourced, note: "M 原量（3 人份）。兩人份照比例約 3 根（4 × ⅔ ≈ 2.7）"}}
   - {id: p_shiitake, concept: ing/shiitake_fresh, label: 香菇, form: 片, role: 輔料, qty: {value: null, min: 5, max: 6, unit: piece, raw_text: "香菇 5、6朵", evidence: M, status: sourced, note: "M 原量（3 人份）只寫「香菇」，沒寫新鮮或乾香菇；M 直接切片下鍋、沒有泡發步驟，所以用新鮮香菇（推論）。兩人份照比例約 3 至 4 朵（5～6 × ⅔ ≈ 3.3～4）"}}
   - {id: p_onion, concept: ing/onion, label: 洋蔥, form: 碎, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: "洋蔥 半顆", evidence: M, status: sourced, note: "M 原量（3 人份）。兩人份照比例約 ⅓ 顆"}}
-  - {id: p_garlic, concept: ing/garlic, label: 蒜頭, form: 碎, role: 香料, qty: {value: 2, unit: clove, raw_text: "蒜頭 少許", evidence: M, status: inferred, note: "M 沒寫瓣數。建議值：2 瓣（T5 四人份『蒜頭 2瓣』；T3 一人份也是 2 瓣，喜歡蒜味可多放）；補寫依據：參考其他雞肉義大利麵食譜使用 2 瓣蒜頭，這道菜也以 2 瓣提香。"}}
+  - {id: p_garlic, concept: ing/garlic, label: 蒜頭, form: 碎, role: 香料, qty: {value: 2, unit: clove, raw_text: "蒜頭 少許", evidence: M, status: inferred, note: "M 沒寫瓣數。建議值：2 瓣（T5 四人份『蒜頭 2瓣』；T3 一人份也是 2 瓣，喜歡蒜味可多放）；補寫依據：參考其他雞肉義大利麵食譜使用 2 瓣蒜頭，這道菜也以 2 瓣提香。", qualitative: 少許}}
   - {id: p_oil, concept: ing/cooking_oil, label: 炒料用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: null, status: inferred, note: "M 步驟寫「先炒洋蔥」，但食材表沒有油，油量原文沒寫。不給建議值（第二輪核對：T3 的油用途不同，不足以當本菜炒料油量）。僅供參考：T3 一人份『橄欖油 1大匙』，用在醃雞（淋上橄欖油拌勻）和煎雞（熱鍋後倒入橄欖油），不是專門炒料；補寫依據：家庭炒料以 1 大匙油潤鍋，足以炒香洋蔥與蒜頭。"}}
   - {id: p_salt_season, concept: ing/salt, label: 調味鹽, role: 調料, qty: {value: null, unit: null, qualitative: 一點, raw_text: "加ㄧ點鹽巴調味", evidence: M, status: sourced, note: "M 沒寫克數，邊試味邊加。沒有找到可靠的建議值，不另補"}}
 

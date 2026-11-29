@@ -38,9 +38,9 @@ ingredients:
   - {id: i_clam, concept: ing/clam, label: 蛤蜊（大顆）, role: 主料, qty: {value: 15, unit: piece, raw_text: "蛤蜊15顆（大顆，300克）", evidence: M, status: sourced, note: "M 原量，顆數與克數並列在同一個括註；另一個單位的數字是 300 克（原文『300克』），不是另一份蛤蜊，不要加總。"}}
   - {id: i_broth, concept: ing/stock_light, label: 蛤蜊湯（煮蛤蜊的湯）, role: 液體, qty: {value: 240, unit: ml, raw_text: "蛤蜊湯240mL", evidence: M, status: sourced, note: "M 食材表列『蛤蜊湯240mL』；實為步驟一煮蛤蜊瀝出的湯，步驟三『因此蛤蜊湯取240mL』是照蛋液 120mL 的 2 倍取的。M 沒另加清水或高湯"}}
   - {id: i_soy, concept: ing/soy_sauce, label: 鰹魚醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "鰹魚醬油1大匙或隨喜好增減", evidence: M, status: sourced, note: "M 原量；『或隨喜好增減』為原文。M 推薦品牌鮮美露。vocab 無鰹魚醬油專用 id，暫用 ing/soy_sauce（見建議新增詞）"}}
-  - {id: i_scallion, concept: ing/scallion, label: 蔥綠（配色）, form: 蔥花, role: 輔料, optional: true, qty: {value: 1, unit: stalk, raw_text: "蔥綠適量", evidence: M, status: inferred, note: "M：『蔥綠和枸杞為配色』；補寫依據：兩人份蒸蛋以一支蔥切蔥花點綴，足以覆蓋成品表面。"}}
-  - {id: i_goji, concept: ing/goji, label: 枸杞（配色）, role: 輔料, optional: true, qty: {value: 1, unit: tsp, raw_text: "枸杞適量", evidence: M, status: inferred, note: "M：枸杞沖洗，泡米酒15分鐘，瀝乾；泡的米酒量 M 沒寫。ing/goji 為建議新增詞；補寫依據：兩人份蒸蛋以 1 小匙枸杞點綴，並可用少量米酒浸泡。"}}
-  - {id: i_wine_goji, concept: ing/rice_wine, label: 米酒（泡枸杞用）, role: 調料, optional: true, qty: {value: 15, unit: ml, raw_text: null, status: inferred, note: "M 只寫『泡米酒15分鐘』，沒寫米酒用量；補寫依據：以 15 毫升米酒浸泡枸杞，液量足以覆蓋少量枸杞。"}}
+  - {id: i_scallion, concept: ing/scallion, label: 蔥綠（配色）, form: 蔥花, role: 輔料, optional: true, qty: {value: 1, unit: stalk, raw_text: "蔥綠適量", evidence: M, status: inferred, note: "M：『蔥綠和枸杞為配色』；補寫依據：兩人份蒸蛋以一支蔥切蔥花點綴，足以覆蓋成品表面。", qualitative: 適量}}
+  - {id: i_goji, concept: ing/goji, label: 枸杞（配色）, role: 輔料, optional: true, qty: {value: 1, unit: tsp, raw_text: "枸杞適量", evidence: M, status: inferred, note: "M：枸杞沖洗，泡米酒15分鐘，瀝乾；泡的米酒量 M 沒寫。ing/goji 為建議新增詞；補寫依據：兩人份蒸蛋以 1 小匙枸杞點綴，並可用少量米酒浸泡。", qualitative: 適量}}
+  - {id: i_wine_goji, concept: ing/cooking_wine, label: 米酒（泡枸杞用）, role: 調料, optional: true, qty: {value: 15, unit: ml, raw_text: null, status: inferred, note: "M 只寫『泡米酒15分鐘』，沒寫米酒用量；補寫依據：以 15 毫升米酒浸泡枸杞，液量足以覆蓋少量枸杞。"}}
   - {id: i_outer_water, concept: ing/water, label: 外鍋水, role: 液體, qty: {value: 1.2, unit: cup, raw_text: "電鍋外鍋放蒸架並倒入1.2米杯水（約180mL）", evidence: M, status: sourced, note: "M 原量，『米杯』為 M 原文單位（1 米杯＝180 ml 是 M 括註的原話，非換算）。杯、匙不換算（規則）"}}
 
 states:

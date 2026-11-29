@@ -35,17 +35,17 @@ ingredients:
 - {id: i_shaoxing, concept: ing/shaoxing_wine, label: 紹興酒, role: 調料, qty: {value: 2, unit: tsp, raw_text: 紹興酒 2 茶匙, evidence: S1, status: sourced, note: '補寫依據：主來源寫紹興酒，並註明米酒可代。'}}
 - {id: i_starch, concept: ing/potato_starch, label: 太白粉, role: 芡粉, qty: {value: 1, unit: tsp, raw_text: 玉米粉（或太白粉） 1 茶匙, evidence: S1, status: sourced}}
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 鹽 1/4 茶匙, evidence: S1, status: sourced}}
-- {id: i_white_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {raw_text: 白胡椒粉 1 小撮, evidence: S1, status: sourced}}
+- {id: i_white_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {raw_text: 白胡椒粉 1 小撮, evidence: S1, status: sourced, qualitative: 1 小撮}}
 - {id: i_water_marinade, concept: ing/water, label: 水, role: 液體, qty: {value: 2, unit: tbsp, raw_text: 清水（或無鹽高湯） 2 大匙, evidence: S1, status: sourced}}
 - {id: i_oil_marinade, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tsp, raw_text: 中性植物油 1 茶匙, evidence: S1, status: sourced}}
 - {id: i_sweet_bean_sauce, concept: ing/sweet_bean_paste, label: 甜麵醬, role: 調料, qty: {value: 3, unit: tbsp, raw_text: 甜麵醬 3 大匙, evidence: S1, status: sourced}}
 - {id: i_shaoxing_sauce, concept: ing/shaoxing_wine, label: 紹興酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 紹興酒（調醬用） 1 大匙, evidence: S1, status: sourced}}
-- {id: i_sugar, concept: ing/sugar, label: 糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 糖 1 大匙, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 糖 1 大匙, evidence: S1, status: sourced}}
 - {id: i_water_sauce, concept: ing/water, label: 水, role: 液體, qty: {value: 2, unit: tbsp, raw_text: 清水（調醬用） 2 大匙, evidence: S1, status: sourced}}
 - {id: i_oil_fry, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 3, unit: tbsp, raw_text: 中性植物油（炒用） 3 大匙, evidence: S1, status: sourced}}
 - {id: i_scallion, concept: ing/scallion_white, label: 蔥白, role: 輔料, qty: {value: 3, unit: stalk, raw_text: 蔥白 3 根, evidence: S1, status: sourced}}
 - {id: i_cucumber, concept: ing/cucumber, label: 小黃瓜, role: 輔料, qty: {value: 1, unit: stalk, raw_text: 小黃瓜 1 根, evidence: S1, status: sourced}}
-- {id: i_tofu_skin, concept: ing/tofu_skin, label: 豆腐皮, role: 輔料, optional: true, qty: {raw_text: 豆腐皮（千張）適量, evidence: S1, status: sourced}, note: 來源寫適量，沒有豆腐皮也可以改配白飯。}
+- {id: i_tofu_skin, concept: ing/tofu_skin, label: 豆腐皮, role: 輔料, optional: true, qty: {raw_text: 豆腐皮（千張）適量, evidence: S1, status: sourced, qualitative: 適量}, note: 來源寫適量，沒有豆腐皮也可以改配白飯。}
 states:
 - {id: s_pork_cut, label: 切好的肉絲, role: intermediate}
 - {id: s_pork_marinated, label: 醃好的肉絲, role: intermediate}

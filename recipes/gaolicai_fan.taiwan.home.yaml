@@ -45,7 +45,7 @@ ingredients:
   - {id: i_oil, concept: ing/cooking_oil, label: 油, role: 油脂, optional: true, qty: {value: 1, unit: tbsp, raw_text: "油 1大匙", evidence: M, status: sourced, note: "M 原量（M 用來炒蒜末）。影片沒拍有沒有先放油，五花肉會煸出油（S1『乾煸出豬油』、S2『將豬油煸出』）；鍋子容易黏時再放（推論）"}}
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油 2大匙", evidence: M, status: sourced, note: "M 原量。影片『調好的醬汁』成分原文沒寫，本檔用 M 的調味料（推論）"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽 1小匙", evidence: M, status: sourced, note: "M 原量。M 沒有蝦米；本檔有蝦米，蝦米帶鹹，鹽可以先放一半，醬汁嚐過再補（推論）"}}
-  - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "白胡椒粉 少許", evidence: M, status: inferred, note: 補寫依據：主食譜列白胡椒粉少許；以四人份常見少量調味估為 1/4 小匙。}}
+  - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "白胡椒粉 少許", evidence: M, status: inferred, note: 補寫依據：主食譜列白胡椒粉少許；以四人份常見少量調味估為 1/4 小匙。, qualitative: 少許}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥花, form: 蔥花, role: 輔料, qty: {value: 1, unit: stalk, raw_text: null, status: inferred, note: "影片字幕『最後撒點蔥花』，沒寫量；M 沒有；補寫依據：以一支蔥切蔥花作為最後撒料，足以點綴一鍋四人份飯。"}}
 
 states:

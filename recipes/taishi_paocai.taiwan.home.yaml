@@ -30,14 +30,14 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - {id: i_cabbage, concept: ing/cabbage, label: 高麗菜, role: 主料, qty: {value: 900, unit: g, raw_text: '中型高麗菜一顆(約900g)', evidence: S1, status: sourced}}
-- {id: i_carrot, concept: ing/red_carrot, label: 紅蘿蔔, role: 輔料, qty: {value: 1, unit: stalk, raw_text: 紅蘿蔔1根, evidence: S1, status: sourced}}
+- {id: i_carrot, concept: ing/carrot, label: 紅蘿蔔, role: 輔料, qty: {value: 1, unit: stalk, raw_text: 紅蘿蔔1根, evidence: S1, status: sourced}}
 - {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {min: 3, max: 5, unit: piece, raw_text: 蒜頭約3-5顆, evidence: S1, status: sourced}}
-- {id: i_chili, concept: ing/chili_fresh, label: 辣椒, role: 香料, optional: true, qty: {raw_text: 辣椒適量, evidence: S1, status: sourced}, note: 來源寫適量，預設可省略，想吃辣再加。}
+- {id: i_chili, concept: ing/chili_fresh, label: 辣椒, role: 香料, optional: true, qty: {raw_text: 辣椒適量, evidence: S1, status: sourced, qualitative: 適量}, note: 來源寫適量，預設可省略，想吃辣再加。}
 - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {min: 7, max: 9, unit: tbsp, raw_text: 白沙糖約7-9大匙, evidence: S1, status: sourced}}
 - {id: i_vinegar, concept: ing/white_vinegar, label: 白醋, role: 調料, qty: {value: 300, unit: ml, raw_text: '白醋至少一小罐(300ml)', evidence: S1, status: sourced, note: '補寫依據：主來源寫白醋，並註明可用糯米醋或水果醋代替。'}}
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {min: 2, max: 3, unit: tbsp, raw_text: 鹽約2-3大匙, evidence: S1, status: sourced}}
 - {id: i_water, concept: ing/water, label: 冷開水, role: 液體, qty: {raw_text: 冷開水一大鍋（或純淨過濾水）, evidence: S1, status: sourced}}
-- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, optional: true, qty: {raw_text: 少許香油, evidence: S1, status: sourced}, note: 來源寫食用時再拌入少許，可省略。}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, optional: true, qty: {raw_text: 少許香油, evidence: S1, status: sourced, qualitative: 少許}, note: 來源寫食用時再拌入少許，可省略。}
 states:
 - {id: s_veg_raw, label: 撕片削梗的高麗菜與紅蘿蔔絲, role: intermediate}
 - {id: s_veg_salted, label: 鹽漬出水的高麗菜, role: intermediate}

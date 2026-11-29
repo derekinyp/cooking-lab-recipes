@@ -173,6 +173,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：主來源只寫「適量」，依每粒蚵仔薄裹一層估算約 3 大匙。
+    qualitative: 適量
 - id: i_cilantro
   concept: ing/cilantro
   label: 香菜
@@ -184,6 +185,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：主來源只寫「少許」，依一小把香菜估算約 2 枝。
+    qualitative: 少許
 - id: i_black_vinegar
   concept: ing/black_vinegar
   label: 烏醋
@@ -195,6 +197,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：主來源只寫「適量」，依上桌每人自行淋一圈估算約 1 大匙。
+    qualitative: 適量
 - id: i_pepper
   concept: ing/white_pepper
   label: 胡椒粉
@@ -206,6 +209,7 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：主來源只寫「適量」，依上桌撒一圈估算約 1/4 小匙。
+    qualitative: 適量
 - id: i_lu
   concept: ing/braising_sauce
   label: 現成滷汁（滷大腸用）

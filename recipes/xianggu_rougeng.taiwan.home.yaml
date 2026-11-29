@@ -61,10 +61,10 @@ ingredients:
   - {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "糖1/4茶匙", evidence: M, status: sourced, note: "原文分數 1/4"}}
   - {id: i_bonito, concept: ing/bonito_flakes, label: 柴魚片, role: 調料, qty: {value: 10, unit: g, raw_text: "柴魚片10g", evidence: M, status: sourced}, note: "vocab 無柴魚片概念，列建議新增詞"}
   - {id: i_garlic_crisp, concept: ing/garlic_crisp, label: 蒜酥, role: 調料, qty: {value: 10, unit: g, raw_text: "蒜酥10g", evidence: M, status: sourced}, note: "vocab 無蒜酥概念，列建議新增詞"}
-  - {id: i_pepper, concept: ing/white_pepper_powder, label: 胡椒粉, role: 香料, qty: {value: 1, unit: tsp, raw_text: "胡椒粉適量", evidence: M, status: inferred, note: 補寫依據：胡椒粉作為盛碗調味，一般家庭做法每碗少量，4 人以 1 茶匙供桌邊調整。}, note: "M 只寫胡椒粉，未寫白胡椒或黑胡椒；歸白胡椒粉概念供參，上桌前再加"}
-  - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 調料, qty: {value: 1, unit: tsp, raw_text: "香油適量", evidence: M, status: inferred, note: 補寫依據：香油作為盛碗提香，一般家庭做法以 1 茶匙少量加入。}}
-  - {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "烏醋適量", evidence: M, status: inferred, note: 補寫依據：烏醋作為盛碗酸味調整，一般家庭做法以 2 大匙供 4 人分加。}}
-  - {id: i_cilantro, concept: ing/cilantro, label: 香菜, role: 輔料, qty: {value: 2, unit: tbsp, raw_text: "香菜少許", evidence: M, status: inferred, note: 補寫依據：香菜切末作為點綴，一般家庭做法以 2 大匙供 4 人分用。}, note: "vocab 無香菜概念，列建議新增詞；上桌前再加"}
+  - {id: i_pepper, concept: ing/white_pepper_powder, label: 胡椒粉, role: 香料, qty: {value: 1, unit: tsp, raw_text: "胡椒粉適量", evidence: M, status: inferred, note: 補寫依據：胡椒粉作為盛碗調味，一般家庭做法每碗少量，4 人以 1 茶匙供桌邊調整。, qualitative: 適量}, note: "M 只寫胡椒粉，未寫白胡椒或黑胡椒；歸白胡椒粉概念供參，上桌前再加"}
+  - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 調料, qty: {value: 1, unit: tsp, raw_text: "香油適量", evidence: M, status: inferred, note: 補寫依據：香油作為盛碗提香，一般家庭做法以 1 茶匙少量加入。, qualitative: 適量}}
+  - {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "烏醋適量", evidence: M, status: inferred, note: 補寫依據：烏醋作為盛碗酸味調整，一般家庭做法以 2 大匙供 4 人分加。, qualitative: 適量}}
+  - {id: i_cilantro, concept: ing/cilantro, label: 香菜, role: 輔料, qty: {value: 2, unit: tbsp, raw_text: "香菜少許", evidence: M, status: inferred, note: 補寫依據：香菜切末作為點綴，一般家庭做法以 2 大匙供 4 人分用。, qualitative: 少許}, note: "vocab 無香菜概念，列建議新增詞；上桌前再加"}
 
 states:
   - {id: s_shiitake_soaked, label: 泡過的乾香菇}

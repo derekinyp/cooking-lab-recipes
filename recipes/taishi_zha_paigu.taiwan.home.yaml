@@ -35,7 +35,7 @@ ingredients:
 - {id: i_sweet_potato_starch, concept: ing/sweet_potato_starch, label: 地瓜粉, role: 芡粉, qty: {value: 30, unit: g, raw_text: '地瓜粉30公克', evidence: S1, status: sourced}}
 - {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tsp, raw_text: '醬油1茶匙', evidence: S1, status: sourced}}
 - {id: i_five_spice, concept: ing/five_spice_powder, label: 五香粉, role: 香料, qty: {value: 0.25, unit: tsp, raw_text: '五香粉1/4茶匙', evidence: S1, status: sourced}}
-- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tsp, raw_text: '料酒1茶匙', evidence: S1, status: sourced, note: '補寫依據：主來源寫「料酒」，依台灣家庭慣用語改稱米酒，份量照原文。'}}
+- {id: i_rice_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tsp, raw_text: '料酒1茶匙', evidence: S1, status: sourced, note: '補寫依據：主來源寫「料酒」，依台灣家庭慣用語改稱米酒，份量照原文。'}}
 - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 1, unit: tbsp, raw_text: '水1大匙', evidence: S1, status: sourced}}
 - {id: i_egg_white, concept: ing/egg_white, label: 蛋白, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: '蛋白1/2個', evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 3, unit: cup, status: inferred, note: '補寫依據：主來源只寫「熱油鍋」未給油量，依炒鍋半煎炸、油深約 2 公分估 3 杯。'}}

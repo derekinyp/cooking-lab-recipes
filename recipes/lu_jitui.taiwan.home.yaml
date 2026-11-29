@@ -53,7 +53,7 @@ ingredients:
 - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 1500, unit: ml, raw_text: '水 1500㏄', evidence: S3, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 400, unit: ml, raw_text: '醬油 400㏄', evidence: S3, status: sourced}}
 - {id: i_sugar, concept: ing/white_sugar, label: 細砂糖, role: 調料, qty: {value: 120, unit: g, raw_text: '細砂糖 120公克', evidence: S3, status: sourced}}
-- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 50, unit: ml, raw_text: '米酒 50㏄', evidence: S3, status: sourced}}
+- {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 50, unit: ml, raw_text: '米酒 50㏄', evidence: S3, status: sourced}}
 states:
 - {id: s_prepped, label: 擦乾劃刀的棒棒腿, role: intermediate}
 - {id: s_bag, label: 包好的滷包, role: intermediate}

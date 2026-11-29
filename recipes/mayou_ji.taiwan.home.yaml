@@ -56,7 +56,7 @@ ingredients:
   - {id: i_chicken, concept: ing/chicken, label: 土雞（切塊）, form: 切塊, role: 主料, qty: {value: 0.5, unit: whole_bird, raw_text: "土雞1/2隻", evidence: M, status: sourced, note: "M 原量；只寫土雞，未寫部位（腿／胸）。無秤：以半隻計，不換算公克"}}
   - {id: i_ginger, concept: ing/ginger, label: 老薑（切片）, form: 片, role: 輔料, qty: {value: 20, unit: g, raw_text: "老薑20公克", evidence: M, status: sourced, note: "M 原量。無秤時怎麼量（幾片／幾克）原文沒寫"}}
   - {id: i_oil_fry, concept: ing/sesame_oil, label: 麻油（炒薑用）, role: 油脂, qty: {value: 1, unit: tsp, raw_text: "麻油1小匙", evidence: M, status: sourced, note: "M 材料表與「黑麻油」分列；此份用於步驟 2 炒薑。兩種油品的差異原文沒解釋"}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 100, unit: ml, raw_text: "米酒100㏄", evidence: M, status: sourced, note: "M 原量。酒精是否煮掉原文沒寫"}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 100, unit: ml, raw_text: "米酒100㏄", evidence: M, status: sourced, note: "M 原量。酒精是否煮掉原文沒寫"}}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: null, unit: null, qualitative: 適量, raw_text: "水適量", evidence: M, status: sourced, note: "M 原量「適量」，不換算毫升"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽1小匙", evidence: M, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "白砂糖1小匙", evidence: M, status: sourced}}

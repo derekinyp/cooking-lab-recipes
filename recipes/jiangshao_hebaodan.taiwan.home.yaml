@@ -19,8 +19,8 @@ recipe:
 ingredients:
   - {id: i_egg, concept: ing/egg, label: 雞蛋, role: 主料, qty: {value: 5, unit: piece, raw_text: "雞蛋5顆", evidence: S1, status: sourced}}
   - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 3, unit: tbsp, raw_text: "油稍微下多一點", evidence: S1, status: inferred, note: "補寫依據：來源只寫『熱油鍋』與『油稍微下多一點』，未給量；以 3 大匙抓平底鍋煎 5 顆蛋的油量。"}}
-  - {id: i_scallion, concept: ing/scallion, label: 青蔥（切蔥花）, role: 輔料, qty: {value: 2, unit: stalk, raw_text: "蔥花適量", evidence: S1, status: inferred, note: "補寫依據：來源寫『蔥花適量』，未給數字；以 2 根青蔥（約 30 公克）為家庭分量。"}}
-  - {id: i_ginger, concept: ing/ginger, label: 老薑, role: 香料, qty: {value: 3, unit: slice, raw_text: "老薑或嫩薑適量", evidence: S1, status: inferred, note: "補寫依據：來源寫『老薑或嫩薑適量』，未給數字；以 3 片（約 10 公克）為家庭分量。"}}
+  - {id: i_scallion, concept: ing/scallion, label: 青蔥（切蔥花）, role: 輔料, qty: {value: 2, unit: stalk, raw_text: "蔥花適量", evidence: S1, status: inferred, note: "補寫依據：來源寫『蔥花適量』，未給數字；以 2 根青蔥（約 30 公克）為家庭分量。", qualitative: 適量}}
+  - {id: i_ginger, concept: ing/ginger, label: 老薑, role: 香料, qty: {value: 3, unit: slice, raw_text: "老薑或嫩薑適量", evidence: S1, status: inferred, note: "補寫依據：來源寫『老薑或嫩薑適量』，未給數字；以 3 片（約 10 公克）為家庭分量。", qualitative: 適量}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 3, unit: clove, raw_text: "蒜頭 3顆", evidence: S1, status: sourced}}
   - {id: i_black_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "烏醋1大匙", evidence: S1, status: sourced}}
   - {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油 1大匙", evidence: S1, status: sourced}}

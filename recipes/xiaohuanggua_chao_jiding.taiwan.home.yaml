@@ -26,9 +26,9 @@ ingredients:
 - {id: i_starch, concept: ing/potato_starch, label: 太白粉, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "太白粉 1大匙", evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1.5, unit: tbsp, raw_text: "炒鍋倒入1.5大匙的油熱鍋90秒", evidence: S1, status: sourced}}
 - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 40, unit: ml, raw_text: "水 40cc", evidence: S1, status: sourced}}
-- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許；醬油膏已有鹹味，取 1/4 小匙，試過味道再補。"}}
-- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "糖 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許；取 1/4 小匙提鮮。"}}
-- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "白胡椒粉 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許；取 1/4 小匙。"}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許；醬油膏已有鹹味，取 1/4 小匙，試過味道再補。", qualitative: 少許}}
+- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "糖 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許；取 1/4 小匙提鮮。", qualitative: 少許}}
+- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "白胡椒粉 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許；取 1/4 小匙。", qualitative: 少許}}
 states:
 - {id: s_chicken_cut, label: 切小塊的雞胸肉, role: intermediate}
 - {id: s_cucumber_cut, label: 滾刀塊小黃瓜, role: intermediate}

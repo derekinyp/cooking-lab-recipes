@@ -62,7 +62,7 @@ ingredients:
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: null, unit: null, qualitative: 少許, raw_text: "鹽少許", evidence: M, status: sourced}}
   - {id: i_powder, concept: ing/chicken_powder, label: 雞粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "雞粉1/4小匙", evidence: M, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 細砂糖, role: 調料, qty: {value: null, unit: null, qualitative: 少許, raw_text: "細砂糖少許", evidence: M, status: sourced, note: "vocab 無細砂糖專條，暫掛 ing/white_sugar；見(D)建議新增詞"}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
   - {id: i_oil, concept: ing/cooking_oil, label: 沙拉油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: "2大匙沙拉油", evidence: M, status: sourced}}
   - {id: i_water_blanch, concept: ing/water, label: 汆燙用水, role: 液體, qty: {value: 1500, unit: ml, raw_text: null, status: inferred, note: "M 只寫『放入滾沸的水中』，沒寫水量；補寫依據：一般家庭汆燙做法，水量以能完全淹過 300 公克苦瓜為準，約 1500 毫升。"}}
 

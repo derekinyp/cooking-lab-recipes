@@ -22,7 +22,7 @@ ingredients:
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 3, unit: tbsp, raw_text: "醬油 3大匙", evidence: S1, status: sourced}}
 - {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "糖 1大匙", evidence: S1, status: sourced}}
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽巴 1小匙", evidence: S1, status: sourced}}
-- {id: i_lard, concept: ing/lard, label: 豬油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: "豬油 適量", evidence: S1, status: inferred, note: "補寫依據：來源寫適量，用來炸一把紅蔥頭；取 2 大匙，炸完倒出多餘的，鍋裡只留一點點。"}}
+- {id: i_lard, concept: ing/lard, label: 豬油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: "豬油 適量", evidence: S1, status: inferred, note: "補寫依據：來源寫適量，用來炸一把紅蔥頭；取 2 大匙，炸完倒出多餘的，鍋裡只留一點點。", qualitative: 適量}}
 - {id: i_rice, concept: ing/steamed_rice, label: 白飯, role: 主料, qty: {value: 2, unit: bowl, raw_text: "盛一碗白飯", evidence: S1, status: inferred, note: "補寫依據：來源步驟寫盛一碗白飯，未列在用料；依 2 人份取 2 碗，用電鍋蒸好趁熱盛。"}}
 - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 8, unit: cup, raw_text: "水必需淹過雞胸肉", evidence: S1, status: inferred, note: "補寫依據：來源寫水必需淹過雞胸肉，未給容量；湯鍋約 8 杯。煮完的湯就是醬汁用的雞高湯。"}}
 states:

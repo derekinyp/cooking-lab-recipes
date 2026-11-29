@@ -62,7 +62,7 @@ ingredients:
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 1500, unit: ml, raw_text: "水1500cc", evidence: M, status: sourced, note: "原文單位 cc 照存；規格 units 無 cc 條目，量綱對 ml（1 cc＝1 ml 為體積換算），克數未換算"}}
   - {id: i_soak_water, concept: ing/water, label: 泡料用水, role: 液體, qty: {value: 200, unit: ml, raw_text: "加入200cc的水", evidence: M, status: sourced, note: "供薏仁、芡實、蓮子泡水；泡漬水是否隨料入鍋，M 沒寫"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽1茶匙", evidence: M, status: sourced}}
-  - {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 50, unit: ml, raw_text: "米酒50cc", evidence: M, status: sourced, note: "原文單位 cc 照存，量綱對 ml。M 作法第 3 步已放米酒、第 5 步又提米酒，50cc 分幾次原文沒寫（見 notes.contradiction）"}}
+  - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 50, unit: ml, raw_text: "米酒50cc", evidence: M, status: sourced, note: "原文單位 cc 照存，量綱對 ml。M 作法第 3 步已放米酒、第 5 步又提米酒，50cc 分幾次原文沒寫（見 notes.contradiction）"}}
 
 states:
   - {id: s_intestine_blanched, label: 汆燙洗淨的豬小腸}
