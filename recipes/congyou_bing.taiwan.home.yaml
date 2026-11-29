@@ -1,0 +1,102 @@
+schema_version: '1.0'
+recipe:
+  id: congyou_bing.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/congyou_bing
+  name: {zh_hant: 蔥油餅, zh_hans: 葱油饼, en: "Taiwanese Scallion Pancake, Home Style"}
+  variant: 家常版
+  summary: 半燙麵揉成軟麵糰桿薄，抹豬油、撒椒鹽與蔥花後盤成螺旋，中小火煎到兩面金黃，外層酥脆、內層柔軟分層。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常做的麵食點心，半燙麵加上豬油分層，份量與做法都走家常路線, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese, basis: 夜市與早餐店常見的台灣小吃，做好餅胚冷凍、要吃再煎是常見吃法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣料理網站收錄、以台灣常見材料與鍋具示範的版本, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：來源未寫份數；主料麵粉共 600 公克，依每人約 150 公克主料折算約 4 人份，共 8 片、每人 2 片。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 料理123〈蔥油餅〉, url: 'https://www.wecook123.com/vienqhihmfi/', level: B, type: web, accessed: 2026-11-29, note: 主來源：台灣料理網站由廚師示範的四步驟版本，完整列出低筋麵粉、高筋麵粉、蔥、鹽、糖、熱水、冷水與豬油份量，並標明料理時間 100 分鐘；煎的火力與時間沒有寫。}
+  - {id: S2, title: "自由電子報〈重現古早味～香、酥、軟的蔥油餅〉（邱寶郎示範，2019）", url: 'https://food.ltn.com.tw/article/9891', level: B, type: web, accessed: 2026-11-29, note: "對照來源：台灣媒體食譜，同樣用熱水燙麵、抹油與蔥花捲起壓平、桿開後小火煎到兩面金黃；用來核對流程與火候，份量不採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_low_flour, concept: ing/low_gluten_flour, label: 低筋麵粉, role: 主料, qty: {value: 300, unit: g, raw_text: "低筋麵粉 300克", evidence: S1, status: sourced}}
+- {id: i_high_flour, concept: ing/high_gluten_flour, label: 高筋麵粉, role: 主料, qty: {value: 300, unit: g, raw_text: "高筋麵粉 300克", evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 青蔥, role: 輔料, qty: {value: 10, unit: stalk, raw_text: "蔥 10支", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 5, unit: g, raw_text: "鹽 5克", evidence: S1, status: sourced, note: "補寫依據：來源調味料另列「鹽 適量」未給數字，這裡沿用食材表的 5 公克，一半揉進麵糰、一半撒在麵皮上。"}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 5, unit: g, raw_text: "糖 5克", evidence: S1, status: sourced}}
+- {id: i_hot_water, concept: ing/water, label: 熱水, role: 液體, qty: {value: 240, unit: ml, raw_text: "熱水 240c.c", evidence: S1, status: sourced}}
+- {id: i_cold_water, concept: ing/water, label: 冷水, role: 液體, qty: {value: 120, unit: ml, raw_text: "冷水 120c.c", evidence: S1, status: sourced}}
+- {id: i_lard, concept: ing/lard, label: 豬油, role: 油脂, qty: {value: 30, unit: g, raw_text: "豬油 30克", evidence: S1, status: sourced}}
+- {id: i_white_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {value: 0.5, unit: tsp, status: inferred, note: "補寫依據：來源調味料寫「白胡椒粉 適量」，依一般家庭做法取 0.5 小匙，分次撒在麵皮上。"}}
+states:
+- {id: s_scallion, label: 蔥花, role: intermediate}
+- {id: s_dough, label: 鬆弛麵糰, role: intermediate}
+- {id: s_sheet, label: 抹好料的麵皮, role: intermediate}
+- {id: s_coil, label: 螺旋餅胚, role: intermediate}
+- {id: s_disc, label: 圓餅胚, role: intermediate}
+- {id: s_final, label: 蔥油餅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 青蔥洗淨瀝乾，切成細蔥花，蔥白與蔥綠都留。
+  inputs: [i_scallion]
+  outputs: [s_scallion]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 蔥花, target: 切成大小均勻的細末、摸起來不帶水, method: 目測}]
+  note: 補寫依據：來源只寫「灑蔥花」，沒有寫切蔥時間，依一般家庭做法約 3 到 4 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 低筋麵粉、高筋麵粉、鹽、砂糖先拌勻，一口氣倒入熱水拌成粗粒狀，再倒入冷水揉到不黏手的圓球狀，包上保鮮膜靜置 20 分鐘。
+  inputs: [i_low_flour, i_high_flour, i_salt, i_sugar, i_hot_water, i_cold_water]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵糰, target: 表面光滑、不黏手也不黏盆, method: 手觸}
+  - {observe: 靜置後的麵糰, target: 按下去柔軟有彈性, method: 手觸}
+  note: 補寫依據：來源寫「搓揉成團狀，揉至不沾手的圓球狀，包上保鮮膜，靜置20分鐘」，靜置時間照原文，揉麵時間來源未寫，依一般家庭做法約 5 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 桌上抹一點豬油，麵糰分成 8 份，逐份桿成長方形薄片，均勻抹上豬油、撒鹽與白胡椒粉、鋪滿蔥花。
+  inputs: [s_dough, i_lard, i_salt, i_white_pepper, s_scallion]
+  outputs: [s_sheet]
+  params:
+    duration: {min_s: 540, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 麵皮, target: 長方形、厚薄一致，油與蔥花鋪得均勻, method: 目測}]
+  note: 補寫依據：來源寫「分切適當大小」未給份數，依 600 公克麵糰與家用平底鍋大小分成 8 份；桿平與抹料時間來源未寫，依一般家庭做法約 9 到 10 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 麵皮由下往上捲成長條，兩端捏緊，兩邊往內捲、扭轉交錯上下疊，壓扁成螺旋狀，蓋上保鮮膜鬆弛 1 小時。
+  inputs: [s_sheet]
+  outputs: [s_coil]
+  completion: [{observe: 餅胚, target: 盤成螺旋、尾端收在底部，壓扁後不會鬆開, method: 目測}]
+  note: 補寫依據：來源寫「鋪上保鮮膜，鬆弛1小時」，鬆弛時間照原文；這一步不煎不煮，只做整形與等待。
+- id: a5
+  technique: tech/combine
+  term: 桌上抹油，把餅胚裝進塑膠袋裡逐份桿開成圓形薄片。
+  inputs: [s_coil]
+  outputs: [s_disc]
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 圓餅胚, target: 圓形、厚薄一致，蔥花沒有擠破餅皮, method: 目測}]
+  note: 補寫依據：來源寫「桿開成圓形薄片」未寫時間，依一般家庭做法 8 片共約 5 到 6 分鐘。
+- id: a6
+  technique: tech/pan_fry
+  term: 平底鍋燒熱，抹薄薄一層豬油，放入餅胚，中小火煎到兩面金黃。
+  inputs: [s_disc, i_lard]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 餅面與餅身, target: 兩面金黃帶焦斑、餅身微微鼓起、邊緣酥脆, method: 目測}]
+  note: 補寫依據：來源只寫「放入鍋中煎至兩面金黃」，未寫火力與時間，S2 寫小火慢煎，取中小火（推論），一片約煎 5 到 6 分鐘，翻面一次。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱切片上桌，5 分鐘內吃完口感最好, method: null, evidence: null, note: 補寫依據：來源未寫上桌方式，依一般家庭做法趁熱切片，放涼後餅皮會變韌。}
+  sensory_target: {color: 兩面金黃帶深色焦斑, taste: 蔥香與豬油香、鹹味剛好, texture: 外層酥脆、內層柔軟分層}
+notes:
+  total_min: '100'
+  time_basis: 補寫依據：S1 標示料理時間 100 分鐘；其中麵糰靜置 20 分鐘與盤成螺旋後鬆弛 1 小時是等待時間，動手約 30 分鐘（切蔥、揉麵、桿平抹料、桿圓與煎）。

@@ -205,3 +205,6 @@ concepts:
   - {id: ing/beer, zh: 啤酒, alt: [], note: "啤酒鴨"}
   - {id: ing/glutinous_rice, zh: 長糯米, alt: [糯米], note: "油飯"}
   - {id: ing/sweet_chili_sauce, zh: 甜辣醬, alt: [], note: "油飯；最後依口味淋"}
+  - {id: ing/low_gluten_flour, zh: 低筋麵粉, alt: [], note: "蔥油餅"}
+  - {id: ing/high_gluten_flour, zh: 高筋麵粉, alt: [], note: "蔥油餅"}
+  - {id: ing/lard, zh: 豬油, alt: [], note: "蔥油餅"}
