@@ -6,7 +6,7 @@ recipe:
   dish_concept: dish/suan_la_ma_ling_shu_si
   name: {zh_hant: 酸辣馬鈴薯絲, zh_hans: 酸辣土豆丝, en: "Hot and Sour Shredded Potato, Taiwanese Home Style"}
   variant: 台式家常版
-  summary: 馬鈴薯切絲後泡醋水去澱粉、再短暫焯過，用花椒油爆香蒜與紅甜椒，大火快炒，白醋分次下鍋，吃來酸香爽脆。
+  summary: 馬鈴薯切絲後泡醋水去澱粉、再短暫汆燙過，用花椒油爆香蒜與紅甜椒，大火快炒，白醋分次下鍋，吃來酸香爽脆。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台灣常見的眷村家常小炒，用白醋、醬油與花椒，在家用炒鍋即可完成, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 愛料理台灣食譜作者分享的家常版本，食材與調味貼近台灣市場, claim: primary, evidence: S1}
@@ -31,7 +31,7 @@ ingredients:
 states:
 - {id: s_potato_cut, label: 切好的馬鈴薯絲, role: intermediate}
 - {id: s_potato_soaked, label: 泡過醋水的馬鈴薯絲, role: intermediate}
-- {id: s_potato_blanched, label: 焯過的馬鈴薯絲, role: intermediate}
+- {id: s_potato_blanched, label: 汆燙過的馬鈴薯絲, role: intermediate}
 - {id: s_pepper_oil, label: 花椒油, role: intermediate}
 - {id: s_arom, label: 蒜香底油, role: intermediate}
 - {id: s_fried, label: 炒過的馬鈴薯絲, role: intermediate}
@@ -53,7 +53,7 @@ actions:
   completion: [{observe: 泡水, target: 表面澱粉洗去, method: 目測, evidence: S1}]
 - id: a3
   technique: tech/blanch
-  term: 將馬鈴薯放入一鍋滾水中焯煮，撈起泡入冷水。
+  term: 將馬鈴薯放入一鍋滾水中汆燙，撈起泡入冷水。
   inputs: [s_potato_soaked]
   outputs: [s_potato_blanched]
   tool: tool/pot
