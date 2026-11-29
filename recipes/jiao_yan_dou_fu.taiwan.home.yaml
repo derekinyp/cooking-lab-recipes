@@ -1,0 +1,109 @@
+schema_version: '1.0'
+recipe:
+  id: jiao_yan_dou_fu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiao_yan_dou_fu
+  name: {zh_hant: 椒鹽豆腐, zh_hans: 椒盐豆腐, en: "Salt and Pepper Tofu, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 板豆腐切厚塊，用不沾平底鍋小火加蓋慢煎到金黃酥脆，再撒上鹽、白胡椒與黑胡椒，最後煸香蒜末與蔥綠。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以台灣超市常見的板豆腐，用家用平底鍋少油香煎完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 愛料理台灣作者分享的家常版本，食材與調味貼近台灣市場, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: '補寫依據：主料板豆腐 2 盒，依每人約半盒估算為 4 人份。'}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈平底鍋免油炸-椒鹽黃金豆腐〉by Amy's Kitchen
+    url: 'https://icook.tw/recipes/439879'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 主來源，材料、份量與蓋鍋慢煎步驟完整，本篇數字全部取自這份。預設不加辣椒。
+  - id: S2
+    title: Cookpad〈椒鹽豆腐〉by minilala
+    url: 'https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/3313942'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：豆腐煎至金黃再拌椒鹽與蔥蒜的做法可對照；其辣椒改為可省，份量與時間全部只取主來源，不與本頁混拼。
+  extracted_by: [doubao]
+ingredients:
+- {id: i_tofu, concept: ing/firm_tofu, label: 板豆腐, role: 主料, qty: {value: 2, unit: box, raw_text: 板豆腐 2盒, evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/olive_oil, label: 橄欖油, role: 油脂, qty: {value: 2, unit: tsp, raw_text: 純橄欖油 2小匙, evidence: S1, status: sourced, note: '補寫依據：步驟分 1/2 小匙與 1.5 小匙兩次下油，合計 2 小匙，與材料列相同。'}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 3, unit: clove, raw_text: 蒜瓣 3瓣, evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥綠, role: 輔料, qty: {value: 1, unit: stalk, raw_text: 蔥綠 1根, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.75, unit: tsp, raw_text: 鹽 3/4小匙, evidence: S1, status: sourced}}
+- {id: i_white_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {value: 0.5, unit: tsp, raw_text: 白胡椒粉 1/2小匙, evidence: S1, status: sourced}}
+- {id: i_black_pepper, concept: ing/black_peppercorn, label: 黑胡椒粒, role: 香料, qty: {value: 0.5, unit: tsp, raw_text: 黑胡椒粒 1/2小遲, evidence: S1, status: sourced, note: '補寫依據：來源材料列寫「1/2小遲」，依同列白胡椒粉的單位與前後文視為小匙。'}}
+states:
+- {id: s_tofu_cut, label: 切好擦乾的豆腐塊, role: intermediate}
+- {id: s_tofu_side1, label: 煎過一面的豆腐, role: intermediate}
+- {id: s_tofu_golden, label: 兩面金黃的豆腐, role: intermediate}
+- {id: s_tofu_crisp, label: 煎酥的豆腐, role: intermediate}
+- {id: s_tofu_seasoned, label: 沾上椒鹽的豆腐, role: intermediate}
+- {id: s_final, label: 椒鹽豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 板豆腐切成 2 到 3 公分厚的方塊，入鍋前用紙巾把表面的水擦乾
+  inputs: [i_tofu]
+  outputs: [s_tofu_cut]
+  tool: tool/knife
+  completion: [{observe: 豆腐塊, target: 厚薄約 2 到 3 公分、表面沒有明顯水珠, method: 目測}]
+  note: 補寫依據：來源寫拆封後洗過切 2-3 公分厚方塊，入鍋前再用廚房紙巾每塊擦拭過冒出來的水。
+- id: a2
+  technique: tech/pan_fry
+  term: 不沾平底鍋小火加 1/2 小匙油，排入豆腐，蓋鍋煎 10 分鐘
+  inputs: [s_tofu_cut, i_oil]
+  outputs: [s_tofu_side1]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 蓋鍋煎10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 豆腐底面, target: 底面開始上色、還沒焦黑, method: 目測}]
+- id: a3
+  technique: tech/pan_fry
+  term: 翻面，用紙巾拭去豆腐逼出的水，補上剩下的 1.5 小匙油，再蓋鍋煎 10 分鐘
+  inputs: [s_tofu_side1]
+  outputs: [s_tofu_golden]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 再蓋鍋煎10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 豆腐兩面, target: 兩面金黃酥脆, method: 目測}]
+- id: a4
+  technique: tech/pan_fry
+  term: 再開蓋翻面，不蓋鍋再煎 2 分鐘，讓表面保持酥脆
+  inputs: [s_tofu_golden]
+  outputs: [s_tofu_crisp]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 再煎2分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 豆腐表面, target: 金黃酥脆、沒有蒸軟, method: 目測}]
+  note: 補寫依據：來源寫這時就不用蓋鍋，減少蒸氣讓豆腐酥度維持。
+- id: a5
+  technique: tech/combine
+  term: 把鹽、白胡椒粉與黑胡椒粒撒上，輕拌或甩鍋讓每塊豆腐都沾到
+  inputs: [s_tofu_crisp, i_salt, i_white_pepper, i_black_pepper]
+  outputs: [s_tofu_seasoned]
+  tool: tool/frying_pan
+  completion: [{observe: 豆腐表面, target: 椒鹽均勻沾附在每塊豆腐上, method: 目測}]
+- id: a6
+  technique: tech/aromatics
+  term: 加入蒜末與蔥綠，煸到有香氣，再拌勻起鍋
+  inputs: [s_tofu_seasoned, i_garlic, i_scallion]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 蒜末與蔥綠, target: 香氣出來、蔥綠仍鮮綠，沒有焦黑, method: 目測與聞香}]
+  note: 補寫依據：來源寫煸至有香氣，未給秒數，依一般家庭小火爆香約 30–60 秒。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，10 分鐘內吃完較能保持酥脆, method: null, evidence: null, note: '補寫依據：煎豆腐放涼後容易回軟，依一般家庭做法趁熱吃。'}]
+  sensory_target: {color: 金黃, taste: 鹹香帶胡椒香與蒜香, texture: 外層酥脆、裡頭軟嫩}
+notes:
+  total_min: '30'
+  time_basis: 補寫依據：來源標示 20 分鐘；依其步驟蓋鍋煎 10 分鐘、再煎 10 分鐘、開蓋再煎 2 分鐘，加上備料與調味，動手合計約 30 分鐘，平日可做。

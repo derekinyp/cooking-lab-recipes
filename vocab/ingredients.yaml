@@ -234,3 +234,5 @@ concepts:
   - {id: ing/scallion_white, zh: 蔥白, alt: [蔥白段], note: "京醬肉絲 2026-11-29"}
   - {id: ing/shacha_sauce, zh: 沙茶醬, alt: [沙茶], note: "沙茶牛肉 2026-11-29"}
   - {id: ing/red_carrot, zh: 紅蘿蔔, alt: [胡蘿蔔], note: "台式泡菜 2026-11-29；購物清單用台灣說法紅蘿蔔"}
+  - {id: ing/firm_tofu, zh: 板豆腐, alt: [老豆腐, 硬豆腐], note: "椒鹽豆腐 2026-11-29"}
+  - {id: ing/olive_oil, zh: 橄欖油, alt: [純橄欖油], note: "椒鹽豆腐 2026-11-29"}
