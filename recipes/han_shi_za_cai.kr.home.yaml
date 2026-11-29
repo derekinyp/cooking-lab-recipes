@@ -1,0 +1,158 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_za_cai.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_za_cai
+  name: {zh_hant: 韓式雜菜, zh_hans: 韩式杂菜, en: "Japchae (Korean Glass Noodles), Home Style"}
+  variant: 韓式家常版
+  summary: 韓式冬粉煮到透明彈韌，牛肉先用醬油、砂糖、蒜末、芝麻油和黑胡椒醃過，再把紅蘿蔔、洋蔥、香菇與紅黃甜椒分開炒香，最後和菠菜一起用醬汁拌勻。
+  cuisine:
+  - {id: cuisine/korean, basis: 食乜 EatWhat〈韓式炒雜菜〉，是韓國家常的冬粉拌炒雜菜, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 雜菜是韓國家常菜；本篇依繁體中文食譜頁的份量，用炒鍋完成, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源標示 4 人份}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 食乜 EatWhat〈韓式炒雜菜〉, url: 'https://eatwhatgood.com/zh-hant/recipes/0c21787e-14e5-4ed2-9c9e-a95fc9705f43/', level: C, type: web, accessed: 2026-11-29, note: 主來源，繁體中文頁，標示 4 人份、45 分鐘，材料與步驟齊全；本篇份量全部取自此頁。}
+  - {id: S2, title: 愛料理〈韓式雜菜〉by 胖仙女, url: 'https://icook.tw/recipes/275157', level: C, type: web, accessed: 2026-11-29, note: 對照來源：韓式冬粉、菠菜、香菇、紅蘿蔔、洋蔥與肉絲分開炒再拌勻的做法可對照；原先引用的 korea.net 無法抓取。份量與時間全部只取主來源，不與本頁混拼。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_noodle, concept: ing/korean_glass_noodle, label: 韓式冬粉, role: 主料, qty: {value: 200, unit: g, raw_text: 200克 韓式紅薯粉絲 (冬粉), evidence: S1, status: sourced}}
+- {id: i_beef, concept: ing/beef, label: 沙朗牛肉薄片, role: 主料, qty: {value: 150, unit: g, raw_text: 150克 西冷牛肉，切薄片, evidence: S1, status: sourced, note: 來源寫西冷牛肉，台灣常叫沙朗；火鍋用的薄牛肉片也可以。}}
+- {id: i_soy_marinade, concept: ing/soy_sauce, label: 醬油（醃肉用）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 1湯匙 醬油 (醃牛肉用), evidence: S1, status: sourced}}
+- {id: i_sugar_marinade, concept: ing/white_sugar, label: 砂糖（醃肉用）, role: 調料, qty: {value: 1, unit: tsp, raw_text: 1茶匙 糖 (醃牛肉用), evidence: S1, status: sourced}}
+- {id: i_garlic_marinade, concept: ing/garlic_paste, label: 蒜末（醃肉用）, role: 調料, qty: {value: 1, unit: tsp, raw_text: 1茶匙 蒜蓉 (醃牛肉用), evidence: S1, status: sourced}}
+- {id: i_sesame_oil_marinade, concept: ing/sesame_oil, label: 芝麻油（醃肉用）, role: 油脂, qty: {value: 1, unit: tsp, raw_text: 1茶匙 麻油 (醃牛肉用), evidence: S1, status: sourced}}
+- {id: i_pepper_marinade, concept: ing/black_pepper, label: 黑胡椒粉（醃肉用）, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 1/4茶匙 黑胡椒粉 (醃牛肉用), evidence: S1, status: sourced}}
+- {id: i_carrot, concept: ing/carrot, label: 紅蘿蔔, role: 輔料, qty: {value: 1, unit: piece, raw_text: 1個 中型紅蘿蔔，切絲, evidence: S1, status: sourced}}
+- {id: i_spinach, concept: ing/spinach, label: 菠菜, role: 輔料, qty: {value: 100, unit: g, raw_text: 100克 菠菜，燙熟擠乾水份, evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: 1/2個 中型洋蔥，切薄片, evidence: S1, status: sourced}}
+- {id: i_shiitake, concept: ing/shiitake, label: 香菇, role: 輔料, qty: {value: 50, unit: g, raw_text: 50克 冬菇，切片, evidence: S1, status: sourced, note: 來源寫冬菇，就是香菇。}}
+- {id: i_red_pepper, concept: ing/bell_pepper, label: 紅甜椒, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: 1/2個 紅甜椒，切薄片, evidence: S1, status: sourced}}
+- {id: i_yellow_pepper, concept: ing/bell_pepper, label: 黃甜椒, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: 1/2個 黃甜椒，切薄片, evidence: S1, status: sourced}}
+- {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油（醬汁用）, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 2湯匙 醬油 (醬汁用), evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖（醬汁用）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 1湯匙 糖 (醬汁用), evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 芝麻油（醬汁用）, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: 2湯匙 麻油 (醬汁用), evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic_paste, label: 蒜末（醬汁用）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 1湯匙 蒜蓉 (醬汁用), evidence: S1, status: sourced}}
+- {id: i_sesame_seed, concept: ing/toasted_sesame, label: 炒香白芝麻, role: 香料, qty: {value: 1, unit: tbsp, raw_text: 1湯匙 炒香芝麻, evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: 2湯匙 食用油, evidence: S1, status: sourced}}
+states:
+- {id: s_beef_marinated, label: 醃好的牛肉, role: intermediate}
+- {id: s_noodles, label: 煮好瀝乾的冬粉, role: intermediate}
+- {id: s_spinach, label: 燙好擠乾的菠菜, role: intermediate}
+- {id: s_carrot, label: 炒好的紅蘿蔔絲, role: intermediate}
+- {id: s_onion, label: 炒好的洋蔥, role: intermediate}
+- {id: s_shiitake, label: 炒好的香菇, role: intermediate}
+- {id: s_pepper, label: 炒好的甜椒, role: intermediate}
+- {id: s_beef, label: 炒好的牛肉, role: intermediate}
+- {id: s_sauce, label: 拌麵醬汁, role: intermediate}
+- {id: s_final, label: 韓式雜菜, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛肉用紙巾擦乾後切薄片，與醬油、砂糖、蒜末、芝麻油、黑胡椒拌勻後靜置入味
+  inputs: [i_beef, i_soy_marinade, i_sugar_marinade, i_garlic_marinade, i_sesame_oil_marinade, i_pepper_marinade]
+  outputs: [s_beef_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 靜置至少15分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 牛肉, target: 每片都均勻裹上醬色, method: 目視}]
+  note: 牛肉不要沖洗，只把表面血水擦乾。靜置時間依主來源，天氣熱時放冷藏。
+- id: a2
+  technique: tech/boil
+  term: 湯鍋燒開水，下韓式冬粉煮到透明軟韌，撈起瀝乾並剪短
+  inputs: [i_noodle]
+  outputs: [s_noodles]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 將一鍋水燒開, evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: 按照包裝說明煮6-8分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 冬粉, target: 整鍋轉為透明，夾起有彈性, method: 目視與試吃}]
+  note: 下鍋後用筷子撥散，避免黏成一團。瀝乾後再剪成一口長。來源寫可用少許麻油拌勻防黏，這少許已含在醬汁用的芝麻油裡，不必另外加。
+- id: a3
+  technique: tech/blanch
+  term: 同一鍋滾水下菠菜汆燙 30 秒，撈起泡冷水後擠乾並切段
+  inputs: [i_spinach]
+  outputs: [s_spinach]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 將菠菜放入沸水中, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 將菠菜放入沸水中燙30秒, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 菠菜, target: 葉片塌軟、顏色轉深綠，梗仍保有挺度, method: 目視}]
+  note: 撈起立刻泡冷水定色，再擠乾水分。
+- id: a4
+  technique: tech/stir_fry
+  term: 炒鍋熱鍋下油，下紅蘿蔔絲炒到略透但仍脆，盛出備用
+  inputs: [i_carrot, i_oil]
+  outputs: [s_carrot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 紅蘿蔔絲, target: 顏色轉亮、邊緣略透，咬起來仍有脆度, method: 目視與試吃}]
+  note: 補寫依據：來源只寫分開炒至嫩脆，沒給火力和時間；依炒的常識表用中大火 1 到 2 分鐘。後續炒菜共用這 2 大匙食用油，不夠再薄薄補一點。
+- id: a5
+  technique: tech/stir_fry
+  term: 原鍋補少許油，下洋蔥片炒到邊緣轉透明、中心仍脆，盛出備用
+  inputs: [i_onion]
+  outputs: [s_onion]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 洋蔥片, target: 邊緣轉透明、中心帶脆，香氣明顯, method: 目視}]
+  note: 補寫依據：來源沒給洋蔥的火力和時間，依炒的常識表用中大火 1 到 2 分鐘。
+- id: a6
+  technique: tech/stir_fry
+  term: 原鍋補少許油，下香菇片炒到出水收乾、邊緣上色，盛出備用
+  inputs: [i_shiitake]
+  outputs: [s_shiitake]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 香菇片, target: 出水後收乾、邊緣上色，聞得到菇香, method: 目視}]
+  note: 補寫依據：來源沒給香菇的火力和時間，依炒的常識表用中大火 1 到 2 分鐘。
+- id: a7
+  technique: tech/stir_fry
+  term: 原鍋補少許油，下紅甜椒與黃甜椒細條快炒，起鍋備用
+  inputs: [i_red_pepper, i_yellow_pepper]
+  outputs: [s_pepper]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 甜椒條, target: 微軟但仍脆，顏色更鮮亮, method: 目視}]
+  note: 補寫依據：來源沒給甜椒的火力和時間；甜椒易熟，依炒的常識表用中大火約 1 分鐘。
+- id: a8
+  technique: tech/stir_fry
+  term: 原鍋補少許油，下醃好的牛肉片炒到全部變色、邊緣略帶褐色
+  inputs: [s_beef_marinated]
+  outputs: [s_beef]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion: [{observe: 牛肉片, target: 全部變色、邊緣微焦，鍋底汁液清澈不再帶血色, method: 目視與試吃}]
+  note: 補寫依據：來源只寫炒至完全煮熟並略帶褐色，沒給火力和時間；依炒肉常識用中大火約 3 到 4 分鐘。
+- id: a9
+  technique: tech/combine
+  term: 把醬油、砂糖、芝麻油與蒜末拌到砂糖完全溶解成醬汁
+  inputs: [i_soy_sauce, i_sugar, i_sesame_oil, i_garlic]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  note: 醬汁先拌好再拌料，味道才會均勻。
+- id: a10
+  technique: tech/combine
+  term: 冬粉先與醬汁拌勻上色，再拌入菠菜、炒好的蔬菜與牛肉，最後撒上炒香白芝麻
+  inputs: [s_noodles, s_sauce, s_spinach, s_carrot, s_onion, s_shiitake, s_pepper, s_beef, i_sesame_seed]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion: [{observe: 整盆雜菜, target: 冬粉均勻上醬色、每口都夾得到蔬菜與牛肉，盆底不留湯汁, method: 目視}]
+  note: 冬粉先拌醬汁才吃得進味道；蔬菜最後拌入，才不會被壓軟出水。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 溫熱或常溫上桌，拌好後當餐吃完, method: null, evidence: S1, note: 來源寫溫熱或室溫食用；冬粉放久會吸汁變黏，拌好後不要久放。}]
+  sensory_target: {color: 醬色透亮，紅、黃、綠、白相間, taste: 鹹甜平衡，蒜香與芝麻油香明顯, texture: 冬粉彈韌不黏，蔬菜仍保有脆度}
+notes:
+  total_min: '45'
+  time_basis: 來源標示 45 分鐘；備料與醃肉可同時進行，不是平日 30 分鐘內可完成的菜。

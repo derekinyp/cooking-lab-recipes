@@ -261,3 +261,6 @@ concepts:
   - {id: ing/konjac_noodle, zh: 蒟蒻麵, alt: [蒟蒻絲], broader: ing/konnyaku, note: "壽喜燒 2026-11-29"}
   - {id: ing/nisato_sugar, zh: 二砂糖, alt: [台灣二砂糖], note: "壽喜燒 2026-11-29；台灣二砂糖，顏色比白砂糖深、比黑糖淺"}
 
+  - {id: ing/korean_glass_noodle, zh: 韓式冬粉, alt: [地瓜冬粉, 紅薯粉絲, 韓式紅薯粉絲], note: "韓式雜菜 2026-11-29；地瓜澱粉做的冬粉，和台灣綠豆冬粉不同"}
+  - {id: ing/spinach, zh: 菠菜, alt: [燙菠菜], note: "韓式雜菜 2026-11-29"}
+
