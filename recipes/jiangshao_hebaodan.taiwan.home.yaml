@@ -1,0 +1,92 @@
+schema_version: '1.0'
+recipe:
+  id: jiangshao_hebaodan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiangshao_hebaodan
+  name: {zh_hant: 醬燒荷包蛋, zh_hans: 醬燒荷包蛋, en: "Soy-Braised Fried Eggs, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 荷包蛋煎到邊緣焦脆，再用烏醋、醬油、蠔油、砂糖與水調成的醬汁泡煮入味，鹹甜下飯的台式家常菜。
+  cuisine:
+    - {id: cuisine/taiwanese.home, basis: "主來源為台灣家常食譜部落格，做法是台灣家庭以醬油、烏醋與砂糖燒煮荷包蛋的日常菜色", claim: primary, evidence: S1}
+    - {id: region/taiwan, basis: "主來源為台灣部落格發表的台灣家常做法，作者記述為古早味家常菜", claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: "補寫依據：來源未寫份數；主料雞蛋 5 顆約 250 公克，依每人份 100–120 公克推算為 2 人份（配白飯）。"}
+  status: cross_checked
+  sources:
+    - {id: S1, title: "大口老師的走跳學堂〈【食譜】古早味醬油蛋〉", url: 'https://bigmouthblog.tw/blog/post/over-egg', level: C, type: web, accessed: 2026-11-29, note: "主來源（份量與做法），台灣部落格，2022-05-26。全名〈【食譜】古早味醬油蛋．阿嬤的招牌菜! 白飯殺手的秘密〉。食材：雞蛋5顆、烏醋1大匙、蔥花適量、老薑或嫩薑適量、砂糖 1大匙、蒜頭 3顆、醬油 1大匙、蠔油 1大匙、水 3大匙。做法：熱油鍋至竹筷子放入冒泡→下雞蛋，單面定型熟透再翻面煎熟撈起→爆香蒜頭、蔥、薑後，將烏醋、醬油、蠔油、砂糖、水加入攪拌，待砂糖融化後加入煎熟的荷包蛋→中小火泡煮2~3分鐘後翻面，待醬汁吸附即可上桌。未寫油量、份數、煎蛋與爆香的火力時間。"}
+    - {id: S2, title: "自由時報食譜自由配〈蔥燒荷包蛋〉（楊盛堯，2022）", url: 'https://food.ltn.com.tw/article/11905', level: C, type: web, accessed: 2026-11-29, note: "對照來源：同樣是荷包蛋加醬油、蠔油、烏醋與糖燒煮入味；份量與步驟只取主來源。"}
+  extracted_by: [doubao]
+ingredients:
+  - {id: i_egg, concept: ing/egg, label: 雞蛋, role: 主料, qty: {value: 5, unit: piece, raw_text: "雞蛋5顆", evidence: S1, status: sourced}}
+  - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 3, unit: tbsp, raw_text: "油稍微下多一點", evidence: S1, status: inferred, note: "補寫依據：來源只寫『熱油鍋』與『油稍微下多一點』，未給量；以 3 大匙抓平底鍋煎 5 顆蛋的油量。"}}
+  - {id: i_scallion, concept: ing/scallion, label: 青蔥（切蔥花）, role: 輔料, qty: {value: 2, unit: stalk, raw_text: "蔥花適量", evidence: S1, status: inferred, note: "補寫依據：來源寫『蔥花適量』，未給數字；以 2 根青蔥（約 30 公克）為家庭分量。"}}
+  - {id: i_ginger, concept: ing/ginger, label: 老薑, role: 香料, qty: {value: 3, unit: slice, raw_text: "老薑或嫩薑適量", evidence: S1, status: inferred, note: "補寫依據：來源寫『老薑或嫩薑適量』，未給數字；以 3 片（約 10 公克）為家庭分量。"}}
+  - {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 3, unit: clove, raw_text: "蒜頭 3顆", evidence: S1, status: sourced}}
+  - {id: i_black_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "烏醋1大匙", evidence: S1, status: sourced}}
+  - {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油 1大匙", evidence: S1, status: sourced}}
+  - {id: i_oyster_sauce, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "蠔油 1大匙", evidence: S1, status: sourced}}
+  - {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "砂糖 1大匙", evidence: S1, status: sourced}}
+  - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 3, unit: tbsp, raw_text: "水 3大匙", evidence: S1, status: sourced}}
+states:
+  - {id: s_prepped, label: 拍碎的蒜、薑片與蔥花}
+  - {id: s_sauce, label: 拌勻的醬汁}
+  - {id: s_egg_fried, label: 煎熟的荷包蛋}
+  - {id: s_aromatics, label: 爆香的蒜、薑與蔥}
+  - {id: s_final, label: 醬燒荷包蛋, role: final}
+actions:
+  - id: a1
+    technique: tech/cut
+    term: "蒜頭去皮拍碎，老薑切片，青蔥切成蔥花"
+    inputs: [i_garlic, i_ginger, i_scallion]
+    outputs: [s_prepped]
+    tool: tool/knife
+    completion: [{observe: 蒜、薑、蔥, target: 蒜拍碎、薑切片、蔥切成蔥花, method: 目測, evidence: null}]
+    note: "補寫依據：來源只寫『爆香蒜頭、蔥、薑』，未寫切法；蒜拍碎、薑切片、蔥切蔥花為一般家庭做法。"
+  - id: a2
+    technique: tech/pan_fry
+    term: "平底鍋燒熱後下油，油熱後打入雞蛋，單面定型熟透再翻面煎熟，先盛出備用"
+    inputs: [i_egg, i_oil]
+    outputs: [s_egg_fried]
+    tool: tool/frying_pan
+    params:
+      heat: {level: heat/medium, raw: null, evidence: null}
+      duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, evidence: null, status: inferred}
+    completion: [{observe: 荷包蛋, target: 單面定型熟透、邊緣微焦，翻面後兩面煎熟, method: 目測, evidence: S1}]
+    note: "補寫依據：來源寫『熱油鍋』『下雞蛋，單面定型熟透了再翻面煎熟』，未寫火力與時間；依一般家庭做法以中火、5 顆分兩批煎，共約 4–6 分鐘。來源以竹筷子放入油鍋冒泡判斷油熱，不用溫度計。"
+  - id: a3
+    technique: tech/combine
+    term: "烏醋、醬油、蠔油、砂糖與水拌勻成醬汁"
+    inputs: [i_black_vinegar, i_soy_sauce, i_oyster_sauce, i_sugar, i_water]
+    outputs: [s_sauce]
+    tool: tool/bowl
+    completion: [{observe: 醬汁, target: 拌勻、砂糖大致化開, method: 目測, evidence: null}]
+    note: "補寫依據：來源寫『將烏醋、醬油、蠔油、砂糖、水加入攪拌，待砂糖融化』，是在爆香後的鍋中進行；此處先在小碗拌勻再下鍋，為一般家庭做法，讓第一次下廚的人好操作。"
+  - id: a4
+    technique: tech/aromatics
+    term: "用鍋中剩下的油爆香蒜頭、薑與蔥花"
+    inputs: [s_prepped, i_oil]
+    outputs: [s_aromatics]
+    tool: tool/frying_pan
+    params:
+      heat: {level: heat/medium, raw: null, evidence: null}
+      duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+    completion: [{observe: 蒜、薑、蔥, target: 香氣出來，蒜與薑邊緣微微上色, method: 聞, evidence: S1}]
+    note: "補寫依據：來源寫『用剩下的油爆香蒜頭、蔥、薑』，未寫火力與時間；依常識表爆香為小火至中火 30–120 秒，取中火。"
+  - id: a5
+    technique: tech/braise_red
+    term: "倒入醬汁拌勻，待砂糖融化後放入荷包蛋，以中小火泡煮，翻面讓醬汁吸附"
+    inputs: [s_aromatics, s_sauce, s_egg_fried]
+    outputs: [s_final]
+    tool: tool/frying_pan
+    params:
+      heat: {level: heat/medium_low, raw: "中小火泡煮", evidence: S1}
+      duration: {min_s: 120, max_s: 180, raw: "中小火泡煮2~3分鐘", is_guide: true, evidence: S1, status: sourced}
+    completion: [{observe: 醬汁與荷包蛋, target: 醬汁吸附在蛋上、略收乾且油亮, method: 目測, evidence: S1}]
+    note: "來源原句：『荷包蛋中小火泡煮2~3分鐘後翻面，待醬汁吸附在荷包蛋上後即可上桌！』翻面後可再燒一下讓兩面沾醬，完成條件以醬汁吸附為準，時間僅供參考。"
+serving:
+  completion:
+    - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後儘快配白飯一起吃, method: null, evidence: null, note: "補寫依據：來源只寫『即可上桌』，未寫上桌溫度與時限；依一般家常做法補寫為趁熱上桌。"}
+  sensory_target: {color: 醬色油亮、蛋邊焦褐, taste: 鹹甜帶烏醋香, texture: 蛋邊微焦、蛋白軟嫩、蛋黃不乾}
+notes:
+  total_min: '13'
+  time_basis: "補寫依據：備料 4 分鐘（切辛香料、拌醬汁）＋煎蛋 5 分鐘＋爆香 1 分鐘＋燒煮 3 分鐘＝13 分鐘，平日可做（30 分鐘內）。"
