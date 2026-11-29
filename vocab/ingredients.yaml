@@ -240,3 +240,7 @@ concepts:
   - {id: ing/sake, zh: 清酒, alt: [日本酒], note: "親子丼 2026-11-29；日式料理用酒，與米酒不同"}
   - {id: ing/mirin, zh: 味醂, alt: [味霖, 味淋], note: "親子丼 2026-11-29；台灣常見譯名味醂"}
   - {id: ing/mitsuba, zh: 三葉芹, alt: [三つ葉], note: "親子丼 2026-11-29；日本香草，台灣有時在日式超市買得到"}
+  - {id: ing/tofu, zh: 豆腐, alt: [大豆腐], note: "味噌湯 2026-11-29；來源只寫豆腐、未指定板或嫩"}
+  - {id: ing/miso, zh: 味噌, alt: [味增, 味噌醬], note: "味噌湯 2026-11-29；台灣常見譯名味噌"}
+  - {id: ing/dried_wakame, zh: 乾海帶芽, alt: [海帶芽], note: "味噌湯 2026-11-29"}
+  - {id: ing/shimeji, zh: 鴻喜菇, alt: [鴻禧菇, 玉蕈], note: "味噌湯 2026-11-29"}

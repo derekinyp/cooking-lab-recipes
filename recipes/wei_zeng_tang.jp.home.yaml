@@ -1,0 +1,246 @@
+schema_version: '1.0'
+recipe:
+  id: wei_zeng_tang.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_zeng_tang
+  name:
+    zh_hant: 味噌湯
+    zh_hans: 味噌汤
+    en: Miso Soup, Japanese Home Style
+  variant: 日式家常版
+  summary: 高湯與味噌、米酒、味醂煮滾後下豆腐、鴻喜菇與海帶芽，湯色淡褐、鹹香帶甘，是快速上桌的家常湯品。
+  cuisine:
+  - id: cuisine/japanese
+    basis: 楊桃美食網將此頁歸在日式料理，出處《快樂廚房雜誌》，是日本家常味噌湯的家庭做法
+    claim: primary
+    evidence: S1
+  - id: region/japan
+    basis: 味噌湯是日本家常湯品；本篇依台灣中文食譜頁的份量實作
+    claim: primary
+    evidence: S1
+  servings:
+    value: 3
+    status: inferred
+    note: 補寫依據：高湯 800 毫升，每份湯約 250–300 毫升，約 3 人份。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈海帶芽味噌湯〉
+    url: https://www.ytower.com.tw/recipe/F06-121
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 主來源，出處《快樂廚房雜誌第44期》，材料、調味與作法齊全，全部份量只取此份。
+  - id: S2
+    title: 愛料理〈海帶芽豆腐味噌湯（附昆布高湯做法）〉by 姥姥廚房
+    url: https://icook.tw/recipes/286117
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：味噌、豆腐、海帶芽與蔥的組合可對照；份量與時間全部只取主來源，不與本頁混拼。
+  extracted_by:
+  - doubao
+ingredients:
+- id: i_tofu
+  concept: ing/tofu
+  label: 豆腐
+  role: 主料
+  qty:
+    value: 100
+    unit: g
+    raw_text: 豆腐 100克
+    evidence: S1
+    status: sourced
+- id: i_mushroom
+  concept: ing/shimeji
+  label: 鴻喜菇
+  role: 主料
+  qty:
+    value: 60
+    unit: g
+    raw_text: 鴻喜菇 60克
+    evidence: S1
+    status: sourced
+- id: i_wakame
+  concept: ing/dried_wakame
+  label: 乾海帶芽
+  role: 輔料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 乾海帶芽 2大匙
+    evidence: S1
+    status: sourced
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: stalk
+    raw_text: 蔥 1支
+    evidence: S1
+    status: sourced
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty:
+    value: 800
+    unit: ml
+    raw_text: 高湯 800cc
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源只寫高湯，未指定種類，用市售雞高湯或日式高湯皆可。
+- id: i_miso
+  concept: ing/miso
+  label: 味噌
+  role: 調料
+  qty:
+    value: 70
+    unit: g
+    raw_text: 味噌 70克
+    evidence: S1
+    status: sourced
+- id: i_rice_wine
+  concept: ing/rice_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 米酒 1大匙
+    evidence: S1
+    status: sourced
+- id: i_mirin
+  concept: ing/mirin
+  label: 味醂
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 味霖 2大匙
+    evidence: S1
+    status: sourced
+states:
+- id: s_prepped
+  label: 處理好的材料
+  role: intermediate
+- id: s_blanched
+  label: 燙熟的豆腐與鴻喜菇
+  role: intermediate
+- id: s_soup_base
+  label: 煮滾的味噌湯底
+  role: intermediate
+- id: s_final
+  label: 味噌湯
+  role: final
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蔥切蔥花，海帶芽泡水，豆腐切丁，鴻喜菇洗淨
+  inputs:
+  - i_wakame
+  - i_tofu
+  - i_mushroom
+  - i_scallion
+  outputs:
+  - s_prepped
+  tool: tool/bowl
+  completion:
+  - observe: 材料
+    target: 海帶芽泡開、豆腐成小丁、蔥成蔥花、鴻喜菇撥成小朵
+    method: 目測
+  note: 補寫依據：處理方式照來源作法一；海帶芽泡至展開、摸起來柔軟即可。
+- id: a2
+  technique: tech/blanch
+  term: 豆腐丁與鴻喜菇下鍋汆燙至熟
+  inputs:
+  - s_prepped
+  outputs:
+  - s_blanched
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/high
+      raw: null
+      evidence: null
+    duration:
+      min_s: 60
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 豆腐與鴻喜菇
+    target: 豆腐丁熱透、鴻喜菇變軟
+    method: 目測
+  note: 補寫依據：來源只寫「燙熟」，未寫火力與時間；依汆燙常識以大火 60–120 秒補寫。
+- id: a3
+  technique: tech/combine
+  term: 湯鍋加入高湯、味噌、米酒與味霖拌勻，中火煮至沸騰
+  inputs:
+  - i_stock
+  - i_miso
+  - i_rice_wine
+  - i_mirin
+  outputs:
+  - s_soup_base
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/medium
+      raw: 以中火煮至沸騰
+      evidence: S1
+    duration:
+      min_s: 240
+      max_s: 360
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 湯面
+    target: 湯汁滾起大泡、味噌完全化開
+    method: 目測
+  note: 補寫依據：來源寫明中火但未給時間，依煮湯常識以中火 4–6 分鐘補寫。
+- id: a4
+  technique: tech/combine
+  term: 加入燙好的豆腐丁、鴻喜菇與海帶芽、蔥花，再煮至沸騰後起鍋
+  inputs:
+  - s_soup_base
+  - s_blanched
+  - s_prepped
+  outputs:
+  - s_final
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/medium
+      raw: 再煮至沸騰即可起鍋
+      evidence: S1
+    duration:
+      min_s: 60
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 湯面與配料
+    target: 再次滾起、蔥花轉翠綠、豆腐完整不碎
+    method: 目測
+  note: 補寫依據：來源只寫「再煮至沸騰」，未給時間，依煮湯常識以中火 1–2 分鐘補寫。
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 趁熱盛入湯碗，現煮現喝
+    method: null
+    evidence: null
+    note: 補寫依據：湯品趁熱上桌風味最好，味噌香氣久放會散，依一般家庭做法補寫。
+  sensory_target:
+    color: 淡褐色的湯
+    taste: 鹹香帶甘、味噌味明顯
+    texture: 豆腐滑嫩、海帶芽爽脆
+notes:
+  total_min: '13'
+  time_basis: 補寫依據：備料 5 分鐘＋汆燙 1–2 分鐘＋煮湯 4–6 分鐘＋再煮滾 1–2 分鐘，合計約 13 分鐘，平日可做。
