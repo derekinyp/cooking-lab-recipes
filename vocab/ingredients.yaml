@@ -225,3 +225,5 @@ concepts:
   - {id: ing/tangyuan, zh: 湯圓, alt: [紅白小湯圓, 小湯圓], note: "鹹湯圓 2026-11-29"}
   - {id: ing/chives, zh: 韭菜, alt: [], note: "鹹湯圓 2026-11-29"}
   - {id: ing/xiao_bai_cai, zh: 小白菜, alt: [白菜], note: "鹹湯圓 2026-11-29"}
+  - {id: ing/pork_chop, zh: 豬肉排, alt: [豬排, 里肌排, 豬里肌肉], broader: ing/pork, note: "台式炸排骨 2026-11-29；來源常寫豬肉排，多為里肌肉片"}
+  - {id: ing/egg_white, zh: 蛋白, alt: [蛋清], note: "台式炸排骨 2026-11-29"}

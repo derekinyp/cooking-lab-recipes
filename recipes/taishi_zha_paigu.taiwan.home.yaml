@@ -1,0 +1,90 @@
+schema_version: '1.0'
+recipe:
+  id: taishi_zha_paigu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/taishi_zha_paigu
+  name: {zh_hant: 台式炸排骨, zh_hans: 台式炸排骨, en: "Taiwanese Fried Pork Chop, Home Style"}
+  variant: 台式家常版
+  summary: '豬肉排拍鬆後以蒜泥、醬油、五香粉醃漬，拌上地瓜粉粉漿，中火炸到表皮金黃酥脆。'
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: '台灣家庭與便當店常見的粉漿炸排骨，用炒鍋半煎炸就能完成', claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese, basis: '台式炸排骨的醃料與炸法組合', claim: secondary, evidence: S2}
+  - {id: region/taiwan, basis: '台灣小吃與便當菜的經典主菜', claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: '補寫依據：主來源為豬肉排 2 片，以每人 1 片計，取 2 人份。'}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: '楊桃美食網〈台式炸排骨〉'
+    url: 'https://www.ytower.com.tw/recipe/A02-1916'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: '主來源摘要：出自《大廚教你炸東西》，粉漿炸法；豬肉排 2 片、蒜泥 15 公克、地瓜粉 30 公克、醬油 1 茶匙、五香粉 1/4 茶匙、料酒 1 茶匙、水 1 大匙、蛋白 1/2 個，醃漬 30 分鐘，中火炸約 5 分鐘，份量全部照此頁。該頁另列蒜仁 40 公克，作法未使用，故未納入材料。'
+  - id: S2
+    title: 'FreeToFly〈台式排骨食譜〉'
+    url: 'https://freetofly.com.tw/taiwanese-pork-chop-recipe/'
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: '對照來源：拍鬆里肌肉、地瓜粉裹粉、中火煎炸至金黃的做法可對照；份量與時間全部只取主來源楊桃，不與本頁混拼。'
+  extracted_by: [doubao]
+ingredients:
+- {id: i_pork, concept: ing/pork_chop, label: 豬肉排, role: 主料, qty: {value: 2, unit: slice, raw_text: '豬肉排2片', evidence: S1, status: sourced}}
+- {id: i_garlic_paste, concept: ing/garlic, label: 蒜泥, role: 香料, qty: {value: 15, unit: g, raw_text: '蒜泥15公克', evidence: S1, status: sourced}}
+- {id: i_sweet_potato_starch, concept: ing/sweet_potato_starch, label: 地瓜粉, role: 芡粉, qty: {value: 30, unit: g, raw_text: '地瓜粉30公克', evidence: S1, status: sourced}}
+- {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tsp, raw_text: '醬油1茶匙', evidence: S1, status: sourced}}
+- {id: i_five_spice, concept: ing/five_spice_powder, label: 五香粉, role: 香料, qty: {value: 0.25, unit: tsp, raw_text: '五香粉1/4茶匙', evidence: S1, status: sourced}}
+- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tsp, raw_text: '料酒1茶匙', evidence: S1, status: sourced, note: '補寫依據：主來源寫「料酒」，依台灣家庭慣用語改稱米酒，份量照原文。'}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 1, unit: tbsp, raw_text: '水1大匙', evidence: S1, status: sourced}}
+- {id: i_egg_white, concept: ing/egg_white, label: 蛋白, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: '蛋白1/2個', evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 3, unit: cup, status: inferred, note: '補寫依據：主來源只寫「熱油鍋」未給油量，依炒鍋半煎炸、油深約 2 公分估 3 杯。'}}
+states:
+- {id: s_pork_pounded, label: '拍鬆的豬肉排', role: intermediate}
+- {id: s_marinated, label: '醃好的豬肉排', role: intermediate}
+- {id: s_battered, label: '裹上粉漿的豬肉排', role: intermediate}
+- {id: s_final, label: '台式炸排骨', role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: '豬肉排用刀背或肉槌拍鬆'
+  inputs: [i_pork]
+  outputs: [s_pork_pounded]
+  tool: tool/knife
+  completion: [{observe: '肉排厚度與表面', target: '整片厚薄均勻、表面略見拍打紋路', method: '目測與手摸'}]
+  note: '補寫依據：主來源只寫拍鬆，未寫厚度；以刀背由中央往邊緣拍至厚薄一致，邊緣白筋可先劃斷，炸時較不易捲起。'
+- id: a2
+  technique: tech/marinate
+  term: '加入所有調味料拌勻後醃漬 30 分鐘'
+  inputs: [s_pork_pounded, i_garlic_paste, i_soy_sauce, i_five_spice, i_rice_wine, i_water, i_egg_white]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: '醃漬30分鐘', is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: '肉排表面與醃料', target: '醃料被吸收、表面均勻沾附蒜泥與粉狀香料', method: '目測與手摸'}]
+  note: '補寫依據：主來源時間為醃漬 30 分鐘，未寫冷藏；依一般家庭做法放冰箱冷藏醃漬，中途可翻面一次。'
+- id: a3
+  technique: tech/combine
+  term: '加入地瓜粉拌勻成稠狀'
+  inputs: [s_marinated, i_sweet_potato_starch]
+  outputs: [s_battered]
+  tool: tool/bowl
+  completion: [{observe: '粉漿狀態', target: '呈稠狀、能薄薄裹住肉排且不滴落', method: '目測'}]
+  note: '補寫依據：主來源只寫拌勻成稠狀；地瓜粉於下鍋前才拌入，拌好即下鍋，避免久放出水。'
+- id: a4
+  technique: tech/pan_fry
+  term: '炒鍋熱油後以中火炸至表皮金黃'
+  inputs: [s_battered, i_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: '中火', evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: '約5分鐘', is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: '表皮與肉排中心', target: '兩面金黃酥脆、筷子可輕鬆戳穿、切開肉汁清澈不帶血水', method: '目測與筷子戳試', evidence: S1}]
+  note: '補寫依據：主來源以油溫約 180℃ 表述，家中無溫度計，改以中火加熱、竹筷插入油中周圍冒泡判斷；熟度依整塊豬肉中心 63℃ 的食安標準，改用筷子戳穿與肉汁清澈判斷；起鍋後瀝油 1 至 2 分鐘再切。'
+serving:
+  completion: [{observe: '上桌溫度與時限', target: '起鍋瀝油後 5 分鐘內趁熱上桌，切片後排盤', method: null, evidence: null, note: '補寫依據：炸物回軟快，依一般家庭做法於 5 分鐘內上桌。'}]
+  sensory_target: {color: '表皮金黃帶紅褐、粉漿處有不規則酥粒', taste: '醬油與五香粉的鹹香、蒜香明顯，肉汁帶甘', texture: '外層酥脆、裡層柔嫩多汁'}
+notes:
+  total_min: '30'
+  time_basis: '補寫依據：主來源標示為「30 分鐘內」可上桌的快速菜；醃漬 30 分鐘屬等待時間，可前一晚先醃好，平日只需拌粉與油炸，備料加各步驟約 30 分鐘。'
