@@ -1,0 +1,335 @@
+schema_version: '1.0'
+recipe:
+  id: jiang_shao_zhu_rou.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiang_shao_zhu_rou
+  name:
+    zh_hant: 薑燒豬肉
+    zh_hans: 姜烧猪肉
+    en: Ginger Pork, Japanese Home-Style
+  variant: 日式家常版
+  summary: 豬肉薄片先以洋蔥碎末醃過，再與洋蔥片、薑香醬汁大火快炒，鹹甜帶薑香，配高麗菜絲上桌。
+  cuisine:
+  - id: cuisine/japanese
+    basis: 日本貿易振興機構（JETRO）食譜網站的「薑汁豬肉」，是日本定食的經典家常菜
+    claim: primary
+    evidence: S1
+  - id: region/japan
+    basis: 主來源為日本貿易振興機構介紹的日本家常定食
+    claim: primary
+    evidence: S1
+  servings:
+    value: 2
+    status: sourced
+    note: 來源標明材料為 2 人份
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 日本貿易振興機構食譜網站〈薑汁豬肉〉
+    url: https://japan-food.jetro.go.jp/tw/recipes/detail/273.html
+    level: B
+    type: web
+    accessed: 2026-11-29
+    note: 主來源：2 人份材料齊全，含洋蔥碎末醃肉與火力說明，份量與作法全數採用此份。
+  - id: S2
+    title: 調味料品牌和食食譜網站〈生薑燒豬肉〉
+    url: https://www.kikkoman.com/en/cookbook/washoku/shogayaki.html
+    level: C
+    type: web
+    accessed: 2026-11-29
+    note: 對照來源：材料組合相近，份量與調味比例不同，未採用其數字。
+  extracted_by:
+  - doubao
+ingredients:
+- id: i_pork
+  concept: ing/pork_tenderloin
+  label: 豬里肌薄片
+  role: 主料
+  qty:
+    value: 240
+    unit: g
+    raw_text: 豬肉（3公釐里肌肉薄片) 240克
+    evidence: S1
+    status: sourced
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty:
+    value: 150
+    unit: g
+    raw_text: 洋蔥 3/4個（150克）
+    evidence: S1
+    status: sourced
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty:
+    value: 100
+    unit: g
+    raw_text: 高麗菜 1/10個（100克）
+    evidence: S1
+    status: sourced
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 輔料
+  qty:
+    value: 25
+    unit: g
+    raw_text: 小黃瓜 1/4 (25g)
+    evidence: S1
+    status: sourced
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty:
+    value: 50
+    unit: g
+    raw_text: 番茄1/4個（50克）
+    evidence: S1
+    status: sourced
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: ☆醬油（香濃醬油）2湯匙
+    evidence: S1
+    status: sourced
+- id: i_sake
+  concept: ing/sake
+  label: 清酒
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: ☆酒2湯匙
+    evidence: S1
+    status: sourced
+- id: i_mirin
+  concept: ing/mirin
+  label: 味醂
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: ☆味醂2湯匙
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: ☆薑末1湯匙
+    evidence: S1
+    status: sourced
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 沙拉油1湯匙
+    evidence: S1
+    status: sourced
+states:
+- id: s_aromatics
+  label: 洋蔥碎末、洋蔥片與薑末
+  role: intermediate
+- id: s_veggies
+  label: 高麗菜絲、小黃瓜片與番茄片
+  role: intermediate
+- id: s_sauce
+  label: 薑香醬汁
+  role: intermediate
+- id: s_pork_marinated
+  label: 以洋蔥碎末醃過的豬肉
+  role: intermediate
+- id: s_onion_fried
+  label: 炒軟的洋蔥片
+  role: intermediate
+- id: s_dish
+  label: 炒好的薑汁豬肉與洋蔥
+  role: intermediate
+- id: s_plated
+  label: 薑燒豬肉
+  role: final
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥留 1/4 磨成碎末，其餘切成 5 公釐厚片；薑磨成末。
+  inputs:
+  - i_onion
+  - i_ginger
+  outputs:
+  - s_aromatics
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 480
+      max_s: 480
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 洋蔥碎末與厚片
+    target: 碎末細軟、厚片大小一致
+    method: 目測
+  note: 補寫依據：來源未給備料時間，家庭處理洋蔥與薑約 8 分鐘。
+- id: a2
+  technique: tech/cut
+  term: 高麗菜切細絲，小黃瓜切薄片，番茄切弧形片。
+  inputs:
+  - i_cabbage
+  - i_cucumber
+  - i_tomato
+  outputs:
+  - s_veggies
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 180
+      max_s: 180
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 配菜
+    target: 高麗菜絲細而均勻、番茄片完整不壓爛
+    method: 目測
+  note: 補寫依據：來源只寫切配菜，未給時間，家庭切三樣約 3 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 醬油、酒、味醂與薑末拌勻成醬汁。
+  inputs:
+  - i_soy
+  - i_sake
+  - i_mirin
+  - s_aromatics
+  outputs:
+  - s_sauce
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 120
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 醬汁
+    target: 薑末分布均勻、醬色一致
+    method: 目測
+  note: 補寫依據：來源只寫混合調味料，未給時間，拌勻約 2 分鐘。
+- id: a4
+  technique: tech/marinate
+  term: 豬肉用餐巾紙擦乾，不要沖洗；斷筋後與洋蔥碎末拌勻，醃約 10 分鐘。
+  inputs:
+  - i_pork
+  - s_aromatics
+  outputs:
+  - s_pork_marinated
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: 約10分鐘
+      is_guide: true
+      status: sourced
+      evidence: S1
+  completion:
+  - observe: 豬肉
+    target: 表面均勻沾附洋蔥碎末、肉片平攤不捲
+    method: 目測
+  note: 來源寫明醃製約 10 分鐘；此步驟不加熱，故不給火力。
+- id: a5
+  technique: tech/pan_fry
+  term: 平底鍋倒入食用油加熱，放入洋蔥片炒到表面透明。
+  inputs:
+  - i_oil
+  - s_aromatics
+  outputs:
+  - s_onion_fried
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium_high
+      raw: null
+      evidence: null
+    duration:
+      min_s: 120
+      max_s: 180
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 洋蔥片
+    target: 由白轉透明、邊緣柔軟
+    method: 目測
+  note: 補寫依據：來源只寫鍋中加油加熱後放洋蔥，未給火力與時間；依炒洋蔥至透明的家庭做法補中大火 2 至 3 分鐘。
+- id: a6
+  technique: tech/stir_fry
+  term: 放入醃好的豬肉與洋蔥大火快炒，倒入醬汁煮到收汁光亮後關火。
+  inputs:
+  - s_pork_marinated
+  - s_onion_fried
+  - s_sauce
+  outputs:
+  - s_dish
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/high
+      raw: 大火
+      evidence: S1
+    duration:
+      min_s: 150
+      max_s: 240
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 肉片
+    target: 切面全白、汁液清澈、筷子戳得穿
+    method: 筷子戳與目測
+  - observe: 醬汁
+    target: 收成薄薄一層、表面油亮
+    method: 目測
+  note: 補寫依據：來源只給大火與醬汁收亮的判斷，未給秒數；依炒與煮的家庭時間補 2 分半至 4 分鐘。食安參考：整塊豬肉中心達 63°C，實際以切面全白、汁液清澈判斷。
+- id: a7
+  technique: tech/combine
+  term: 肉片連洋蔥盛盤，淋上鍋裡醬汁，旁放高麗菜絲、小黃瓜片與番茄片。
+  inputs:
+  - s_dish
+  - s_veggies
+  outputs:
+  - s_plated
+  completion:
+  - observe: 盛盤
+    target: 醬汁均勻淋在肉片上、配菜不沾到醬汁
+    method: 目測
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 趁熱上桌、盡快吃完
+    method: null
+    evidence: null
+    note: 補寫依據：現炒現吃，醬汁冷掉會失去光澤與薑香。
+  sensory_target:
+    color: 醬汁油亮呈琥珀色
+    taste: 鹹甜平衡、尾韻帶薑香
+    texture: 肉片軟嫩、洋蔥片微脆帶甜
+notes:
+  total_min: '29'
+  time_basis: 補寫依據：備料與切配菜約 13 分鐘、洋蔥碎末醃肉 10 分鐘、洋蔥與豬肉先後拌炒約 2 分半與 3 分半，合計約 29 分鐘。
