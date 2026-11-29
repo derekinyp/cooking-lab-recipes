@@ -1,0 +1,112 @@
+schema_version: '1.0'
+recipe:
+  id: shui_jiao.china.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shui_jiao
+  name: {zh_hant: 高麗菜豬肉水餃, zh_hans: 高丽菜猪肉水饺, en: "Pork and Cabbage Boiled Dumplings, Home Style"}
+  variant: 家常版
+  summary: "高麗菜切細末加鹽抓出水後擠乾，拌進調味好的豬絞肉，用市售水餃皮包起來，下湯鍋煮到浮起飽滿，就是一鍋清甜多汁的家常水餃。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "台灣家庭以市售水餃皮包餡、湯鍋水煮的日常做法", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "高麗菜配豬絞肉的餡料是台灣最常見的水餃口味", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主料合計約900公克（高麗菜600公克、豬絞肉300公克），以每人約225公克、約12顆估算，抓4人份，剛好一包50片水餃皮包完。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "KIND FOOD 康福先生〈6 家好吃的高麗菜水餃推薦〉", url: 'https://www.kindfoodtw.com/blogs/limited-time-promotion-20241230164659/2142new', level: C, type: web, accessed: 2026-11-29, note: "主來源（台灣網站）。食材份量、餡料調味、包餡與水煮順序完整；水煮只寫火力與判斷方式，沒有寫分鐘數。"}
+  - {id: S2, title: "Cookidoo 官方平台〈高麗菜豬肉水餃〉", url: 'https://cookidoo.ch/recipes/recipe/en/r428316', level: B, type: web, accessed: 2026-11-29, note: "輔助參考：同樣以高麗菜、豬絞肉、薑、蔥、米酒、香油、白胡椒粉、醬油與水餃皮成餡；但為調理機專用流程、份量為30個，份量與步驟皆不採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_cabbage, concept: ing/cabbage, label: 高麗菜, role: 主料, qty: {value: 600, unit: g, raw_text: "高麗菜半顆 (約 600 公克)", evidence: S1, status: sourced}}
+- {id: i_pork, concept: ing/pork_minced, label: 豬絞肉, role: 主料, qty: {value: 300, unit: g, raw_text: "豬絞肉 300g (建議肥瘦比 3:7)", evidence: S1, status: sourced}}
+- {id: i_water_wrapper, concept: ing/dumpling_wrapper, label: 水餃皮, role: 主料, qty: {value: 50, unit: piece, raw_text: "水餃皮 1 包 (約 50 片)", evidence: S1, status: sourced}}
+- {id: i_ginger, concept: ing/ginger, label: 薑末, role: 輔料, qty: {value: 1, unit: tbsp, raw_text: "薑末 1 大匙", evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥花, role: 輔料, qty: {value: 3, unit: tbsp, raw_text: "蔥花 3 大匙", evidence: S1, status: sourced}}
+- {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油 2 大匙", evidence: S1, status: sourced}}
+- {id: i_oyster_sauce, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "蠔油 1 大匙", evidence: S1, status: sourced}}
+- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒 1 大匙", evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: "香油 2 大匙", evidence: S1, status: sourced}}
+- {id: i_white_pepper, concept: ing/white_pepper, label: 白胡椒粉, role: 香料, qty: {value: 1, unit: tsp, raw_text: "白胡椒粉 1 小匙", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "加入 1 小匙鹽巴抓勻", evidence: S1, status: sourced}}
+states:
+- {id: s_cabbage_minced, label: 高麗菜細末, role: intermediate}
+- {id: s_cabbage_squeezed, label: 抓鹽出水後擠乾的高麗菜, role: intermediate}
+- {id: s_pork_mix, label: 調味好的豬絞肉餡, role: intermediate}
+- {id: s_filling, label: 高麗菜豬肉水餃餡, role: intermediate}
+- {id: s_raw_dumplings, label: 包好的生水餃, role: intermediate}
+- {id: s_dumplings, label: 高麗菜豬肉水餃, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "高麗菜剝葉洗淨後切成細末"
+  inputs: [i_cabbage]
+  outputs: [s_cabbage_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 高麗菜末, target: "切成大小相近的細末，大約小指甲大小", method: 目測}]
+  note: "補寫依據：切細末沒有寫時間，依一般家庭做法抓五到六分鐘；此步驟不加熱，不涉火力。"
+- id: a2
+  technique: tech/marinate
+  term: "加鹽抓勻後靜置出水，再把水分擠乾"
+  inputs: [s_cabbage_minced, i_salt]
+  outputs: [s_cabbage_squeezed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: "靜置 15 分鐘", is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 高麗菜末, target: "體積明顯縮小、摸起來變軟出水", method: 目測}
+  - {observe: 擠出的水分, target: "用手或乾淨紗布擰到幾乎擰不出水", method: 手觸}
+  note: "補寫依據：靜置時間依來源原文十五分鐘，擠乾約再花一到兩分鐘；此步驟不加熱。"
+- id: a3
+  technique: tech/combine
+  term: "絞肉加薑末、蔥花與調味料，同一個方向攪拌到有黏性"
+  inputs: [i_pork, i_ginger, i_scallion, i_soy_sauce, i_oyster_sauce, i_rice_wine, i_sesame_oil, i_white_pepper]
+  outputs: [s_pork_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡, target: "顏色拌勻、挑起時會牽絲，攪起來有阻力", method: 目測與手觸}
+  note: "補寫依據：來源只寫順時針攪拌到有黏性、感覺有阻力，沒有寫時間，依一般家庭做法抓兩到三分鐘；此步驟不加熱。"
+- id: a4
+  technique: tech/combine
+  term: "把擠乾的高麗菜拌進調味肉餡"
+  inputs: [s_pork_mix, s_cabbage_squeezed]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: "高麗菜與肉餡拌勻成團，盆底沒有流動的湯水", method: 目測}
+  note: "補寫依據：拌勻沒有寫時間，依一般家庭做法抓一到一分半；此步驟不加熱。"
+- id: a5
+  technique: tech/combine
+  term: "取水餃皮放上餡料，皮邊沾水對摺捏緊"
+  inputs: [s_filling, i_water_wrapper]
+  outputs: [s_raw_dumplings]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 包好的水餃, target: "邊緣捏緊沒有露餡，每顆大小相近、站得起來", method: 目測}
+  note: "補寫依據：包餡時間依一般家庭做法抓二十到二十五分鐘；包好未煮的水餃要蓋上保鮮膜或濕布，避免皮乾裂。"
+- id: a6
+  technique: tech/boil
+  term: "水大滾後下水餃，轉中火煮到浮起飽滿"
+  inputs: [s_raw_dumplings]
+  outputs: [s_dumplings]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "轉至中火", evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水餃, target: "全部浮在水面、肚子鼓脹、皮呈半透白", method: 目測}
+  - {observe: 水餃皮與餡, target: "撈一顆咬開，皮熟透不夾生、餡熟無生肉色", method: 試吃}
+  note: "補寫依據：來源只寫水滾後下鍋、轉中火、用勺子輕推鍋底、再次沸騰時加一碗冷水，浮起飽滿即可撈，沒有寫分鐘數，依家常煮法抓五到七分鐘，水滾前用大火。食安上豬絞肉中心需達71°C（USDA），家用改以浮起、鼓脹、皮透亮與試吃判斷。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: "趁熱上桌，起鍋後十分鐘內吃完第一輪", method: null, evidence: null, note: "補寫依據：水餃放涼後皮會變硬、餡會出水，依一般家庭做法抓十分鐘內上桌。"}]
+  sensory_target: {color: "皮呈半透的米白色、摺邊略透光", taste: "高麗菜清甜、豬肉鹹香帶蔥薑與白胡椒香", texture: "皮薄帶彈性、餡飽滿多汁"}
+notes:
+  total_min: '55'
+  time_basis: "補寫依據：切高麗菜五到六分鐘、抓鹽出水靜置十五分鐘、拌肉餡兩到三分鐘、拌入高麗菜一到一分半、包餡二十到二十五分鐘、水煮五到七分鐘，合計約四十八到五十八分鐘，取五十五分鐘；已超過平日三十分鐘的門檻，建議假日一次包好、分包冷凍，平日直接下鍋煮。"

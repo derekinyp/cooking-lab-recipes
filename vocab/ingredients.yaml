@@ -293,3 +293,12 @@ concepts:
   - {id: ing/garlic_crisp, zh: 蒜酥, alt: [炸蒜, 炸蒜酥], note: "香菇肉羹 2026-11-29"}
   - {id: ing/tomato_paste, zh: 番茄醬, alt: [濃縮番茄泥, 番茄膏], note: "紅燒牛肉麵 2026-11-29；普通番茄醬／濃縮番茄泥，與雙倍濃縮番茄膏 ing/tomato_paste_double 不同"}
   - {id: ing/sugar, zh: 砂糖, alt: [糖, 白糖], alias_of: ing/white_sugar, broader: ing/white_sugar, note: "已併入 ing/white_sugar，保留此代號以免舊檔失效"}
+
+  - {id: ing/dumpling_wrapper, zh: 水餃皮, alt: [餃子皮], note: "水餃 2026-11-30"}
+  - {id: ing/lamb, zh: 羊肉, alt: [羊羔肉], note: "孜然羊肉 2026-11-30"}
+  - {id: ing/cumin_seed, zh: 孜然粒, alt: [孜然, 孜然籽, 小茴香籽], note: "孜然羊肉 2026-11-30"}
+  - {id: ing/cumin_powder, zh: 孜然粉, alt: [小茴香粉], note: "孜然羊肉 2026-11-30"}
+  - {id: ing/thirteen_spice, zh: 十三香, note: "過油肉 2026-11-30"}
+  - {id: ing/wheat_gluten, zh: 烤麩, alt: [燒麩, 麵筋], note: "紅燒烤麩 2026-11-30"}
+  - {id: ing/dried_lily_bud, zh: 金針菜, alt: [金針, 黃花菜], note: "紅燒烤麩 2026-11-30"}
+
