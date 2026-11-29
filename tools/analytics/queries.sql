@@ -1,18 +1,16 @@
 -- 示範查詢。export_db.py --demo 會執行同邏輯的查詢並寫出結果。
 -- 預設只看已上架食譜（is_published = TRUE）。
--- 烹法分組沿用 site/facets.yaml 的 technique_groups；未列且非 ignore 的歸「其他」。
+-- 烹法分組用 technique_group_resolved（與網站「找菜」相同：只算 cook／finish，並沿 broader 對到大類）。
 
 -- Q1 各菜系家族的烹法占比（一道菜可同時落入多個做法類）
 WITH pub AS (
   SELECT * FROM recipes WHERE is_published
 ),
 mapped AS (
-  SELECT DISTINCT s.recipe_id, p.cuisine_family,
-         COALESCE(g.group_name, CASE WHEN s.technique_id IN (SELECT technique_id FROM technique_ignore) THEN NULL ELSE '其他' END) AS technique_group
+  SELECT DISTINCT s.recipe_id, p.cuisine_family, g.group_name AS technique_group
   FROM recipe_steps s
   JOIN pub p ON p.recipe_id = s.recipe_id
-  LEFT JOIN technique_groups g ON g.technique_id = s.technique_id
-  WHERE s.technique_id IS NOT NULL
+  JOIN technique_group_resolved g ON g.technique_id = s.technique_id
 ),
 tot AS (
   SELECT cuisine_family, COUNT(*) AS n_recipes FROM pub GROUP BY 1
@@ -24,7 +22,6 @@ SELECT m.cuisine_family,
        ROUND(100.0 * COUNT(DISTINCT m.recipe_id) / t.n_recipes, 1) AS pct
 FROM mapped m
 JOIN tot t ON t.cuisine_family = m.cuisine_family
-WHERE m.technique_group IS NOT NULL
 GROUP BY 1, 2, 4
 ORDER BY m.cuisine_family, pct DESC, m.technique_group;
 
@@ -33,12 +30,10 @@ WITH pub AS (
   SELECT * FROM recipes WHERE is_published
 ),
 mapped AS (
-  SELECT DISTINCT s.recipe_id, p.primary_cuisine_id, p.primary_cuisine_zh,
-         COALESCE(g.group_name, CASE WHEN s.technique_id IN (SELECT technique_id FROM technique_ignore) THEN NULL ELSE '其他' END) AS technique_group
+  SELECT DISTINCT s.recipe_id, p.primary_cuisine_id, p.primary_cuisine_zh, g.group_name AS technique_group
   FROM recipe_steps s
   JOIN pub p ON p.recipe_id = s.recipe_id
-  LEFT JOIN technique_groups g ON g.technique_id = s.technique_id
-  WHERE s.technique_id IS NOT NULL
+  JOIN technique_group_resolved g ON g.technique_id = s.technique_id
 ),
 tot AS (
   SELECT primary_cuisine_id, COUNT(*) AS n_recipes FROM pub GROUP BY 1
@@ -50,7 +45,6 @@ SELECT m.primary_cuisine_zh,
        ROUND(100.0 * COUNT(DISTINCT m.recipe_id) / t.n_recipes, 1) AS pct
 FROM mapped m
 JOIN tot t ON t.primary_cuisine_id = m.primary_cuisine_id
-WHERE m.technique_group IS NOT NULL
 GROUP BY 1, 2, 4, m.primary_cuisine_id
 ORDER BY t.n_recipes DESC, m.primary_cuisine_zh, pct DESC;
 
