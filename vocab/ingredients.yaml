@@ -213,3 +213,9 @@ concepts:
   - {id: ing/white_sesame, zh: 白芝麻, alt: [熟白芝麻], note: "皮蛋豆腐 2026-11-29"}
   - {id: ing/black_tea_bag, zh: 紅茶包, alt: [紅茶茶包, 紅茶], note: "茶葉蛋 2026-11-29"}
   - {id: ing/loofah, zh: 絲瓜, alt: [角瓜, 澎湖絲瓜], note: "絲瓜蛤蜊 2026-11-29"}
+  - {id: ing/bamboo_shoot, zh: 竹筍, alt: [筍子, 綠竹筍, 筍絲], note: "酸辣湯 2026-11-29"}
+  - {id: ing/enoki, zh: 金針菇, alt: [金珍菇], note: "酸辣湯 2026-11-29"}
+  - {id: ing/pork_blood, zh: 豬血, alt: [豬血糕, 豬血塊], note: "酸辣湯 2026-11-29"}
+  - {id: ing/squid, zh: 中卷, alt: [透抽, 小卷, 軟絲], note: "芹菜炒中卷 2026-11-29"}
+  - {id: ing/pork_strips, zh: 豬肉絲, alt: [肉絲, 瘦肉絲], broader: ing/pork, note: "酸辣湯 2026-11-29"}
+  - {id: ing/bamboo_shoot_strips, zh: 筍絲, alt: [竹筍絲], note: "酸辣湯 2026-11-29"}
