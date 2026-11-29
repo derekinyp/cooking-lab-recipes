@@ -1,0 +1,123 @@
+schema_version: '1.0'
+recipe:
+  id: guo_you_rou.shanxi.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/guo_you_rou
+  name: {zh_hant: 過油肉, zh_hans: 过油肉, en: "Guo You Rou, Shanxi-style stir-fried pork"}
+  variant: 晉式家常版
+  summary: "里肌肉切片上漿後下鍋過油滑散，再與蒜苗、木耳大火快炒，起鍋前下蔭油、烏醋與水快速收汁，肉片滑嫩、醋香明亮、醬色金黃。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "在台灣家庭廚房落地的家常做法，食材與爐具依本地可得調整（編者分類）", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "本檔以台灣家庭的兩口瓦斯爐與一口炒鍋條件撰寫（編者分類）", claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: "補寫依據：主料里肌肉 200 公克，依肉類主菜每人 100–120 公克生重推算為 2 人份"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "DayDayCook 日日煮〈過油肉〉", url: 'https://www.daydaycook.com/zh-Hans/recipe/stir-fried-pork-loin-with-garlic-shoot-and-black-fungus', level: C, type: web, accessed: 2026-11-30, note: "主來源。里肌肉 200 g、蒜薹 100 g、乾木耳 5 g、雞蛋 1 個、老抽 1 小匙、醋 2 大匙、十三香 1 小匙、生粉 10 g、鹽 3 g；六步作法，頁面標示時間 15–30 分鐘。份量與步驟順序只用這一份，不與其他來源混拼。"}
+  - {id: S2, title: "山西省人民政府〈太原過油肉〉", url: 'https://www.shanxi.gov.cn/zjsx/sxfg/mstc/202007/t20200724_6046814.shtml', level: A, type: web, accessed: 2026-11-30, note: "對照來源。官方版材料為里肌肉 200 公克、冬筍 20 公克、水發木耳 15 公克、黃瓜 25 公克、雞蛋 120 公克，調料含黃醬、花椒、黃酒、豬油；肉片要先醃漬半小時，總時間較長，份量與時間不採用，只用來確認菜色樣貌與配料組合。"}
+  - {id: S3, title: "下廚房〈山西過油肉〉（作者 桔小咪的廚房）", url: 'https://m.xiachufang.com/recipe/104210727/', level: C, type: web, accessed: 2026-11-30, note: "對照來源。里肌肉 250 g、蛋清 1 個、太白粉 4–5 勺、蒜薹一小把、洋蔥半個、木耳十幾朵；過油用中火，蒜薹大火 1 分鐘、木耳 2 分鐘、肉片 1 分鐘。份量與時間不採用，只用來確認家庭火力下的操作順序。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_pork, concept: ing/pork_tenderloin, label: 里肌肉, role: 主料, qty: {value: 200, unit: g, raw_text: 里脊肉200 g, evidence: S1, status: sourced}}
+- {id: i_garlic_shoot, concept: ing/garlic_sprout, label: 蒜苗, role: 輔料, qty: {value: 100, unit: g, raw_text: 蒜薹100 g, evidence: S1, status: sourced}}
+- {id: i_fungus_dried, concept: ing/wood_ear, label: 乾木耳, role: 輔料, qty: {value: 5, unit: g, raw_text: 干木耳5 g, evidence: S1, status: sourced}}
+- {id: i_egg, concept: ing/egg, label: 雞蛋, role: 輔料, qty: {value: 1, unit: piece, raw_text: 雞蛋1 pc, evidence: S1, status: sourced}}
+- {id: i_dark_soy, concept: ing/soy_sauce_dark, label: 蔭油, role: 調料, qty: {value: 1, unit: tsp, raw_text: 老抽1 tsp, evidence: S1, status: sourced}}
+- {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 醋2 tbsp, evidence: S1, status: sourced, note: "補寫依據：來源只寫「醋」，未指定種類；依家常可得與晉式風味取烏醋（陳醋），香氣較接近。"}}
+- {id: i_thirteen_spice, concept: ing/thirteen_spice, label: 十三香, role: 香料, qty: {value: 1, unit: tsp, raw_text: 十三香1 tsp, evidence: S1, status: sourced}}
+- {id: i_starch, concept: ing/starch, label: 太白粉, role: 芡粉, qty: {value: 10, unit: g, raw_text: 生粉10 g, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 3, unit: g, raw_text: 鹽3 g, evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 沙拉油, role: 油脂, qty: {value: 2, unit: cup, status: inferred, note: "補寫依據：來源只寫「足量的油」，未給數字；依炒鍋過油需蓋過肉片，取 2 杯（約 480 毫升），過完油的油可濾渣留用。"}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 2, unit: tbsp, status: inferred, note: "補寫依據：來源只寫「適量的水」，未給數字；依收汁需要取 2 大匙（約 30 毫升），多加會變成湯。"}}
+states:
+- {id: s_pork_sliced, label: 切好的里肌肉片, role: intermediate}
+- {id: s_garlic_shoot_cut, label: 切段的蒜苗, role: intermediate}
+- {id: s_fungus_cut, label: 泡開切塊的木耳, role: intermediate}
+- {id: s_battered_pork, label: 上漿的肉片, role: intermediate}
+- {id: s_oiled_pork, label: 過好油的肉片, role: intermediate}
+- {id: s_veg_tossed, label: 炒過的蒜苗與木耳, role: intermediate}
+- {id: s_seasoned, label: 拌入十三香與鹽的材料, role: intermediate}
+- {id: s_final, label: 過油肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "里肌肉擦乾切片，蒜苗切段，乾木耳泡開後去蒂切小塊"
+  inputs: [i_pork, i_garlic_shoot, i_fungus_dried]
+  outputs: [s_pork_sliced, s_garlic_shoot_cut, s_fungus_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片厚度, target: "約與十元硬幣同厚，大小相近，筋膜修掉", method: 目測}
+  - {observe: 木耳, target: "泡到整片舒展、摸起來有彈性，蒂頭去掉", method: 手觸}
+  - {observe: 蒜苗, target: "切成約指節長的段，粗細一致", method: 目測}
+  note: "補寫依據：來源未寫前置時間。乾木耳以溫水泡約 8–10 分鐘至舒展（一般家庭做法）；切片與切段在等待時同時進行，故合計取 8–10 分鐘。來源寫肉片洗淨，依生肉不沖洗原則改為以廚房紙巾擦乾後切片。"
+- id: a2
+  technique: tech/combine
+  term: "雞蛋打散，加太白粉調開，放入肉片拌勻上漿"
+  inputs: [i_egg, i_starch, s_pork_sliced]
+  outputs: [s_battered_pork]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 45, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片表面, target: "每片都裹上一層薄薄蛋粉漿，盆底沒有乾粉", method: 目測}
+  note: "補寫依據：來源未寫拌漿時間，依一般上漿做法取 1 分鐘內，拌到看不見乾粉就停，拌久肉會散。"
+- id: a3
+  technique: tech/stir_fry
+  term: "炒鍋倒足量油燒熱，下肉片快速撥散，炸到金黃撈出瀝油"
+  inputs: [s_battered_pork, i_oil]
+  outputs: [s_oiled_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: "中高火炸至肉片上金黃色", evidence: S1}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片顏色, target: "由粉紅轉金黃，片與片之間不黏", method: 目測、筷子撥動}
+  - {observe: 肉片熟度, target: "筷子戳得穿、切口不見血水", method: 筷子戳、目測}
+  note: "補寫依據：來源只寫中高火、炸至金黃，未寫秒數；依炒類技法常識取 90–180 秒，肉片下鍋先不動，定型再撥散。豬肉中心熟度以 63°C 為食安底線（USDA），本譜對外只用顏色與筷子戳透判斷。"
+- id: a4
+  technique: tech/stir_fry
+  term: "同鍋倒出多餘油，留適量底油，下蒜苗炒香，再加木耳翻炒均勻"
+  inputs: [s_garlic_shoot_cut, s_fungus_cut]
+  outputs: [s_veg_tossed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜苗, target: "轉翠綠、聞得到蒜香，咬起來還帶脆", method: 目測、聞、試吃}
+  - {observe: 木耳, target: "受熱後略縮、邊緣起小泡，沒有生腥味", method: 目測、聞}
+  note: "補寫依據：來源未寫這段的火力與秒數；依炒類常識以中大火炒 2–3 分鐘，先蒜薹後木耳，蒜薹先下才不會生。"
+- id: a5
+  technique: tech/stir_fry
+  term: "放回過油肉片，加十三香與鹽翻炒均勻"
+  inputs: [s_oiled_pork, s_veg_tossed, i_thirteen_spice, i_salt]
+  outputs: [s_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 整鍋材料, target: "肉片、蒜苗、木耳拌勻，十三香散開沒有結塊", method: 目測}
+  note: "補寫依據：來源未寫火力與秒數；依炒類常識取 1 分鐘上下，香料一下鍋就翻，避免局部過鹹。"
+- id: a6
+  technique: tech/stir_fry
+  term: "下蔭油、烏醋與水，大火燒開快速翻炒收汁"
+  inputs: [s_seasoned, i_dark_soy, i_vinegar, i_water]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: "大火燒開，快速翻炒收汁", evidence: S1}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: "由稀轉稠、能裹在材料上，鍋底只剩一層油亮薄汁", method: 目測}
+  - {observe: 味道, target: "鹹鮮為主，尾韻有明顯醋香、不嗆鼻", method: 試吃}
+  note: "補寫依據：來源未寫收汁秒數；依炒類常識取 1–1.5 分鐘。醋最後下、鍋邊嗆入，酸味才不會被燒乾。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: "起鍋後趁熱盛盤上桌，放涼前吃完", method: null, evidence: null, note: "補寫依據：來源未寫上桌條件，依一般家常做法趁熱吃；蒜薹放久會軟，醋香也會散。"}
+  sensory_target: {color: "肉片金黃帶醬色，蒜苗翠綠、木耳黑亮", taste: "鹹鮮為主，尾韻有明顯醋香", texture: "肉片外軟內嫩，蒜苗脆、木耳彈"}
+notes:
+  total_min: '20'
+  time_basis: "補寫依據：備料約 11 分鐘（溫水泡木耳 8–10 分鐘，切片切段與抓漿同時進行）＋過油與拌炒各步驟約 9 分鐘，共約 20 分鐘，平日可做＝30 分鐘內"

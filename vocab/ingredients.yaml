@@ -307,3 +307,4 @@ concepts:
   - {id: ing/glass_noodles, zh: 冬粉, alt: [綠豆冬粉, 粉絲], note: "羅漢齋 2026-11-30；綠豆澱粉冬粉，與韓式地瓜冬粉不同"}
   - {id: ing/red_fermented_tofu, zh: 南乳, alt: [紅腐乳], broader: ing/fermented_tofu, note: "羅漢齋 2026-11-30"}
   - {id: ing/xuecai, zh: 雪菜, alt: [雪裡紅, 雪裡蕻], note: "雪菜百頁毛豆 2026-11-30"}
+  - {id: ing/sakura_shrimp, zh: 櫻花蝦, alt: [櫻花蝦米], note: "韭菜盒子 2026-11-30"}
