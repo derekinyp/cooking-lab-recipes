@@ -1,0 +1,310 @@
+schema_version: '1.0'
+recipe:
+  id: wei_zeng_zhu_qing_yu.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_zeng_zhu_qing_yu
+  name:
+    zh_hant: 味噌煮鯖魚
+    zh_hans: 味噌煮鲭鱼
+    en: Mackerel Simmered in Miso, Japanese Home Style
+  variant: 日式家常版
+  summary: 鯖魚塊撒鹽去腥、擦乾劃刀，放進味噌、醬油、味醂煮成的汁裡皮朝上煮到收汁，起鍋前再補一次味噌，鹹甜裡帶著薑香。
+  cuisine:
+  - id: cuisine/japanese
+    basis: 日本貿易振興機構（JETRO）食譜網站的「味噌燉鯖魚」，是日本家常煮魚
+    claim: primary
+    evidence: S1
+  - id: region/japan
+    basis: 主來源為日本貿易振興機構介紹的日本家常菜
+    claim: primary
+    evidence: S1
+  servings:
+    value: 2
+    status: sourced
+    note: 主來源材料表標示 2 人份，直接沿用。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 日本食文化推廣網站〈味噌燉鯖魚〉
+    url: https://japan-food.jetro.go.jp/tw/recipes/detail/18.html
+    level: B
+    type: web
+    accessed: '2026-11-29'
+    note: 主來源。材料表為 2 人份：鯖魚塊 2 塊、鹽適量、蔥 8 公分長、水 200 毫升、薑 1 片 10 克、味噌 2 大匙、醬油 2 小匙、味醂
+      2 大匙；味噌分兩次下，中火煮約 10 分鐘。
+  - id: S2
+    title: 農林水產省網站〈サバの味噌煮〉
+    url: https://www.maff.go.jp/j/yusyutu_kokusai/kokuchi/middle_east/japan-cuisine/ja/japan/15/index.html
+    level: A
+    type: official
+    accessed: '2026-11-29'
+    note: 官方食譜，同為 2 人份，味噌分兩次下、中火煮約 10 分鐘，作法次序與主來源一致，只用來核對流程與火候，份量未採用。
+  - id: S3
+    title: 家庭食譜網站〈味噌燉鯖魚〉
+    url: https://www.mrpantry.com/recipes/saba-misoni-japanese-mackerel-simmered-in-miso
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 英文家庭食譜，份量與主來源不同，只用來交叉核對「魚皮朝上、小火慢煮、味噌後下」的流程，份量未採用。
+  extracted_by:
+  - doubao
+ingredients:
+- id: i_mackerel
+  concept: ing/mackerel
+  label: 鯖魚塊
+  role: 主料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 鯖魚塊 2塊
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: 鹽 適量
+    evidence: S1
+    status: inferred
+    note: 補寫依據：主來源寫「適量」，依兩塊鯖魚的份量補為 1 小匙，約 5 公克，撒完靜置後擦掉。
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: stalk
+    raw_text: 蔥 8公分長
+    evidence: S1
+    status: inferred
+    note: 補寫依據：主來源寫「蔥 8 公分長」，依台灣青蔥一支長度換算為 1 支，只取 8 公分長的一段切絲。
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 200
+    unit: ml
+    raw_text: 水 200毫升
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 1
+    unit: slice
+    raw_text: 薑 1片（10克）
+    evidence: S1
+    status: sourced
+- id: i_miso
+  concept: ing/miso
+  label: 味噌
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 味噌 2大匙
+    evidence: S1
+    status: sourced
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 2
+    unit: tsp
+    raw_text: 醬油 2小匙
+    evidence: S1
+    status: sourced
+- id: i_mirin
+  concept: ing/mirin
+  label: 味醂
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: 味醂 2大匙
+    evidence: S1
+    status: sourced
+states:
+- id: s_mackerel_salted
+  label: 擦乾並劃刀的鯖魚塊
+  role: intermediate
+- id: s_aromatics
+  label: 薑片與蔥絲
+  role: intermediate
+- id: s_simmer_liquid
+  label: 味噌煮汁
+  role: intermediate
+- id: s_mackerel_braised
+  label: 煮入味的鯖魚
+  role: intermediate
+- id: s_miso_finished
+  label: 拌好味噌的鯖魚與醬汁
+  role: intermediate
+- id: s_final
+  label: 味噌煮鯖魚
+  role: final
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 鯖魚塊兩面撒鹽靜置，出水後用廚房紙巾擦乾，魚皮劃十字刀痕
+  inputs:
+  - i_mackerel
+  - i_salt
+  outputs:
+  - s_mackerel_salted
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: 靜置10分鐘，出水後用廚房紙巾擦去水分
+      is_guide: false
+      status: sourced
+  completion:
+  - observe: 魚皮表面
+    target: 摸起來乾爽、沒有水氣，十字刀痕已經劃開
+    method: 目測與手摸
+  note: 魚塊不沖洗，只把滲出的水擦乾；靜置 10 分鐘依主來源，鹽量為補寫。
+- id: a2
+  technique: tech/cut
+  term: 薑切薄片，蔥對半切後切成細絲
+  inputs:
+  - i_ginger
+  - i_scallion
+  outputs:
+  - s_aromatics
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 60
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 薑片與蔥絲
+    target: 薑片薄而均勻，蔥絲細到能自然散開
+    method: 目測
+  note: 補寫依據：主來源只寫切法沒寫時間，依一般備料速度補 1–2 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 鍋中放水、薑片、一半的味噌、醬油與味醂，開中火煮滾
+  inputs:
+  - i_water
+  - s_aromatics
+  - i_miso
+  - i_soy
+  - i_mirin
+  outputs:
+  - s_simmer_liquid
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium
+      raw: 開中火加熱
+      evidence: S1
+    duration:
+      min_s: 180
+      max_s: 300
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 鍋中煮汁
+    target: 表面明顯滾動，味噌完全化開、沒有結塊
+    method: 目測
+  note: 補寫依據：主來源寫「開中火加熱」但沒寫煮滾時間，依 200 毫升液體以中火加熱的常識補 3–5 分鐘。
+- id: a4
+  technique: tech/lu
+  term: 鯖魚皮朝上放入煮汁，蓋上鍋內蓋，中火煮到收汁
+  inputs:
+  - s_simmer_liquid
+  - s_mackerel_salted
+  outputs:
+  - s_mackerel_braised
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium
+      raw: 中火
+      evidence: S1
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: 煮約10分鐘左右直到收汁為止
+      is_guide: true
+      status: sourced
+  completion:
+  - observe: 湯汁與魚肉
+    target: 湯汁收少約一半，魚肉由透明轉白、筷子戳得穿
+    method: 目測
+  note: 沒有鍋內蓋可用鋁箔紙中間戳幾個洞蓋住；湯汁收到剩一半就好，不要煮到乾。
+- id: a5
+  technique: tech/combine
+  term: 用鍋中熱汁把剩下的味噌化開，倒回鍋裡拌勻後關火
+  inputs:
+  - s_mackerel_braised
+  - i_miso
+  outputs:
+  - s_miso_finished
+  tool: tool/bowl
+  params:
+    heat:
+      level: heat/low
+      raw: null
+      evidence: null
+    duration:
+      min_s: 60
+      max_s: 120
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 醬汁
+    target: 味噌完全融入，醬汁略稠、滑順不結粒，試吃鹹甜平衡
+    method: 目測與試吃
+  note: 補寫依據：主來源只寫「溶入剩下的味噌後關火」，沒寫火力與時間；味噌容易焦，依一般做法用小火拌 1–2 分鐘就關火。
+- id: a6
+  technique: tech/combine
+  term: 魚塊盛入盤中、淋上醬汁，放上蔥絲
+  inputs:
+  - s_miso_finished
+  - s_aromatics
+  outputs:
+  - s_final
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 60
+      max_s: 60
+      raw: null
+      is_guide: true
+      status: inferred
+  completion:
+  - observe: 盛盤外觀
+    target: 魚皮完整朝上，醬汁淋在魚塊周圍，蔥絲集中在中央
+    method: 目測
+  note: 補寫依據：盛盤動作約 1 分鐘，醬汁不要全部蓋過魚皮，留一點銀亮的皮面。
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 關火後趁熱盛盤上桌、當餐吃完；隔餐要吃先重新加熱到醬汁滾起
+    method: null
+    evidence: null
+    note: 補寫依據：主來源提到做好可以馬上吃，也提到放涼後更入味、要吃前要重新加熱，依此寫成上桌時限。
+  sensory_target:
+    color: 醬汁深褐帶光澤、魚皮銀亮完整
+    taste: 鹹甜平衡、味噌香明顯、尾韻有薑的微辛
+    texture: 魚肉柔軟、筷子一撥就分開，醬汁略稠會沾附在魚肉上
+notes:
+  total_min: '30'
+  time_basis: 補寫依據：備料（撒鹽靜置 10 分鐘、切配料 1–2 分鐘）＋煮汁 3–5 分鐘＋煮魚 10 分鐘＋拌味噌 1–2 分鐘＋盛盤 1 分鐘，合計約
+    30 分鐘，平日可做。
