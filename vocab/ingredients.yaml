@@ -236,3 +236,7 @@ concepts:
   - {id: ing/red_carrot, zh: 紅蘿蔔, alt: [胡蘿蔔], note: "台式泡菜 2026-11-29；購物清單用台灣說法紅蘿蔔"}
   - {id: ing/firm_tofu, zh: 板豆腐, alt: [老豆腐, 硬豆腐], note: "椒鹽豆腐 2026-11-29"}
   - {id: ing/olive_oil, zh: 橄欖油, alt: [純橄欖油], note: "椒鹽豆腐 2026-11-29"}
+  - {id: ing/chicken_thigh, zh: 雞腿肉, alt: [去骨雞腿, 去骨雞腿肉], broader: ing/chicken_thigh_breast, note: "親子丼 2026-11-29；去骨雞腿肉"}
+  - {id: ing/sake, zh: 清酒, alt: [日本酒], note: "親子丼 2026-11-29；日式料理用酒，與米酒不同"}
+  - {id: ing/mirin, zh: 味醂, alt: [味霖, 味淋], note: "親子丼 2026-11-29；台灣常見譯名味醂"}
+  - {id: ing/mitsuba, zh: 三葉芹, alt: [三つ葉], note: "親子丼 2026-11-29；日本香草，台灣有時在日式超市買得到"}

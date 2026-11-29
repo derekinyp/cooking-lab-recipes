@@ -1,0 +1,99 @@
+schema_version: '1.0'
+recipe:
+  id: qin_zi_don.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qin_zi_don
+  name: {zh_hant: 親子丼, zh_hans: 亲子丼, en: "Oyakodon (Chicken and Egg Rice Bowl), Japanese Home Style"}
+  variant: 日式家常版
+  summary: 雞腿肉與洋蔥在鹹甜煮汁裡煮熟，淋蛋燜成半熟，鋪在熱白飯上的日式家常丼飯。
+  cuisine:
+  - {id: cuisine/japanese, basis: 日本農林水產省「うちの郷土料理」收錄的東京都親子丼，是日本家常丼飯, claim: primary, evidence: S1}
+  - {id: region/japan, basis: 主來源標為東京都的鄉土料理, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標明材料為 2 人份}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 農林水產省〈親子丼 東京都〉, url: 'https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_12_tokyo.html', level: A, type: web, accessed: 2026-11-29, note: 主來源，材料與步驟齊全並附火候時間，全部份量照此份}
+  - {id: S2, title: 日日煮〈滑蛋雞肉飯〉, url: 'https://www.daydaycook.com/zh-Hant/recipe/chicken-and-egg-rice-bowl-in-japanese-style', level: C, type: web, accessed: 2026-11-29, note: 對照來源：雞、洋蔥、蛋與醬油煮汁蓋飯的做法可對照；份量與時間全部只取主來源，不與本頁混拼}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_chicken, concept: ing/chicken_thigh, label: 雞腿肉, role: 主料, qty: {value: 150, unit: g, raw_text: 鶏もも肉（一口大のそぎ切り）150g, evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: 玉ねぎ（縦半分に切ってから薄切り）1/2個（100g）, evidence: S1, status: sourced}}
+- {id: i_egg, concept: ing/egg, label: 雞蛋, role: 主料, qty: {value: 2, unit: piece, raw_text: 卵（軽くほぐすように溶く）2個, evidence: S1, status: sourced}}
+- {id: i_mitsuba, concept: ing/mitsuba, label: 三葉芹, role: 香料, qty: {value: 4, unit: stalk, raw_text: 三つ葉（2cmに切る）4～5本, evidence: S1, status: sourced, note: 補寫依據：來源寫 4～5 本，購物清單取下限 4 根}}
+- {id: i_dashi, concept: ing/stock_light, label: 高湯, role: 液體, qty: {value: 100, unit: ml, raw_text: だし 100ml, evidence: S1, status: sourced}}
+- {id: i_rice, concept: ing/steamed_rice, label: 白飯, role: 主料, qty: {value: 2, unit: bowl, raw_text: ご飯 2人分, evidence: S1, status: sourced, note: 補寫依據：來源只寫 2 人份，未給容量；依一般家庭一人一碗，記為 2 碗}}
+- {id: i_soy_marinate, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 醤油 小さじ1/2, evidence: S1, status: sourced}}
+- {id: i_sake_marinate, concept: ing/sake, label: 清酒, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 酒 小さじ1/2, evidence: S1, status: sourced}}
+- {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 【合わせ調味料】醤油 大さじ1, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 0.5, unit: tbsp, raw_text: 【合わせ調味料】砂糖 大さじ1/2, evidence: S1, status: sourced}}
+- {id: i_mirin, concept: ing/mirin, label: 味醂, role: 調料, qty: {value: 0.5, unit: tbsp, raw_text: 【合わせ調味料】みりん 大さじ1/2, evidence: S1, status: sourced}}
+states:
+- {id: s_chicken, label: 醃好的雞腿肉, role: intermediate}
+- {id: s_onion, label: 洋蔥薄片, role: intermediate}
+- {id: s_egg, label: 蛋液, role: intermediate}
+- {id: s_mitsuba, label: 三葉芹段, role: intermediate}
+- {id: s_sauce, label: 煮汁, role: intermediate}
+- {id: s_simmered, label: 雞肉與洋蔥煮料, role: intermediate}
+- {id: s_topping, label: 親子丼配料, role: intermediate}
+- {id: s_final, label: 親子丼, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞腿肉切一口大、抹上醬油與清酒醃一下；洋蔥縱切後切薄片，三葉芹切 2 公分，蛋輕輕打散
+  inputs: [i_chicken, i_soy_marinate, i_sake_marinate, i_onion, i_egg, i_mitsuba]
+  outputs: [s_chicken, s_onion, s_egg, s_mitsuba]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 雞腿肉, target: 表面均勻沾上醬油與清酒，洋蔥厚薄一致, method: 目測}]
+  note: 補寫依據：來源只寫下味與切法，未給時間；切料與醃肉以一般家庭備料約 8～10 分鐘估算。
+- id: a2
+  technique: tech/combine
+  term: 平底鍋放入高湯、醬油、砂糖與味醂拌勻，開中火煮到滾
+  inputs: [i_dashi, i_soy_sauce, i_sugar, i_mirin]
+  outputs: [s_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 煮汁, target: 表面滾動冒泡、砂糖融化, method: 目測}]
+  note: 補寫依據：來源寫「中火にかけ、煮立ってきたら」，未給煮滾秒數；依煮的常識 3～4 分鐘估算。後續下肉、淋蛋都在同一只平底鍋完成。
+- id: a3
+  technique: tech/simmer
+  term: 煮汁滾後放入洋蔥片與醃好的雞腿肉，蓋鍋煮到雞肉熟
+  inputs: [s_sauce, s_onion, s_chicken]
+  outputs: [s_simmered]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: 2～3分, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 雞肉與洋蔥, target: 雞肉切面全白、筷子戳得穿，洋蔥呈半透明，湯汁清澈, method: 目測與筷子測試}]
+  note: 補寫依據：火候依來源「中火にかけ」；來源未寫熟度判斷，依禽肉中心 74°C 的安全值與切面顏色、湯汁清澈、筷子戳穿的感官判斷補寫。
+- id: a4
+  technique: tech/simmer
+  term: 把蛋液從鍋中央往外畫圈淋入，蛋邊緣凝固就關火，撒上三葉芹、蓋鍋燜 30 秒
+  inputs: [s_simmered, s_egg, s_mitsuba]
+  outputs: [s_topping]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 30秒, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 蛋液與三葉芹, target: 蛋邊緣凝固、中央仍濕潤，三葉芹香氣冒出, method: 目測與聞香}]
+  note: 補寫依據：來源寫「卵の周囲が固まりかけてきたら火を止め…30秒蒸らす」；淋蛋到關火的秒數未寫，依一般家庭做法看蛋液邊緣凝固即關火，30 秒為來源原句。蓋鍋燜熱，不必用蒸籠。
+- id: a5
+  technique: tech/combine
+  term: 白飯盛入碗中，把煮好的料連湯汁一起鋪上
+  inputs: [i_rice, s_topping]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 成品, target: 料與湯汁平均覆蓋白飯，碗邊沒有溢出, method: 目測}]
+  note: 補寫依據：盛碗時間依一般家庭動作 1～1.5 分鐘估算。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 趁熱上桌，蛋半熟時吃完，放久蛋會變硬, method: null, evidence: null, note: 補寫依據：來源只寫半熟起鍋，未寫上桌時限；一般家常做法是盛好就吃。}]
+  sensory_target: {color: 淡金黃蛋汁覆在雞肉與洋蔥上，洋蔥呈半透明, taste: 鹹甜帶高湯鮮味，蛋香明顯, texture: 雞肉嫩、蛋滑嫩半熟、湯汁滲進白飯}
+notes:
+  total_min: '19'
+  time_basis: 補寫依據：備料 8～10 分鐘＋煮汁 3～4 分鐘＋煮雞肉 2～3 分鐘＋淋蛋燜 30 秒＋盛碗 1～1.5 分鐘，合計約 19 分鐘，平日 30 分鐘內可完成。
