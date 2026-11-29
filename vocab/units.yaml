@@ -29,3 +29,5 @@ units:
   - {id: whole_bird_piece, zh: 隻, dim: count, conv: null, note: "禽類分件（雞腿、雞翅等）的量詞，不是整隻；照原文保留不換算重量。滷雞腿"}
   - {id: bowl, zh: 碗, dim: volume, conv: null, note: "家庭計量；容量依來源，不換算。蛋炒飯主來源寫白飯 1碗"}
   - {id: pair, zh: 付, dim: count, conv: null, note: "成對或成副的量詞，例如帶骨雞胸一付。雞肉飯"}
+  - {id: box, zh: 盒, dim: count, conv: null, note: "包裝單位（如盒裝豆腐）；每盒重量依來源或市售，不換算"}
+  - {id: handful, zh: 把, dim: count, conv: null, note: "一把；家庭抓取量，容量不換算"}

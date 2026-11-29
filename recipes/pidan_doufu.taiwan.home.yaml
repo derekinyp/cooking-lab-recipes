@@ -1,0 +1,83 @@
+schema_version: '1.0'
+recipe:
+  id: pidan_doufu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pidan_doufu
+  name: {zh_hant: 皮蛋豆腐, zh_hans: 皮蛋豆腐, en: "Century Egg Tofu, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: "盒裝嫩豆腐倒扣盤中，擺上切塊皮蛋，淋蒜末醬油膏，撒柴魚片、白芝麻和蔥花，不開火五分鐘上桌。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "台灣家庭與小吃店常見的涼拌小菜，買盒裝豆腐和皮蛋就能現拌", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "兩份來源都是台灣食譜社群的家常作法", claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: "主來源標示 2 人份，份量全部沿用此份。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "Cookpad〈家常皮蛋豆腐〉（i❤️beauty，2025）", url: 'https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24729134', level: C, type: web, accessed: 2026-11-29, note: "主來源：2 人份，皮蛋 3 顆、盒裝豆腐 1 盒；蒜蓉醬用醬油膏 2 大匙、糖 1/2 大匙、冷開水 1 大匙、香油 1 大匙，淋兩次。份量與步驟依此頁。"}
+  - {id: S2, title: "愛料理〈皮蛋豆腐（豆腐30種吃法整理）〉（Amy's Kitchen，2022）", url: 'https://icook.tw/recipes/404439', level: C, type: web, accessed: 2026-11-29, note: "對照來源：只用小訣竅（皮蛋先洗過擦乾再剝殼、刀兩面沾冷開水再切、豆腐倒掉多餘的水倒扣盤中）；份量不採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_tofu, concept: ing/silken_tofu, label: 豆腐, role: 主料, qty: {value: 1, unit: box, raw_text: "涼拌豆腐 1盒", evidence: S1, status: sourced}}
+- {id: i_egg, concept: ing/century_egg, label: 皮蛋, role: 主料, qty: {value: 3, unit: piece, raw_text: "皮蛋 3顆", evidence: S1, status: sourced}}
+- {id: i_bonito, concept: ing/bonito_flakes, label: 柴魚片, role: 輔料, qty: {value: 1, unit: handful, raw_text: "柴魚片 1把", evidence: S1, status: sourced}}
+- {id: i_sesame, concept: ing/white_sesame, label: 白芝麻, role: 輔料, qty: {value: 1, unit: tsp, raw_text: "白芝麻 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；家常撒在豆腐上取 1 小匙。"}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥花, form: 花, role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥花 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；取 1 根青蔥切成蔥花，足夠撒滿 2 人份。"}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜末, form: 末, role: 香料, qty: {value: 2, unit: clove, raw_text: "蒜末 少許", evidence: S1, status: inferred, note: "補寫依據：來源寫少許，未給量；取 2 瓣蒜切末，調進蒜蓉醬。"}}
+- {id: i_soypaste, concept: ing/soy_paste, label: 醬油膏, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油膏 2大匙", evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 0.5, unit: tbsp, raw_text: "糖 1/2大匙", evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 冷開水, role: 液體, qty: {value: 1, unit: tbsp, raw_text: "冷開水 1大匙", evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "香油 1大匙", evidence: S1, status: sourced}}
+states:
+- {id: s_tofu, label: 倒扣盛盤的豆腐, role: intermediate}
+- {id: s_egg, label: 皮蛋塊, role: intermediate}
+- {id: s_aromatics, label: 蒜末, role: intermediate}
+- {id: s_scallion, label: 蔥花, role: intermediate}
+- {id: s_sauce, label: 蒜末醬, role: intermediate}
+- {id: s_final, label: 皮蛋豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: "蒜切末，青蔥切成蔥花"
+  inputs: [i_garlic, i_scallion]
+  outputs: [s_aromatics, s_scallion]
+  tool: tool/knife
+  completion: [{observe: 蒜末與蔥花, target: "蒜末細碎、蔥花成小圈", method: 目測}]
+  note: "補寫依據：來源只寫蒜末與蔥花，未寫刀法；依一般家庭做法蒜拍過再切細，青蔥切成小圈。"
+- id: a2
+  technique: tech/combine
+  term: "蒜末、醬油膏、糖、冷開水和香油拌成蒜末醬備用"
+  inputs: [s_aromatics, i_soypaste, i_sugar, i_water, i_sesame_oil]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion: [{observe: 醬汁, target: "糖拌到看不見顆粒，醬汁均勻", method: 目測}]
+  note: "來源第 1 步調蒜蓉醬油備用；補寫依據：來源未寫拌法，依一般家庭做法用筷子或小匙拌到糖溶化。"
+- id: a3
+  technique: tech/cut
+  term: "皮蛋洗過擦乾，剝殼後切成小塊"
+  inputs: [i_egg]
+  outputs: [s_egg]
+  tool: tool/knife
+  completion: [{observe: 皮蛋塊, target: "切口平整、蛋黃不糊成一片", method: 目測}]
+  note: "來源 S1 寫擺上切塊皮蛋，S2 寫皮蛋先洗過擦乾再剝殼、刀兩面沾冷水再切；S1 的燙煮 3 分鐘是可選，這份直接不煮、不開火。"
+- id: a4
+  technique: tech/combine
+  term: "盒裝豆腐倒掉多餘的水，倒扣在盤子上"
+  inputs: [i_tofu]
+  outputs: [s_tofu]
+  tool: tool/bowl
+  completion: [{observe: 豆腐, target: "豆腐完整、盤底沒有積水", method: 目測}]
+  note: "S2 寫豆腐拆盒後倒掉多餘的水，倒扣在盤子上；S1 寫市售涼拌豆腐一盒。"
+- id: a5
+  technique: tech/combine
+  term: "豆腐上擺皮蛋塊，淋一遍蒜末醬，撒柴魚片、白芝麻和蔥花，再淋一遍蒜末醬"
+  inputs: [s_tofu, s_egg, s_sauce, i_bonito, i_sesame, s_scallion]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion: [{observe: 整盤, target: "豆腐完整，皮蛋與配料鋪滿，醬汁略積在盤底", method: 目測}]
+  note: "來源第 3 到 6 步：擺皮蛋、淋醬、撒柴魚片白芝麻蔥花、再淋一遍醬。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: "冰涼上桌，拌好後馬上吃，豆腐才不出水", method: null, evidence: null, note: "補寫依據：來源未寫上桌時限；冷盤豆腐放久會出水，一般家庭做法現做現吃。"}]
+  sensory_target: {color: "豆腐雪白、皮蛋墨綠帶琥珀色、醬汁深褐", taste: "豆香清爽、皮蛋濃鮮、醬汁鹹甜帶蒜香", texture: "豆腐滑嫩、皮蛋軟糯、柴魚片輕薄"}
+notes:
+  total_min: '5'
+  time_basis: "來源標示 5 分鐘，各步驟不開火，總時間 5 分鐘。"
