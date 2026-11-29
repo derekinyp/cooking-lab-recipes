@@ -277,3 +277,7 @@ concepts:
   - {id: ing/ground_beef, zh: 牛絞肉, alt: [牛肉碎, 絞肉], broader: ing/beef, note: "石鍋拌飯 2026-11-29"}
   - {id: ing/gochujang, zh: 韓式辣椒醬, alt: [韓式辣醬, 辣椒醬, 고추장], note: "石鍋拌飯 2026-11-29；預設可省"}
 
+  - {id: ing/young_chicken, zh: 春雞, alt: [幼雞, 童子雞, 小隻全雞], broader: ing/chicken, note: "蔘雞湯 2026-11-29"}
+  - {id: ing/dried_jujube, zh: 紅棗, alt: [棗, 紅棗乾], note: "蔘雞湯 2026-11-29"}
+  - {id: ing/ginseng, zh: 人蔘, alt: [人參, 高麗蔘, 蔘鬚], note: "蔘雞湯 2026-11-29"}
+

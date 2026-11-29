@@ -1,0 +1,81 @@
+schema_version: '1.0'
+recipe:
+  id: shen_ji_tang.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shen_ji_tang
+  name: {zh_hant: 蔘雞湯, zh_hans: 参鸡汤, en: "Samgyetang, Korean Ginseng Chicken Soup"}
+  variant: 韓式家常版
+  summary: 春雞腹中塞進糯米、人蔘、紅棗和蒜，連同高湯放進電鍋，外鍋加水煮到跳起後再保溫約一小時，湯清肉嫩、腹中糯米吸滿雞汁。
+  cuisine:
+  - {id: cuisine/korean, basis: 愛料理〈韓式蔘雞湯＃電鍋〉，是韓國家常的蔘雞湯, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 蔘雞湯是韓國家常湯品；本篇依電鍋食譜，用家中電鍋完成, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源標示 4 人份}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 愛料理〈小廚娘❤韓式蔘雞湯＃電鍋〉, url: 'https://icook.tw/recipes/219066', level: C, type: web, accessed: 2026-11-29, note: 主來源，4 人份、電鍋作法，材料與步驟齊全；本篇份量全部取自此頁。}
+  - {id: S2, title: 愛料理〈正宗韓式蔘雞湯〉, url: 'https://icook.tw/recipes/117741', level: C, type: web, accessed: 2026-11-29, note: 對照來源：同樣把糯米、人蔘、紅棗、蒜塞進雞腹再燉；此頁用湯鍋、另有藥材，份量與時間全部只取主來源。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_chicken, concept: ing/young_chicken, label: 春雞, role: 主料, qty: {value: 1, unit: piece, raw_text: 春雞或幼雞 約1KG一隻, evidence: S1, status: sourced, note: 約 1 公斤一隻，幼雞也可以。}}
+- {id: i_rice, concept: ing/glutinous_rice, label: 長糯米, role: 主料, qty: {value: 200, unit: g, raw_text: 長糯米 200g, evidence: S1, status: sourced}}
+- {id: i_ginseng, concept: ing/ginseng, label: 人蔘, role: 香料, qty: {value: 10, unit: g, raw_text: 人蔘（種類及份量請看小撇步） 10g, evidence: S1, status: sourced, note: 來源寫可用切片高麗蔘；新鮮水蔘較難買。}}
+- {id: i_jujube, concept: ing/dried_jujube, label: 紅棗, role: 輔料, qty: {value: 6, unit: piece, raw_text: 紅棗 6顆, evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 2, unit: clove, raw_text: 大蒜 兩瓣去皮, evidence: S1, status: sourced}}
+- {id: i_stock, concept: ing/stock_light, label: 雞高湯, role: 液體, qty: {value: 2000, unit: ml, raw_text: 雞高湯 2L, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: 鹽巴 約一茶匙, evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水（電鍋外鍋用）, role: 液體, qty: {value: 2, unit: cup, raw_text: 外鍋兩杯水＋保溫時間約一小時, evidence: S1, status: sourced}}
+states:
+- {id: s_dry, label: 擦乾的春雞, role: intermediate}
+- {id: s_stuffed, label: 塞好料的春雞, role: intermediate}
+- {id: s_tied, label: 綁好口的春雞, role: intermediate}
+- {id: s_pot, label: 內鍋裡的雞與高湯, role: intermediate}
+- {id: s_final, label: 蔘雞湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 用紙巾把春雞表面擦乾
+  inputs: [i_chicken]
+  outputs: [s_dry]
+  tool: tool/knife
+  completion: [{observe: 雞, target: 皮面沒有水珠, method: 目測}]
+  note: 補寫依據：家庭規則是生肉用紙巾擦乾、不要沖洗；來源沒寫這一步。
+- id: a2
+  technique: tech/combine
+  term: 一半的人蔘、紅棗和蒜頭與糯米拌勻，塞進雞腹
+  inputs: [s_dry, i_rice, i_ginseng, i_jujube, i_garlic]
+  outputs: [s_stuffed]
+  tool: tool/bowl
+  completion: [{observe: 雞腹, target: 糯米與配料已塞進腹中，不要塞太滿, method: 目測}]
+  note: 糯米會吸水膨脹，腹中留一點空隙。
+- id: a3
+  technique: tech/combine
+  term: 若雞還帶腳，把雞腳塞進腹中，再用棉線綁住開口
+  inputs: [s_stuffed]
+  outputs: [s_tied]
+  tool: tool/knife
+  completion: [{observe: 雞, target: 開口已固定，米不會漏出, method: 目測}]
+- id: a4
+  technique: tech/combine
+  term: 把雞、高湯、剩下的蒜頭、紅棗和人蔘放進電鍋內鍋
+  inputs: [s_tied, i_stock, i_garlic, i_jujube, i_ginseng]
+  outputs: [s_pot]
+  tool: tool/electric_cooker
+  completion: [{observe: 內鍋, target: 雞與高湯已放入，配料分布在鍋中, method: 目測}]
+- id: a5
+  technique: tech/simmer
+  term: 外鍋加 2 杯水，按下開關，跳起後繼續保溫約一小時，再加鹽調味
+  inputs: [s_pot, i_water, i_salt]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: 外鍋兩杯水＋保溫時間約一小時, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 保溫時間約一小時, is_guide: true, status: sourced, evidence: S1}
+  completion: [{observe: 雞肉與糯米, target: 筷子能輕鬆插入最厚的部位，腹中糯米已軟、吸滿湯汁, method: 目測與試吃}]
+  note: 補寫依據：來源寫外鍋兩杯水加保溫約一小時；電鍋跳起後不要開蓋，繼續保溫到時間到再試味道、加鹽。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 趁熱上桌，連雞帶湯當餐吃完, method: null, evidence: S1}]
+  sensory_target: {color: 湯色清亮微黃，紅棗與人蔘浮在湯面, taste: 雞湯鮮甜，帶人蔘與紅棗的淡香, texture: 雞肉軟嫩、腹中糯米綿密入味}
+notes:
+  total_min: '75'
+  time_basis: 補寫依據：備料與塞料約 15 分鐘，電鍋加熱並保溫約 60 分鐘，合計約 75 分鐘。來源頁面時間寫 60 分鐘，是以電鍋保溫為主。
