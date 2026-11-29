@@ -246,3 +246,6 @@ concepts:
   - {id: ing/shimeji, zh: 鴻喜菇, alt: [鴻禧菇, 玉蕈], note: "味噌湯 2026-11-29"}
   - {id: ing/mackerel, zh: 鯖魚, alt: [鯖魚塊, 青花魚], note: "味噌煮鯖魚 2026-11-29"}
   - {id: ing/dashi_powder, zh: 日式高湯粉, alt: [日式高湯調味料, 高湯粉], note: "日式馬鈴薯燉肉 2026-11-29"}
+  - {id: ing/button_mushroom, zh: 洋菇, alt: [蘑菇], note: "韓式烤牛肉 2026-11-29"}
+  - {id: ing/toasted_sesame, zh: 熟白芝麻, alt: [白芝麻, 芝麻], note: "韓式烤牛肉 2026-11-29"}
+  - {id: ing/yellow_sugar, zh: 黃糖, alt: [黃砂糖], note: "韓式烤牛肉 2026-11-29"}

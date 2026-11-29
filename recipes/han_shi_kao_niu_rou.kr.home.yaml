@@ -1,0 +1,334 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_kao_niu_rou.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_kao_niu_rou
+  name:
+    zh_hant: 韓式烤牛肉
+    zh_hans: 韩式烤牛肉
+    en: Korean-Style Grilled Beef, Home Style
+  variant: 韓式家常版
+  summary: 薄切火鍋牛肉先拌糖靜置，再用醬油、米酒與蒜末醃入味，和洋蔥、洋菇大火快炒，鹹甜帶蒜香、邊緣微焦。
+  cuisine:
+  - id: cuisine/korean
+    basis: 澳洲牛羊肉台灣官網〈韓式炒牛肉 Bulgogi〉，是韓國家常烤肉的炒鍋快炒做法
+    claim: primary
+    evidence: S1
+  - id: region/korea
+    basis: Bulgogi 是韓國家常牛肉料理；本篇依台灣中文食譜頁的份量、用平底鍋或炒鍋完成
+    claim: primary
+    evidence: S1
+  servings:
+    value: 2
+    status: sourced
+    note: 來源標示 2 人份。
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Aussie Beef & Lamb 台灣〈韓式炒牛肉 Bulgogi〉
+    url: https://www.trueaussiebeefandlamb.tw/recipes2/beef-recipes/recipe-container/bulgogi/
+    level: B
+    type: web
+    accessed: '2026-11-29'
+    note: 主來源；份量、醃料比例與步驟順序都依此頁，未與其他來源混用。
+  - id: S2
+    title: 愛料理〈韓式烤牛肉Bulgogi〉by RosaJake
+    url: https://icook.tw/recipes/477797
+    level: C
+    type: web
+    accessed: '2026-11-29'
+    note: 對照來源：薄牛肉片加洋蔥、菇類以炒鍋快炒的做法可對照；份量與時間全部只取主來源，不與本頁混拼。
+  extracted_by:
+  - doubao
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 火鍋牛肉片
+  role: 主料
+  qty:
+    value: 250
+    unit: g
+    raw_text: 冷藏澳洲牛肉火鍋片 250克
+    evidence: S1
+    status: sourced
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: 洋蔥 1顆
+    evidence: S1
+    status: sourced
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 輔料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: 洋菇 2朵
+    evidence: S1
+    status: sourced
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 大辣椒
+  role: 輔料
+  qty:
+    value: 0.5
+    unit: stalk
+    raw_text: 大辣椒 1/2枝
+    evidence: S1
+    status: sourced
+- id: i_sesame_seed
+  concept: ing/toasted_sesame
+  label: 熟白芝麻
+  role: 香料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: 熟白芝麻 1茶匙
+    evidence: S1
+    status: sourced
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tbsp
+    status: inferred
+    note: 補寫依據：來源寫「沙拉油適量」，沒給數字，依一般家常炒肉用量補為 1 大匙。
+    raw_text: 沙拉油適量
+    evidence: S1
+- id: i_sugar
+  concept: ing/yellow_sugar
+  label: 黃糖
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 醃料黃糖 1大匙
+    evidence: S1
+    status: sourced
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 3
+    unit: tbsp
+    raw_text: 醬油 3大匙
+    evidence: S1
+    status: sourced
+- id: i_rice_wine
+  concept: ing/rice_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: 米酒 1大匙
+    evidence: S1
+    status: sourced
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: 黑胡椒 1/4茶匙
+    evidence: S1
+    status: sourced
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 芝麻油
+  role: 油脂
+  qty:
+    value: 2
+    unit: tsp
+    raw_text: 芝麻油 2茶匙
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty:
+    value: 2
+    unit: tsp
+    raw_text: 碎大蒜 2茶匙
+    evidence: S1
+    status: sourced
+states:
+- id: s_beef_sugared
+  label: 拌糖牛肉
+  role: intermediate
+- id: s_veg
+  label: 洋蔥絲與洋菇片
+  role: intermediate
+- id: s_chili
+  label: 辣椒絲
+  role: intermediate
+- id: s_marinated
+  label: 醃好的牛肉
+  role: intermediate
+- id: s_cooked
+  label: 炒香的牛肉與配料
+  role: intermediate
+- id: s_final
+  label: 韓式烤牛肉
+  role: final
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛肉灑糖抓勻後靜置
+  inputs:
+  - i_beef
+  - i_sugar
+  outputs:
+  - s_beef_sugared
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: 靜置10分鐘
+      is_guide: false
+      evidence: S1
+      status: sourced
+  completion:
+  - observe: 牛肉表面
+    target: 每片都沾到糖、摸起來微濕
+    method: 目測與手觸
+    evidence: null
+  note: 補寫依據：來源寫「靜置10分鐘」，時間照原文；來源未寫容器，依一般家庭用調理盆。
+- id: a2
+  technique: tech/cut
+  term: 洋蔥、辣椒切絲，洋菇切片
+  inputs:
+  - i_onion
+  - i_mushroom
+  - i_chili
+  outputs:
+  - s_veg
+  - s_chili
+  tool: tool/knife
+  params:
+    duration:
+      min_s: 180
+      max_s: 240
+      raw: null
+      is_guide: true
+      evidence: null
+      status: inferred
+  completion:
+  - observe: 洋蔥與洋菇
+    target: 洋蔥成細絲、洋菇厚薄一致
+    method: 目測
+    evidence: null
+  note: 補寫依據：來源只寫切絲切片、未給時間，依一般家庭刀工補 3～4 分鐘。
+- id: a3
+  technique: tech/marinate
+  term: 混合醃料與牛肉拌勻再靜置
+  inputs:
+  - s_beef_sugared
+  - i_soy
+  - i_rice_wine
+  - i_black_pepper
+  - i_sesame_oil
+  - i_garlic
+  outputs:
+  - s_marinated
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: 再醃10分鐘
+      is_guide: false
+      evidence: S1
+      status: sourced
+  completion:
+  - observe: 牛肉與醬汁
+    target: 醬汁被吸住、碗底沒有明顯積水
+    method: 目測
+    evidence: null
+  note: 補寫依據：來源寫「再醃10分鐘」，時間照原文；黃糖已在 a1 用完，這步只混合其餘醃料。
+- id: a4
+  technique: tech/stir_fry
+  term: 起油鍋炒香洋蔥，下洋菇與牛肉拌炒
+  inputs:
+  - s_marinated
+  - s_veg
+  - i_oil
+  outputs:
+  - s_cooked
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/medium_high
+      raw: null
+      evidence: null
+    duration:
+      min_s: 240
+      max_s: 300
+      raw: null
+      is_guide: true
+      evidence: null
+      status: inferred
+  completion:
+  - observe: 牛肉
+    target: 由紅轉褐、沒有血色汁液滲出
+    method: 目測
+    evidence: S1
+  - observe: 熟度
+    target: 筷子夾起沒有粉紅生肉、試吃中心已熟
+    method: 試吃
+    evidence: null
+  note: 補寫依據：來源只寫「起油鍋，洋蔥炒香後加入洋菇、牛肉和醃料拌炒」，未寫火力與時間；依炒的常識表補中大火、4～5 分鐘，起鍋點以來源寫的「牛肉變色」為準。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入白芝麻與辣椒絲微炒起鍋
+  inputs:
+  - s_cooked
+  - i_sesame_seed
+  - s_chili
+  outputs:
+  - s_final
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/medium_high
+      raw: null
+      evidence: null
+    duration:
+      min_s: 60
+      max_s: 90
+      raw: null
+      is_guide: true
+      evidence: null
+      status: inferred
+  completion:
+  - observe: 芝麻與辣椒絲
+    target: 芝麻香氣出來、辣椒絲微軟即可起鍋
+    method: 目測與試吃
+    evidence: S1
+  note: 補寫依據：來源只寫「加入芝麻跟辣椒絲微炒，即可起鍋」，未寫火力與時間；依炒的常識表補中大火、約 1 分鐘。
+serving:
+  completion:
+  - observe: 上桌溫度與時限
+    target: 起鍋後趁熱上桌、當餐吃完
+    method: null
+    evidence: null
+    note: 補寫依據：來源未寫上桌時限，依快炒牛肉趁熱吃的家常做法補寫。
+  sensory_target:
+    color: 醬色油亮、牛肉邊緣微焦
+    taste: 鹹甜帶蒜香與醬香
+    texture: 牛肉軟嫩、洋蔥仍保有脆度
+notes:
+  total_min: '30'
+  time_basis: 補寫依據：來源標示準備 20 分鐘、烹調 10 分鐘，合計 30 分鐘，平日可做；備料內含兩次各 10 分鐘靜置。

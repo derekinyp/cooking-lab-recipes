@@ -1,0 +1,5 @@
+# 建議在獨立虛擬環境安裝，例如：
+#   python3 -m venv /workspace/cooking-system/analytics/.venv
+#   /workspace/cooking-system/analytics/.venv/bin/pip install -r tools/analytics/requirements.txt
+duckdb>=1.1
+pyyaml>=6.0
