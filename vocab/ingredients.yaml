@@ -264,3 +264,8 @@ concepts:
   - {id: ing/korean_glass_noodle, zh: 韓式冬粉, alt: [地瓜冬粉, 紅薯粉絲, 韓式紅薯粉絲], note: "韓式雜菜 2026-11-29；地瓜澱粉做的冬粉，和台灣綠豆冬粉不同"}
   - {id: ing/spinach, zh: 菠菜, alt: [燙菠菜], note: "韓式雜菜 2026-11-29"}
 
+  - {id: ing/doenjang, zh: 韓式大醬, alt: [大醬, 韓式味噌, 韓式味噌醬], note: "韓式大醬湯 2026-11-29；黃豆發酵醬，和日本味噌不同"}
+  - {id: ing/zucchini, zh: 櫛瓜, alt: [節瓜], note: "韓式大醬湯 2026-11-29"}
+  - {id: ing/kombu, zh: 昆布, alt: [高湯昆布], note: "韓式大醬湯 2026-11-29"}
+  - {id: ing/dried_anchovy, zh: 小魚乾, alt: [煮高湯的小魚乾, 小魚干], note: "韓式大醬湯 2026-11-29"}
+

@@ -1,0 +1,83 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_da_jiang_tang.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_da_jiang_tang
+  name: {zh_hant: 韓式大醬湯, zh_hans: 韩式大酱汤, en: "Doenjang Jjigae, Korean Home Style"}
+  variant: 韓式家常版
+  summary: 先用昆布和小魚乾煮高湯，再把馬鈴薯、洋蔥、櫛瓜與韓式大醬一起燉到馬鈴薯熟透，最後下板豆腐再煮 5 分鐘。預設不辣。
+  cuisine:
+  - {id: cuisine/korean, basis: 愛料理〈正宗韓式大醬湯〉，是韓國家常的大醬燉湯, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 大醬湯是韓國家常湯；本篇依台灣中文食譜的份量，用湯鍋完成, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標示 2 人份}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 愛料理〈正宗韓式大醬湯〉by tischlagerr, url: 'https://icook.tw/recipes/402179', level: C, type: web, accessed: 2026-11-29, note: 主來源，材料與步驟齊全並標 2 人份、45 分鐘；本篇份量全部取自此頁。原先引用的英文頁無法作為有效來源。}
+  - {id: S2, title: 愛料理〈韓式大醬湯〉by 小毓の饗樂廚房, url: 'https://icook.tw/recipes/450453', level: C, type: web, accessed: 2026-11-29, note: 對照來源：昆布小魚乾高湯、馬鈴薯與洋蔥先下、最後下豆腐的做法可對照；份量與時間全部只取主來源，不與本頁混拼。本頁的辣椒醬標成想吃辣再加，本篇預設不加。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_doenjang, concept: ing/doenjang, label: 韓式大醬, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 韓式大醬 2大匙, evidence: S1, status: sourced}}
+- {id: i_anchovy, concept: ing/dried_anchovy, label: 小魚乾, role: 輔料, qty: {value: 6, unit: piece, raw_text: 煮高湯的小魚乾 6隻, evidence: S1, status: sourced}}
+- {id: i_kombu, concept: ing/kombu, label: 昆布, role: 輔料, qty: {value: 1, unit: piece, raw_text: 昆布 一大片, evidence: S1, status: sourced}}
+- {id: i_zucchini, concept: ing/zucchini, label: 櫛瓜, role: 主料, qty: {value: 0.5, unit: piece, raw_text: 櫛瓜 半條, evidence: S1, status: sourced}}
+- {id: i_potato, concept: ing/potato, label: 馬鈴薯, role: 主料, qty: {value: 1, unit: piece, raw_text: 馬鈴薯 1顆, evidence: S1, status: sourced}}
+- {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 0.5, unit: piece, raw_text: 洋蔥 半顆, evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 5, unit: cup, raw_text: 水 5杯, evidence: S1, status: sourced, note: 步驟寫 5-6 杯，材料表寫 5 杯；先用 5 杯煮高湯，剩下的高湯留著後面不夠再加。}}
+- {id: i_tofu, concept: ing/firm_tofu, label: 板豆腐, role: 主料, qty: {value: 0.5, unit: box, raw_text: 板豆腐 一半, evidence: S1, status: sourced}}
+states:
+- {id: s_anchovy, label: 處理好的小魚乾, role: intermediate}
+- {id: s_cut, label: 切丁的蔬菜, role: intermediate}
+- {id: s_stock, label: 昆布小魚乾高湯, role: intermediate}
+- {id: s_simmered, label: 蔬菜與大醬燉到馬鈴薯熟透, role: intermediate}
+- {id: s_final, label: 韓式大醬湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 小魚乾去掉頭和內臟；馬鈴薯削皮切丁，洋蔥與櫛瓜也切丁；板豆腐切塊
+  inputs: [i_anchovy, i_potato, i_onion, i_zucchini, i_tofu]
+  outputs: [s_anchovy, s_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 小魚乾, target: 頭和內臟已去掉, method: 目測}
+  - {observe: 蔬菜, target: 丁的大小相近, method: 目測}
+  note: 來源寫小魚乾要去頭去內臟，不然高湯會苦。
+- id: a2
+  technique: tech/simmer
+  term: 湯鍋放 5 杯水，下昆布和處理好的小魚乾，大火煮到湯色轉黃綠
+  inputs: [i_water, i_kombu, s_anchovy]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火煮, evidence: S1}
+    duration: {min_s: 480, max_s: 720, raw: 煮到顏色變成黃綠色, is_guide: true, status: inferred, evidence: S1}
+  completion: [{observe: 高湯, target: 湯色轉成黃綠色, method: 目測}]
+  note: 補寫依據：來源寫煮到顏色變成黃綠色就關火，沒給分鐘；依煮高湯常識約 8 到 12 分鐘。關火後把昆布和小魚乾撈出。剩下的高湯留著，後面若太鹹再加。有現成韓式高湯包時，可以省略這一步。
+- id: a3
+  technique: tech/simmer
+  term: 蔬菜放入湯鍋，倒入高湯剛蓋過菜面，加入 2 大匙大醬拌勻，蓋鍋中火煮到馬鈴薯熟透
+  inputs: [s_cut, s_stock, i_doenjang]
+  outputs: [s_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 蓋上鍋蓋中火煮到馬鈴薯熟透, evidence: S1}
+    duration: {min_s: 600, max_s: 900, raw: 中火煮到馬鈴薯熟透, is_guide: true, status: inferred, evidence: S1}
+  completion: [{observe: 馬鈴薯, target: 筷子可以輕鬆戳穿, method: 筷子測試}]
+  note: 補寫依據：來源寫中火煮到馬鈴薯熟透，沒給分鐘；依馬鈴薯丁的常識約 10 到 15 分鐘。高湯先加到剛蓋過蔬菜，不必一次全倒。
+- id: a4
+  technique: tech/simmer
+  term: 放入板豆腐，再煮 5 分鐘
+  inputs: [s_simmered]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 再煮個5分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 再煮個5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 豆腐, target: 中心熱透, method: 試吃}]
+  note: 試味，若太鹹再加一點留下的高湯。
+serving:
+  completion: [{observe: 上桌溫度與時限, target: 湯還在冒煙時上桌，當餐吃完, method: null, evidence: null, note: 料多湯少是這道湯常見的樣子。}]
+  sensory_target: {color: 湯色黃褐，豆腐與蔬菜清楚可見, taste: 大醬鹹香、帶黃豆發酵味, texture: 馬鈴薯軟透、櫛瓜熟而不爛、豆腐熱嫩}
+notes:
+  total_min: '45'
+  time_basis: 來源標示 45 分鐘。
