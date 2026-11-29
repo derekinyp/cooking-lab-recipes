@@ -208,3 +208,4 @@ concepts:
   - {id: ing/low_gluten_flour, zh: 低筋麵粉, alt: [], note: "蔥油餅"}
   - {id: ing/high_gluten_flour, zh: 高筋麵粉, alt: [], note: "蔥油餅"}
   - {id: ing/lard, zh: 豬油, alt: [], note: "蔥油餅"}
+  - {id: ing/chicken_breast_bone_in, zh: 帶骨雞胸肉, alt: [帶骨雞胸], broader: ing/chicken_breast, note: "雞肉飯；帶皮帶骨，雞皮扒下煉油"}

@@ -1,0 +1,115 @@
+schema_version: '1.0'
+recipe:
+  id: jirou_fan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jirou_fan
+  name: {zh_hant: 雞肉飯, zh_hans: 鸡肉饭, en: "Chiayi-style Chicken Rice, Home Style"}
+  variant: 台式家常版
+  summary: 帶骨雞胸煮熟放涼後剝成雞絲，紅蔥頭用豬油炸香，再與雞油、雞高湯、醬油、糖和鹽煮成醬汁，澆在白飯上鋪上雞絲。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的嘉義風味雞肉飯，用帶骨雞胸在家做出火雞肉飯的鹹甜醬汁與油蔥香, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 主來源作者是嘉義人，對照來源為台灣媒體的嘉義雞肉飯示範, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: "補寫依據：來源寫帶骨雞胸肉一付、步驟是盛一碗白飯再鋪雞絲；一付帶骨雞胸約可供 2 人，取 2 人份、白飯 2 碗。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "愛料理〈嘉義雞肉飯〉（吳小雅，2013）", url: 'https://icook.tw/recipes/50674', level: C, type: web, accessed: 2026-11-29, note: "主來源：嘉義作者的家常作法。份量與步驟依此頁：醬油 3 大匙、糖 1 大匙、鹽 1 小匙；雞胸煮至滾後轉小火約 15 分鐘，略悶後放涼剝絲；雞皮榨雞油、豬油炸紅蔥頭，再與雞高湯、醬油、鹽、糖煮成醬汁。"}
+  - {id: S2, title: "自由電子報〈嘉義雞肉飯〉（邱寶郎示範，2019）", url: 'https://food.ltn.com.tw/article/9679', level: C, type: web, accessed: 2026-11-29, note: "對照來源：同樣是雞油炸紅蔥頭、雞湯加醬油與糖煮醬、雞肉剝絲鋪在白飯上淋醬。用來核對流程與火候，份量不採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_chicken, concept: ing/chicken_breast_bone_in, label: 帶骨雞胸肉, role: 主料, qty: {value: 1, unit: pair, raw_text: "帶骨雞胸肉 一付", evidence: S1, status: sourced}, note: "來源寫一付，指帶皮帶骨的雞胸。下鍋前把雞皮扒下，表面用紙巾擦乾，不要沖洗。"}
+- {id: i_shallot, concept: ing/shallot, label: 紅蔥頭, role: 香料, qty: {value: 8, unit: piece, raw_text: "紅蔥頭 一把", evidence: S1, status: inferred, note: "補寫依據：來源寫一把，未給顆數；家常一把紅蔥頭約 8 顆。"}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 3, unit: tbsp, raw_text: "醬油 3大匙", evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "糖 1大匙", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽巴 1小匙", evidence: S1, status: sourced}}
+- {id: i_lard, concept: ing/lard, label: 豬油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: "豬油 適量", evidence: S1, status: inferred, note: "補寫依據：來源寫適量，用來炸一把紅蔥頭；取 2 大匙，炸完倒出多餘的，鍋裡只留一點點。"}}
+- {id: i_rice, concept: ing/steamed_rice, label: 白飯, role: 主料, qty: {value: 2, unit: bowl, raw_text: "盛一碗白飯", evidence: S1, status: inferred, note: "補寫依據：來源步驟寫盛一碗白飯，未列在用料；依 2 人份取 2 碗，用電鍋蒸好趁熱盛。"}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 8, unit: cup, raw_text: "水必需淹過雞胸肉", evidence: S1, status: inferred, note: "補寫依據：來源寫水必需淹過雞胸肉，未給容量；湯鍋約 8 杯。煮完的湯就是醬汁用的雞高湯。"}}
+states:
+- {id: s_prepped, label: 扒下雞皮、擦乾的雞胸與切好的紅蔥頭, role: intermediate}
+- {id: s_cooked, label: 煮好放涼的雞胸, role: intermediate}
+- {id: s_broth, label: 雞高湯, role: byproduct}
+- {id: s_chicken_oil, label: 雞油, role: intermediate}
+- {id: s_shallot_crisp, label: 油蔥酥, role: intermediate}
+- {id: s_sauce, label: 雞肉飯醬汁, role: intermediate}
+- {id: s_shredded, label: 雞絲, role: intermediate}
+- {id: s_final, label: 雞肉飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 帶骨雞胸用紙巾擦乾表面，把雞皮扒下備用；紅蔥頭去膜切小塊。
+  inputs: [i_chicken, i_shallot]
+  outputs: [s_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 雞胸與紅蔥頭, target: "雞皮完整扒下、雞肉表面乾爽，紅蔥頭切成大小相近的小塊", method: 目測}]
+  note: "補寫依據：來源寫將雞胸肉洗淨、把雞皮扒下、紅蔥頭事先切好；生肉改用紙巾擦乾、不沖洗。切法時間來源未寫，依一般家庭做法約 5 到 7 分鐘。"
+- id: a2
+  technique: tech/simmer
+  term: 湯鍋放水，放入去皮的帶骨雞胸，煮到滾後轉小火再煮約 15 分鐘，關火略悶一會兒，取出放涼，湯留下來當雞高湯。
+  inputs: [s_prepped, i_water]
+  outputs: [s_cooked, s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "轉小火.繼續再煮約15分鐘", evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: "繼續再煮約15分鐘", is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯面, target: "先煮到滾，再維持小火微滾 15 分鐘", method: 目測}
+  - {observe: 雞胸, target: "取出切開中心沒有血色、汁液清澈", method: 目測}
+  note: "補寫依據：火力與時間照來源「煮至滾，轉小火繼續再煮約15分鐘，煮好後略悶一會兒」。對照來源會加蔥、薑，本頁依主來源只用水煮。後台記錄禽肉中心應達 74°C，家中以切開無血色、汁液清澈判斷。"
+- id: a3
+  technique: tech/render
+  term: 平底鍋燒熱，乾鍋放入雞皮，小火逼出雞油，撈起雞皮。
+  inputs: [s_prepped]
+  outputs: [s_chicken_oil]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "乾鍋放入雞皮榨出雞油", evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 鍋中油脂, target: "雞皮縮小變脆、鍋底積了一層清澈雞油", method: 目測}]
+  note: "補寫依據：來源寫乾鍋放入雞皮榨出雞油，未寫火力與時間；依常識表煉油用小火約 3 到 5 分鐘。可與雞胸放涼同時做。"
+- id: a4
+  technique: tech/stir_fry
+  term: 同一只平底鍋不必洗，放入豬油，小火炸香紅蔥頭，顏色轉深金黃就立刻撈起成油蔥酥，不要炸過頭。
+  inputs: [s_chicken_oil, s_prepped, i_lard]
+  outputs: [s_shallot_crisp]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "放入適量的豬油炸香紅蔥頭", evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 紅蔥頭, target: "體積縮小、顏色轉深金黃，還沒有焦黑", method: 目測}]
+  note: "補寫依據：來源寫炸香紅蔥頭，要記得趕緊起鍋，否則會回熟、顏色更深，過老易有苦味；未寫時間，依常識表小火爆香約 3 到 5 分鐘，以顏色為準。"
+- id: a5
+  technique: tech/boil
+  term: 倒出多餘的豬油，鍋裡留一點點殘油，再加入一點雞油，倒入適量雞高湯，加入醬油、鹽、糖和油蔥酥，煮到滾。
+  inputs: [s_shallot_crisp, s_chicken_oil, s_broth, i_soy, i_salt, i_sugar]
+  outputs: [s_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: "煮至滾.即成醬汁", evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 醬汁, target: "糖和鹽融化、表面煮到滾、油蔥香出來", method: 目測與嗅聞}]
+  note: "補寫依據：來源寫倒出多餘豬油、加一點雞油與適量雞高湯，再加醬油、鹽巴、糖、紅蔥酥煮至滾；雞高湯取約 10 大匙（能淋 2 碗飯、略淹過雞絲）。未寫火力與時間，依常識表中火煮到滾約 3 到 5 分鐘。"
+- id: a6
+  technique: tech/cut
+  term: 放涼的雞胸順紋剝成雞絲。
+  inputs: [s_cooked]
+  outputs: [s_shredded]
+  tool: tool/bowl
+  completion: [{observe: 雞絲, target: "順紋剝成細條，沒有大塊", method: 目測}]
+  note: "補寫依據：來源寫將放涼的雞胸肉剝成雞絲。對照來源與留言有人改為橫紋切片；本頁依主來源剝絲。"
+- id: a7
+  technique: tech/combine
+  term: 盛熱白飯，先澆上醬汁，再鋪上雞絲。
+  inputs: [s_shredded, s_sauce, i_rice]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion: [{observe: 整碗, target: "白飯被醬汁潤過、雞絲鋪在上面", method: 目測}]
+  note: "補寫依據：來源寫盛一碗白飯澆上醬汁，再鋪上雞肉絲。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: "趁熱上桌，醬汁遇冷會凝住，十分鐘內吃完最好", method: null, evidence: null, note: "補寫依據：來源強調香噴噴的雞肉飯；雞油與豬油放涼會凝固，趁熱吃。"}]
+  sensory_target: {color: "白飯被淺褐醬汁潤亮，上面鋪著雞絲與油蔥酥", taste: "鹹甜帶雞油香與紅蔥香", texture: "雞絲軟嫩、飯粒分明"}
+notes:
+  total_min: '45'
+  time_basis: "補寫依據：備料約 7 分鐘；雞胸煮滾後小火 15 分鐘再略悶、放涼約 10 分鐘，這段時間同時煉雞油、炸紅蔥頭並煮醬汁；最後剝絲盛碗約 5 分鐘，合計約 45 分鐘。"
