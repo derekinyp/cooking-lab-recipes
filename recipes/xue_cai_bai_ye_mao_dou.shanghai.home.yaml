@@ -1,0 +1,135 @@
+schema_version: '1.0'
+recipe:
+  id: xue_cai_bai_ye_mao_dou.shanghai.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xue_cai_bai_ye_mao_dou
+  name: {zh_hant: 雪菜百頁毛豆, zh_hans: 雪菜百页毛豆, en: "Stir-fried Pickled Greens with Bean Curd Sheets and Edamame"}
+  variant: 滬式家常版
+  summary: 雪菜泡淡擠乾後與百頁絲、毛豆同鍋燜煮，鹹鮮帶豆香，湯汁滑順好配飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: '滬式雪菜百頁在台灣家庭以炒香再燜煮的家常方式上桌，配白飯當日常菜', claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: '依台灣市場買得到的雪菜、百頁與毛豆安排份量，兩口瓦斯爐即可完成', claim: secondary, evidence: S1}
+  servings: {value: 2, status: inferred, note: '補寫依據：主料雪菜、毛豆仁、百頁合計 300 公克，蔬菜每人份 100–150 公克，取 2 人份'}
+  status: cross_checked
+  sources:
+  - {id: S1, title: '大廚網〈雪菜毛豆炒百葉〉', url: 'https://www.dachu.co/recipe/86286', level: C, type: web, accessed: 2026-11-30, note: '主來源：原引天下民宿頁（bnbvista.com/menu/73527.html）2026-11-30 打不開，改存內容相同的大廚網轉載頁；材料份量、火力與各段時間皆照這份，未與其他食譜混用'}
+  - {id: S2, title: '百科〈毛豆子百頁〉', url: 'https://m.baike.com/wiki/%E6%AF%9B%E8%B1%86%E5%AD%90%E7%99%BE%E9%A1%B5/7244029', level: C, type: web, accessed: 2026-11-30, note: '對照來源：同樣是雪菜、百頁、毛豆的滬式組合，另提到百頁先泡軟可去豆味'}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_xuecai, concept: ing/xuecai, label: 雪菜, role: 主料, qty: {value: 100, unit: g, raw_text: '雪菜（也稱雪裡蕻）100g', evidence: S1, status: sourced}}
+- {id: i_maodou, concept: ing/edamame, label: 毛豆仁, role: 主料, qty: {value: 100, unit: g, raw_text: '毛豆100g', evidence: S1, status: sourced}}
+- {id: i_baiye, concept: ing/tofu_skin, label: 百頁, role: 主料, qty: {value: 100, unit: g, raw_text: '百葉（薄豆腐皮千張）100g', evidence: S1, status: sourced}}
+- {id: i_cong, concept: ing/scallion, label: 青蔥, role: 輔料, qty: {value: 1, unit: stalk, raw_text: '香蔥1棵（約10g）', evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 沙拉油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: '油2湯匙（30ml）', evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: '鹽1/2茶匙（3g）', evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: '白砂糖1茶匙（5g）', evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/white_pepper, label: 白胡椒粉, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: '白胡椒粉1/2茶匙（3g）', evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 芝麻香油, role: 調料, qty: {value: 1, unit: tsp, raw_text: '芝麻香油1茶匙（5ml）', evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 1, unit: cup, raw_text: '1杯冷水（200ml）', evidence: S1, status: sourced}}
+states:
+- {id: s_xuecai_chopped, label: 泡淡切碎的雪菜, role: intermediate}
+- {id: s_baiye_shredded, label: 百頁絲, role: intermediate}
+- {id: s_cong_sections, label: 青蔥段, role: intermediate}
+- {id: s_maodou_blanched, label: 汆燙好的毛豆, role: intermediate}
+- {id: s_aromatic_oil, label: 蔥香熱油, role: intermediate}
+- {id: s_xuecai_fried, label: 炒香的雪菜, role: intermediate}
+- {id: s_soup_base, label: 雪菜湯底, role: intermediate}
+- {id: s_dish_simmered, label: 燜煮好的材料, role: intermediate}
+- {id: s_final, label: 雪菜百頁毛豆, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雪菜沖洗後泡冷水，擠乾水分再切碎
+  inputs: [i_xuecai]
+  outputs: [s_xuecai_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: '放入一個大容器中用冷水浸泡2小時', is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 雪菜, target: '擠乾後不再滴水、鹹味明顯變淡', method: 目測與試吃}]
+  note: '補寫依據：浸泡時間照來源 2 小時計入總時間，沖洗與切碎不另計時'
+- id: a2
+  technique: tech/cut
+  term: 百頁切絲、青蔥切段
+  inputs: [i_baiye, i_cong]
+  outputs: [s_baiye_shredded, s_cong_sections]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 百頁絲, target: '寬約 0.5 公分、長短一致', method: 目測}
+  - {observe: 青蔥段, target: '每段約手指長', method: 目測}
+  note: '補寫依據：來源只寫切絲與切段，未給時間，依一般家庭切料補 2–5 分鐘'
+- id: a3
+  technique: tech/blanch
+  term: 水滾後下毛豆煮，撈起瀝乾
+  inputs: [i_maodou]
+  outputs: [s_maodou_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: '大火加熱煮鍋中的水，沸騰後放入毛豆煮5分鐘後撈出', evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: '煮5分鐘', is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 毛豆, target: '顏色由淺綠轉翠綠、咬開沒有生豆味', method: 目測與試吃}]
+  note: '補寫依據：來源寫煮 5 分鐘，毛豆要煮透所以時間比一般短汆燙長，照來源不縮短'
+- id: a4
+  technique: tech/aromatics
+  term: 中火熱油，下蔥段爆香
+  inputs: [i_oil, s_cong_sections]
+  outputs: [s_aromatic_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: '中火加熱炒鍋中的油至五成熱', evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 蔥段, target: '香味出來、邊緣微透、沒有焦黑', method: 目測與嗅覺}]
+  note: '補寫依據：來源只寫中火與油五成熱，未給時間，依爆香常識補 30–120 秒'
+- id: a5
+  technique: tech/stir_fry
+  term: 下雪菜翻炒均勻
+  inputs: [s_aromatic_oil, s_xuecai_chopped]
+  outputs: [s_xuecai_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 雪菜, target: '體積縮小、顏色轉深綠、香氣出來', method: 目測}]
+  note: '補寫依據：來源未給炒雪菜的火力與時間，火力沿用前一步的中火，時間依炒菜常識補 1–2 分鐘'
+- id: a6
+  technique: tech/combine
+  term: 加水煮滾成湯底
+  inputs: [s_xuecai_fried, i_water]
+  outputs: [s_soup_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 鍋中湯水, target: '整鍋大滾、湯面明顯翻滾冒泡', method: 目測}]
+  note: '補寫依據：來源只寫加入 1 杯冷水燒至沸騰，未給時間，依煮滾常識補 3–5 分鐘，火力沿用中火'
+- id: a7
+  technique: tech/combine
+  term: 下毛豆、百頁絲與調味料拌勻，加蓋燜煮
+  inputs: [s_soup_base, s_maodou_blanched, s_baiye_shredded, i_salt, i_sugar, i_pepper]
+  outputs: [s_dish_simmered]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: '加蓋燜煮5分鐘', is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 湯汁與百頁, target: '湯汁略收、百頁軟而吸汁、毛豆咬起來鬆軟', method: 目測與試吃}]
+  note: '補寫依據：來源未寫燜煮火力，依短時間加蓋燜煮常識以中火進行，下料拌勻的時間未另計'
+- id: a8
+  technique: tech/combine
+  term: 淋芝麻香油拌勻後盛盤
+  inputs: [s_dish_simmered, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 香油香氣與湯汁, target: '拌勻後香氣上來、湯汁裹住材料', method: 目測與嗅覺}]
+  note: '補寫依據：來源只寫淋香油拌勻裝盤，關火後以餘溫拌入，時間依常識補 30–60 秒'
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: '趁熱上桌、放涼前吃完', method: null, evidence: null, note: '補寫依據：家常熱菜趁熱食用，避免久放'}
+  sensory_target: {color: '雪菜深綠、百頁米白、毛豆翠綠', taste: '鹹鮮帶豆香、尾韻微甜', texture: '百頁軟滑吸汁、毛豆鬆軟、雪菜還帶點脆'}
+notes:
+  total_min: '140'
+  time_basis: '補寫依據：雪菜浸泡 120 分鐘＋切洗、汆燙與爐上各步驟約 17–25 分鐘，合計約 140 分鐘；浸泡可提前一晚完成，平日動手約 17–25 分鐘'
