@@ -1,0 +1,96 @@
+schema_version: '1.0'
+recipe:
+  id: liang_ban_dou_gan_si.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/liang_ban_dou_gan_si
+  name: {zh_hant: 涼拌豆干絲, zh_hans: 凉拌豆干丝, en: "Cold Tossed Shredded Dried Tofu, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: "豆干絲與芹菜、紅蘿蔔、黑木耳汆燙後泡涼，拌上蒜末、白醋與香油，清爽脆口，辣椒絲另放可自取。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "台灣家庭常見的涼拌小菜，以蒜末、白醋、香油調味", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "台灣食譜網站收錄的家常版本，食材與調味貼近台灣市場", claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: "補寫依據：主料與蔬菜合計 335 公克，依蔬菜每人 100–150 公克推得 3 人份。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "楊桃美食網〈涼拌干絲(5)〉", url: 'https://www.ytower.com.tw/recipe/E01-0236', level: C, type: web, accessed: 2026-11-29, note: "主來源，出自《快樂廚房雜誌第54期》，材料、份量與作法完整，本篇數字全部取自這份。"}
+  - {id: S2, title: "楊桃美食網〈涼拌干絲(4)〉", url: 'https://www.ytower.com.tw/recipe/E01-0157', level: C, type: web, accessed: 2026-11-29, note: "參考來源，同樣採汆燙後瀝乾再拌的順序，用於交叉確認步驟安排。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_tofu, concept: ing/dougan_shreds, label: 豆干絲, role: 主料, qty: {value: 200, unit: g, raw_text: 豆干絲200公克, evidence: S1, status: sourced}}
+- {id: i_celery, concept: ing/celery, label: 芹菜, role: 輔料, qty: {value: 70, unit: g, raw_text: 芹菜70公克, evidence: S1, status: sourced}}
+- {id: i_carrot, concept: ing/carrot, label: 紅蘿蔔, role: 輔料, qty: {value: 40, unit: g, raw_text: 胡蘿蔔40公克, evidence: S1, status: sourced}}
+- {id: i_wood_ear, concept: ing/wood_ear, label: 黑木耳, role: 輔料, qty: {value: 25, unit: g, raw_text: 黑木耳25公克, evidence: S1, status: sourced}}
+- {id: i_chili, concept: ing/chili_fresh, label: 辣椒絲, role: 香料, optional: true, qty: {value: 10, unit: g, raw_text: "辣椒絲10公克", evidence: S1, status: sourced}, note: "來源預設拌入；家常預設不辣，改為另放小碟自取。"}
+- {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 10, unit: g, raw_text: 蒜末10公克, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}}
+- {id: i_chicken_powder, concept: ing/chicken_powder, label: 雞粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 細砂糖, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 細砂糖1/2小匙, evidence: S1, status: sourced}}
+- {id: i_vinegar, concept: ing/white_vinegar, label: 白醋, role: 調料, qty: {value: 1, unit: tsp, raw_text: 白醋1小匙, evidence: S1, status: sourced}}
+- {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}}
+states:
+- {id: s_veg_cut, label: 切好的蔬菜, role: intermediate}
+- {id: s_veg_blanched, label: 汆燙瀝乾的蔬菜, role: intermediate}
+- {id: s_tofu_blanched, label: 汆燙放涼的豆干絲, role: intermediate}
+- {id: s_seasoned, label: 拌好調味的涼拌豆干絲, role: intermediate}
+- {id: s_final, label: 涼拌豆干絲, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "芹菜切段，紅蘿蔔去皮切絲，黑木耳先泡軟再切絲，粗細與長短盡量跟豆干絲相近。"
+  inputs: [i_celery, i_carrot, i_wood_ear]
+  outputs: [s_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 540, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: "蔬菜絲的粗細與長短", target: "與豆干絲相近、下鍋後受熱一致", method: 目測}]
+  note: "補寫依據：切絲與泡木耳約 9–10 分鐘，可同時在另一口爐燒水；乾木耳須先泡軟再切絲。"
+- id: a2
+  technique: tech/blanch
+  term: "湯鍋燒水至大滾，放入芹菜段、紅蘿蔔絲、黑木耳絲汆燙，撈出立刻泡冰水，瀝乾備用。"
+  inputs: [s_veg_cut]
+  outputs: [s_veg_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "分別放入沸水中汆燙", evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: "芹菜與紅蘿蔔的顏色和軟硬", target: "芹菜轉翠綠、紅蘿蔔絲略軟但仍挺", method: 目測}]
+  note: "補寫依據：來源只寫沸水汆燙、未給秒數，依汆燙大火 20–180 秒的常識，三樣分開汆燙各約 20–40 秒，合計 1–2 分鐘。"
+- id: a3
+  technique: tech/blanch
+  term: "同一鍋水再次大滾，放入豆干絲汆燙，撈出攤開待涼。"
+  inputs: [i_tofu]
+  outputs: [s_tofu_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "放入沸水中汆燙一下", evidence: S1}
+    duration: {min_s: 20, max_s: 40, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: "豆干絲的氣味與軟硬", target: "豆腥味消失、摸起來變軟但不爛", method: 試吃}]
+  note: "補寫依據：來源寫汆燙一下、未給秒數，依汆燙常識取 20–40 秒，避免久燙變軟。"
+- id: a4
+  technique: tech/combine
+  term: "取一個大碗，放入燙好的豆干絲、蔬菜、蒜末、鹽、雞粉、細砂糖、白醋與香油，拌勻。"
+  inputs: [s_tofu_blanched, s_veg_blanched, i_garlic, i_salt, i_chicken_powder, i_sugar, i_vinegar, i_sesame_oil]
+  outputs: [s_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: "醬汁的分布", target: "每根豆干絲都沾到醬汁、碗底沒有湯水", method: 目測}]
+  note: "補寫依據：來源寫攪拌均勻即可、未給時間，依家常拌菜約 1–2 分鐘估算。"
+- id: a5
+  technique: tech/combine
+  term: "拌好的菜盛盤，辣椒絲另放小碟，要吃辣的人再自行拌入。"
+  inputs: [s_seasoned, i_chili]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: "辣與不辣的分法", target: "辣椒絲完全另放、不辣的那份看不到辣椒", method: 目測}]
+  note: "補寫依據：來源把辣椒絲直接拌進材料；家中要有一份不辣，改成最後另放的配料。"
+serving:
+  completion: [{observe: "上桌溫度與時限", target: "冰涼或微涼時上桌，拌好後儘快吃完，沒吃完放冷藏", method: 目測, evidence: null, note: "補寫依據：涼拌菜久放容易出水，依家常做法建議現拌現吃；冷藏保存後食用前先看有沒有出水或異味。"}]
+  optional_branch: {at: 盛盤時, action: "想吃辣再拌入辣椒絲 10 公克。"}
+  sensory_target: {color: "豆干絲米白、芹菜翠綠、紅蘿蔔橙紅、木耳烏黑，整體乾爽不滴水", taste: "酸香帶蒜味、鹹淡適中，辣味只留在另加的那份", texture: "豆干絲柔韌有咬勁、蔬菜清脆"}
+notes:
+  total_min: '15'
+  time_basis: "補寫依據：備料切絲約 9–10 分鐘（同時燒水），汆燙蔬菜 1–2 分鐘，汆燙豆干絲約半分鐘，拌勻 1–2 分鐘，分盤約半分鐘，合計約 15 分鐘。"
