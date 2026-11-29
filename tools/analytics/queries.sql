@@ -53,7 +53,7 @@ WITH pub AS (
   SELECT * FROM recipes WHERE is_published
 ),
 used AS (
-  SELECT DISTINCT i.recipe_id, p.cuisine_family, i.concept_id
+  SELECT DISTINCT i.recipe_id, p.cuisine_family, COALESCE(i.concept_canonical, i.concept_id) AS concept_id
   FROM recipe_ingredients i
   JOIN pub p ON p.recipe_id = i.recipe_id
   WHERE i.role IN ('調料', '香料')
@@ -99,12 +99,12 @@ ORDER BY n_recipes DESC, primary_cuisine_zh;
 
 -- Q5 已上架食譜兩兩食材 Jaccard 前 10（排除水；或選食材只取第一個代號）
 WITH base AS (
-  SELECT DISTINCT r.recipe_id, r.name_zh, r.cuisine_family, i.concept_id
+  SELECT DISTINCT r.recipe_id, r.name_zh, r.cuisine_family, COALESCE(i.concept_canonical, i.concept_id) AS concept_id
   FROM recipes r
   JOIN recipe_ingredients i ON i.recipe_id = r.recipe_id
   WHERE r.is_published
-    AND i.concept_id IS NOT NULL
-    AND i.concept_id <> 'ing/water'
+    AND COALESCE(i.concept_canonical, i.concept_id) IS NOT NULL
+    AND COALESCE(i.concept_canonical, i.concept_id) <> 'ing/water'
     AND i.or_index = 0
 ),
 sizes AS (

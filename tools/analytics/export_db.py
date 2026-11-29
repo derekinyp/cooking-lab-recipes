@@ -118,8 +118,9 @@ def dim_rows_from_concepts(concepts, extra_keys=None):
             "broader": c.get("broader"),
             "note": c.get("note"),
             "source": c.get("source") if not isinstance(c.get("source"), (list, dict)) else dumps(c.get("source")),
+            "alias_of": c.get("alias_of"),
             "extra_json": dumps({k: c[k] for k in c if k not in {
-                "id", "zh", "alt", "en", "broader", "note", "source", *extra_keys
+                "id", "zh", "alt", "en", "broader", "note", "source", "alias_of", *extra_keys
             }}),
         }
         for k in extra_keys:
@@ -127,6 +128,22 @@ def dim_rows_from_concepts(concepts, extra_keys=None):
             row[k] = dumps(val) if isinstance(val, (list, dict)) else val
         rows.append(row)
     return rows
+
+
+
+def resolve_alias(cid, by_id: dict):
+    """沿 alias_of 走到主代號；沒有或成環就回傳原值。"""
+    if not cid:
+        return cid
+    seen = set()
+    cur = cid
+    while cur and cur not in seen:
+        seen.add(cur)
+        nxt = (by_id.get(cur) or {}).get("alias_of")
+        if not nxt or nxt == cur:
+            return cur
+        cur = nxt
+    return cid
 
 
 def cuisine_family(cuisine_id: str | None, west: set[str], cuisines_by_id: dict) -> str:
@@ -362,7 +379,7 @@ def create_tables(con, engine):
     stmts = [
         """CREATE TABLE dim_ingredients (
             id VARCHAR PRIMARY KEY, zh VARCHAR, alt VARCHAR, en VARCHAR,
-            broader VARCHAR, note VARCHAR, source VARCHAR, extra_json VARCHAR
+            broader VARCHAR, alias_of VARCHAR, note VARCHAR, source VARCHAR, extra_json VARCHAR
         )""",
         """CREATE TABLE dim_techniques (
             id VARCHAR PRIMARY KEY, zh VARCHAR, alt VARCHAR, en VARCHAR,
@@ -452,7 +469,7 @@ def create_tables(con, engine):
         )""",
         """CREATE TABLE recipe_ingredients (
             recipe_id VARCHAR, component_id VARCHAR, ingredient_row_id VARCHAR,
-            concept_id VARCHAR, is_or_choice BOOLEAN, or_index INTEGER,
+            concept_id VARCHAR, concept_canonical VARCHAR, is_or_choice BOOLEAN, or_index INTEGER,
             label VARCHAR, role VARCHAR, form VARCHAR, product BOOLEAN,
             qty_value DOUBLE, qty_min DOUBLE, qty_max DOUBLE, qty_unit VARCHAR,
             qty_raw_text VARCHAR, qty_qualitative VARCHAR, qty_status VARCHAR,
@@ -507,8 +524,11 @@ def insert_rows(con, engine, table, rows, columns):
 
 def find_synonyms(ingredients: list[dict]) -> list[dict]:
     issues = []
+    # 已標 alias_of 的舊代號是刻意保留的導向，不算「同名異碼」問題
+    live = [c for c in ingredients if not c.get("alias_of")]
+    alias_ids = {c["id"] for c in ingredients if c.get("alias_of")}
     by_zh = defaultdict(list)
-    for c in ingredients:
+    for c in live:
         by_zh[c.get("zh")].append(c)
     for zh, items in by_zh.items():
         if zh and len(items) > 1:
@@ -519,8 +539,8 @@ def find_synonyms(ingredients: list[dict]) -> list[dict]:
                 "broader": [c.get("broader") for c in items],
                 "suggest": "若其實是同一樣東西，應合併或用 broader 標出從屬；若有差異（例如豬大腸／豬小腸），中文名應寫清楚以免分析時被算成同一食材。",
             })
-    id_by_zh = {c["zh"]: c["id"] for c in ingredients if c.get("zh")}
-    for c in ingredients:
+    id_by_zh = {c["zh"]: c["id"] for c in live if c.get("zh")}
+    for c in live:
         for a in c.get("alt") or []:
             if a in id_by_zh and id_by_zh[a] != c["id"]:
                 issues.append({
@@ -532,7 +552,7 @@ def find_synonyms(ingredients: list[dict]) -> list[dict]:
                     "suggest": f"「{a}」同時是 {id_by_zh[a]} 的主名、也是 {c['id']} 的別名。分析或搜尋時會混淆，建議調整別名或補 broader。",
                 })
     alt_owners = defaultdict(list)
-    for c in ingredients:
+    for c in live:
         for a in c.get("alt") or []:
             alt_owners[a].append(c["id"])
     for a, ids in alt_owners.items():
@@ -833,7 +853,7 @@ ORDER BY t.n_recipes DESC, m.primary_cuisine_zh, 5 DESC
          """
 WITH pub AS (SELECT * FROM recipes WHERE is_published),
 used AS (
-  SELECT DISTINCT i.recipe_id, p.cuisine_family, i.concept_id
+  SELECT DISTINCT i.recipe_id, p.cuisine_family, COALESCE(i.concept_canonical, i.concept_id) AS concept_id
   FROM recipe_ingredients i
   JOIN pub p ON p.recipe_id = i.recipe_id
   WHERE i.role IN ('調料', '香料') AND i.concept_id IS NOT NULL AND i.or_index = 0
@@ -881,11 +901,11 @@ ORDER BY 2 DESC, 1
          "Jaccard = 交集 ÷ 聯集。排除水；或選食材只取第一個代號。數值接近 1 表示用料高度重疊。",
          """
 WITH base AS (
-  SELECT DISTINCT r.recipe_id, r.name_zh, r.cuisine_family, i.concept_id
+  SELECT DISTINCT r.recipe_id, r.name_zh, r.cuisine_family, COALESCE(i.concept_canonical, i.concept_id) AS concept_id
   FROM recipes r
   JOIN recipe_ingredients i ON i.recipe_id = r.recipe_id
-  WHERE r.is_published AND i.concept_id IS NOT NULL
-    AND i.concept_id <> 'ing/water' AND i.or_index = 0
+  WHERE r.is_published AND COALESCE(i.concept_canonical, i.concept_id) IS NOT NULL
+    AND COALESCE(i.concept_canonical, i.concept_id) <> 'ing/water' AND i.or_index = 0
 ),
 sizes AS (SELECT recipe_id, COUNT(*) AS n FROM base GROUP BY 1),
 pairs AS (
@@ -946,6 +966,7 @@ def main(argv=None):
 
     site_vocab = load_site_vocab(vocab_dir)
     ings_vocab = (site_vocab["files"].get("ingredients.yaml") or {}).get("concepts") or []
+    ings_by_id = {c["id"]: c for c in ings_vocab if c.get("id")}
     techs_vocab = (site_vocab["files"].get("techniques.yaml") or {}).get("concepts") or []
     cuts_vocab = (site_vocab["files"].get("cuts.yaml") or {}).get("concepts") or []
     tools_vocab = (site_vocab["files"].get("tools.yaml") or {}).get("concepts") or []
@@ -1163,6 +1184,7 @@ def main(argv=None):
                     "component_id": ing.get("_component_id"),
                     "ingredient_row_id": ing.get("id"),
                     "concept_id": cpt,
+                    "concept_canonical": resolve_alias(cpt, ings_by_id),
                     "is_or_choice": is_or,
                     "or_index": idx,
                     "label": ing.get("label"),
@@ -1335,7 +1357,7 @@ def main(argv=None):
     for tid in facets.get("technique_ignore") or []:
         ti_rows.append({"technique_id": tid})
 
-    insert_rows(con, engine, "dim_ingredients", dim_ing, ["id","zh","alt","en","broader","note","source","extra_json"])
+    insert_rows(con, engine, "dim_ingredients", dim_ing, ["id","zh","alt","en","broader","alias_of","note","source","extra_json"])
     insert_rows(con, engine, "dim_techniques", dim_tech, ["id","zh","alt","en","broader","phase","facets","def","source","extra_json"])
     insert_rows(con, engine, "dim_cuts", dim_cut, ["id","zh","alt","en","size_mm","example","source","extra_json"])
     insert_rows(con, engine, "dim_heat", heat_rows, ["id","kind","zh","alt","en","order","readings","note","source"])
@@ -1374,7 +1396,7 @@ def main(argv=None):
         "definition_recipe_id","output_as","make_ahead","shelf_life","call_ref","call_version","scale","servings","note",
     ])
     insert_rows(con, engine, "recipe_ingredients", ingredient_rows, [
-        "recipe_id","component_id","ingredient_row_id","concept_id","is_or_choice","or_index",
+        "recipe_id","component_id","ingredient_row_id","concept_id","concept_canonical","is_or_choice","or_index",
         "label","role","form","product","qty_value","qty_min","qty_max","qty_unit",
         "qty_raw_text","qty_qualitative","qty_status","qty_evidence","qty_note","note",
     ])
