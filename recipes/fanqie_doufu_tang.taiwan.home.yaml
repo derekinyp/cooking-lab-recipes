@@ -1,0 +1,116 @@
+schema_version: '1.0'
+recipe:
+  id: fanqie_doufu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fanqie_doufu_tang
+  name: {zh_hant: 番茄豆腐湯, zh_hans: 番茄豆腐汤, en: "Tomato Tofu Egg Drop Soup, Taiwanese Home Style"}
+  variant: 台式家常版（蛋花）
+  summary: 蔥白爆香，番茄炒到軟，加水煮滾後放嫩豆腐煮 5 分鐘，調味後淋入蛋液，撒蔥花，酸甜清爽的家常湯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: "台灣家庭常見的番茄豆腐蛋花湯，一只湯鍋 10 分鐘煮好", claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: "兩份來源都是台灣食譜網站的家常作法", claim: primary, evidence: S2}
+  servings: {value: 4, status: sourced, note: "兩份來源都標示 4 人份，份量沿用 S1。"}
+  status: cross_checked
+  sources:
+  - {id: S1, title: "Yami's Handmade〈番茄豆腐蛋花湯〉（YUJUNG，2022）", url: 'https://yamishandmade.com/tomato-tofu-egg-drop-soup/', level: C, type: web, accessed: 2026-11-29, note: "主來源：4 人份，牛番茄 2 顆、嫩豆腐 1 盒、雞蛋 1 顆、蔥 1 支、水 800 毫升、鹽 1 小匙、白胡椒粉 1/4 小匙；1.5 大匙油爆香蔥白後取出，炒番茄、加水煮開，加豆腐再煮 5 分鐘，調味後加蛋液。份量與步驟依此頁。"}
+  - {id: S2, title: "愛料理〈家常料理-番茄豆腐蛋花湯〉（艾咪的實驗廚房，2019）", url: 'https://icook.tw/recipes/295818', level: C, type: web, accessed: 2026-11-29, note: "對照來源：蔥白炒到金黃、番茄炒到有點糊狀；蛋液轉小火沿鍋邊倒入、先不攪拌，蛋才會嫩；小撇步番茄一定要炒透。份量不採用。"}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_tomato, concept: ing/tomato, label: 牛番茄, role: 主料, qty: {value: 2, unit: piece, raw_text: "牛番茄 2 顆", evidence: S1, status: sourced}}
+- {id: i_tofu, concept: ing/silken_tofu, label: 嫩豆腐, role: 主料, qty: {value: 1, unit: box, raw_text: "嫩豆腐 1 盒", evidence: S1, status: sourced, note: "來源標示 1 盒約 300 公克。"}}
+- {id: i_egg, concept: ing/egg, label: 雞蛋, role: 輔料, qty: {value: 1, unit: piece, raw_text: "雞蛋 1 顆", evidence: S1, status: sourced}}
+- {id: i_scallion, concept: ing/scallion, label: 蔥, role: 香料, qty: {value: 1, unit: stalk, raw_text: "蔥 1 支", evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1.5, unit: tbsp, raw_text: "1.5 大匙油", evidence: S1, status: sourced}}
+- {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 800, unit: ml, raw_text: "水 800 毫升", evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "鹽 1 小匙", evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "白胡椒粉 1/4 小匙", evidence: S1, status: sourced}}
+states:
+- {id: s_tomato_cut, label: 切好的番茄塊, role: intermediate}
+- {id: s_tofu_cut, label: 切好的豆腐塊, role: intermediate}
+- {id: s_scallion_white, label: 蔥白段, role: intermediate}
+- {id: s_scallion_green, label: 蔥花, role: intermediate}
+- {id: s_fragrant_oil, label: 蔥白爆香後的熱油, role: intermediate}
+- {id: s_tomato, label: 炒軟的番茄, role: intermediate}
+- {id: s_boiling, label: 番茄湯底, role: intermediate}
+- {id: s_tofu_soup, label: 煮好的番茄豆腐湯, role: intermediate}
+- {id: s_seasoned, label: 調過味的湯, role: intermediate}
+- {id: s_final, label: 番茄豆腐湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "番茄去頭尾切塊，嫩豆腐切小塊，蔥白切段、蔥綠切蔥花"
+  inputs: [i_tomato, i_tofu, i_scallion]
+  outputs: [s_tomato_cut, s_tofu_cut, s_scallion_white, s_scallion_green]
+  tool: tool/knife
+  completion: [{observe: 食材, target: "番茄塊、豆腐塊大小相近，蔥白成段、蔥綠成花", method: 目測}]
+  note: "來源 S1 第 1 步：番茄去除頭尾後切塊、嫩豆腐切小塊、蔥白切段、蔥綠切蔥花。"
+- id: a2
+  technique: tech/aromatics
+  term: "鍋中放 1.5 大匙油，爆香蔥白後取出"
+  inputs: [i_oil, s_scallion_white]
+  outputs: [s_fragrant_oil]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 蔥白, target: "聞到蔥香、邊緣微黃就取出", method: 目測與聞香}]
+  note: "來源 S1：1.5 大匙油爆香蔥白後取出；S2 寫蔥白炒到金黃。補寫依據：來源沒寫火力與時間，依常識表以中火 1–2 分鐘爆香。"
+- id: a3
+  technique: tech/stir_fry
+  term: "放入番茄炒香至軟化"
+  inputs: [s_fragrant_oil, s_tomato_cut]
+  outputs: [s_tomato]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 番茄, target: "炒到軟化、出汁，有點糊狀", method: 目測}]
+  note: "來源 S1：放入番茄炒香至軟化；S2 小撇步：番茄一定要炒透，湯才會濃郁。補寫依據：來源沒寫火力與時間，以中大火約 3–5 分鐘炒到軟爛。這一步只下番茄，豆腐留到下面再加。"
+- id: a4
+  technique: tech/boil
+  term: "加入 800 毫升的水煮開"
+  inputs: [s_tomato, i_water]
+  outputs: [s_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: null, max_s: null, raw: "煮開", status: missing}
+  completion: [{observe: 湯, target: "整鍋大滾冒泡", method: 目測}]
+  note: "來源 S1：加入 800 毫升的水煮開。補寫依據：來源沒寫火力，煮開用中大火。"
+- id: a5
+  technique: tech/simmer
+  term: "放入豆腐，再度煮滾後再煮 5 分鐘"
+  inputs: [s_boiling, s_tofu_cut]
+  outputs: [s_tofu_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: "再煮 5 分鐘", is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 豆腐, target: "豆腐浸在湯裡微滾 5 分鐘，不要煮到散", method: 計時}]
+  note: "來源 S1：加入豆腐再度煮滾後，再煮 5 分鐘。補寫依據：來源沒寫火力，以中小火保持微滾。"
+- id: a6
+  technique: tech/season
+  term: "加入鹽和白胡椒粉調味"
+  inputs: [s_tofu_soup, i_salt, i_pepper]
+  outputs: [s_seasoned]
+  tool: tool/stock_pot
+  completion: [{observe: 湯, target: "嘗一口鹹淡適中，帶點酸甜", method: 試吃}]
+  note: "來源 S1：加入鹽、白胡椒粉調味。"
+- id: a7
+  technique: tech/toss_in
+  term: "雞蛋打散，轉小火沿鍋邊倒入後關火，撒上蔥花"
+  inputs: [s_seasoned, i_egg, s_scallion_green]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "轉小火，沿著鍋邊倒入蛋液（S2）；S1 寫加入後關火", evidence: S2}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion: [{observe: 蛋花, target: "蛋液凝固成蛋花，湯面灑上翠綠蔥花", method: 目測}]
+  note: "來源 S1：蛋打散加入後關火，撒蔥花；想要蛋花散一點邊倒邊攪拌，想要蛋花成塊就等蛋液凝固再攪拌。S2：轉小火沿鍋邊倒入、先不攪拌，蛋才會嫩。補寫依據：凝固時間依常識約 30–60 秒。"
+serving:
+  completion: [{observe: 上桌溫度與時限, target: "趁熱喝，蛋花與豆腐才滑嫩", method: null, evidence: null, note: "補寫依據：來源未寫上桌溫度與時限；湯類熱喝，一餐內喝完。"}]
+  sensory_target: {color: "湯色橘紅、蛋花鵝黃、蔥花翠綠", taste: "番茄酸甜清爽、鹹度適中帶白胡椒香", texture: "豆腐滑嫩、蛋花柔軟、番茄軟爛"}
+notes:
+  total_min: '20'
+  time_basis: "來源 S1 標示準備 10 分鐘、烹調 10 分鐘，合計 20 分鐘；平日 30 分鐘內可完成。"
