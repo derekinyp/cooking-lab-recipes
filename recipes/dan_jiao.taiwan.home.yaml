@@ -1,0 +1,90 @@
+schema_version: '1.0'
+recipe:
+  id: dan_jiao.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/dan_jiao
+  name: {zh_hant: 蛋餃, zh_hans: 蛋饺, en: "Egg Dumplings, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 蛋液加玉米粉水過篩後，在平底鍋裡攤成小圓片，包入調過味的豬絞肉，對折壓緊成蛋餃。定型後再下鍋或下火鍋煮到肉餡熟透。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的火鍋料與家常蛋餃做法，用平底鍋小火即可完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: Cookpad 台灣作者分享的家常版本，食材與調味貼近台灣市場, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：來源寫約可做 30 顆蛋餃，以每人約 7 到 8 顆估算為 4 人份。}
+  status: cross_checked
+  sources:
+  - {id: S1, title: Cookpad〈自製黃金蛋餃〉by Yami's Handmade, url: 'https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/10567094', level: C, type: web, accessed: 2026-11-29, note: 主來源，材料、份量與步驟完整，本篇數字全部取自這份。}
+  - {id: S2, title: 愛料理〈家常手工蛋餃〉by Ling Griffith, url: 'https://icook.tw/recipes/456751', level: C, type: web, accessed: 2026-11-29, note: 交叉參考蛋液加粉、小火攤成橢圓再對折的做法。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_egg, concept: ing/egg, label: 蛋, role: 主料, qty: {value: 10, unit: piece, raw_text: 雞蛋 10 顆, evidence: S1, status: sourced}}
+- {id: i_starch, concept: ing/starch, label: 玉米粉, role: 輔料, qty: {value: 4, unit: tsp, raw_text: 玉米粉或太白粉 4 小匙, evidence: S1, status: sourced}, note: 來源寫玉米粉或太白粉皆可。}
+- {id: i_water, concept: ing/water, label: 水, role: 輔料, qty: {value: 2, unit: tbsp, raw_text: 水 2 大匙, evidence: S1, status: sourced}, note: 用來調玉米粉水。}
+- {id: i_pork, concept: ing/pork_minced, label: 豬絞肉, role: 主料, qty: {value: 150, unit: g, raw_text: 豬絞肉 150 克, evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 白胡椒粉 1/2 小匙, evidence: S1, status: sourced}}
+- {id: i_garlic, concept: ing/garlic, label: 蒜泥, role: 香料, qty: {value: 1, unit: tsp, raw_text: 蒜泥 1 小匙, evidence: S1, status: sourced}}
+- {id: i_sesame, concept: ing/sesame_oil, label: 麻油, role: 油脂, qty: {value: 0.5, unit: tsp, raw_text: 麻油或香油 1/2 小匙, evidence: S1, status: sourced}, note: 來源寫麻油或香油皆可。}
+- {id: i_vinegar, concept: ing/black_vinegar, label: 烏醋, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 烏醋 1/2 小匙, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tsp, raw_text: 醬油 2 小匙, evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {status: inferred, note: 補寫依據：來源寫非不沾鍋要先刷一層薄油，未給份量，薄薄擦一層即可。}}
+states:
+- {id: s_filling, label: 調好的肉餡, role: intermediate}
+- {id: s_starch_water, label: 玉米粉水, role: intermediate}
+- {id: s_egg_mix, label: 過篩後的蛋液, role: intermediate}
+- {id: s_portioned, label: 分好的肉餡, role: intermediate}
+- {id: s_shaped, label: 定型的蛋餃, role: intermediate}
+- {id: s_final, label: 煮熟的蛋餃, role: final}
+actions:
+- id: a1
+  technique: tech/mix
+  term: 將白胡椒粉、蒜泥加入豬絞肉中拌勻，反覆揉捏摔打到肉產生黏性，再加入麻油、烏醋、醬油拌勻。
+  inputs: [i_pork, i_pepper, i_garlic, i_sesame, i_vinegar, i_soy]
+  outputs: [s_filling]
+  tool: tool/bowl
+  completion: [{observe: 肉餡, target: 醬料吸收、肉產生黏性, method: 觸感, evidence: S1}]
+- id: a2
+  technique: tech/mix
+  term: 將水加入玉米粉中，均勻混合至無粉粒。
+  inputs: [i_starch, i_water]
+  outputs: [s_starch_water]
+  tool: tool/bowl
+  completion: [{observe: 玉米粉水, target: 無粉粒, method: 目測, evidence: S1}]
+- id: a3
+  technique: tech/mix
+  term: 將蛋打散，加入玉米粉水混和均勻，過篩後備用。
+  inputs: [i_egg, s_starch_water]
+  outputs: [s_egg_mix]
+  tool: tool/bowl
+  completion: [{observe: 蛋液, target: 過篩後均勻細緻, method: 目測, evidence: S1}]
+- id: a4
+  technique: tech/portion
+  term: 將肉餡先分好大約一個 5 克的份量。
+  inputs: [s_filling]
+  outputs: [s_portioned]
+  tool: tool/bowl
+  completion: [{observe: 肉餡, target: 大約一個 5 克, method: 目測, evidence: S1}]
+- id: a5
+  technique: tech/pan_fry
+  term: 不沾鍋熱鍋後轉小火，舀一湯匙蛋液（約 10 毫升），從中心畫圓倒入；肉餡放在中間偏右，蛋皮邊緣開始凝固、中間還沒完全凝固時將一半翻面蓋上，邊緣壓緊，蛋液凝固後盛起放涼。
+  inputs: [s_egg_mix, s_portioned, i_oil]
+  outputs: [s_shaped]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+  completion: [{observe: 蛋餃, target: 邊緣壓緊、蛋液都凝固；此時內餡還沒熟, method: 目測, evidence: S1}]
+- id: a6
+  technique: tech/simmer
+  term: 蛋餃內餡還沒熟，一定要再下鍋煮熟才能吃。
+  inputs: [s_shaped]
+  outputs: [s_final]
+  tool: tool/pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+  completion: [{observe: 肉餡, target: 完全熟透、切開沒有粉紅色, method: 目測, evidence: S1}]
+  note: 補寫依據：來源明確寫包好後內餡還沒熟、要再下鍋或下火鍋煮熟，但未寫火候與時間；依常識表煮 中火至中大火，煮到肉餡熟透即可。
+serving:
+  completion: [{observe: 熟度, target: 肉餡熟透後趁熱吃，或放入火鍋一起煮, method: 目測, evidence: S1}]
+  sensory_target: {color: 蛋皮金黃均勻, taste: 蛋香配麻油與烏醋的肉餡鮮味, texture: 蛋皮Q彈、肉餡有黏性不散}
+notes:
+  total_min: '40'
+  time_basis: 補寫依據：來源寫約可做 30 顆，備料與逐顆煎製加上最後煮熟，家庭操作約 40 分鐘。
