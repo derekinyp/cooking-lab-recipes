@@ -1,0 +1,98 @@
+schema_version: '1.0'
+recipe:
+  id: shou_si_gao_li_cai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shou_si_gao_li_cai
+  name: {zh_hant: 手撕高麗菜, zh_hans: 手撕包菜, en: "Hand-Torn Cabbage, Taiwanese Home Style"}
+  variant: 台式家常版
+  summary: 高麗菜用手撕開，小火先炒香花椒和蒜片，再大火快炒菜梗與葉子，起鍋前沿鍋邊淋醬油和醋，吃來清脆鮮甜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以台灣常見的高麗菜，用家用炒鍋大火快炒，調味用醬油與醋，歸為日常家常小炒, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 在台灣家庭廚房以瓦斯爐與一只炒鍋實作，份量和調味照本地習慣, claim: primary, evidence: S1}
+  servings: {value: 3, status: sourced, raw_text: 2～3 人份, evidence: S1, note: 來源寫 2～3 人份，本篇以 3 人份計。}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 麻辣博士〈手撕高麗菜怎麼做？乾辣椒、花椒爆香比例與炒了不出水的做法〉, url: 'https://blog.212.com.tw/posts/shousi-gaolicai', level: C, type: web, accessed: 2026-11-29, note: 主來源，材料、份量與步驟完整，本篇數字全部取自這份。}
+  - {id: S2, title: CharWok〈手撕包菜（花椒麻辣素炒與臘腸葷炒兩種版本）〉, url: 'https://charwok.com/zh/chinese-cabbage-stir-fry/', level: C, type: web, accessed: 2026-11-29, note: 交叉參考手撕、大火快炒與沿鍋邊淋醬油醋的順序。}
+  extracted_by: [doubao]
+ingredients:
+- {id: i_cabbage, concept: ing/cabbage, label: 高麗菜, role: 主料, qty: {value: 500, unit: g, raw_text: 高麗菜半顆（約 500 公克）, evidence: S1, status: sourced}}
+- {id: i_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, qty: {value: 2, unit: g, raw_text: 花椒 2 公克, evidence: S1, status: sourced}}
+- {id: i_chili, concept: ing/dried_chili, label: 乾辣椒, role: 香料, optional: true, qty: {value: 8, unit: g, raw_text: 乾辣椒 8 公克, evidence: S1, status: sourced}, note: 來源預設與花椒一起下鍋；家常預設不辣，改為可另加。}
+- {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 4, unit: clove, raw_text: 蒜 4 瓣, evidence: S1, status: sourced}}
+- {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: 油 2 大匙, evidence: S1, status: sourced}}
+- {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 10, unit: ml, raw_text: 醬油 10 毫升, evidence: S1, status: sourced}}
+- {id: i_vinegar, concept: ing/vinegar, label: 醋, role: 調料, qty: {value: 10, unit: ml, raw_text: 醋 10 毫升, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 3, unit: g, raw_text: 糖 3 公克, evidence: S1, status: sourced}}
+- {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 2, unit: g, raw_text: 鹽 2 公克, evidence: S1, status: sourced}}
+states:
+- {id: s_cabbage_torn, label: 撕好的高麗菜, role: intermediate}
+- {id: s_pepper_oil, label: 花椒香油, role: intermediate}
+- {id: s_garlic_base, label: 蒜香底油, role: intermediate}
+- {id: s_stems, label: 炒過的菜梗, role: intermediate}
+- {id: s_fried, label: 快炒後的高麗菜, role: intermediate}
+- {id: s_final, label: 手撕高麗菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 高麗菜洗淨、瀝乾，葉子撕成手掌一半大小，菜梗掰成小段，分開放。
+  inputs: [i_cabbage]
+  outputs: [s_cabbage_torn]
+  tool: tool/bowl
+  completion: [{observe: 高麗菜, target: 葉子撕成手掌一半大小，菜梗掰成小段，葉面瀝乾, method: 目測, evidence: S1}]
+- id: a2
+  technique: tech/aromatics
+  term: 鍋燒熱後下油，轉小火，先放花椒，炒到聞得到香味。
+  inputs: [i_oil, i_pepper]
+  outputs: [s_pepper_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 20, max_s: 20, raw: 大約 20 秒, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 花椒, target: 炒到聞得到香味, method: 嗅聞, evidence: S1}]
+- id: a3
+  technique: tech/aromatics
+  term: 接著下蒜片炒香。
+  inputs: [i_garlic, s_pepper_oil]
+  outputs: [s_garlic_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 10, max_s: 10, raw: 炒 10 秒, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 蒜片, target: 聞到蒜香、尚未炒黑, method: 目測與嗅聞, evidence: S1}]
+- id: a4
+  technique: tech/stir_fry
+  term: 轉大火，先下菜梗炒。
+  inputs: [s_cabbage_torn, s_garlic_base]
+  outputs: [s_stems]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 轉大火, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 先下菜梗炒 30 秒, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 菜梗, target: 略為變色、開始柔軟, method: 目測, evidence: S1}]
+- id: a5
+  technique: tech/stir_fry
+  term: 再下葉子，快速翻炒。
+  inputs: [s_stems]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 轉大火, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 快速翻炒 1 分鐘左右, is_guide: false, status: sourced, evidence: S1}
+  completion: [{observe: 高麗菜葉子, target: 葉子邊緣開始變軟、中間還帶著脆度, method: 目測, evidence: S1}]
+- id: a6
+  technique: tech/season
+  term: 沿著鍋邊淋醬油和醋，最後撒糖和鹽，翻兩下，關火起鍋。
+  inputs: [s_fried, i_soy, i_vinegar, i_sugar, i_salt]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 轉大火, evidence: S1}
+  completion: [{observe: 高麗菜與醬汁, target: 調味均勻、鍋底沒有積水, method: 目測, evidence: S1}]
+serving:
+  completion: [{observe: 上桌時機, target: 起鍋後趁熱上桌，葉片還脆的時候吃, method: null, evidence: S1}]
+  sensory_target: {color: 葉片翠綠、邊緣微亮, taste: 鮮甜帶醬油香和一點醋香, texture: 葉子軟中帶脆、菜梗還有咬勁}
+notes:
+  total_min: '15'
+  time_basis: 補寫依據：備料約 8 分鐘，加上花椒約 20 秒、蒜片 10 秒、菜梗 30 秒、葉子 1 分鐘左右與調味，合計約 15 分鐘。
