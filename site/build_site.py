@@ -959,7 +959,8 @@ def seasonings_page():
             groups.append(
                 f'<div class="season-g" id="{E(g["id"])}">'
                 f'<h3 class="h3">{E(g["title"])}</h3>'
-                f'<div class="zd-table-wrap card"><table class="zd-table">'
+                f'<div class="zd-table-wrap card season-table-wrap"><table class="zd-table season-table">'
+                f'<colgroup><col class="col-name"><col class="col-cn"><col class="col-comp"></colgroup>'
                 f'<thead><tr><th>調味料名</th><th>中國說法</th><th>主成分</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table></div></div>'
             )

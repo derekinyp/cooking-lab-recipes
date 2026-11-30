@@ -219,7 +219,13 @@ a{color:var(--color-text-link)}
 .lib-bar{height:var(--space-3);background:var(--color-signal-watch-bg);border-radius:var(--radius-md);overflow:hidden;margin:var(--space-3) 0}
 .lib-bar span{display:block;height:100%;background:var(--color-brand-default)}
 
-/* 調味料介紹：同一大類裡的分組 */
+/* 調味料介紹：同一大類裡的分組；所有表欄寬固定，上下對齊 */
 .season-g{margin:var(--space-5) 0 0}
 .season-g:first-of-type{margin-top:var(--space-4)}
 .season-g .h3{margin-bottom:var(--space-3)}
+.season-table-wrap{overflow-x:hidden;max-width:100%}
+.season-table{table-layout:fixed;width:100%}
+.season-table .col-name{width:25%}
+.season-table .col-cn{width:25%}
+.season-table .col-comp{width:50%}
+.season-table th,.season-table td{white-space:normal;overflow-wrap:break-word;word-break:break-word}
