@@ -607,21 +607,59 @@ def spice_html(m):
             f'{f"<p>{E(text)}</p>" if text else ""}{cols}</div></section>')
 
 # ------------------------------------------------------------------ 頁面
-def head(title, depth=''):
+SITE_BASE = 'https://derekinyp.github.io/cooking-lab-recipes'
+SLOGAN = '成就一桌好菜，溫暖全家的胃'
+OG_IMAGE_DEFAULT = f'{SITE_BASE}/assets/icons/og-image.png'
+CANVAS_RGB = (0xF6, 0xF1, 0xE7)
+
+def abs_url(page=''):
+    page = (page or '').lstrip('/')
+    if page in ('', 'index.html'):
+        return SITE_BASE + '/'
+    return f'{SITE_BASE}/{page}'
+
+def head(title, depth='', *, description=None, page='', image=None, image_alt=None):
     a = f'{depth}assets/{ASSET_VER}'
+    icons = f'{depth}assets/icons'
+    desc = description or SLOGAN
+    canon = abs_url(page)
+    img = image or OG_IMAGE_DEFAULT
+    if not img.startswith('http'):
+        img = f'{SITE_BASE}/{img.lstrip("/")}'
+    alt = image_alt or title
+    img_type = 'jpeg' if img.endswith(('.jpg', '.jpeg')) else 'png'
     return f'''<!doctype html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>{E(title)}</title>
-<link rel="icon" href="{a}/icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{a}/icons/apple-touch-icon.png">
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{E(canon)}">
+<link rel="icon" href="{icons}/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{icons}/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{icons}/apple-touch-icon.png" sizes="180x180">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="振達廚房">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{E(canon)}">
+<meta property="og:image" content="{E(img)}">
+<meta property="og:image:type" content="image/{img_type}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{E(img)}">
 <link rel="stylesheet" href="{a}/fonts/fonts.css">
 <link rel="stylesheet" href="{a}/tokens.css">
 <link rel="stylesheet" href="{a}/components.css">
 <link rel="stylesheet" href="{depth}assets/site.css">
 </head>
 <body class="zd">'''
+
 
 # 品牌圖示：炒鍋、蒸籠包子、茶杯線稿（currentColor，顏色由 CSS 指定）
 BRAND_MARK = (
@@ -749,6 +787,35 @@ def dish_photo(slug):
         thumb = f'{slug}.webp'
     return {'full': f'{slug}.webp', 'thumb': thumb}
 
+def share_description(m):
+    """食譜分享說明：優先用卡片一句話或導言，沒有就用全站標語。"""
+    ov = m['ov']
+    t = (pub_ok(ov.get('card'), m['rid'] + ' card')
+         or pub_ok(ov.get('intro'), m['rid'] + ' intro')
+         or pub_ok(m['clean'](m['r'].get('summary') or ''), m['rid'] + ' summary')
+         or SLOGAN)
+    return re.sub(r'\s+', ' ', str(t)).strip() or SLOGAN
+
+def write_dish_og(slug, dest_dir):
+    """把菜色照片做成 1200×630 JPEG，主體置中，方便 LINE 小卡方形裁切。"""
+    src = SITE / 'static' / 'photos' / f'{slug}.webp'
+    if not src.exists():
+        return
+    from PIL import Image
+    im = Image.open(src).convert('RGB')
+    W, H = 1200, 630
+    canvas = Image.new('RGB', (W, H), CANVAS_RGB)
+    box = 630
+    scale = max(box / im.width, box / im.height)
+    nw, nh = int(round(im.width * scale)), int(round(im.height * scale))
+    im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+    left = max(0, (nw - box) // 2)
+    top = max(0, (nh - box) // 2)
+    im = im.crop((left, top, left + box, top + box))
+    canvas.paste(im, ((W - box) // 2, 0))
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    canvas.save(dest_dir / f'{slug}.og.jpg', 'JPEG', quality=82, optimize=True)
+
 def recipe_page(m):
     ov = m['ov']; r = m['r']
     step_lane, maxc, over = lanes(m)
@@ -806,7 +873,9 @@ def recipe_page(m):
 <script>window.ZD_CONV={json.dumps([[it.get('g_per_tbsp'), it.get('g_per_piece'), it.get('piece')] for it in CONV['items']], ensure_ascii=False)};window.ZD_KEY={json.dumps(m['slug'])};</script>
 <script src="../assets/site.js"></script>
 </body></html>'''
-    return head(f'{m["name"]}｜振達廚房', '../') + body
+    desc = share_description(m)
+    og = f'assets/photos/{m["slug"]}.og.jpg' if photo else None
+    return head(f'{m["name"]}｜振達廚房', '../', description=desc, page=f'recipes/{m["slug"]}.html', image=og, image_alt=m['name']) + body
 
 # ------------------------------------------------------------------ 首頁找菜：分類與搜尋資料
 FACETS = yaml.safe_load((SITE / 'facets.yaml').read_text(encoding='utf-8'))
@@ -974,7 +1043,7 @@ def index_page(models, plan):
 <script src="assets/find.js"></script>
 <script src="assets/site.js"></script>
 </body></html>'''
-    return head('振達廚房・食譜', '') + body
+    return head("振達廚房｜ChenTa's Kitchen", '', page='index.html') + body
 
 def conversions_page():
     rows = []
@@ -1003,7 +1072,7 @@ def conversions_page():
 </main>
 {FOOT}
 </body></html>'''
-    return head('湯匙與目測換算表｜振達廚房', '') + body
+    return head('湯匙與目測換算表｜振達廚房', '', page='conversions.html') + body
 
 
 def seasonings_page():
@@ -1047,7 +1116,7 @@ def seasonings_page():
         f'{FOOT}'
         '</body></html>'
     )
-    return head('常用與各國調味料｜振達廚房', '') + body
+    return head('常用與各國調味料｜振達廚房', '', page='seasonings.html') + body
 
 
 # ------------------------------------------------------------------ 最新食譜
@@ -1083,7 +1152,7 @@ def new_page(weeklies, by_slug):
 </main>
 {FOOT}
 </body></html>'''
-    return head('最新食譜｜振達廚房', '') + body
+    return head('最新食譜｜振達廚房', '', page='new.html') + body
 
 def redirect_page(target, title):
     return f'''<!doctype html>
@@ -1195,6 +1264,13 @@ def main():
     photos = SITE / 'static' / 'photos'
     if photos.exists():
         shutil.copytree(photos, OUT / 'assets' / 'photos')
+        for webp in photos.glob('*.webp'):
+            if webp.name.endswith('.thumb.webp'):
+                continue
+            write_dish_og(webp.name[:-5], OUT / 'assets' / 'photos')
+    icons = SITE / 'static' / 'icons'
+    if icons.exists():
+        shutil.copytree(icons, OUT / 'assets' / 'icons', ignore=shutil.ignore_patterns('.*', '.font-cache'))
     for name, page in pages.items(): (OUT / name).write_text(page, encoding='utf-8')
     (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
     (OUT / '.nojekyll').write_text('', encoding='utf-8')
