@@ -64,7 +64,7 @@ for wk in sorted(DOCS.glob('weekly-*.html')):
 if 'href="new.html"' not in (DOCS / 'index.html').read_text(encoding='utf-8'): fails.append('首頁導覽沒有連到最新食譜頁')
 
 # 卡片：「約 N 分鐘・N 人份・辣度」；平日可做只給 30 分鐘內
-cards = re.findall(r'<li class="dish-card card".*?</li>', idx, re.S)
+cards = re.findall(r'<li class="dish-card card[^"]*".*?</li>', idx, re.S)
 n_expected = sum(1 for l in (ROOT / 'site' / 'order.yaml').read_text(encoding='utf-8').splitlines() if l.startswith('- '))
 if len(cards) != n_expected: fails.append(f'卡片 {len(cards)} 張，site/order.yaml 有 {n_expected} 道')
 for c in cards:

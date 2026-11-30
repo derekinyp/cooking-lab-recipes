@@ -229,3 +229,12 @@ a{color:var(--color-text-link)}
 .season-table .col-cn{width:25%}
 .season-table .col-comp{width:50%}
 .season-table th,.season-table td{white-space:normal;overflow-wrap:break-word;word-break:break-word}
+
+/* 菜餚照片：列表縮圖維持 4:3。食譜頁大圖手機維持 4:3；電腦限高約 420px，object-fit: cover 裁成寬比例、焦點置中 */
+.dish-photo{margin:0 0 var(--space-5);border-radius:var(--radius-md);overflow:hidden;background:var(--color-surface-sunken)}
+.dish-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
+@media (min-width:761px){
+  .dish-photo img{height:420px;aspect-ratio:auto;object-fit:cover;object-position:center}
+}
+.dish-card.has-photo a{padding-top:0}
+.dc-photo{display:block;width:calc(100% + 2 * var(--space-5));max-width:none;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0 calc(-1 * var(--space-5)) var(--space-4);border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) var(--radius-sm) var(--radius-sm);background:var(--color-surface-sunken)}

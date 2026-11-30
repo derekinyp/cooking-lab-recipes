@@ -701,6 +701,17 @@ def servings_text(m):
     if sv.get('value'): return f'{fmt_num(sv["value"], "piece")} 人份'
     return ''
 
+
+def dish_photo(slug):
+    """若 site/static/photos/{slug}.webp 存在就回傳檔名，否則 None。"""
+    full = SITE / 'static' / 'photos' / f'{slug}.webp'
+    if not full.exists():
+        return None
+    thumb = f'{slug}.thumb.webp'
+    if not (SITE / 'static' / 'photos' / thumb).exists():
+        thumb = f'{slug}.webp'
+    return {'full': f'{slug}.webp', 'thumb': thumb}
+
 def recipe_page(m):
     ov = m['ov']; r = m['r']
     step_lane, maxc, over = lanes(m)
@@ -713,9 +724,18 @@ def recipe_page(m):
     spm = (ov.get('spice') or {}).get('mode', 'none')
     meta = [(k, v) for k, v in (('份量', servings_text(m)), ('總時間', '約 ' + fmt_min(tmin) if tmin else ''), ('辣度', SPICE_LABEL[spm])) if v]
     nsteps = len(m['order'])
+    photo = dish_photo(m['slug'])
+    photo_html = ''
+    if photo:
+        photo_html = (
+            f'<figure class="dish-photo">'
+            f'<img src="../assets/photos/{photo["full"]}" width="1152" height="864" '
+            f'alt="{E(m["name"])}" decoding="async" fetchpriority="high">'
+            f'</figure>'
+        )
     body = f'''{topbar('../')}
 <main class="wrap">
-<header class="hero card">
+{photo_html}<header class="hero card">
   <p class="zd-kicker">{E(cuis)}</p>
   <h1 class="dish-name">{E(m['name'])}</h1>
   <p class="tagline">{tag_badge(m['tag'])}{f'<span class="variant">{E(variant)}</span>' if variant else ''}</p>
@@ -870,8 +890,15 @@ def index_page(models, plan):
         recs.append(search_record(m, al))
         cuis = '・'.join(fc['line'] + [c for c in fc['cuis'] if c != '其他'])
         data = ' '.join(f'data-{k}="{E("|".join(fc[k]))}"' for k, _ in FACET_GROUPS)
-        cards.append(f'''<li class="dish-card card" data-slug="{m['slug']}" {data}><a href="recipes/{m['slug']}.html">
-<p class="zd-kicker">{E(cuis)}</p><h2 class="h2 dc-name">{E(m['name'])}</h2>
+        photo = dish_photo(m['slug'])
+        thumb = ''
+        if photo:
+            thumb = (
+                f'<img class="dc-photo" src="assets/photos/{photo["thumb"]}" width="640" height="480" '
+                f'alt="{E(m["name"])}" decoding="async" loading="lazy">'
+            )
+        cards.append(f'''<li class="dish-card card{' has-photo' if photo else ''}" data-slug="{m['slug']}" {data}><a href="recipes/{m['slug']}.html">
+{thumb}<p class="zd-kicker">{E(cuis)}</p><h2 class="h2 dc-name">{E(m['name'])}</h2>
 <p class="dc-tag">{tag_badge(m['tag'])}</p>
 <p class="dc-intro">{E(pub_ok(ov.get('card'), m['rid'] + ' card') or pub_ok(m['clean'](m['r'].get('summary') or ''), m['rid'] + ' summary') or '')}</p>
 <p class="zd-small dc-meta">{E(card_meta(m))}</p>
@@ -1128,6 +1155,9 @@ def main():
     shutil.copy(SITE / 'static/pinyin.json', OUT / 'assets/pinyin.json')
     shutil.copy(SITE / 'static/find.js', OUT / 'assets/find.js')
     shutil.copy(SITE / 'vendor/fuse.min.js', OUT / 'assets/fuse.min.js')
+    photos = SITE / 'static' / 'photos'
+    if photos.exists():
+        shutil.copytree(photos, OUT / 'assets' / 'photos')
     for name, page in pages.items(): (OUT / name).write_text(page, encoding='utf-8')
     (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
     (OUT / '.nojekyll').write_text('', encoding='utf-8')
