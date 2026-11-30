@@ -623,11 +623,60 @@ def head(title, depth=''):
 </head>
 <body class="zd">'''
 
-def topbar(depth='', back=True):
+# 品牌圖示：炒鍋、蒸籠包子、茶杯線稿（currentColor，顏色由 CSS 指定）
+BRAND_MARK = (
+    '<svg class="brand-mark" viewBox="0 0 120 88" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+    '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<g transform="rotate(-20 62 30)">'
+    '<ellipse cx="62" cy="28" rx="26" ry="6.5"/>'
+    '<path d="M36 28c2 20 50 20 52 0"/>'
+    '<path d="M38 26L12 8"/>'
+    '<path d="M12 8l-4 6"/>'
+    '<path d="M88 28h8"/>'
+    '<path d="M74 16l6-9" stroke-width="1.6"/>'
+    '<path d="M82 18l7-8" stroke-width="1.6"/>'
+    '</g>'
+    '<path d="M32 48q10-8 20 0"/>'
+    '<circle cx="42" cy="42.5" r="2.2"/>'
+    '<path d="M24 48h36"/>'
+    '<rect x="24" y="48" width="36" height="12" rx="1.2"/>'
+    '<path d="M30 56q4-6 8 0M40 56q4-6.5 8 0M50 56q4-6 8 0"/>'
+    '<rect x="21" y="60" width="42" height="14" rx="1.2"/>'
+    '<path d="M27 65h30M27 70h30" stroke-width="1.5"/>'
+    '<path d="M86 50c-2-4 3-6 1-10" stroke-width="1.5"/>'
+    '<path d="M94 50c-2-4 3-6 1-9" stroke-width="1.5"/>'
+    '<path d="M78 58h28l-4 14q-10 3-20 0z"/>'
+    '<path d="M106 61q8 4 0 10"/>'
+    '<ellipse cx="92" cy="74" rx="18" ry="3.2"/>'
+    '</g></svg>'
+)
+def topbar(depth='', back=True, home=False):
     nav = f'<a class="top-back" href="{depth}index.html">← 全部菜色</a>' if back else ''
     wk = f'<a class="top-conv" href="{depth}{WEEKLY_HREF}">最新食譜</a>' if WEEKLY_HREF else ''
     sea = f'<a class="top-conv" href="{depth}seasonings.html">調味料</a>'
-    return f'<header class="top"><div class="top-in"><a class="brand" href="{depth}index.html">振達廚房</a>{nav}{wk}{sea}<a class="top-conv" href="{depth}conversions.html">量匙換算</a></div></header>'
+    conv = f'<a class="top-conv" href="{depth}conversions.html">量匙換算</a>'
+    links = f'{nav}{wk}{sea}{conv}'
+    lockup = (
+        f'<a class="brand-lockup" href="{depth}index.html">'
+        f'{BRAND_MARK}'
+        '<span class="brand-text">'
+        '<span class="brand-name">振達廚房</span>'
+        '<span class="brand-en">CHENTA KITCHEN</span>'
+        '</span>'
+    )
+    if home:
+        lockup += '<span class="brand-seal" aria-hidden="true">振達</span></a>'
+        return (
+            f'<header class="top top--home">'
+            f'<div class="brand-banner-wrap">'
+            f'<div class="brand-banner">{lockup}'
+            '<p class="brand-slogan"><span>成就一桌好菜，溫暖全家的胃</span></p>'
+            '</div></div>'
+            f'<nav class="top-in top-nav" aria-label="頁首連結">{links}</nav>'
+            '</header>'
+        )
+    lockup += '</a>'
+    return f'<header class="top top--compact"><div class="top-in">{lockup}{links}</div></header>'
 
 WEEKLY_HREF = ''  # 最新一週「每週新增」頁（main() 設定）
 FOOT = '<footer class="zd-footer">振達廚房・食譜｜食譜整理自公開來源，各頁底部附參考連結</footer>'
@@ -921,7 +970,7 @@ def index_page(models, plan):
 <p class="result-n" aria-live="polite">共 {len(models)} 道</p>
 </section>
 <script type="application/json" id="dish-index">{data}</script>'''
-    body = f'''{topbar('', back=False)}
+    body = f'''{topbar('', back=False, home=True)}
 <main class="wrap">
 <header class="hero card home-hero">
   <p class="zd-kicker">{len(models)} 道家常菜</p>
@@ -1056,7 +1105,7 @@ def redirect_page(target, title):
 
 # ------------------------------------------------------------------ 檢查：白話、不補數字
 VISIBLE_SKIP = re.compile(r'<(script|style)[^>]*>.*?</\1>|<ol class="(?:card )?src-list">.*?</ol>|<title[^>]*>.*?</title>', re.S)
-ALLOWED_LATIN = {'AA'}
+ALLOWED_LATIN = {'AA', 'CHENTA', 'KITCHEN'}  # 品牌英文名 ChenTa，橫幅寫 CHENTA KITCHEN
 BANNED = ['yaml', 'status', 'sourced', 'inferred', 'missing', 'cross_checked', 'tech/', 'tool/', 'ing/', 'schema', '詞表', '規格', 'Kimi', 'Codex', 'notes', 'research/']
 CN_CELL = re.compile(r'<td class="cn-eq">.*?</td>', re.S)
 def visible_text(page, strip_cn=False):
