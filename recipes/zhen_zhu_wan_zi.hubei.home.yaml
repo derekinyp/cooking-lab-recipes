@@ -1,0 +1,157 @@
+schema_version: '1.0'
+recipe:
+  id: zhen_zhu_wan_zi.hubei.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhen_zhu_wan_zi
+  name: {zh_hant: 珍珠丸子, zh_hans: 珍珠丸子, en: "Pearl Balls, Hubei Home Style"}
+  variant: 鄂式家常版
+  summary: 絞肉拌入山藥丁，外層裹上泡過的長糯米，用電鍋蒸到米粒透亮，丸子軟嫩帶肉汁。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 用電鍋蒸、以台灣家庭常備調味料完成的日常做法, claim: primary, evidence: S2}
+  - {id: region/taiwan, basis: 在台灣家庭廚房以電鍋實作的版本, claim: primary, evidence: S2}
+  servings: {value: 2, status: inferred, note: "補寫依據：主料瘦豬絞肉 225 公克，依肉類主菜每人 100–120 公克生重推估為 2 人份，共 8 顆。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 毛毛媽廚房〈珍珠丸子〉
+    url: 'https://maomaomom.ca/zh/%E3%80%90%E7%8F%8D%E7%8F%A0%E4%B8%B8%E5%AD%90%E3%80%91/'
+    level: C
+    type: web
+    accessed: 2026-11-30
+    note: 主來源；材料逐項列出克數與小匙數，寫明糯米泡 8–9 小時、蒸鍋蒸 15 分鐘，成品為 8 顆 2 公分丸子。
+  - id: S2
+    title: 李錦記台灣〈鮮蝦珍珠丸子〉
+    url: 'https://tw.lkk.com/zh-hk/recipes/shrimp-meatball'
+    level: B
+    type: web
+    accessed: 2026-11-30
+    note: 對照來源；同為電鍋蒸、外鍋一杯水的台灣家庭做法，份量與材料不採用。
+  - id: S3
+    title: Cookidoo 台灣〈珍珠丸子〉
+    url: 'https://cookidoo.international/recipes/recipe/ru/r88780'
+    level: B
+    type: web
+    accessed: 2026-11-30
+    note: 對照來源；以調理機操作，材料含荸薺與香菇，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_minced
+  label: 瘦豬絞肉
+  role: 主料
+  qty: {value: 225, unit: g, raw_text: "瘦豬肉餡半磅225克", evidence: S1, status: sourced}
+- id: i_yam
+  concept: ing/chinese_yam
+  label: 山藥
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: "山藥一小節40克，去皮切小丁", evidence: S1, status: sourced}
+- id: i_glutinous_rice
+  concept: ing/glutinous_rice
+  label: 長糯米
+  role: 主料
+  qty: {value: 0.5, unit: cup, raw_text: "糯米1/2杯", evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: "蔥花1大匙", evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "薑末1/2茶匙", evidence: S1, status: sourced}
+- id: i_shaoxing
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "紹酒1茶匙", evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 0.13, unit: tsp, raw_text: "白胡椒粉1/8茶匙", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.33, unit: tsp, raw_text: "鹽1/3茶匙", evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 2, unit: tsp, raw_text: "香油2茶匙", evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 2, unit: tsp, raw_text: "生粉2茶匙", evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.17, unit: tsp, raw_text: "糖1/6茶匙", evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.17, unit: tsp, raw_text: "雞精1/6茶匙", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: "水2大匙", evidence: S1, status: sourced}
+states:
+- {id: s_rice, label: 泡好的長糯米, role: intermediate}
+- {id: s_filling, label: 拌好的肉餡, role: intermediate}
+- {id: s_balls, label: 裹好糯米的丸子, role: intermediate}
+- {id: s_final, label: 珍珠丸子, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 長糯米洗淨，加水蓋過米粒泡到用手指一捻就碎，再瀝乾。
+  inputs: [i_glutinous_rice]
+  outputs: [s_rice]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 32400, raw: '大约泡8-9小时', is_guide: false, evidence: S1, status: sourced}
+  completion: [{observe: 糯米, target: 米粒吸水後用手指一捻就碎、瀝乾後不滴水, method: 手感}]
+  note: 補寫依據：來源寫大約泡 8–9 小時；家中無料理秤，以手指一捻就碎為準，可早上泡、晚上做，或前一晚先泡。
+- id: a2
+  technique: tech/combine
+  term: 絞肉、山藥丁與所有調味料放同一碗，同一方向攪拌到出黏性。
+  inputs: [i_pork, i_yam, i_scallion, i_ginger, i_shaoxing, i_white_pepper, i_salt, i_sesame_oil, i_starch, i_sugar, i_chicken_powder, i_water]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 肉餡, target: 攪到黏稠、整團抓起不會散, method: 手感}]
+  note: 補寫依據：來源只寫拌勻、攪拌上勁未給時間，依一般家庭做法同一方向攪 1–2 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 用沾水的小匙挖約 2 大匙肉餡，在手掌與匙間整成 2 公分圓球，放入糯米中滾到表面均勻沾滿。
+  inputs: [s_filling, s_rice]
+  outputs: [s_balls]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion: [{observe: 丸子, target: 每顆約 2 公分、表面糯米黏牢不鬆散, method: 目測}]
+  note: 補寫依據：來源未給捏丸時間，8 顆逐一沾米約 8–10 分鐘；手與小匙沾水可防沾黏。
+- id: a4
+  technique: tech/combine
+  term: 丸子排在鋪了烘焙紙的盤上，放入電鍋蒸架，外鍋一杯水，按下開關蒸到跳起。
+  inputs: [s_balls]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 普通蒸鍋蒸 15 分鐘, is_guide: false, status: sourced}
+  completion: [{observe: 丸子, target: 表面糯米呈半透明、筷子戳得穿、流出的肉汁清澈, method: 目測與筷子測試}]
+  note: 補寫依據：來源寫普通蒸鍋蒸 15 分鐘，家中改用電鍋，外鍋一杯水約 15 分鐘跳起；來源未寫火力，蒸氣充足即視為大火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，放涼前吃完, method: null, evidence: null, note: "補寫依據：糯米放涼後會變硬，宜趁熱上桌。"}
+  sensory_target: {color: 米粒白透、丸子淡粉褐, taste: 肉鮮帶蔥薑香、鹹淡適中, texture: 糯米軟糯、肉丸彈嫩}
+notes:
+  total_min: '545'
+  time_basis: "補寫依據：糯米浸泡 8–9 小時＋拌餡 1–2 分鐘、捏丸沾米 8–10 分鐘、電鍋蒸 15 分鐘，合計約 9 小時；浸泡可提前，動手約 25 分鐘。"
