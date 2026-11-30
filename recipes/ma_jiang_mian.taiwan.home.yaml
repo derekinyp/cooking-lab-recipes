@@ -15,10 +15,6 @@ recipe:
     basis: 以白芝麻醬與花生醬調醬、拌陽春麵的台灣家庭日常麵食
     claim: primary
     evidence: S1
-  - id: cuisine/taiwanese
-    basis: 台式麵店常見的麻醬麵，醬汁以芝麻醬、醬油、蒜末與香油組成
-    claim: primary
-    evidence: S1
   - id: region/taiwan
     basis: 台灣家庭與巷口麵店都常見的古早味麵食
     claim: primary

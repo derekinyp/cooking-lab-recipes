@@ -12,7 +12,6 @@ recipe:
   summary: "高湯煮軟豆腐、豬血與筍絲，勾薄芡後淋蛋花，關火才下烏醋與白胡椒粉的台式家常酸辣湯。"
   cuisine:
   - {id: cuisine/taiwanese.home, basis: "台灣小吃店與家庭常見的湯品做法，材料好買、一鍋到底", claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese, basis: "辣味來自白胡椒粉而非辣椒，酸味來自烏醋，是台式調味邏輯", claim: secondary, evidence: S1}
   - {id: region/taiwan, basis: "台灣小吃店常與水餃、鍋貼一起上桌", claim: primary, evidence: S1}
   flavor_template: {ref: flavor/suanla, basis: "菜名為酸辣湯，味型範本 flavor/suanla 的例菜含酸辣湯；調味以烏醋與白胡椒為主", evidence: S1}
   servings: {value: 4, status: sourced, note: "來源標示 4 人份；高湯 1000 毫升，每份約 250 毫升"}

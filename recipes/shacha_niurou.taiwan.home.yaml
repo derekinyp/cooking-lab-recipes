@@ -9,7 +9,6 @@ recipe:
   summary: 沙茶醬先醃牛肉，再和洋蔥、蔥段、蒜末大火快炒，醬香濃郁、肉片滑嫩。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 以沙茶醬、洋蔥與快炒組成的台灣家庭常備菜, claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese, basis: 沙茶醬是台灣家常熱炒常見的調味, claim: secondary, evidence: S1}
   - {id: region/taiwan, basis: 這道菜見於台灣家常食譜, claim: primary, evidence: S1}
   servings: {value: 3, status: inferred, note: "補寫依據：牛肉片 300 公克，依肉類主菜每人 100–120 公克估算，約 3 人份。"}
   status: cross_checked

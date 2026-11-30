@@ -9,7 +9,6 @@ recipe:
   summary: 長糯米泡軟蒸透後，拌上紅蔥頭、香菇、蝦米與五花肉炒出的鹹香醬汁，米粒油亮、軟糯帶勁。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台灣家庭以糯米拌炒乾貨與五花肉的家常米食，滿月與廟會也常見, claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese, basis: 台式油飯的基本配料是紅蔥頭、香菇、蝦米與五花肉，最後淋甜辣醬, claim: secondary, evidence: S1}
   - {id: region/taiwan, basis: 食譜以台灣小吃油飯為題，做法為台灣家庭版本, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：來源未寫份數，250 公克長糯米約合 1.5 米杯、煮熟約 2 大碗，搭配 50 公克五花肉，估 2 人份。}
   status: cross_checked

@@ -15,10 +15,6 @@ recipe:
     basis: 台式家庭常做的紅燒路線，醬油與豆瓣醬並用，湯頭帶番茄的微酸
     claim: primary
     evidence: S1
-  - id: cuisine/taiwanese
-    basis: 紅燒牛肉麵是台灣代表麵食，分紅燒、清燉、番茄三種路線
-    claim: primary
-    evidence: S1
   - id: region/taiwan
     basis: 做法與配料組合見於台灣家庭與麵店，配酸菜與青江菜
     claim: primary

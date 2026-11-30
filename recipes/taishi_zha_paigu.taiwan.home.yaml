@@ -9,7 +9,6 @@ recipe:
   summary: '豬肉排拍鬆後以蒜泥、醬油、五香粉醃漬，拌上地瓜粉粉漿，中火炸到表皮金黃酥脆。'
   cuisine:
   - {id: cuisine/taiwanese.home, basis: '台灣家庭與便當店常見的粉漿炸排骨，用炒鍋半煎炸就能完成', claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese, basis: '台式炸排骨的醃料與炸法組合', claim: secondary, evidence: S2}
   - {id: region/taiwan, basis: '台灣小吃與便當菜的經典主菜', claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: '補寫依據：主來源為豬肉排 2 片，以每人 1 片計，取 2 人份。'}
   status: cross_checked

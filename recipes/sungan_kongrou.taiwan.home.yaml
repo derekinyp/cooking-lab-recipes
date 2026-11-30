@@ -15,10 +15,6 @@ recipe:
     basis: 以醬油、冰糖、米酒滷三層肉，是台灣家庭常見的滷肉作法
     claim: primary
     evidence: S1
-  - id: cuisine/taiwanese
-    basis: 筍乾與三層肉同鍋滷製，屬台式年節與家常菜色
-    claim: secondary
-    evidence: S1
   - id: region/taiwan
     basis: 食譜出自台灣主婦聯盟生活消費合作社的年菜食譜專題
     claim: primary

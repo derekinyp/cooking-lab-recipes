@@ -9,7 +9,6 @@ recipe:
   summary: 半燙麵揉成軟麵糰桿薄，抹豬油、撒椒鹽與蔥花後盤成螺旋，中小火煎到兩面金黃，外層酥脆、內層柔軟分層。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台灣家庭常做的麵食點心，半燙麵加上豬油分層，份量與做法都走家常路線, claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese, basis: 夜市與早餐店常見的台灣小吃，做好餅胚冷凍、要吃再煎是常見吃法, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 台灣料理網站收錄、以台灣常見材料與鍋具示範的版本, claim: primary, evidence: S1}
   servings: {value: 4, status: inferred, note: "補寫依據：來源未寫份數；主料麵粉共 600 公克，依每人約 150 公克主料折算約 4 人份，共 8 片、每人 2 片。"}
   status: cross_checked

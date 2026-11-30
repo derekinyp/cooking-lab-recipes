@@ -9,7 +9,6 @@ recipe:
   summary: '羊肉先以孜然粉醃入味，再下鍋大火快炒，拌入洋蔥、青椒與孜然粒，起鍋前分出一份不辣的，再加紅辣椒與香菜拌香。'
   cuisine:
   - {id: cuisine/taiwanese.home, basis: '以台灣家庭兩口瓦斯爐、一只炒鍋就能完成的家常快炒，調味改用醬油、紹興酒與香菜。', claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese, basis: '孜然羊肉源自西北，在台灣家庭常做成配白飯的家常炒菜。', claim: secondary, evidence: S1}
   - {id: region/taiwan, basis: '以台灣常見的炒鍋、洋蔥、青椒與香菜實作，份量與調味貼近本地家常口味。', claim: primary, evidence: S1}
   servings: {value: 3, status: inferred, note: '補寫依據：主料羊肉 300 公克，依肉類主菜每人 100–120 公克生重推算約 2.5–3 人份，取 3 人份。'}
   status: cross_checked

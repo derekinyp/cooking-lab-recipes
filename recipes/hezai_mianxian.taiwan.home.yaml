@@ -19,10 +19,6 @@ recipe:
     basis: 台灣各地小吃攤與家庭都有的傳統小吃
     claim: primary
     evidence: S1
-  - id: cuisine/taiwanese
-    basis: 屬台灣小吃中的麵線羹類
-    claim: secondary
-    evidence: S2
   servings:
     value: 4
     status: inferred
