@@ -5,29 +5,14 @@ a{color:var(--color-text-link)}
 .top{position:sticky;top:0;z-index:5;background:var(--color-surface-canvas);border-bottom:2px solid var(--color-border-strong)}
 .top-in{max-width:960px;margin:0 auto;padding:var(--space-3) var(--space-5);display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
 .top-back,.top-conv{font-size:var(--zd-font-label);font-weight:var(--weight-bold);min-height:44px;display:inline-flex;align-items:center;padding:0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--color-brand-default);color:var(--color-brand-default);background:var(--color-surface-default);text-decoration:none}
-.top-back{margin-left:auto}
-.top-in .top-conv:first-of-type:not(.top-back){margin-left:auto}
 
-/* 品牌列：首頁完整橫幅、內頁精簡列。配色用網站胡桃木／樺木，不用原圖黑金。 */
-.top--home{position:relative;padding:0}
-.brand-banner-wrap{position:relative;background:var(--color-brand-tint);border-bottom:1px solid var(--color-border-default);overflow:hidden}
-.brand-banner{max-width:960px;margin:0 auto;padding:var(--space-5) var(--space-5) var(--space-4);display:flex;align-items:center;gap:var(--space-5);position:relative;z-index:1}
-.brand-lockup{display:inline-flex;align-items:center;gap:var(--space-4);min-width:0;color:var(--color-brand-default);text-decoration:none}
-.brand-mark{width:var(--space-9);height:auto;flex:0 0 auto;display:block}
-.brand-text{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
-.brand-name{font-family:var(--font-display);font-size:var(--zd-font-kpi);font-weight:var(--weight-bold);letter-spacing:.08em;line-height:var(--leading-tight);color:var(--color-brand-default);white-space:nowrap}
-.brand-en{font-family:var(--font-sans);font-size:var(--zd-font-caption);font-weight:var(--weight-bold);letter-spacing:.18em;line-height:var(--leading-tight);color:var(--color-text-muted);white-space:nowrap}
-.brand-seal{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--space-7);height:var(--space-7);margin-left:var(--space-1);background:var(--color-signal-off-text);color:var(--color-surface-default);font-family:var(--font-display);font-size:var(--zd-font-caption);font-weight:var(--weight-bold);letter-spacing:.06em;line-height:1;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px var(--color-surface-default),inset 0 0 0 3px var(--color-signal-off-text)}
+/* 全站精簡品牌列：圖示＋名稱＋英文 ChenTa's Kitchen；配色用胡桃木／樺木 */
+.brand-lockup{display:inline-flex;align-items:center;gap:var(--space-3);min-width:0;margin-right:auto;color:var(--color-brand-default);text-decoration:none}
+.brand-mark{width:var(--space-7);height:auto;flex:0 0 auto;display:block}
+.brand-text{display:flex;flex-direction:row;align-items:baseline;gap:var(--space-3);min-width:0}
+.brand-name{font-family:var(--font-display);font-size:var(--zd-font-h4);font-weight:var(--weight-bold);letter-spacing:.04em;line-height:var(--leading-tight);color:var(--color-brand-default);white-space:nowrap}
+.brand-en{font-family:var(--font-sans);font-size:var(--zd-font-caption);font-weight:var(--weight-bold);letter-spacing:.02em;line-height:var(--leading-tight);color:var(--color-text-muted);white-space:nowrap}
 .brand-lockup:hover .brand-name,.brand-lockup:hover .brand-mark,.brand-lockup:focus-visible .brand-name,.brand-lockup:focus-visible .brand-mark{color:var(--color-brand-hover)}
-.brand-slogan{margin:0 0 0 auto;flex:1 1 12em;min-width:0;text-align:right;color:var(--color-brand-default);font-size:var(--zd-font-lead);font-weight:var(--weight-bold);letter-spacing:.06em;line-height:var(--leading-snug)}
-.brand-slogan span{display:inline-block;max-width:100%;padding:var(--space-2) 0;border-top:1px solid var(--color-brand-default);border-bottom:1px solid var(--color-brand-default)}
-.top--home .top-nav{background:var(--color-surface-canvas)}
-
-/* 內頁精簡品牌列：圖示＋名稱＋英文，不加標語與印章，維持單列高度 */
-.top--compact .brand-lockup{gap:var(--space-3)}
-.top--compact .brand-mark{width:var(--space-7)}
-.top--compact .brand-name{font-size:var(--zd-font-h4);letter-spacing:.04em}
-.top--compact .brand-text{flex-direction:row;align-items:baseline;gap:var(--space-3)}
 .wrap{max-width:960px;margin:0 auto;padding:var(--space-5) var(--space-5) var(--space-8)}
 .card{background:var(--color-surface-default);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);border:1px solid var(--color-border-default)}
 .hero{padding:var(--space-6);margin-bottom:var(--space-6);border-top:8px solid var(--color-brand-default)}
@@ -226,15 +211,11 @@ a{color:var(--color-text-link)}
   .flow-hint{display:block}
   .step{grid-template-columns:44px 1fr;padding:var(--space-3)}
   .facts{grid-template-columns:1fr 1fr}
-  .steps-bar{top:62px}
-  /* 手機：標語改疊在名稱下方，避免橫向爆版 */
-  .brand-banner{flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-4) var(--space-3)}
-  .brand-lockup{gap:var(--space-3);width:100%}
-  .brand-mark{width:var(--space-8)}
-  .brand-seal{width:var(--space-6);height:var(--space-6)}
-  .brand-slogan{margin:0;flex-basis:auto;width:100%;text-align:left}
-  .top--compact .brand-text{flex-direction:column;align-items:flex-start;gap:0}
-  .top--compact .brand-en{letter-spacing:.12em}
+  .steps-bar{top:0}
+  /* 手機：不 sticky，避免佔固定版面；只留圖示與中文名，英文隱藏 */
+  .top{position:static}
+  .brand-en{display:none}
+  .brand-mark{width:var(--space-6)}
 }
 @media print{.top,.steps-bar,.scale,.jump,.finder{display:none}.step{break-inside:avoid}}
 

@@ -650,7 +650,7 @@ BRAND_MARK = (
     '<ellipse cx="92" cy="74" rx="18" ry="3.2"/>'
     '</g></svg>'
 )
-def topbar(depth='', back=True, home=False):
+def topbar(depth='', back=True):
     nav = f'<a class="top-back" href="{depth}index.html">← 全部菜色</a>' if back else ''
     wk = f'<a class="top-conv" href="{depth}{WEEKLY_HREF}">最新食譜</a>' if WEEKLY_HREF else ''
     sea = f'<a class="top-conv" href="{depth}seasonings.html">調味料</a>'
@@ -661,22 +661,10 @@ def topbar(depth='', back=True, home=False):
         f'{BRAND_MARK}'
         '<span class="brand-text">'
         '<span class="brand-name">振達廚房</span>'
-        '<span class="brand-en">CHENTA KITCHEN</span>'
-        '</span>'
+        '<span class="brand-en">ChenTa&#39;s Kitchen</span>'
+        '</span></a>'
     )
-    if home:
-        lockup += '<span class="brand-seal" aria-hidden="true">振達</span></a>'
-        return (
-            f'<header class="top top--home">'
-            f'<div class="brand-banner-wrap">'
-            f'<div class="brand-banner">{lockup}'
-            '<p class="brand-slogan"><span>成就一桌好菜，溫暖全家的胃</span></p>'
-            '</div></div>'
-            f'<nav class="top-in top-nav" aria-label="頁首連結">{links}</nav>'
-            '</header>'
-        )
-    lockup += '</a>'
-    return f'<header class="top top--compact"><div class="top-in">{lockup}{links}</div></header>'
+    return f'<header class="top"><div class="top-in">{lockup}{links}</div></header>'
 
 WEEKLY_HREF = ''  # 最新一週「每週新增」頁（main() 設定）
 FOOT = '<footer class="zd-footer">振達廚房・食譜｜食譜整理自公開來源，各頁底部附參考連結</footer>'
@@ -970,7 +958,7 @@ def index_page(models, plan):
 <p class="result-n" aria-live="polite">共 {len(models)} 道</p>
 </section>
 <script type="application/json" id="dish-index">{data}</script>'''
-    body = f'''{topbar('', back=False, home=True)}
+    body = f'''{topbar('', back=False)}
 <main class="wrap">
 <header class="hero card home-hero">
   <p class="zd-kicker">{len(models)} 道家常菜</p>
@@ -1105,7 +1093,7 @@ def redirect_page(target, title):
 
 # ------------------------------------------------------------------ 檢查：白話、不補數字
 VISIBLE_SKIP = re.compile(r'<(script|style)[^>]*>.*?</\1>|<ol class="(?:card )?src-list">.*?</ol>|<title[^>]*>.*?</title>', re.S)
-ALLOWED_LATIN = {'AA', 'CHENTA', 'KITCHEN'}  # 品牌英文名 ChenTa，橫幅寫 CHENTA KITCHEN
+ALLOWED_LATIN = {'AA', 'ChenTa', 'Kitchen'}  # 品牌英文名 ChenTa's Kitchen
 BANNED = ['yaml', 'status', 'sourced', 'inferred', 'missing', 'cross_checked', 'tech/', 'tool/', 'ing/', 'schema', '詞表', '規格', 'Kimi', 'Codex', 'notes', 'research/']
 CN_CELL = re.compile(r'<td class="cn-eq">.*?</td>', re.S)
 def visible_text(page, strip_cn=False):
