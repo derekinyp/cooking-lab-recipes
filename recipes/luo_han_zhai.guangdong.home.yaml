@@ -10,8 +10,6 @@ recipe:
   cuisine:
   - {id: cuisine/yue, basis: "以南乳調味，腐竹、冬粉與大白菜同燜，屬廣東與香港一帶的家常齋菜。", claim: primary, evidence: S1}
   - {id: region/hongkong, basis: "南乳燜齋是香港家庭年初一與平日都常煮的齋菜。", claim: primary, evidence: S1}
-  - {id: cuisine/taiwanese.home, basis: "份量與火候按台灣家庭兩口爐、炒鍋的條件調整。", claim: secondary, evidence: S1}
-  - {id: region/taiwan, basis: "食材選用台灣市場常見的大白菜、香菇、炸豆包與冬粉。", claim: secondary, evidence: S1}
   servings: {value: 4, status: sourced}
   status: cross_checked
   sources:

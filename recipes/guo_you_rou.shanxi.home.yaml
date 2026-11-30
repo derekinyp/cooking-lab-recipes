@@ -8,8 +8,8 @@ recipe:
   variant: 晉式家常版
   summary: "里肌肉切片上漿後下鍋過油滑散，再與蒜苗、木耳大火快炒，起鍋前下蔭油、烏醋與水快速收汁，肉片滑嫩、醋香明亮、醬色金黃。"
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "在台灣家庭廚房落地的家常做法，食材與爐具依本地可得調整（編者分類）", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "本檔以台灣家庭的兩口瓦斯爐與一口炒鍋條件撰寫（編者分類）", claim: primary, evidence: S1}
+  - {id: cuisine/jin, basis: '里肌肉片上漿過油，再與蒜薹、木耳同炒，醋與十三香調味，是山西過油肉的家常做法。', claim: primary, evidence: S1}
+  - {id: region/shanxi, basis: '太原過油肉是山西名菜；本檔依晉式家常做法整理。', claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: "補寫依據：主料里肌肉 200 公克，依肉類主菜每人 100–120 公克生重推算為 2 人份"}
   status: cross_checked
   sources:

@@ -8,8 +8,8 @@ recipe:
   variant: 鄂式家常版
   summary: 絞肉拌入山藥丁，外層裹上泡過的長糯米，用電鍋蒸到米粒透亮，丸子軟嫩帶肉汁。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 用電鍋蒸、以台灣家庭常備調味料完成的日常做法, claim: primary, evidence: S2}
-  - {id: region/taiwan, basis: 在台灣家庭廚房以電鍋實作的版本, claim: primary, evidence: S2}
+  - {id: cuisine/e, basis: "糯米裹肉丸再蒸，是湖北鄂式家常珍珠丸子的做法。", claim: primary, evidence: S1}
+  - {id: region/hubei, basis: "珍珠丸子是湖北一帶的傳統家常菜。", claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: "補寫依據：主料瘦豬絞肉 225 公克，依肉類主菜每人 100–120 公克生重推估為 2 人份，共 8 顆。"}
   status: cross_checked
   sources:

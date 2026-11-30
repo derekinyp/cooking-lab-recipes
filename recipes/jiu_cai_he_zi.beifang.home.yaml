@@ -8,8 +8,8 @@ recipe:
   variant: 北方家常版
   summary: '半燙麵擀成薄皮，包進韭菜、蛋碎、冬粉、豆干與絞肉的餡料，用平底鍋煎到金黃。'
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: '台灣家庭常做的北方麵食，依本地廚房設備與口味調整', claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: '以台灣家庭常見的炒鍋、平底鍋與兩口瓦斯爐實作', claim: primary, evidence: S1}
+  - {id: cuisine/beifang, basis: '北方家常麵食，韭菜肉餡烙成盒子。', claim: primary, evidence: S1}
+  - {id: region/beifang, basis: '韭菜盒子是北方家庭常見的麵食點心。', claim: primary, evidence: S1}
   servings: {value: 10, status: sourced, note: '來源份量：10 人份，約可做 9～10 個，每個 40 公克'}
   status: cross_checked
   sources:

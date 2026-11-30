@@ -8,8 +8,8 @@ recipe:
   variant: 贛式家常版
   summary: "半隻鴨汆燙後用醬油、冰糖與整罐啤酒燜燒，收成濃稠醬汁，鴨肉軟嫩、表皮油亮，帶麥香與醬香。"
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "依贛式家常做法整理成台灣家庭廚房能照著做的版本", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "以台灣家庭常見的炒鍋、罐裝啤酒與醬油燒法呈現", claim: secondary, evidence: S1}
+  - {id: cuisine/gan, basis: "以啤酒燜燒鴨肉，是江西九江一帶的贛式家常做法。", claim: primary, evidence: S1}
+  - {id: region/jiangxi, basis: "本檔依九江在地的啤酒鴨家常作法整理。", claim: primary, evidence: S1}
   servings: {value: 4, status: inferred, note: "補寫依據：來源未寫份量，半隻鴨約 800 公克，去骨後可食肉約 500 公克，依每人約 120 公克生重估算為 4 人份"}
   status: cross_checked
   sources:

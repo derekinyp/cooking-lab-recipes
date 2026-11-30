@@ -15,13 +15,9 @@ recipe:
     basis: 鹹檸檬、泡椒、豆腐乳與黃皮醬同炒，屬兩廣粵式家常炒鴨一路
     claim: primary
     evidence: S1
-  - id: cuisine/taiwanese.home
-    basis: 流程與用語改寫成台灣家庭兩口爐、炒鍋可完成的版本
-    claim: secondary
-    evidence: S1
-  - id: region/taiwan
-    basis: 在台灣市場買齊全鴨與醃漬酸料後於家庭廚房實作
-    claim: secondary
+  - id: region/guangxi
+    basis: 檸檬鴨是廣西一帶的家常炒鴨
+    claim: primary
     evidence: S1
   servings:
     value: 10

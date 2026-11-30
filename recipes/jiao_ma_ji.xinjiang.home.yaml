@@ -8,9 +8,8 @@ recipe:
   variant: 新疆家常版
   summary: 土雞先抹鹽略醃，再和香料一起煮到剛好熟、放涼後手撕，與洋蔥、青蔥拌勻；花椒與辣椒煉成的椒麻油可另外加，不吃麻辣的人也能吃。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: '以台灣家庭兩口瓦斯爐、湯鍋與炒鍋實作的新疆家常涼拌版，雞煮熟放涼後手撕拌勻。', claim: primary, evidence: S1}
-  - {id: region/xinjiang, basis: '椒麻雞是新疆昌吉一帶的家常涼菜，本頁依公開家庭作法改寫。', claim: secondary, evidence: S1}
-  - {id: region/taiwan, basis: '在台灣家庭廚房用湯鍋與炒鍋完成，辣與麻預設可省。', claim: primary, evidence: S1}
+  - {id: cuisine/xinjiang, basis: '雞煮熟放涼後手撕，再拌花椒辣椒油，是新疆家常涼拌椒麻雞的做法。', claim: primary, evidence: S1}
+  - {id: region/xinjiang, basis: '椒麻雞是新疆昌吉一帶的家常涼菜，本頁依公開家庭作法改寫。', claim: primary, evidence: S1}
   servings: {value: 5, status: inferred, note: '補寫依據：主料土雞 1200 公克，整隻去骨後約 600–750 公克可食部分，依肉類主菜每人 120–150 公克估算，取 5 人份。'}
   status: cross_checked
   sources:

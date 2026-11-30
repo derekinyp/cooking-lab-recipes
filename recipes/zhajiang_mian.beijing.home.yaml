@@ -11,14 +11,8 @@ recipe:
   variant: 京式家常版
   summary: 五花肉切丁炒香，與黃豆醬、甜麵醬小火燉成深褐色炸醬，拌上彈牙麵條與生配菜，鹹香回甜。
   cuisine:
-  - id: cuisine/taiwanese.home
-    basis: 以台灣家庭兩口爐、炒鍋與湯鍋即可完成的日常麵食，醬料在超市或傳統市場都買得到
-    claim: primary
-    evidence: S1
-  - id: region/taiwan
-    basis: 份量與配菜以台灣家庭一餐四人為準，小黃瓜、小紅蘿蔔、毛豆與綠豆芽都是台灣市場常見的配菜
-    claim: primary
-    evidence: S1
+  - {id: cuisine/jing, basis: "以黃醬、甜麵醬小火炸出肉醬，是京式炸醬麵的家常做法。", claim: primary, evidence: S1}
+  - {id: region/beijing, basis: "老北京炸醬麵一路的家常麵食。", claim: primary, evidence: S1}
   servings:
     value: 4
     status: sourced

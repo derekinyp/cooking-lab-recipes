@@ -8,8 +8,8 @@ recipe:
   variant: 魯式家常版
   summary: "豬瘦肉絲與炒散的蛋塊、木耳、小黃瓜大火同炒，米酒醬油調味，起鍋前淋香油，鹹香清爽、配白飯剛好。"
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "以台灣家庭廚房條件重寫的魯式家常炒菜，一口炒鍋完成", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "調味與用語採台灣家庭慣用（米酒、小黃瓜、太白粉水概念不涉），份量以家用一盤計", claim: primary, evidence: S1}
+  - {id: cuisine/lu, basis: '雞蛋、肉絲與木耳等同炒，是魯式家常木須肉的做法。', claim: primary, evidence: S1}
+  - {id: region/shandong, basis: '木須肉是山東一帶常見的家常炒菜。', claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: "補寫依據：豬瘦肉 150 公克、雞蛋 150 公克，配白飯約為 2 人份的一盤家常菜"}
   status: cross_checked
   sources:

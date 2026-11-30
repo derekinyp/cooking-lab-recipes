@@ -8,8 +8,8 @@ recipe:
   variant: 滬式家常版
   summary: 雪菜泡淡擠乾後與百頁絲、毛豆同鍋燜煮，鹹鮮帶豆香，湯汁滑順好配飯。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: '滬式雪菜百頁在台灣家庭以炒香再燜煮的家常方式上桌，配白飯當日常菜', claim: secondary, evidence: S1}
-  - {id: region/taiwan, basis: '依台灣市場買得到的雪菜、百頁與毛豆安排份量，兩口瓦斯爐即可完成', claim: secondary, evidence: S1}
+  - {id: cuisine/hu, basis: '雪菜、百頁與毛豆同炒，是上海本幫常見的家常菜。', claim: primary, evidence: S1}
+  - {id: region/shanghai, basis: '滬式雪菜百頁毛豆的家常組合。', claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: '補寫依據：主料雪菜、毛豆仁、百頁合計 300 公克，蔬菜每人份 100–150 公克，取 2 人份'}
   status: cross_checked
   sources:

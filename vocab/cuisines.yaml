@@ -22,6 +22,14 @@ tradition:
     - {id: cuisine/taiwanese, zh: 台菜, alt: [台灣菜], en: Taiwanese cuisine, group: 台灣, source: SELF}
     - {id: cuisine/taiwanese.hakka, zh: 台灣客家菜, alt: [客家菜], en: Taiwanese Hakka cuisine, broader: cuisine/taiwanese, source: SELF}
     - {id: cuisine/taiwanese.home, zh: 台式家常, alt: [家常菜], en: Taiwanese home cooking, broader: cuisine/taiwanese, source: SELF}
+    - {id: cuisine/xibei, zh: 西北家常, alt: [西北菜], en: Northwestern Chinese home cooking, source: SELF, note: "大區家常，非八大菜系"}
+    - {id: cuisine/beifang, zh: 北方家常, alt: [北方菜], en: Northern Chinese home cooking, source: SELF, note: "大區家常，非八大菜系"}
+    - {id: cuisine/dongbei, zh: 東北家常, alt: [東北菜], en: Northeastern Chinese home cooking, source: SELF, note: "大區家常，非八大菜系"}
+    - {id: cuisine/jin, zh: 晉菜, alt: [山西菜], en: Shanxi cuisine, source: SELF}
+    - {id: cuisine/gan, zh: 贛菜, alt: [江西菜], en: Jiangxi cuisine, source: SELF}
+    - {id: cuisine/e, zh: 鄂菜, alt: [湖北菜], en: Hubei cuisine, source: SELF}
+    - {id: cuisine/gui, zh: 桂菜, alt: [廣西菜], en: Guangxi cuisine, source: SELF}
+    - {id: cuisine/xinjiang, zh: 新疆菜, alt: [新疆家常], en: Xinjiang cuisine, source: SELF}
     - {id: cuisine/italian, zh: 義大利菜, alt: [], en: Italian cuisine, group: 西菜, source: SELF}
     - {id: cuisine/french, zh: 法國菜, alt: [法式], en: French cuisine, group: 西菜, source: SELF}
     - {id: cuisine/spanish, zh: 西班牙菜, alt: [], en: Spanish cuisine, group: 西菜, source: SELF}
@@ -66,6 +74,9 @@ region:
     - {id: region/hongkong, zh: 香港}
     - {id: region/macau, zh: 澳門}
     - {id: region/taiwan, zh: 台灣}
+    - {id: region/dongbei, zh: 東北, note: "大區（遼寧、吉林、黑龍江），非 CCAS18 單一省級"}
+    - {id: region/beifang, zh: 北方, note: "大區（華北與北方家常），非 CCAS18 單一省級"}
+    - {id: region/xibei, zh: 西北, note: "大區（陝甘寧青與新疆一帶），非 CCAS18 單一省級"}
     - {id: region/italy, zh: 義大利}
     - {id: region/italy.emilia_romagna, zh: 艾米利亞—羅馬涅, broader: region/italy}
     - {id: region/italy.emilia_romagna.bologna, zh: 波隆那, broader: region/italy.emilia_romagna}

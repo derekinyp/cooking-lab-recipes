@@ -8,8 +8,8 @@ recipe:
   variant: 滬式家常版
   summary: "烤麩炸出薄殼後與筍片、香菇、豆乾、金針、木耳同燒，吸滿鹹甜醬汁，是滬式家常的素菜。"
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "以台灣家庭兩口爐、一只炒鍋就能完成的家常紅燒", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "份量與用語依台灣家庭習慣整理，調味料改用台灣常見品項", claim: primary, evidence: S1}
+  - {id: cuisine/hu, basis: '烤麩先炸再紅燒，是上海本幫常見的家常燒菜。', claim: primary, evidence: S1}
+  - {id: region/shanghai, basis: '紅燒烤麩是上海本幫家常菜。', claim: primary, evidence: S1}
   servings: {value: 8, status: inferred, note: "補寫依據：主料與配料合計約 1105 公克，以每人 130 至 140 公克計，約 8 人份。"}
   status: cross_checked
   sources:

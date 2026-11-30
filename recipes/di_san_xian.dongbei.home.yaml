@@ -8,8 +8,8 @@ recipe:
   variant: 東北家常版
   summary: 馬鈴薯和茄子先炸到金黃，再與青椒、蒜末和蠔油芡汁一起快炒，三樣蔬菜各有口感，是東北最常見的家常素菜。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: '以台灣家庭兩口瓦斯爐、一只炒鍋就能完成的東北家常版，調味用台灣買得到的蠔油、芝麻油與太白粉。', claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: '份量與用語依台灣家庭廚房條件調整，主料名稱用馬鈴薯、青椒。', claim: primary, evidence: S1}
+  - {id: cuisine/dongbei, basis: '茄子、馬鈴薯、青椒分開處理再與芡汁同炒，是東北家常的地三鮮做法。', claim: primary, evidence: S1}
+  - {id: region/dongbei, basis: '地三鮮是東北家庭餐桌上常見的家常菜。', claim: primary, evidence: S1}
   servings: {value: 4, status: sourced, note: '補寫依據：主來源標示 4 人份。'}
   status: cross_checked
   sources:
