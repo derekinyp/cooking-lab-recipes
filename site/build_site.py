@@ -187,6 +187,7 @@ def topo(actions):
 
 # ------------------------------------------------------------------ 換算
 CONV = yaml.safe_load((SITE / 'conversions.yaml').read_text(encoding='utf-8'))
+SEASONINGS = yaml.safe_load((SITE / 'seasonings.yaml').read_text(encoding='utf-8'))
 def conv_for(ing):
     q = ing['qty']
     if q.get('unit') != 'g' or q.get('value') is None: return None
@@ -625,7 +626,8 @@ def head(title, depth=''):
 def topbar(depth='', back=True):
     nav = f'<a class="top-back" href="{depth}index.html">← 全部菜色</a>' if back else ''
     wk = f'<a class="top-conv" href="{depth}{WEEKLY_HREF}">最新食譜</a>' if WEEKLY_HREF else ''
-    return f'<header class="top"><div class="top-in"><a class="brand" href="{depth}index.html">振達廚房</a>{nav}{wk}<a class="top-conv" href="{depth}conversions.html">量匙換算</a></div></header>'
+    sea = f'<a class="top-conv" href="{depth}seasonings.html">調味料</a>'
+    return f'<header class="top"><div class="top-in"><a class="brand" href="{depth}index.html">振達廚房</a>{nav}{wk}{sea}<a class="top-conv" href="{depth}conversions.html">量匙換算</a></div></header>'
 
 WEEKLY_HREF = ''  # 最新一週「每週新增」頁（main() 設定）
 FOOT = '<footer class="zd-footer">振達廚房・食譜｜食譜整理自公開來源，各頁底部附參考連結</footer>'
@@ -940,6 +942,49 @@ def conversions_page():
     return head('湯匙與目測換算表｜振達廚房', '') + body
 
 
+def seasonings_page():
+    data = SEASONINGS
+    jump, sections = [], []
+    for sec in data['sections']:
+        jump.append(f'<a href="#{E(sec["id"])}">{E(sec["title"])}</a>')
+        groups = []
+        for g in sec['groups']:
+            rows = []
+            for it in g['items']:
+                rows.append(
+                    f'<tr><td>{E(it["name"])}</td>'
+                    f'<td class="cn-eq">{E(it["cn"])}</td>'
+                    f'<td>{E(it["composition"])}</td></tr>'
+                )
+            groups.append(
+                f'<div class="season-g" id="{E(g["id"])}">'
+                f'<h3 class="h3">{E(g["title"])}</h3>'
+                f'<div class="zd-table-wrap card"><table class="zd-table">'
+                f'<thead><tr><th>調味料名</th><th>中國說法</th><th>主成分</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div></div>'
+            )
+        intro = f'<p class="lead">{E(sec["intro"])}</p>' if sec.get('intro') else ''
+        sections.append(
+            f'<section class="block" id="{E(sec["id"])}" aria-labelledby="{E(sec["id"])}-h">'
+            f'<h2 class="h2" id="{E(sec["id"])}-h">{E(sec["title"])}</h2>'
+            f'{intro}{"".join(groups)}</section>'
+        )
+    note = f'<p class="zd-small">{E(data["note"])}</p>' if data.get('note') else ''
+    body = (
+        f"{topbar('')}"
+        '<main class="wrap">'
+        '<header class="hero card"><p class="zd-kicker">調味料</p><h1 class="dish-name">常用與各國調味料</h1>'
+        f'<p class="intro">{E(data["intro"])}</p>'
+        f'<nav class="jump" aria-label="跳到">{"".join(jump)}</nav></header>'
+        f'{"".join(sections)}'
+        f'{note}'
+        '</main>'
+        f'{FOOT}'
+        '</body></html>'
+    )
+    return head('常用與各國調味料｜振達廚房', '') + body
+
+
 # ------------------------------------------------------------------ 最新食譜
 def load_weekly():
     d = SITE / 'weekly'
@@ -985,8 +1030,11 @@ def redirect_page(target, title):
 VISIBLE_SKIP = re.compile(r'<(script|style)[^>]*>.*?</\1>|<ol class="(?:card )?src-list">.*?</ol>|<title[^>]*>.*?</title>', re.S)
 ALLOWED_LATIN = {'AA'}
 BANNED = ['yaml', 'status', 'sourced', 'inferred', 'missing', 'cross_checked', 'tech/', 'tool/', 'ing/', 'schema', '詞表', '規格', 'Kimi', 'Codex', 'notes', 'research/']
-def visible_text(page):
+CN_CELL = re.compile(r'<td class="cn-eq">.*?</td>', re.S)
+def visible_text(page, strip_cn=False):
     t = VISIBLE_SKIP.sub(' ', page)
+    if strip_cn:
+        t = CN_CELL.sub(' ', t)
     t = re.sub(r'<[^>]+>', ' ', t)
     return html.unescape(t)
 
@@ -994,6 +1042,7 @@ def lint(pages):
     problems = []
     for name, page in pages.items():
         t = visible_text(page)
+        t_cn = visible_text(page, strip_cn=True)
         for w in sorted(set(re.findall(r'[A-Za-z][A-Za-z_./-]{1,}', t))):
             if w not in ALLOWED_LATIN: problems.append(f'{name}: 英文字「{w}」')
         for b in BANNED:
@@ -1001,7 +1050,7 @@ def lint(pages):
         for ph in TW['forbidden_phrases']:
             if ph in t: problems.append(f'{name}: 過程用語「{ph}」')
         for tm in TW['terms']:
-            if re.search(tm.get('rx') or re.escape(tm['cn']), t): problems.append(f'{name}: 大陸用語「{tm["cn"]}」（應為{tm["tw"]}）')
+            if re.search(tm.get('rx') or re.escape(tm['cn']), t_cn): problems.append(f'{name}: 大陸用語「{tm["cn"]}」（應為{tm["tw"]}）')
         if 'name="robots" content="noindex,nofollow"' not in page: problems.append(f'{name}: 缺 noindex')
     return problems
 
@@ -1059,7 +1108,7 @@ def main():
     by_slug = {m['slug']: m for m in dishes}
     if weeklies: WEEKLY_HREF = 'new.html'
     plan = yaml.safe_load((SITE / 'plan.yaml').read_text(encoding='utf-8'))
-    pages = {'index.html': index_page(dishes, plan), 'conversions.html': conversions_page(), 'progress.html': redirect_page('index.html', '振達廚房・食譜')}
+    pages = {'index.html': index_page(dishes, plan), 'conversions.html': conversions_page(), 'seasonings.html': seasonings_page(), 'progress.html': redirect_page('index.html', '振達廚房・食譜')}
     pages['new.html'] = new_page(weeklies, by_slug)
     # 舊網址（每週頁、本週菜單頁）一律轉到最新食譜
     for stem, wk in weeklies: pages[f'weekly-{stem}.html'] = redirect_page('new.html', '最新食譜')

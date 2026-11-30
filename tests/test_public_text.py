@@ -7,12 +7,15 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 TW = yaml.safe_load((ROOT / 'vocab' / 'tw_terms.yaml').read_text(encoding='utf-8'))
 SKIP = re.compile(r'<(script|style)[^>]*>.*?</\1>|<ol class="(?:card )?src-list">.*?</ol>', re.S)
+CN_CELL = re.compile(r'<td class="cn-eq">.*?</td>', re.S)
 ATTR = re.compile(r'(?:placeholder|aria-label|title|alt)="([^"]*)"')
 fails = []
 
-def visible(page):
+def visible(page, strip_cn=False):
     attrs = ' '.join(ATTR.findall(page))
     t = SKIP.sub(' ', page)
+    if strip_cn:
+        t = CN_CELL.sub(' ', t)
     t = re.sub(r'<[^>]+>', ' ', t)
     return html.unescape(t + ' ' + attrs)
 
@@ -22,14 +25,16 @@ hits = {'過程用語': 0, '大陸用語': 0, 'Notion': 0}
 bad_re = [(ph, re.compile(re.escape(ph))) for ph in TW['forbidden_phrases']] + [('來源編號', re.compile('來源[①-⑳]')), ('沒寫', re.compile('沒寫|未寫'))]
 cn_re = [(t['cn'], re.compile(t.get('rx') or re.escape(t['cn']))) for t in TW['terms']]
 for p in pages:
-    t = visible(p.read_text(encoding='utf-8'))
+    raw_page = p.read_text(encoding='utf-8')
+    t = visible(raw_page)
+    t_cn = visible(raw_page, strip_cn=True)
     rel = p.relative_to(DOCS)
     for ph, rx in bad_re:
         for m in rx.finditer(t):
             hits['Notion' if ph == 'Notion' else '過程用語'] += 1; fails.append(f'{rel}: 過程用語「{ph}」…{t[max(0, m.start()-12):m.end()+12].strip()}…')
     for cn, rx in cn_re:
-        for m in rx.finditer(t):
-            hits['大陸用語'] += 1; fails.append(f'{rel}: 大陸用語「{cn}」…{t[max(0, m.start()-12):m.end()+12].strip()}…')
+        for m in rx.finditer(t_cn):
+            hits['大陸用語'] += 1; fails.append(f'{rel}: 大陸用語「{cn}」…{t_cn[max(0, m.start()-12):m.end()+12].strip()}…')
     raw = p.read_text(encoding='utf-8')
     if re.search(r'notion\.(?:com|so)|app\.notion', raw, re.I): fails.append(f'{rel}: 還有 Notion 連結')
     if 'class="na"' in raw: fails.append(f'{rel}: 還有「沒資料」的占位字')
@@ -45,7 +50,7 @@ for js in ('site.js', 'find.js'):
 idx = (DOCS / 'index.html').read_text(encoding='utf-8')
 for must_not in ('收錄進度', '每週新增', '換算表'):
     if must_not in visible(idx): fails.append(f'首頁還有「{must_not}」')
-for must in ('最新食譜', '量匙換算'):
+for must in ('最新食譜', '調味料', '量匙換算'):
     if must not in visible(idx): fails.append(f'首頁缺少導覽「{must}」')
 
 
@@ -75,6 +80,20 @@ for slug in re.findall(r'data-slug="([^"]+)"', idx):
     pg = (DOCS / 'recipes' / f'{slug}.html').read_text(encoding='utf-8')
     if '約 ' not in pg or '人份' not in pg: fails.append(f'{slug}: 食譜頁缺時間或份量')
     if (ROOT / 'site' / 'content' / f'x').exists(): pass
+
+# 調味料介紹頁：由 YAML 產生，含兩大類與三欄表；「中國說法」欄可出現大陸用語，其餘欄位不行
+sea_path = DOCS / 'seasonings.html'
+if not sea_path.exists():
+    fails.append('缺少調味料介紹頁 seasonings.html')
+else:
+    sea_raw = sea_path.read_text(encoding='utf-8')
+    sea = visible(sea_raw, strip_cn=True)
+    for must in ('常用調味料', '菜系與各國特殊調味料', '調味料名', '中國說法', '主成分', '醬油', '蔭油', '黑豆、鹽'):
+        if must not in visible(sea_raw): fails.append(f'調味料頁缺少「{must}」')
+    if 'class="cn-eq"' not in sea_raw: fails.append('調味料頁的中國說法欄沒有標記')
+    if 'href="seasonings.html"' not in (DOCS / 'index.html').read_text(encoding='utf-8'):
+        fails.append('首頁導覽沒有連到調味料頁')
+    # 中國說法欄以外，仍不得出現大陸用語（上面全域掃描已用 strip_cn 檢查）
 
 # 字型涵蓋：網站用的字型子集要含所有看得到的中文字（否則手機會跳到別的字型，字長得不一樣）
 try:

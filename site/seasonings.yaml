@@ -1,0 +1,172 @@
+# 振達廚房・調味料介紹
+# 名稱用台灣說法。cn 與台灣相同時寫「同」。
+# composition 只寫原料層級，不寫品牌；配方因品牌而異的只列常見主原料。
+intro: 這一頁把家裡常備的調味料，以及各菜系比較特別的調味料整理在一起。名稱用台灣的說法；如果中國常用的叫法不同，會寫在旁邊。主成分只列常見原料，實際品牌配方可能略有不同。
+note: 主成分依公開的產品標準與常見配方整理，不是單一品牌的成分表。
+sections:
+  - id: common
+    title: 常用調味料
+    intro: 炒菜、滷、涼拌都會用到的鹽、糖、醬油、醋、酒、油和香辛料。
+    groups:
+      - id: salt-sugar
+        title: 鹽與糖
+        items:
+          - {name: 鹽, cn: 同, composition: 鹽}
+          - {name: 海鹽, cn: 同, composition: 海水}
+          - {name: 砂糖, cn: 白砂糖, composition: 甘蔗或甜菜}
+          - {name: 冰糖, cn: 同, composition: 砂糖}
+          - {name: 二砂糖, cn: 無直接對應, composition: 甘蔗}
+          - {name: 黃糖, cn: 同, composition: 甘蔗}
+          - {name: 黑糖, cn: 紅糖, composition: 甘蔗}
+
+      - id: soy
+        title: 醬油
+        items:
+          - {name: 醬油, cn: 生抽, composition: 黃豆、小麥、鹽}
+          - {name: 蔭油, cn: 老抽, composition: 黑豆、鹽}
+          - {name: 醬油膏, cn: 無直接對應, composition: 醬油、糖、澱粉}
+
+      - id: vinegar
+        title: 醋
+        items:
+          - {name: 醋, cn: 同, composition: 米或其他穀物}
+          - {name: 白醋, cn: 同, composition: 米或其他穀物}
+          - {name: 烏醋, cn: 無直接對應, composition: 米醋、蔬果、糖、鹽}
+
+      - id: wine
+        title: 料理酒
+        items:
+          - {name: 米酒, cn: 料酒, composition: 米}
+          - {name: 紹興酒, cn: 黃酒, composition: 糯米、麥麴}
+
+      - id: oil
+        title: 油脂
+        items:
+          - {name: 食用油, cn: 同, composition: 大豆、葵花或菜籽等植物油}
+          - {name: 香油, cn: 芝麻油, composition: 白芝麻}
+          - {name: 黑麻油, cn: 黑芝麻油, composition: 黑芝麻}
+          - {name: 豬油, cn: 同, composition: 豬脂肪}
+
+      - id: starch
+        title: 澱粉
+        items:
+          - {name: 太白粉, cn: 生粉, composition: 木薯或馬鈴薯澱粉}
+          - {name: 玉米粉, cn: 玉米澱粉, composition: 玉米澱粉}
+          - {name: 地瓜粉, cn: 紅薯粉, composition: 地瓜澱粉}
+          - {name: 太白粉水, cn: 水澱粉, composition: 太白粉、水}
+
+      - id: umami
+        title: 鮮味
+        items:
+          - {name: 味精, cn: 同, composition: 麩胺酸鈉}
+          - {name: 雞粉, cn: 同, composition: 鹽、雞肉萃取、味精}
+          - {name: 高湯, cn: 鮮湯, composition: 肉類、海鮮或蔬果}
+
+      - id: pepper
+        title: 胡椒
+        items:
+          - {name: 白胡椒, cn: 同, composition: 白胡椒}
+          - {name: 黑胡椒, cn: 同, composition: 黑胡椒}
+
+      - id: spices
+        title: 常用香辛料
+        items:
+          - {name: 八角, cn: 大茴香, composition: 八角}
+          - {name: 花椒, cn: 同, composition: 花椒}
+          - {name: 花椒粉, cn: 同, composition: 花椒}
+          - {name: 乾辣椒, cn: 同, composition: 辣椒}
+          - {name: 辣椒粉, cn: 同, composition: 辣椒}
+          - {name: 五香粉, cn: 同, composition: 八角、肉桂、花椒、丁香、小茴香}
+          - {name: 肉桂, cn: 桂皮, composition: 肉桂樹皮}
+          - {name: 小茴香, cn: 同, composition: 小茴香籽}
+          - {name: 甘草, cn: 同, composition: 甘草}
+          - {name: 草果, cn: 同, composition: 草果}
+          - {name: 山柰, cn: 三奈, composition: 山柰根莖}
+
+      - id: pastes
+        title: 豆醬與堅果醬
+        items:
+          - {name: 豆豉, cn: 同, composition: 黑豆或黃豆、鹽}
+          - {name: 白芝麻醬, cn: 芝麻醬, composition: 白芝麻}
+          - {name: 花生醬, cn: 同, composition: 花生}
+
+  - id: special
+    title: 菜系與各國特殊調味料
+    intro: 做特定菜系時才比較常買到的調味料，按台灣、川菜、粵菜、江浙、其他中式、日本、韓國、東南亞、西式分開列。
+    groups:
+      - id: taiwan
+        title: 台灣
+        items:
+          - {name: 沙茶醬, cn: 同, composition: 油、魚乾或蝦米、蒜、辣椒}
+          - {name: 甜辣醬, cn: 同, composition: 辣椒、糖、醋}
+          - {name: 油蔥酥, cn: 同, composition: 紅蔥頭、食用油}
+          - {name: 蒜酥, cn: 同, composition: 蒜、食用油}
+
+      - id: sichuan
+        title: 川菜
+        items:
+          - {name: 郫縣豆瓣, cn: 同, composition: 辣椒、蠶豆、鹽}
+          - {name: 辣椒油, cn: 紅油, composition: 食用油、辣椒}
+          - {name: 泡椒, cn: 同, composition: 辣椒、鹽}
+
+      - id: cantonese
+        title: 粵菜
+        items:
+          - {name: 蠔油, cn: 同, composition: 蠔汁、糖、鹽、澱粉}
+          - {name: 南乳, cn: 紅腐乳, composition: 豆腐、紅麴、酒、鹽}
+          - {name: 豆腐乳, cn: 腐乳, composition: 豆腐、酒、鹽}
+          - {name: 黃皮醬, cn: 同, composition: 山黃皮、鹽、糖}
+
+      - id: jiangzhe
+        title: 江浙
+        items:
+          - {name: 鎮江香醋, cn: 同, composition: 糯米、麩皮}
+
+      - id: other-cn
+        title: 北方與其他中式
+        items:
+          - {name: 甜麵醬, cn: 同, composition: 小麥麵粉、鹽}
+          - {name: 黃豆醬, cn: 同, composition: 黃豆、鹽}
+          - {name: 十三香, cn: 同, composition: 多種香料混合，配方各家不同}
+          - {name: 陳醋, cn: 同, composition: 高粱等穀物}
+          - {name: 白酒, cn: 同, composition: 高粱等穀物}
+          - {name: 孜然, cn: 同, composition: 孜然籽}
+
+      - id: japan
+        title: 日本
+        items:
+          - {name: 味噌, cn: 同, composition: 黃豆、米或麥、鹽}
+          - {name: 味醂, cn: 味淋, composition: 糯米、米麴、釀造酒精}
+          - {name: 清酒, cn: 同, composition: 米、米麴}
+          - {name: 薄口醬油, cn: 淡口醬油, composition: 黃豆、小麥、鹽}
+          - {name: 濃口醬油, cn: 同, composition: 黃豆、小麥、鹽}
+          - {name: 日式高湯粉, cn: 同, composition: 柴魚、昆布、鹽}
+          - {name: 柴魚片, cn: 木魚花, composition: 鰹魚}
+          - {name: 昆布, cn: 同, composition: 昆布}
+          - {name: 黃芥末, cn: 同, composition: 芥末籽}
+
+      - id: korea
+        title: 韓國
+        items:
+          - {name: 韓式大醬, cn: 同, composition: 黃豆、鹽}
+          - {name: 韓式辣椒醬, cn: 同, composition: 糯米、辣椒粉、黃豆、鹽}
+          - {name: 韓式包飯醬, cn: 同, composition: 大醬、辣椒醬、芝麻、蒜}
+          - {name: 韓式辣椒粉, cn: 同, composition: 辣椒}
+
+      - id: sea
+        title: 東南亞
+        items:
+          - {name: 魚露, cn: 同, composition: 魚、鹽}
+          - {name: 辣豆醬, cn: 同, composition: 黃豆、鹽、辣椒}
+
+      - id: western
+        title: 西式
+        items:
+          - {name: 橄欖油, cn: 同, composition: 橄欖}
+          - {name: 奶油, cn: 黃油, composition: 牛奶脂肪}
+          - {name: 鮮奶油, cn: 淡奶油, composition: 牛奶脂肪}
+          - {name: 番茄醬, cn: 同, composition: 番茄、糖、醋、鹽}
+          - {name: 番茄膏, cn: 番茄糊, composition: 番茄}
+          - {name: 白蘭地, cn: 同, composition: 葡萄}
+          - {name: 紅酒, cn: 同, composition: 葡萄}
+          - {name: 月桂葉, cn: 香葉, composition: 月桂葉}

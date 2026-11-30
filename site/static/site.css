@@ -218,3 +218,8 @@ a{color:var(--color-text-link)}
 /* 收錄進度條 */
 .lib-bar{height:var(--space-3);background:var(--color-signal-watch-bg);border-radius:var(--radius-md);overflow:hidden;margin:var(--space-3) 0}
 .lib-bar span{display:block;height:100%;background:var(--color-brand-default)}
+
+/* 調味料介紹：同一大類裡的分組 */
+.season-g{margin:var(--space-5) 0 0}
+.season-g:first-of-type{margin-top:var(--space-4)}
+.season-g .h3{margin-bottom:var(--space-3)}
