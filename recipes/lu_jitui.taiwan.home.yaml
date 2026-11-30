@@ -43,7 +43,7 @@ ingredients:
 - {id: i_oil_sauce, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {qualitative: 少許, raw_text: '少許沙拉油', evidence: S3, status: sourced}, note: '煮滷汁爆香用。來源寫少許沙拉油，對外稱食用油；不另補數字。'}
 - {id: i_caoguo, concept: ing/caoguo, label: 草果, role: 香料, qty: {value: 1, unit: piece, raw_text: '草果 1顆', evidence: S3, status: sourced}}
 - {id: i_fennel, concept: ing/fennel_seed, label: 小茴, role: 香料, qty: {value: 3, unit: g, raw_text: '小茴 3公克', evidence: S3, status: sourced}}
-- {id: i_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, qty: {value: 4, unit: g, raw_text: '花椒 4公克', evidence: S3, status: sourced}}
+- {id: i_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, optional: true, qty: {value: 4, unit: g, raw_text: '花椒 4公克', evidence: S3, status: sourced}}
 - {id: i_licorice, concept: ing/licorice, label: 甘草, role: 香料, qty: {value: 3, unit: g, raw_text: '甘草 3公克', evidence: S3, status: sourced}}
 - {id: i_anise, concept: ing/star_anise, label: 八角, role: 香料, qty: {value: 5, unit: g, raw_text: '八角 5公克', evidence: S3, status: sourced}}
 - {id: i_cassia, concept: ing/cassia_bark, label: 肉桂, role: 香料, qty: {value: 10, unit: g, raw_text: '肉桂 10公克', evidence: S3, status: sourced}}

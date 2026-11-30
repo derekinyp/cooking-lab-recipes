@@ -47,8 +47,8 @@ ingredients:
   - {id: m_douchi, concept: ing/douchi, label: 豆豉, role: 調料, qty: {value: 6, unit: g, raw_text: "豆豉 6", evidence: S1, status: sourced}}
   - {id: m_salt_soak, concept: ing/salt, label: 食鹽（浸泡豆腐用）, role: 調料, qty: {value: 10, unit: g, raw_text: "食盐 11（浸泡 10、牛肉臊子 1）", evidence: S1, status: sourced}}
   - {id: m_water_soak, concept: ing/water, label: 浸泡豆腐的沸水, role: 液體, qty: {value: 1000, unit: ml, raw_text: null, status: inferred, note: "原文只寫『放入有食鹽的沸水中浸泡』，水量原文沒寫；補寫依據：豆腐 400 公克切丁後需浸在鹽水中，依一般家庭做法以 1000 毫升水覆蓋豆腐。"}}
-  - {id: m_chili_powder, concept: ing/chili_powder, label: 辣椒粉, role: 香料, qty: {value: 7, unit: g, raw_text: "辣椒粉 7", evidence: S1, status: sourced}}
-  - {id: m_pepper_powder, concept: ing/sichuan_pepper_powder, label: 花椒粉, role: 香料, qty: {value: 1, unit: g, raw_text: "花椒粉 1", evidence: S1, status: sourced}}
+  - {id: m_chili_powder, concept: ing/chili_powder, label: 辣椒粉, role: 香料, optional: true, qty: {value: 7, unit: g, raw_text: "辣椒粉 7", evidence: S1, status: sourced}}
+  - {id: m_pepper_powder, concept: ing/sichuan_pepper_powder, label: 花椒粉, role: 香料, optional: true, qty: {value: 1, unit: g, raw_text: "花椒粉 1", evidence: S1, status: sourced}}
   - {id: m_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 10, unit: g, raw_text: "酱油 10", evidence: S1, status: sourced}}
   - {id: m_stock, concept: ing/stock_light, label: 高湯, role: 液體, qty: {value: 200, unit: g, raw_text: "鲜汤 200", evidence: S1, status: sourced}}
   - {id: m_starch, concept: ing/starch_slurry_1to1, label: 太白粉水, role: 芡粉, qty: {value: 30, unit: g, raw_text: "水淀粉 30", evidence: S1, status: sourced}, note: "30 g 是水澱粉（已調好）的重量；表 1 注 c：水淀粉系淀粉加水調勻而成，重量比 淀粉：水=1：1"}

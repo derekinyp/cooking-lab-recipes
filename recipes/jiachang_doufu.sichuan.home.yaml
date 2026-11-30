@@ -11,7 +11,7 @@ recipe:
   dish_concept: dish/jiachang_doufu
   name: {zh_hant: 家常豆腐, zh_hans: 家常豆腐, en: Home-style braised tofu}
   variant: 川式家常版
-  summary: 豆腐切片煎至兩面變黃，與炒熟的肉片、郫縣豆瓣、蒜苗同燒，二流芡亮油；味型依表 1 作鹹鮮微辣（表 1：鹹鮮微辣；表 4 第 9 列：鹹鮮香辣，兩處原文不同），豆腐軟嫩、形態完整。
+  summary: 豆腐切片煎至兩面變黃，與炒熟的肉片、郫縣豆瓣、蒜苗同燒，二流芡亮油；味型為鹹鮮微辣，豆腐軟嫩、形態完整。
   cuisine:
     - {id: cuisine/chuan, basis: "DB51/T 1728-2014 表 4 列為川菜蔬果類經典菜餚（第 9 列 家常豆腐）", claim: primary, evidence: S1}
     - {id: region/sichuan, basis: "四川省地方標準", claim: primary, evidence: S1}

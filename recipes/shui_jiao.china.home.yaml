@@ -24,7 +24,7 @@ ingredients:
 - {id: i_scallion, concept: ing/scallion, label: 蔥花, role: 輔料, qty: {value: 3, unit: tbsp, raw_text: "蔥花 3 大匙", evidence: S1, status: sourced}}
 - {id: i_soy_sauce, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油 2 大匙", evidence: S1, status: sourced}}
 - {id: i_oyster_sauce, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "蠔油 1 大匙", evidence: S1, status: sourced}}
-- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒 1 大匙", evidence: S1, status: sourced}}
+- {id: i_rice_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒 1 大匙", evidence: S1, status: sourced}}
 - {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 2, unit: tbsp, raw_text: "香油 2 大匙", evidence: S1, status: sourced}}
 - {id: i_white_pepper, concept: ing/white_pepper, label: 白胡椒粉, role: 香料, qty: {value: 1, unit: tsp, raw_text: "白胡椒粉 1 小匙", evidence: S1, status: sourced}}
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 1, unit: tsp, raw_text: "加入 1 小匙鹽巴抓勻", evidence: S1, status: sourced}}

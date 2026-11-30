@@ -25,7 +25,7 @@ ingredients:
 - {id: i_enoki, concept: ing/enoki, label: 金針菇, role: 輔料, qty: {value: 1, unit: pack, raw_text: 金針菇- - - - - - - - -1包, evidence: S1, status: sourced}}
 - {id: i_tofu, concept: ing/firm_tofu, label: 板豆腐, role: 輔料, qty: {value: 1, unit: box, raw_text: 板豆腐- - - - - - - - -1盒, evidence: S1, status: sourced}}
 - {id: i_konjac, concept: ing/konjac_noodle, label: 蒟蒻麵, role: 輔料, qty: {value: 1, unit: box, raw_text: 蒟蒻麵- - - - - - - - -1盒, evidence: S1, status: sourced}}
-- {id: i_egg, concept: ing/egg, label: 生食級雞蛋, role: 輔料, optional: true, qty: {raw_text: 生食級雞蛋 - - - - - -適量（※吃肉時沾著食用，可依照個人吃法準備這項食材）, evidence: S1, status: sourced}, note: 來源寫適量、可依個人吃法準備，預設可省略；想沾蛋再準備可生食的雞蛋。}
+- {id: i_egg, concept: ing/egg, label: 生食級雞蛋, role: 輔料, optional: true, qty: {raw_text: 生食級雞蛋 - - - - - -適量（※吃肉時沾著食用，可依照個人吃法準備這項食材）, evidence: S1, status: sourced, qualitative: 適量}, note: 來源寫適量、可依個人吃法準備，預設可省略；想沾蛋再準備可生食的雞蛋。}
 - {id: i_sugar, concept: ing/nisato_sugar, label: 二砂糖, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 加入一大匙砂糖，與肉片煎至冒泡, evidence: S1, status: sourced, note: 材料表寫台灣二砂糖，步驟寫一大匙砂糖；沒有二砂糖時一般砂糖也可。}}
 - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: 再加入一大匙料理酒、兩大匙醬油持續煎炒, evidence: S1, status: sourced, note: 來源用豆麥醬油，一般醬油也可。}}

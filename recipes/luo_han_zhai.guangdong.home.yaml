@@ -28,7 +28,7 @@ ingredients:
 - {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 20, unit: g, raw_text: "20 g ginger", evidence: S1, status: sourced}}
 - {id: i_nam_yu, concept: ing/red_fermented_tofu, label: 南乳, role: 調料, qty: {value: 2, unit: piece, raw_text: "2 cubes, about 35 g red fermented bean curd", evidence: S1, status: sourced, note: "補寫依據：用叉子壓成泥，確認沒有整塊殘留。"}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "1 tbsp light soy sauce", evidence: S1, status: sourced}}
-- {id: i_sugar, concept: ing/sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "1 tsp sugar", evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "1 tsp sugar", evidence: S1, status: sourced}}
 - {id: i_water_sauce, concept: ing/water, label: 水, role: 液體, qty: {value: 100, unit: ml, raw_text: "mix in soy sauce, sugar and 100 ml water", evidence: S1, status: sourced}}
 - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 200, unit: ml, raw_text: "Pour in red curd sauce and remaining 200 ml water", evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: "1 tbsp neutral cooking oil", evidence: S1, status: sourced}}

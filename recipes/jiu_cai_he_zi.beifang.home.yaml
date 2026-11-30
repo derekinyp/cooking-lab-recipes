@@ -31,7 +31,7 @@ ingredients:
 - {id: i_shrimp, concept: ing/sakura_shrimp, label: 櫻花蝦米, role: 輔料, qty: {value: 15, unit: g, raw_text: '15 g 櫻花蝦米 / dried sakura shrimp', evidence: S1, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: '倒入1大匙醬油', evidence: S1, status: sourced}}
 - {id: i_salt_filling, concept: ing/salt, label: '鹽（餡用）', role: 調料, qty: {qualitative: 少許, raw_text: 少許, evidence: S1, status: sourced, note: '補寫依據：來源調味欄寫少許；炒餡時與醬油、糖一起下，分量依試吃調整。'}}
-- {id: i_sugar, concept: ing/sugar, label: 砂糖, role: 調料, qty: {qualitative: 少許, raw_text: 少許, evidence: S1, status: sourced, note: '補寫依據：來源調味欄寫少許；炒餡時與醬油、鹽一起下，分量依試吃調整。'}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {qualitative: 少許, raw_text: 少許, evidence: S1, status: sourced, note: '補寫依據：來源調味欄寫少許；炒餡時與醬油、鹽一起下，分量依試吃調整。'}}
 - {id: i_pepper, concept: ing/white_pepper, label: 白胡椒, role: 香料, qty: {qualitative: 少許, raw_text: 少許, evidence: S1, status: sourced, note: '補寫依據：來源調味欄寫少許；熄火後與麻油一起拌入。'}}
 - {id: i_sesame_oil, concept: ing/sesame_oil, label: 麻油, role: 油脂, qty: {value: 1.5, unit: tbsp, raw_text: '1~2大匙麻油', evidence: S1, status: inferred, note: '補寫依據：來源寫 1～2 大匙，取中間值 1.5 大匙'}}
 - {id: i_fry_oil, concept: ing/cooking_oil, label: 煎用油, role: 油脂, qty: {value: 1.5, unit: tsp, raw_text: '鍋子加入1～2小匙油', evidence: S1, status: inferred, note: '補寫依據：來源寫 1～2 小匙，取中間值 1.5 小匙'}}

@@ -82,6 +82,7 @@ ingredients:
   concept: ing/pickled_chili
   label: 泡椒
   role: 輔料
+  optional: true
   qty:
     value: 200
     unit: g

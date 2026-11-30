@@ -87,7 +87,7 @@ ingredients:
   role: 芡粉
   qty: {value: 2, unit: tsp, raw_text: "生粉2茶匙", evidence: S1, status: sourced}
 - id: i_sugar
-  concept: ing/sugar
+  concept: ing/white_sugar
   label: 砂糖
   role: 調料
   qty: {value: 0.17, unit: tsp, raw_text: "糖1/6茶匙", evidence: S1, status: sourced}

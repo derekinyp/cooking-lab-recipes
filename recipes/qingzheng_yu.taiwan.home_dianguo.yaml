@@ -165,7 +165,7 @@ actions:
     note: "C1：電鍋的熱力不大、蒸汽量較小，要蒸 10 分鐘比較保險；原文同段另述瓦斯爐蒸 7–8 分鐘，本檔為電鍋版不採。duration.min_s/max_s 是 schema 只收秒的單位正規化，權威數字以 raw 原文分鐘為準；補寫依據：來源已有外鍋 1 杯水、計時 10 分鐘；依補寫常識表，蒸用高火，時間沿用來源數字。"
   - id: a7
     technique: tech/heat_oil
-    term: 小鍋加熱油（本版不用小單柄鍋，用平底鍋代替，推論）
+    term: 平底鍋加熱油
     inputs: [i_oil]
     outputs: [s_hot_oil]
     tool: tool/frying_pan

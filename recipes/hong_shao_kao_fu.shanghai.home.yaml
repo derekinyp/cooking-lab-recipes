@@ -26,8 +26,8 @@ ingredients:
 - {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 2, unit: g, raw_text: "薑、香油各2克", evidence: S1, status: sourced}}
 - {id: i_star_anise, concept: ing/star_anise, label: 八角, role: 香料, qty: {value: 3, unit: g, raw_text: "八角3克", evidence: S1, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 85, unit: g, raw_text: "醬油85克", evidence: S1, status: sourced}}
-- {id: i_rice_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 15, unit: g, raw_text: "酒15克", evidence: S1, status: sourced}}
-- {id: i_sugar, concept: ing/sugar, label: 砂糖, role: 調料, qty: {value: 5, unit: g, raw_text: "糖5克", evidence: S1, status: sourced}}
+- {id: i_rice_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 15, unit: g, raw_text: "酒15克", evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 5, unit: g, raw_text: "糖5克", evidence: S1, status: sourced}}
 - {id: i_pepper, concept: ing/white_pepper, label: 胡椒粉, role: 調料, qty: {value: 1, unit: g, raw_text: "胡椒粉、味精各1克", evidence: S1, status: sourced}}
 - {id: i_msg, concept: ing/msg, label: 味精, role: 調料, qty: {value: 1, unit: g, raw_text: "胡椒粉、味精各1克", evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 80, unit: g, raw_text: "油80克", evidence: S1, status: sourced}}

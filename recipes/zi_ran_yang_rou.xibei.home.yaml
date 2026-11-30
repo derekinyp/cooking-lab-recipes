@@ -22,7 +22,7 @@ ingredients:
 - {id: i_onion, concept: ing/onion, label: 洋蔥, role: 輔料, qty: {value: 1, unit: piece, raw_text: '洋蔥1 pc', evidence: S1, status: sourced}}
 - {id: i_green_pepper, concept: ing/green_pepper, label: 青椒, role: 輔料, qty: {value: 1, unit: piece, raw_text: '青椒1 pc', evidence: S1, status: sourced}}
 - {id: i_cilantro, concept: ing/cilantro, label: 香菜, role: 輔料, qty: {value: 1, unit: stalk, raw_text: '芫茜1 strip', evidence: S1, status: sourced}}
-- {id: i_red_chili, concept: ing/chili_fresh, label: 紅辣椒, role: 輔料, qty: {value: 2, unit: piece, raw_text: '紅尖椒2 strip', evidence: S1, status: sourced}}
+- {id: i_red_chili, concept: ing/chili_fresh, label: 紅辣椒, role: 輔料, optional: true, qty: {value: 2, unit: piece, raw_text: '紅尖椒2 strip', evidence: S1, status: sourced}}
 - {id: i_garlic, concept: ing/garlic, label: 蒜頭, role: 香料, qty: {value: 2, unit: clove, raw_text: '蒜2', evidence: S1, status: sourced}}
 - {id: i_cumin_seed, concept: ing/cumin_seed, label: 孜然粒, role: 香料, qty: {value: 10, unit: g, raw_text: '孜然10 g', evidence: S1, status: sourced}}
 - {id: i_cumin_powder, concept: ing/cumin_powder, label: 孜然粉, role: 香料, qty: {value: 5, unit: g, raw_text: '孜然粉5 g', evidence: S1, status: sourced}}

@@ -55,7 +55,7 @@ ingredients:
   - {id: i_fish, concept: ing/fish_whole, label: 魚（整尾，魚種未指定）, role: 主料, qty: {value: 1, unit: piece, raw_text: "魚1條", evidence: M, status: sourced}, note: "魚種、重量原文沒寫"}
   - {id: i_scallion, concept: ing/scallion, label: 蔥, form: 段, role: 輔料, qty: {value: 2, unit: stalk, raw_text: "蔥2根", evidence: M, status: sourced}}
   - {id: i_ginger, concept: ing/ginger, label: 薑, form: 絲, role: 輔料, qty: {value: 50, unit: g, raw_text: "薑50克", evidence: M, status: sourced}}
-  - {id: i_chili, concept: ing/chili_fresh, label: 紅辣椒, form: 細絲, role: 香料, qty: {value: 2, unit: stalk, raw_text: "紅辣椒2根", evidence: M, status: sourced}, note: "去蒂及籽；屬辣味配料，見 notes.spicy_split"}
+  - {id: i_chili, concept: ing/chili_fresh, label: 紅辣椒, form: 細絲, role: 香料, optional: true, qty: {value: 2, unit: stalk, raw_text: "紅辣椒2根", evidence: M, status: sourced}, note: "去蒂及籽；屬辣味配料，見 notes.spicy_split"}
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "醬油2大匙", evidence: M, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 細砂糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "細砂糖1小匙", evidence: M, status: sourced}}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 250, unit: ml, raw_text: "水250㏄", evidence: M, status: sourced, note: "㏄＝毫升；原文單位照存"}}

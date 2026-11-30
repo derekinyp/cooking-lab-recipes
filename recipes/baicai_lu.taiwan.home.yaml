@@ -151,7 +151,7 @@ actions:
 serving:
   completion:
     - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌。, method: null, evidence: null, note: 補寫依據：一般家庭做法，白菜滷趁熱食用風味較好。}
-  sensory_target: {color: 白菜呈淡金褐色，搭配紅蘿蔔橘色與香菇深色。, taste: 高湯與紅蔥肉燥帶出鹹香，蔬菜清甜。, texture: 白菜軟爛（M 原文）}
+  sensory_target: {color: 白菜呈淡金褐色，搭配紅蘿蔔橘色與香菇深色。, taste: 高湯與紅蔥肉燥帶出鹹香，蔬菜清甜。, texture: 白菜軟爛}
 
 notes:
   weekday: "已補寫（2026-11-28）：份量、時間、火候、用量的補寫依據見 notes.time_basis 與各欄位 note"

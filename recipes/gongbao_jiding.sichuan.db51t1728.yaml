@@ -42,8 +42,8 @@ recipe:
 ingredients:
   - {id: i_chicken, concept: ing/chicken_thigh_breast, label: 雞肉（仔公雞腿肉與脯肉）, role: 主料, qty: {value: 200, unit: g, raw_text: "雞肉 200", evidence: S1, status: sourced}}
   - {id: i_peanut, concept: ing/peanut_fried, label: 酥花生, role: 輔料, qty: {value: 50, unit: g, raw_text: "酥花生 50", evidence: S1, status: sourced}, made_by: {ref: recipe/su_huasheng, status: 未建, note: "標準視為備妥食材"}}
-  - {id: i_chili, concept: ing/dried_chili, label: 乾辣椒, role: 香料, qty: {value: 8, unit: g, raw_text: "乾辣椒 8", evidence: S1, status: sourced}}
-  - {id: i_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, qty: {value: 1.6, unit: g, raw_text: "花椒 1.6", evidence: S1, status: sourced}}
+  - {id: i_chili, concept: ing/dried_chili, label: 乾辣椒, role: 香料, optional: true, qty: {value: 8, unit: g, raw_text: "乾辣椒 8", evidence: S1, status: sourced}}
+  - {id: i_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, optional: true, qty: {value: 1.6, unit: g, raw_text: "花椒 1.6", evidence: S1, status: sourced}}
   - {id: i_ginger, concept: ing/ginger, label: 薑片, form: 片, role: 輔料, qty: {value: 10, unit: g, raw_text: "薑片 10", evidence: S1, status: sourced}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜片, form: 片, role: 輔料, qty: {value: 20, unit: g, raw_text: "蒜片 20", evidence: S1, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥丁, form: 丁, role: 輔料, qty: {value: 40, unit: g, raw_text: "蔥丁 40", evidence: S1, status: sourced}}

@@ -326,7 +326,7 @@ actions:
     completion: [{observe: 茄子, target: 5 cm 段再切小條, method: 目測, evidence: M1}]
   - id: a5
     technique: tech/steam
-    term: 預先熟化茄子（家庭改法（推論）：電鍋外鍋加水蒸）
+    term: 預先熟化茄子（電鍋外鍋加水蒸）
     inputs: [s_eggplant_cut]
     outputs: [s_eggplant_precooked]
     tool: tool/electric_cooker
@@ -417,7 +417,7 @@ actions:
         status: inferred
   - id: a12
     technique: tech/plate
-    term: 盛盤，可選點綴油蔥酥與蔥花／香菜或九層塔葉（編者整理，推論）
+    term: 盛盤，可選點綴油蔥酥與蔥花／香菜或九層塔葉
     inputs: [s_final, i_fried_shallot, i_garnish]
     outputs: [s_plated]
     completion:

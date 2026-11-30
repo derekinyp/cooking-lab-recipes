@@ -182,6 +182,7 @@ ingredients:
   concept: ing/dried_chili
   label: 乾紅辣椒
   role: 香料
+  optional: true
   qty:
     value: 2
     unit: piece

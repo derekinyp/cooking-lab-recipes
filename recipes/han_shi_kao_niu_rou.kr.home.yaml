@@ -76,6 +76,7 @@ ingredients:
   concept: ing/chili_fresh
   label: 大辣椒
   role: 輔料
+  optional: true
   qty:
     value: 0.5
     unit: stalk

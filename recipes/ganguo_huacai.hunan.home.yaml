@@ -9,7 +9,7 @@ recipe:
   dish_concept: dish/ganguo_huacai
   name: {zh_hant: 乾鍋花椰菜, zh_hans: 干锅花菜, en: Dry Pot Cauliflower (Gan Guo Hua Cai)}
   variant: 湘式家常版
-  summary: 花椰菜掰小朵鹽水泡過徹底擦乾，五花肉煸出油脂，先炒辣豆瓣出紅油，再爆香辣椒、花椒、蒜、薑，最大火乾煸花椰菜至邊緣微焦、口感脆嫩，最後下生抽、老抽、糖與蔥段裹勻。
+  summary: 花椰菜掰小朵鹽水泡過徹底擦乾，五花肉煸出油脂，先炒辣豆瓣出紅油，再爆香辣椒、花椒、蒜、薑，最大火乾煸花椰菜至邊緣微焦、口感脆嫩，最後下醬油、蔭油、糖與蔥段裹勻。
   cuisine:
     - {id: cuisine/xiang, basis: "H1 標題與內文自稱 Hunan / Xiang cuisine 湘菜", claim: primary, evidence: H1}
     - {id: region/hunan, basis: "H1 為湖南食譜專案頁面", claim: primary, evidence: H1}
@@ -53,8 +53,8 @@ recipe:
 ingredients:
   - {id: i_cauliflower, concept: ing/cauliflower, label: 花椰菜, role: 主料, qty: {value: 500, unit: g, raw_text: "Cauliflower (about 500g) 1 head", evidence: H1, status: sourced, note: "H1 原量 1 顆約 500 g；小朵約 3–4 cm（H1：about 3 to 4 cm across）"}}
   - {id: i_pork_belly, concept: ing/pork_belly, label: 五花肉（薄片）, form: 片, role: 主料, qty: {value: 100, unit: g, raw_text: "Pork belly, thinly sliced 100 g", evidence: H1, status: sourced, note: "H1 原量；是否去皮原文沒寫"}}
-  - {id: i_chili_dried, concept: ing/dried_chili, label: 乾紅辣椒（節）, form: 節, role: 香料, qty: {value: 10, unit: piece, raw_text: "Dried red chilies 10 whole", evidence: H1, status: sourced, note: "H1：Cut them into sections with scissors（剪刀剪節）"}}
-  - {id: i_peppercorn, concept: ing/sichuan_pepper, label: 花椒（Sichuan peppercorns）, role: 香料, qty: {value: 1, unit: tbsp, raw_text: "1 tbsp Sichuan peppercorns", evidence: H1, status: sourced, note: "麻味來源；H1 Less spicy 段建議減至 1 teaspoon（對照，未進主體）"}}
+  - {id: i_chili_dried, concept: ing/dried_chili, label: 乾紅辣椒（節）, form: 節, role: 香料, optional: true, qty: {value: 10, unit: piece, raw_text: "Dried red chilies 10 whole", evidence: H1, status: sourced, note: "H1：Cut them into sections with scissors（剪刀剪節）"}}
+  - {id: i_peppercorn, concept: ing/sichuan_pepper, label: 花椒（Sichuan peppercorns）, role: 香料, optional: true, qty: {value: 1, unit: tbsp, raw_text: "1 tbsp Sichuan peppercorns", evidence: H1, status: sourced, note: "麻味來源；H1 Less spicy 段建議減至 1 teaspoon（對照，未進主體）"}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜（切片）, form: 片, role: 輔料, qty: {value: 3, unit: clove, raw_text: "Garlic cloves, sliced 3 cloves", evidence: H1, status: sourced}}
   - {id: i_ginger, concept: ing/ginger, label: 薑片, form: 片, role: 輔料, qty: {value: 3, unit: slice, raw_text: "Ginger slices 3 slices", evidence: H1, status: sourced}}
   - {id: i_douban, concept: ing/pixian_doubanjiang, label: 豆瓣醬（郫縣豆瓣／辣豆瓣）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "Doubanjiang (chili bean paste) 1 tbsp", evidence: H1, status: sourced, note: "H1：Pixian doubanjiang is the gold standard"}}

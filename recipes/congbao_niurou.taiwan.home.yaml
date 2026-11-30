@@ -54,7 +54,7 @@ recipe:
 ingredients:
   - {id: i_beef, concept: ing/beef, label: 牛肉絲, form: 絲, role: 主料, qty: {value: 150, unit: g, raw_text: "牛肉絲150公克", evidence: S1, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 青蔥, form: 段, role: 輔料, qty: {value: 5, unit: stalk, raw_text: "青蔥5支", evidence: S1, status: sourced}}
-  - {id: i_chili, concept: ing/chili_fresh, label: 紅辣椒（去籽切絲；不辣那份省略）, form: 絲, role: 香料, qty: {value: 1, unit: stalk, raw_text: "紅辣椒1支", evidence: S1, status: sourced}}
+  - {id: i_chili, concept: ing/chili_fresh, label: 紅辣椒（去籽切絲；不辣那份省略）, form: 絲, role: 香料, optional: true, qty: {value: 1, unit: stalk, raw_text: "紅辣椒1支", evidence: S1, status: sourced}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜仁（切片）, form: 片, role: 香料, qty: {value: 2, unit: clove, raw_text: "蒜仁2顆", evidence: S1, status: sourced}}
   - {id: i_m_wine, concept: ing/cooking_wine, label: 米酒（醃料）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: S1, status: sourced}}
   - {id: i_m_soy, concept: ing/soy_sauce, label: 醬油（醃料）, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油1大匙", evidence: S1, status: sourced}}

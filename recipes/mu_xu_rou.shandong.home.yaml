@@ -27,7 +27,7 @@ ingredients:
 - {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 1, unit: piece, raw_text: "薑一小塊", evidence: S1, status: inferred, note: "補寫依據：來源只寫薑一小塊，以 1 小塊（約拇指大）計，切絲"}}
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 5, unit: g, raw_text: "鹽5克", evidence: S1, status: sourced}}
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 3, unit: g, raw_text: "醬油3克", evidence: S1, status: sourced}}
-- {id: i_wine, concept: ing/rice_wine, label: 米酒, role: 調料, qty: {value: 5, unit: g, raw_text: "料酒5克", evidence: S1, status: sourced, note: "補寫依據：來源寫料酒，台灣家庭以米酒替代，份量照來源 5 克不變"}}
+- {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 5, unit: g, raw_text: "料酒5克", evidence: S1, status: sourced, note: "補寫依據：來源寫料酒，台灣家庭以米酒替代，份量照來源 5 克不變"}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 80, unit: g, raw_text: "油80克", evidence: S1, status: sourced}}
 - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {qualitative: 少許, raw_text: "香油少許", evidence: S1, status: sourced, note: "補寫依據：來源寫香油少許，起鍋前淋入。"}}
 

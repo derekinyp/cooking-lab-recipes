@@ -56,7 +56,7 @@ ingredients:
   - {id: i_pork, concept: ing/pork, label: 豬肉, role: 主料, qty: {value: 200, unit: g, raw_text: "猪肉 200", evidence: S1, status: sourced}}
   - {id: i_celtuce, concept: ing/celtuce_stem, label: 青筍, role: 輔料, qty: {value: 100, unit: g, raw_text: "青笋 100", evidence: S1, status: sourced}, note: "台灣市場常見萵筍／A 菜心近似物替代與否，原文沒寫"}
   - {id: i_woodear, concept: ing/wood_ear, label: 水發木耳, role: 輔料, qty: {value: 30, unit: g, raw_text: "水发木耳 30", evidence: S1, status: sourced}, note: "概念 id 為建議新增（vocab 尚無木耳）"}
-  - {id: i_paolajiao, concept: ing/paolajiao, label: 泡辣椒末, role: 香料, qty: {value: 50, unit: g, raw_text: "泡辣椒末 50", evidence: S1, status: sourced}, note: "概念 id 為建議新增；辣味來源，一開始下鍋（見 A.4.2.3），無法最後分開"}
+  - {id: i_paolajiao, concept: ing/paolajiao, label: 泡辣椒末, role: 香料, optional: true, qty: {value: 50, unit: g, raw_text: "泡辣椒末 50", evidence: S1, status: sourced}, note: "概念 id 為建議新增；辣味來源，一開始下鍋（見 A.4.2.3），無法最後分開"}
   - {id: i_ginger, concept: ing/ginger, label: 薑末, role: 輔料, qty: {value: 7, unit: g, raw_text: "姜米 7", evidence: S1, status: sourced}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 輔料, qty: {value: 15, unit: g, raw_text: "蒜米 15", evidence: S1, status: sourced}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥花, role: 輔料, qty: {value: 25, unit: g, raw_text: "葱花 25", evidence: S1, status: sourced}}

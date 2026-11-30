@@ -27,7 +27,7 @@ ingredients:
 - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 30, unit: ml, raw_text: 醬油30㏄, evidence: S1, status: sourced}}
 - {id: i_rice_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 15, unit: ml, raw_text: 米酒15㏄, evidence: S1, status: sourced}}
 - {id: i_marinade_oil, concept: ing/cooking_oil, label: 食用油（醃料用）, role: 油脂, qty: {value: 15, unit: ml, raw_text: 沙拉油15㏄, evidence: S1, status: sourced}}
-- {id: i_sugar, concept: ing/sugar, label: 糖, role: 調料, qty: {value: 10, unit: g, raw_text: 糖10g, evidence: S1, status: sourced}}
+- {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 10, unit: g, raw_text: 糖10g, evidence: S1, status: sourced}}
 - {id: i_cornstarch, concept: ing/potato_starch, label: 太白粉, role: 芡粉, qty: {value: 15, unit: g, raw_text: 太白粉15g, evidence: S1, status: sourced}}
 states:
 - {id: s_marinated_beef, label: 醃好的牛肉片, role: intermediate}

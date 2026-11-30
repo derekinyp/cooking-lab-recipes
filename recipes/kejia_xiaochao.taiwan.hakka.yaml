@@ -38,7 +38,7 @@ ingredients:
   - {id: i_celery, concept: ing/celery, label: 芹菜, form: 段, role: 輔料, qty: {value: 100, unit: g, raw_text: "芹菜 100克", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_scallion, concept: ing/scallion, label: 蔥段, form: 段, role: 輔料, qty: {value: 20, unit: g, raw_text: "蔥段 20克", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_garlic, concept: ing/garlic, label: 蒜片, form: 片, role: 香料, qty: {value: 1, unit: g, raw_text: "蒜片 1克", evidence: M, status: sourced, note: "M 原量（1 g 是 M 原文數字，看似偏少但照錄）"}}
-  - {id: i_chili, concept: ing/chili_fresh, label: 辣椒（最後分開加）, form: 段, role: 香料, qty: {value: 10, unit: g, raw_text: "辣椒 10克", evidence: M, status: sourced, note: "M 原量。M 原文辣椒與芹菜、蔥段同步拌入；本檔依家庭條件改為最後分開加（見 notes.spicy_split），不辣那份不放"}}
+  - {id: i_chili, concept: ing/chili_fresh, label: 辣椒（最後分開加）, form: 段, role: 香料, optional: true, qty: {value: 10, unit: g, raw_text: "辣椒 10克", evidence: M, status: sourced, note: "M 原量。M 原文辣椒與芹菜、蔥段同步拌入；本檔依家庭條件改為最後分開加（見 notes.spicy_split），不辣那份不放"}}
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "醬油 1大匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_oyster, concept: ing/oyster_sauce, label: 蠔油, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "蠔油 1大匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "米酒 2大匙", evidence: M, status: sourced, note: "M 原量"}}
@@ -218,7 +218,7 @@ actions:
 serving:
   completion:
     - {observe: 上桌溫度與時限, target: 趁熱盛盤食用，室溫放置不超過 2 小時。, method: null, evidence: null, note: 補寫依據：依 USDA 食品安全建議，熟食室溫存放上限為 2 小時。}
-  sensory_target: {color: 五花肉與豆乾帶金黃色，醬色均勻，芹菜呈鮮綠色。, taste: "M 描述『食材香氣層層堆疊，口感、香氣、味道有層次』（非感官目標原文）", texture: 五花肉香韌，豆乾紮實，魷魚有嚼勁，芹菜爽脆。}
+  sensory_target: {color: 五花肉與豆乾帶金黃色，醬色均勻，芹菜呈鮮綠色。, taste: 食材香氣層層堆疊，口感、香氣、味道有層次, texture: 五花肉香韌，豆乾紮實，魷魚有嚼勁，芹菜爽脆。}
 
 notes:
   weekday: "已補寫（2026-11-28）：份量、時間、火候、用量的補寫依據見 notes.time_basis 與各欄位 note"
