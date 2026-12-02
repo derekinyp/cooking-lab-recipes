@@ -375,3 +375,9 @@ concepts:
   - {id: ing/kitchen_twine, zh: 棉繩, note: "東坡肉 2026-12-02"}
   - {id: ing/fresh_fish, zh: 鮮魚, note: "西湖醋魚 2026-12-02"}
   - {id: ing/longjing_tea, zh: 龍井茶葉, note: "龍井蝦仁 2026-12-02"}
+  - {id: ing/vegetarian_meat, zh: 素肉, note: "佛跳牆 2026-12-02"}
+  - {id: ing/winter_bamboo_shoot, zh: 冬筍, note: "佛跳牆 2026-12-02"}
+  - {id: ing/taro, zh: 芋頭, note: "佛跳牆 2026-12-02"}
+  - {id: ing/straw_mushroom, zh: 草菇, note: "佛跳牆 2026-12-02"}
+  - {id: ing/dried_chestnut, zh: 乾栗子, note: "佛跳牆 2026-12-02"}
+  - {id: ing/grass_carp_head, zh: 草魚頭, note: "剁椒魚頭 2026-12-02"}

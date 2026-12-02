@@ -1,0 +1,182 @@
+schema_version: '1.0'
+recipe:
+  id: o_a_jian.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/o_a_jian
+  name:
+    zh_hant: 蚵仔煎
+    zh_hans: 蚵仔煎
+    en: "Oyster Omelet, Fujian Home Style"
+  variant: 閩式家常版
+  summary: 蚵仔與地瓜粉漿、蛋、小白菜同鍋煎成，起鍋淋上甜辣醬的閩式家常小吃。
+  cuisine:
+  - {id: cuisine/min, basis: 閩菜家常小吃，以蚵仔、地瓜粉漿與蛋為主角，屬福建沿海一帶的煎食, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 閩南沿海以地瓜粉漿煎蚵仔的家常做法，台灣家庭沿用同一套材料與順序, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：S1 作法每份放 2 大匙牡蠣、打 1 個蛋，4 個蛋正好煎 4 份，一人一份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蚵仔煎〉
+    url: "https://www.ytower.com.tw/recipe/B02-030"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與六個作法步驟全部取自本頁，份量不與他頁混拼。
+  - id: S2
+    title: 楊桃美食網〈蚵仔煎(7)〉
+    url: "https://www.ytower.com.tw/recipe/B02-0385"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：粉漿先拌勻、蚵仔下鍋略煎、翻面後盛盤淋醬的順序與本頁一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_oyster
+  concept: ing/oyster
+  label: 蚵仔
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 牡蠣150公克, evidence: S1, status: sourced}
+- id: i_bok_choy
+  concept: ing/bok_choy
+  label: 小白菜
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: 小白菜150公克, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 蛋4個, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 0.67, unit: cup, raw_text: 蔥花2/3杯, evidence: S1, status: sourced, note: 補寫依據：原文以 2/3 杯計，數值換算為 0.67。}
+- id: i_sweet_potato_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty: {value: 1, unit: cup, raw_text: 地瓜粉1杯, evidence: S1, status: sourced}
+- id: i_tapioca_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 0.67, unit: cup, raw_text: 太白粉2/3杯, evidence: S1, status: sourced, note: 補寫依據：原文以 2/3 杯計，數值換算為 0.67。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 白胡椒粉2小匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.33, unit: tbsp, raw_text: 鹽1/3大匙, evidence: S1, status: sourced, note: 補寫依據：原文以 1/3 大匙計，數值換算為 0.33。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 糖2大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2.5, unit: cup, raw_text: 水2又1/2杯, evidence: S1, status: sourced}
+- id: i_sweet_chili_sauce
+  concept: ing/sweet_chili_sauce
+  label: 甜辣醬
+  role: 調料
+  optional: true
+  qty: {value: 1.5, unit: cup, raw_text: 甜辣醬1～2杯, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：原文寫 1～2 杯，取中間值 1.5 杯，依實際淋醬量調整。}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 將平底鍋預熱加入適量沙拉油, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：原文只寫適量，取每次煎約 2 大匙。}
+states:
+- {id: s_oyster_drained, label: 瀝乾的蚵仔, role: intermediate}
+- {id: s_bok_choy_cut, label: 切段的小白菜, role: intermediate}
+- {id: s_batter, label: 粉漿, role: intermediate}
+- {id: s_oyster_seared, label: 略煎過的蚵仔, role: intermediate}
+- {id: s_base, label: 定型的粉漿餅, role: intermediate}
+- {id: s_egg_pan, label: 加了蛋與小白菜的蚵仔煎, role: intermediate}
+- {id: s_final, label: 蚵仔煎, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蚵仔洗淨瀝乾，小白菜洗淨切段
+  inputs: [i_oyster, i_bok_choy]
+  outputs: [s_oyster_drained, s_bok_choy_cut]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蚵仔, target: 瀝到不滴水、沒有殘留殼屑, method: 目測}
+  - {observe: 小白菜, target: 切成好入口的長段, method: 目測}
+  note: 補寫依據：來源只寫洗淨瀝乾、洗淨切段，未寫時間；依備料經驗約 2–3 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 地瓜粉、太白粉、白胡椒粉、鹽、糖與水拌勻至粉類溶解，再加入蔥花調成粉漿
+  inputs: [i_sweet_potato_starch, i_tapioca_starch, i_white_pepper, i_salt, i_sugar, i_water, i_scallion]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 粉漿, target: 看不見粉粒、蔥花平均散開, method: 目測}
+  note: 補寫依據：來源只寫拌勻至粉類溶解，未寫時間；依拌漿經驗約 1.5–3 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋預熱後下油，放入 2 大匙蚵仔略煎
+  inputs: [i_cooking_oil, s_oyster_drained]
+  outputs: [s_oyster_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蚵仔, target: 邊緣略收縮、由透明轉白, method: 目測}
+  note: 補寫依據：來源只寫「略煎」，未寫火力與時間；依煎法常識以中火煎 1–2 分鐘。
+- id: a4
+  technique: tech/pan_fry
+  term: 淋入 1 大湯杓粉漿，煎 1 分鐘至將熟
+  inputs: [s_batter, s_oyster_seared]
+  outputs: [s_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 煎1分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 粉漿, target: 由白色轉半透明、底部已定型, method: 目測}
+  note: 補寫依據：火力來源未寫，依煎粉漿常識用中火；時間照來源 1 分鐘。
+- id: a5
+  technique: tech/pan_fry
+  term: 在粉漿上打 1 個蛋，用筷子略攪拌，再放上少許小白菜
+  inputs: [i_egg, s_bok_choy_cut, s_base]
+  outputs: [s_egg_pan]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 半凝固、蛋黃已成片狀散開, method: 目測}
+  - {observe: 小白菜, target: 葉片略軟塌, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；蛋液半凝固才翻得動，依煎蛋常識 30 秒至 1 分鐘。
+- id: a6
+  technique: tech/pan_fry
+  term: 翻面讓蛋液朝下煎熟，盛盤後淋上甜辣醬
+  inputs: [s_egg_pan, i_sweet_chili_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 全部凝固、呈金黃色, method: 目測}
+  - {observe: 餅身邊緣, target: 微酥上色、粉漿透亮不流動, method: 目測}
+  note: 補寫依據：來源只寫「煎熟」，未寫火力與時間；依煎蛋與粉漿常識翻面後中火 1–2 分鐘。食安上蚵仔屬魚蝦類，USDA 建議中心 63°C，家用憑目測與試吃判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 餅身燙口、醬汁溫熱時上桌，上桌後盡快吃完, method: null, evidence: null, note: 補寫依據：現煎粉漿餅放涼會變硬，蚵仔也不宜久放，故趁熱上桌。}
+  sensory_target: {color: 餅身金黃帶白、邊緣微焦，醬汁紅亮, taste: 蚵仔鮮甜、蛋香，醬汁甜中帶辣, texture: 外層微酥、內裡軟糯，蚵仔滑嫩}
+notes: {total_min: '25', time_basis: 補寫依據：備料與拌粉漿約 6 分鐘，4 份現煎每份約 4–5 分鐘，合計約 25 分鐘，超過 20 分鐘，列為週末菜。}
