@@ -1,0 +1,125 @@
+schema_version: '1.0'
+recipe:
+  id: bai_zhuo_xia.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bai_zhuo_xia
+  name:
+    zh_hant: 白灼蝦
+    zh_hans: 白灼虾
+    en: "Blanched Shrimp, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 草蝦放進蔥薑水裡汆燙，撈起盛盤，沾芥末辣椒醬吃，蝦肉鮮甜彈牙。
+  cuisine:
+  - {id: cuisine/yue, basis: 白灼是粵菜以沸水快速燙熟海鮮的基礎做法，本譜以此為骨架, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 蔥薑水去腥、起鍋沾醬的組合見於廣東家常海鮮做法, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料草蝦 300 公克，海鮮主菜每人份約 100 公克，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈白灼蝦〉
+    url: "https://www.ytower.com.tw/recipe/B03-232"
+    level: B
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《20種經典辣椒醬》；材料份量與作法步驟全部以此頁為準，不做混拼。
+  - id: S2
+    title: 楊桃美食網〈白灼蝦(2)〉
+    url: "https://www.ytower.com.tw/recipe/B03-0867"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《小坪數廚房的少油煙料理》；同樣以沸水汆燙蝦子，辣味醬汁另拌，可用來支持「汆燙後沾醬、辣味可分開」的判斷，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 草蝦
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 草蝦300公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑20公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 700, unit: ml, raw_text: 水700cc, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1茶匙, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 芥末辣椒醬
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: 芥末辣椒醬2大匙, evidence: S1, status: sourced}
+states:
+- {id: s_shrimp, label: 擦乾的草蝦, role: intermediate}
+- {id: s_aromatics, label: 拍破的蔥薑, role: intermediate}
+- {id: s_broth, label: 蔥薑水, role: intermediate}
+- {id: s_cooked, label: 汆燙好的蝦, role: intermediate}
+- {id: s_final, label: 白灼蝦, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: 草蝦用廚房紙巾擦乾；蔥、薑拍破備用
+  inputs: [i_shrimp, i_scallion, i_ginger]
+  outputs: [s_shrimp, s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 蝦表面, target: 乾爽、沒有水滴, method: 目測}
+  note: 補寫依據：來源寫「把蝦洗淨瀝乾」，此處改以廚房紙巾擦乾、不沖洗，避免生蝦泡水出水；蔥、薑拍破為來源原步驟。
+- id: a2
+  technique: tech/aromatics
+  term: 鍋中放水，放入拍破的蔥、薑一起煮滾
+  inputs: [i_water, s_aromatics]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯水, target: 大滾、聞得到蔥薑香氣, method: 目測}
+  note: 補寫依據：來源只寫「煮沸」未給火力與時間，依常識表「煮」中火至中大火 180–900 秒，取中大火 4–7 分鐘；蔥薑用量小，煮到香氣出來即可。
+- id: a3
+  technique: tech/blanch
+  term: 加入鹽與米酒，放入草蝦煮約 1 分半後撈起
+  inputs: [s_broth, i_salt, i_rice_wine, s_shrimp]
+  outputs: [s_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 90, raw: 煮約1分半, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦殼顏色, target: 由青轉成鮮紅, method: 目測}
+  - {observe: 蝦身形狀, target: 蝦身捲成 C 形、蝦肉不透明, method: 目測}
+  note: 補寫依據：來源寫「一起煮約1分半」，時間照原文不改；火力來源未寫，汆燙海鮮以大火、湯面持續大滾為準。食安參考 USDA 蝦類 63°C，僅供後台核對。
+- id: a4
+  technique: tech/combine
+  term: 蝦撈起瀝乾盛盤，附上芥末辣椒醬沾食
+  inputs: [s_cooked, i_chili_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 盛盤與沾醬, target: 蝦排整齊、沾醬另裝小碟, method: 目測}
+  note: 補寫依據：來源第 4 步為「食用時沾芥末辣椒醬食用」，此處把沾醬做成另行附上的小碟，不吃辣的人直接吃原味。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 撈起後趁熱上桌，不要泡在湯裡放涼, method: null, evidence: null, note: 補寫依據：蝦燙好後久放會繼續熟化、肉質變硬，撈起即盛盤上桌。}
+  sensory_target: {color: 蝦殼鮮紅、蝦肉白皙, taste: 鮮甜帶淡淡酒香，沾醬微辣, texture: 蝦肉緊實彈牙、不粉不柴}
+notes: {total_min: '15', time_basis: 補寫依據：備料與擦乾、拍破約 5 分鐘，煮蔥薑水 4–7 分鐘，汆燙 1 分半，盛盤 1 分鐘，合計約 13–15 分鐘，取 15 分鐘；在 20 分鐘內，屬平日可做。}

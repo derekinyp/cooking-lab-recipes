@@ -1,0 +1,164 @@
+schema_version: '1.0'
+recipe:
+  id: bao_zai_fan.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bao_zai_fan
+  name:
+    zh_hant: 臘味煲仔飯
+    zh_hans: 腊味煲仔饭
+    en: "Clay Pot Rice with Cured Sausage, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 湯鍋直火煮米，鋪上剖半臘腸同煮至收水，沿鍋緣淋油燒起鍋巴，離火燜透，米粒分明、鍋巴脆香。
+  cuisine:
+  - {id: cuisine/yue, basis: 粵菜煲仔飯做法：湯鍋直火煮米、臘味鋪面、燒出鍋巴, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 臘味煲仔飯為廣東茶樓與街頭常見的飯食, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：米2杯約為2人份（每人約1杯米），臘腸4根分2人各2根。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈臘味煲仔飯〉
+    url: "https://www.ytower.com.tw/recipe/A02-2327"
+    level: B
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：米2杯對水3杯、臘腸4根、青江菜2顆，砂鍋煮米、鋪臘腸聽聲收水、淋油大火燒鍋巴後離火燜的完整程序。
+  - id: S2
+    title: 楊桃美食網〈鮮蝦煲仔飯〉
+    url: "https://www.ytower.com.tw/recipe/B03-0950"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同站煲仔飯做法，印證砂鍋煮飯、小火續煮、熄火後燜的流程與鍋具安排；份量與步驟未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice
+  concept: ing/rice_raw
+  label: 米
+  role: 主料
+  qty: {value: 2, unit: cup, raw_text: 米2杯, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3, unit: cup, raw_text: 水3杯, evidence: S1, status: sourced}
+- id: i_sausage
+  concept: ing/cured_sausage
+  label: 臘腸
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 臘腸4跟, evidence: S1, status: sourced, note: 補寫依據：頁面寫「臘腸4跟」，數量照頁面記為4根。}
+- id: i_bokchoy
+  concept: ing/bok_choy
+  label: 青江菜
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 青江菜2顆, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 準備一匙的油沿著鍋緣加入油, evidence: S1, status: sourced, note: 補寫依據：頁面寫「一匙的油」，以大匙記為1大匙。}
+states:
+- {id: s_pot_rice, label: 湯鍋裡的米與水, role: intermediate}
+- {id: s_sausage_halved, label: 剖半的臘腸, role: intermediate}
+- {id: s_rice_half, label: 半熟米飯, role: intermediate}
+- {id: s_rice_sausage, label: 臘腸鋪面煮到收水的飯, role: intermediate}
+- {id: s_crusted, label: 帶鍋巴的飯, role: intermediate}
+- {id: s_rested_rice, label: 燜透的煲仔飯, role: intermediate}
+- {id: s_greens, label: 燙好的青江菜, role: intermediate}
+- {id: s_final, label: 臘味煲仔飯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 米淘洗兩次放入湯鍋，依一杯米對一杯半水的比例加入水，米粒鋪平。
+  inputs: [i_rice, i_water]
+  outputs: [s_pot_rice]
+  tool: tool/stock_pot
+  params: {}
+  completion:
+  - {observe: 米與水, target: 水面高出米面約一指節，米粒均勻鋪平沒有結塊, method: 目測}
+  note: 補寫依據：頁面只給米水比例，洗米與鋪平依一般家庭煮飯做法補寫，備料時間另計。
+- id: a2
+  technique: tech/cut
+  term: 臘腸用廚房紙巾擦乾表面，每根縱向剖成兩半，不要切成薄片。
+  inputs: [i_sausage]
+  outputs: [s_sausage_halved]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 臘腸, target: 表面乾爽，每根剖成兩條長條，沒有切成薄片, method: 目測}
+  note: 補寫依據：頁面寫臘腸「洗好切對半」，依生肉擦乾不沖洗的原則改為擦乾，切法照頁面。
+- id: a3
+  technique: tech/combine
+  term: 湯鍋放上爐火，火不要開太大，邊煮邊攪拌，等飯呈現濃稠狀再轉小火，此時飯約半熟。
+  inputs: [s_pot_rice]
+  outputs: [s_rice_half]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 把湯鍋放置爐上，火不要開太大, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中米飯, target: 水分明顯變少，攪拌時飯呈濃稠狀、米粒轉半透明, method: 目測}
+  note: 補寫依據：頁面未寫時間，依煮的常識範圍（180–900 秒）取 300–600 秒；火力依頁面「火不要開太大」記為中火。
+- id: a4
+  technique: tech/combine
+  term: 把剖半的臘腸排在半熟飯上，蓋上鍋蓋續煮，聽到米粒裂開的聲響、水分收乾即可。
+  inputs: [s_rice_half, s_sausage_halved]
+  outputs: [s_rice_sausage]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 等到攪拌時發現飯有濃稠狀後開小火, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中米飯, target: 聽到米粒裂開的細微聲響，鍋邊不再冒出水泡，水分已收乾, method: 聽聲}
+  note: 補寫依據：頁面只寫轉小火並以聽聲判斷，未寫時間，依煮的常識範圍取 300–600 秒。
+- id: a5
+  technique: tech/pan_fry
+  term: 沿鍋緣淋一匙油，蓋上鍋蓋開大火燒起鍋巴，約十到十五秒後移離爐火。
+  inputs: [s_rice_sausage, i_oil]
+  outputs: [s_crusted]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 蓋上鍋蓋開大火，約10～15秒就可以移置旁邊, evidence: S1}
+    duration: {min_s: 10, max_s: 15, raw: 約10～15秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鍋底, target: 鍋底傳出滋滋油爆聲、聞到鍋巴香氣, method: 聽聲與聞味}
+  note: 補寫依據：火力與時間照頁面，只把「移置旁邊」寫成移離爐火。
+- id: a6
+  technique: tech/lu
+  term: 湯鍋移到旁邊，利用鍋內餘溫燜十五到二十分鐘，讓米心熟透。
+  inputs: [s_crusted]
+  outputs: [s_rested_rice]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 移置旁邊，用鍋內的溫度去悶15～20分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 1200, raw: 15～20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 米飯, target: 掀蓋蒸氣飽滿，筷子戳得透米粒，鍋底鍋巴呈金黃, method: 目測與筷子測試}
+  note: 補寫依據：頁面寫離火以餘溫燜 15～20 分鐘，時間照頁面，火力欄以最小火力記錄離火餘溫。
+- id: a7
+  technique: tech/blanch
+  term: 另一鍋水燒滾，青江菜整顆下鍋汆燙至葉片翠綠。
+  inputs: [i_bokchoy]
+  outputs: [s_greens]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 青江菜, target: 葉片轉翠綠、菜梗變軟, method: 目測}
+  note: 補寫依據：材料列有青江菜但作法未敘明，依一般家常做法汆燙；火力與時間依汆燙常識（大火 20–180 秒）取 20–60 秒。
+- id: a8
+  technique: tech/combine
+  term: 青江菜排在飯上，臘腸擺回飯面，連湯鍋一起上桌。
+  inputs: [s_rested_rice, s_greens]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params: {}
+  completion:
+  - {observe: 整鍋, target: 青江菜與臘腸分布均勻，湯鍋仍冒著熱氣, method: 目測}
+  note: 補寫依據：頁面未寫盛盤方式，依照片擺法與砂鍋直接上桌的習慣補寫。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱連湯鍋上桌，上桌後儘快吃完，鍋巴才脆, method: null, evidence: null, note: 補寫依據：鍋巴離火後會回軟，依一般家常上桌習慣補寫。}
+  sensory_target: {color: 米粒白淨，鍋底一圈金黃鍋巴，青江菜翠綠, taste: 臘腸鹹香甘甜，油脂香滲入米飯, texture: 米粒分明不黏，鍋巴脆而不焦}
+notes: {total_min: '48', time_basis: 補寫依據：備料約5分鐘、煮米5–10分鐘、鋪臘腸同煮5–10分鐘、燒鍋巴約半分鐘、離火燜15–20分鐘、燙菜約1分鐘、盛盤1分鐘，合計約48分鐘，屬週末菜。}
