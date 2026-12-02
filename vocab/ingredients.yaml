@@ -339,3 +339,10 @@ concepts:
   - {id: ing/winter_melon, zh: 冬瓜, note: "冬瓜丸子湯 2026-12-02"}
   - {id: ing/old_dough, zh: 老麵麵糰, note: "花捲 2026-12-02"}
   - {id: ing/old_ginger, zh: 老薑, note: "豬腳薑 2026-12-02"}
+  - {id: ing/yellow_bell_pepper, zh: 黃椒, note: "黑胡椒牛柳 2026-12-02"}
+  - {id: ing/meat_tenderizer, zh: 嫩精, note: "黑胡椒牛柳 2026-12-02"}
+  - {id: ing/worcestershire_sauce, zh: 梅林辣醬油, alt: [梅林醬油, 伍斯特醬, 英國辣醬油], note: "黑胡椒牛柳 2026-12-03"}
+  - {id: ing/tilapia_fillet, zh: 鯛魚片, note: "茄汁燴魚片 2026-12-02"}
+  - {id: ing/chicken_leg, zh: 雞腿, note: "台式咖哩雞 2026-12-02"}
+  - {id: ing/curry_powder, zh: 咖哩粉, note: "台式咖哩雞 2026-12-02"}
+  - {id: ing/gynura_bicolor, zh: 紅鳳菜, note: "麻油炒紅鳳菜 2026-12-02"}
