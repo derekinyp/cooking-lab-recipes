@@ -330,3 +330,8 @@ concepts:
   - {id: ing/cured_sausage, zh: 臘腸, note: "臘味煲仔飯 2026-12-02"}
   - {id: ing/pork_trotter, zh: 豬腳, note: "豬腳薑 2026-12-02"}
   - {id: ing/sweet_vinegar, zh: 添丁甜醋, note: "豬腳薑 2026-12-02"}
+  - {id: ing/white_fish_fillet, zh: 白肉魚片, note: "酸湯魚 2026-12-02"}
+  - {id: ing/baking_soda, zh: 小蘇打, note: "酸湯魚 2026-12-02"}
+  - {id: ing/fish_sauce, zh: 魚露, note: "酸湯魚 2026-12-02"}
+  - {id: ing/ginger_juice, zh: 薑汁, note: "蘿蔔糕 2026-12-02"}
+  - {id: ing/xo_sauce, zh: 干貝辣醬, note: "蘿蔔糕 2026-12-02"}

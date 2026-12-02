@@ -1,0 +1,333 @@
+schema_version: '1.0'
+recipe:
+  id: suan_tang_yu.guizhou.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/suan_tang_yu
+  name:
+    zh_hant: 酸湯魚
+    zh_hans: 酸汤鱼
+    en: "Sour Fish Soup, Guizhou Home Style"
+  variant: 黔式家常版
+  summary: 番茄炒出紅油後加湯，下白肉魚片與大白菜同煮，湯色紅亮、酸香微辣，魚片滑嫩，湯汁拌飯很順口。
+  cuisine:
+  - {id: cuisine/qian, basis: 貴州黔菜以酸湯煮魚為代表菜式, claim: primary, evidence: S3}
+  - {id: region/guizhou, basis: 源自黔東南凱里的苗族家常做法, claim: primary, evidence: S3}
+  servings: {value: 4, status: sourced, note: 來源標示 4 人份，主料魚片 600 公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: malsati〈Suān Táng Yú – Fisch in saurer Tomaten-Chili-Brühe〉
+    url: "https://malsati.com/rezepte/cMbWU-sun-tng-y-fisch-in-saurer-tomatenchili-bruehe"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，份量與步驟時間都照此頁，用具改為家用湯鍋
+  - id: S2
+    title: Cookidoo〈番茄酸湯魚〉
+    url: "https://cookidoo.international/recipes/recipe/bg/r367061"
+    level: B
+    type: official
+    accessed: '2026-12-03'
+    note: 佐證番茄酸湯配魚片的組合與調味方向
+  - id: S3
+    title: 貴州省文化和旅遊廳〈一魚N吃，千翻的貴州人花樣可真多〉
+    url: "https://whhly.guizhou.gov.cn/xwzx/wldt/202502/t20250220_86925003.html"
+    level: B
+    type: official
+    accessed: '2026-12-03'
+    note: 佐證凱里酸湯魚的產地、用料與大火煮魚的做法
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/white_fish_fillet
+  label: 白肉魚片（鱸魚或鯛魚，去刺）
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 600 g, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1 Stück, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 20, unit: g, raw_text: 20 g, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 1 EL, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油（醃魚用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 1 EL, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: nach Geschmack, evidence: S1, status: inferred, note: 補寫依據：來源寫依口味適量，以 1 小匙為基準，分次下、邊試邊補}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 適量, raw_text: nach Geschmack, evidence: S1, status: inferred, note: 補寫依據：來源寫依口味適量，以 1/4 小匙為基準}
+- id: i_baking_soda
+  concept: ing/baking_soda
+  label: 小蘇打
+  role: 調料
+  optional: true
+  qty: {value: 0.25, unit: tsp, raw_text: ¼ TL, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水或高湯
+  role: 液體
+  qty: {value: 800, unit: ml, raw_text: 800 ml, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: 400 g, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/napa_cabbage
+  label: 大白菜
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 300 g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 100 g, evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2 EL, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 調料
+  optional: true
+  qty: {value: 15, unit: g, raw_text: 15 g, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 3 Stücke, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 15 g, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/black_vinegar
+  label: 烏醋
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 3 EL, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 3 EL, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1 TL, evidence: S1, status: sourced}
+- id: i_soy_broth
+  concept: ing/soy_sauce
+  label: 醬油（煮湯用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 1 EL, evidence: S1, status: sourced}
+- id: i_fish_sauce
+  concept: ing/fish_sauce
+  label: 魚露
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 1 TL, evidence: S1, status: sourced}
+- id: i_pepper_corn
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: ½ TL, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: ½ Bund, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 2 Stücke, evidence: S1, status: sourced}
+- id: i_chili_oil
+  concept: ing/chili_oil
+  label: 辣椒油
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: 2 EL, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 1 TL, evidence: S1, status: sourced}
+states:
+- {id: s_fish_cut, label: 切好的魚片, role: intermediate}
+- {id: s_fish_marinated, label: 醃好的魚片, role: intermediate}
+- {id: s_veg_prepared, label: 切好的蔬菜與辛香料, role: intermediate}
+- {id: s_onion_sweated, label: 炒軟的洋蔥, role: intermediate}
+- {id: s_aromatics, label: 爆香的蒜薑辣椒, role: intermediate}
+- {id: s_tomato_base, label: 番茄酸湯底, role: intermediate}
+- {id: s_soup_base, label: 蔬菜酸湯, role: intermediate}
+- {id: s_soup_seasoned, label: 調好味的酸湯, role: intermediate}
+- {id: s_fish_poached, label: 煮好的魚片與湯, role: intermediate}
+- {id: s_dish_rested, label: 靜置入味的酸湯魚, role: intermediate}
+- {id: s_garnish, label: 香菜與蔥花, role: intermediate}
+- {id: s_final, label: 酸湯魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 魚片用紙巾擦乾，切成一口大小的厚片
+  inputs: [i_fish]
+  outputs: [s_fish_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚片表面, target: 摸起來乾爽、不滴水, method: 目測與手觸}
+  note: 補寫依據：切片約 5 分鐘；生鮮魚肉用紙巾擦乾、不沖洗，下鍋才不會出水讓湯變濁。
+- id: a2
+  technique: tech/marinate
+  term: 魚片拌入蛋白、太白粉、米酒、醬油、鹽與白胡椒粉，靜置入味
+  inputs: [s_fish_cut, i_egg_white, i_starch, i_wine, i_soy, i_salt, i_pepper, i_baking_soda]
+  outputs: [s_fish_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 900, raw: Abgedeckt 10–15 Minuten im Kühlschrank ziehen lassen, is_guide: true, status: sourced}
+  completion:
+  - {observe: 魚片表面, target: 均勻裹上一層薄漿、略帶黏性, method: 目測}
+  note: 補寫依據：抓拌約 1–2 分鐘，連同靜置合計 10–15 分鐘；小蘇打可省略。
+- id: a3
+  technique: tech/cut
+  term: 番茄切塊，大白菜切段，洋蔥切絲，蒜、薑、辣椒切末
+  inputs: [i_tomato, i_cabbage, i_onion, i_garlic, i_ginger, i_chili]
+  outputs: [s_veg_prepared]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜, target: 大小一致、約一口量, method: 目測}
+  note: 補寫依據：家庭備料約 8 分鐘；番茄留三分之二切大塊、三分之一切小塊，小塊後放。
+- id: a4
+  technique: tech/stir_fry
+  term: 食用油下鍋，先把洋蔥炒到透明
+  inputs: [i_oil, s_veg_prepared]
+  outputs: [s_onion_sweated]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: bei mittlerer Hitze, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: Zwiebel 2–3 Minuten anschwitzen, is_guide: true, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 邊緣轉透明、還沒上色, method: 目測}
+  note: 補寫依據：家用湯鍋導熱比原頁的大鍋快，火候維持中火，洋蔥下鍋後要翻動。
+- id: a5
+  technique: tech/aromatics
+  term: 下蒜末、薑末與辣椒，炒到香氣出來
+  inputs: [s_onion_sweated, s_veg_prepared]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: bei mittlerer Hitze, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: weitere 1–2 Minuten unter Rühren anbraten, is_guide: true, status: sourced}
+  completion:
+  - {observe: 鍋中辛香料, target: 香氣明顯、顏色沒有變深, method: 嗅聞與目測}
+  note: 補寫依據：蒜薑切末後受熱快，全程要翻炒，聞到香氣就進下一步。
+- id: a6
+  technique: tech/stir_fry
+  term: 番茄糊先炒開，再下番茄塊炒到出水
+  inputs: [s_aromatics, i_tomato_paste, s_veg_prepared]
+  outputs: [s_tomato_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: Tomatenmark ... 1 Minute anrösten ... 3–4 Minuten mitbraten, is_guide: true, status: sourced}
+  completion:
+  - {observe: 番茄與鍋底, target: 番茄出水、邊緣化開，鍋底出現紅油, method: 目測}
+  note: 補寫依據：這步原頁只寫炒的時間沒寫火力，沿用前一步的中火；番茄要壓一壓才會出汁。
+- id: a7
+  technique: tech/combine
+  term: 加水或高湯與砂糖、醬油、魚露，放大白菜煮到微軟
+  inputs: [s_tomato_base, i_water, s_veg_prepared, i_sugar, i_soy_broth, i_fish_sauce, i_pepper]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: Bei mittlerer Hitze 8–10 Minuten köcheln lassen, evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: 8–10 Minuten, is_guide: true, status: sourced}
+  completion:
+  - {observe: 大白菜梗, target: 筷子戳得過去、葉片仍帶一點脆, method: 筷子測試}
+  note: 補寫依據：湯滾後轉中火，水面維持小滾；白菜梗先下、葉片後下。
+- id: a8
+  technique: tech/combine
+  term: 下烏醋與花椒，邊攪邊試味道
+  inputs: [s_soup_base, i_vinegar, i_pepper_corn, i_salt]
+  outputs: [s_soup_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯, target: 入口先酸、尾韻帶番茄甜與微辣, method: 試吃}
+  note: 補寫依據：來源沒寫這步的火力與時間，依一般家常做法以小火拌 2 分鐘；烏醋先下一半，試過再補，花椒可省略。
+- id: a9
+  technique: tech/combine
+  term: 魚片一片片滑進湯裡，小火煮到剛好變白
+  inputs: [s_soup_seasoned, s_fish_marinated]
+  outputs: [s_fish_poached]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: Hitze der Brühe auf niedrig-mittel reduzieren, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: 3–5 Minuten sanft ziehen lassen, is_guide: true, status: sourced}
+  completion:
+  - {observe: 魚片, target: 整片轉白、中心不再透明, method: 目測, evidence: S1}
+  note: 補寫依據：魚片要平鋪不要疊，湯面只能小滾；用湯匙輕推一次就好，避免魚片散開。
+- id: a10
+  technique: tech/combine
+  term: 關火靜置，讓魚片吸飽湯汁
+  inputs: [s_fish_poached]
+  outputs: [s_dish_rested]
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 5 Minuten ruhen lassen, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯面與魚片, target: 湯面平靜、魚片看起來飽滿, method: 目測}
+  note: 補寫依據：靜置時不要加蓋猛煮，保持湯溫即可。
+- id: a11
+  technique: tech/cut
+  term: 香菜撕小段，青蔥切細圈
+  inputs: [i_cilantro, i_scallion]
+  outputs: [s_garnish]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香菜與青蔥, target: 香菜葉片完整、蔥圈均勻, method: 目測}
+  note: 補寫依據：約 2 分鐘；香菜用手撕比刀切香。
+- id: a12
+  technique: tech/combine
+  term: 連湯帶料盛進碗裡，撒香菜、蔥花，淋辣椒油與香油
+  inputs: [s_dish_rested, s_garnish, i_chili_oil, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 每一碗, target: 都有魚片、白菜與湯，表面點上香菜與辣椒油, method: 目測}
+  note: 補寫依據：約 2 分鐘；辣椒油與香油依個人加，不辣的那碗跳過辣椒油。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還熱時上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：魚片泡在熱湯裡放久會散開，湯也會越放越酸。}
+  sensory_target: {color: 湯色紅亮、表面浮一層紅油, taste: 先酸後鮮、尾韻微辣帶番茄甜, texture: 魚片滑嫩、大白菜梗仍帶脆}
+notes: {total_min: '60', time_basis: 補寫依據：備料與各步驟時間合計約 60 分鐘，超過 20 分鐘，列為週末菜。}

@@ -28,6 +28,7 @@ tradition:
     - {id: cuisine/jin, zh: 晉菜, alt: [山西菜], en: Shanxi cuisine, source: SELF}
     - {id: cuisine/gan, zh: 贛菜, alt: [江西菜], en: Jiangxi cuisine, source: SELF}
     - {id: cuisine/e, zh: 鄂菜, alt: [湖北菜], en: Hubei cuisine, source: SELF}
+    - {id: cuisine/qian, zh: 黔菜, alt: [貴州菜], en: Guizhou cuisine, source: SELF}
     - {id: cuisine/gui, zh: 桂菜, alt: [廣西菜], en: Guangxi cuisine, source: SELF}
     - {id: cuisine/xinjiang, zh: 新疆菜, alt: [新疆家常], en: Xinjiang cuisine, source: SELF}
     - {id: cuisine/italian, zh: 義大利菜, alt: [], en: Italian cuisine, group: 西菜, source: SELF}
