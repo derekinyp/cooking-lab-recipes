@@ -1,0 +1,217 @@
+schema_version: '1.0'
+recipe:
+  id: hu_jiao_zhu_du_ji.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hu_jiao_zhu_du_ji
+  name:
+    zh_hant: 胡椒豬肚雞
+    zh_hans: 胡椒猪肚鸡
+    en: "White Pepper Pork Stomach Chicken Soup, Guangdong Home Style"
+  variant: 廣式家常版
+  summary: 白胡椒粒炒香後與切塊文昌雞、豬肚絲同煮，湯色金黃、胡椒香氣溫潤，是廣東家常的暖身湯品。
+  cuisine:
+  - {id: cuisine/yue, basis: 白胡椒粒與豬肚、雞同鍋煲煮，是粵式湯品的典型組合, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 胡椒豬肚雞出自廣東，家常以湯鍋煲煮成湯菜, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：高湯與水共 800cc，以每人 250–300 毫升湯汁估算約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈胡椒豬肚雞湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26149435"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量、材料與步驟均依此頁，頁面為家庭料理分享型食譜。
+  - id: S2
+    title: Cookpad 台灣〈胡椒豬肚雞〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16591301"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：豬肚清洗與胡椒拍碎的做法可與主來源對照，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/wenchang_chicken
+  label: 文昌雞（切塊）
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 綠野農莊文昌雞 1盒, evidence: S1, status: sourced, note: 來源以 1 盒計，這裡的 1 份即為 1 盒已切塊的文昌雞。}
+- id: i_pork_stomach
+  concept: ing/pork_stomach
+  label: 豬肚絲
+  role: 主料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 豬肚 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，這裡以 1 份豬肚絲計。}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 高湯及水 各400cc, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 高湯及水 各400cc, evidence: S1, status: sourced}
+- id: i_white_pepper_corn
+  concept: ing/white_peppercorn
+  label: 白胡椒粒
+  role: 香料
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 白胡椒粒及米酒 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，依一般家庭做法以 1 大匙計。}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 白胡椒粒及米酒 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，汆燙用水以 1 大匙計。}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞
+  role: 輔料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 枸杞及紅棗 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以 1 小匙計。}
+- id: i_jujube
+  concept: ing/dried_jujube
+  label: 紅棗
+  role: 輔料
+  qty: {value: 3, unit: piece, qualitative: 少許, raw_text: 枸杞及紅棗 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以 3 粒計。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 鹽及白胡椒粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，起鍋調味以 1 小匙計，可視口味增減。}
+- id: i_white_pepper_powder
+  concept: ing/white_pepper_powder
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 鹽及白胡椒粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以 1 小匙計，分兩次使用。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 鍋中倒入些許油後，放入白胡椒粒炒香。, evidence: S1, status: inferred, note: 補寫依據：來源作法寫「些許油」，以 1 大匙計。}
+states:
+- {id: s_chicken_blanched, label: 汆燙後的雞塊, role: intermediate}
+- {id: s_pork_prepared, label: 汆燙後的豬肚絲, role: intermediate}
+- {id: s_goji_jujube, label: 泡軟的枸杞與紅棗, role: intermediate}
+- {id: s_hot_stock, label: 煮滾的高湯, role: intermediate}
+- {id: s_pepper_oil, label: 白胡椒香料油, role: intermediate}
+- {id: s_chicken_browned, label: 煎至金黃的雞塊, role: intermediate}
+- {id: s_chicken_pork, label: 雞塊與豬肚絲, role: intermediate}
+- {id: s_soup_boiling, label: 煮滾的湯料, role: intermediate}
+- {id: s_final, label: 胡椒豬肚雞, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 雞塊汆燙去血水
+  inputs: [i_chicken, i_cooking_wine]
+  outputs: [s_chicken_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞塊表面, target: 由生轉白，血水與浮沫浮起, method: 目測}
+  - {observe: 雞肉狀態, target: 表面變色就撈起，不必煮到熟透, method: 目測}
+  note: 補寫依據：來源只寫川燙，未寫火力與時間，依汆燙常識以大火 1–3 分鐘；撈起後以冷水沖去表面浮沫並瀝乾。
+- id: a2
+  technique: tech/blanch
+  term: 豬肚絲汆燙去腥
+  inputs: [i_pork_stomach]
+  outputs: [s_pork_prepared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 浮沫, target: 不再增加，腥味轉為清淡, method: 目測與嗅覺}
+  - {observe: 豬肚絲口感, target: 有彈性但不硬韌, method: 試吃}
+  note: 補寫依據：來源未寫豬肚前處理，依一般家庭做法先以滾水汆燙去腥再瀝乾；用市場處理好的熟豬肚絲可縮短時間。
+- id: a3
+  technique: tech/combine
+  term: 枸杞與紅棗泡水
+  inputs: [i_goji, i_jujube]
+  outputs: [s_goji_jujube]
+  tool: tool/bowl
+  completion:
+  - {observe: 紅棗, target: 皺褶略鬆、按下去變軟, method: 目測與觸摸}
+  - {observe: 枸杞, target: 吸水膨脹、變軟, method: 目測}
+  note: 補寫依據：來源只寫泡水備用，未寫時間，以泡到材料回軟為準，約 10 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 高湯與水加熱至滾
+  inputs: [i_stock, i_water]
+  outputs: [s_hot_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯面, target: 大滾、蒸氣明顯上冒, method: 目測}
+  note: 補寫依據：來源只寫加熱至滾，未寫火力與時間，依煮湯常識以中大火 3–5 分鐘。
+- id: a5
+  technique: tech/aromatics
+  term: 白胡椒粒炒香
+  inputs: [i_oil, i_white_pepper_corn]
+  outputs: [s_pepper_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 胡椒粒, target: 粒粒跳動、嗆香明顯, method: 目測與嗅覺}
+  - {observe: 胡椒粒顏色, target: 略轉金黃但沒有焦黑, method: 目測}
+  note: 補寫依據：來源只寫炒香，未寫火力與時間，依爆香常識以小火至中火 30–90 秒，胡椒易焦須不停翻動。
+- id: a6
+  technique: tech/pan_fry
+  term: 雞塊煎至金黃
+  inputs: [s_chicken_blanched, s_pepper_oil]
+  outputs: [s_chicken_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞皮, target: 呈金黃色、油脂釋出, method: 目測}
+  - {observe: 雞肉, target: 表面金黃、不黏鍋, method: 目測}
+  note: 補寫依據：來源只寫略煎至金黃，未寫火力與時間，依煎的常識以中火 2–4 分鐘。
+- id: a7
+  technique: tech/stir_fry
+  term: 豬肚絲略炒
+  inputs: [s_chicken_browned, s_pork_prepared]
+  outputs: [s_chicken_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 豬肚絲, target: 邊緣略微收縮、與雞塊拌勻, method: 目測}
+  note: 補寫依據：來源只寫略炒，未寫火力與時間，依炒的常識以中大火 1–2 分鐘。
+- id: a8
+  technique: tech/combine
+  term: 加入枸杞紅棗與高湯煮至滾
+  inputs: [s_chicken_pork, s_goji_jujube, i_white_pepper_powder, s_hot_stock]
+  outputs: [s_soup_boiling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯面, target: 再次大滾、胡椒香氣散出, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫煮至滾，未寫火力與時間，依煮的常識以中火 2–3 分鐘。
+- id: a9
+  technique: tech/braise_red
+  term: 蓋鍋小火煮 20 分鐘後調味
+  inputs: [s_soup_boiling, i_salt, i_white_pepper_powder]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 小火加熱20分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯色, target: 金黃透亮、表面浮一層雞油, method: 目測}
+  - {observe: 雞肉與豬肚, target: 筷子戳得穿、肉質軟嫩, method: 筷子戳}
+  - {observe: 味道, target: 鹹度與胡椒辣度可用鹽與白胡椒粉調整, method: 試吃}
+  note: 補寫依據：來源寫明小火加熱 20 分鐘與最後以鹽、白胡椒粉調味；禽肉中心須達 74°C（USDA），家中無溫度計，改以筷子戳穿、肉汁清澈判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，室溫放置不超過 2 小時，未吃完冷藏並徹底加熱再吃, method: null, evidence: null, note: 補寫依據：湯品宜趁熱食用，室溫放置以 2 小時為限。}
+  sensory_target: {color: 湯色金黃透亮、表面浮一層琥珀色雞油, taste: 胡椒香氣溫潤帶微辣、湯汁鮮甜不死鹹, texture: 雞肉扎實不乾柴、豬肚絲軟中帶彈}
+notes: {total_min: '55', time_basis: 補寫依據：備料與泡水約 15 分鐘，汆燙、炒香、煎炒與煮滾合計約 20 分鐘，最後小火 20 分鐘，全程約 55 分鐘，超過 20 分鐘，屬週末菜。}
