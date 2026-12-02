@@ -1,0 +1,131 @@
+schema_version: '1.0'
+recipe:
+  id: mi_jiu_zheng_xia.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mi_jiu_zheng_xia
+  name:
+    zh_hant: 米酒蒸蝦
+    zh_hans: 米酒蒸虾
+    en: "Steamed Shrimp with Rice Wine, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 大白蝦鋪上蒜、薑、紅辣椒與青蔥，淋米酒和魚露後用電鍋蒸，鮮香帶微酸，輕鬆上桌。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以米酒、蒜、薑、辣椒與魚露調味，再用電鍋蒸熟，是台灣家庭常見的家常做法。, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的家庭版電鍋蒸蝦。, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料為 9 隻大白蝦，以每人 4–5 隻估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈米酒蒸蝦〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15161807"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法均取此頁，材料為大白蝦、米酒、蒜、紅辣椒、薑、青蔥、魚露、黑胡椒，另於作法中加檸檬汁。
+  - id: S2
+    title: 楊桃美食網〈紹興蒸蝦〉
+    url: "https://www.ytower.com.tw/recipe/B03-0682"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣以酒與辛香料蒸蝦，並寫明大火蒸製，可作為蒸製技法參考；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/large_shrimp
+  label: 大白蝦
+  role: 主料
+  qty: {value: 9, unit: piece, raw_text: 大白蝦 9 隻, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒 2 大匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜 3 瓣, evidence: S1, status: sourced}
+- id: i_red_chili
+  concept: ing/chili_fresh
+  label: 紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: stalk, raw_text: 紅辣椒 2 支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 薑 1 塊, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 青蓖 1 支, evidence: S1, status: sourced}
+- id: i_fish_sauce
+  concept: ing/fish_sauce
+  label: 魚露
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 魚露 1 小匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以 1 小匙作為家庭可操作的基準，可依口味增減。}
+- id: i_lemon_juice
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 最後又加了1-2匙檸檬汁, evidence: S1, status: inferred, note: 補寫依據：來源作法寫「1-2匙檸檬汁」，取 2 大匙，可依口味減為 1 大匙。}
+states:
+- {id: s_shrimp_ready, label: 處理好的蝦, role: intermediate}
+- {id: s_aromatics, label: 切好的辛香料, role: intermediate}
+- {id: s_seasoned, label: 鋪好料的蝦盤, role: intermediate}
+- {id: s_final, label: 米酒蒸蝦, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蝦子擦乾後剪掉鬚鬚、蝦腳與頭刺，擺入耐熱盤中。
+  inputs: [i_shrimp]
+  outputs: [s_shrimp_ready]
+  tool: tool/knife
+  completion:
+  - {observe: 蝦子, target: 鬚鬚、蝦腳與頭刺都已去除，蝦身完整不破, method: 目測}
+  note: 補寫依據：來源作法為清洗後再處理；生蝦改以紙巾擦乾，避免沖洗時水花四濺、汙染檯面。
+- id: a2
+  technique: tech/cut
+  term: 蒜切末，紅辣椒與青蔥切小段，薑切絲。
+  inputs: [i_garlic, i_red_chili, i_scallion, i_ginger]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 辛香料, target: 蒜成細末、辣椒與蔥成小段、薑成細絲，粗細一致, method: 目測}
+  note: 補寫依據：依來源作法 2 的切法，切成方便鋪在蝦身上的大小。
+- id: a3
+  technique: tech/combine
+  term: 辛香料平均鋪在蝦上，淋上米酒與魚露，撒黑胡椒，再淋檸檬汁，放入電鍋。
+  inputs: [s_shrimp_ready, s_aromatics, i_cooking_wine, i_fish_sauce, i_black_pepper, i_lemon_juice]
+  outputs: [s_seasoned]
+  tool: tool/bowl
+  completion:
+  - {observe: 蝦盤, target: 辛香料分布平均，調味料均勻淋在蝦身上，盤底沒有積太多湯水, method: 目測}
+  note: 補寫依據：依來源作法 3，米酒沿蝦身淋、魚露與黑胡椒撒勻，檸檬汁最後淋上。
+- id: a4
+  technique: tech/blanch
+  term: 外鍋加一量杯水，按下開關蒸至跳起。
+  inputs: [s_seasoned]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦殼與蝦肉, target: 蝦殼轉鮮紅、蝦肉由透明變乳白且緊實, method: 目測}
+  - {observe: 盤底湯汁, target: 湯汁清澈不混濁, method: 目測}
+  note: 補寫依據：來源只寫外鍋加一量杯水、等候開關跳起，未寫時間；一杯水以電鍋蒸蝦約 8–10 分鐘，跳起即可，久蒸肉會變硬。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：海鮮蒸好降溫後易出水、風味變差，開關跳起即上桌最好。}
+  sensory_target: {color: 蝦殼鮮紅、盤底湯汁清澈，蔥綠與紅辣椒點綴, taste: 米酒香氣與魚露鹹鮮，蝦肉帶自然甜味與檸檬微酸, texture: 蝦肉緊實彈牙，不粉不軟}
+notes: {total_min: '16', time_basis: 補寫依據：處理蝦約 3 分鐘、切辛香料約 2 分鐘、鋪料調味約 1 分鐘，加上電鍋蒸 8–10 分鐘，合計約 16 分鐘以內。}

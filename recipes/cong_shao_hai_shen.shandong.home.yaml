@@ -1,0 +1,224 @@
+schema_version: '1.0'
+recipe:
+  id: cong_shao_hai_shen.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cong_shao_hai_shen
+  name:
+    zh_hant: 蔥燒海參
+    zh_hans: 葱烧海参
+    en: "Braised Sea Cucumber with Scallions, Shandong Style"
+  variant: 魯式家常版
+  summary: 小火煸出蔥油與蔥香雞湯，再用醬油滷水把海參煨入味，起鍋勾薄芡，鹹鮮甘醇、蔥香壓過海味。
+  cuisine:
+  - {id: cuisine/lu, basis: 以蔥油、醬油與高湯煨燒收汁，是魯菜常見的燒法, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 蔥燒是山東經典燒法，海參配大量蔥段同燒, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料海參300公克，依每人份100至120公克計約2至3人，取2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蔥燒海參〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15545348"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與步驟數字均依此頁逐字採用。
+  - id: S2
+    title: Cookpad 台灣〈蔥燒海參〉另一版本
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/4303030"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；僅核對材料品項與手法，不採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_sea_cucumber
+  concept: ing/sea_cucumber
+  label: 海參
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 海參300g, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 葸2大把, evidence: S1, status: sourced, note: 補寫依據：材料表作「葸2大把」，即蔥兩大把，用於煸蔥油與熬湯。}
+- id: i_scallion_white
+  concept: ing/scallion
+  label: 蔥（蔥白段）
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced, note: 補寫依據：作法另取約4支蔥白，備料時從兩大把蔥裡挑粗壯的補足。}
+- id: i_bok_choy
+  concept: ing/bok_choy
+  label: 青江菜
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 青江菜三棵, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 0.5, unit: cup, raw_text: 油1/2杯, evidence: S1, status: sourced}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 清雞湯
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 史雲生清雞湯300cc, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 再取一鍋子入300cc的水, evidence: S1, status: sourced, note: 補寫依據：汆燙海參與燙青菜的清水另備，不計入這300毫升。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油3大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1茶匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2茶匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 白胡椒粉少許, evidence: S1, qualitative: 少許, status: inferred, note: 補寫依據：來源寫「少許」，備一小匙，下滷水與起鍋前酌量撒。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 薑1塊, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 水澱粉適量, evidence: S1, qualitative: 適量, status: inferred, note: 補寫依據：來源寫「適量」，以1大匙太白粉加等量水調開，視湯汁多寡增減。}
+states:
+- {id: s_sea_cucumber_clean, label: 海參（剪開去沙腸、切塊）, role: intermediate}
+- {id: s_scallion_oil, label: 蔥油, role: intermediate}
+- {id: s_scallion_fried, label: 煸至金黃的蔥段, role: intermediate}
+- {id: s_scallion_stock, label: 蔥香雞湯, role: intermediate}
+- {id: s_sea_cucumber_blanched, label: 汆燙去腥的海參, role: intermediate}
+- {id: s_sea_cucumber_lu, label: 滷水煨過的海參, role: intermediate}
+- {id: s_bok_choy_blanched, label: 燙好的青江菜, role: intermediate}
+- {id: s_scallion_white_fried, label: 煸香的蔥白與蔥油, role: intermediate}
+- {id: s_hai_shen_braised, label: 收汁勾芡的蔥燒海參, role: intermediate}
+- {id: s_final, label: 蔥燒海參, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 海參用剪刀剪開肚子，去除沙腸與內臟，洗淨後切塊
+  inputs: [i_sea_cucumber]
+  outputs: [s_sea_cucumber_clean]
+  tool: tool/knife
+  completion:
+  - {observe: 海參內壁, target: 沙腸與內臟清乾淨、摸不到沙粒, method: 目測與手摸}
+  note: 補寫依據：海參選市場已泡軟處理好的，剪開後用冷水沖淨，不要用力搓。
+- id: a2
+  technique: tech/pan_fry
+  term: 冷油開小火，放入蔥段煸到金黃，撈出蔥段、倒出蔥油備用
+  inputs: [i_scallion, i_cooking_oil]
+  outputs: [s_scallion_oil, s_scallion_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 開小火, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥段顏色, target: 金黃色、邊緣微焦, method: 目測}
+  - {observe: 油面香氣, target: 聞得到明顯蔥香, method: 聞}
+  note: 補寫依據：來源只寫小火、未寫時間；兩大把蔥段小火慢煸約5至8分鐘才會金黃，火大會焦苦。
+- id: a3
+  technique: tech/combine
+  term: 金黃蔥段放入清雞湯，熬出香味後撈出蔥段
+  inputs: [s_scallion_fried, i_chicken_stock]
+  outputs: [s_scallion_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面與香氣, target: 湯滾、聞得到蔥香, method: 目測與聞}
+  note: 補寫依據：來源未寫火力與時間，依煮法的常識以中火3至5分鐘。
+- id: a4
+  technique: tech/blanch
+  term: 鍋中水滾後放入煸過的蔥段、拍碎的薑與米酒，轉小火放海參稍微煮軟後撈出
+  inputs: [s_sea_cucumber_clean, i_ginger, i_cooking_wine, s_scallion_fried, i_water]
+  outputs: [s_sea_cucumber_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 海參手感, target: 稍微軟化、筷子戳得過去, method: 筷子戳}
+  note: 補寫依據：來源只寫轉小火與稍微煮軟，未寫時間；水滾轉小火煮3至5分鐘。
+- id: a5
+  technique: tech/lu
+  term: 另起一鍋，300毫升水加醬油、砂糖、鹽與白胡椒粉煮成滷水，放入海參煨入味
+  inputs: [s_sea_cucumber_blanched, i_water, i_soy_sauce, i_sugar, i_salt, i_white_pepper]
+  outputs: [s_sea_cucumber_lu]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 滷汁與海參, target: 滷汁略收、海參均勻上色, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依燉滷常識以中小火煨15至20分鐘，海參不耐久煮，湯面微滾即可。
+- id: a6
+  technique: tech/blanch
+  term: 湯鍋清水燒開，加少許鹽與蔥油，青江菜汆燙至斷生撈出
+  inputs: [i_bok_choy, i_salt, s_scallion_oil, i_water]
+  outputs: [s_bok_choy_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 將水燒開, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜梗顏色, target: 轉翠綠、筷子夾得斷, method: 目測與筷子}
+  note: 補寫依據：來源只寫川燙至斷生、未寫時間；水大滾後30至60秒即撈出，泡久會軟。
+- id: a7
+  technique: tech/aromatics
+  term: 炒鍋放2大匙蔥油，小火慢煸蔥白至香
+  inputs: [s_scallion_oil, i_scallion_white]
+  outputs: [s_scallion_white_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 慢火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥白, target: 邊緣微焦、香氣出來, method: 目測與聞}
+  note: 補寫依據：來源寫慢火煸香、未寫時間；材料表寫蔥2支、作法寫取約4支蔥白，以4支為準，小火煸2至3分鐘。
+- id: a8
+  technique: tech/braise_red
+  term: 海參放入蔥香雞湯，小火煨到收汁入味，淋太白粉水勾薄芡
+  inputs: [s_sea_cucumber_lu, s_scallion_stock, s_scallion_white_fried, i_starch_slurry]
+  outputs: [s_hai_shen_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 收到略稠、能沾附在海參上, method: 目測}
+  - {observe: 芡汁, target: 薄薄一層、透亮不結塊, method: 目測}
+  note: 補寫依據：來源寫小火煨收汁入味、未寫時間；約3至5分鐘，太白粉水下鍋前再攪勻、分次淋。
+- id: a9
+  technique: tech/combine
+  term: 海參盛盤，燙好的青江菜沿盤邊排好
+  inputs: [s_hai_shen_braised, s_bok_choy_blanched]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 擺盤, target: 海參置中、青江菜沿盤邊排整齊, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後10分鐘內吃完, method: null, evidence: null, note: 補寫依據：勾芡的菜放涼會出水，蔥香也會散掉。}
+  sensory_target: {color: 醬色透亮、綴著青綠菜色, taste: 鹹鮮甘醇、蔥香明顯、無腥味, texture: 海參軟糯帶彈、芡汁滑順}
+notes: {total_min: '55', time_basis: 補寫依據：備料約10分鐘，加上各步驟合計約45分鐘，總計約55分鐘，超過20分鐘，屬週末菜。}
