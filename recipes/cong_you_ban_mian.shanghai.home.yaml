@@ -1,0 +1,120 @@
+schema_version: '1.0'
+recipe:
+  id: cong_you_ban_mian.shanghai.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cong_you_ban_mian
+  name:
+    zh_hant: 蔥油拌麵
+    zh_hans: 葱油拌面
+    en: "Scallion Oil Noodles, Shanghai Home Style"
+  variant: 滬式家常版
+  summary: 豬油小火慢煸青蔥取香，拌上鹹甜醬汁的上海家常麵，油亮噴香。
+  cuisine:
+  - {id: cuisine/hu, basis: 滬式本幫家常麵點，以豬油煸青蔥取蔥香、醬油與砂糖調成濃油赤醬為做法主軸, claim: primary, evidence: S1}
+  - {id: region/shanghai, basis: 蔥油拌麵是上海家庭常見的乾拌麵，材料只有青蔥、豬油與幾樣基本調味, claim: primary, evidence: S1}
+  servings: {value: 1, status: inferred, note: 補寫依據：主料為熟麵條一把，約為一人份；醬汁為一鍋份量，拌完麵後鍋中會留少許餘醬。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蔥油拌麵〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25016025"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，份量與步驟全部依此頁；材料六項、作法五道，皆為家庭小份量做法
+  - id: S2
+    title: Cookpad 台灣〈蔥油拌麵（澎湃版）〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26515983"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，同為蔥油拌麵但另加中卷、蝦與肉片，僅作技法與調味方向的旁證，份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 4, unit: stalk, raw_text: 青蔥 4支, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 豬油 2大匙, evidence: S1, status: sourced}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 蠔油 1大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油 1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖 1大匙, evidence: S1, status: sourced}
+- id: i_noodles
+  concept: ing/wheat_noodles
+  label: 熟麵條
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 熟麵條 1把, evidence: S1, status: sourced}
+states:
+- {id: s_scallion_oil, label: 蔥油, role: intermediate}
+- {id: s_fried_scallion, label: 炸香的蔥段, role: intermediate}
+- {id: s_scallion_sauce, label: 蔥油醬, role: intermediate}
+- {id: s_dressed_noodles, label: 拌好醬汁的麵, role: intermediate}
+- {id: s_final, label: 蔥油拌麵, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 豬油加蔥段，小火煸至金黃焦香後取出蔥段，保留鍋中蔥油
+  inputs: [i_lard, i_scallion]
+  outputs: [s_scallion_oil, s_fried_scallion]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火煸至金黃焦香, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥段顏色, target: 金黃、邊緣略帶焦色，鍋中飄出蔥香, method: 目測與聞香}
+  note: 補寫依據：來源只寫小火煸至金黃焦香，未給時間；四支蔥段以小火慢煸，一般家庭約需 5–8 分鐘，先下蔥白、後下蔥綠較不易焦黑，蔥段撈起備用，鍋中留蔥油。
+- id: a2
+  technique: tech/combine
+  term: 蔥油中加入蠔油、醬油、糖，以小火煮勻
+  inputs: [s_scallion_oil, i_oyster_sauce, i_soy_sauce, i_sugar]
+  outputs: [s_scallion_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 以小火煮勻, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 砂糖融化、醬汁拌勻並冒小泡, method: 目測}
+  note: 補寫依據：來源未給煮醬時間，小火煮到糖融化、醬汁拌勻約 1–2 分鐘即可，火太大砂糖容易焦苦。
+- id: a3
+  technique: tech/combine
+  term: 關火，放入熟麵條拌勻
+  inputs: [s_scallion_sauce, i_noodles]
+  outputs: [s_dressed_noodles]
+  tool: tool/wok
+  params: {}
+  completion:
+  - {observe: 麵條, target: 每根麵條都均勻裹上醬色、鍋底不留湯汁, method: 目測}
+  note: 補寫依據：來源寫關火後才下麵拌，先關火可避免醬汁收乾燒焦；麵條下鍋前要徹底瀝乾，水分太多會稀釋醬汁。
+- id: a4
+  technique: tech/combine
+  term: 加入炸香的蔥段即可完成
+  inputs: [s_dressed_noodles, s_fried_scallion]
+  outputs: [s_final]
+  tool: tool/wok
+  params: {}
+  completion:
+  - {observe: 成品, target: 蔥段鋪在麵上、香氣明顯, method: 目測}
+  note: 補寫依據：來源最後一步只寫加入炸香的蔥段，未指定手法；把先前撈起的蔥段鋪回麵上拌一下即可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好趁熱上桌，儘快吃完, method: null, evidence: null, note: 補寫依據：麵條放涼會黏結，蔥油香氣也會散去，建議一拌好就上桌。}
+  sensory_target: {color: 麵條油亮帶醬色、蔥段金黃, taste: 鹹甜平衡、蔥香濃厚, texture: 麵條滑順裹醬、蔥段微脆}
+notes: {total_min: '20', time_basis: 補寫依據：備料約 8 分鐘（洗蔥切段、煮麵），煸蔥 5–8 分鐘，煮醬 1–2 分鐘，拌麵與盛盤約 2–3 分鐘，合計約 20 分鐘。}
