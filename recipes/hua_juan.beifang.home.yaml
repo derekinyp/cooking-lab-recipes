@@ -1,0 +1,121 @@
+schema_version: '1.0'
+recipe:
+  id: hua_juan.beifang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hua_juan
+  name:
+    zh_hant: 花捲
+    zh_hans: 花卷
+    en: "Steamed Scallion Rolls, Northern Home Style"
+  variant: 北方家常版
+  summary: 以老麵麵糰桿開，抹油撒鹽與蔥花後捲起、分切壓形，再以大火蒸成的北方家常花捲。
+  cuisine:
+  - {id: cuisine/beifang, basis: 以小麥麵糰捲入油、鹽與蔥花後蒸製的北方家常麵食，常見於華北家庭餐桌。, claim: primary, evidence: S1}
+  - {id: region/beifang, basis: 源於北方麵食系統，以麵糰捲疊成形、蒸製成主食的作法。, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：老麵麵糰 500 公克分切成 12 份，以每人 2 個計約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈花捲〉
+    url: "https://www.ytower.com.tw/recipe/G02-0901"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源。材料為老麵麵糰 500 公克、蔥花 50 公克、沙拉油 30㏄、鹽 8 公克；作法為桿成 70×20 公分、抹油撒鹽蔥花後捲起、分切 12 等份壓形、靜置發酵約 10 分鐘、大火蒸約 12 分鐘。
+  - id: S2
+    title: 楊桃美食網〈花捲(1)〉
+    url: "https://www.ytower.com.tw/recipe/G02-1039"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源。同網站另一份花捲食譜，材料比例與成形手法相近（基礎麵糰 600 公克、蔥花 100 公克、沙拉油 50㏄、鹽 8 公克，分切 12 等份、發酵約 25 分鐘、大火蒸約 10 分鐘）；本食譜份量與時間一律採用主來源 S1。
+  extracted_by: [doubao]
+ingredients:
+- id: i_dough
+  concept: ing/old_dough
+  label: 老麵麵糰
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 老麵麵糰500公克, evidence: S1, status: sourced, note: 補寫依據：老麵麵糰為需先備妥的半成品，可向饅頭店或傳統市場購買現成，份量依來源為 500 公克。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 蔥花50公克, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 30, unit: ml, raw_text: 沙拉油30㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: 鹽8公克, evidence: S1, status: sourced}
+states:
+- {id: s_sheet, label: 桿開的麵皮, role: intermediate}
+- {id: s_rolled, label: 捲好的長條麵卷, role: intermediate}
+- {id: s_shaped, label: 壓好形的花捲, role: intermediate}
+- {id: s_proofed, label: 發酵完成的花捲, role: intermediate}
+- {id: s_final, label: 花捲, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 把老麵麵糰桿成 70×20 公分的長方形麵皮
+  inputs: [i_dough]
+  outputs: [s_sheet]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵皮的形狀與厚薄, target: 約 70×20 公分、厚薄一致，四邊平整, method: 目測}
+  note: 補寫依據：來源只寫桿成約 70×20 公分的長方形，未寫時間，家庭操作約 3 至 4 分鐘可完成。
+- id: a2
+  technique: tech/combine
+  term: 在麵皮上抹油、撒鹽與蔥花，再捲成長條
+  inputs: [s_sheet, i_oil, i_salt, i_scallion]
+  outputs: [s_rolled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油、鹽與蔥花的分布, target: 整片均勻，沒有積油或成堆的鹽, method: 目測}
+  note: 補寫依據：來源只寫抹勻沙拉油、撒上鹽與蔥花後捲起，未寫時間，家庭操作約 3 至 4 分鐘可完成。
+- id: a3
+  technique: tech/cut
+  term: 分切成 12 等份，用筷子從中間壓下成花捲
+  inputs: [s_rolled]
+  outputs: [s_shaped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切口與壓痕, target: 12 份寬度一致，每份中間壓出一道到底的深痕、層次翻開, method: 目測}
+  note: 補寫依據：來源只寫切成 12 等份並以筷子壓下，未寫時間，家庭操作約 3 至 4 分鐘可完成。
+- id: a4
+  technique: tech/combine
+  term: 排入鋪了烘焙紙的深盤，放進電鍋內蓋上鍋蓋（不按開關），靜置發酵
+  inputs: [s_shaped]
+  outputs: [s_proofed]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 約10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵體的體積與手感, target: 略為膨大，輕按會慢慢回彈, method: 觸摸}
+  note: 補寫依據：來源為靜置發酵約 10 分鐘，於室溫進行；家中沒有蒸籠，改用電鍋，先不插電、不按開關。
+- id: a5
+  technique: tech/combine
+  term: 電鍋外鍋加 1 杯水，按下開關蒸，跳起後再燜 3 分鐘
+  inputs: [s_proofed]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 720, max_s: 720, raw: 約12分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 外觀與熟度, target: 表面光滑不黏手，筷子戳入花捲沒有生麵糊沾上, method: 目測與筷子測試}
+  note: 補寫依據：來源為待蒸氣升起後大火蒸約 12 分鐘；家中沒有蒸籠，改用電鍋，外鍋 1 杯水約蒸 12 分鐘，跳起後燜 3 分鐘讓花捲定型。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，當餐吃完；放涼變硬可再回蒸加熱, method: null, evidence: null, note: 補寫依據：花捲冷卻後會變硬，建議蒸好趁熱上桌並當餐吃完。}
+  sensory_target: {color: 米白，夾層可見點點蔥綠, taste: 淡鹹、蔥香明顯, texture: 鬆軟有層次，不黏牙}
+notes: {total_min: '36', time_basis: 補寫依據：切蔥花等備料 5 分鐘，加上桿開、抹料捲起、分切壓形各約 3 分鐘，發酵 10 分鐘與蒸 12 分鐘，合計約 36 分鐘，超過 20 分鐘，屬週末菜。}
