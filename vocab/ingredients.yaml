@@ -346,3 +346,5 @@ concepts:
   - {id: ing/chicken_leg, zh: 雞腿, note: "台式咖哩雞 2026-12-02"}
   - {id: ing/curry_powder, zh: 咖哩粉, note: "台式咖哩雞 2026-12-02"}
   - {id: ing/gynura_bicolor, zh: 紅鳳菜, note: "麻油炒紅鳳菜 2026-12-02"}
+  - {id: ing/lu_spice_pack, zh: 羊肉爐滷包, note: "羊肉爐 2026-12-02"}
+  - {id: ing/kumquat_sauce, zh: 金桔醬, note: "羊肉爐 2026-12-02"}

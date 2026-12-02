@@ -1,0 +1,96 @@
+schema_version: '1.0'
+recipe:
+  id: mayou_chao_hongfengcai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mayou_chao_hongfengcai
+  name: {zh_hant: 麻油炒紅鳳菜, zh_hans: 麻油炒红凤菜, en: Stir-Fried Gynura with Black Sesame Oil}
+  variant: 台式家常版
+  summary: 黑麻油爆香薑絲，大火快炒紅鳳菜，起鍋前以鹽、雞粉與米酒調味。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以黑麻油與老薑爆香再快炒葉菜的台式家常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭常見的滋補葉菜，常出現在家常餐桌與便當菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料紅鳳菜 300 公克，依蔬菜每人份 100–150 公克抓 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈麻油炒紅鳳菜〉
+    url: "https://www.ytower.com.tw/recipe/F02-0718"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源摘要：出自《四季滋補料理》單元，材料與調味料份量明確，作法三步完整。
+  extracted_by: [doubao]
+ingredients:
+- id: i_gynura
+  concept: ing/gynura_bicolor
+  label: 紅鳳菜
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 紅鳳菜300公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑絲
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 薑絲15公克, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/black_sesame_oil
+  label: 黑麻油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 黑麻油2大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
+- id: i_bouillon
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以平日調味用量抓約 1/4 小匙，起鍋前試味道再增減。}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_leaf, label: 洗淨的紅鳳菜嫩葉, role: intermediate}
+- {id: s_aromatic, label: 麻油薑絲, role: intermediate}
+- {id: s_final, label: 麻油炒紅鳳菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 紅鳳菜摘取嫩葉，洗淨瀝乾
+  inputs: [i_gynura]
+  outputs: [s_leaf]
+  tool: tool/bowl
+  completion:
+  - {observe: 紅鳳菜嫩葉, target: 葉片完整、泥沙沖淨、水分瀝乾, method: 目測}
+- id: a2
+  technique: tech/aromatics
+  term: 鍋燒熱後下黑麻油，放薑絲爆香
+  inputs: [i_sesame_oil, i_ginger]
+  outputs: [s_aromatic]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑絲與麻油, target: 聞到麻油與薑的香味，薑絲邊緣微微捲起但未焦黑, method: 嗅聞與目測}
+  note: 補寫依據：來源只寫「取鍋燒熱」，未寫火力與時間；依爆香常識抓中小火 30–120 秒，香味出來就下菜。
+- id: a3
+  technique: tech/stir_fry
+  term: 下紅鳳菜拌炒，起鍋前加入所有調味料炒至入味
+  inputs: [s_leaf, s_aromatic, i_salt, i_bouillon, i_rice_wine]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅鳳菜葉與湯汁, target: 葉片軟塌、顏色轉深帶紫紅，湯汁略收，試吃確認鹹度與酒香, method: 目測與試吃}
+  note: 補寫依據：來源只寫「拌炒」「炒至入味」，未寫火力與時間；葉菜依大火快炒常識抓 60–300 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，起鍋後盡快食用, method: null, evidence: null, note: 補寫依據：葉菜類炒後易出水變軟，依一般家常做法抓起鍋即上桌。}
+  sensory_target: {color: 葉片深綠帶紫紅，湯汁呈淡紫紅, taste: 麻油香與淡淡酒香，鹹度剛好不死鹹, texture: 葉片軟嫩仍帶一點脆度，梗部不硬}
+notes: {total_min: '10', time_basis: 補寫依據：備料摘葉洗淨約 3 分鐘，爆香 30–120 秒，拌炒 60–300 秒，取整抓 10 分鐘。}

@@ -1,0 +1,151 @@
+schema_version: '1.0'
+recipe:
+  id: yang_rou_lu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yang_rou_lu
+  name:
+    zh_hant: 羊肉爐
+    zh_hans: 羊肉炉
+    en: "Braised Mutton Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 羊肉先汆燙去腥，再以滷包與米酒小火滷到軟嫩，湯頭帶滷包香上桌。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以滷包、米酒滷煮帶皮羊肉，是台灣家庭冬天常見的湯鍋做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以羊肉爐滷包滷煮羊肉，是台灣冬天進補的常見湯鍋, claim: primary, evidence: S1}
+  servings: {value: 10, status: inferred, note: 補寫依據：主料羊肉1200公克，依肉類主菜每人100–120公克生重估算，約10人份；實際圍爐人數可再增減。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈羊肉爐〉
+    url: "https://www.ytower.com.tw/recipe/A04-021"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與作法皆逐字取自本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mutton
+  concept: ing/lamb
+  label: 羊肉
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: 羊肉1200公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 輔料
+  qty: {value: 5, unit: slice, raw_text: 薑片5片, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 輔料
+  qty: {value: 10, unit: clove, raw_text: 蒜頭10瓣, evidence: S1, status: sourced}
+- id: i_lu_pack
+  concept: ing/lu_spice_pack
+  label: 羊肉爐滷包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 羊肉爐滷包1包, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: 米酒1瓶, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 將滷包、水1500cc、米酒放入鍋子中，浸泡30分鐘備用。, evidence: S1, status: sourced}
+states:
+- {id: s_lu_liquid, label: 滷汁, role: intermediate}
+- {id: s_aromatics, label: 蔥段與拍蒜, role: intermediate}
+- {id: s_blanched, label: 汆燙羊肉, role: intermediate}
+- {id: s_braising, label: 羊肉與滷汁, role: intermediate}
+- {id: s_braised, label: 滷好的羊肉爐, role: intermediate}
+- {id: s_final, label: 羊肉爐, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 滷包、水1500毫升與米酒放入湯鍋，先浸泡30分鐘備用。
+  inputs: [i_lu_pack, i_water, i_wine]
+  outputs: [s_lu_liquid]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 浸泡30分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 滷汁, target: 滷包浸潤、液體呈淡褐色, method: 目測}
+  note: 補寫依據：浸泡時間30分鐘與水量1500毫升皆依來源；此步不開火，故不設火力。
+- id: a2
+  technique: tech/cut
+  term: 蔥洗淨切成長段，蒜頭拍裂備用。
+  inputs: [i_scallion, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蔥與蒜頭, target: 蔥切成長度一致的段、蒜頭拍裂但不碎, method: 目測}
+  note: 補寫依據：來源只寫「蔥洗淨切長段，蒜頭也拍過」，未給時間，依一般家庭前處理估5分鐘。
+- id: a3
+  technique: tech/blanch
+  term: 羊肉切塊後用紙巾擦乾；鍋中放蔥段、薑片加水煮滾，下羊肉汆燙至表面變色，撈出泡冷水降溫再瀝乾。
+  inputs: [i_mutton, s_aromatics, i_ginger]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 加水煮滾, evidence: S1}
+    duration: {min_s: 180, max_s: 420, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 羊肉表面, target: 由紅轉灰白、浮沫浮起, method: 目測}
+  - {observe: 羊肉塊, target: 撈出後表面不再帶血水, method: 目測}
+  note: 補寫依據：來源只寫「加水煮滾後，再放入羊肉塊，汆燙後取出」，未給火力與秒數；依汆燙常識以大火、水滾後1–3分鐘計，含煮水時間共3–7分鐘。汆燙用水份量不拘，以能蓋過羊肉為準。
+- id: a4
+  technique: tech/lu
+  term: 將泡好的滷汁燒開，放入羊肉塊、拍過的蒜頭與鹽，煮滾後準備轉小火。
+  inputs: [s_lu_liquid, s_blanched, s_aromatics, i_salt]
+  outputs: [s_braising]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 燒開, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 滷汁, target: 大滾、滷包香氣明顯, method: 目測}
+  note: 補寫依據：來源寫「將作法1的滷汁燒開，放入羊肉塊、蒜頭、鹽，煮滾後改小火」，未給燒開所需時間；依煮的常識以大火5–10分鐘計。
+- id: a5
+  technique: tech/lu
+  term: 轉小火續滷約1小時30分鐘，讓羊肉軟嫩入味。
+  inputs: [s_braising]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 改小火, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 煮滾後改小火再滷約1小時30分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 羊肉, target: 筷子戳得穿、肉質軟嫩, method: 筷子戳}
+  - {observe: 湯汁, target: 顏色轉深、表面油亮, method: 目測}
+  note: 補寫依據：時間90分鐘與「改小火」皆依來源原文；來源只寫小火，故以低火對應。
+- id: a6
+  technique: tech/combine
+  term: 起鍋前淋上幾滴米酒，拌勻即可上桌。
+  inputs: [s_braised, i_wine]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 聞得到酒香、湯色不變濁, method: 聞}
+  note: 補寫依據：來源只寫「起鍋前再加幾滴米酒即可」，未給時間，依起鍋前拌勻的動作估30–60秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，期間保持小火保溫，2小時內吃完, method: null, evidence: null, note: 補寫依據：湯品上桌溫度常識表未列，依一般家庭做法以滾熱上桌、全程小火保溫，並在2小時內食用完畢。}
+  sensory_target: {color: 湯色深褐帶油光，羊肉外層染上滷色, taste: 羊肉鮮甜、滷包香氣厚，鹹度可再調整, texture: 羊肉軟嫩帶皮微彈，筷子一戳即開}
+notes: {total_min: '145', time_basis: 補寫依據：浸泡30分鐘＋切蔥蒜5分鐘＋煮水與汆燙約7分鐘＋燒開滷汁並下料約10分鐘＋小火滷90分鐘＋起鍋加酒約1分鐘，合計約143分鐘；超過20分鐘，屬週末菜。}

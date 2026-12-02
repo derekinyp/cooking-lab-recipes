@@ -1,0 +1,198 @@
+schema_version: '1.0'
+recipe:
+  id: hui_guo_rou.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hui_guo_rou
+  name:
+    zh_hant: 回鍋肉
+    zh_hans: 回锅肉
+    en: "Twice-Cooked Pork, Sichuan Home Style"
+  variant: 川式家常版
+  summary: 五花肉片先與蔥薑、米酒鹽水煮到轉白，再和炒得紅亮的蒜香辣醬、豆乾、青椒、紅蘿蔔、蒜苗合炒，鹹香帶辣、非常下飯。
+  cuisine:
+  - {id: cuisine/chuan, basis: 川菜家常味型，以辣豆瓣醬與甜麵醬炒香成醬，再與肉片合炒, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 四川家常菜，先煮後炒的作法是回鍋肉的典型工序, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料五花肉 200 公克，依肉類主菜每人 100–120 公克（生重）估算為 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈回鍋肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-292"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與步驟皆取自本頁，採用頁面上的平底鍋（原文標示電磁爐）作法
+  - id: S2
+    title: Cookpad 台灣〈回鍋肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26236080"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；同為川式家常做法，僅作交叉參考，未取用其份量
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 五花肉200g, evidence: S1, status: sourced}
+- id: i_tofu
+  concept: ing/dougan
+  label: 黑豆乾
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 黑豆乾1塊, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 青椒1/2個, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 紅蘿蔔30公克, evidence: S1, status: sourced}
+- id: i_garlic_sprout
+  concept: ing/garlic_sprout
+  label: 蒜苗
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 蒜苗1支, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 4, unit: slice, raw_text: 薑4片, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 蒜頭2粒, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 糖5g, evidence: S1, status: sourced}
+- id: i_chili_bean_paste
+  concept: ing/pixian_doubanjiang
+  label: 辣豆瓣醬
+  role: 調料
+  optional: true
+  qty: {value: 7, unit: g, raw_text: 辣豆瓣醬7g, evidence: S1, status: sourced}
+- id: i_sweet_bean_paste
+  concept: ing/sweet_bean_paste
+  label: 甜麵醬
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 甜麵醬15g, evidence: S1, status: sourced}
+- id: i_soy_paste
+  concept: ing/soy_paste
+  label: 醬油膏
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 醬油膏15g, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 30, unit: ml, raw_text: 油30㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 鹽5g, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 30, unit: ml, raw_text: 酒30㏄, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 50, unit: ml, raw_text: 水50㏄, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 15, unit: ml, raw_text: 太白粉水15㏄, evidence: S1, status: sourced, note: 補寫依據：S1 只給 15㏄ 未寫比例，依一般勾芡做法以太白粉與水等量調勻}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 3, unit: ml, raw_text: 香油3㏄, evidence: S1, status: sourced}
+states:
+- {id: s_veg, label: 切片的豆乾與蔬菜配料, role: intermediate}
+- {id: s_arom, label: 蔥段、薑片與蒜片, role: intermediate}
+- {id: s_chili_sauce, label: 蒜香辣醬, role: intermediate}
+- {id: s_pork_cooked, label: 煮到轉白的五花肉片, role: intermediate}
+- {id: s_final, label: 回鍋肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 黑豆乾、青椒、紅蘿蔔與蒜苗洗淨後切片、切段備用
+  inputs: [i_tofu, i_green_pepper, i_carrot, i_garlic_sprout]
+  outputs: [s_veg]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切片大小, target: 厚薄一致、大約一口大小, method: 目測}
+  note: 補寫依據：S1 只寫「洗淨切片」未給時間，依一般家庭刀工估 2–3 分鐘
+- id: a2
+  technique: tech/cut
+  term: 蔥切段、薑切片、蒜頭切片備用
+  inputs: [i_scallion, i_ginger, i_garlic]
+  outputs: [s_arom]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 蔥段長短一致，薑片與蒜片薄而均勻, method: 目測}
+  note: 補寫依據：S1 只寫「蒜頭、薑切片、蔥洗淨切段」，未給時間，依一般刀工估 1–1.5 分鐘
+- id: a3
+  technique: tech/stir_fry
+  term: 蒜片與糖、辣豆瓣醬、甜麵醬、醬油膏、油以大火炒成辣醬
+  inputs: [s_arom, i_sugar, i_chili_bean_paste, i_sweet_bean_paste, i_soy_paste, i_oil]
+  outputs: [s_chili_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 強火, evidence: S1}
+    duration: {min_s: 150, max_s: 150, raw: 強火加熱2分半鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬料, target: 蒜香散出、醬色紅亮濃稠並開始冒小泡, method: 目測與聞香}
+  - {observe: 鍋底, target: 沒有焦黑黏底, method: 目測}
+  note: 補寫依據：S1 原文為電磁爐平底鍋「強火加熱2分半鐘」，家用瓦斯爐以大火對應同為 150 秒；期間需不停拌動，避免糖與豆瓣醬焦底
+- id: a4
+  technique: tech/pan_fry
+  term: 五花肉片加蔥段、薑片與鹽、米酒、水，以中火加熱至熟
+  inputs: [i_pork, s_arom, i_salt, i_wine, i_water]
+  outputs: [s_pork_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 中火加熱10分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉片, target: 由粉紅轉白、邊緣微捲，筷子戳得穿, method: 目測與筷子測試}
+  - {observe: 湯汁, target: 清澈不帶血色, method: 目測}
+  note: 補寫依據：S1 未寫熟度標準；整塊豬肉中心須達 63°C（USDA），家中不使用溫度計，改以肉片轉白、湯汁清澈、筷子戳得穿判斷
+- id: a5
+  technique: tech/stir_fry
+  term: 淋上辣醬，加入豆乾片、青椒片、紅蘿蔔片、蒜苗段與太白粉水、香油，以中火拌炒
+  inputs: [s_pork_cooked, s_chili_sauce, s_veg, i_starch_slurry, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 中火加熱3分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 包住肉片與配料、略收乾不太流湯, method: 目測}
+  - {observe: 青椒, target: 轉翠綠仍帶脆度，試吃鹹淡合宜, method: 目測與試吃}
+  note: 補寫依據：太白粉水依一般勾芡做法以太白粉與水等量調勻後於此步加入，S1 僅給 15㏄；香油最後淋下保留香氣
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：回鍋肉放涼後醬汁會收乾、油脂凝結，依家常做法建議現炒現吃}
+  sensory_target: {color: 醬色紅亮、表面帶油光, taste: 鹹香帶辣、甜麵醬回甘, texture: 肉片軟嫩帶咬勁，豆乾與青椒仍有口感}
+notes: {total_min: '20', time_basis: 補寫依據：備料 4 分鐘（切配料 2–3 分鐘、切辛香料 1–1.5 分鐘）＋炒辣醬 2.5 分鐘＋煮肉片 10 分鐘＋合炒 3 分鐘；辣醬與肉片可兩口爐並行，約 20 分鐘，平日可做}
