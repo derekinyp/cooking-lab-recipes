@@ -383,3 +383,13 @@ concepts:
   - {id: ing/grass_carp_head, zh: 草魚頭, note: "剁椒魚頭 2026-12-02"}
   - {id: ing/wenchang_chicken, zh: 文昌雞, note: "胡椒豬肚雞 2026-12-02"}
   - {id: ing/pork_stomach, zh: 豬肚絲, note: "胡椒豬肚雞 2026-12-02"}
+  - {id: ing/pork_shoulder, zh: 豬梅花肉, note: "煎釀豆腐 2026-12-02"}
+  - {id: ing/eel, zh: 鱔魚清肉, note: "軟兜長魚 2026-12-02"}
+  - {id: ing/aged_vinegar, zh: 陳年醋, note: "軟兜長魚 2026-12-02"}
+  - {id: ing/crayfish, zh: 小龍蝦, note: "盱眙小龍蝦 2026-12-02"}
+  - {id: ing/duck_leg, zh: 鴨腿肉, note: "金陵鹽水鴨 2026-12-02"}
+  - {id: ing/cordyceps, zh: 黃金蟲草, note: "文思豆腐 2026-12-02"}
+  - {id: ing/bamboo_fungus, zh: 竹笙, note: "文思豆腐 2026-12-02"}
+  - {id: ing/sugar_snap_pea, zh: 甜豆莢, note: "文思豆腐 2026-12-02"}
+  - {id: ing/iodized_salt, zh: 精鹽, note: "文思豆腐 2026-12-02"}
+  - {id: ing/bone_stock_powder, zh: 大骨粉, note: "文思豆腐 2026-12-02"}

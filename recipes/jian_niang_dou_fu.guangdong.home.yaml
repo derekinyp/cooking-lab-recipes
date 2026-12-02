@@ -1,0 +1,169 @@
+schema_version: '1.0'
+recipe:
+  id: jian_niang_dou_fu.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jian_niang_dou_fu
+  name:
+    zh_hant: 煎釀豆腐
+    zh_hans: 煎酿豆腐
+    en: "Pan-Fried Stuffed Tofu, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 油豆腐剪開塞入豬肉蝦餡，餡面朝下煎香定型，再淋蠔油醬汁加蓋燜至入味。
+  cuisine:
+  - {id: cuisine/yue, basis: 以油豆腐釀肉餡再煎後燜煮，屬粵式家常手法, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 豆腐卜釀豬肉蝦餡、以蠔油調汁，為廣東家庭常見做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：豬梅花肉 100 公克加蝦仁 6 隻、豆腐卜 7 個，按肉類主菜每人 100 公克生重估算，約為 2 人份配菜。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈煎釀豆腐〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16686235"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：豆腐卜 7 個、蝦仁 6 個、梅頭豬肉 100 克；剪開豆卜塞餡，餡面朝下煎香，翻面後倒醬汁加蓋煮 2-3 分鐘。
+  - id: S2
+    title: Cookpad 台灣〈煎釀豆腐卜〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2043196"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：以鯪魚肉 300 克釀豆腐卜 200 克，佐證豆卜開邊、先煎餡面、四面煎至金黃的做法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tofu
+  concept: ing/fried_tofu_puff
+  label: 油豆腐（豆腐卜）
+  role: 主料
+  qty: {value: 7, unit: piece, raw_text: 豆腐卜 7 個, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: 蝦仁 6 個, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_shoulder
+  label: 豬梅花肉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 梅頭豬肉 100 克, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 生抽 半茶匙, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 0.5, unit: tsp, raw_text: 生粉 半茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 0.5, unit: tsp, raw_text: 麻油 半茶匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 白胡椒粉 少許, evidence: S1, status: sourced, qualitative: 少許}
+- id: i_oyster
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 蠔油 1 湯匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水 2 湯匙, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: 蔥花 適量, evidence: S1, status: sourced, qualitative: 適量, note: 補寫依據：來源寫適量，取 1 大匙約為一份配菜的點綴量。}
+states:
+- {id: s_tofu_open, label: 剪開的豆腐卜, role: intermediate}
+- {id: s_minced, label: 剁好的豬肉蝦料, role: intermediate}
+- {id: s_filling, label: 拌至起膠的餡料, role: intermediate}
+- {id: s_stuffed, label: 釀好餡的豆腐卜, role: intermediate}
+- {id: s_seared, label: 煎香餡面的豆腐卜, role: intermediate}
+- {id: s_cooked, label: 燜煮入味的煎釀豆腐, role: intermediate}
+- {id: s_final, label: 煎釀豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豆腐卜逐個沿邊剪開一半，留一邊相連不剪斷。
+  inputs: [i_tofu]
+  outputs: [s_tofu_open]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：7 個豆腐卜逐個剪開，約 2 分鐘。
+- id: a2
+  technique: tech/mince
+  term: 豬梅花肉用廚房紙巾擦乾表面、不沖洗，切片後剁碎；蝦仁退冰後擦乾剁成泥。
+  inputs: [i_pork, i_shrimp]
+  outputs: [s_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：以刀刃與刀背交替剁細，約 5 分鐘可達餡料所需細度。
+- id: a3
+  technique: tech/combine
+  term: 剁好的肉料放碗中，加入醬油、太白粉、白胡椒粉與麻油，用筷子快速攪拌至黏稠起膠。
+  inputs: [s_minced, i_soy, i_starch, i_pepper, i_sesame_oil]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：同方向快速攪拌約 5 分鐘，餡料黏手成團即為起膠。
+- id: a4
+  technique: tech/combine
+  term: 把餡料抹進剪開的豆腐卜內，略壓平，餡面朝上排放備用。
+  inputs: [s_tofu_open, s_filling]
+  outputs: [s_stuffed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：7 個豆腐卜逐個抹餡並整平，約 3 分鐘。
+- id: a5
+  technique: tech/pan_fry
+  term: 平底鍋燒熱油，餡面朝下排入鍋中，以中小火煎至表面金黃。
+  inputs: [s_stuffed]
+  outputs: [s_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：中小火煎餡面約 3 分鐘至金黃；7 個豆腐卜擠不下時分兩批煎。豬絞肉與蝦餡須全熟，以餡料由粉紅轉白、切開看不到血水判斷。
+  completion:
+  - {observe: 餡面與豆腐邊緣, target: 餡面金黃、邊緣微焦且傳出滋滋聲, method: 目測與聽聲音}
+- id: a6
+  technique: tech/pan_fry
+  term: 全部翻面略煎，把蠔油與水先拌勻成醬汁倒入鍋中，加蓋以中小火煮至湯汁略收。
+  inputs: [s_seared, i_oyster, i_water]
+  outputs: [s_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: 加蓋煮2-3分鐘, is_guide: false, status: sourced, evidence: S1}
+  note: 補寫依據：翻面後先略煎約 30 秒再倒醬汁，加蓋時間依來源 2-3 分鐘，煮至湯汁略收、豆腐卜吸汁。
+  completion:
+  - {observe: 醬汁與豆腐卜, target: 醬汁略收濃、豆腐卜表面油亮且筷子戳得穿, method: 目測與筷子測試}
+- id: a7
+  technique: tech/combine
+  term: 灑上蔥花，連同醬汁一起盛盤。
+  inputs: [s_cooked, i_scallion]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：切蔥花、灑蔥並盛盤約 1 分鐘。
+  completion:
+  - {observe: 蔥花與盛盤, target: 蔥花均勻灑在表面、豆腐卜完整不破, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內食用, method: null, evidence: null, note: 補寫依據：豆腐卜放涼後餡料易出水、醬汁會被吸乾，抓 10 分鐘內上桌。}
+  sensory_target: {color: 金黃帶醬色、表面油亮, taste: 鹹鮮帶蠔油香，蔥花提味, texture: 豆腐卜軟彈、餡料多汁不乾}
+notes: {total_min: '17', time_basis: 補寫依據：備料（剪豆腐卜、剁餡、拌餡、抹餡）約 10 分鐘，煎與加蓋煮約 5 至 6 分鐘，盛盤 1 分鐘，合計約 16 至 17 分鐘，未滿 20 分鐘，標為平日可做。}

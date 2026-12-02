@@ -1,0 +1,221 @@
+schema_version: '1.0'
+recipe:
+  id: ruan_dou_chang_yu.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ruan_dou_chang_yu
+  name:
+    zh_hant: 軟兜長魚
+    zh_hans: 软兜长鱼
+    en: "Ruan Dou Chang Yu, Su-Style Home Version"
+  variant: 蘇式家常版
+  summary: 鱔魚與大量蒜瓣同燒，以醬油、陳年醋、糖與花雕酒調味，起鍋前分兩次勾芡，醬汁濃稠裹住魚肉，入口軟滑、酸香開胃。
+  cuisine:
+  - {id: cuisine/su, basis: 以醬油、陳年醋、糖與大量蒜瓣燒製鱔魚，醬汁收得濃稠裹身，屬蘇式燒菜做法, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 軟兜長魚為江蘇傳統鱔魚名菜，此處以家常材料與方式呈現, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料鱔魚清肉 600 公克，每人份以 100–120 公克計，約 5 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈軟兜長魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25284837"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料份量與作法步驟皆依此頁，含鱔魚清肉 600 公克、蒜瓣 16 個、醬油 4 大匙
+  extracted_by: [doubao]
+ingredients:
+- id: i_eel
+  concept: ing/eel
+  label: 鱔魚清肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 鱔魚清肉 600g, evidence: S1, status: sourced}
+- id: i_red_onion
+  concept: ing/onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 紫洋蔥 1個, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜瓣
+  role: 輔料
+  qty: {value: 16, unit: clove, raw_text: 蒜瓣 16個（選大一點）, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 醬油 4大匙, evidence: S1, status: sourced}
+- id: i_aged_vinegar
+  concept: ing/aged_vinegar
+  label: 陳年醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 陳年醋 1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 4, unit: tsp, raw_text: 糖 4茶匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 8, unit: tbsp, raw_text: 水 8大匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 粗粒黑胡椒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 粗粒黑胡椒 1茶匙, evidence: S1, status: sourced}
+- id: i_huadiao
+  concept: ing/shaoxing_wine
+  label: 花雕酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 花雕酒 2大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, qualitative: 適量, raw_text: 鹽（依各人口味增減）, evidence: S1, status: inferred, note: 補寫依據：來源只寫依各人口味增減，未給份量，以 2 公克估算}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 4, unit: tbsp, raw_text: 水澱粉（太白粉一大匙、水三大匙）, evidence: S1, status: sourced, note: 補寫依據：來源為太白粉一大匙加冷水三大匙調勻，合計 4 大匙，分兩次使用}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 再準備一個砂鍋淋入一大匙油, evidence: S1, status: inferred, note: 補寫依據：來源炒鍋下油未寫份量，湯鍋另下一大匙，合計以 2 大匙估}
+- id: i_blanch_water
+  concept: ing/water
+  label: 水（川燙用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 燒一鍋水, evidence: S1, status: inferred, note: 補寫依據：來源只寫燒一鍋水，份量以能蓋過鱔魚的 1500 毫升估}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥（蔥花）
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 撒上蔥花點綴即完成, evidence: S1, status: inferred, note: 補寫依據：來源只寫撒上蔥花點綴，份量以 1 根青蔥切蔥花估}
+states:
+- {id: s_eel_trimmed, label: 擦乾並挑過刺的鱔魚, role: intermediate}
+- {id: s_onion_shredded, label: 紫洋蔥絲, role: intermediate}
+- {id: s_sauce, label: 調好的料汁, role: intermediate}
+- {id: s_boiling_water, label: 大滾的水, role: intermediate}
+- {id: s_eel_blanched, label: 川燙好的鱔魚, role: intermediate}
+- {id: s_eel_stirred, label: 炒香的蒜瓣與鱔魚, role: intermediate}
+- {id: s_eel_braised, label: 加蓋煮過的鱔魚與醬汁, role: intermediate}
+- {id: s_onion_base, label: 湯鍋底的紫洋蔥絲, role: intermediate}
+- {id: s_eel_thickened, label: 勾芡完成的鱔魚, role: intermediate}
+- {id: s_final, label: 軟兜長魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 鱔魚擦乾、剔除腹部細刺
+  inputs: [i_eel]
+  outputs: [s_eel_trimmed]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鱔魚, target: 表面乾爽、腹部邊緣摸不到細刺, method: 目測與手摸}
+  note: 補寫依據：來源寫洗淨瀝乾，生肉改以紙巾擦乾、不沖洗；去刺依來源；處理時間以 4 分鐘估
+- id: a2
+  technique: tech/combine
+  term: 紫洋蔥切絲，另調一碗料汁
+  inputs: [i_red_onion, i_soy_sauce, i_aged_vinegar, i_sugar, i_water, i_black_pepper, i_huadiao, i_salt]
+  outputs: [s_onion_shredded, s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 料汁, target: 糖與鹽完全化開、味道均勻, method: 目測與試味}
+  note: 補寫依據：來源未寫備料時間，切絲與調汁以 4 分鐘估
+- id: a3
+  technique: tech/blanch
+  term: 燒一鍋水至大滾
+  inputs: [i_blanch_water]
+  outputs: [s_boiling_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 燒一鍋水, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水, target: 水面大滾、冒出大量蒸氣, method: 目測}
+  note: 補寫依據：來源未寫燒水時間，1500 毫升水以大火約 4 分鐘沸騰
+- id: a4
+  technique: tech/blanch
+  term: 鱔魚下滾水川燙一下撈出
+  inputs: [s_boiling_water, s_eel_trimmed]
+  outputs: [s_eel_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 水開倒入鱔魚, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鱔魚, target: 表面轉白、身形略縮, method: 目測}
+  note: 補寫依據：來源寫川燙一下未給秒數，依汆燙常識取 30–60 秒；來源作法所述川燙淋醋與材料表的陳年醋 1 大匙為同一份量，已計入料汁，川燙不再重複計量
+- id: a5
+  technique: tech/stir_fry
+  term: 炒鍋下油，蒜瓣炒至金黃，再下鱔魚炒香
+  inputs: [i_cooking_oil, i_garlic, s_eel_blanched]
+  outputs: [s_eel_stirred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜瓣, target: 表面金黃、邊緣微微焦香, method: 目測}
+  - {observe: 鱔魚, target: 表面油亮、散出香氣, method: 目測與嗅覺}
+  note: 補寫依據：來源未寫火力與時間，蒜瓣炒至金黃以中火 2–3 分鐘，下鱔魚續炒拌勻
+- id: a6
+  technique: tech/braise_red
+  term: 倒入料汁，蓋上鍋蓋煮 2 分鐘
+  inputs: [s_eel_stirred, s_sauce]
+  outputs: [s_eel_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: 倒入調好的醬汁蓋上鍋蓋煮2分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 醬汁, target: 冒小泡、略為收稠, method: 目測}
+  note: 補寫依據：來源未寫火力，加蓋後以中火維持小滾
+- id: a7
+  technique: tech/aromatics
+  term: 湯鍋下油燒熱，放入紫洋蔥絲鋪底
+  inputs: [i_cooking_oil, s_onion_shredded]
+  outputs: [s_onion_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紫洋蔥絲, target: 變軟、邊緣略透明, method: 目測}
+  note: 補寫依據：來源只寫鍋熱放洋蔥，未給火力與時間；以中火炒軟，可與煮鱔魚同時進行
+- id: a8
+  technique: tech/combine
+  term: 煮好的鱔魚倒入湯鍋，分兩次淋太白粉水勾芡
+  inputs: [s_eel_braised, s_onion_base, i_starch_slurry]
+  outputs: [s_eel_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 包芡, starch_ref: i_starch_slurry}
+  completion:
+  - {observe: 醬汁, target: 能薄薄裹住鱔魚、勺子劃過會留痕, method: 目測}
+  note: 補寫依據：來源只寫分兩次勾芡，未給火力與時間；轉中小火分兩次淋入太白粉水，每次拌勻
+- id: a9
+  technique: tech/combine
+  term: 盛盤，撒上蔥花點綴
+  inputs: [s_eel_thickened, i_scallion]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品, target: 蔥花均勻散在表面、醬汁油亮, method: 目測}
+  note: 補寫依據：盛盤與撒蔥花以 1 分鐘估
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛盤後趁熱上桌，10 分鐘內食用完畢, method: null, evidence: null, note: 補寫依據：勾芡後醬汁會出水，趁熱上桌口感最好；時限以一般家常上桌時間估}
+  sensory_target: {color: 醬色油亮、呈深琥珀色, taste: 鹹鮮中帶醋酸與蒜香，尾韻回甘, texture: 鱔魚軟滑、醬汁濃稠掛勺}
+notes: {total_min: '20', time_basis: 補寫依據：備料 8 分鐘＋燒水 4 分鐘＋川燙 1 分鐘＋炒香 2 分鐘＋煮 2 分鐘＋洋蔥鋪底 1 分鐘＋勾芡 1 分鐘＋盛盤 1 分鐘，約 20 分鐘，平日可做}
