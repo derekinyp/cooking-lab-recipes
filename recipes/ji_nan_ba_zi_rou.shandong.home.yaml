@@ -1,0 +1,190 @@
+schema_version: '1.0'
+recipe:
+  id: ji_nan_ba_zi_rou.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ji_nan_ba_zi_rou
+  name:
+    zh_hant: 濟南把子肉
+    zh_hans: 济南把子肉
+    en: "Jinan Braised Pork Belly, Home Style"
+  variant: 魯式家常版
+  summary: 五花肉先汆燙切片，以醬油、素蠔油與黑糖醃足一小時，再和蒜頭煎香、加蔥段與五香粉收汁，成菜醬色油亮、鹹香軟糯。
+  cuisine:
+  - {id: cuisine/lu, basis: 以醬油與糖先醃後燒、重醬色與火候，收汁至濃稠，屬魯菜家常路子。, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 把子肉是濟南一帶配白飯的經典肉菜，家常以五花肉整塊汆燙再切厚片燒製。, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料五花肉 300 公克，以每人份肉類主菜 100 公克計，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈把子肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/10817727"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與六道作法全部取自本頁，醃料與調味料分列，最後收汁至芡狀起鍋。
+  - id: S2
+    title: Cookpad 台灣〈滷五花肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/4928233"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣是五花肉先汆燙去沫、再下鍋燒入醬色的做法，確認前段處理順序無誤。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 五花肉 300 克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥 2 枝, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 蒜頭 5 瓣, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油（醃料用）
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油 3 大匙, evidence: S1, status: sourced}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 素蠔油（醃料用）
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 素蠔油 3 大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine_marinade
+  concept: ing/cooking_wine
+  label: 米酒（醃料用）
+  role: 液體
+  qty: {value: 3, unit: tbsp, raw_text: 米酒 3 大匙, evidence: S1, status: sourced}
+- id: i_brown_sugar
+  concept: ing/white_sugar
+  label: 黑糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 紅糖 1 大匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 白胡椒分 2 茶匙, evidence: S1, status: sourced}
+- id: i_cooking_wine_seasoning
+  concept: ing/cooking_wine
+  label: 米酒（調味用）
+  role: 液體
+  qty: {value: 3, unit: tbsp, raw_text: 米酒 3 大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce_seasoning
+  concept: ing/soy_sauce
+  label: 醬油（調味用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油 1 大匙, evidence: S1, status: sourced}
+- id: i_oyster_sauce_seasoning
+  concept: ing/oyster_sauce
+  label: 素蠔油（調味用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 素蠔油 1 大匙, evidence: S1, status: sourced}
+- id: i_five_spice
+  concept: ing/five_spice_powder
+  label: 五香粉
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 五香粉 1 大匙, evidence: S1, status: sourced}
+states:
+- {id: s_blanched, label: 汆燙後切片的五花肉, role: intermediate}
+- {id: s_caramel, label: 糖色, role: intermediate}
+- {id: s_marinated, label: 醃好的五花肉片, role: intermediate}
+- {id: s_seared, label: 煎香上色的五花肉, role: intermediate}
+- {id: s_tossed, label: 炒入蔥段的五花肉, role: intermediate}
+- {id: s_simmered, label: 收汁完成的把子肉, role: intermediate}
+- {id: s_final, label: 濟南把子肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 五花肉先用滾水燙一下，撈起放涼後切成片狀。
+  inputs: [i_pork_belly]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾水, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 五花肉表面, target: 肉色轉白、表面浮沫浮起, method: 目測}
+  note: 補寫依據：來源只寫滾水燙一下，未給時間；整塊五花肉以大火汆燙 1–2 分鐘至表面轉白，較好切片也不易碎。
+- id: a2
+  technique: tech/pan_fry
+  term: 黑糖加少許水溶開，以小火慢慢炒到起泡、顏色轉咖啡色即成糖色；不想炒糖色也可直接把黑糖拌進醃料。
+  inputs: [i_brown_sugar]
+  outputs: [s_caramel]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火慢慢炒, evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 糖液, target: 起泡且顏色呈咖啡色, method: 目測}
+  note: 補寫依據：來源寫明小火炒至起泡、變咖啡色即為糖色，未給秒數；依家庭炒糖色的經驗補 2–4 分鐘。
+- id: a3
+  technique: tech/marinate
+  term: 肉片與醃料拌勻，醃至少 1 小時；有炒糖色的話把糖色一起拌入，顏色會更亮。
+  inputs: [s_blanched, i_soy_sauce, i_oyster_sauce, i_cooking_wine_marinade, i_brown_sugar, i_white_pepper, s_caramel]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 少1小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉片, target: 每片都均勻沾上醬色, method: 目測}
+  note: 補寫依據：來源寫「用醃料醃製少1小時」，取 1 小時（3600 秒）為醃製時間。
+- id: a4
+  technique: tech/pan_fry
+  term: 醃好的肉片和蒜頭一起下鍋煎香，先讓肉上色，香味也更好。
+  inputs: [s_marinated, i_garlic]
+  outputs: [s_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片與蒜頭, target: 肉片兩面呈金黃、蒜香明顯, method: 目測與聞香}
+  note: 補寫依據：來源未寫火力與時間；五花肉自身會出油，以中火煎 3–5 分鐘至兩面上色即可。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入蔥段翻炒一下，蔥綠留一部分最後切蔥花用。
+  inputs: [s_seared, i_scallion]
+  outputs: [s_tossed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔥段, target: 蔥白略透、飄出蔥香, method: 目測與聞香}
+  note: 補寫依據：來源僅寫翻炒一下，未給火力與時間；以中火炒 1–2 分鐘，蔥不要炒到軟爛。
+- id: a6
+  technique: tech/braise_red
+  term: 加水淹過食材，加入調味料，加蓋慢慢收汁，中途掀蓋試一下鹹淡。
+  inputs: [s_tossed, i_cooking_wine_seasoning, i_soy_sauce_seasoning, i_oyster_sauce_seasoning, i_five_spice]
+  outputs: [s_simmered]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 加蓋慢慢收汁, evidence: S1}
+    duration: {min_s: 900, max_s: 1500, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯汁, target: 收成濃稠芡狀、巴在肉片上, method: 目測}
+  - {observe: 鹹淡, target: 鹹香適口、不死鹹, method: 試吃}
+  note: 補寫依據：來源寫加蓋慢慢收汁至芡狀，未給時間；依燉滷常識補小火 15–25 分鐘，期間翻動以免黏底。
+- id: a7
+  technique: tech/combine
+  term: 起鍋盛盤，撒上蔥花就完成了。
+  inputs: [s_simmered, i_scallion]
+  outputs: [s_final]
+  tool: tool/wok
+  params: {}
+  completion:
+  - {observe: 成品表面, target: 蔥花均勻撒在肉片上、醬汁油亮, method: 目測}
+  note: 補寫依據：來源第 6 步只寫撒上蔥花完成，未給其他條件；蔥花用前面留下的蔥綠。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：帶油脂的醬汁放涼後會凝結、口感變硬，起鍋後趁熱配白飯上桌最好。}
+  sensory_target: {color: 醬紅油亮、蔥花翠綠, taste: 鹹香帶甘，五香與蔥香明顯, texture: 肥肉軟糯、瘦肉不柴，醬汁濃稠巴附}
+notes: {total_min: '90', time_basis: 補寫依據：汆燙與炒糖色約 6 分鐘、醃製 60 分鐘、煎香與炒蔥約 6 分鐘、收汁 15–25 分鐘，合計約 90 分鐘；超過 20 分鐘，列為週末菜。}

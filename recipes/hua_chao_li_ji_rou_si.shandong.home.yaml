@@ -1,0 +1,155 @@
+schema_version: '1.0'
+recipe:
+  id: hua_chao_li_ji_rou_si.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hua_chao_li_ji_rou_si
+  name:
+    zh_hant: 滑炒里肌肉絲
+    zh_hans: 滑炒里肌肉絲
+    en: "Silky Stir-Fried Pork Shreds, Shandong Home Style"
+  variant: 魯式家常版
+  summary: 里肌肉絲以醬油、蛋白與太白粉抓醃，大火滑炒至肉色轉白，再與炒軟的洋蔥、醬油膏同炒，起鍋前勾一層薄芡，肉絲滑嫩、醬汁薄亮。
+  cuisine:
+  - {id: cuisine/lu, basis: 魯菜擅長滑炒：肉絲上漿後以大火滑炒，再回鍋與配料同炒並勾芡，成菜滑嫩不乾柴。, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 山東家常的洋蔥炒肉絲做法，以里肌肉絲為主料、洋蔥為配料，屬魯式家常版本。, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：肉絲 200 公克，依每人 100 公克生重計約 2 人份；洋蔥 180 公克亦約 2 人份的蔬菜量。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈洋蔥炒肉絲〉
+    url: "https://www.ytower.com.tw/recipe/A02-1426"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料分材料、醃料、調味料三組，份量與作法數字全依此頁；改寫為滑炒里肌肉絲的魯式家常版。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_strips
+  label: 里肌肉絲
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 肉絲200公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 180, unit: g, raw_text: 洋蔥180公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 40, unit: ml, raw_text: 水40㏄, evidence: S1, status: sourced, note: 補寫依據：來源以「㏄」標示，1㏄即 1 毫升，數值不變。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油1茶匙, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蛋清2大匙, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉1茶匙, evidence: S1, status: sourced}
+- id: i_shaoxing
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 紹興酒1/2茶匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 胡椒粉1/4茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 糖少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫「少許」，以 1 公克（約 1/4 小匙）計。}
+- id: i_soy_paste
+  concept: ing/soy_paste
+  label: 醬油膏
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油膏1大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 太白粉1/2茶匙, evidence: S1, status: inferred, note: 補寫依據：來源的 1/2 小匙太白粉，另加 1 大匙水調成 1：1 太白粉水，約 1 大匙；水量依一般勾芡比例補寫。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 加入1大匙油, evidence: S1, status: sourced}
+states:
+- {id: s_pork_marinated, label: 醃好的肉絲, role: intermediate}
+- {id: s_onion_sliced, label: 洋蔥絲, role: intermediate}
+- {id: s_pork_seared, label: 炒至肉色變白的肉絲, role: intermediate}
+- {id: s_onion_base, label: 炒軟的洋蔥與調味湯汁, role: intermediate}
+- {id: s_final, label: 滑炒里肌肉絲, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 醃肉絲與切洋蔥絲
+  inputs: [i_pork, i_soy_sauce, i_egg_white, i_starch, i_shaoxing, i_pepper, i_sugar, i_onion]
+  outputs: [s_pork_marinated, s_onion_sliced]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 靜置10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉絲表面, target: 每條肉絲都均勻沾上醃料、摸起來濕滑不出水, method: 目測與手觸}
+  note: 補寫依據：來源寫「靜置10分鐘」，時間照來源；切洋蔥絲與醃肉同時進行。肉絲以廚房紙巾擦乾即可，不沖洗，以免下鍋出水。
+- id: a2
+  technique: tech/stir_fry
+  term: 大火滑炒肉絲
+  inputs: [s_pork_marinated, i_oil]
+  outputs: [s_pork_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 以大火炒至肉色變白, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉絲顏色, target: 由粉紅轉白、表面不再生濕, method: 目測}
+  - {observe: 肉絲狀態, target: 筷子能撥散、不黏成一團, method: 筷子撥動}
+  note: 補寫依據：來源只寫「炒至肉色變白」，未寫時間；依炒法常識表（中大火至大火 60–300 秒），200 公克肉絲以大火約 1–2 分鐘，先盛出避免炒老。
+- id: a3
+  technique: tech/stir_fry
+  term: 小火炒洋蔥絲並下調味料
+  inputs: [s_onion_sliced, i_water, i_soy_paste, i_salt]
+  outputs: [s_onion_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 以小火炒3分鐘, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 以小火炒3分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 呈半透明、邊緣略軟不倒爛, method: 目測}
+  - {observe: 鍋中湯汁, target: 水與醬油膏拌開、邊緣微滾, method: 目測}
+  note: 補寫依據：來源寫「小火炒3分鐘」，火力與時間照來源；加水、醬油膏與鹽後煮至微滾，再放回肉絲。
+- id: a4
+  technique: tech/stir_fry
+  term: 回鍋續炒並勾薄芡
+  inputs: [s_onion_base, s_pork_seared, i_starch_slurry]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 續炒約1分鐘, is_guide: true, evidence: S1, status: sourced}
+    thickening: {type: 滑溜芡, starch_ref: i_starch_slurry}
+  completion:
+  - {observe: 醬汁, target: 由稀薄轉為薄薄一層、亮亮地裹住肉絲, method: 目測}
+  - {observe: 味道與口感, target: 鹹香適中、肉絲嚐來滑嫩不乾, method: 試吃}
+  note: 補寫依據：來源寫「續炒約1分鐘」與「以太白粉水勾芡」，未寫火力；以中大火讓醬汁滾起再勾芡，太白粉水拌勻約在這 1 分鐘內完成。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 5 分鐘內趁熱上桌，配白飯一起吃, method: null, evidence: null, note: 補寫依據：現炒現吃，放久洋蔥會出水、芡汁會變稀。}
+  sensory_target: {color: 肉絲白淨、洋蔥微透，醬汁薄亮呈淡醬色, taste: 鹹香帶洋蔥甜、醬油膏的甘味明顯, texture: 肉絲滑嫩、洋蔥柔軟帶脆，醬汁薄薄裹附}
+notes: {total_min: '18', time_basis: 補寫依據：備料 2 分鐘＋醃肉 10 分鐘（同時切洋蔥）＋滑炒肉絲 1–2 分鐘＋炒洋蔥 3 分鐘＋續炒勾芡 1 分鐘＋盛盤，約 18 分鐘，平日可做。}

@@ -1,0 +1,162 @@
+schema_version: '1.0'
+recipe:
+  id: bai_zhan_ji.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bai_zhan_ji
+  name:
+    zh_hant: 白斬雞
+    zh_hans: 白斩鸡
+    en: "White-cut Chicken, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 整隻土雞反覆入沸水汆燙、以冰塊冰鎮外皮，再放回鍋中加米酒、薑片、蔥段以中火煮燜，剁塊後搭配雞湯調成的鹹甘沾醬。
+  cuisine:
+  - {id: cuisine/yue, basis: 白斬雞是粵菜代表雞餚，以浸煮搭配冰鎮做出皮爽肉嫩，沾醬以雞湯稀釋鹹味。, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 此做法為廣東家常的白切雞路線，材料僅土雞、薑蔥、米酒與沾醬，不經紅燒或滷製。, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：來源未寫重量與份數，以整隻土雞剁塊供 6 人家庭主菜估算，每人約 2 至 3 塊。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈白斬雞(1)〉
+    url: "https://www.ytower.com.tw/recipe/A03-1164"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：出處《路邊攤人氣最旺雞料理》，材料與作法完整，份量與步驟數字僅採用本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken
+  label: 土雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 土雞1隻, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑片3片, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蔥段10公克, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 素蠔油
+  role: 調料
+  qty: {value: 50, unit: ml, raw_text: 素蠔油50㏄, evidence: S1, status: sourced}
+- id: i_soy_paste
+  concept: ing/soy_paste
+  label: 醬油膏
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 醬油膏少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以 1 小匙估量，可依口味增減。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 糖少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以 1 小匙估量。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 香油少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以 1 小匙估量。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 蒜末少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以 1 小匙估量。}
+- id: i_chili
+  concept: ing/chili
+  label: 辣椒末
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 辣椒末少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以 1 小匙估量；另裝小碟供嗜辣者自行添加。}
+states:
+- {id: s_blanched, label: 汆燙過的土雞, role: intermediate}
+- {id: s_tempered, label: 反覆汆燙後的土雞, role: intermediate}
+- {id: s_chilled, label: 冰鎮後的土雞, role: intermediate}
+- {id: s_poached, label: 煮燜完成的土雞, role: intermediate}
+- {id: s_broth, label: 煮雞留下的雞湯, role: byproduct}
+- {id: s_sauce, label: 白斬雞沾醬, role: intermediate}
+- {id: s_final, label: 白斬雞, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 土雞去除細毛並擦乾，放入沸水中汆燙後撈出瀝乾
+  inputs: [i_chicken]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 沸水, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞皮表面, target: 表皮收縮、顏色轉為淡白, method: 目測}
+  note: 補寫依據：來源只寫「放入沸水中汆燙」未給時間，依汆燙常識以大火 1 至 2 分鐘計；生禽以紙巾擦乾取代沖洗。
+- id: a2
+  technique: tech/blanch
+  term: 撈出瀝乾後再放回沸水，來回重複 3 至 4 次
+  inputs: [s_blanched]
+  outputs: [s_tempered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 沸水, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞皮, target: 表皮緊實、毛孔收縮, method: 目測}
+  note: 補寫依據：來源寫「重複來回約3至4次」但未給單次時間，以每次約 1 分鐘、共 3 至 4 次估算。
+- id: a3
+  technique: tech/combine
+  term: 趁熱放入裝有冰塊的盆中，用冰塊將整隻雞外皮冰鎮冷卻
+  inputs: [s_tempered]
+  outputs: [s_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞皮溫度, target: 摸起來冰涼、表面乾爽, method: 觸摸}
+  note: 補寫依據：來源未給冰鎮時間，依家常做法冰鎮 4 至 5 分鐘至外皮降溫。
+- id: a4
+  technique: tech/lu
+  term: 放回原鍋，加入米酒、薑片及蔥段，以中火煮約 15 分鐘後熄火，蓋上蓋子續燜約 30 分鐘
+  inputs: [s_chilled, i_cooking_wine, i_ginger, i_scallion]
+  outputs: [s_poached, s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 2700, max_s: 2700, raw: 以中火煮約15分鐘後熄火，蓋上蓋子續燜約30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子戳得穿、流出清澈汁液, method: 筷子戳測}
+  - {observe: 雞皮, target: 完整不破、呈淡黃色, method: 目測}
+  note: 補寫依據：熟度以筷子戳穿與汁液清澈判斷；禽肉中心應達 74°C（USDA），此數字僅作後台參考，不對外要求溫度計。
+- id: a5
+  technique: tech/combine
+  term: 取鍋中 150 ㏄ 雞湯，加入素蠔油、醬油膏、糖、香油、蒜末與辣椒末調勻成沾醬
+  inputs: [s_broth, i_oyster_sauce, i_soy_paste, i_sugar, i_sesame_oil, i_garlic, i_chili]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 沾醬, target: 顏色均勻、嘗起來鹹甘帶蒜香, method: 試吃}
+  note: 補寫依據：來源只寫「加入其餘沾醬調勻」，拌勻時間依家常操作估 2 至 3 分鐘；辣椒末另放小碟，不吃辣者不加。
+- id: a6
+  technique: tech/cut
+  term: 雞肉取出待涼後剁塊盛盤，食用時搭配沾醬
+  inputs: [s_poached, s_sauce]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 剁塊, target: 每塊大小相近、帶皮帶肉, method: 目測}
+  note: 補寫依據：來源寫「待涼後剁塊盛盤」未給時間，依剁全雞約 4 至 5 分鐘估算。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 雞肉放涼至微溫再剁，沾醬現拌，剁好後 30 分鐘內上桌, method: null, evidence: null, note: 補寫依據：白斬雞常溫上桌，放涼後剁塊較不易碎；沾醬現拌避免蒜味走味。}
+  sensory_target: {color: 雞皮淡黃有光澤，雞肉白皙, taste: 雞肉鮮甜，沾醬鹹甘帶蒜香, texture: 皮薄滑爽、肉嫩帶汁}
+notes: {total_min: '80', time_basis: 補寫依據：備料 15 分鐘＋汆燙 2 分鐘＋反覆汆燙 5 分鐘＋冰鎮 5 分鐘＋煮燜 45 分鐘＋調沾醬 3 分鐘＋剁塊盛盤 5 分鐘，共 80 分鐘；超過 20 分鐘，列為週末菜。}
