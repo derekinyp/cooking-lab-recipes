@@ -372,3 +372,6 @@ concepts:
   - {id: ing/pork_ribs, zh: 肋排, note: "無錫醬排骨 2026-12-02"}
   - {id: ing/braising_spice_pouch, zh: 滷包, note: "無錫醬排骨 2026-12-02"}
   - {id: ing/mandarin_fish, zh: 鱖魚, note: "松鼠鱖魚 2026-12-02"}
+  - {id: ing/kitchen_twine, zh: 棉繩, note: "東坡肉 2026-12-02"}
+  - {id: ing/fresh_fish, zh: 鮮魚, note: "西湖醋魚 2026-12-02"}
+  - {id: ing/longjing_tea, zh: 龍井茶葉, note: "龍井蝦仁 2026-12-02"}
