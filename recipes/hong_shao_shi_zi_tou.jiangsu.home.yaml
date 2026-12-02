@@ -1,0 +1,257 @@
+schema_version: '1.0'
+recipe:
+  id: hong_shao_shi_zi_tou.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hong_shao_shi_zi_tou
+  name:
+    zh_hant: 紅燒獅子頭
+    zh_hans: 红烧狮子头
+    en: "Braised Pork Meatballs, Suzhou Home Style"
+  variant: 蘇式家常版
+  summary: 豬肉丸摔出黏性後先煎定型，再與蔥、薑、醬油、糖一起燉，最後放入大白菜煮軟，湯汁鹹甜下飯。
+  cuisine:
+  - {id: cuisine/su, basis: 蘇式紅燒獅子頭的家常做法：肉餡摔打、先煎後燉，以醬油與糖燒出醬色, claim: primary, evidence: S2}
+  - {id: region/jiangsu, basis: 獅子頭源自江蘇揚州，紅燒是當地家庭常見的燒法, claim: origin_claim, evidence: S2}
+  servings: {value: 5, status: inferred, note: 補寫依據：瘦肉與肥肉合計 600 公克，以每人約 120 公克計，約 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S2
+    title: 楊桃美食網〈紅燒獅子頭(3)〉
+    url: "https://www.ytower.com.tw/recipe/A02-711"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 補寫依據：此頁為豬肉版本，材料與調味料分組完整、作法共七個步驟，份量與作法數字一律照此頁，作為主來源。
+  - id: S1
+    title: 楊桃美食網〈紅燒獅子頭〉
+    url: "https://www.ytower.com.tw/recipe/D01-043"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 補寫依據：同站另一版本為素食作法（豆腐、山藥、素肉），份量不採用，僅取其小撇步「燉煮時盡量不要翻動，以免鍋內的獅子頭變形分裂」作為手法對照。
+  extracted_by: [doubao]
+ingredients:
+- id: i_lean_pork
+  concept: ing/pork_lean
+  label: 瘦肉
+  role: 主料
+  qty: {value: 420, unit: g, raw_text: 瘦肉420公克, evidence: S2, status: sourced}
+- id: i_pork_fat
+  concept: ing/pork_fat
+  label: 肥肉
+  role: 主料
+  qty: {value: 180, unit: g, raw_text: 肥肉180公克, evidence: S2, status: sourced}
+- id: i_water_chestnut
+  concept: ing/water_chestnut
+  label: 荸薺
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 荸薺100公克, evidence: S2, status: sourced}
+- id: i_ginger_minced
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 薑末15公克, evidence: S2, status: sourced}
+- id: i_scallion_minced
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蔥末20公克, evidence: S2, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋1個, evidence: S2, status: sourced}
+- id: i_napa_cabbage
+  concept: ing/napa_cabbage
+  label: 大白菜
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: 大白菜400公克, evidence: S2, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2根, evidence: S2, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 薑15公克, evidence: S2, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 6, unit: g, raw_text: 鹽6公克, evidence: S2, status: sourced}
+- id: i_water_100
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 水100cc, evidence: S2, status: sourced}
+- id: i_bouillon
+  concept: ing/chicken_bouillon_powder
+  label: 雞精粉
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: 雞精粉8公克, evidence: S2, status: sourced}
+- id: i_sugar_season
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 細砂糖10公克, evidence: S2, status: sourced}
+- id: i_soy_season
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 醬油15㏄, evidence: S2, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 料理酒15㏄, evidence: S2, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 白胡椒粉1茶匙, evidence: S2, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S2, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 100, unit: ml, raw_text: 熱鍋下約100㏄沙拉油, evidence: S2, status: sourced, note: 補寫依據：材料表未單列油，油量取自作法 6 的「熱鍋下約100㏄沙拉油」，僅供煎丸子使用。}
+- id: i_water_1000
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000㏄, evidence: S2, status: sourced}
+- id: i_soy_braise
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 160, unit: ml, raw_text: 醬油160㏄, evidence: S2, status: sourced}
+- id: i_sugar_braise
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 細砂糖1大匙, evidence: S2, status: sourced}
+states:
+- {id: s_water_chestnut, label: 荸薺粒, role: intermediate}
+- {id: s_cabbage, label: 大白菜塊, role: intermediate}
+- {id: s_meat, label: 瘦絞肉與肥肉粒, role: intermediate}
+- {id: s_meat_paste, label: 摔打後的肉餡, role: intermediate}
+- {id: s_meat_paste_seasoned, label: 調味後的肉餡, role: intermediate}
+- {id: s_lion_head_raw, label: 生獅子頭, role: intermediate}
+- {id: s_lion_head_seared, label: 煎過的獅子頭, role: intermediate}
+- {id: s_lion_head_braised, label: 燉入醬色的獅子頭, role: intermediate}
+- {id: s_final, label: 紅燒獅子頭, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: 荸薺拍碎切粒
+  inputs: [i_water_chestnut]
+  outputs: [s_water_chestnut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 荸薺, target: 拍開後切成小粒，保留脆度不剁成泥, method: 目測}
+  note: 補寫依據：來源只寫「將荸薺拍碎，切成粒狀備用」，未寫時間，依一般家庭備料以 3 分鐘計。
+- id: a2
+  technique: tech/cut
+  term: 大白菜切塊洗淨
+  inputs: [i_napa_cabbage]
+  outputs: [s_cabbage]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 大白菜, target: 切成一口大小的塊狀，菜梗與葉片分開放置, method: 目測}
+  note: 補寫依據：來源寫「大白菜切成塊狀同樣洗淨備用」，未寫時間，以 4 分鐘計。
+- id: a3
+  technique: tech/mince
+  term: 瘦肉剁末、肥肉切粒
+  inputs: [i_lean_pork, i_pork_fat]
+  outputs: [s_meat]
+  tool: tool/knife
+  params:
+    duration: {min_s: 420, max_s: 420, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 瘦肉與肥肉, target: 瘦肉剁成帶細粒的絞肉狀，肥肉切成均勻小丁, method: 目測}
+  note: 補寫依據：來源只寫「瘦肉剁成肉末，肥豬肉切成粒狀」，未寫時間；600 公克肉以家庭刀工約 7 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 加鹽攪拌摔打至有黏性
+  inputs: [s_meat, i_salt]
+  outputs: [s_meat_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉餡, target: 整團黏在一起，拿起摔回盆中不會散開, method: 目測}
+  note: 補寫依據：來源寫「重覆數次直至肉有黏性為止」，未寫次數與時間，以同一方向攪拌後摔打約 3 分鐘計。
+- id: a5
+  technique: tech/combine
+  term: 拌入雞精粉、糖、蛋，分兩次加水拌至吸收
+  inputs: [s_meat_paste, i_bouillon, i_sugar_season, i_egg, i_water_100]
+  outputs: [s_meat_paste_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 150, max_s: 150, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉餡, target: 水分被肉吸收，餡料滑順、盆底不出水, method: 目測}
+  note: 補寫依據：來源只寫「將100cc的水分2次加入，一面加水一面攪拌至水分被肉吸收」，未寫時間，以約 2 分半鐘計。
+- id: a6
+  technique: tech/combine
+  term: 拌入荸薺、蔥薑與調味料A，捏成圓球
+  inputs: [s_meat_paste_seasoned, s_water_chestnut, i_ginger_minced, i_scallion_minced, i_soy_season, i_wine, i_white_pepper, i_sesame_oil]
+  outputs: [s_lion_head_raw]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉餡, target: 拌勻後捏成拳頭大的圓球，表面光滑不裂, method: 目測}
+  note: 補寫依據：來源寫「分成數等份，用手掌捏成圓球形」，未寫等份數與時間；依 600 公克肉量捏成 5 顆，約 5 分鐘。捏球時手上抹一點食用油較不沾手。
+- id: a7
+  technique: tech/pan_fry
+  term: 中火煎獅子頭至表面成形
+  inputs: [s_lion_head_raw, i_oil]
+  outputs: [s_lion_head_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 以中火煎至表面成形且略焦黃, evidence: S2}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 獅子頭表面, target: 外表定型、呈金黃略焦，翻動不會散開, method: 目測}
+  note: 補寫依據：來源只寫「以中火煎至表面成形且略焦黃」，未寫時間；5 顆大丸子以半煎半炸方式，每面約 4 分鐘，合計 8–10 分鐘。
+- id: a8
+  technique: tech/braise_red
+  term: 蔥薑墊底，放獅子頭與調味料B燉煮
+  inputs: [i_scallion, i_ginger, s_lion_head_seared, i_water_1000, i_soy_braise, i_sugar_braise]
+  outputs: [s_lion_head_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火煮約30分鐘, evidence: S2}
+    duration: {min_s: 1800, max_s: 1800, raw: 轉小火煮約30分鐘, is_guide: false, evidence: S2, status: sourced}
+  completion:
+  - {observe: 湯汁與丸子, target: 湯汁微滾、丸子染上醬色，筷子戳得穿, method: 目測與筷子測試}
+  note: 補寫依據：來源寫「待燒滾後，轉小火煮約30分鐘」，燒滾前的時間未寫，冷水到滾另計約 5–8 分鐘；燉煮期間依 S1 小撇步盡量不要翻動，以免丸子變形分裂；豬肉中心須熟透，後台食安值為 71°C。
+- id: a9
+  technique: tech/braise_red
+  term: 加入大白菜煮至軟爛
+  inputs: [s_lion_head_braised, s_cabbage]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 再煮約15分鐘至大白菜軟爛, is_guide: false, evidence: S2, status: sourced}
+  completion:
+  - {observe: 大白菜, target: 菜梗軟透、葉片呈半透明，湯汁仍帶醬色, method: 目測與筷子戳}
+  note: 補寫依據：來源只寫「再煮約15分鐘至大白菜軟爛」，未寫火候；依燉滷常識以小火維持微滾，避免丸子翻滾破碎。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 連鍋趁熱上桌，湯汁保持微滾，上桌後盡快吃完, method: null, evidence: null, note: 補寫依據：來源未寫上桌方式；獅子頭泡在湯汁裡放久會繼續吸水變軟，建議趁熱上桌。}
+  sensory_target: {color: 湯汁醬紅透亮，丸子表面金黃帶焦香, taste: 醬油與糖的鹹甜，配豬肉鮮味與荸薺清甜, texture: 丸子外層扎實、內裡鬆軟多汁，荸薺脆口，大白菜軟嫩}
+notes: {total_min: '79', time_basis: 補寫依據：備料約 25 分鐘（荸薺 3 分鐘、大白菜 4 分鐘、剁肉 7 分鐘、摔打 3 分鐘、加水拌 2 分半鐘、拌料捏球 5 分鐘），煎約 9 分鐘，燉煮 30 分鐘與 15 分鐘，合計約 79 分鐘，屬週末菜。}

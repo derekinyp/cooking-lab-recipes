@@ -364,3 +364,8 @@ concepts:
   - {id: ing/coarse_salt, zh: 粗鹽, note: "客家鹽焗雞 2026-12-02"}
   - {id: ing/parchment_paper, zh: 烤紙, note: "客家鹽焗雞 2026-12-02"}
   - {id: ing/aluminum_foil, zh: 鋁箔紙, note: "客家鹽焗雞 2026-12-02"}
+  - {id: ing/pork_lean, zh: 瘦肉, note: "紅燒獅子頭 2026-12-02"}
+  - {id: ing/pork_fat, zh: 肥肉, note: "紅燒獅子頭 2026-12-02"}
+  - {id: ing/water_chestnut, zh: 荸薺, note: "紅燒獅子頭 2026-12-02"}
+  - {id: ing/chicken_bouillon_powder, zh: 雞精粉, note: "紅燒獅子頭 2026-12-02"}
+  - {id: ing/ham, zh: 火腿, note: "大煮乾絲 2026-12-02"}
