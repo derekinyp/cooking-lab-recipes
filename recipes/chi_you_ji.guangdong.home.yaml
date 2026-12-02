@@ -1,0 +1,163 @@
+schema_version: '1.0'
+recipe:
+  id: chi_you_ji.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chi_you_ji
+  name:
+    zh_hant: 豉油雞
+    zh_hans: 豉油鸡
+    en: "Soy Sauce Chicken, Cantonese Style"
+  variant: 廣式家常版
+  summary: 全雞放進醬油、玫瑰露酒與冰糖煮成的滷汁裡，邊煮邊舀汁淋身，皮亮肉嫩，斬塊上桌。
+  cuisine:
+  - {id: cuisine/yue, basis: 粵菜燒味裡的豉油雞，以醬油滷汁浸煮全雞，不烤不炸。, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 源於廣東燒臘店的浸雞做法，家常版以一只深鍋完成。, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源標示 4 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Woks of Love〈Cantonese Soy Sauce Chicken (Si You Ji 豉油雞)〉
+    url: "https://woksoflove.com/cantonese-soy-sauce-chicken-si-you-ji/"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源。補寫依據：任務指定之 cookpad 連結受 robots 限制無法取得正文，改採此公開可讀頁面全文，材料份量與步驟順序皆取自本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 全雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 1 Whole Chicken (approx. 2.2 lbs / 1 kg), evidence: S1, status: sourced}
+- id: i_light_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 240, unit: ml, raw_text: 1 cup (240g) Light Soy Sauce, evidence: S1, status: sourced}
+- id: i_dark_soy
+  concept: ing/soy_sauce_dark
+  label: 蔭油
+  role: 調料
+  qty: {value: 80, unit: ml, raw_text: 1/3 cup (80g) Dark Soy Sauce, evidence: S1, status: sourced}
+- id: i_rose_wine
+  concept: ing/rose_wine
+  label: 玫瑰露酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2 tbsp Rose Wine (Mei Gui Lu Jiu), evidence: S1, status: sourced}
+- id: i_slab_sugar
+  concept: ing/slab_sugar
+  label: 黃片糖
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: 2 pieces Yellow Slab Sugar (approx. 2.5 oz / 70g total), evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 50, unit: g, raw_text: 1.7 oz (50g) Rock Sugar, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 6, unit: slice, raw_text: 6 slices Fresh Ginger, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty:
+    value: 2
+    unit: stalk
+    raw_text: "2 stalks Scallions (Green Onions), whole"
+    evidence: S1
+    status: sourced
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 2 cups (500ml) Water, evidence: S1, status: sourced}
+states:
+- {id: s_stock, label: 豉油滷汁, role: intermediate}
+- {id: s_bath1, label: 淋汁上色的雞, role: intermediate}
+- {id: s_flipped, label: 翻面續淋的雞, role: intermediate}
+- {id: s_covered, label: 加蓋燜煮的雞, role: intermediate}
+- {id: s_cooked, label: 熟透的全雞, role: intermediate}
+- {id: s_final, label: 豉油雞, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 深湯鍋裡放入醬油、蔭油、玫瑰露酒、黃片糖、冰糖、薑片、青蔥與水，開大火煮滾，邊攪拌讓糖融化
+  inputs: [i_light_soy, i_dark_soy, i_rose_wine, i_slab_sugar, i_rock_sugar, i_ginger, i_scallion, i_water]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: over high heat, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 滷汁, target: 糖粒完全融化、液面大滾, method: 目測}
+  note: 補寫依據：來源只寫煮滾未寫時間，依煮湯常識抓 5–8 分鐘，見糖粒消失、液面翻滾即可。
+- id: a2
+  technique: tech/lu
+  term: 轉中小火，把擦乾的全雞放入滷汁，用湯勺不斷舀汁淋在雞身上 10 分鐘
+  inputs: [i_chicken, s_stock]
+  outputs: [s_bath1]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: Turn the heat down to medium-low, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: for 10 minutes, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞皮, target: 由白轉為均勻的淡琥珀色, method: 目測}
+  note: 補寫依據：雞隻下鍋前以廚房紙巾擦乾內外、不沖洗，避免油爆與皮面破裂。
+- id: a3
+  technique: tech/lu
+  term: 把雞翻面，維持中小火，繼續舀汁淋 10 分鐘，直到表皮呈深琥珀色、泛油光
+  inputs: [s_bath1]
+  outputs: [s_flipped]
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/medium_low
+      raw: "simmer on medium-low heat, baste the chicken constantly"
+      evidence: S1
+    duration: {min_s: 600, max_s: 600, raw: for another 10 minutes, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞皮, target: 深琥珀色且油亮, method: 目測}
+- id: a4
+  technique: tech/lu
+  term: 蓋上鍋蓋，讓雞在滷汁裡燜 5 分鐘，期間不開蓋
+  inputs: [s_flipped]
+  outputs: [s_covered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: Simmer for 5 minutes, is_guide: false, status: sourced}
+  completion:
+  - {observe: 鍋蓋與湯汁, target: 鍋蓋邊緣冒出穩定蒸氣、湯汁保持小滾, method: 目測}
+  note: 補寫依據：來源未寫加蓋時的火力，依燉滷常識沿用中小火，避免大滾沖破雞皮。
+- id: a5
+  technique: tech/lu
+  term: 開蓋再翻一次面，蓋回鍋蓋續燜 5 分鐘
+  inputs: [s_covered]
+  outputs: [s_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: simmer for a final 5 minutes, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子可輕鬆戳穿、抽出後汁液清澈, method: 筷子測試}
+  note: 補寫依據：來源以筷子戳最厚處判斷熟度；後台另記禽肉中心須達 74°C 的食安標準，供審核用。
+- id: a6
+  technique: tech/cut
+  term: 關火取出全雞，放在砧板上放涼至不燙手，再剁成適口大小的塊狀盛盤
+  inputs: [s_cooked]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞肉切口, target: 切面平整、肉汁留在肉裡不流失, method: 目測}
+  note: 補寫依據：來源寫放涼至完全冷卻再剁，未寫時間，依家常做法抓 10–15 分鐘，摸起來不燙手即可下刀。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 溫熱狀態斬塊上桌，室溫下勿放超過 2 小時, method: null, evidence: S1, note: 補寫依據：時限取自來源對熟禽離開室溫的提醒。}
+  sensory_target: {color: 表皮深琥珀色、油亮, taste: 醬香鹹甜、尾韻帶玫瑰露花香, texture: 皮滑肉嫩、不乾柴}
+notes: {total_min: '60', time_basis: 補寫依據：備料 15 分鐘、爐上煮滾與浸燜 35 分鐘、放涼切盤約 10 分鐘，合計約 60 分鐘；超過 20 分鐘，屬週末菜。}

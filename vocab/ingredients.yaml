@@ -324,3 +324,6 @@ concepts:
   - {id: ing/cured_pork, zh: 臘肉, note: "蒜苗炒臘肉 2026-12-02"}
   - {id: ing/fermented_rice, zh: 酒釀, note: "乾燒蝦仁 2026-12-02"}
   - {id: ing/chili_sauce, zh: 辣椒醬（台式／中式）, note: "乾燒蝦仁 2026-12-03；非韓式辣椒醬，韓式見 ing/gochujang；預設可省"}
+  - {id: ing/whole_chicken, zh: 全雞, note: "豉油雞 2026-12-02"}
+  - {id: ing/rose_wine, zh: 玫瑰露酒, note: "豉油雞 2026-12-02"}
+  - {id: ing/slab_sugar, zh: 黃片糖, note: "豉油雞 2026-12-02"}

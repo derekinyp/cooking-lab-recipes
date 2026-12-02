@@ -1,0 +1,175 @@
+schema_version: '1.0'
+recipe:
+  id: ma_yi_shang_shu.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ma_yi_shang_shu
+  name:
+    zh_hant: 螞蟻上樹
+    zh_hans: 蚂蚁上树
+    en: "Ants Climbing a Tree, Sichuan Home-Style"
+  variant: 川式家常版
+  summary: 冬粉吸飽辣豆瓣醬汁，絞肉粒黏在冬粉上像螞蟻爬樹，鹹香帶辣，配白飯最下飯。
+  cuisine:
+  - {id: cuisine/chuan, basis: 以辣豆瓣醬、絞肉與冬粉快炒的川菜家常菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 四川家常做法，辣豆瓣醬為主要辣香來源, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源頁未寫份數；冬粉 2 小捆配豬絞肉 40 公克，依一般家庭配菜份量推估為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈螞蟻上樹〉
+    url: "https://www.ytower.com.tw/recipe/G01-0723"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《15道川辣快炒料理》；材料 5 項、調味料 5 項、作法 3 個，份量與步驟只用此頁。
+  - id: S2
+    title: 楊桃美食網〈螞蟻上樹(5)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1452"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《人氣指數超高小館子料理》；材料為粉絲 2 綑、豬絞肉 200 公克，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_noodle
+  concept: ing/glass_noodles
+  label: 冬粉
+  role: 主料
+  qty: {value: 2, unit: handful, raw_text: 冬粉2小捆, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 40, unit: g, raw_text: 豬絞肉40克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 蔥花10克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 薑末5克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 蒜末5克, evidence: S1, status: sourced}
+- id: i_douban
+  concept: ing/pixian_doubanjiang
+  label: 辣豆瓣
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 辣豆辦1茶匙, evidence: S1, status: sourced}
+  optional: true
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油1茶匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 高湯100㏄, evidence: S1, status: sourced, note: 補寫依據：來源頁只列高湯未寫做法；可用市售雞高湯，或煮雞骨架、豬骨濾出的清湯，沒有高湯時以清水代替。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 細糖1/2茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 香油1茶匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 倒入約1大匙油, evidence: S1, status: sourced}
+states:
+- {id: s_noodle, label: 泡軟的冬粉, role: intermediate}
+- {id: s_aromatics, label: 爆香的薑末與蒜末, role: intermediate}
+- {id: s_pork, label: 炒散的絞肉, role: intermediate}
+- {id: s_douban, label: 炒香的辣豆瓣絞肉, role: intermediate}
+- {id: s_coated, label: 吸附醬汁的冬粉, role: intermediate}
+- {id: s_final, label: 螞蟻上樹, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 冬粉泡水至完全軟後切短
+  inputs: [i_noodle]
+  outputs: [s_noodle]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 約20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 冬粉, target: 整束可以彎、中心沒有硬芯, method: 手感}
+  note: 泡水 20 分鐘與切短依來源頁；補寫依據：水溫與剪短長度未寫，依一般家庭做法用常溫水泡、剪成約一個手掌長。此步驟不動火。
+- id: a2
+  technique: tech/aromatics
+  term: 小火爆香薑末與蒜末
+  inputs: [i_oil, i_ginger, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑末與蒜末, target: 香味出來、邊緣微微金黃，沒有焦黑, method: 目測}
+  note: 補寫依據：來源頁只寫小火、沒寫時間；依爆香小火至中火 30–120 秒的常識取 30–120 秒，聞到香味就下肉。
+- id: a3
+  technique: tech/stir_fry
+  term: 下絞肉炒散至熟透
+  inputs: [s_aromatics, i_pork]
+  outputs: [s_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬絞肉, target: 肉粒散開、顏色轉白灰、沒有粉紅, method: 目測}
+  note: 補寫依據：來源頁只寫「炒至肉散開熟透」沒寫時間；依炒法 60–300 秒常識，絞肉僅 40 公克、火力小火，取 120–180 秒。食安上絞肉中心需達 71°C，家用憑顏色轉白與汁液清澈判斷。
+- id: a4
+  technique: tech/stir_fry
+  term: 下辣豆瓣炒香
+  inputs: [s_pork, i_douban]
+  outputs: [s_douban]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辣豆瓣, target: 紅油出來、醬香明顯, method: 目測}
+  note: 補寫依據：來源頁只寫「略炒香」沒寫時間；依爆香 30–120 秒常識取下限 30–60 秒，豆瓣醬含糖容易焦，聞到醬香就下液體。
+- id: a5
+  technique: tech/stir_fry
+  term: 下醬油、高湯、細糖與冬粉拌炒均勻
+  inputs: [s_douban, s_noodle, i_soy, i_stock, i_sugar]
+  outputs: [s_coated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冬粉, target: 均勻上色、吸到湯汁但仍滑順, method: 目測}
+  note: 補寫依據：來源頁只寫「一起拌炒至勻」沒寫時間；依炒法 60–300 秒常識取下限 60–120 秒，冬粉下鍋後要快速翻動，避免黏鍋。
+- id: a6
+  technique: tech/stir_fry
+  term: 轉中火收汁，拌入蔥花與香油
+  inputs: [s_coated, i_scallion, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 炒約1分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 略為收乾、鍋底不再流動, method: 目測}
+  - {observe: 味道, target: 鹹香帶辣、冬粉滑順不糊, method: 試吃}
+  note: 火力與時間依來源頁所寫，未另行補寫；起鍋前才下蔥花與香油，香氣才留得住。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌、盡快吃完，放涼會黏成團, method: null, evidence: null, note: 補寫依據：冬粉冷卻後會繼續吸汁、黏成團，依一般家庭做法建議起鍋就上桌。}
+  sensory_target: {color: 紅褐油亮, taste: 鹹香帶辣、豆瓣醬香明顯, texture: 冬粉滑順帶彈、絞肉粒粒分明}
+notes: {total_min: '26', time_basis: 補寫依據：冬粉泡水 20 分鐘，加上爆香、炒肉、炒豆瓣、拌炒與收汁約 6 分鐘；切末備料在泡冬粉的 20 分鐘內順手完成，全程約 26 分鐘，超過平日 20 分鐘，適合週末或有空時做；冬粉可先泡好。}

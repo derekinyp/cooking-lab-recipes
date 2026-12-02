@@ -1,0 +1,161 @@
+schema_version: '1.0'
+recipe:
+  id: chi_zhi_pai_gu.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chi_zhi_pai_gu
+  name:
+    zh_hant: 豉汁排骨
+    zh_hans: 豉汁排骨
+    en: "Steamed Pork Spare Ribs with Fermented Black Beans, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 豬小排用豆豉、蒜末、薑末與醬油米酒醃入味，再以電鍋蒸到軟嫩，起鍋撒香菜，辣椒另外加。
+  cuisine:
+  - {id: cuisine/yue, basis: 粵菜家常蒸排骨，豆豉是主要香氣來源, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 廣東家常菜，也是港式飲茶常見的蒸排骨做法, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬小排 300 公克，依肉類主菜每人 100–120 公克生重估算為 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈豉汁排骨(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1432"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法取自本頁，出自《人氣指數超高小館子料理》
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_ribs
+  concept: ing/pork_spare_rib
+  label: 豬小排
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 豬小排300公克, evidence: S1, status: sourced}
+- id: i_black_bean
+  concept: ing/douchi
+  label: 豆豉
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 豆豉1大匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 蒜末1茶匙, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 薑末1/4茶匙, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 蔥末1/2茶匙, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 紅辣椒末
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: 紅辣椒末1/2茶匙, evidence: S1, status: sourced}
+- id: i_coriander
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 香菜適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取一小把作裝飾与提香}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 白醋1/4茶匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 糖1/2茶匙, evidence: S1, status: sourced}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉1茶匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}
+states:
+- {id: s_black_bean, label: 洗淨切碎的豆豉, role: intermediate}
+- {id: s_marinated, label: 醃入味的豬小排, role: intermediate}
+- {id: s_assembled, label: 拌好香料的豬小排, role: intermediate}
+- {id: s_steamed, label: 蒸好的豉汁排骨, role: intermediate}
+- {id: s_final, label: 豉汁排骨, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 豆豉沖洗後切碎
+  inputs: [i_black_bean]
+  outputs: [s_black_bean]
+  tool: tool/knife
+  completion:
+  - {observe: 豆豉, target: 瀝乾、切成粗碎, method: 目測}
+  note: 補寫依據：來源只寫瀝乾切碎，未指定大小，切粗碎較能留住豆豉口感與香氣
+- id: a2
+  technique: tech/marinate
+  term: 排骨擦乾後醃 30 分鐘
+  inputs: [i_pork_ribs, i_cooking_wine, i_white_vinegar, i_soy_sauce, i_salt, i_white_sugar, i_potato_starch, i_water]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 放置醃約30分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 排骨表面, target: 均勻沾附醃料、摸起來帶黏性, method: 目測}
+  note: 補寫依據：生肉改以廚房紙巾擦乾取代沖洗，避免水氣稀釋醃料；醃 30 分鐘依來源
+- id: a3
+  technique: tech/combine
+  term: 拌入豆豉與蒜薑蔥
+  inputs: [s_marinated, s_black_bean, i_garlic, i_ginger, i_scallion]
+  outputs: [s_assembled]
+  tool: tool/bowl
+  completion:
+  - {observe: 排骨與香料, target: 香料均勻分布在每塊排骨上, method: 目測}
+  note: 補寫依據：辣椒依家用需求移至最後另加，其餘拌料順序依來源
+- id: a4
+  technique: tech/lu
+  term: 電鍋大火蒸 25 分鐘
+  inputs: [s_assembled]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 大火蒸25分鐘, evidence: S1}
+    duration: {min_s: 1500, max_s: 1500, raw: 大火蒸25分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 排骨最厚處, target: 筷子戳得穿、流出汁液清澈不帶血水, method: 筷子戳}
+  - {observe: 香氣, target: 豆豉與蒜薑香氣明顯, method: 聞}
+  note: 補寫依據：來源寫大火蒸 25 分鐘，家中無蒸籠，以電鍋外鍋加 2 杯水、按下開關產生蒸氣取代；熟度以筷子戳穿與汁液清澈判斷，整塊豬肉食安標準 63°C 僅供後台參考
+- id: a5
+  technique: tech/combine
+  term: 盛盤、撒香菜、辣椒另加
+  inputs: [s_steamed, i_chili, i_coriander]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成菜, target: 香菜撒在排骨上，辣椒另置小碟, method: 目測}
+  note: 補寫依據：來源在蒸前拌入辣椒末、起鍋加香菜；為讓不辣那份分開，辣椒改為最後另加
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：蒸菜放涼後湯汁與油脂會凝結，建議趁熱上桌；30 分鐘為一般家庭用餐時限}
+  sensory_target: {color: 排骨呈淺醬色，盤底湯汁清澈帶豆豉深色, taste: 鹹香帶豆豉發酵味與蒜薑香，不加辣時只有鹹鮮, texture: 肉軟嫩、骨邊筋膜好咬，湯汁略稠}
+notes: {total_min: '65', time_basis: 補寫依據：備料 10 分鐘＋醃 30 分鐘＋蒸 25 分鐘，超過 20 分鐘，屬週末菜}
