@@ -1,0 +1,122 @@
+schema_version: '1.0'
+recipe:
+  id: furu_chao_acai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/furu_chao_acai
+  name:
+    zh_hant: 腐乳炒A菜
+    zh_hans: 腐乳炒A菜
+    en: "Stir-Fried A-Choy with Fermented Tofu, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 豆腐乳先與砂糖、米酒拌成醬，蒜末爆香後大火快炒A菜，鹹鮮帶豆乳香，菜梗脆、菜葉軟。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以豆腐乳調味的家常快炒綠葉菜，是台灣家庭餐桌與小吃店的常見做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 豆腐乳入菜是台灣家常調味慣例，A菜也是台灣市場常見的葉菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料 200 公克，依蔬菜每人份 100–150 公克推算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈腐乳空心菜(3)〉
+    url: "https://www.ytower.com.tw/recipe/F02-0691"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與作法三步驟皆逐字取自本頁。
+  - id: S2
+    title: 楊桃美食網〈腐乳空心菜(1)〉
+    url: "https://www.ytower.com.tw/recipe/F02-0655"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣先將豆腐乳與米酒搗散拌勻，再下鍋與蒜末炒香，佐證調味料先拌開的順序。
+  extracted_by: [doubao]
+ingredients:
+- id: i_acai
+  concept: ing/a_choy
+  label: A菜
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 空心菜200公克, evidence: S1, status: sourced}
+  note: 補寫依據：主來源作「腐乳空心菜」，同為豆腐乳快炒葉菜；本版依題目品項改用台灣市場常見的 A菜（本島萵苣），份量沿用主來源 200 公克。
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 蒜末1/4小匙, evidence: S1, status: sourced}
+- id: i_furu
+  concept: ing/fermented_tofu
+  label: 豆腐乳
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 豆腐乳1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 砂糖1/2小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 取鍋，加入少許油燒熱, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許油」，換算為 1 大匙，足以潤鍋炒香蒜末。}
+states:
+- {id: s_furu_sauce, label: 腐乳調味料, role: intermediate}
+- {id: s_acai_cut, label: A菜段, role: intermediate}
+- {id: s_garlic_base, label: 蒜香腐乳底, role: intermediate}
+- {id: s_final, label: 腐乳炒A菜, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 豆腐乳、砂糖與米酒拌勻成醬
+  inputs: [i_furu, i_sugar, i_wine]
+  outputs: [s_furu_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬料狀態, target: 豆腐乳完全壓散、砂糖拌融，成為均勻濃稠的醬汁, method: 目測}
+  note: 補寫依據：來源寫「調味料混合拌勻備用」未給時間，依一般家庭操作抓 1 分鐘。
+- id: a2
+  technique: tech/cut
+  term: A菜洗淨瀝乾後切段
+  inputs: [i_acai]
+  outputs: [s_acai_cut]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜葉狀況, target: 葉片瀝到不滴水，切成方便入口的段狀，菜梗與菜葉分開擺放, method: 目測}
+  note: 補寫依據：來源寫「洗淨瀝乾，切成段狀」未給時間與長度，依一般家庭洗切抓 2 分鐘。
+- id: a3
+  technique: tech/aromatics
+  term: 熱油爆香蒜末，加入一半腐乳調味料炒勻
+  inputs: [i_oil, i_garlic, s_furu_sauce]
+  outputs: [s_garlic_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末顏色與香氣, target: 蒜末轉淡金黃、飄出蒜香，醬料拌開沒有結塊, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫「油燒熱、放入蒜末炒香」，未寫火力與秒數，依常識表爆香取小火至中火 30–120 秒，避免蒜末焦苦。
+- id: a4
+  technique: tech/stir_fry
+  term: 放入A菜段大火快炒，加入剩下的腐乳調味料拌勻後起鍋
+  inputs: [s_acai_cut, s_garlic_base, s_furu_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 以大火快速翻炒, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜葉顏色與菜梗脆度, target: 葉片轉深綠且油亮、菜梗仍挺脆，鍋底湯汁略收, method: 目測與試吃}
+  note: 補寫依據：來源寫「以大火快速翻炒」但未給秒數，依常識表炒類取 60–180 秒；葉菜炒久會出水變軟，見葉片縮軟就起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後儘快吃完, method: null, evidence: null, note: 補寫依據：葉菜快炒後容易出水變軟，起鍋後不要久放。}
+  sensory_target: {color: 葉片深綠油亮, taste: 鹹鮮帶豆腐乳的豆香與淡淡酒香, texture: 菜梗脆、菜葉柔軟}
+notes: {total_min: '10', time_basis: 補寫依據：調味料拌勻 1 分鐘、洗切 2 分鐘、爆香 1 分鐘、快炒 1–3 分鐘，加上熱鍋與盛盤約 10 分鐘完成，屬平日可做的快手菜。}

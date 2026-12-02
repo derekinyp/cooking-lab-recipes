@@ -1,0 +1,160 @@
+schema_version: '1.0'
+recipe:
+  id: yu_tou_dou_fu_tang.china.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yu_tou_dou_fu_tang
+  name:
+    zh_hant: 魚頭豆腐湯
+    zh_hans: 鱼头豆腐汤
+    en: "Fish Head and Tofu Soup, Home Style"
+  variant: 家常版
+  summary: 魚頭先煎到雙面金黃，再添清水大火滾成乳白湯色，最後下嫩豆腐略燜，湯鮮而豆腐滑嫩。
+  cuisine:
+  - {id: cuisine/yue, basis: 先煎魚頭、再以大火滾出乳白湯色，並用薑、蔥、香菜提味，屬粵式家常滾湯做法, claim: primary, evidence: S1}
+  - {id: region/hongkong, basis: 魚頭配豆腐同滾的家常湯品，在香港家庭與粵菜館都常見, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：清水約 1500 毫升，以每人約 250 毫升湯量估算，約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈魚頭豆腐湯〉
+    url: "https://www.dachu.co/recipe/7675"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與四段作法完整，份量與時間只採用此份。
+  - id: S2
+    title: 大廚網〈魚頭豆腐湯〉
+    url: "https://www.dachu.co/recipe/312872"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：另一份家常做法的交叉參考，份量與時間不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish_head
+  concept: ing/silver_carp_head
+  label: 鰱魚頭
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: 鰱魚頭800克, evidence: S1, status: sourced}
+- id: i_tofu
+  concept: ing/silken_tofu
+  label: 嫩豆腐
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 嫩豆腐1盒, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 生薑3克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2根, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 大蒜2頭, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 香菜2棵, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 20, unit: ml, raw_text: 植物油20毫升, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 5, unit: ml, raw_text: 料酒5毫升, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: 鹽8克, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 雞精3克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 倒入清水，以沒過魚頭為宜, evidence: S1, status: inferred, note: 補寫依據：原文只寫以沒過魚頭為宜，800 公克魚頭約需 1500 毫升才蓋得過。}
+states:
+- {id: s_prepared, label: 切好備用的材料, role: intermediate}
+- {id: s_fish_browned, label: 煎至金黃的魚頭, role: intermediate}
+- {id: s_milk_broth, label: 乳白魚湯, role: intermediate}
+- {id: s_tofu_soup, label: 豆腐入湯, role: intermediate}
+- {id: s_final, label: 魚頭豆腐湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 嫩豆腐在盒內劃成小塊，魚頭擦乾後剖半，薑切片，香菜與蒜頭切碎，蔥切段備用。
+  inputs: [i_fish_head, i_tofu, i_ginger, i_garlic, i_cilantro, i_scallion]
+  outputs: [s_prepared]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚頭表面, target: 表面乾爽、沒有血水, method: 目測與觸摸}
+  note: 補寫依據：生鮮魚頭以紙巾擦乾處理、不沖水，避免下鍋噴油；切豆腐與配料依一般家庭備料估約 8 分鐘。
+- id: a2
+  technique: tech/pan_fry
+  term: 鍋燒熱後下油，爆香薑片、蔥段與蒜末，放入魚頭稍煎，嗆入米酒，煎至雙面金黃。
+  inputs: [s_prepared, i_oil, i_wine]
+  outputs: [s_fish_browned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 鍋置火上，燒熱下植物油，爆香薑片、蔥段和蒜末, evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚頭表面, target: 雙面呈金黃色，辛香料香氣明顯, method: 目測與聞香}
+  note: 補寫依據：原文未寫火力與時間，燒熱鍋、爆香到煎至雙面金黃，以中火約 6 分鐘估算。
+- id: a3
+  technique: tech/combine
+  term: 倒入清水，水量以蓋過魚頭為準，加蓋大火煮滾後轉中小火煮 15 分鐘，煮到湯色乳白。
+  inputs: [s_fish_browned, i_water]
+  outputs: [s_milk_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 加蓋大火煮至沸騰，改中小火煮15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 改中小火煮15分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯色, target: 由清轉為乳白, method: 目測}
+  note: 水量依原文沒過魚頭的說法；火力與 15 分鐘照原文。
+- id: a4
+  technique: tech/combine
+  term: 放入豆腐塊輕輕攪勻，煮滾後轉小火燜煮 5 分鐘。
+  inputs: [s_milk_broth, i_tofu]
+  outputs: [s_tofu_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 煮沸後改小火燜煮5分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 燜煮5分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 豆腐與湯面, target: 豆腐完整不碎，湯面微微滾動, method: 目測}
+  note: 豆腐在盒內先劃好再下鍋，入鍋後輕推不翻攪，避免碎裂；火力與 5 分鐘照原文。
+- id: a5
+  technique: tech/combine
+  term: 加鹽與雞粉拌勻，灑上香菜與蔥花，起鍋盛碗。
+  inputs: [s_tofu_soup, i_salt, i_chicken_powder, i_cilantro, i_scallion]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 最後加鹽、雞粉；灑入香菜和蔥花, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯的味道, target: 鹹淡適中，喝得到魚湯鮮味, method: 試喝}
+  note: 補寫依據：原文未寫調味時間，拌勻調味與灑香菜、蔥花約 2 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 滾熱時盛碗上桌，放涼前喝完, method: null, evidence: null, note: 補寫依據：魚湯放涼後腥味較明顯，建議起鍋後 30 分鐘內喝完。}
+  sensory_target: {color: 湯色乳白, taste: 鮮鹹，帶煎魚香與香菜清香, texture: 豆腐滑嫩、魚肉細軟}
+notes: {total_min: '36', time_basis: 補寫依據：備料 8 分鐘、煎魚 6 分鐘、煮 15 分鐘、燜 5 分鐘、調味起鍋 2 分鐘，合計約 36 分鐘；超過 20 分鐘，屬週末菜。}

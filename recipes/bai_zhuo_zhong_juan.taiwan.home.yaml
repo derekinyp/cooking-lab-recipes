@@ -1,0 +1,140 @@
+schema_version: '1.0'
+recipe:
+  id: bai_zhuo_zhong_juan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bai_zhuo_zhong_juan
+  name:
+    zh_hant: 白灼中卷佐五味醬
+    zh_hans: 白灼中卷佐五味酱
+    en: "Poached Squid with Five-Flavor Sauce, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 中卷切花後大火汆燙至捲起，配上鹹甘沾醬與薑絲、蔥絲、辣椒絲，是台灣家庭最省事的鮮味吃法。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 透抽汆燙後盛盤、撒上薑蔥辣椒絲、另附一碗沾醬，是台灣家庭與小吃店常見的家常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以透抽（中卷）為主角、沾醬走鹹甘路線，屬台灣本地家常菜色, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源為透抽 2 尾，未寫份數；依主料總量以兩人份計，每份約 1 尾。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈白灼透抽〉
+    url: "https://www.ytower.com.tw/recipe/B03-0739"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《海鮮怎麼料理簡單又下飯》；透抽 2 尾與全部調味料份量、汆燙至熟盛盤的作法均取自本頁。
+  - id: S2
+    title: Cookpad 台灣〈五味醬中卷〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14662825"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，僅對照五味醬以醬油膏、白醋、砂糖、蒜末調成的組成概念；份量與步驟一律不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_squid
+  concept: ing/squid
+  label: 透抽
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 透抽2尾, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 薑10公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 蔥15公克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, qualitative: 少許, raw_text: 辣椒少許, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 糖1/4茶匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油2大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 涼開水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 涼開水2大匙, evidence: S1, status: sourced}
+- id: i_bouillon
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_squid_cut, label: 切花中卷, role: intermediate}
+- {id: s_aromatics, label: 薑絲、蔥絲與辣椒絲, role: intermediate}
+- {id: s_sauce, label: 五味沾醬, role: intermediate}
+- {id: s_squid_blanched, label: 汆燙中卷, role: intermediate}
+- {id: s_final, label: 白灼中卷佐五味醬, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 透抽清理乾淨後切花、切塊
+  inputs: [i_squid]
+  outputs: [s_squid_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 透抽, target: 表面切出整齊花刀、切成一口大小的塊狀, method: 目測}
+  note: 補寫依據：來源只寫清理乾淨切花後切塊，未寫刀法細節；依一般家庭做法先取出內臟與軟骨、擦乾後再切。
+- id: a2
+  technique: tech/cut
+  term: 薑、蔥、辣椒切絲
+  inputs: [i_ginger, i_scallion, i_chili]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 辛香料絲, target: 粗細接近、長度約一口大小, method: 目測}
+  note: 補寫依據：來源只寫切絲，未寫規格；依一般家庭做法切成細絲均勻鋪在成菜上。
+- id: a3
+  technique: tech/combine
+  term: 所有調味料混合成沾醬
+  inputs: [i_salt, i_sugar, i_soy_sauce, i_water, i_bouillon]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 沾醬, target: 鹽與糖完全溶解、味道均勻, method: 試吃}
+  note: 補寫依據：來源寫所有調味料混合成魚汁，未寫拌法；依一般家庭做法在碗中拌到看不見顆粒。
+- id: a4
+  technique: tech/blanch
+  term: 中卷下鍋汆燙至熟
+  inputs: [s_squid_cut]
+  outputs: [s_squid_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 中卷, target: 顏色由透明轉為乳白、切口明顯捲起，筷子戳得穿, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫汆燙至熟，未寫火力與時間；依汆燙常識以大火、60–120 秒補寫，水要大滾再下鍋。海鮮整塊中心達 63°C 為食安參考。
+- id: a5
+  technique: tech/combine
+  term: 中卷盛盤，撒上薑絲、蔥絲、辣椒絲，沾醬另附
+  inputs: [s_squid_blanched, s_aromatics, s_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成菜, target: 辛香料絲均勻鋪在中卷上、沾醬以小碗另附, method: 目測}
+  note: 補寫依據：來源寫汆燙至熟盛盤、撒上薑絲蔥絲辣椒絲即可，未寫沾醬上桌方式；依一般家庭做法將拌好的沾醬另碗附上，不辣的那份不撒辣椒絲。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 燙好立即盛盤、溫熱時吃完，沾醬以小碗另附, method: null, evidence: null, note: 補寫依據：白灼海鮮燙好即上桌，放涼後肉質轉硬、香氣散失。}
+  sensory_target: {color: 透抽乳白帶光澤、切口翻出花紋，辛香料絲點綴其上, taste: 沾醬鹹中帶甘，吃得到中卷本身的鮮甜, texture: 肉質彈牙、切口捲曲，不韌不柴}
+notes: {total_min: '15', time_basis: 補寫依據：備料約 8 分鐘、燒水與汆燙約 5 分鐘、盛盤約 2 分鐘，合計 15 分鐘，平日可做。}
