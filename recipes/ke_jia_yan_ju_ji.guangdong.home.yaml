@@ -1,0 +1,140 @@
+schema_version: '1.0'
+recipe:
+  id: ke_jia_yan_ju_ji.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ke_jia_yan_ju_ji
+  name:
+    zh_hant: 客家鹽焗雞
+    zh_hans: 客家盐焗鸡
+    en: "Salt-Baked Chicken, Hakka Style"
+  variant: 廣式家常版
+  summary: 雞腿用薑片、烤肉醬與米酒醃入味，包上烤紙後埋進粗鹽，以平底鍋蓋鍋鹽焗，皮金黃、肉嫩多汁。
+  cuisine:
+  - {id: cuisine/yue, basis: 以粗鹽導熱悶焗的家常做法，屬粵菜家常菜, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 客家鹽焗雞源自廣東東江一帶，為當地家常版本, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：雞腿 5 支生重約 600 公克，每人 100–120 公克肉類主菜，約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈客家鹽焗雞〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17079576"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與作法依此頁。
+  - id: S2
+    title: Cookpad 台灣〈鹽焗雞〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16804477"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：全雞隔水蒸後淋蔥油醬，與主來源鍋中鹽焗的做法不同，僅供對照。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 雞腿
+  role: 主料
+  qty: {value: 5, unit: piece, raw_text: 雞腿5支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 薑片10克, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, raw_text: 花椒5克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 八角2顆, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 月桂葉2片, evidence: S1, status: sourced}
+- id: i_bbq_sauce
+  concept: ing/bbq_sauce
+  label: 烤肉醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 烤肉醬3大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 米酒3大匙, evidence: S1, status: sourced}
+- id: i_coarse_salt
+  concept: ing/coarse_salt
+  label: 粗鹽
+  role: 調料
+  qty: {value: 300, unit: g, qualitative: 適量, raw_text: 粗鹽適量, evidence: S1, status: inferred, note: 補寫依據：鹽焗需鋪滿鍋底並蓋過雞腿，約需 300 公克，實際以能完整覆蓋為準。}
+- id: i_parchment_paper
+  concept: ing/parchment_paper
+  label: 烤紙
+  role: 輔料
+  qty: {value: 5, unit: piece, raw_text: 用烤紙將雞腿包起來, evidence: S1, status: inferred, note: 補寫依據：5 支雞腿各用一張烤紙包起。}
+- id: i_aluminum_foil
+  concept: ing/aluminum_foil
+  label: 鋁箔紙
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 舖一張鋁箔紙, evidence: S1, status: inferred, note: 補寫依據：鍋底鋪一張鋁箔紙。}
+states:
+- {id: s_marinated, label: 醃好的雞腿, role: intermediate}
+- {id: s_wrapped, label: 包好烤紙的雞腿, role: intermediate}
+- {id: s_salted, label: 鋪好粗鹽與雞腿的平底鍋, role: intermediate}
+- {id: s_final, label: 客家鹽焗雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞腿擦乾後劃刀，用薑片、烤肉醬與米酒醃漬
+  inputs: [i_chicken_leg, i_ginger, i_bbq_sauce, i_cooking_wine]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 7200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿表面, target: 均勻沾附醃料、肉色略深, method: 目測}
+  note: 補寫依據：醃漬時間依一般家庭做法，至少 20 分鐘，提前醃更入味。
+- id: a2
+  technique: tech/combine
+  term: 用烤紙將雞腿包起來
+  inputs: [s_marinated, i_parchment_paper]
+  outputs: [s_wrapped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 烤紙包覆, target: 雞腿完全包住、不露出雞肉, method: 目測}
+  note: 補寫依據：包烤紙約需 2–5 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 平底鍋鋪鋁箔紙與粗鹽，擺入雞腿再覆蓋粗鹽
+  inputs: [i_aluminum_foil, i_coarse_salt, i_sichuan_pepper, i_star_anise, i_bay_leaf, s_wrapped]
+  outputs: [s_salted]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鹽層, target: 雞腿被粗鹽完全蓋住, method: 目測}
+  note: 補寫依據：花椒、八角與月桂葉拌入粗鹽一同加熱；鋪鹽約需 3–5 分鐘。
+- id: a4
+  technique: tech/pan_fry
+  term: 蓋鍋以中火加熱，鍋蓋產生水氣後轉中小火鹽焗
+  inputs: [s_salted]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火加熱，鍋蓋產生水氣，再轉中小火, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 烘烤30分鐘即可, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子可輕鬆戳穿、流出清澈湯汁, method: 筷子測試}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，稍放涼再切塊, method: null, evidence: null, note: 補寫依據：鹽焗雞起鍋後趁熱吃，皮較 Q、肉汁較多。}
+  sensory_target: {color: 外皮金黃, taste: 鹹香帶雞汁鮮甜, texture: 皮 Q 肉嫩}
+notes: {total_min: '60', time_basis: 補寫依據：備料約 10 分鐘、醃漬至少 20 分鐘、鹽焗 30 分鐘，合計約 60 分鐘，超過 20 分鐘，屬於週末菜。}

@@ -1,0 +1,145 @@
+schema_version: '1.0'
+recipe:
+  id: guang_zhou_wen_chang_ji.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/guang_zhou_wen_chang_ji
+  name:
+    zh_hant: 廣州文昌雞
+    zh_hans: 广州文昌鸡
+    en: "Guangzhou Wenchang Chicken, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 白斬雞剁塊排盤，淋上用蔥、薑、蒜、辣椒、香菜加白醋與香油煮成的熱文昌醬，略泡入味，是廣式家常冷熱皆宜的雞肉吃法。
+  cuisine:
+  - {id: cuisine/yue, basis: 白斬雞配蔥薑蒜香菜煮成的醬汁，屬粵菜家常做法, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 菜名取自廣州，做法為粵式白斬雞淋醬, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：白斬雞連骨600公克，剁塊後約4人份，每人可食雞肉約100–120公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈文昌雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-1911"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《快樂廚房雜誌第70期》；份量與步驟全部依此頁，未與其他版本混拼。
+  - id: S2
+    title: 楊桃美食網〈文昌雞腿〉
+    url: "https://www.ytower.com.tw/recipe/A03-2412"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《快樂廚房雜誌第106期》；同款蔥薑蒜醬汁搭配電鍋蒸雞腿的做法可互相參照，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/white_cut_chicken
+  label: 白斬雞
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 白斬雞600公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 蔥30公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 薑30公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 蒜頭30公克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 20, unit: g, raw_text: 辣椒20公克, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 香菜10公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 白醋1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 水200㏄, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 香油2大匙, evidence: S1, status: sourced}
+states:
+- {id: s_chicken_plated, label: 白斬雞塊, role: intermediate}
+- {id: s_aromatics_minced, label: 辛香料末, role: intermediate}
+- {id: s_wenchang_sauce, label: 文昌醬, role: intermediate}
+- {id: s_wenchang_ji, label: 廣州文昌雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 把熟白斬雞剁成小塊，雞皮朝上整齊排在盤中
+  inputs: [i_chicken]
+  outputs: [s_chicken_plated]
+  tool: tool/knife
+  completion:
+  - {observe: 雞塊, target: 大小相近、雞皮朝上排整齊, method: 目測}
+  note: 補寫依據：S1 只寫「將熟白斬雞塊排盤備用」，未寫刀工與時間；剁成約一口大小、皮朝上排盤較好看，冷藏過的雞肉先回溫再排盤，約需2分鐘。
+- id: a2
+  technique: tech/mince
+  term: 把蔥、薑、蒜頭、辣椒、香菜洗淨切末
+  inputs: [i_scallion, i_ginger, i_garlic, i_chili, i_cilantro]
+  outputs: [s_aromatics_minced]
+  tool: tool/knife
+  completion:
+  - {observe: 辛香料末, target: 切成粗細相近的細末, method: 目測}
+  note: 補寫依據：S1 寫「全部洗淨切末」，未寫時間；五種辛香料切成細末約需5分鐘，切得越細醬汁越均勻。
+- id: a3
+  technique: tech/combine
+  term: 把辛香料末與所有調味料一起煮勻，煮成文昌醬
+  inputs: [s_aromatics_minced, i_salt, i_chicken_powder, i_sugar, i_vinegar, i_water, i_sesame_oil]
+  outputs: [s_wenchang_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 煮勻, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 鹽與糖完全融化、醬汁滾起且香氣明顯, method: 試吃}
+  note: 補寫依據：S1 只寫「煮勻」沒寫火力與時間，以中火煮滾後續煮3–5分鐘，讓鹽、糖融化、蔥薑蒜香菜味道融入；水200毫升約收至一半即可，別煮到乾。食安上熟禽肉中心需達74°C，家用不以溫度計判斷時，確認切面無血色、汁液清澈。
+- id: a4
+  technique: tech/combine
+  term: 把熱文昌醬淋在雞塊上，略泡一下即可食用
+  inputs: [s_chicken_plated, s_wenchang_sauce]
+  outputs: [s_wenchang_ji]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 醬汁與雞肉, target: 醬汁均勻覆蓋雞塊、雞肉吸附醬汁, method: 目測}
+  note: 補寫依據：S1 寫「趁熱淋在熟白斬雞上略泡一下」，未寫時間；淋滿後靜置30秒至2分鐘讓醬汁滲入，即為 S1 所說略泡一下。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 醬汁溫熱時上桌，放涼後風味明顯變淡, method: null, evidence: null, note: 補寫依據：淋醬後趁熱上桌，室溫放置超過30分鐘雞皮會出水、醬汁風味變淡。}
+  sensory_target: {color: 雞皮油亮呈淡米白，醬汁帶蔥綠與辣椒紅, taste: 鹹中帶白醋酸香，蔥、薑、蒜、香菜氣味明顯，尾韻微辣, texture: 雞肉軟嫩多汁，雞皮滑Q}
+notes: {total_min: '16', time_basis: 補寫依據：備料約4分鐘、剁塊排盤2分鐘、辛香料切末5分鐘、煮醬3–5分鐘、淋醬浸泡1分鐘，合計約16分鐘，20分鐘內可完成，屬平日可做的菜。}

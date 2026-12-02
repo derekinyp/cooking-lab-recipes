@@ -1,0 +1,186 @@
+schema_version: '1.0'
+recipe:
+  id: zhu_hou_niu_nan.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhu_hou_niu_nan
+  name:
+    zh_hant: 柱侯牛腩
+    zh_hans: 柱侯牛腩
+    en: "Chu Hou Braised Beef Brisket, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 柱侯醬炒香牛腩與白、紅蘿蔔，加牛高湯小火燉至軟嫩，醬汁濃稠、鹹甜下飯。
+  cuisine:
+  - {id: cuisine/yue, basis: 柱侯醬是廣東傳統醬料，柱侯牛腩屬粵式家常燉菜, evidence: S1, claim: primary}
+  - {id: region/guangdong, basis: 源自廣東以柱侯醬燉牛腩的煲仔做法, evidence: S1, claim: primary}
+  servings: {value: 4, status: inferred, note: 補寫依據：熟牛腩600公克與白、紅蘿蔔各300公克，依每人蔬菜100–150公克、肉類100–120公克估算，約4人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈柱侯牛腩煲〉
+    url: "https://www.ytower.com.tw/recipe/A01-0472"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，材料份量與作法均依此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_brisket
+  label: 牛腩塊（已煮熟）
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 煮熟牛腩塊600公克, evidence: S1, status: sourced}
+- id: i_daikon
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 白蘿蔔300公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 紅蘿蔔300公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 老薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 老薑20公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 蒜頭5瓣, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 牛高湯1000㏄, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 起一鍋加入少許沙拉油, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許未給份量，以爆香一鍋的用量1大匙計。}
+- id: i_chu_hou
+  concept: ing/chu_hou_sauce
+  label: 柱侯醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 柱侯醬2大匙, evidence: S1, status: sourced}
+- id: i_mijiu
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_oyster
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 蠔油1小匙, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油1小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酒1大匙, evidence: S1, status: sourced}
+- id: i_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 太白粉1大匙, evidence: S1, status: sourced, note: 補寫依據：來源調味料C另列水2大匙，兩者調勻即為太白粉水，份量以1大匙太白粉計。}
+states:
+- {id: s_prep, label: 切好的蘿蔔與辛香料, role: intermediate}
+- {id: s_aromatics, label: 爆香的薑、蒜與柱侯醬, role: intermediate}
+- {id: s_stir_fried, label: 拌炒均勻的牛腩與蘿蔔, role: intermediate}
+- {id: s_in_pot, label: 加高湯與調味料的鍋料, role: intermediate}
+- {id: s_braised, label: 燉軟的柱侯牛腩, role: intermediate}
+- {id: s_final, label: 柱侯牛腩, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 白、紅蘿蔔切滾刀塊；老薑切片；蒜頭切片。
+  inputs: [i_daikon, i_carrot, i_ginger, i_garlic]
+  outputs: [s_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蘿蔔塊與薑蒜片, target: 大小厚薄相近，方便同時煮透, method: 目測, evidence: null}
+  note: 補寫依據：四項蔬菜與辛香料的清洗切塊，依一般家庭備料時間估10分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 炒鍋下油燒熱，放入薑片爆香至邊緣焦黃，再下蒜片與柱侯醬、米酒一同爆香。
+  inputs: [s_prep, i_oil, i_chu_hou, i_mijiu]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 薑片, target: 邊緣呈焦黃，蒜片與醬香充分釋出, method: 目測與聞香, evidence: null}
+  note: 補寫依據：來源寫「待油熱後放入薑片爆香，等薑片成焦黃色後」，未寫火力與秒數，依爆香常識取中火1–2分鐘。
+- id: a3
+  technique: tech/stir_fry
+  term: 放入煮熟牛腩塊與白、紅蘿蔔塊，拌炒均勻。
+  inputs: [i_beef, s_prep, s_aromatics]
+  outputs: [s_stir_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 牛腩與蘿蔔, target: 表面均勻沾裹醬色, method: 目測, evidence: null}
+  note: 補寫依據：來源只寫「拌炒均勻」，未寫火力與時間，依炒的常識取中大火2–5分鐘。
+- id: a4
+  technique: tech/combine
+  term: 倒入牛高湯與蠔油、醬油、糖、鹽、酒，煮開後移入湯鍋。
+  inputs: [s_stir_fried, i_stock, i_oyster, i_soy, i_sugar, i_salt, i_wine]
+  outputs: [s_in_pot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯汁, target: 大滾，蘿蔔邊角略透, method: 目測, evidence: null}
+  note: 補寫依據：來源寫「待牛高湯煮開後再盛入砂鍋內」，未寫火力與時間，依煮的常識取中大火3–5分鐘；家中無砂鍋，改用湯鍋。
+- id: a5
+  technique: tech/braise_red
+  term: 湯鍋蓋緊鍋蓋，以小火燉煮30分鐘。
+  inputs: [s_in_pot]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 以小火煮約30分鐘, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 以小火煮約30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛腩與蘿蔔, target: 筷子戳得穿牛腩，蘿蔔鬆軟入味，湯汁略收, method: 筷子測試與目測, evidence: null}
+  note: 補寫依據：火力與時間依來源，完成條件依一般燉煮判斷補寫。
+- id: a6
+  technique: tech/combine
+  term: 太白粉與水調勻成太白粉水，淋入鍋中勾芡，煮至湯汁略稠。
+  inputs: [s_braised, i_slurry]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯汁, target: 舀起時略帶黏稠，能附在牛腩上, method: 目測, evidence: null}
+  note: 補寫依據：來源只寫「淋上太白粉水勾芡」，未寫火力與時間，依勾芡常識取中小火1分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，2小時內吃完, method: null, evidence: null, note: 補寫依據：燉菜離火後仍燙口，趁熱上桌；室溫放超過2小時不建議再食。}
+  sensory_target: {color: 醬色深褐帶紅，湯汁油亮, taste: 柱侯醬香濃，鹹甜平衡，牛腩與蘿蔔都入味, texture: 牛腩軟嫩含膠質，蘿蔔鬆軟不爛}
+notes: {total_min: '50', time_basis: 補寫依據：備料10分鐘＋爆香1–2分鐘＋拌炒2–5分鐘＋煮開3–5分鐘＋燉煮30分鐘＋勾芡1分鐘，合計約50分鐘；超過20分鐘，屬週末菜。}
