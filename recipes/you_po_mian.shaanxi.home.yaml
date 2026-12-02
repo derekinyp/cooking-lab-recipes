@@ -1,0 +1,216 @@
+schema_version: '1.0'
+recipe:
+  id: you_po_mian.shaanxi.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/you_po_mian
+  name:
+    zh_hant: 油潑麵
+    zh_hans: 油泼面
+    en: "Oil-Splashed Noodles, Shaanxi Home Style"
+  variant: 陝西家常版
+  summary: 手扯的寬麵燙熟後鋪上蒜末、蔥花與辣椒碎，澆上燒熱的食用油拌開，寬麵滑韌、辣香撲鼻。
+  cuisine:
+  - {id: cuisine/xibei, basis: 陝西關中一帶以小麥麵粉現扯現煮的麵食，屬西北麵食系統, claim: primary, evidence: S1}
+  - {id: region/shaanxi, basis: 陝西家常做法，麵糰偏硬、扯成寬片後以熱油澆在辣椒與蒜末上, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源以300公克麵粉做成八片，約450公克麵糰，依每人一餐約200至250公克鮮麵計為2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈陝西油潑麵〉
+    url: "https://recipecloudapp.com/recipe/-upqbIblPxx/"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：含麵粉300公克、水156公克、鹽1/4小匙的麵糰比例，以及醒麵、抹油、扯麵、汆燙、潑油的完整順序。
+  - id: S3
+    title: 網站〈油潑麵：西安的澆油麵〉
+    url: "https://www.chinesefoodatlas.com/foods/youpo-noodles/"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：說明油潑是把燒到冒煙的油直接澆在辣椒、蒜末與蔥花上，再以醬油調味。
+  extracted_by: [doubao]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty:
+    value: 300
+    unit: g
+    raw_text: "all purpose flour: 300g"
+    evidence: S1
+    status: sourced
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 156
+    unit: g
+    raw_text: "Water: 156g"
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 0.25
+    unit: tsp
+    raw_text: "Salt: 1/4 tsp"
+    evidence: S1
+    status: sourced
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 5, unit: tbsp, raw_text: 每一片面兩面均勻抹油, evidence: S1, status: inferred, note: 補寫依據：來源只寫抹油與燒熱油澆淋，未給油量；依八片麵片兩面抹油約2大匙、最後澆淋約3大匙，合計5大匙。}
+- id: i_water_boil
+  concept: ing/water
+  label: 水（煮麵用）
+  role: 液體
+  qty: {value: 6, unit: cup, raw_text: 先把水燒開, evidence: S1, status: inferred, note: 補寫依據：來源只寫先把水燒開，未給水量；依300公克麵片需水量較寬，取6杯。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 加蒜末, evidence: S1, status: inferred, note: 補寫依據：來源未給蒜末份量，依兩碗麵取2瓣剁成細末。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥花, evidence: S1, status: inferred, note: 補寫依據：來源未給蔥花份量，依兩碗麵取2根切成蔥花。}
+- id: i_chili
+  concept: ing/chili_powder
+  label: 辣椒碎
+  role: 香料
+  qty: {value: 1.5, unit: tbsp, raw_text: 辣椒碎, evidence: S1, status: inferred, note: 補寫依據：來源未給辣椒碎份量，依兩碗麵取1.5大匙粗辣椒碎；嗜辣者可自行增量。}
+  optional: true
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 碗中放少許生抽鹽, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫少許生抽，未給數字；依兩碗麵取1大匙，分兩碗使用。}
+- id: i_salt_season
+  concept: ing/salt
+  label: 鹽（調味）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 碗中放少許生抽鹽, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫少許鹽，未給數字；依兩碗麵取1/4小匙，分兩碗使用。}
+states:
+- {id: s_dough, label: 麵糰, role: intermediate}
+- {id: s_dough_rested, label: 醒好的麵糰, role: intermediate}
+- {id: s_dough_balls, label: 小麵糰, role: intermediate}
+- {id: s_dough_oiled, label: 抹油麵片, role: intermediate}
+- {id: s_noodles_raw, label: 扯好的麵片, role: intermediate}
+- {id: s_noodles_cooked, label: 燙熟的麵片, role: intermediate}
+- {id: s_bowl_base, label: 調好底味的麵碗, role: intermediate}
+- {id: s_topped, label: 鋪好辛香料的麵碗, role: intermediate}
+- {id: s_final, label: 油潑麵, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 麵粉與鹽拌勻，水分次加入，揉成偏硬的光滑麵糰
+  inputs: [i_flour, i_salt, i_water]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糰, target: 表面光滑、按下去有彈性且不黏手, method: 目測與手觸}
+  note: 補寫依據：來源只寫水分次慢慢加、麵糰要硬一點，未給揉麵時間；依300公克麵粉手揉至表面光滑約需8至10分鐘。
+- id: a2
+  technique: tech/combine
+  term: 蓋上保鮮膜醒45分鐘，再揉1分鐘
+  inputs: [s_dough]
+  outputs: [s_dough_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 2700, max_s: 2700, raw: 醒麵45分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵糰, target: 變得柔軟有延展性，拉一小塊不容易斷, method: 手拉}
+- id: a3
+  technique: tech/cut
+  term: 分成八份，每份揉圓後再醒10分鐘
+  inputs: [s_dough_rested]
+  outputs: [s_dough_balls]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醒麵10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 小麵糰, target: 八份大小相近、表面圓潤光滑, method: 目測}
+  note: 補寫依據：來源寫分成八份、每份約55公克，對外不要求秤重，改以目測分成大小相近的八份。
+- id: a4
+  technique: tech/combine
+  term: 每份壓平成手掌大小的橢圓片，兩面抹油後排盤，蓋保鮮膜醒2小時
+  inputs: [s_dough_balls, i_cooking_oil]
+  outputs: [s_dough_oiled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 蓋保鮮膜醒兩個小時, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵片, target: 柔軟有彈性，按下去會慢慢回彈, method: 手觸}
+  note: 補寫依據：來源只寫擀成手掌大小、兩面抹油後醒兩個小時；家中沒有擀麵棍，改用掌根壓平成同樣大小的橢圓片。
+- id: a5
+  technique: tech/cut
+  term: 每片中間用筷子壓一道痕，兩手捏住兩端拉長甩開，再從中間撕成兩條
+  inputs: [s_dough_oiled]
+  outputs: [s_noodles_raw]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵片, target: 拉長甩開後厚薄均勻、中間不破, method: 目測}
+  note: 補寫依據：來源未寫扯麵時間，依八片現扯現下鍋約需4至6分鐘。
+- id: a6
+  technique: tech/blanch
+  term: 水滾後下麵片，燙到浮起
+  inputs: [s_noodles_raw, i_water_boil]
+  outputs: [s_noodles_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: 燙1-2分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵片, target: 浮起、邊緣略透，咬起來有嚼勁不夾生, method: 試吃}
+  note: 補寫依據：來源只寫先把水燒開後下麵片、燙1至2分鐘，未寫火力；依維持大滾下麵取大火。
+- id: a7
+  technique: tech/combine
+  term: 碗底放醬油與少許鹽，麵片撈起瀝乾後放入碗中
+  inputs: [i_soy, i_salt_season, s_noodles_cooked]
+  outputs: [s_bowl_base]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗底, target: 醬油與鹽鋪勻碗底，麵片瀝到不滴水, method: 目測}
+  note: 補寫依據：來源未寫撈麵與調味的時間，依煮好後趁熱快速調味取1至2分鐘。
+- id: a8
+  technique: tech/combine
+  term: 麵上依序鋪蒜末、蔥花與辣椒碎
+  inputs: [s_bowl_base, i_garlic, i_scallion, i_chili]
+  outputs: [s_topped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 蒜末、蔥花與辣椒碎集中堆在麵片中央, method: 目測}
+  note: 補寫依據：來源未寫鋪料時間，依切好的辛香料堆在麵中央約需1至2分鐘；不吃辣者此步省略辣椒碎。
+- id: a9
+  technique: tech/aromatics
+  term: 把剩下的3大匙油燒熱，淋在辛香料上，趁熱拌勻
+  inputs: [s_topped, i_cooking_oil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油與辣椒, target: 淋下時有唰的一聲、辣椒轉深紅、香氣衝出，拌開後每片麵都沾到油, method: 聽聲音與目測}
+  note: 補寫依據：來源只寫燒熱油澆在調味料上，未寫火力與時間；依3大匙油燒至表面微微冒煙約需中大火1至2分鐘，火候參考常識表爆香30至120秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 潑油後趁熱拌開、2分鐘內上桌, method: null, evidence: null, note: 補寫依據：來源寫燒熱油澆上，未寫上桌時限；依油冷後辣椒會吸油變重，取潑油後2分鐘內拌勻上桌。}
+  sensory_target: {color: 麵片白亮、辣椒油紅亮, taste: 蒜香與醬油鹹香，辣度可依份量調整, texture: 麵片寬薄滑韌、表面油潤不乾}
+notes: {total_min: '205', time_basis: 補寫依據：備料10分鐘，揉麵9分鐘，醒麵45分鐘，分劑與醒麵10分鐘，抹油後醒麵120分鐘，扯麵5分鐘，燙麵1.5分鐘，調味1.5分鐘，鋪料1.5分鐘，潑油拌勻1.5分鐘，合計約205分鐘；超過20分鐘，屬週末菜。}
