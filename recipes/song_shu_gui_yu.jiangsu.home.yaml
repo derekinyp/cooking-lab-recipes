@@ -1,0 +1,212 @@
+schema_version: '1.0'
+recipe:
+  id: song_shu_gui_yu.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/song_shu_gui_yu
+  name:
+    zh_hant: 松鼠鱖魚
+    zh_hans: 松鼠鳜鱼
+    en: "Squirrel Mandarin Fish, Suzhou Home Style"
+  variant: 蘇式家常版
+  summary: 魚身切花刀後油炸成松鼠尾形，淋上酸甜糖醋醬，外層酥脆、魚肉細嫩，是蘇州名菜的台灣家庭版。
+  cuisine:
+  - {id: cuisine/su, basis: 蘇菜代表魚饌，講究花刀、油炸與糖醋汁, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 源自江蘇蘇州，當地以鱖魚製作松鼠魚, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：來源未寫份數；一條魚約可取 300–400 公克魚肉，以每人 100–120 公克計，取 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈糖醋松鼠黃魚〉
+    url: "https://www.ytower.com.tw/recipe/B01-1352"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：刀法、醃料、糖醋醬比例與油炸時間皆依此頁，魚種以黃魚示範。
+  - id: S2
+    title: Cookpad 台灣〈食譜 14708775〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14708775"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同一道菜的台灣公開版本，材料與手法相近，僅作交叉參考，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/mandarin_fish
+  label: 黃魚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 黃魚1條, evidence: S1, status: sourced, note: 補寫依據：主來源以黃魚示範同一道菜，蘇式松鼠鱖魚用鱖魚；台灣買不到鱖魚時可用黃魚一條代替，份量相同。}
+- id: i_starch_coating
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: cup, raw_text: 太白粉1碗, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒
+  role: 香料
+  qty: {value: 0.125, unit: tsp, raw_text: 白胡椒1/8小匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 0.5, unit: tsp, raw_text: 香油1/2小匙, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: 蛋2大匙, evidence: S1, status: sourced}
+- id: i_starch_marinade
+  concept: ing/potato_starch
+  label: 太白粉（醃料用）
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 太白粉2大匙, evidence: S1, status: sourced}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 100, unit: ml, raw_text: 白醋100CC, evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 120, unit: g, raw_text: 糖120克, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 蕃茄醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蕃茄醬2大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 甜椒
+  role: 輔料
+  qty: {value: 45, unit: g, raw_text: 甜椒45克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.25, unit: piece, raw_text: 洋蔥1/4個, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, qualitative: 少許, raw_text: 最後用些許太白粉水勾薄芡, evidence: S1, status: inferred, note: 補寫依據：來源只寫些許，估用太白粉與水各 1 大匙調開。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 4, unit: cup, qualitative: 適量, raw_text: 起油鍋約180度，將魚下鍋油炸約2分鐘，即可撈起瀝乾油, evidence: S1, status: inferred, note: 補寫依據：來源只寫起油鍋，油量依炒鍋油炸需蓋過魚身估算。}
+states:
+- {id: s_fish_opened, label: 劃開的魚身, role: intermediate}
+- {id: s_boned_fish, label: 去骨的魚肉與魚頭, role: intermediate}
+- {id: s_scored_fish, label: 切好花刀的魚肉, role: intermediate}
+- {id: s_coated_fish, label: 沾粉醃好的魚, role: intermediate}
+- {id: s_fried_fish, label: 炸好的松鼠魚, role: intermediate}
+- {id: s_aromatics, label: 爆香的洋蔥與甜椒, role: intermediate}
+- {id: s_sauce, label: 糖醋醬汁, role: intermediate}
+- {id: s_final, label: 松鼠鱖魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 順著側鰭劃到脊椎，刀貼背鰭把魚片開，尾巴留著不斷
+  inputs: [i_fish]
+  outputs: [s_fish_opened]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚身切口, target: 沿脊椎整片劃開、尾部仍相連, method: 目測}
+  note: 補寫依據：來源未寫刀工時間，依一般家庭片魚約 2–3 分鐘估算。
+- id: a2
+  technique: tech/cut
+  term: 翻面切下魚頭，另一側同樣貼骨片開，從尾部把魚骨截斷取出
+  inputs: [s_fish_opened]
+  outputs: [s_boned_fish]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚骨, target: 整副魚骨可完整取下、魚肉與魚頭分開, method: 目測}
+  note: 補寫依據：來源未寫時間，依一般家庭拆魚骨約 2–3 分鐘估算。
+- id: a3
+  technique: tech/cut
+  term: 剔掉魚腹的骨頭，先直刀再斜刀切出 1.5 公分格紋，別切破魚皮
+  inputs: [s_boned_fish]
+  outputs: [s_scored_fish]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚肉表面, target: 出現 1.5 公分見方的格紋、魚皮完好沒破, method: 目測}
+  note: 補寫依據：來源寫格紋 1.5 公分但未寫時間；花刀需一刀一刀切，估 4–5 分鐘。
+- id: a4
+  technique: tech/marinate
+  term: 醃料拌勻，魚肉與魚頭都沾裹均勻，再整條拍上太白粉
+  inputs: [s_scored_fish, i_white_pepper, i_salt, i_sesame_oil, i_egg, i_starch_marinade, i_starch_coating]
+  outputs: [s_coated_fish]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚肉表面, target: 每道刀縫都沾到粉、粉層均勻且已反潮, method: 目測}
+  note: 補寫依據：來源只寫充分沾裹醃漬，未寫時間，估 3–4 分鐘讓粉反潮。
+- id: a5
+  technique: tech/pan_fry
+  term: 油鍋燒熱後下魚，炸到金黃酥脆再撈起瀝油
+  inputs: [s_coated_fish, i_oil]
+  outputs: [s_fried_fish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: 約2分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚身顏色, target: 金黃酥脆、花刀整片翻開成松鼠尾, method: 目測}
+  note: 補寫依據：來源寫油鍋約 180 度、炸約 2 分鐘，未寫火力；以中大火加熱至油面冒出細泡再下魚。
+- id: a6
+  technique: tech/aromatics
+  term: 另一鍋爆香洋蔥與甜椒
+  inputs: [i_onion, i_bell_pepper]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 洋蔥, target: 呈透明、甜椒香氣出來, method: 目測}
+  note: 補寫依據：來源只寫爆香，未寫火力與時間，依爆香常識以中火 1–2 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 倒入白醋、糖、蕃茄醬與醬油煮到糖融化，再用太白粉水勾薄芡
+  inputs: [s_aromatics, i_white_vinegar, i_white_sugar, i_ketchup, i_soy_sauce, i_starch_slurry]
+  outputs: [s_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+    thickening: {type: 薄芡, starch_ref: i_starch_slurry}
+  completion:
+  - {observe: 醬汁, target: 糖完全融化、醬汁略稠能薄薄掛在匙上, method: 目測}
+  note: 補寫依據：來源只寫加入調味料後勾薄芡，未寫火力與時間，依煮醬常識以中火 3–4 分鐘。
+- id: a8
+  technique: tech/combine
+  term: 把糖醋醬淋在炸好的魚上，盛盤上桌
+  inputs: [s_fried_fish, s_sauce]
+  outputs: [s_final]
+  completion:
+  - {observe: 醬汁分布, target: 醬汁均勻淋在魚身、盤底不積油水, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 10 分鐘內上桌, method: null, evidence: null, note: 補寫依據：油炸魚放涼外皮會回軟，依一般家庭做法建議儘速上桌。}
+  sensory_target: {color: 金黃帶紅亮醬色, taste: 酸甜中帶鹹、魚肉鮮甜, texture: 外層酥脆、魚肉細嫩}
+notes: {total_min: '23', time_basis: 補寫依據：刀工與醃漬約 15 分鐘、油炸 2 分鐘、爆香與煮醬約 6 分鐘，合計約 23 分鐘，超過 20 分鐘，屬週末菜。}

@@ -369,3 +369,6 @@ concepts:
   - {id: ing/water_chestnut, zh: 荸薺, note: "紅燒獅子頭 2026-12-02"}
   - {id: ing/chicken_bouillon_powder, zh: 雞精粉, note: "紅燒獅子頭 2026-12-02"}
   - {id: ing/ham, zh: 火腿, note: "大煮乾絲 2026-12-02"}
+  - {id: ing/pork_ribs, zh: 肋排, note: "無錫醬排骨 2026-12-02"}
+  - {id: ing/braising_spice_pouch, zh: 滷包, note: "無錫醬排骨 2026-12-02"}
+  - {id: ing/mandarin_fish, zh: 鱖魚, note: "松鼠鱖魚 2026-12-02"}

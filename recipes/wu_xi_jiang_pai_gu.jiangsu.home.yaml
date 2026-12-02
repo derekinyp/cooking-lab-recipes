@@ -1,0 +1,175 @@
+schema_version: '1.0'
+recipe:
+  id: wu_xi_jiang_pai_gu.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wu_xi_jiang_pai_gu
+  name:
+    zh_hant: 無錫醬排骨
+    zh_hans: 无锡酱排骨
+    en: "Wuxi Braised Pork Ribs, Home Style"
+  variant: 蘇式家常版
+  summary: 肋排炸香後與辛香料、滷包以小火慢燜，醬色紅亮、鹹甜濃郁，是無錫代表性的蘇式家常菜。
+  cuisine:
+  - {id: cuisine/su, basis: 無錫醬排骨屬蘇幫菜，鹹甜濃醬、先炸後燜的紅燒手法為其特色, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 無錫位於江蘇，此菜為當地代表名菜, claim: origin_claim, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：肋排600公克，肉類主菜每人100–120公克生重，估算約5人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈無錫排骨〉
+    url: "https://www.ytower.com.tw/recipe/A02-237"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：示範食譜，份量、材料與作法均依此頁。
+  - id: S2
+    title: 楊桃美食網〈無錫排骨〉
+    url: "https://www.ytower.com.tw/recipe/A02-027"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同站另一版本，僅用於確認菜色與辣味安排，份量與步驟未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 肋排
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 肋排1斤, evidence: S1, status: sourced, note: 換算：1台斤為600公克。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥1/2個, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑3片, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 10, unit: clove, raw_text: 蒜頭10粒, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 辣椒1根, evidence: S1, status: sourced}
+- id: i_lu_pouch
+  concept: ing/braising_spice_pouch
+  label: 滷包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 滷包1個, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油1小匙, evidence: S1, status: sourced}
+- id: i_oyster
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蠔油2大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 酒2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 冰糖1大匙, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 番茄醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 番茄醬1大匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 4, unit: cup, raw_text: 高湯4杯, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 4, unit: cup, raw_text: 將半鍋油燒熱至油溫約170℃時, evidence: S1, status: inferred, note: 補寫依據：來源寫「半鍋油」，以一般炒鍋約4杯油估算。}
+states:
+- {id: s_ribs_seasoned, label: 抹好醬油的肋排, role: intermediate}
+- {id: s_aromatics_cut, label: 切好的辛香料, role: intermediate}
+- {id: s_aromatics_fried, label: 炸香的辛香料, role: intermediate}
+- {id: s_ribs_fried, label: 炸過的肋排, role: intermediate}
+- {id: s_final, label: 無錫醬排骨, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 肋排剁成大塊，擦乾水分後用醬油抹勻肉面。
+  inputs: [i_ribs, i_soy]
+  outputs: [s_ribs_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肋排表面, target: 水分擦乾、醬油均勻附著, method: 目測}
+  note: 補寫依據：剁塊、擦乾與抹醬約需10分鐘，依一般家庭備料速度估算。
+- id: a2
+  technique: tech/cut
+  term: 辣椒對半切，洋蔥去皮切大塊，蔥切長段。
+  inputs: [i_onion, i_scallion, i_chili]
+  outputs: [s_aromatics_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 配料, target: 大小一致，方便受熱均勻, method: 目測}
+  note: 補寫依據：三樣配料切製約需5分鐘。
+- id: a3
+  technique: tech/aromatics
+  term: 炒鍋燒熱半鍋油，下辣椒、洋蔥、蔥、蒜頭炸出香味後撈起。
+  inputs: [s_aromatics_cut, i_garlic, i_oil]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: 油溫約170℃, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 香味出來、邊緣微透而沒有焦黑, method: 目測與聞香}
+  note: 補寫依據：來源只寫炸出香味、未給時間，依爆香常識取30–120秒；油溫170℃對應中大火。
+- id: a4
+  technique: tech/pan_fry
+  term: 同一鍋油下肋排，炸至外表金黃後撈起瀝乾油脂。
+  inputs: [s_ribs_seasoned, i_oil]
+  outputs: [s_ribs_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: 油溫約170℃, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: 炸約4分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肋排外表, target: 呈金黃色, method: 目測}
+  note: 補寫依據：火力依來源油溫170℃推為中大火，時間照來源4分鐘。
+- id: a5
+  technique: tech/braise_red
+  term: 湯鍋放入炸過的辛香料與肋排，加入蠔油、米酒、冰糖、番茄醬、滷包與高湯，小火燜煮至肉熟軟，盛盤淋上鍋中餘汁。
+  inputs: [s_aromatics_fried, s_ribs_fried, i_oyster, i_wine, i_sugar, i_ketchup, i_lu_pouch, i_stock]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 燜煮約1小時, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肋排, target: 肉熟軟、筷子戳得穿，鍋中湯汁略收, method: 筷子戳}
+  note: 補寫依據：來源寫小火燜煮約1小時，深鍋改用家中湯鍋；熟度以筷子判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 熱騰騰上桌，起鍋後盡快食用, method: null, evidence: null, note: 補寫依據：一般家庭做法，保溫上桌風味最佳。}
+  sensory_target: {color: 醬色紅亮, taste: 鹹甜濃郁帶醬香, texture: 肉質軟嫩、骨邊入味}
+notes: {total_min: '81', time_basis: 補寫依據：備料約15分鐘、炸香料與肋排約6分鐘、燜煮60分鐘，合計約81分鐘，超過20分鐘，列為週末菜。}

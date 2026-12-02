@@ -1,0 +1,166 @@
+schema_version: '1.0'
+recipe:
+  id: da_zhu_gan_si.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/da_zhu_gan_si
+  name:
+    zh_hant: 大煮乾絲
+    zh_hans: 大煮干丝
+    en: "Braised shredded dried tofu in chicken broth, Suzhou home style"
+  variant: 蘇式家常版
+  summary: 豆乾絲先汆燙去豆味，再和蝦米、火腿、香菇、雞絲一起放進帶雞油的雞高湯，小火煮到入味，起鍋後撒上火腿絲與雞絲。
+  cuisine:
+  - {id: cuisine/su, basis: 大煮乾絲為淮揚名菜，來源作法為蘇式家常做法, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 淮揚菜源於江蘇一帶，來源菜名與用料為江蘇家常做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料豆乾絲 200 公克、配料約 30 公克，雞湯 500 公克；依每人約 125 公克固形物與 250 毫升湯估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈大煮乾絲〉
+    url: "https://www.dachu.co/recipe/137609"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源。材料：乾絲 200克、水發香菇 15克、火腿 10克、雞絲 20克、干蝦仁 5克、雞湯 500克、鹽 2小勺、白鬍椒粉 適量；作法 6 步，小火煮 10 分鐘左右。份量與步驟只採本頁。
+  - id: S2
+    title: 大廚網〈大煮乾絲〉（另一版本）
+    url: "https://www.dachu.co/recipe/261859"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源。材料只列品項未給份量：白乾、蝦仁、金華火腿、香茹、木耳、生薑、蔥、雞高湯、雞精、鹽、胡椒粉、料酒、雞蛋清；作法白乾片薄切絲汆燙兩遍、蝦仁上漿油炒、中火煮 40 分鐘。
+  extracted_by: [doubao]
+ingredients:
+- id: i_gan_si
+  concept: ing/dougan_shreds
+  label: 豆乾絲
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 乾絲 200克, evidence: S1, status: sourced, note: 來源材料表作乾絲 200克；作法以千張切細絲替代，並註明淮揚方干最好。}
+- id: i_shiitake
+  concept: ing/shiitake_dried
+  label: 乾香菇（泡發後切絲）
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 水發香菇 15克, evidence: S1, status: sourced, note: 來源寫水發香菇，即已泡發的重量。}
+- id: i_ham
+  concept: ing/ham
+  label: 火腿
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 火腿 10克, evidence: S1, status: sourced, note: 來源只寫火腿，金華火腿或家鄉火腿皆可。}
+- id: i_chicken
+  concept: ing/chicken_breast
+  label: 雞胸肉（煮熟拆絲）
+  role: 主料
+  qty: {value: 20, unit: g, raw_text: 雞絲 20克, evidence: S1, status: sourced, note: 材料表寫雞絲 20克；作法寫雞脯肉過沸水燙熟後拆成細絲，故以雞胸肉 20 公克煮熟拆絲。}
+- id: i_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦米（乾蝦仁）
+  role: 輔料
+  qty: {value: 5, unit: g, raw_text: 干蝦仁 5克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯（帶雞油）
+  role: 液體
+  qty: {value: 500, unit: g, raw_text: 雞湯 500克, evidence: S1, status: sourced, note: 來源寫雞湯，並指定帶雞油。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 鹽 2小勺, evidence: S1, status: sourced, note: 來源寫小勺，台灣說法為小匙；數量照來源 2。}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 白胡椒粉
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 適量, raw_text: 白鬍椒粉 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依一般家庭調味抓約 1/4 小匙，盛盤後撒。}
+- id: i_water
+  concept: ing/water
+  label: 水（汆燙用）
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 鍋內注水燒開, evidence: S1, status: inferred, note: 補寫依據：來源只寫鍋內注水燒開，未給水量；以能蓋過 200 公克豆乾絲估約 1000 毫升。}
+states:
+- {id: s_gan_si_cut, label: 切好的豆乾絲, role: intermediate}
+- {id: s_ham_shred, label: 火腿絲, role: intermediate}
+- {id: s_mushroom_shred, label: 香菇絲, role: intermediate}
+- {id: s_chicken_shred, label: 燙熟拆絲的雞胸肉, role: intermediate}
+- {id: s_gan_si_blanched, label: 汆燙沖洗過的豆乾絲, role: intermediate}
+- {id: s_broth_shrimp, label: 蝦米雞高湯, role: intermediate}
+- {id: s_dazhu, label: 煮入味的大煮乾絲, role: intermediate}
+- {id: s_final, label: 大煮乾絲, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豆乾絲、火腿、香菇分別切成細絲
+  inputs: [i_gan_si, i_ham, i_shiitake]
+  outputs: [s_gan_si_cut, s_ham_shred, s_mushroom_shred]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆乾絲、火腿、香菇, target: 切成粗細相近的細絲, method: 目測}
+  note: 補寫依據：來源只寫切細絲、沒給時間，依一般家庭刀工抓 8–10 分鐘；香菇先泡發再切。
+- id: a2
+  technique: tech/blanch
+  term: 雞胸肉放進滾水燙熟，放涼後拆成細絲
+  inputs: [i_chicken]
+  outputs: [s_chicken_shred]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 過沸水抄熟, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞胸肉, target: 整塊變白、筷子戳最厚處能輕鬆穿透, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫過沸水抄熟，火力以大火維持沸騰補寫；20 公克薄雞胸約 2–3 分鐘，禽肉中心要達 74 度以上（USDA），對外只用顏色與筷子判斷。
+- id: a3
+  technique: tech/blanch
+  term: 豆乾絲下沸水燙到再次沸騰，撈出沖洗瀝乾
+  inputs: [s_gan_si_cut, i_water]
+  outputs: [s_gan_si_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 鍋內注水燒開, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中水, target: 再次沸騰即關火, method: 目測, evidence: S1}
+  - {observe: 豆乾絲, target: 撈出沖洗一遍、瀝乾, method: 目測, evidence: S1}
+  note: 補寫依據：來源以再次沸騰作完成訊號、沒寫秒數，依一般汆燙抓 1–2 分鐘。
+- id: a4
+  technique: tech/boil
+  term: 雞高湯下蝦米煮開
+  inputs: [i_stock, i_shrimp]
+  outputs: [s_broth_shrimp]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 雞湯（帶雞油）下入干蝦煮開, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞高湯, target: 鍋面大滾, method: 目測}
+  note: 補寫依據：來源寫煮開、沒寫火力與時間，以大火煮到滾約 2–3 分鐘補寫。
+- id: a5
+  technique: tech/boil
+  term: 下火腿、香菇、雞絲與豆乾絲，小火煮 10 分鐘入味
+  inputs: [s_broth_shrimp, s_ham_shred, s_mushroom_shred, s_chicken_shred, s_gan_si_blanched, i_salt]
+  outputs: [s_dazhu]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 小火煮10分鐘左右至入味, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯與豆乾絲, target: 湯汁略收、豆乾絲入味, method: 試吃, evidence: S1}
+  note: 補寫依據：來源沒寫下鹽時機，於小火煮入味時加入 2 小匙鹽；火腿與雞絲各留一小撮，起鍋後撒面。
+- id: a6
+  technique: tech/combine
+  term: 盛盤後撒上火腿絲、雞絲與白胡椒粉
+  inputs: [s_dazhu, s_ham_shred, s_chicken_shred, i_pepper]
+  outputs: [s_final]
+  tool: null
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品表面, target: 火腿絲與雞絲撒在表面，胡椒依個人口味撒, method: 目測}
+  note: 補寫依據：來源只寫起鍋裝盤後撒火腿與雞絲，沒寫胡椒時機，於盛盤後撒；盛盤與撒料約 1 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：湯菜趁熱吃，放久豆乾絲會吸湯變乾，依一般家庭做法抓 10 分鐘內。}
+  sensory_target: {color: 湯色淡金，火腿與豆乾絲紅白分明, taste: 湯鮮、豆香與火腿鹹香，鹹度清爽, texture: 豆乾絲軟中帶韌，湯汁滑順}
+notes: {total_min: '24', time_basis: 補寫依據：切絲 8 分鐘＋雞胸肉汆燙 2 分鐘＋豆乾絲汆燙 1 分鐘＋雞湯煮開 2 分鐘＋小火煮 10 分鐘＋盛盤 1 分鐘，合計 24 分鐘；超過 20 分鐘，列為週末菜。}
