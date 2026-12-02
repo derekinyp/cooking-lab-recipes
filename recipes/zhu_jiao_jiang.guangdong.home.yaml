@@ -1,0 +1,127 @@
+schema_version: '1.0'
+recipe:
+  id: zhu_jiao_jiang.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhu_jiao_jiang
+  name: {zh_hant: 豬腳薑, zh_hans: 猪脚姜, en: 'Pig Trotters in Sweet Vinegar and Ginger, Cantonese Home Style'}
+  variant: 廣式家常版
+  summary: 豬腳與老薑放進添丁甜醋裡慢燉，酸香甜潤、膠質黏唇，豬腳軟嫩、雞蛋浸成琥珀色，是廣東家庭暖身補氣的滋味。
+  cuisine:
+  - {id: cuisine/yue, basis: 以甜醋、老薑與豬腳同燉的粵式家常菜，酸香甜潤，常作產後補身與天冷暖身的菜色, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 廣東家庭在添丁、坐月子時必備的薑醋菜，傳統以瓦煲慢燉，家中沒有瓦煲可用湯鍋, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：主料豬腳 730 公克、薑 200 公克，以每人約 120 公克計約 6 人份，雞蛋 6 隻剛好每人 1 隻。}
+  status: cross_checked
+  sources:
+  - {id: S1, title: 簡易食譜〈豬腳薑醋【奶奶的口傳食譜】〉, url: 'https://www.christinesrecipes.com/2011/07/pig-trotters-in-ginger-and-sweetened.html', level: C, type: web, accessed: '2026-12-03', note: 主來源：份量與步驟全部取自本頁；甜醋指定八珍添丁甜醋，醋量只需蓋過材料。}
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_trotter
+  label: 豬腳
+  role: 主料
+  qty: {value: 730, unit: g, raw_text: 豬手（或豬腳） 730克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/old_ginger
+  label: 老薑
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 老薑（或子薑）200克, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/sweet_vinegar
+  label: 添丁甜醋
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: 八珍添丁甜醋 2瓶 1.2公升, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 雞蛋6隻, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 然後，下少許油，把薑煎香，帶出薑味，並且令薑炆煮起來更滑, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許油」，用量以 1 大匙估算。}
+states:
+- {id: s_fried_ginger, label: 煎香的老薑, role: intermediate}
+- {id: s_ginger_vinegar, label: 薑醋, role: intermediate}
+- {id: s_pork_blanched, label: 汆燙好的豬腳, role: intermediate}
+- {id: s_boiled_eggs, label: 水煮蛋, role: intermediate}
+- {id: s_pork_in_vinegar, label: 燉好的豬腳薑醋, role: intermediate}
+- {id: s_final, label: 豬腳薑, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 老薑刮去外皮，太大塊就分切小塊並用刀拍鬆。鍋裡不放油，小火把薑煎乾水分，再下少許油煎香，取出備用。
+  inputs: [i_ginger, i_oil]
+  outputs: [s_fried_ginger]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 白鑊（不落油）用小火，把薑煎乾水份, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑塊, target: 表面乾爽、邊緣微焦並飄出薑香, method: 目測與嗅聞}
+  note: 補寫依據：來源未寫煎薑時間，依小火慢煎至乾香抓 5–10 分鐘（300–600 秒）。
+- id: a2
+  technique: tech/combine
+  term: 甜醋倒進湯鍋，中大火煮滾後放入薑，再滾轉小火煮 10 分鐘，熄火放涼，裝進乾淨容器冷藏浸泡數天更入味。
+  inputs: [s_fried_ginger, i_vinegar]
+  outputs: [s_ginger_vinegar]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 把甜醋倒進一大瓦煮中，用中大火煮滾。放入薑。滾後，轉小火，煮約10分鐘。, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 煮約10分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醋汁與薑, target: 醋大滾、薑片上色並吸飽醋香, method: 目測}
+  note: 補寫依據：來源煮 10 分鐘後熄火放涼並冷藏浸泡數天；浸泡天數與四至五星期保存期未計入總時間。
+- id: a3
+  technique: tech/blanch
+  term: 豬腳刮除殘毛，用廚房紙巾把表面擦乾，放入滾水汆燙 20 分鐘去血水，撈起瀝乾備用。
+  inputs: [i_pork]
+  outputs: [s_pork_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 豬手刮去毛（如有的話）。放入滾水中，拖水20分鐘，去血水。, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 拖水20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬腳表面, target: 血沫不再大量冒出、表皮轉白, method: 目測}
+- id: a4
+  technique: tech/combine
+  term: 雞蛋與冷水一起下鍋，水要蓋過雞蛋，中火煮滾後轉小火續煮 5 分鐘，撈起立刻泡冷水到冷卻，剝殼備用。
+  inputs: [i_egg]
+  outputs: [s_boiled_eggs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 用中火煮至滾後，轉小火繼續煮5分鐘。, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 轉小火繼續煮5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞蛋, target: 剝殼後蛋身光滑完整、切開蛋黃已凝固, method: 試剝一顆確認}
+  note: 補寫依據：來源只寫續煮 5 分鐘，冷水加熱到滾的時間未計。
+- id: a5
+  technique: tech/braise_red
+  term: 把冷藏的薑醋取出回溫後煮滾，放入汆燙好的豬腳，再滾轉小火燉 90 分鐘至豬腳軟嫩。
+  inputs: [s_ginger_vinegar, s_pork_blanched]
+  outputs: [s_pork_in_vinegar]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 放入豬手，再滾後，用小火炆煮至軟稔，約1½小時, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 約1½小時, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬腳皮層, target: 筷子戳得穿、皮肉交界處軟糯, method: 筷子戳測試}
+  note: 補寫依據：來源寫小火炆煮約 1½ 小時，換算 90 分鐘（5400 秒）；坐月子版本煮滾後關火浸泡，不在此列。
+- id: a6
+  technique: tech/combine
+  term: 把水煮蛋放入薑醋中，再滾後熄火，浸泡 3 小時至蛋外表上色，食用前再加熱回暖。
+  inputs: [s_pork_in_vinegar, s_boiled_eggs]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 最後把雞蛋加入薑醋中，再滾後，隨即熄火。, evidence: S1}
+    duration: {min_s: 10800, max_s: 14400, raw: 浸至雞蛋外面上色，約三數小時, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞蛋表面, target: 均勻染成琥珀色、切開蛋白外圈也上色, method: 目測}
+  note: 補寫依據：來源寫浸泡約三數小時，取 3–4 小時（10800–14400 秒）；雞蛋泡越久越硬，吃幾顆泡幾顆。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 連醋汁盛入深碗、溫熱上桌，當餐吃完，豬腳與雞蛋不要長時間留在熱醋裡, method: null, evidence: null, note: 補寫依據：薑醋溫熱食用最對味，久泡會讓雞蛋變硬。}
+  sensory_target: {color: 醋汁深褐透亮、豬腳皮呈琥珀色、雞蛋外表染成茶褐色, taste: 酸香先行、尾韻甜潤，鹹度低, texture: 豬腳皮彈肉軟、薑片爽脆、蛋白紮實}
+notes: {total_min: '343', time_basis: 補寫依據：備料 30 分鐘＋煎薑 8 分鐘＋煮薑醋 10 分鐘＋汆燙豬腳 20 分鐘＋煮蛋 5 分鐘＋燉豬腳 90 分鐘＋浸蛋上色 180 分鐘；不含薑醋冷藏浸泡的數天。}
