@@ -1,0 +1,227 @@
+schema_version: '1.0'
+recipe:
+  id: liu_rou_duan.dongbei.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/liu_rou_duan
+  name: {zh_hant: 溜肉段, zh_hans: 溜肉段, en: Northeastern crispy pork in savory vinegar sauce}
+  variant: 東北家常版
+  summary: 豬里肌切條醃過，裹蛋白澱粉糊炸兩次到金黃酥脆，再和青椒、蔥薑蒜快炒，淋上醬油醋糖調的碗汁翻勻的東北家常炸溜菜。
+  cuisine:
+  - {id: cuisine/dongbei, basis: S1 介紹溜肉段為瀋陽家常菜、東北菜經典；M 的做法為東北炸溜手法, claim: primary, evidence: S1}
+  - {id: region/dongbei, basis: S1 將此菜列於瀋陽（遼寧）城市料理, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬里肌 400 公克，以每人約 130 公克計，取 3 人份；S1 同類家庭版 500 公克標 3–4 人份。}
+  status: cross_checked
+  sources:
+  - id: M
+    title: 愛料理（cooks.tw）〈溜肉段怎麼做？〉
+    url: "https://www.cooks.tw/mstj/2584.html"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 主來源。原料：里脊肉400g、青椒1個、醋2小勺、醬油1小勺、糖3小勺、白酒1小勺、料酒1小勺、鹽2小勺、蔥薑蒜各適量；澱粉加1個蛋清調糊；料汁：1勺醬油、2勺醋、1小勺料酒、半小勺鹽、3小勺糖、1小勺水。份量與流程只用此份。
+  - id: S1
+    title: Citaste〈溜肉段 — 瀋陽〉
+    url: "https://citaste.com/zh/shenyang/liu-rou-duan/"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 對照與菜系依據：瀋陽家常版，豬裡脊500g、馬鈴薯澱粉120g、水150ml、炸油600ml、蒜4瓣、小蔥2根、米醋2湯匙、糖1湯匙；主體不採用其數字。
+  extracted_by: [doubao]
+  changelog:
+  - {version: '1.0', date: '2026-12-02', change: 起始草稿（DeepSeek V4.1 Flash）；秘書審稿：原三份來源（豆果、百科、新浪）都抓不到或無內容，改以 cooks.tw〈溜肉段怎麼做？〉為主來源重寫份量與步驟，Citaste 為對照；生抽老抽改台灣用語, by: grok}
+ingredients:
+- id: i_pork
+  concept: ing/pork_tenderloin
+  label: 豬里肌
+  form: 條
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 里脊肉400g, evidence: M, status: sourced, note: 不必沖洗，用紙巾擦乾後切條。}
+- id: i_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 青椒1個, evidence: M, status: sourced}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽（醃肉）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 加入1小勺鹽, evidence: M, status: sourced}
+- id: i_baijiu
+  concept: ing/sorghum_liquor
+  label: 高粱酒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 加入1小勺白酒, evidence: M, status: sourced, note: 原文寫白酒（中式蒸餾酒），台灣用高粱酒；沒有可用米酒代替。}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 澱粉中加入1個蛋清, evidence: M, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 6, unit: tbsp, status: inferred, qualitative: 適量, note: 補寫依據：M 只寫「澱粉中加入1個蛋清，攪拌均勻成澱粉糊」未給量；S1 同類做法 500 公克肉用馬鈴薯澱粉 120 公克，400 公克肉約 95 公克，約 6 大匙；太白粉即馬鈴薯澱粉。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, qualitative: 適量, status: inferred, raw_text: 蔥姜蒜各適量, evidence: M, note: 補寫依據：M 寫蔥薑蒜各適量；爆香一盤 400 公克肉，依一般家庭做法取蔥 1 根。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 2, unit: slice, qualitative: 適量, status: inferred, raw_text: 蔥姜蒜各適量, evidence: M, note: 補寫依據：同蔥，依一般家庭爆香用量取 2 片。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, qualitative: 適量, status: inferred, raw_text: 蔥姜蒜各適量, evidence: M, note: 補寫依據：同蔥，S1 用蒜 4 瓣，本食譜取 3 瓣。}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: spoon, raw_text: 1勺醬油, evidence: M, status: sourced, note: 原料表寫醬油1小勺、調料汁時寫1勺；依料汁步驟取 1 匙。}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty: {value: 2, unit: spoon, raw_text: 2勺醋, evidence: M, status: sourced, note: 東北做法多用米醋或白醋。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1小勺料酒, evidence: M, status: sourced, note: 原文寫料酒，台灣家庭用米酒即可。}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（料汁）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 半小勺鹽, evidence: M, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 3, unit: tsp, raw_text: 3小勺糖, evidence: M, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: tsp, raw_text: 1小勺水, evidence: M, status: sourced}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（炸用）
+  role: 油脂
+  qty: {value: 3, unit: cup, status: inferred, note: 補寫依據：M 只寫「鍋中油至六七成熱」；炒鍋炸 400 公克肉條、油深能蓋過肉約需 3 杯，S1 寫炸油 600ml。}
+- id: i_oil_stir
+  concept: ing/cooking_oil
+  label: 食用油（炒）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, status: inferred, note: 補寫依據：M 寫「鍋中放油，蔥薑蒜爆香」未給量；依一般爆香用量取 1 大匙，可直接用炸過的油。}
+states:
+- {id: s_pork_cut, label: 切好的肉條}
+- {id: s_pork_marinated, label: 醃好的肉條}
+- {id: s_batter, label: 蛋白澱粉糊}
+- {id: s_pork_coated, label: 掛好糊的肉條}
+- {id: s_pork_fried, label: 炸好的肉段}
+- {id: s_aromatics_cut, label: 切碎的蔥薑蒜}
+- {id: s_pepper_cut, label: 切塊的青椒}
+- {id: s_sauce, label: 調好的料汁}
+- {id: s_veg_fried, label: 炒好的青椒}
+- {id: s_final, label: 溜肉段, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬肉切條
+  inputs: [i_pork]
+  outputs: [s_pork_cut]
+  tool: tool/knife
+  params:
+    cut: {raw: 切成條狀, evidence: M}
+  completion:
+  - {observe: 肉條, target: 粗細大致一致，約手指粗, method: 目測}
+  note: 原句：「豬肉洗淨，切成條狀」；生肉不沖洗，改用紙巾擦乾。
+- id: a2
+  technique: tech/marinate
+  term: 醃肉
+  inputs: [s_pork_cut, i_salt_marinade, i_baijiu]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 拌勻醃制15分鐘, evidence: M}
+  completion:
+  - {observe: 肉條, target: 鹽和酒拌勻吸收，表面不再有積水, method: 目測}
+- id: a3
+  technique: tech/combine
+  term: 調澱粉糊
+  inputs: [i_starch, i_egg_white]
+  outputs: [s_batter]
+  tool: tool/bowl
+  completion:
+  - {observe: 粉糊, target: 攪勻成濃稠、沒有乾粉的糊, method: 目測}
+- id: a4
+  technique: tech/coat_slurry
+  term: 肉條掛糊
+  inputs: [s_pork_marinated, s_batter]
+  outputs: [s_pork_coated]
+  tool: tool/bowl
+  completion:
+  - {observe: 肉條, target: 每條都裹滿粉糊, method: 目測}
+- id: a5
+  technique: tech/deep_fry
+  term: 炸兩次
+  inputs: [s_pork_coated, i_oil_fry]
+  outputs: [s_pork_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火炸制, evidence: M}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 第一次油炸, target: 肉段顏色金黃就撈出, method: 目測}
+  - {observe: 回鍋再炸, target: 外殼酥脆、翻動有清脆聲, method: 目測與聽聲}
+  note: 原句：「鍋中油至六七成熱，將裹滿澱粉的肉段下鍋中火炸制，炸至肉段顏色金黃撈出，然後復炸一次」。補寫依據：時間原文沒給，依常識表第一次 4–5 分鐘、回鍋復炸約 1–2 分鐘；油溫以筷子插入周圍冒細泡判斷。
+- id: a6
+  technique: tech/mince
+  term: 切蔥薑蒜、青椒
+  inputs: [i_scallion, i_ginger, i_garlic, i_pepper]
+  outputs: [s_aromatics_cut, s_pepper_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 配料, target: 蔥薑蒜切碎，青椒去籽切塊, method: 目測}
+  note: 原句：「蔥姜蒜切碎備用」；青椒切法原文沒寫，依一般做法切塊。
+- id: a7
+  technique: tech/combine
+  term: 調料汁
+  inputs: [i_soy, i_vinegar, i_wine, i_salt_sauce, i_sugar, i_water]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 料汁, target: 攪到糖和鹽溶化, method: 目測}
+- id: a8
+  technique: tech/stir_fry
+  term: 爆香炒青椒
+  inputs: [s_aromatics_cut, s_pepper_cut, i_oil_stir]
+  outputs: [s_veg_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青椒, target: 蔥薑蒜香氣出來，青椒剛變色、仍脆, method: 目測與嗅聞}
+  note: 原句：「鍋中放油，蔥姜蒜爆香，下入青椒炒至斷生」。補寫依據：火力時間依常識表爆香快炒大火 1–1.5 分鐘。
+- id: a9
+  technique: tech/liu
+  term: 回鍋淋汁翻勻
+  inputs: [s_veg_fried, s_pork_fried, s_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉段, target: 料汁均勻裹住每塊肉段，鍋底不留太多汁, method: 目測}
+  note: 原句：「下入炸好的肉段，倒入料汁翻炒均勻即可」。補寫依據：大火快速翻勻 30–60 秒，保住外殼酥脆。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋立刻上桌，趁外殼還脆時吃, method: null, evidence: null, note: 補寫依據：S1 說明脆度流失得很快，要趁熱吃。}
+  sensory_target: {color: 肉段金黃油亮，青椒翠綠, taste: 鹹香帶醋香與微甜, texture: 外殼酥脆，裡面軟嫩多汁}
+notes: {total_min: '35', time_basis: 補寫依據：切肉 3 分鐘、醃 15 分鐘（同時調糊、切配料、調料汁）、掛糊 2 分鐘、熱油與炸兩次約 10 分鐘、炒青椒與翻勻約 3 分鐘，合計約 35 分鐘。}

@@ -1,0 +1,143 @@
+schema_version: '1.0'
+recipe:
+  id: zhu_xue_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhu_xue_tang
+  name:
+    zh_hant: 豬血湯
+    zh_hans: 猪血汤
+    en: "Pork Blood Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 高湯煮軟豬血後拌入酸菜、韭菜、油蔥酥與沙茶醬，湯清味鮮的台式家常湯品。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以高湯、酸菜、韭菜與沙茶醬調味的台式家庭湯品, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣小吃店與家庭餐桌常見的湯品, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：高湯 700 毫升、豬血 600 公克，以每人約 230 毫升湯計為 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈豬血湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-2162"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 主來源，出自《正港滷肉飯》；材料、調味份量與步驟皆照此份，不與其他來源混用。
+  - id: S2
+    title: 楊桃美食網〈大腸豬血湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-1829"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 同站另一份台式豬血湯，同樣以酸菜、韭菜與沙茶醬收尾，佐證台式做法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_blood
+  concept: ing/pork_blood
+  label: 豬血
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 豬血湯600公克, evidence: S1, status: sourced, note: 補寫依據：來源材料表寫「豬血湯600公克」，即豬血 600 公克。}
+- id: i_chive
+  concept: ing/chives
+  label: 韭菜
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 韭菜40公克, evidence: S1, status: sourced}
+- id: i_pickled
+  concept: ing/suancai
+  label: 酸菜
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 酸菜50公克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 700, unit: ml, raw_text: 高湯700ＣＣ, evidence: S1, status: sourced, note: 補寫依據：家中沒有現成高湯時，可用 700 毫升清水加上來源列的一點雞粉調成。}
+- id: i_fried_shallot
+  concept: ing/fried_shallot
+  label: 油蔥酥
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 油蔥酥適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以 1 大匙計，市售現成品即可。, qualitative: 適量}
+- id: i_shacha
+  concept: ing/shacha_sauce
+  label: 沙茶醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 沙茶醬少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 小匙計，可依口味增減。, qualitative: 少許}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 冰糖少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1/4 小匙計，只為圓潤湯味。, qualitative: 少許}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 白胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1/4 小匙計，起鍋前可再補一點。, qualitative: 少許}
+states:
+- {id: s_side, label: 切好的酸菜與韭菜, role: intermediate}
+- {id: s_blanched, label: 汆燙後泡水的豬血, role: intermediate}
+- {id: s_soup, label: 調味好的豬血湯底, role: intermediate}
+- {id: s_final, label: 豬血湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 韭菜去頭尾切小段，酸菜洗淨切細絲
+  inputs: [i_chive, i_pickled]
+  outputs: [s_side]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 酸菜與韭菜, target: 酸菜切成約半公分細絲、韭菜切成約三公分小段，長度一致, method: 目測}
+  note: 補寫依據：來源只寫洗淨切段，未寫時間，依一般家常備料約 5 分鐘。
+- id: a2
+  technique: tech/blanch
+  term: 豬血切塊後放入滾水汆燙，表面變色就撈起泡水
+  inputs: [i_blood]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中汆燙一下, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬血表面, target: 由暗紅轉為均勻深褐色，切口不再冒出血水, method: 目測}
+  note: 補寫依據：來源只寫「汆燙一下」，依汆燙常識補為大火 1–2 分鐘，燙太久會變硬。
+- id: a3
+  technique: tech/combine
+  term: 高湯煮滾後下豬血，再次滾起後加入鹽、雞粉、冰糖與白胡椒粉煮入味
+  inputs: [i_stock, s_blanched, i_salt, i_chicken_powder, i_rock_sugar, i_pepper]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 煮滾, evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬血, target: 筷子戳得穿、裡外顏色一致，湯嚐起來有鹹香, method: 筷子與試吃}
+  note: 補寫依據：來源只寫「煮至入味」未寫時間，依煮湯常識補為中大火 5–6 分鐘；豬血不是禽肉或絞肉，不用溫度計判斷，以筷子與試吃為準。
+- id: a4
+  technique: tech/combine
+  term: 放入酸菜絲、韭菜段、油蔥酥與沙茶醬，再滾一下即起鍋
+  inputs: [s_soup, s_side, i_fried_shallot, i_shacha]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 韭菜, target: 由深綠轉為翠綠、酸菜仍帶脆度, method: 目測}
+  - {observe: 湯, target: 聞得到沙茶與油蔥香, method: 聞}
+  note: 補寫依據：來源只寫放入拌勻即可，未寫火力與時間，依一般家常做法以中火再滾 1–2 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還冒著煙時上桌，離火後 30 分鐘內喝完, method: null, evidence: null, note: 補寫依據：湯品放涼易走味，依一般家庭上桌習慣補寫。}
+  sensory_target: {color: 湯色琥珀清亮、豬血呈深褐紅, taste: 酸香帶沙茶與胡椒香、鹹鮮順口, texture: 豬血滑嫩、酸菜脆、韭菜不軟爛}
+notes: {total_min: '15', time_basis: 補寫依據：洗切 5 分鐘＋汆燙 1–2 分鐘＋煮湯 5–6 分鐘＋下配料 1–2 分鐘，取上限約 15 分鐘。}
