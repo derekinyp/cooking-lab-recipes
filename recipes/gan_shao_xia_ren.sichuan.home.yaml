@@ -1,0 +1,197 @@
+schema_version: '1.0'
+recipe:
+  id: gan_shao_xia_ren.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/gan_shao_xia_ren
+  name:
+    zh_hant: 乾燒蝦仁
+    zh_hans: 干烧虾仁
+    en: "Dry-Braised Shrimp, Sichuan Home Style"
+  variant: 川式家常版
+  summary: 蝦仁先醃後快速汆燙，再和蕃茄醬、白醋、砂糖、米酒與酒釀調成的醬汁大火快炒，勾薄芡收成紅亮醬色，酸甜鹹香、蝦肉彈牙。
+  cuisine:
+  - {id: cuisine/chuan, basis: 以蕃茄醬、辣椒醬、白醋、砂糖、米酒與酒釀燒成醬汁裹附主料，是川菜館常見的乾燒調味組合, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 乾燒為川菜代表性燒法之一，此為其在台灣家庭廚房可操作的版本, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料蝦仁200公克，依每人份肉類主菜100–120公克估算約2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈乾燒蝦仁〉
+    url: "https://www.ytower.com.tw/recipe/B03-0691"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《餐廳廚房最常用的調味絕招》；材料份量與作法皆以此頁為準。
+  - id: S2
+    title: 楊桃美食網〈乾燒蝦仁(1)〉
+    url: "https://www.ytower.com.tw/recipe/B03-0726"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《海鮮怎麼料理簡單又下飯》；僅用於確認菜名、辣味來源與作法方向，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 蝦仁200公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 蔥20公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 薑10公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蒜頭10公克, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 放入1大匙沙拉油, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 白胡椒粉適量, evidence: S1, status: inferred, note: 補寫依據：醃料寫「適量」，依200公克蝦仁抓少量即可，約1/4小匙。, qualitative: 適量}
+- id: i_sesame_oil_marinade
+  concept: ing/sesame_oil
+  label: 香油（醃料用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 香油適量, evidence: S1, status: inferred, note: 補寫依據：醃料寫「適量」，家庭做法以1小匙抓勻即可。, qualitative: 適量}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉（醃料用）
+  role: 芡粉
+  qty: {value: 2, unit: tsp, raw_text: 太白粉適量, evidence: S1, status: inferred, note: 補寫依據：醃料寫「適量」，以2小匙讓蝦仁表面均勻沾附一層薄粉。, qualitative: 適量}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 蕃茄醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 蕃茄醬1大匙, evidence: S1, status: sourced}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 辣椒醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 辣椒醬1小匙, evidence: S1, status: sourced}
+  optional: true
+- id: i_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 白醋1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 細砂糖1大匙, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_fermented_rice
+  concept: ing/fermented_rice
+  label: 酒釀
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酒釀1大匙, evidence: S1, status: sourced}
+- id: i_starch_water
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉水1小匙, evidence: S1, status: sourced, note: 補寫依據：太白粉水為太白粉加冷水調開的芡水，此處以調好的1小匙計，下鍋前再攪勻以免沉澱。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油（起鍋前）
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_shrimp_marinated, label: 醃好的蝦仁, role: intermediate}
+- {id: s_aromatics_prepped, label: 蔥花與薑蒜末, role: intermediate}
+- {id: s_blanched_shrimp, label: 汆燙好的蝦仁, role: intermediate}
+- {id: s_aromatic_base, label: 爆香的蔥薑蒜油, role: intermediate}
+- {id: s_glazed, label: 裹上醬汁的蝦仁, role: intermediate}
+- {id: s_final, label: 乾燒蝦仁, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 蝦仁去腸泥後以紙巾擦乾，拌入白胡椒粉、香油與太白粉，靜置醃10分鐘
+  inputs: [i_shrimp, i_white_pepper, i_sesame_oil_marinade, i_potato_starch]
+  outputs: [s_shrimp_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦仁, target: 表面均勻沾附一層薄粉、看不見乾粉, method: 目測}
+  note: 補寫依據：為避免生蝦沖水帶入水氣稀釋醃料，改以紙巾擦乾處理；醃製時間照來源10分鐘。
+- id: a2
+  technique: tech/mince
+  term: 蔥切花，薑與蒜頭切末
+  inputs: [i_scallion, i_ginger, i_garlic]
+  outputs: [s_aromatics_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 蔥成細花、薑與蒜成均勻細末, method: 目測}
+  note: 補寫依據：來源未寫備料時間，依家庭切花切末速度估2–3分鐘。
+- id: a3
+  technique: tech/blanch
+  term: 蝦仁放入滾水快速汆燙後撈起瀝乾
+  inputs: [s_shrimp_marinated]
+  outputs: [s_blanched_shrimp]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中汆燙一下, evidence: S1}
+    duration: {min_s: 20, max_s: 40, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦仁, target: 由灰白轉紅、蝦身微微捲起, method: 目測}
+  note: 補寫依據：來源只寫「汆燙一下」，依汆燙常識以大火20–40秒，燙到轉紅就撈起，避免肉質變硬。
+- id: a4
+  technique: tech/aromatics
+  term: 炒鍋放沙拉油，下蔥花、薑末與蒜末爆香
+  inputs: [i_cooking_oil, s_aromatics_prepped]
+  outputs: [s_aromatic_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 香味明顯、邊緣微微金黃但未焦黑, method: 目測與嗅覺}
+  note: 補寫依據：來源未寫火力與時間，依爆香常識以中火30–90秒，聞到香味即可。
+- id: a5
+  technique: tech/stir_fry
+  term: 蕃茄醬、白醋、細砂糖、米酒與酒釀先在小碗拌勻，與蝦仁一同下鍋快火炒勻，再以太白粉水勾芡、淋香油
+  inputs: [s_blanched_shrimp, s_aromatic_base, i_ketchup, i_vinegar, i_sugar, i_rice_wine, i_fermented_rice, i_starch_water, i_sesame_oil]
+  outputs: [s_glazed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 快火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 由稀轉稠、紅亮且均勻裹在蝦仁上, method: 目測}
+  note: 補寫依據：來源寫「快火炒勻」但未寫時間，依炒的常識以60–120秒；調味料A先調勻可避免下鍋結塊，太白粉水為太白粉加冷水調開，起鍋前淋香油。
+- id: a6
+  technique: tech/combine
+  term: 不辣的一份先盛出，鍋中續下辣椒醬快速拌勻後起鍋
+  inputs: [s_glazed, i_chili_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    duration: {min_s: 10, max_s: 30, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 辣椒醬均勻散開、醬色轉為略深的紅, method: 目測}
+  note: 補寫依據：為讓家中不辣的一份與辣味分開，辣椒醬由來源的調味料A改為最後拌入，拌勻只需10–30秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後10分鐘內上菜, method: null, evidence: null, note: 補寫依據：帶芡醬汁放涼會變稠，建議起鍋後10分鐘內上桌。}
+  sensory_target: {color: 紅亮醬色, taste: 酸甜鹹香，辣度可自行決定, texture: 蝦肉彈牙、醬汁略稠會巴在蝦上}
+notes: {total_min: '18', time_basis: 補寫依據：醃製10分鐘，加上切末備料2–3分鐘與汆燙、爆香、快炒、拌辣各步驟時間，合計約18分鐘，屬平日可做（20 分鐘內）。}

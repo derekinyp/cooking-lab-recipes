@@ -1,0 +1,180 @@
+schema_version: '1.0'
+recipe:
+  id: guo_ta_dou_fu.dongbei.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/guo_ta_dou_fu
+  name: {zh_hant: 鍋塌豆腐, zh_hans: 锅塌豆腐, en: Egg-coated pan-fried tofu in savory sauce}
+  variant: 東北家常版
+  summary: 板豆腐切片調味，沾太白粉再裹蛋液煎到兩面金黃，回鍋加雞高湯、醬油和糖小火收成濃汁的北方家常豆腐。
+  cuisine:
+  - {id: cuisine/dongbei, basis: M 說明此菜源自山東，後成為中國北方代表性家常菜；工作菜單歸東北家常, claim: primary, evidence: M}
+  - {id: region/dongbei, basis: M 寫此菜為北方地區代表菜；S1 說明源自魯菜、北方家庭常做, claim: primary, evidence: M}
+  servings: {value: 3, status: sourced, note: M 標 Serves 3-4，取 3 人份。}
+  status: cross_checked
+  sources:
+  - id: M
+    title: "Let's Playdough〈Egg-coated Fried Tofu 鍋塌豆腐〉"
+    url: "https://lets-playdough.com/2017/09/20/egg-coated-fried-tofu%E9%94%85%E5%A1%8C%E8%B1%86%E8%85%90guo-ta-dou-fu/"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 主來源（英文，附中文材料名）。老豆腐2塊約500–600g、鹽½–1小匙、白胡椒粉1/3小匙（可省）、沾粉用澱粉4大匙、蛋2顆、油4–5大匙、蔥末2大匙、薑末1大匙；醬汁：雞湯250ml、生抽1大匙、白糖1小匙、澱粉1小匙。份量與流程只用此份。
+  - id: S1
+    title: The Tofu Kitchen〈Egg-Wrapped Tofu (Guo Ta Dou Fu)〉
+    url: "https://thetofukitchen.com/egg-wrapped-tofu-guo-ta-dou-fu/"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 對照：中國廚師的家庭版，蛋 3 顆、只裹蛋不沾粉，醬汁用醬油、蔭油、蠔油；主體不採用其數字。
+  extracted_by: [doubao]
+  changelog:
+  - version: '1.0'
+    date: '2026-12-02'
+    change: "起始草稿（DeepSeek V4.1 Flash，重跑一次）；秘書審稿：主來源（央視頁）抓不到、草稿份量全是推估，改以 Let's Playdough 版為主來源重寫份量與步驟"
+    by: grok
+ingredients:
+- id: i_tofu
+  concept: ing/firm_tofu
+  label: 板豆腐
+  role: 主料
+  qty: {unit: g, raw_text: 2 blocks (about 500g- 600g in total)   firm Tofu老豆腐, evidence: M, status: sourced, note: 約 2 塊板豆腐。原文給範圍，最多可到 600。, value: 500}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {unit: tsp, raw_text: ½ – 1 teaspoon                                       salt, evidence: M, status: sourced, value: 0.5, note: 原文給範圍，最多可到 1。}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 白胡椒粉
+  role: 調料
+  optional: true
+  qty: {value: 0.33, unit: tsp, raw_text: 1/3        teaspoon                                    white pepper powder (optional)白胡椒粉, evidence: M, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉（沾粉）
+  role: 芡粉
+  qty: {value: 4, unit: tbsp, raw_text: 4 tablespoons                                        corn flour for dredging 淀粉, evidence: M, status: sourced, note: 原文寫 corn flour（澱粉），用太白粉或玉米粉都可以。}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 2 eggs                                                     beaten, evidence: M, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {unit: tbsp, raw_text: 4-5 tablespoons                                    cooking oil, evidence: M, status: sourced, value: 4, note: 原文給範圍，最多可到 5。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  form: 末
+  role: 香料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: "2 tablespoons                                       spring onions, minced香葱末"
+    evidence: M
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  form: 末
+  role: 香料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "1 tablespoon                                         fresh ginger, minced姜末"
+    evidence: M
+    status: sourced
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 250ml                 chicken stock 鸡汤, evidence: M, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 1 tablespoon     light soy sauce, evidence: M, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1 teaspoon        caster sugar, evidence: M, status: sourced}
+- id: i_starch_sauce
+  concept: ing/potato_starch
+  label: 太白粉（醬汁）
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 1 teaspoon        corn flour淀粉, evidence: M, status: sourced}
+states:
+- {id: s_tofu_sliced, label: 調好味的豆腐片}
+- {id: s_sauce, label: 調好的醬汁}
+- {id: s_tofu_fried, label: 煎好的蛋衣豆腐}
+- {id: s_aromatics, label: 爆香的薑蔥}
+- {id: s_final, label: 鍋塌豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豆腐切片調味
+  inputs: [i_tofu, i_salt, i_pepper]
+  outputs: [s_tofu_sliced]
+  tool: tool/knife
+  params:
+    cut: {raw: Cut the tofu into equal square pieces of 4-5 cm long and 1cm thick, evidence: M}
+  completion:
+  - {observe: 豆腐片, target: 約 4–5 公分見方、1 公分厚，兩面撒上鹽和白胡椒粉, method: 目測}
+  note: 原句要求先用紙巾吸乾豆腐水分再切。
+- id: a2
+  technique: tech/combine
+  term: 調醬汁
+  inputs: [i_stock, i_soy, i_sugar, i_starch_sauce]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁, target: 太白粉攪散、沒有結塊, method: 目測}
+- id: a3
+  technique: tech/pan_fry
+  term: 沾粉裹蛋煎豆腐
+  inputs: [s_tofu_sliced, i_starch, i_egg, i_oil]
+  outputs: [s_tofu_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: Heat a nonstick frying pan over medium heat, evidence: M}
+    duration:
+      min_s: 240
+      max_s: 240
+      raw: "Fry for about 2 minutes until golden brown, then flip over and fry the other side"
+      evidence: M
+  completion:
+  - {observe: 豆腐兩面, target: 蛋衣金黃定型, method: 目測}
+  note: 原文每批加 2 大匙油，豆腐先沾粉再沾蛋液下鍋，每面約 2 分鐘；分批煎完。時間以每面 2 分鐘、兩面合計 4 分鐘記（一批）。
+- id: a4
+  technique: tech/aromatics
+  term: 爆香薑蔥
+  inputs: [i_ginger, i_scallion]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑蔥, target: 散出香氣, method: 嗅聞}
+  note: 原句：「To the same hot pan add the minced ginger and half of the spring onions. Fry until fragrant」；另一半蔥末留到盛盤撒上。補寫依據：爆香依常識表中火 30–60 秒。
+- id: a5
+  technique: tech/shao
+  term: 回鍋加醬汁收汁
+  inputs: [s_aromatics, s_tofu_fried, s_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: Turn heat to low, evidence: M}
+    duration: {min_s: 240, max_s: 300, raw: This takes about 4-5 minutes, evidence: M}
+  completion:
+  - {observe: 醬汁, target: 收成濃稠的醬汁，豆腐每片都沾到, method: 目測}
+  note: 原句：煮滾後轉小火煮到湯汁收成濃醬，可小心翻面一次或用湯匙把醬汁舀到豆腐上，約 4–5 分鐘；盛盤撒上其餘蔥末。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 收汁後趁熱盛盤，撒上剩下的蔥末, method: null, evidence: null, note: 補寫依據：M 寫盛盤以其餘蔥末裝飾。}
+  sensory_target: {color: 蛋衣金黃，醬汁琥珀色, taste: 鹹鮮微甜，有薑蔥香, texture: 外層蛋衣微焦，裡面豆腐軟嫩}
+notes: {total_min: '25', time_basis: 補寫依據：吸乾切片調味 5 分鐘、調醬 1 分鐘、分 2–3 批煎豆腐約 10 分鐘、爆香 1 分鐘、收汁 4–5 分鐘，合計約 25 分鐘，屬平日可做。}

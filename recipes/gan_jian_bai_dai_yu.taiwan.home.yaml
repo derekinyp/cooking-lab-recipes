@@ -1,0 +1,121 @@
+schema_version: '1.0'
+recipe:
+  id: gan_jian_bai_dai_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/gan_jian_bai_dai_yu
+  name:
+    zh_hant: 乾煎白帶魚
+    zh_hans: 干煎白带鱼
+    en: "Pan-Fried Belt Fish, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 白帶魚擦乾後薄裹地瓜粉，以平底鍋煎到兩面金黃，外酥內嫩，是台灣家常配飯菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的乾煎魚做法，材料簡單、一只平底鍋就能完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 白帶魚是台灣市場常見魚種，香煎是台灣家庭最常見的白帶魚料理方式, claim: primary, evidence: S2}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源以 2 塊白帶魚為一盤，依家用兩口之家抓 2 人份；每塊約一個手掌大。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈煎白帶魚飯〉
+    url: "https://www.ytower.com.tw/recipe/iframe-recipe.asp?seq=B01-212"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量、醃料與裹粉煎法。
+  - id: S2
+    title: 鮮潮〈煎白帶魚一直破皮？掌握火候、裹粉與去腥關鍵，做出美味的白帶魚料理〉
+    url: "https://www.freshhi.com.tw/blog/seafood-knowledge/%E7%85%8E%E7%99%BD%E5%B8%B6%E9%AD%9A%E4%B8%80%E7%9B%B4%E7%A0%B4%E7%9A%AE-%E6%8E%8C%E6%8F%A1%E7%81%AB%E5%80%99-%E8%A3%B9%E7%B2%89%E8%88%87%E5%8E%BB%E8%85%A5%E9%97%9C%E9%8D%B5-%E5%81%9A%E5%87%BA%E7%BE%8E%E5%91%B3%E7%9A%84%E7%99%BD%E5%B8%B6%E9%AD%9A%E6%96%99%E7%90%86"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：擦乾、熱鍋冷油、中火煎 3 至 4 分鐘再翻面 3 分鐘。
+  extracted_by: [doubao]
+ingredients:
+- id: i_belt_fish
+  concept: ing/belt_fish
+  label: 白帶魚
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 白帶魚2塊, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty: {value: 3, unit: tbsp, raw_text: 地瓜粉3大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tbsp, raw_text: 鹽1/4大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.25, unit: tbsp, raw_text: 糖1/4大匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tbsp, raw_text: 胡椒粉1/4大匙, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 酒1大匙, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 40, unit: g, raw_text: 蔥段40公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 薑片2片, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 平底鍋內熱3大匙油, evidence: S1, status: sourced}
+states:
+- {id: s_marinated, label: 醃好的白帶魚, role: intermediate}
+- {id: s_coated, label: 裹粉白帶魚, role: intermediate}
+- {id: s_final, label: 乾煎白帶魚, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 白帶魚擦乾水分，與鹽、糖、胡椒粉、米酒、蔥段、薑片拌勻
+  inputs: [i_belt_fish, i_salt, i_sugar, i_pepper, i_rice_wine, i_scallion, i_ginger]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 靜置約10分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚身, target: 表面乾爽、醃料均勻附著, method: 目測}
+  note: 補寫依據：來源寫「洗淨」，依生肉處理原則改為擦乾、不沖洗；醃 10 分鐘依來源。
+- id: a2
+  technique: tech/combine
+  term: 白帶魚兩面薄裹地瓜粉
+  inputs: [s_marinated, i_starch]
+  outputs: [s_coated]
+  tool: tool/bowl
+  completion:
+  - {observe: 魚身, target: 均勻薄裹一層、表面看不見濕面, method: 目測}
+  note: 補寫依據：來源寫「均勻沾裹地瓜粉」，依一般家常做法薄裹並拍掉多餘粉。
+- id: a3
+  technique: tech/pan_fry
+  term: 下鍋煎至兩面金黃全熟
+  inputs: [s_coated, i_oil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 轉至中火, evidence: S2}
+    duration: {min_s: 360, max_s: 420, raw: 魚段入鍋後，中火煎約 3 至 4 分鐘，期間不要移動或翻動魚身。等魚皮自然從鍋面脫離（可用夾子輕輕測試），再翻面繼續煎 3 分鐘至熟透。, is_guide: true, evidence: S2, status: sourced}
+  completion:
+  - {observe: 魚身, target: 兩面金黃、魚肉變白，筷子能輕鬆戳穿, method: 目測與筷子測試}
+  note: 補寫依據：熟度以肉色變白與筷子戳穿判斷，魚中心須達 63°C（USDA 整塊魚類標準）；煎好後放在廚房紙巾上瀝油。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，現煎現吃, method: null, evidence: null, note: 補寫依據：乾煎魚放涼後外皮會回軟，起鍋後盡快上桌。}
+  sensory_target: {color: 金黃, taste: 鹹香, texture: 外酥內嫩}
+notes: {total_min: '20', time_basis: 補寫依據：醃 10 分鐘、裹粉約 2 分鐘、煎 6–7 分鐘，加上前後處理約 20 分鐘，平日可做。}

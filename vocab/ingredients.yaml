@@ -12,7 +12,7 @@ concepts:
   - {id: ing/scallion, zh: 蔥}
   - {id: ing/salt, zh: 鹽}
   - {id: ing/cooking_wine, zh: 米酒, alt: [料酒, 台灣米酒]}
-  - {id: ing/starch_slurry_1to1, zh: 太白粉水（太白粉:水 1:1）, alt: [水澱粉]}
+  - {id: ing/starch_slurry_1to1, zh: 太白粉水（太白粉:水 1:1）, alt: [水澱粉, 太白粉水]}
   - {id: ing/cooking_oil, zh: 食用油}
   - {id: ing/white_sugar, zh: 砂糖, alt: [白糖, 白砂糖]}
   - {id: ing/soy_sauce, zh: 醬油}
@@ -94,7 +94,7 @@ concepts:
   - {id: ing/caipu, zh: 菜脯, alt: [蘿蔔乾, 碎蘿蔔乾], note: "P3 菜脯蛋"}
   - {id: ing/chicken_leg_bone_in, zh: 帶骨雞腿塊, alt: [], broader: ing/chicken_thigh_breast, note: "P3 三杯雞"}
   - {id: ing/thai_basil, zh: 九層塔, alt: [羅勒], note: "P3 三杯雞"}
-  - {id: ing/chili_fresh, zh: 新鮮辣椒, alt: [紅辣椒, 辣椒片], note: "P3 三杯雞；家庭版最後另加"}
+  - {id: ing/chili_fresh, zh: 新鮮辣椒, alt: [紅辣椒, 辣椒片, 辣椒, 紅辣椒片], note: "P3 三杯雞；家庭版最後另加"}
   - {id: ing/black_sesame_oil, zh: 麻油（黑麻油）, alt: [黑麻油, 胡麻油], note: "P3 三杯雞；與芝麻香油 ing/sesame_oil 區分"}
 
   # ── P2 新增 2026-11-21 ──
@@ -313,3 +313,14 @@ concepts:
   - {id: ing/bai_zhi, zh: 白芷, note: "椒麻雞 2026-11-30"}
   - {id: ing/chinese_yam, zh: 山藥, alt: [鮮山藥], note: "珍珠丸子 2026-11-30；新鮮山藥，和乾貨淮山 ing/huai_shan 不同"}
   - {id: ing/sorghum_liquor, zh: 高粱酒, note: "溜肉段 2026-12-02"}
+  - {id: ing/chicken_stock, zh: 雞高湯, note: "鍋塌豆腐 2026-12-02"}
+  - {id: ing/white_pomfret, zh: 白鯧魚, note: "鯧魚米粉 2026-12-02"}
+  - {id: ing/belt_fish, zh: 白帶魚, note: "乾煎白帶魚 2026-12-02"}
+  - {id: ing/whitebait, zh: 吻仔魚, note: "小魚莧菜 2026-12-02"}
+  - {id: ing/amaranth, zh: 莧菜, note: "小魚莧菜 2026-12-02"}
+  - {id: ing/candied_pineapple, zh: 糖漬鳳梨片, note: "鳳梨蝦球 2026-12-02"}
+  - {id: ing/mayo, zh: 沙拉醬, note: "鳳梨蝦球 2026-12-02"}
+  - {id: ing/chocolate_rice, zh: 巧克力米, note: "鳳梨蝦球 2026-12-02"}
+  - {id: ing/cured_pork, zh: 臘肉, note: "蒜苗炒臘肉 2026-12-02"}
+  - {id: ing/fermented_rice, zh: 酒釀, note: "乾燒蝦仁 2026-12-02"}
+  - {id: ing/chili_sauce, zh: 辣椒醬（台式／中式）, note: "乾燒蝦仁 2026-12-03；非韓式辣椒醬，韓式見 ing/gochujang；預設可省"}

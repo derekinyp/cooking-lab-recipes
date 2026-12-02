@@ -1,0 +1,133 @@
+schema_version: '1.0'
+recipe:
+  id: suan_miao_chao_la_rou.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/suan_miao_chao_la_rou
+  name: {zh_hant: 蒜苗炒臘肉, zh_hans: 蒜苗炒腊肉, en: Stir-Fried Cured Pork with Garlic Sprouts}
+  variant: 湘式家常版
+  summary: 臘肉先煸出油，再分兩段下蒜苗與辣椒快炒，鹹香下飯的湘式家常菜。
+  cuisine:
+  - {id: cuisine/xiang, basis: 臘肉煸香後配蒜苗分段快炒，是湘菜家常炒法的典型組合, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 湖南家庭以自家臘肉配蒜苗下飯的常見做法，重油香與辛香, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料臘肉500公克，每人份抓120公克，約4人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蒜苗炒臘肉(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1153"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《101種蔥薑蒜神奇妙用》；材料與作法完整，份量與步驟全依此頁。
+  - id: S2
+    title: 楊桃美食網〈蒜苗炒臘肉(2)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1498"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣先將臘肉炒至出油，再下蒜苗與辣椒快炒；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/cured_pork
+  label: 臘肉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 臘肉500公克, evidence: S1, status: sourced}
+- id: i_sprout
+  concept: ing/garlic_sprout
+  label: 蒜苗
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蒜苗2支, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 辣椒1支, evidence: S1, status: sourced}
+  optional: true
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 倒入1大匙沙拉油, evidence: S1, status: sourced}
+states:
+- {id: s_pork_sliced, label: 臘肉薄片, role: intermediate}
+- {id: s_white_chili, label: 蒜白與辣椒斜片, role: intermediate}
+- {id: s_sprout_green, label: 蒜綠段, role: intermediate}
+- {id: s_pork_rendered, label: 煸出油的臘肉片, role: intermediate}
+- {id: s_base, label: 臘肉與蒜白辣椒炒勻的鍋底, role: intermediate}
+- {id: s_final, label: 蒜苗炒臘肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蒜苗辣椒斜切、臘肉切片
+  inputs: [i_pork, i_sprout, i_chili]
+  outputs: [s_pork_sliced, s_white_chili, s_sprout_green]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜苗、辣椒與臘肉的切法, target: 蒜苗與辣椒斜片約一口長，蒜白與蒜綠分開放；臘肉片厚薄一致, method: 目測}
+  note: 補寫依據：來源未給備料時間，依一般家庭刀工，500公克臘肉配2支蒜苗約需5至6分鐘；蒜白、蒜綠分開是為了分段下鍋。
+- id: a2
+  technique: tech/stir_fry
+  term: 熱鍋下油，煸臘肉至出油
+  inputs: [s_pork_sliced, i_oil]
+  outputs: [s_pork_rendered]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 臘肉片, target: 邊緣微捲、肥油轉透明，鍋底出現一層油, method: 目測}
+  note: 補寫依據：來源只寫熱鍋與炒至出油，未給火力與時間；500公克薄片臘肉以中大火煸2至3分鐘可出油而不焦。
+- id: a3
+  technique: tech/aromatics
+  term: 下蒜白與辣椒炒勻
+  inputs: [s_pork_rendered, s_white_chili]
+  outputs: [s_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜白與辣椒片, target: 蒜白邊緣轉半透明、辛香氣散出，辣椒顏色轉亮, method: 目測}
+  note: 補寫依據：來源未給火力與時間；爆香段常識為小火至中火30至120秒，蒜白比蒜綠耐炒，先下鍋約1分鐘。
+- id: a4
+  technique: tech/stir_fry
+  term: 下蒜綠與調味料拌炒入味
+  inputs: [s_base, s_sprout_green, i_soy, i_wine, i_sugar, i_water]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜綠與鍋中醬汁, target: 蒜綠轉翠綠略軟，醬汁收乾並裹在材料上, method: 目測}
+  - {observe: 味道, target: 鹹香帶臘肉煙燻味、尾韻回甘, method: 試吃}
+  note: 補寫依據：來源只寫拌炒均勻入味，未給火力與時間；米酒與水2大匙下鍋後以中大火拌炒1分鐘左右即可收汁。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，起鍋後10分鐘內吃完, method: null, evidence: null, note: 補寫依據：蒜苗久放會轉黃軟，臘肉油脂冷卻後結塊，一般家庭趁熱10分鐘內上桌。}
+  sensory_target: {color: 臘肉紅褐油亮、蒜苗翠綠、辣椒點綴鮮紅, taste: 鹹香回甘，帶臘肉煙燻氣與蒜苗辛香, texture: 臘肉緊實帶嚼勁、蒜苗脆中帶軟}
+notes: {total_min: '10', time_basis: 補寫依據：備料約5分鐘＋煸臘肉約3分鐘＋炒蒜白約1分鐘＋拌炒約1分鐘，合計約10分鐘，屬平日可做的30分鐘內家常菜。}

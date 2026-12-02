@@ -1,0 +1,176 @@
+schema_version: '1.0'
+recipe:
+  id: chang_yu_mi_fen.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chang_yu_mi_fen
+  name:
+    zh_hant: 鯧魚米粉
+    zh_hans: 鲳鱼米粉
+    en: "Pomfret Rice Noodle Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 白鯧切塊煎到金黃，與大白菜、粗米粉用高湯同煮，最後撒上蒜苗與芹菜，湯鮮米粉滑。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以白鯧、粗米粉、蒜苗與油蔥組成的台式家常湯米粉, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭秋冬常見的暖胃主食, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：白鯧 2 尾與粗米粉 2 包，以每人一碗計約 4 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 鏡週刊〈白鯧米粉〉
+    url: "https://www.mirrormedia.mg/story/20201221food004"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 主來源：材料份量、煎魚與米粉下鍋順序依此篇
+  - id: S2
+    title: 台北米其林指南〈白鯧米粉〉
+    url: "https://m.sohu.com/a/448750821_669482/"
+    level: C
+    type: web
+    accessed: '2026-12-02'
+    note: 佐證：家用可將白鯧斬件，煮滾後才下米粉
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/white_pomfret
+  label: 白鯧魚
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 白鯧魚2尾, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/napa_cabbage
+  label: 大白菜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 大白菜1顆, evidence: S1, status: sourced}
+- id: i_leek
+  concept: ing/garlic_sprout
+  label: 青蒜苗
+  role: 輔料
+  qty: {value: 6, unit: stalk, raw_text: 青蒜苗6根, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜
+  role: 輔料
+  qty: {value: 1, unit: handful, raw_text: 芹菜1把, evidence: S1, status: sourced}
+- id: i_noodle
+  concept: ing/rice_vermicelli
+  label: 粗米粉
+  role: 主料
+  qty: {value: 2, unit: pack, raw_text: 粗米粉2包, evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 香料
+  qty: {value: 20, unit: piece, raw_text: 紅蔥頭20粒, evidence: S1, status: sourced}
+- id: i_shallot_oil
+  concept: ing/fried_shallot
+  label: 油蔥
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 加1湯匙油蔥, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 大鍋入油, evidence: S1, status: inferred, note: 補寫依據：來源只寫入油未給份量，煎 2 尾魚塊抓 3 大匙}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 5, unit: cup, raw_text: 注入高湯燉煮10分鐘, evidence: S1, status: inferred, note: 補寫依據：來源只寫注入高湯未給份量，依 4 人份與 2 包米粉抓 5 杯}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 加鹽及白胡椒, evidence: S1, status: inferred, note: 補寫依據：來源只寫加鹽未給份量，依 4 人份抓 1 小匙}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 加鹽及白胡椒, evidence: S1, status: inferred, note: 補寫依據：來源只寫加白胡椒未給份量，依 4 人份抓 1/4 小匙}
+- id: i_crisp_shallot
+  concept: ing/fried_shallot
+  label: 油蔥酥
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 原鍋撒上油蔥酥, evidence: S1, status: inferred, note: 補寫依據：來源只列油蔥酥未給份量，依 4 人份抓 1 大匙}
+states:
+- {id: s_fish_raw, label: 切塊白鯧, role: intermediate}
+- {id: s_noodle_soaked, label: 泡軟粗米粉, role: intermediate}
+- {id: s_fish_fried, label: 金黃白鯧魚塊, role: intermediate}
+- {id: s_aromatics, label: 爆香配料, role: intermediate}
+- {id: s_noodle_base, label: 米粉湯底, role: intermediate}
+- {id: s_final, label: 鯧魚米粉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 白鯧去鰓去肚後擦乾，切成大小相近的塊，兩面抹鹽與白胡椒
+  inputs: [i_fish, i_salt, i_pepper]
+  outputs: [s_fish_raw]
+  tool: tool/knife
+  completion:
+  - {observe: 魚塊, target: 表面乾爽、每塊大小相近, method: 目測}
+  note: 補寫依據：備料含去肚與切塊約 7 分鐘；魚肉擦乾再下鍋才不噴油
+- id: a2
+  technique: tech/combine
+  term: 粗米粉放溫水泡軟，撈起瀝乾
+  inputs: [i_noodle]
+  outputs: [s_noodle_soaked]
+  tool: tool/bowl
+  completion:
+  - {observe: 米粉, target: 手指可折彎、沒有硬芯, method: 觸摸}
+  note: 補寫依據：來源只寫米粉泡水未給時間，以溫水泡 5 分鐘
+- id: a3
+  technique: tech/pan_fry
+  term: 鍋裡放油燒熱，魚塊以中大火半煎炸到兩面金黃，撈起瀝油
+  inputs: [s_fish_raw, i_oil]
+  outputs: [s_fish_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚塊表面, target: 兩面金黃、邊緣微焦, method: 目測}
+  - {observe: 魚肉, target: 筷子能輕鬆戳穿最厚處, method: 筷子測試}
+  note: 補寫依據：來源只寫炸到金黃色，未寫火力與時間；半煎炸魚塊依常識用中大火 4–6 分鐘
+- id: a4
+  technique: tech/aromatics
+  term: 原鍋留一點油，下蒜苗白末、芹菜末與紅蔥頭末炒香，再加 1 湯匙油蔥
+  inputs: [i_shallot, i_shallot_oil, i_leek, i_celery, i_oil]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中配料, target: 蒜苗白與芹菜末香氣出來、邊緣略透明, method: 聞}
+  note: 補寫依據：來源未寫火力與時間；爆香依常識用中火 1–2 分鐘
+- id: a5
+  technique: tech/stir_fry
+  term: 下大白菜炒軟，鋪上泡好的米粉，注入高湯燉煮 10 分鐘
+  inputs: [s_aromatics, i_cabbage, s_noodle_soaked, i_stock]
+  outputs: [s_noodle_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: 注入高湯燉煮10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 米粉, target: 呈半透明、吸飽湯汁，湯面微滾, method: 目測}
+  - {observe: 米粉口感, target: 咬起來滑順、沒有硬芯, method: 試吃}
+  note: 補寫依據：時間照來源 10 分鐘；火力來源未寫，煮米粉湯依常識用中火
+- id: a6
+  technique: tech/combine
+  term: 放上煎好的魚塊，撒蒜苗綠末與芹菜末，加鹽、白胡椒與油蔥酥，蓋鍋 1 分鐘後起鍋
+  inputs: [s_noodle_base, s_fish_fried, i_salt, i_pepper, i_crisp_shallot]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 再次滾起、魚塊完整不散, method: 目測}
+  - {observe: 味道, target: 湯有蒜苗與油蔥香、鹹度剛好, method: 試吃}
+  note: 補寫依據：來源只寫蓋鍋一下未給時間；依常識小火 1 分鐘
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還在冒煙時上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：米粉久放會吸乾湯汁，趁熱吃才滑順}
+  sensory_target: {color: 湯色清澈帶乳白，魚塊金黃、蒜苗翠綠, taste: 湯頭鮮甜，蒜苗與油蔥香明顯，鹹度剛好, texture: 米粉滑順帶湯，魚肉外層微酥、裡面細嫩}
+notes: {total_min: '30', time_basis: 補寫依據：備料與泡米粉 12 分鐘＋煎魚 5 分鐘＋爆香 1.5 分鐘＋煮米粉 10 分鐘＋收尾 1 分鐘，合計約 30 分鐘，平日可做}

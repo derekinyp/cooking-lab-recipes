@@ -1,0 +1,137 @@
+schema_version: '1.0'
+recipe:
+  id: feng_li_xia_qiu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/feng_li_xia_qiu
+  name:
+    zh_hant: 鳳梨蝦球
+    zh_hans: 凤梨虾球
+    en: "Pineapple Shrimp Balls, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 金黃酥脆的蝦球裹上甜香沙拉醬，搭配糖漬鳳梨的酸甜，是台灣熱炒店與家常餐桌都常見的經典菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常菜，常見於台灣熱炒與家庭餐桌, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣熱炒與家常料理常見的鳳梨蝦球作法, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料蝦仁300公克，依肉類主菜每人100–120公克估算，約3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈鳳梨蝦球(4)〉
+    url: "https://www.ytower.com.tw/recipe/B03-0509"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法依此頁，醃蝦15分鐘、炸油160℃。
+  - id: S2
+    title: 楊桃美食網〈鳳梨蝦球(1)〉
+    url: "https://www.ytower.com.tw/recipe/B03-0380"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同為鳳梨蝦球作法，僅供交叉參考，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 蝦仁300公克, evidence: S1, status: sourced}
+- id: i_pineapple
+  concept: ing/candied_pineapple
+  label: 糖漬鳳梨片
+  role: 輔料
+  qty: {value: 4, unit: slice, raw_text: 糖漬鳳梨片4片, evidence: S1, status: sourced}
+- id: i_mayo
+  concept: ing/mayo
+  label: 沙拉醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 沙拉醬2大匙, evidence: S1, status: sourced}
+- id: i_sweet_potato_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty: {value: 0.5, unit: cup, raw_text: 地瓜粉1/2杯, evidence: S1, status: sourced}
+- id: i_chocolate_rice
+  concept: ing/chocolate_rice
+  label: 巧克力米
+  role: 輔料
+  qty: {value: 1, unit: tsp, raw_text: 巧克力米 少許, evidence: S1, status: sourced, qualitative: 少許, note: S1 寫「少許」，撒在表面點綴即可。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 糖1/4小匙, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 液體
+  qty: {value: 0.5, unit: piece, raw_text: 蛋白1/2顆, evidence: S1, status: sourced}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉1小匙, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 4, unit: cup, status: inferred, note: 補寫依據：來源寫鍋中倒入六分滿的油，依家用炒鍋大小估約4杯。, raw_text: 倒入六分滿的油, evidence: S1}
+states:
+- {id: s_pineapple, label: 糖漬鳳梨片（切片瀝汁）, role: intermediate}
+- {id: s_shrimp_coated, label: 裹粉蝦仁, role: intermediate}
+- {id: s_shrimp_fried, label: 炸蝦球, role: intermediate}
+- {id: s_final, label: 鳳梨蝦球, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 糖漬鳳梨片切小片，瀝除湯汁備用。
+  inputs: [i_pineapple]
+  outputs: [s_pineapple]
+  tool: tool/knife
+  completion:
+  - {observe: 鳳梨片, target: 切成約一口大小，表面湯汁已瀝乾, method: 目測}
+  note: 補寫依據：切片大小依一般家庭一口食用習慣，切成小片即可。
+- id: a2
+  technique: tech/marinate
+  term: 蝦仁背部劃刀、去腸泥，以廚房紙巾擦乾，加入醃料抓勻醃15分鐘，再均勻裹上地瓜粉。
+  inputs: [i_shrimp, i_sugar, i_egg_white, i_potato_starch, i_rice_wine, i_sweet_potato_starch]
+  outputs: [s_shrimp_coated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 醃約15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蝦仁, target: 每隻均勻沾裹一層地瓜粉，表面沒有乾粉塊, method: 目測}
+  note: 補寫依據：依家庭食安習慣，生鮮蝦以廚房紙巾擦乾、不沖洗，避免下鍋油爆。
+- id: a3
+  technique: tech/stir_fry
+  term: 炒鍋倒油約六分滿，以中火燒至筷子插入周圍冒出細泡，放入蝦仁炸至金黃酥脆，撈起瀝油。
+  inputs: [s_shrimp_coated, i_oil]
+  outputs: [s_shrimp_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蝦球表面, target: 金黃酥脆，筷子夾起時外層硬挺, method: 目測}
+  - {observe: 蝦肉中心, target: 轉白不透明、嚐起來鮮甜無生味, method: 切開試吃}
+  note: 補寫依據：來源只寫油溫160℃與炸至酥黃，未寫火力與時間；依一般家庭油炸做法，以中火炸約2–3分鐘，並以筷子插入油中周圍起細泡判斷油溫。
+- id: a4
+  technique: tech/combine
+  term: 將炸好的蝦球與鳳梨片、沙拉醬拌勻，盛盤後撒上巧克力米。
+  inputs: [s_shrimp_fried, s_pineapple, i_mayo, i_chocolate_rice]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 沙拉醬, target: 均勻裹住每顆蝦球，鳳梨片分布均勻, method: 目測}
+  note: 補寫依據：來源寫拌入鳳梨片、沙拉醬後盛盤撒巧克力米；拌合時間依一般家庭操作約2分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好後趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：炸物放久會回軟，依一般家庭上桌習慣建議趁熱食用。}
+  sensory_target: {color: 金黃蝦球與淡黃鳳梨交錯，表面點綴彩色巧克力米, taste: 沙拉醬甜香、鳳梨酸甜、蝦肉鮮甜, texture: 外層酥脆、蝦肉彈牙，鳳梨多汁}
+notes: {total_min: '25', time_basis: 補寫依據：備料約5分鐘＋醃蝦15分鐘＋油炸約3分鐘＋拌勻盛盤約2分鐘，合計約25分鐘。}
