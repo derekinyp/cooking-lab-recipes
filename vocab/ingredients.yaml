@@ -479,3 +479,6 @@ concepts:
   - {id: ing/shredded_nori, zh: 海苔絲, note: "日式蕎麥涼麵 2026-12-02"}
   - {id: ing/cold_boiled_water, zh: 涼開水, note: "日式蕎麥涼麵 2026-12-02"}
   - {id: ing/raw_peanut, zh: 生花生, note: "滷豬腳 2026-12-02"}
+  - {id: ing/beef_rib_finger, zh: 牛肋條, note: "蕃茄燉牛肉 2026-12-02"}
+  - {id: ing/udon_noodle, zh: 烏龍麵, note: "日式炒烏龍麵 2026-12-02"}
+  - {id: ing/fish_cake, zh: 魚板, note: "日式炒烏龍麵 2026-12-02"}

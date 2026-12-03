@@ -1,0 +1,144 @@
+schema_version: '1.0'
+recipe:
+  id: fan_qie_dun_niu_rou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fan_qie_dun_niu_rou
+  name:
+    zh_hant: 蕃茄燉牛肉
+    zh_hans: 番茄炖牛肉
+    en: "Tomato Braised Beef, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 牛肋條汆燙去腥後，與蕃茄、紅蘿蔔、洋蔥、八角以薄鹽醬油小火慢燉，湯汁紅褐、牛肉軟嫩的家常燉菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、八角長時間燉煮牛肋條，是台灣家庭常見的家常燉菜做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭以超市牛肋條與薄鹽醬油同鍋燉煮的家常版本, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：牛肋條 900 公克，以每份約 110 公克生重估算，約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蕃茄燉牛肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24937040"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法順序皆依此頁；原作以密封鍋具烹調，本食譜改用湯鍋小火燉煮。
+  - id: S2
+    title: Cookpad 台灣〈蕃茄燉牛肉〉（電鍋版）
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16911111"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：確認牛肋條與蕃茄、胡蘿蔔、洋蔥、醬油同鍋燉煮的家常組合；份量與時間不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_rib_finger
+  label: 牛肋條
+  role: 主料
+  qty: {value: 900, unit: g, raw_text: 牛肋條 900克, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 蕃茄
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 蕃茄 3顆, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1顆, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 胡蘿蔔 1根, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 八角 1包, evidence: S1, status: sourced, note: 補寫依據：來源以「包」計，此處以 1 份香料包計。}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 薄鹽醬油
+  role: 調料
+  qty: {value: 70, unit: ml, raw_text: 薄鹽醬油 70CC, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 70, unit: ml, raw_text: 水 70CC, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 胡椒少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 小匙計，實際酌量。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽巴
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 可依味道加入適量鹽巴, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以 1 小匙為上限，起鍋前依口味調整。}
+states:
+- {id: s_beef_dried, label: 擦乾的牛肋條, role: intermediate}
+- {id: s_veg_washed, label: 洗淨的蔬菜, role: intermediate}
+- {id: s_veg_cut, label: 切塊的蕃茄與紅蘿蔔, role: intermediate}
+- {id: s_beef_blanched, label: 汆燙後的牛肋條, role: intermediate}
+- {id: s_braised, label: 燉好的蕃茄牛肉, role: intermediate}
+- {id: s_final, label: 蕃茄燉牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 牛肋條用廚房紙巾擦乾，洋蔥去皮，蕃茄與紅蘿蔔洗淨瀝乾
+  inputs: [i_beef, i_tomato, i_onion, i_carrot]
+  outputs: [s_beef_dried, s_veg_washed]
+  tool: tool/bowl
+  completion:
+  - {observe: 牛肋條表面, target: 沒有多餘水分, method: 目測}
+  note: 補寫依據：生肉以擦乾方式處理，不沖洗，避免水花污染檯面。
+- id: a2
+  technique: tech/cut
+  term: 蕃茄、紅蘿蔔切塊，洋蔥去皮備用
+  inputs: [s_veg_washed]
+  outputs: [s_veg_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 切好的蔬菜, target: 大小相近、方便入口, method: 目測}
+  note: 補寫依據：來源只寫蕃茄、胡蘿蔔切塊；洋蔥去皮後整顆下鍋，燉煮後自然散開。
+- id: a3
+  technique: tech/blanch
+  term: 牛肋條放入湯鍋，加水蓋過，大火汆燙去腥後撈起
+  inputs: [s_beef_dried]
+  outputs: [s_beef_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 牛肋條表面, target: 變色、浮沫浮起, method: 目測}
+  note: 補寫依據：來源寫「以熱水滾過去腥」，未寫火力與時間，依汆燙常識以大火 1–3 分鐘。
+- id: a4
+  technique: tech/braise_red
+  term: 將牛肋條、蕃茄、紅蘿蔔、洋蔥與八角放入湯鍋，倒入薄鹽醬油與水，撒上胡椒，煮滾後轉小火加蓋燉一小時
+  inputs: [s_beef_blanched, s_veg_cut, i_star_anise, i_soy, i_water, i_pepper]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 3600, max_s: 3600, raw: 等待一個小時後即可起鍋, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛肋條, target: 筷子可輕鬆戳穿, method: 筷子}
+  - {observe: 湯汁, target: 略收成紅褐色, method: 目測}
+  note: 補寫依據：來源以密封鍋具烹調、未寫火力；改用湯鍋先煮滾再轉小火，水分較易散失，湯汁收得太快可補少量熱水。
+- id: a5
+  technique: tech/combine
+  term: 起鍋前試味道，依口味加鹽拌勻
+  inputs: [s_braised, i_salt]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯汁, target: 鹹淡剛好、帶蕃茄微酸, method: 試吃}
+  note: 補寫依據：來源寫「可依味道加入適量鹽巴」，鹽量依個人口味調整。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 30 分鐘內食用, method: null, evidence: null, note: 補寫依據：燉菜放涼後油脂凝結、風味走味，建議趁熱上桌。}
+  sensory_target: {color: 湯汁紅褐、表面帶少許油脂, taste: 鹹香甘甜，帶蕃茄微酸與八角香, texture: 牛肋條軟嫩、筷子一夾就斷}
+notes: {total_min: '80', time_basis: 補寫依據：備料與切料約 15 分鐘、汆燙約 2 分鐘、燉煮 60 分鐘、起鍋調味約 3 分鐘，合計約 80 分鐘，屬週末菜。}
