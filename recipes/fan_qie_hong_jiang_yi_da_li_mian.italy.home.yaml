@@ -1,0 +1,140 @@
+schema_version: '1.0'
+recipe:
+  id: fan_qie_hong_jiang_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fan_qie_hong_jiang_yi_da_li_mian
+  name:
+    zh_hant: 番茄紅醬義大利麵
+    zh_hans: 番茄红酱意大利面
+    en: "Tomato Marinara Pasta, Italian Home Style"
+  variant: 義式家常版
+  summary: 罐裝番茄配蒜片與橄欖油小火慢燉成紅醬，拌上煮到彈牙的義大利麵，起鍋前以新鮮羅勒提香。
+  cuisine:
+  - {id: cuisine/italian, basis: 番茄、蒜頭、橄欖油與羅勒組成的紅醬拌麵，是義大利家常麵食的基本組合, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 做法以義大利的羅馬番茄與紅醬傳統為本，調味只用鹽、胡椒與羅勒, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標明材料為 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 痞客邦 小貓伊藍〈經典番茄義大利麵 Pasta Marinara〉
+    url: "https://mrsblackcat.pixnet.net/blog/posts/9466742477"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；紅醬與拌麵的材料份量、步驟與火力皆取自本頁，份量不與其他來源混用
+  - id: S2
+    title: 食譜資料庫〈番茄紅醬食譜：4 人份做法與保存〉
+    url: "https://recipes.traditionaltastesofasia.com/%e6%9c%80%e5%a5%bd%e5%90%83%e7%9a%84%e7%95%aa%e8%8c%84%e7%be%a9%e5%a4%a7%e5%88%a9%e9%ba%b5%e9%86%ac%e5%81%9a%e6%b3%95%e6%98%af%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；只用來對照紅醬開蓋收汁與拌麵的常見做法，份量與步驟不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_tomato_can
+  concept: ing/tomato
+  label: 罐裝番茄
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: 罐裝番茄......2罐 (800克), evidence: S1, status: sourced}
+- id: i_pasta
+  concept: ing/dried_pasta
+  label: 乾義大利麵
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 也可以使用市售鮮麵 (Fresh Pasta) 300克，或乾麵 (Dried Pasta) 150克。, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: 蒜頭......4瓣, evidence: S1, status: sourced}
+- id: i_basil
+  concept: ing/basil
+  label: 新鮮羅勒葉
+  role: 香料
+  qty: {value: 8, unit: slice, raw_text: 新鮮羅勒葉......6~8片, evidence: S1, status: sourced, note: 補寫依據：來源寫 6~8 片，取上限 8 片，其中留少許作裝飾用}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: 橄欖油......20克, evidence: S1, status: sourced}
+- id: i_sea_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 6, unit: g, qualitative: 適量, raw_text: 海鹽......適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，依一般家庭做法約 6 公克，一部分用於醬汁調味，一部分放進煮麵水}
+- id: i_ground_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 胡椒粉......少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，依一般家庭做法約 1 公克}
+states:
+- {id: s_garlic_oil, label: 炒香的蒜油, role: intermediate}
+- {id: s_sauce, label: 番茄紅醬, role: intermediate}
+- {id: s_sauce_basil, label: 拌入羅勒的紅醬, role: intermediate}
+- {id: s_pasta, label: 煮好的義大利麵, role: intermediate}
+- {id: s_final, label: 番茄紅醬義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 炒鍋裡放一半橄欖油，油溫微熱時下蒜片，小火拌炒到軟化呈半透明，再下蒜末炒至金黃。
+  inputs: [i_olive_oil, i_garlic]
+  outputs: [s_garlic_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火拌炒至蒜片軟化呈半透明, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蒜片與蒜末, target: 蒜片軟化呈半透明、蒜末轉金黃, method: 目測}
+  note: 補寫依據：來源只寫小火拌炒、油溫要低，未給秒數，依常識表爆香小火至中火 30–120 秒取 60–120 秒；蒜頭先去皮，一半切薄片、一半壓碎切末，羅勒同時洗淨瀝乾後手撕
+- id: a2
+  technique: tech/braise_red
+  term: 倒入罐裝番茄與另外一半橄欖油，拌勻後不加蓋，小火燉到番茄糊濃稠、量大約剩一半，再加海鹽與胡椒粉調味。
+  inputs: [s_garlic_oil, i_tomato_can, i_olive_oil, i_sea_salt, i_ground_pepper]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 拌勻，不加蓋，以小火燉煮, evidence: S1}
+    duration: {min_s: 2400, max_s: 3000, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中番茄糊, target: 濃稠、份量剩下約一半, method: 目測}
+  note: 補寫依據：來源寫不加蓋小火燉煮至剩約一半，未給時間，依常識表燉滷小火至中小火 900–5400 秒取 40–50 分鐘
+- id: a3
+  technique: tech/combine
+  term: 放入新鮮羅勒葉，熄火，拌勻。
+  inputs: [s_sauce, i_basil]
+  outputs: [s_sauce_basil]
+  tool: tool/wok
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 羅勒葉, target: 葉片拌入醬中、香氣散出, method: 目測}
+  note: 補寫依據：來源為熄火後拌勻，未寫秒數，依一般拌合取 30–60 秒；羅勒久煮會失味，所以熄火後才下
+- id: a4
+  technique: tech/blanch
+  term: 湯鍋裝水煮滾，水裡加鹽，放入乾義大利麵，加蓋以中火煮到麵條浮起、咬下中心沒有硬芯。
+  inputs: [i_pasta, i_sea_salt]
+  outputs: [s_pasta]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 加蓋，中火煮至浮起, evidence: S1}
+    duration: {min_s: 420, max_s: 540, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 麵條, target: 浮起、咬下中心沒有硬芯, method: 試吃}
+  note: 補寫依據：來源只寫加蓋中火煮至浮起，並說市售麵要比包裝指示少煮 1 分鐘，未給分鐘數，依常識表煮 180–900 秒取 7–9 分鐘；煮麵水記得加鹽
+- id: a5
+  technique: tech/combine
+  term: 取 1 杯紅醬在炒鍋裡加熱，撈起麵條放進醬中，小火翻拌到麵條均勻沾附醬汁、多餘水分蒸發，盛盤後擺上新鮮羅勒葉。
+  inputs: [s_pasta, s_sauce_basil, i_basil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火翻拌, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 麵條與醬汁, target: 麵條均勻沾附醬汁、鍋中多餘水分蒸發, method: 目測}
+  note: 補寫依據：來源寫「義大利紅醬 (經典番茄醬)......1杯」拌 150 克乾麵，本步驟取 1 杯使用，其餘紅醬冷藏留用；翻拌秒數未寫，依常識表炒 60–300 秒取 1–2 分鐘，麵條自煮麵鍋撈起時帶入的煮麵水正好稀釋醬汁，多煮一會讓水分蒸發
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好後趁熱盛盤上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：來源未寫上桌時限，依一般家庭做法趁熱上桌}
+  sensory_target: {color: 醬色紅亮、表面帶橄欖油光澤, taste: 番茄酸甜飽滿、蒜香明顯，尾韻有羅勒清香, texture: 麵條彈牙，醬汁薄薄附著、盤底不積水湯}
+notes: {total_min: '60', time_basis: 補寫依據：燉紅醬佔 40–50 分鐘，加上備料、煮麵與拌麵約 60 分鐘，超過 20 分鐘，屬週末菜}

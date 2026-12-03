@@ -1,0 +1,195 @@
+schema_version: '1.0'
+recipe:
+  id: jia_xing_xian_rou_zong.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jia_xing_xian_rou_zong
+  name:
+    zh_hant: 嘉興鮮肉粽
+    zh_hans: 嘉兴鲜肉粽
+    en: "Jiaxing Fresh Pork Zongzi, Home Style"
+  variant: 家常版
+  summary: 糯米先泡軟，五花肉以紹興酒與香料醃過夜，包進粽葉後用湯鍋水煮，米糯肉香、鹹鮮不膩。
+  cuisine:
+  - {id: cuisine/zhe, basis: 嘉興粽是浙江嘉興的名點，鮮肉粽以醬油醃五花肉包糯米水煮, claim: primary, evidence: null}
+  - {id: region/zhejiang, basis: 嘉興位於浙江北部, claim: primary, evidence: null}
+  servings: {value: 3, status: inferred, note: 補寫依據：糯米 500 公克約可包 10 顆粽，五花肉 250 公克分入其中，以每人 3 顆計約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈嘉興鮮肉粽〉
+    url: "https://www.dachu.co/recipe/351056"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：材料份量、醃肉配料與包粽、水煮作法取自本頁；香料與調味僅標示適量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice
+  concept: ing/glutinous_rice
+  label: 糯米
+  role: 主料
+  qty:
+    value: 500
+    unit: g
+    raw_text: "糯米: 500g"
+    evidence: S1
+    status: sourced
+- id: i_pork
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty:
+    value: 250
+    unit: g
+    raw_text: "五花肉: 250g"
+    evidence: S1
+    status: sourced
+- id: i_zongzi_leaf
+  concept: ing/bamboo_leaf
+  label: 粽葉
+  role: 輔料
+  qty: {value: 20, unit: piece, raw_text: 兩片粽葉重疊，舀米入葉斗一半時放入醃好的肉, evidence: S1, status: inferred, note: 補寫依據：原文只寫每顆用兩片粽葉，未列總數；以 10 顆粽、每顆 2 片計為 20 片。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    qualitative: 適量
+    raw_text: "醬油: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文只寫適量，以 250 公克五花肉的醃料量取 2 大匙。
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    qualitative: 適量
+    raw_text: "蚝油: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文只寫適量，取 1 大匙。
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "鹽: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文只寫適量，取 1 小匙。
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "糖: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文只寫適量，取 1 小匙。
+- id: i_spice_blend
+  concept: ing/spice_blend
+  label: 香料（八角、月桂葉、丁香）
+  role: 香料
+  qty:
+    value: 1
+    unit: piece
+    qualitative: 適量
+    raw_text: "香料: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文材料只寫香料適量，作法列出八角、香葉、丁香，取各少量合為一份。
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 五花肉用適量的醬油，蠔油，鹽，糖，八角，香葉，丁香，花椒，黃酒，醃製過夜。, evidence: S1, status: inferred, note: 補寫依據：原文只在作法中提到花椒，未列份量，取 1 小匙；怕麻的人可省略。}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 液體
+  qty:
+    value: 0.5
+    unit: cup
+    raw_text: "黃酒: 半碗"
+    evidence: S1
+    status: sourced
+states:
+- {id: s_rice_soaked, label: 泡軟的糯米, role: intermediate}
+- {id: s_pork_marinated, label: 醃好的五花肉, role: intermediate}
+- {id: s_leaf_prepared, label: 處理好的粽葉, role: intermediate}
+- {id: s_zongzi_raw, label: 包好的生粽, role: intermediate}
+- {id: s_final, label: 嘉興鮮肉粽, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 糯米淘洗後以清水浸泡 2 小時以上，泡到用手指一捻就碎。
+  inputs: [i_rice]
+  outputs: [s_rice_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 浸泡2小時以上, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 糯米, target: 米粒以手指一捻就碎、瀝乾後不會滴水, method: 目測與手感}
+  note: 補寫依據：原文寫「2 小時以上」，取至少 2 小時；泡好後要瀝乾再包。
+- id: a2
+  technique: tech/marinate
+  term: 五花肉擦乾，與醬油、蠔油、鹽、砂糖、香料、花椒、紹興酒拌勻，冷藏醃過夜。
+  inputs: [i_pork, i_soy_sauce, i_oyster_sauce, i_salt, i_sugar, i_spice_blend, i_sichuan_pepper, i_shaoxing_wine]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 43200, raw: 醃製過夜, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 五花肉, target: 肉色轉深、表面均勻沾附醃料, method: 目測}
+  note: 補寫依據：生肉用紙巾擦乾、不沖洗，避免水氣稀釋醃料；原文只寫「過夜」，以 8 至 12 小時計，放冰箱冷藏。
+- id: a3
+  technique: tech/combine
+  term: 粽葉洗淨後泡軟，瀝乾再擦乾。
+  inputs: [i_zongzi_leaf]
+  outputs: [s_leaf_prepared]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 粽葉, target: 葉片柔軟、表面乾淨無破洞, method: 目測與手感}
+  note: 補寫依據：原文未寫粽葉前處理；乾粽葉以清水泡軟約 30 分鐘，新鮮粽葉洗淨擦乾即可。
+- id: a4
+  technique: tech/combine
+  term: 兩片粽葉重疊，先舀入一半糯米，放上醃好的五花肉，再蓋上糯米，留出空隙後收口包緊。
+  inputs: [s_rice_soaked, s_pork_marinated, s_leaf_prepared]
+  outputs: [s_zongzi_raw]
+  tool: null
+  params: {}
+  completion:
+  - {observe: 粽身, target: 米與肉填至八分滿、收口壓緊不會漏米, method: 目測與手感}
+  note: 補寫依據：原文提醒米不要填滿，煮的時候才不會爆開；包粽與綁緊約需 20 分鐘。
+- id: a5
+  technique: tech/lu
+  term: 粽子排入湯鍋，加水蓋過粽子，大火煮 40 至 60 分鐘。
+  inputs: [s_zongzi_raw]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火煮製40-60分鐘, evidence: S1}
+    duration: {min_s: 2400, max_s: 3600, raw: 大火煮製40-60分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 粽子, target: 粽葉香氣明顯、筷子戳得穿米粒、肉汁清澈, method: 目測與試吃}
+  note: 補寫依據：水量要一直蓋過粽子，中途可補熱水；整塊豬肉中心須達 63°C（USDA），家中沒有溫度計，改以筷子戳穿、米粒軟糯與肉汁清澈判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱剝葉食用，常溫放置不超過 2 小時, method: null, evidence: null, note: 補寫依據：糯米製品放涼後口感變硬，當餐吃完為宜。}
+  sensory_target: {color: 米粒呈醬色帶光澤, taste: 鹹鮮帶紹興酒香與淡香料味, texture: 米粒軟糯、五花肉軟嫩}
+notes: {total_min: '695', time_basis: 補寫依據：前一晚備料 15 分鐘＋醃肉過夜 480 分鐘；隔天泡糯米 120 分鐘（粽葉同時泡軟，不另計）＋包粽 20 分鐘＋水煮 60 分鐘，合計約 695 分鐘，週末菜。}

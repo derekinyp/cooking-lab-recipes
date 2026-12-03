@@ -1,0 +1,242 @@
+schema_version: '1.0'
+recipe:
+  id: long_jiang_zhu_jiao.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/long_jiang_zhu_jiao
+  name:
+    zh_hant: 隆江豬腳
+    zh_hans: 隆江猪脚
+    en: "Long Jiang Braised Pork Trotter, Home Style"
+  variant: 家常版
+  summary: 豬前蹄煎出虎皮後，用醬油、蔭油與冰糖小火慢滷，皮糯肉軟、鹹甜黏唇，澆在熱飯上就是隆江豬腳飯。
+  cuisine:
+  - {id: cuisine/yue, basis: 隆江滷味出自廣東揭陽惠來隆江鎮，屬潮汕粵菜滷味體系, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 隆江豬腳出自廣東揭陽惠來隆江鎮, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料豬前蹄 900 公克帶骨，骨頭約佔一半，可吃的肉皮約 450 公克，依每人 100–120 公克抓 4 人份配飯。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛點菜〈隆江豬腳〉
+    url: "https://aidiancai.com/recipe/long-jiang-zhu-jiao/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量、調味比例與九個作法步驟全部採用此頁，時間與火力依原文。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_front_trotter
+  concept: ing/pork_front_trotter
+  label: 豬前蹄
+  role: 主料
+  qty: {value: 900, unit: g, raw_text: 豬前蹄 900 克（前蹄肉多筋多，後蹄只有骨頭）, evidence: S1, status: sourced}
+- id: i_galangal
+  concept: ing/galangal
+  label: 南薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 南姜30克（切厚片）, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 大蒜 5 瓣（拍裂）, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 小蔥 2 根（打結）, evidence: S1, status: sourced}
+- id: i_lemongrass
+  concept: ing/lemongrass
+  label: 香茅
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: stalk, raw_text: 香茅 1 根（可選）, evidence: S1, status: sourced}
+- id: i_tangerine_peel
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 1, unit: slice, raw_text: 陳皮 1 小片, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 70, unit: ml, raw_text: 生抽 70 毫升, evidence: S1, status: sourced}
+- id: i_dark_soy_sauce
+  concept: ing/soy_sauce_dark
+  label: 蔭油
+  role: 調料
+  qty: {value: 12, unit: ml, raw_text: 老抽 12 毫升, evidence: S1, status: sourced}
+- id: i_fish_sauce
+  concept: ing/fish_sauce
+  label: 魚露
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 魚露 15 毫升, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 30, unit: g, raw_text: 冰糖 30 克, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 25, unit: ml, raw_text: 料酒 25 毫升, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 八角 2 個, evidence: S1, status: sourced}
+- id: i_cinnamon_stick
+  concept: ing/cinnamon_stick
+  label: 肉桂
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 桂皮 1 小段, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1400, unit: ml, raw_text: 清水 1.4 升, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, status: inferred, note: 補寫依據：來源寫「滷鍋少許油」，取 1 大匙潤鍋。, qualitative: 少許}
+- id: i_steamed_rice
+  concept: ing/steamed_rice
+  label: 白飯
+  role: 輔料
+  qty: {value: 4, unit: cup, raw_text: 熱米飯盛碗, evidence: S1, status: inferred, note: 補寫依據：每人一碗，4 人份約 4 碗熟飯。}
+- id: i_pickled_mustard_greens
+  concept: ing/pickled_mustard_greens
+  label: 酸菜
+  role: 輔料
+  qty: {value: 4, unit: tbsp, raw_text: 旁邊配一勺酸菜或炒青菜, evidence: S1, status: inferred, note: 補寫依據：來源寫每人一勺，4 人份取 4 大匙。}
+  optional: true
+- id: i_braised_egg
+  concept: ing/braised_egg
+  label: 滷蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 再放半個滷蛋, evidence: S1, status: inferred, note: 補寫依據：來源寫每人半個，4 人份取 2 個；水煮蛋剝殼後最後 30 分鐘放進滷鍋一起滷即可。}
+  optional: true
+states:
+- {id: s_trimmed, label: 整理好的豬前蹄, role: intermediate}
+- {id: s_blanched, label: 汆燙過的豬前蹄, role: intermediate}
+- {id: s_seared, label: 煎出虎皮的豬前蹄, role: intermediate}
+- {id: s_aromatics, label: 煸香的辛香料, role: intermediate}
+- {id: s_lu_liquid, label: 隆江滷水, role: intermediate}
+- {id: s_braised, label: 滷好的豬腳, role: intermediate}
+- {id: s_soaked, label: 浸泡入味的豬腳, role: intermediate}
+- {id: s_rich_sauce, label: 收濃的滷汁, role: intermediate}
+- {id: s_final, label: 隆江豬腳飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 剁塊後拔毛刮皮
+  inputs: [i_pork_front_trotter]
+  outputs: [s_trimmed]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 約 10 分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 皮面, target: 看不見毛根、摸起來光滑, method: 目測與手摸}
+  note: 補寫依據：豬前蹄請攤商剁成 5 公分塊；時間依來源「約 10 分鐘」，此步不加熱，不列火力。
+- id: a2
+  technique: tech/blanch
+  term: 冷水下鍋汆燙去腥
+  inputs: [s_trimmed, i_galangal, i_cooking_wine]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 480, raw: 8 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬腳表面與湯面, target: 表面變白、浮沫撇淨、擦乾後不滴水, method: 目測}
+  note: 補寫依據：來源寫「水開後煮 8 分鐘」，未寫火力，依汆燙常識以大火煮開；鍋中加一半米酒與 2 片南薑。
+- id: a3
+  technique: tech/pan_fry
+  term: 皮朝下乾煎出虎皮
+  inputs: [s_blanched]
+  outputs: [s_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 8 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬腳皮面, target: 金黃色、出現細密的虎皮紋, method: 目測}
+  note: 補寫依據：來源寫明平底鍋不放油、皮朝下、中小火煎 8 分鐘，火力與時間照原文。
+- id: a4
+  technique: tech/aromatics
+  term: 小火煸香辛香料
+  inputs: [i_galangal, i_garlic, i_scallion, i_lemongrass, i_tangerine_peel, i_cooking_oil]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 2 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 辛香料, target: 香味出來、邊緣不焦黑, method: 目測與聞香}
+  note: 補寫依據：來源寫「滷鍋少許油，小火煸南薑、蒜、蔥結、香茅、陳皮 2 分鐘」，家中無滷鍋以湯鍋代替。
+- id: a5
+  technique: tech/combine
+  term: 下調味料煮成滷水
+  inputs: [s_aromatics, i_soy_sauce, i_dark_soy_sauce, i_fish_sauce, i_rock_sugar, i_cooking_wine, i_star_anise, i_cinnamon_stick, i_water]
+  outputs: [s_lu_liquid]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 大火煮開轉小火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 10 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 滷水, target: 香味濃郁、嘗起來鹹中帶甜, method: 聞香與試喝}
+  note: 補寫依據：來源寫「大火煮開轉小火煮 10 分鐘」，計時以小火煮的 10 分鐘為準，鍋中加剩下的米酒與 1.4 公升水。
+- id: a6
+  technique: tech/lu
+  term: 最小火滷 90 分鐘，中途翻面 3 次
+  inputs: [s_seared, s_lu_liquid]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 最小火, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 90 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬腳皮與筋, target: 筷子能輕鬆插透皮和筋、肉能離骨但不散, method: 筷子戳}
+  note: 補寫依據：來源寫「加蓋滷 90 分鐘」，並註明中途每 30 分鐘翻一次面、共 3 次，翻面動作併入本步不另計時間。
+- id: a7
+  technique: tech/lu
+  term: 關火浸泡入味
+  inputs: [s_braised]
+  outputs: [s_soaked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 關火, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 30 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬腳顏色與表面, target: 顏色更深、按壓有彈性, method: 目測與手按}
+  note: 補寫依據：來源寫關火後豬腳留在滷水裡浸泡 30 分鐘。
+- id: a8
+  technique: tech/braise_red
+  term: 取滷汁收濃澆面
+  inputs: [s_soaked, s_lu_liquid]
+  outputs: [s_rich_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 3 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 滷汁, target: 能掛在勺上、澆上去發亮, method: 目測}
+  note: 補寫依據：來源寫取 100 毫升滷汁大火收濃到一半，收汁 3 分鐘。
+- id: a9
+  technique: tech/combine
+  term: 盛飯擺盤上桌
+  inputs: [s_soaked, s_rich_sauce, i_steamed_rice, i_pickled_mustard_greens, i_braised_egg]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: 1 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 整碗豬腳飯, target: 豬腳淋上滷汁、配菜與滷蛋都就位, method: 目測}
+  note: 補寫依據：來源寫「熱米飯盛碗，放豬腳、澆滷汁，旁邊配一勺酸菜或炒青菜，再放半個滷蛋」，此步不加熱。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，澆汁後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：滷豬腳放涼後膠質會凝住，趁熱吃口感最好。}
+  sensory_target: {color: 深褐油亮, taste: 鹹中帶甜、醬香厚實, texture: 皮糯、筋黏唇、肉軟而不散}
+notes: {total_min: '162', time_basis: 補寫依據：整理 10 分鐘＋汆燙 8＋煎皮 8＋煸香 2＋煮滷水 10＋滷 90＋浸泡 30＋收汁 3＋盛盤 1，合計 162 分鐘，屬週末菜。}

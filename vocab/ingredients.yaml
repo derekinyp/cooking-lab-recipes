@@ -655,3 +655,18 @@ concepts:
   - {id: ing/basil, zh: 新鮮羅勒葉, note: "番茄紅醬義大利麵 2026-12-02"}
   - {id: ing/pork_front_trotter, zh: 豬前蹄, note: "隆江豬腳 2026-12-02"}
   - {id: ing/braised_egg, zh: 滷蛋, note: "隆江豬腳 2026-12-02"}
+  - {id: ing/bamboo_leaf, zh: 粽葉, note: "嘉興鮮肉粽 2026-12-02"}
+  - {id: ing/spice_blend, zh: 香料, note: "嘉興鮮肉粽 2026-12-02"}
+  - {id: ing/beef_bone, zh: 牛大骨, note: "淮南牛肉湯 2026-12-02"}
+  - {id: ing/ya_fish, zh: 雅魚, note: "砂鍋雅魚 2026-12-02"}
+  - {id: ing/pork_tongue, zh: 豬舌條, note: "砂鍋雅魚 2026-12-02"}
+  - {id: ing/pork_heart, zh: 豬心條, note: "砂鍋雅魚 2026-12-02"}
+  - {id: ing/pork_meatball, zh: 鮮肉丸子, note: "砂鍋雅魚 2026-12-02"}
+  - {id: ing/nutmeg_powder, zh: 肉荳蔻粉, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/salt_and_pepper, zh: 鹽及研磨胡椒, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/greek_yogurt, zh: 希臘優格, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/ground_meat, zh: 牛絞肉或羊絞肉, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/fresh_rosemary, zh: 新鮮迷迭月桂葉, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/irish_stout, zh: 愛爾蘭黑啤酒, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/crispy_batter_flour, zh: 脆漿粉, note: "美式炸雞 2026-12-02"}
+  - {id: ing/razor_clam, zh: 老蟶, note: "福州插蟶 2026-12-02"}

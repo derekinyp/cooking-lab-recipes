@@ -1,0 +1,205 @@
+schema_version: '1.0'
+recipe:
+  id: sha_guo_ya_yu.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/sha_guo_ya_yu
+  name:
+    zh_hant: 砂鍋雅魚
+    zh_hans: 砂锅雅鱼
+    en: "Sand Pot Ya Fish, Home Style"
+  variant: 家常版
+  summary: 整尾草魚用豬油煎香，沖入土雞與豬肚熬的高湯，再下肚條、舌條、心條、肉丸子、土雞塊、竹蓀、鮮筍、洋菇與豆腐同煮，最後只用鹽調味，湯鮮魚嫩、料多的一鍋湯菜。
+  cuisine:
+  - {id: cuisine/chuan, basis: 四川雅安的名菜，以滎經砂鍋燉雅魚與多樣配料, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 源自四川雅安, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：整尾雅魚 800 公克去骨後約 500 公克可食，加上雞塊、內臟與丸子約 165 公克，以每人 100–120 公克主料估算約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 中文百科全書〈雅安砂鍋雅魚〉
+    url: "https://www.newton.com.tw/wiki/%E9%9B%85%E5%AE%89%E7%A0%82%E9%8D%8B%E9%9B%85%E9%AD%9A/63317389"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：食材份量、步驟、火力與時間全部取自本頁。
+  - id: S3
+    title: "China Revealed〈Ya'an Snow Trout (Yayu)〉"
+    url: "https://china-revealed.com/food/sichuan-ya-yu/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：砂鍋雅魚為雅安滎經黑砂鍋做的湯菜，配料含豬肚、心、舌、筍、菇與丸子。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/grass_carp
+  label: 草魚（或鯉魚）
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: 放入殺好清洗乾淨的雅魚（800克）煎制一分鐘, evidence: S1, status: sourced, note: 補寫依據：來源用整尾鮮活雅魚；台灣買不到雅魚，依清單改用同重量的草魚或鯉魚；下鍋前用紙巾把魚身內外擦乾。}
+- id: i_pork_stomach
+  concept: ing/pork_stomach
+  label: 豬肚條
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 豬肚條（25克）, evidence: S1, status: sourced, note: 補寫依據：來源未寫前處理；台灣市場多賣滷熟的豬肚，直接切條備用，買到生肚要先滷透。}
+- id: i_pork_tongue
+  concept: ing/pork_tongue
+  label: 豬舌條
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 豬舌條（25克）, evidence: S1, status: sourced, note: 補寫依據：來源未寫前處理，比照豬肚用滷熟成品切條。}
+- id: i_pork_heart
+  concept: ing/pork_heart
+  label: 豬心條
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 豬心條（25克）, evidence: S1, status: sourced, note: 補寫依據：來源未寫前處理，比照豬肚用滷熟成品切條。}
+- id: i_meatball
+  concept: ing/pork_meatball
+  label: 鮮肉丸子
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 鮮肉丸子（40克）, evidence: S1, status: sourced, note: 補寫依據：來源未寫規格，可用現成貢丸或自製小肉丸。}
+- id: i_chicken
+  concept: ing/chicken
+  label: 土雞塊
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 土雞塊（50克）, evidence: S1, status: sourced}
+- id: i_bamboo_fungus
+  concept: ing/bamboo_fungus
+  label: 竹蓀
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 竹蓀（30克）, evidence: S1, status: sourced, note: 補寫依據：台灣買到的多為乾貨，先泡溫水至軟、剪小段並瀝乾。}
+- id: i_bamboo_shoot
+  concept: ing/bamboo_shoot
+  label: 鮮筍
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 鮮筍（80克）, evidence: S1, status: sourced, note: 補寫依據：來源未寫切法，切薄片較易熟。}
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 蘑菇類（200克）, evidence: S1, status: sourced, note: 補寫依據：來源寫蘑菇類，以常見蘑菇切片計量。}
+- id: i_tofu
+  concept: ing/tofu
+  label: 豆腐
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 豆腐塊（100克）, evidence: S1, status: sourced, note: 補寫依據：來源未寫種類，用板豆腐切塊較耐煮。}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 50, unit: g, raw_text: 鍋內加入豬油（50克）大火炒薑片（6克）, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 6, unit: g, raw_text: 薑片（6克）, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 蔥段（15克）, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 加入食鹽（5克左右）, evidence: S1, status: sourced}
+- id: i_stock_chicken
+  concept: ing/chicken
+  label: 土雞塊（熬湯用）
+  role: 輔料
+  qty: {value: 500, unit: g, status: inferred, note: 補寫依據：來源只說高湯由土雞、豬肚慢火燉 4 小時，未寫份量，依一般高湯比例補 500 公克。}
+- id: i_stock_pork
+  concept: ing/pork_stomach
+  label: 豬肚（熬湯用）
+  role: 輔料
+  qty: {value: 300, unit: g, status: inferred, note: 補寫依據：來源未寫熬湯用豬肚份量，依一般高湯比例補 300 公克。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3000, unit: ml, status: inferred, note: 補寫依據：來源寫慢火燉 4 小時，未寫水量，依一般高湯比例補 3000 毫升，熬成約 2000 毫升。}
+states:
+- {id: s_stock, label: 自製高湯, role: intermediate}
+- {id: s_aromatics, label: 炒香的豬油薑蔥, role: intermediate}
+- {id: s_fish, label: 煎香的草魚, role: intermediate}
+- {id: s_soup, label: 魚與高湯同煮的湯底, role: intermediate}
+- {id: s_soup_ing, label: 加了配料的魚湯, role: intermediate}
+- {id: s_final, label: 砂鍋雅魚, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 土雞塊與豬肚加水，小火熬成高湯
+  inputs: [i_stock_chicken, i_stock_pork, i_water]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 慢火, evidence: S1}
+    duration: {min_s: 14400, max_s: 14400, raw: 慢火燉製4小時以上, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 湯色轉乳白、香氣濃厚，湯量收到約 2000 毫升, method: 目測}
+  note: 補寫依據：來源寫慢火燉 4 小時以上，未寫土雞與豬肚份量、水量，依一般高湯比例補足；熬好後撈渣留湯。
+- id: a2
+  technique: tech/aromatics
+  term: 豬油下鍋，大火炒香薑片與蔥段
+  inputs: [i_lard, i_ginger, i_scallion]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑片與蔥段, target: 邊緣微捲、香氣冒出且未焦黑, method: 目測與聞香}
+  note: 補寫依據：來源只寫大火炒出香味，未寫秒數，依爆香常識取 30–120 秒。
+- id: a3
+  technique: tech/pan_fry
+  term: 放入擦乾的草魚，煎一分鐘
+  inputs: [s_aromatics, i_fish]
+  outputs: [s_fish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 煎制一分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚身, target: 表面金黃、魚皮完整不破, method: 目測}
+  note: 補寫依據：來源未寫煎魚火力，依煎魚常識用中大火；魚下鍋前先擦乾，避免噴油與破皮。
+- id: a4
+  technique: tech/combine
+  term: 把煎好的魚連同薑蔥移入湯鍋，倒入高湯煮滾
+  inputs: [s_fish, s_stock]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾、氣泡持續往上冒, method: 目測}
+  note: 補寫依據：來源寫加入高湯煮沸，未寫時間；2000 毫升高湯以中大火煮滾約 5–10 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 下肚條、舌條、心條、肉丸子、雞塊、竹蓀、筍、洋菇與豆腐，煮到料熟
+  inputs: [s_soup, i_pork_stomach, i_pork_tongue, i_pork_heart, i_meatball, i_chicken, i_bamboo_fungus, i_bamboo_shoot, i_mushroom, i_tofu]
+  outputs: [s_soup_ing]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞塊與肉丸子, target: 筷子戳得穿、切面沒有血水, method: 筷子戳測}
+  - {observe: 筍片與豆腐, target: 筍片筷子可輕鬆穿透，豆腐完整不散, method: 筷子戳測}
+  note: 補寫依據：來源未寫下配料後的火力與時間，以中火煮 5–10 分鐘讓雞塊與丸子熟透。
+- id: a6
+  technique: tech/combine
+  term: 加鹽調味，轉文火熬十分鐘後上桌
+  inputs: [s_soup_ing, i_salt]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 文火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 十分鐘左右即可上桌, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯面與魚肉, target: 湯面微滾不翻騰，魚肉用筷子一夾就散, method: 目測與試吃}
+  note: 補寫依據：鹽量照來源 5 克左右，起鍋前先試味道再決定是否補鹽；湯鍋保溫較砂鍋弱，煮好直接上桌。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，十分鐘內吃完, method: null, evidence: null, note: 補寫依據：湯鍋保溫不如砂鍋，放久魚肉易散、湯溫下降，故趁熱食用。}
+  sensory_target: {color: 湯色乳白帶淡金黃, taste: 鮮甜濃厚、帶豬油與筍香，鹹度清爽, texture: 魚肉細嫩、筍與竹蓀爽脆、豆腐軟嫩}
+notes: {total_min: '293', time_basis: 補寫依據：備料約 20 分鐘，熬高湯 240 分鐘，煎煮與下料約 33 分鐘，合計約 293 分鐘，超過 20 分鐘，屬週末菜。}

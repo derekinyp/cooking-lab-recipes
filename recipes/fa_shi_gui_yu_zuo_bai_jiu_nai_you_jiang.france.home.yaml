@@ -1,0 +1,178 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_gui_yu_zuo_bai_jiu_nai_you_jiang.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_gui_yu_zuo_bai_jiu_nai_you_jiang
+  name: {zh_hant: 法式鮭魚佐白酒奶油醬, zh_hans: 法式鲑鱼佐白酒奶油酱, en: Pan-Seared Salmon with White Wine Butter Sauce}
+  variant: 法式家常版
+  summary: 白酒把洋蔥煮到收乾成醬底，再分次拌入奶油乳化，淋在魚皮煎得酥脆的鮭魚上，奶香清爽不膩。
+  cuisine:
+  - {id: cuisine/french, basis: 以白酒、奶油與洋蔥做成乳化醬汁搭配煎魚，是法國家庭餐桌上常見的組合, claim: primary, evidence: S1}
+  - {id: region/france, basis: 醬汁做法源自法國家常的白酒奶油醬，以奶油分次拌入收汁白酒製成, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料鮭魚 400 公克，依肉類主菜每人 100 公克推算為 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈法式鮭魚佐白酒奶油醬〉
+    url: "https://icook.tw/recipes/414152"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：材料與作法完整，份量與步驟數字全部照此頁，不作混拼。
+  - id: S2
+    title: 愛料理〈白酒奶油醬鮭魚佐馬鈴薯花椰菜〉
+    url: "https://icook.tw/recipes/108950"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證摘要：同為白酒奶油醬做法，僅作風味與配菜方向佐證，不採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_salmon
+  concept: ing/salmon
+  label: 鮭魚
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 鮭魚 400 g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.25, unit: piece, raw_text: 洋蔥 1/4 顆, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 120, unit: g, raw_text: 奶油 120 g, evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白酒
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 白酒 100 cc, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 10, unit: g, qualitative: 適量, raw_text: 香菜 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，未給數字，依一般家庭抓一小把約 10 公克估算。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，未給數字，依醃魚與醬汁調味合計約 1 小匙估算。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 黑胡椒粉 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，未給數字，依醃魚所需約半小匙估算。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 接著放入少許鹽、糖以及香菜末拌勻, evidence: S1, status: inferred, note: 補寫依據：來源作法寫少許糖但材料表未列重量，依醬汁提味約半小匙估算。}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 熱鍋加油, evidence: S1, status: inferred, note: 補寫依據：來源只寫熱鍋加油，未給份量，依煎一片魚排薄薄一層約 1 大匙估算。}
+states:
+- {id: s_onion_minced, label: 洋蔥末, role: intermediate}
+- {id: s_cilantro_minced, label: 香菜末, role: intermediate}
+- {id: s_butter_cubes, label: 奶油小塊, role: intermediate}
+- {id: s_salmon_seasoned, label: 醃好的鮭魚, role: intermediate}
+- {id: s_wine_reduced, label: 白酒洋蔥收汁, role: intermediate}
+- {id: s_butter_sauce, label: 奶油白酒醬汁, role: intermediate}
+- {id: s_sauce_final, label: 白酒奶油醬, role: intermediate}
+- {id: s_salmon_cooked, label: 煎好的鮭魚, role: intermediate}
+- {id: s_dish, label: 法式鮭魚佐白酒奶油醬, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 洋蔥切細末，香菜切細末
+  inputs: [i_onion, i_cilantro]
+  outputs: [s_onion_minced, s_cilantro_minced]
+  tool: tool/knife
+  completion:
+  - {observe: 洋蔥與香菜, target: 切成大小均勻的細末, method: 目測}
+  note: 補寫依據：來源步驟 1 把洋蔥、香菜切末與奶油切塊寫在同一步，這裡拆開以便對應後續各自用途；時間依一般家庭切末抓 3 分鐘。
+- id: a2
+  technique: tech/cut
+  term: 奶油切小塊
+  inputs: [i_butter]
+  outputs: [s_butter_cubes]
+  tool: tool/knife
+  completion:
+  - {observe: 奶油, target: 切成每塊約 1 至 2 公分的小塊, method: 目測}
+  note: 補寫依據：來源步驟 1 寫奶油切小塊，作法第 3 步提到每次 1-2 小塊，據此抓小塊大小；時間約 1 分鐘。
+- id: a3
+  technique: tech/marinate
+  term: 鮭魚用鹽與黑胡椒醃一下
+  inputs: [i_salmon, i_salt, i_black_pepper]
+  outputs: [s_salmon_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鮭魚表面, target: 兩面均勻附著鹽與黑胡椒, method: 目測}
+  note: 補寫依據：來源只寫醃一下，未給時間，依一般家庭做法抓 5 至 10 分鐘讓調味附著；魚表面先擦乾再醃。
+- id: a4
+  technique: tech/aromatics
+  term: 鍋中放入洋蔥以及白酒，以中小火煮至剩下原本的 1/4
+  inputs: [s_onion_minced, i_white_wine]
+  outputs: [s_wine_reduced]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 以中小火, evidence: S1}
+    duration: {min_s: 300, max_s: 540, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: 收成原來約四分之一，洋蔥呈透明軟化, method: 目測}
+  note: 補寫依據：來源有火力中小火與收汁程度剩下原本的 1/4，未寫時間，依煮的常識表 180 至 900 秒取 5 至 9 分鐘；家中無砂鍋，以湯鍋代替。
+- id: a5
+  technique: tech/combine
+  term: 轉最小火，慢慢放入奶油，每次 1-2 小塊，完全溶化後再放入新的奶油
+  inputs: [s_wine_reduced, s_butter_cubes]
+  outputs: [s_butter_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉最小火, evidence: S1}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 奶油完全融合，醬汁滑順且不見油水分離, method: 目測}
+  note: 補寫依據：來源寫轉最小火並分次加奶油，未寫時間，依乳化做法每批約 10 至 20 秒、全程 2 至 5 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 放入少許鹽、糖以及香菜末拌勻，完成後放在旁邊備用
+  inputs: [s_butter_sauce, s_cilantro_minced, i_salt, i_sugar]
+  outputs: [s_sauce_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉最小火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 香菜末拌勻、鹹甜平衡，醬汁仍維持滑順, method: 試吃}
+  note: 補寫依據：來源未寫拌勻時間，依一般拌合 30 至 60 秒；火力沿用上一步的最小火。
+- id: a7
+  technique: tech/pan_fry
+  term: 熱鍋加油，魚皮面朝下放入鮭魚，側面熟到 1/3 高度時翻面，煎至全熟即可
+  inputs: [s_salmon_seasoned, i_cooking_oil]
+  outputs: [s_salmon_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚皮與魚肉, target: 魚皮金黃酥脆，魚肉由透明轉白，筷子能輕鬆戳穿中心, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫熱鍋加油與煎至全熟，未寫火力與時間，依一般家庭煎厚片鮭魚以中火每面 3 至 5 分鐘、全程 5 至 10 分鐘補寫；熟度以筷子戳穿與肉色轉白判斷。
+- id: a8
+  technique: tech/combine
+  term: 鮭魚盛盤，淋上白酒奶油醬
+  inputs: [s_salmon_cooked, s_sauce_final]
+  outputs: [s_dish]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品, target: 醬汁均勻淋在魚排上，魚皮朝上保持酥脆, method: 目測}
+  note: 補寫依據：來源在煎好後結束，未寫盛盤，依一般上菜順序把醬汁淋在魚排上。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，煎好後 5 分鐘內食用, method: null, evidence: null, note: 補寫依據：奶油醬降溫後容易油水分離、魚皮也會回軟，因此現做現上。}
+  sensory_target: {color: 魚皮金黃微焦、魚肉粉白，醬汁淡乳白帶細小洋蔥末與香菜點綴, taste: 奶香濃郁、白酒微酸收尾，洋蔥帶自然甜味, texture: 魚皮酥脆、魚肉柔嫩多汁，醬汁滑順}
+notes: {total_min: '27', time_basis: 補寫依據：備料（切末、奶油切塊、醃魚）約 9 分鐘＋白酒洋蔥收汁約 6 分鐘＋奶油乳化約 3 分鐘＋拌入香菜與調味約 1 分鐘＋煎鮭魚約 7 分鐘＋盛盤約 1 分鐘，合計約 27 分鐘；超過 20 分鐘，列為週末菜。}

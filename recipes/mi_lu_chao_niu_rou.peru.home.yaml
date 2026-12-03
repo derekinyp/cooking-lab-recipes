@@ -1,0 +1,298 @@
+schema_version: '1.0'
+recipe:
+  id: mi_lu_chao_niu_rou.peru.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mi_lu_chao_niu_rou
+  name:
+    zh_hant: 秘魯炒牛肉
+    zh_hans: 秘鲁炒牛肉
+    en: "Lomo Saltado, Peruvian Stir-fried Beef"
+  variant: 家常版
+  summary: 牛肉逆紋切條，用孜然與黑胡椒醃過，大火煎出焦香，再和紫洋蔥、番茄、黃辣椒醬、醬油與紅酒醋快炒，最後拌入炸薯條，配白飯一起上桌。
+  cuisine:
+  - {id: cuisine/peruvian, basis: 秘魯華人炒鍋菜（chifa）的代表，牛肉、洋蔥、番茄大火快炒配薯條與白飯, claim: primary, evidence: S1}
+  - {id: region/peru, basis: 源自秘魯, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, evidence: S1, note: S1 標示 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈秘魯炒牛柳（Lomo Saltado）〉
+    url: "https://rookiepan.com/zh/recipes/lomo-saltado/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源。2 人份、頁面標示總烹飪時間 45 分鐘；材料 15 項與 7 個步驟的份量、火力、時間全用此頁，不與其他來源混拼。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 沙朗牛肉
+  role: 主料
+  form: 條
+  qty: {value: 300, unit: g, raw_text: 西冷牛肉300g, evidence: S1, status: sourced}
+  note: S1 寫西冷牛肉，台灣慣稱沙朗；逆紋切成 1 公分粗、5 公分長
+- id: i_salt_mar
+  concept: ing/salt
+  label: 鹽（醃牛肉用）
+  role: 調料
+  qty: {value: 3, unit: pinch, raw_text: 鹽（醃牛肉用）3撮, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 2, unit: pinch, raw_text: 黑胡椒2撮, evidence: S1, status: sourced}
+- id: i_cumin
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 孜然粉½茶匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  form: 末
+  qty: {value: 2, unit: clove, raw_text: 大蒜（瓣）2個, evidence: S1, status: sourced}
+  note: 一半用在醃料，一半留著爆香
+- id: i_onion
+  concept: ing/onion
+  label: 紫洋蔥
+  role: 輔料
+  form: 瓣
+  qty: {value: 150, unit: g, raw_text: 紫洋蔥150g, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 偏硬的番茄
+  role: 輔料
+  form: 瓣
+  qty: {value: 1.5, unit: piece, raw_text: 較硬的番茄1½個, evidence: S1, status: sourced}
+- id: i_aji
+  concept: ing/aji_amarillo_paste
+  label: 秘魯黃辣椒醬
+  role: 調料
+  optional: true
+  qty: {value: 1.5, unit: tsp, raw_text: 秘鲁黄辣椒酱（ají amarillo）1½茶匙, evidence: S1, status: sourced}
+  note: 在爆香時下鍋；家中那份不辣的另起一鍋，省略此材料
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油2湯匙, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 紅酒醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 紅酒醋1湯匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2.5, unit: tbsp, raw_text: 炒菜用油2½湯匙, evidence: S1, status: sourced}
+  note: 煎牛肉用 1 大匙，爆香與炒洋蔥、番茄用剩下的 1.5 大匙
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  form: 碎
+  qty: {value: 2, unit: tbsp, raw_text: 香菜（切碎）2湯匙, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  form: 條
+  qty: {value: 400, unit: g, raw_text: 土豆400g, evidence: S1, status: sourced}
+- id: i_fry_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1, unit: l, raw_text: 炸油1L, evidence: S1, status: sourced}
+- id: i_salt_fries
+  concept: ing/salt
+  label: 鹽（薯條用）
+  role: 調料
+  qty: {value: 2, unit: pinch, raw_text: 鹽（薯條用）2撮, evidence: S1, status: sourced}
+- id: i_rice
+  concept: ing/steamed_rice
+  label: 剛煮好的白飯
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 剛煮好的白米飯300g, evidence: S1, status: sourced}
+  note: S1 要求提前煮好保溫；家中用電鍋先煮好備用
+states:
+- {id: s_beef_cut, label: 牛肉條}
+- {id: s_beef_mar, label: 醃好的牛肉條}
+- {id: s_onion, label: 紫洋蔥瓣}
+- {id: s_tomato, label: 番茄瓣}
+- {id: s_potato_raw, label: 擦乾的馬鈴薯條}
+- {id: s_sauce, label: 醬油醋汁}
+- {id: s_hot_oil, label: 熱炸油}
+- {id: s_fries, label: 炸薯條}
+- {id: s_beef_seared, label: 煎上色的牛肉}
+- {id: s_aromatic, label: 蒜末黃辣椒醬油底}
+- {id: s_onion_cooked, label: 炒過的洋蔥}
+- {id: s_veg_tossed, label: 洋蔥與番茄}
+- {id: s_combined, label: 牛肉回鍋拌炒}
+- {id: s_tossed, label: 拌入香菜與薯條的炒牛肉}
+- {id: s_final, label: 秘魯炒牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛肉逆紋切成 1 公分粗、5 公分長的條
+  inputs: [i_beef]
+  outputs: [s_beef_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 牛肉條, target: 約 1 公分粗、5 公分長，粗細一致, method: 目測, evidence: S1}
+  note: S1 指定逆紋切；冷凍牛肉先放冷藏半解凍比較好切
+- id: a2
+  technique: tech/marinate
+  term: 加鹽、黑胡椒、孜然與一半蒜末抓勻，醃 10 分鐘
+  inputs: [s_beef_cut, i_salt_mar, i_black_pepper, i_cumin, i_garlic]
+  outputs: [s_beef_mar]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃 10 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 牛肉條, target: 均勻裹上醃料, method: 目測, note: 補寫依據：來源只寫抓勻，完成狀態以目測判斷}
+  note: 蒜末只用一半，另一半留給爆香
+- id: a3
+  technique: tech/cut
+  term: 紫洋蔥切成 8 瓣，把層次分開
+  inputs: [i_onion]
+  outputs: [s_onion]
+  tool: tool/knife
+  completion:
+  - {observe: 洋蔥, target: 瓣片分明、不黏成一團, method: 目測, evidence: S1}
+- id: a4
+  technique: tech/cut
+  term: 番茄切 8 瓣，去掉籽
+  inputs: [i_tomato]
+  outputs: [s_tomato]
+  tool: tool/knife
+  completion:
+  - {observe: 番茄瓣, target: 每瓣大小相近、籽已挖除, method: 目測, evidence: S1}
+  note: 番茄挑偏硬的，炒的時候才不會立刻塌成醬
+- id: a5
+  technique: tech/cut
+  term: 馬鈴薯切成 1 公分粗的條，用冷水沖洗後徹底擦乾
+  inputs: [i_potato]
+  outputs: [s_potato_raw]
+  tool: tool/knife
+  completion:
+  - {observe: 馬鈴薯條, target: 表面完全乾燥，摸起來不濕, method: 目測與手感, evidence: S1}
+  note: 沖洗是洗掉表面澱粉；S1 註明表面有水會濺油，下鍋前一定要擦乾
+- id: a6
+  technique: tech/combine
+  term: 醬油與紅酒醋在杯中調好
+  inputs: [i_soy, i_vinegar]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁, target: 兩種液體混勻、顏色一致, method: 目測, evidence: S1}
+- id: a7
+  technique: tech/heat_oil
+  term: 湯鍋倒入至少 4 公分深的炸油，中大火加熱 7 分鐘
+  inputs: [i_fry_oil]
+  outputs: [s_hot_oil]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 中大火, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: 加熱 7 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 炸油, target: 放一根薯條進去立刻冒出大量氣泡, method: 目測, evidence: S1}
+  note: 補寫依據：來源用直徑 22 公分的深鍋，家中改用湯鍋，油深仍抓 4 公分、不超過鍋高三分之一；來源寫加熱 7 分鐘至約 175℃，家中無溫度計，油溫只看薯條下鍋起泡的反應
+- id: a8
+  technique: tech/deep_fry
+  term: 薯條下鍋，中大火炸 8 分鐘至金黃酥脆，撈起瀝油後撒鹽
+  inputs: [s_potato_raw, s_hot_oil, i_salt_fries]
+  outputs: [s_fries]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 中大火, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 每批炸 8 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 薯條, target: 表面金黃酥脆, method: 目測, evidence: S1}
+  - {observe: 薯條, target: 撈起時滴油順暢、不軟塌, method: 目測}
+  note: S1 寫薯條分 1 批下鍋，鍋裡的油要蓋過薯條
+- id: a9
+  technique: tech/pan_fry
+  term: 炒鍋倒 1 大匙油，大火燒到微微冒煙，牛肉平鋪一層煎 2 分鐘
+  inputs: [s_beef_mar, i_oil]
+  outputs: [s_beef_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 每批 2 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 牛肉表面, target: 焦褐、裡面還帶粉紅色, method: 目測, evidence: S1}
+  - {observe: 鍋子, target: 下肉時有明顯滋滋聲、不是出水聲, method: 聽覺}
+  note: S1 要牛肉平鋪一層、分 1 批煎，前 1 分鐘不要翻動才煎得出焦色
+- id: a10
+  technique: tech/aromatics
+  term: 鍋裡倒入剩下的油，大火炒蒜末與黃辣椒醬 10 秒
+  inputs: [i_garlic, i_aji, i_oil]
+  outputs: [s_aromatic]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 10, max_s: 10, raw: 炒 10 秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蒜末與辣椒醬, target: 香氣衝上來、蒜末邊緣微微上色, method: 嗅覺與目測, note: 補寫依據：來源只給秒數，香氣以嗅覺判斷}
+  note: 不辣的那份從這裡分鍋：另起一鍋只炒蒜末，省略黃辣椒醬
+- id: a11
+  technique: tech/stir_fry
+  term: 下洋蔥大火炒 1 分鐘，炒到邊緣微焦仍然爽脆
+  inputs: [s_aromatic, s_onion]
+  outputs: [s_onion_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 炒 1 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 邊緣微焦、咬起來還爽脆, method: 目測與口感, evidence: S1}
+- id: a12
+  technique: tech/stir_fry
+  term: 加入番茄只炒 30 秒，番茄皮剛起皺就停手
+  inputs: [s_onion_cooked, s_tomato]
+  outputs: [s_veg_tossed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 炒 30 秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 番茄, target: 皮剛起皺、形狀還在, method: 目測, evidence: S1}
+  note: 炒久會爛成糊，看到皮起皺就下一個動作
+- id: a13
+  technique: tech/stir_fry
+  term: 牛肉連同肉汁倒回鍋中，沿鍋邊淋醬油醋汁，大火翻炒 30 秒
+  inputs: [s_veg_tossed, s_beef_seared, s_sauce]
+  outputs: [s_combined]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 翻炒 30 秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 油亮地裹住所有食材, method: 目測, evidence: S1}
+  - {observe: 鍋邊醬油, target: 淋下時有滋的一聲、香味衝上來, method: 聽覺與嗅覺, evidence: S1}
+- id: a14
+  technique: tech/toss_in
+  term: 關火，撒香菜，拌入一半薯條
+  inputs: [s_combined, i_cilantro, s_fries]
+  outputs: [s_tossed]
+  tool: tool/wok
+  completion:
+  - {observe: 香菜與薯條, target: 香菜拌勻、薯條還保持酥脆, method: 目測與口感, evidence: S1}
+  note: 薯條只拌一半，剩下的一半留著鋪在盤上
+- id: a15
+  technique: tech/plate
+  term: 用杯子把白飯扣成圓形，旁邊盛上炒牛肉與湯汁，剩下的薯條堆在最上面
+  inputs: [s_tossed, i_rice, s_fries]
+  outputs: [s_final]
+  tool: null
+  completion:
+  - {observe: 擺盤, target: 白飯成圓形、炒牛肉連湯汁在旁、薯條堆最上層, method: 目測, evidence: S1}
+  note: 補寫依據：S1 只寫用杯子把米飯扣成圓形；白飯 300 公克大約是 2 碗，盛盤後馬上開動，薯條才不返軟
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 炒好立刻盛盤，趁熱上桌，薯條還酥的時候吃完, method: null, evidence: S1, note: null}
+  sensory_target: {color: 醬汁油亮，番茄紅、洋蔥紫、薯條金黃, taste: 醬油鹹香帶紅酒醋的酸香與孜然香, texture: 牛肉軟嫩、洋蔥爽脆、薯條外酥內鬆}
+notes: {total_min: '30', time_basis: 補寫依據：切料約 12 分鐘＋醃 10 分鐘（同時把炸油加熱）＋炸薯條 8 分鐘＋煎牛肉 2 分鐘＋爆香與炒蔬菜約 3 分鐘＋拌合與盛盤 2 分鐘，約 30 分鐘；超過 20 分鐘，列為週末菜。}

@@ -1,0 +1,173 @@
+schema_version: '1.0'
+recipe:
+  id: you_bao_shuang_cui.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/you_bao_shuang_cui
+  name:
+    zh_hant: 油爆雙脆
+    zh_hans: 油爆双脆
+    en: "Oil-Blasted Double Crisp, Home Style"
+  variant: 家常版
+  summary: 豬肚頭與雞胗切出細密花刀，旺油快速過油後與鹹鮮芡汁大火顛翻，吃來脆嫩爽口。
+  cuisine:
+  - {id: cuisine/lu, basis: 油爆雙脆是魯菜的代表菜，豬肚頭與雞胗旺油快爆, claim: primary, evidence: S2}
+  - {id: region/shandong, basis: 山東傳統名菜, claim: primary, evidence: S2}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬肚頭 200 公克與雞胗 150 公克合計 350 公克，以每人約 120 公克計，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈油爆雙脆〉
+    url: "https://www.dachu.co/recipe/77643"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、材料與作法全部取自本頁，未與其他版本混拼。
+  - id: S2
+    title: bang.cn〈油爆雙脆〉
+    url: "https://www.bang.cn/article/152613.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：確認菜品淵源、雙脆定義與一白一紅的成色描述，份量不採用本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_stomach
+  concept: ing/pork_stomach
+  label: 豬肚頭
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 主料：豬肚頭200, evidence: S1, status: sourced}
+- id: i_chicken_gizzard
+  concept: ing/chicken_gizzard
+  label: 雞胗
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 雞胗150克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 紹酒5克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 精鹽
+  role: 調料
+  qty: {value: 1.4, unit: g, raw_text: 精鹽1．4克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 蔥未2克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 1, unit: g, raw_text: 姜未1克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 1.5, unit: g, raw_text: 蒜未1．5克, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 味精1克, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 熟豬油
+  role: 油脂
+  qty: {value: 500, unit: g, raw_text: 熟豬油500克（約耗50克）, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 25, unit: g, raw_text: 濕澱粉25克, evidence: S1, status: sourced, note: 補寫依據：以太白粉與水一比一調成，25 公克指調好後的重量。}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 50, unit: g, raw_text: 清湯50克, evidence: S1, status: sourced}
+states:
+- {id: s_pork_ready, label: 拌好粉的豬肚頭, role: intermediate}
+- {id: s_gizzard_ready, label: 拌好粉的雞胗, role: intermediate}
+- {id: s_sauce, label: 芡汁, role: intermediate}
+- {id: s_oiled, label: 過油瀝乾的豬肚頭與雞胗, role: intermediate}
+- {id: s_aromatic, label: 爆香的蔥薑蒜油, role: intermediate}
+- {id: s_final, label: 油爆雙脆, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬肚頭修去脂皮硬筋、劃網狀花刀後拌鹽與太白粉水
+  inputs: [i_pork_stomach, i_salt, i_starch_slurry]
+  outputs: [s_pork_ready]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肚頭, target: 表面劃出均勻網狀刀紋、摸起來乾爽不滑手, method: 目測}
+  note: 補寫依據：來源只寫「剝去脂皮、硬筋，洗凈，用刀划上網狀花刀」，未寫時間，依家庭備料經驗約 5 分鐘；生肚頭以紙巾擦乾，不沖洗。
+- id: a2
+  technique: tech/cut
+  term: 雞胗撕去內外筋膜、劃間隔 2 毫米十字花刀後拌鹽與太白粉水
+  inputs: [i_chicken_gizzard, i_salt, i_starch_slurry]
+  outputs: [s_gizzard_ready]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞胗, target: 十字刀紋間隔約 2 毫米、深而不斷, method: 目測}
+  note: 補寫依據：來源只寫「批去內外筋皮，用刀划上間隔 2 毫米的十字花刀」，未寫時間，依家庭備料經驗約 5 分鐘；雞胗以紙巾擦乾，不沖洗。
+- id: a3
+  technique: tech/combine
+  term: 高湯、紹興酒、味精、精鹽與太白粉水拌成芡汁
+  inputs: [i_stock, i_shaoxing_wine, i_msg, i_salt, i_starch_slurry]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芡汁, target: 看不見粉粒、味道拌勻, method: 目測}
+  note: 補寫依據：來源只寫「拌勻成芡汁待用」，未寫時間，依調碗芡的一般家庭做法約 1 分鐘。
+- id: a4
+  technique: tech/stir_fry
+  term: 旺火燒熱豬油至八成熱，下肚頭與雞胗快速劃散後瀝油
+  inputs: [s_pork_ready, s_gizzard_ready, i_lard]
+  outputs: [s_oiled]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 炒鍋上旺火，放入豬油，燒至八成熱, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肚頭與雞胗, target: 表面收縮變色、花刀口微微捲起，仍保持脆度, method: 目測}
+  - {observe: 雞胗切面, target: 挑最厚的一塊切開，中心不帶血、不呈粉紅；還帶粉紅就再回油多爆幾秒, method: 切開看}
+  note: 補寫依據：來源寫「用筷子迅速劃散，倒入漏勺瀝油」，未寫秒數，依旺油快爆的一般做法，含燒油約 2–3 分鐘。
+- id: a5
+  technique: tech/aromatics
+  term: 鍋中留少許油，下蔥末、薑末、蒜末煸出香味
+  inputs: [i_scallion, i_ginger, i_garlic]
+  outputs: [s_aromatic]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥薑蒜末, target: 香味明顯、顏色仍是淡黃未焦, method: 目測}
+  note: 補寫依據：來源只寫「下蔥、薑、蒜未煸出香味」，未寫火力與時間，依爆香常識以中火 30–60 秒，蒜末量少不宜久炒。
+- id: a6
+  technique: tech/stir_fry
+  term: 肚頭與雞胗回鍋，倒入芡汁大火顛翻至裹勻
+  inputs: [s_oiled, s_aromatic, s_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 炒鍋上旺火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芡汁, target: 芡汁包住材料、表面油亮，鍋底不留湯水, method: 目測}
+  - {observe: 口感, target: 肚頭與雞胗脆嫩、咬下即斷, method: 試吃}
+  note: 補寫依據：來源寫「顛翻兩下，即可出鍋裝盤」，未寫秒數；旺火延續前段，依快炒常識約 30–60 秒，芡汁一收緊就起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 2 分鐘內趁熱上桌, method: null, evidence: null, note: 補寫依據：過油與裹芡後放涼會出水變韌，依一般家庭出菜習慣訂 2 分鐘內上桌。}
+  sensory_target: {color: 肚頭白、雞胗紅，一白一紅相映, taste: 鹹鮮爽口，尾韻帶淡淡紹興酒香, texture: 脆嫩滑潤，咬下即斷}
+notes: {total_min: '16', time_basis: 補寫依據：處理豬肚頭 5 分鐘、處理雞胗 5 分鐘、調芡汁 1 分鐘、熱油過油 2–3 分鐘、爆香與回鍋各約 1 分鐘，合計約 16 分鐘，平日可做。}
