@@ -414,3 +414,6 @@ concepts:
   - {id: ing/dried_ginger, zh: 乾薑, note: "滷蛋 2026-12-02"}
   - {id: ing/pork_belly_slice, zh: 五花肉片, note: "馬鈴薯燉肉 2026-12-02"}
   - {id: ing/okra, zh: 秋葵, note: "馬鈴薯燉肉 2026-12-02"}
+  - {id: ing/scallion_shred, zh: 蔥絲, note: "蔥油雞 2026-12-02"}
+  - {id: ing/ginger_shred, zh: 薑絲, note: "蔥油雞 2026-12-02"}
+  - {id: ing/pork_loin, zh: 里肌肉, note: "糖醋里肌 2026-12-02"}

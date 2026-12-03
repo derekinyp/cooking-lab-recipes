@@ -1,0 +1,275 @@
+schema_version: '1.0'
+recipe:
+  id: tangcu_liji.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tangcu_liji
+  name:
+    zh_hant: 糖醋里肌
+    zh_hans: 糖醋里肌
+    en: "Sweet and Sour Pork, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 里肌肉醃入味後裹地瓜粉炸酥，與甜椒、洋蔥、紅蘿蔔拌上番茄醬與白醋調成的糖醋醬，外酥內嫩、醬色紅亮。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以番茄醬、白醋、冰糖調糖醋醬，搭配甜椒與洋蔥快炒，是台灣家庭常見的糖醋作法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的台式合菜食譜，調味以番茄醬、白醋與冰糖為主, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料里肌肉 600 公克，依肉類主菜每人 100–120 公克生重估算，約 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈糖醋里肌〉
+    url: "https://www.ytower.com.tw/recipe/A02-187"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：楊桃美食網，示範者柯俊年，出處《經濟合菜》；份量與步驟皆以此頁為準。
+  - id: S2
+    title: 網站〈糖醋里肌(6)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1601"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：楊桃美食網，出處《60道人氣快炒便當菜》；確認糖醋醬以番茄醬、白醋、糖調成的方向，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_loin
+  concept: ing/pork_loin
+  label: 里肌肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 里肌肉600公克, evidence: S1, status: sourced}
+- id: i_green_bell_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 青椒1個, evidence: S1, status: sourced}
+- id: i_red_bell_pepper
+  concept: ing/bell_pepper
+  label: 紅甜椒
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 紅甜椒1/2個, evidence: S1, status: sourced}
+- id: i_yellow_bell_pepper
+  concept: ing/yellow_bell_pepper
+  label: 黃甜椒
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 黃甜椒1/2個, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥1/2個, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 紅蘿蔔80公克, evidence: S1, status: sourced}
+- id: i_sweet_potato_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: 地瓜粉2大匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 蒜頭2瓣, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_five_spice_powder
+  concept: ing/five_spice_powder
+  label: 五香粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 五香粉1小匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 3, unit: tbsp, raw_text: 米酒3大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce_marinade
+  concept: ing/soy_sauce
+  label: 醬油（醃料）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil_marinade
+  concept: ing/sesame_oil
+  label: 香油（醃料）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 蛋1個, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 番茄醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 蕃茄醬3大匙, evidence: S1, status: sourced}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 白醋1大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce_seasoning
+  concept: ing/soy_sauce
+  label: 醬油（調味料）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 冰糖2大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil_seasoning
+  concept: ing/sesame_oil
+  label: 香油（調味料）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 太白粉1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 0.25, unit: cup, raw_text: 及1/4杯水, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 先用1大匙油爆炒, evidence: S1, status: sourced}
+- id: i_frying_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 再放入油鍋中油炸至熟, evidence: S1, status: inferred, note: 補寫依據：來源寫「放入油鍋中油炸」，未寫油量；家用炒鍋油炸約需 500 毫升，能淹過肉塊即可。}
+states:
+- {id: s_pork_cubes, label: 里肌肉塊, role: intermediate}
+- {id: s_marinated_pork, label: 醃好的里肌肉, role: intermediate}
+- {id: s_dusted_pork, label: 沾好地瓜粉的里肌肉, role: intermediate}
+- {id: s_fried_pork, label: 炸好的里肌肉, role: intermediate}
+- {id: s_vegetables_sliced, label: 切好的甜椒與蔬菜, role: intermediate}
+- {id: s_stir_fried_vegetables, label: 爆炒過的蔬菜, role: intermediate}
+- {id: s_simmered_dish, label: 煮滾的糖醋里肌, role: intermediate}
+- {id: s_thickened_dish, label: 勾芡後的糖醋里肌, role: intermediate}
+- {id: s_final, label: 糖醋里肌, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 里肌肉用紙巾擦乾，切成 5 公分長方塊。
+  inputs: [i_pork_loin]
+  outputs: [s_pork_cubes]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉塊大小, target: 每塊約 5 公分、厚薄相近, method: 目測}
+  note: 補寫依據：來源只寫切塊，未寫時間；一般家庭切 600 公克里肌肉約需 5–8 分鐘。生肉以紙巾擦乾取代沖洗。
+- id: a2
+  technique: tech/marinate
+  term: 肉塊與蒜頭、蔥、五香粉、米酒、醬油、糖、香油、蛋拌勻，醃 30 分鐘。
+  inputs: [s_pork_cubes, i_garlic, i_scallion, i_five_spice_powder, i_cooking_wine, i_soy_sauce_marinade, i_white_sugar, i_sesame_oil_marinade, i_egg]
+  outputs: [s_marinated_pork]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 醃約30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉塊表面, target: 均勻沾附醃料、蒜與蔥香明顯, method: 目測}
+- id: a3
+  technique: tech/combine
+  term: 取出醃好的里肌肉塊，表面均勻沾上地瓜粉。
+  inputs: [s_marinated_pork, i_sweet_potato_starch]
+  outputs: [s_dusted_pork]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉塊表面, target: 均勻覆上一層乾粉、沒有濕黏處, method: 目測}
+  note: 補寫依據：來源只寫表面沾上地瓜粉，未寫時間；沾粉約 2–3 分鐘，沾好靜置一下再下鍋。
+- id: a4
+  technique: tech/pan_fry
+  term: 油鍋燒熱，放入沾好粉的里肌肉塊，炸至熟。
+  inputs: [s_dusted_pork, i_frying_oil]
+  outputs: [s_fried_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 里肌肉表面, target: 金黃酥脆、肉塊浮起, method: 目測}
+  - {observe: 肉塊中心, target: 筷子戳得穿、流出清澈肉汁, method: 戳測}
+  note: 補寫依據：來源只寫「再放入油鍋中油炸至熟」，未寫火力與時間；依一般家庭油炸採中大火、分兩批下鍋，每批約 5–7 分鐘。豬肉整塊中心達 63°C（USDA）即熟，家中以目測與筷子戳穿判斷。
+- id: a5
+  technique: tech/cut
+  term: 青椒、紅甜椒、黃甜椒、洋蔥、紅蘿蔔洗淨切片。
+  inputs: [i_green_bell_pepper, i_red_bell_pepper, i_yellow_bell_pepper, i_onion, i_carrot]
+  outputs: [s_vegetables_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔬菜切片, target: 大小厚薄相近、容易一起熟, method: 目測}
+  note: 補寫依據：來源只寫洗淨切片，未寫時間；五種蔬菜切片約需 5–7 分鐘。
+- id: a6
+  technique: tech/stir_fry
+  term: 鍋中放 1 大匙食用油，把切好的蔬菜先爆炒。
+  inputs: [s_vegetables_sliced, i_cooking_oil]
+  outputs: [s_stir_fried_vegetables]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 甜椒與洋蔥, target: 顏色變亮、略軟但仍帶脆, method: 目測}
+  note: 補寫依據：來源只寫「先用1大匙油爆炒」，未寫火力與時間；依一般快炒以中大火 2–3 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 加入炸好的里肌肉、番茄醬、白醋、醬油、冰糖及 1/4 杯水，煮滾。
+  inputs: [s_stir_fried_vegetables, s_fried_pork, i_ketchup, i_white_vinegar, i_soy_sauce_seasoning, i_rock_sugar, i_water]
+  outputs: [s_simmered_dish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中醬汁, target: 滾起、酸甜香氣出來, method: 目測}
+  note: 補寫依據：來源只寫「煮滾後」，未寫火力與時間；以中火煮 3–5 分鐘讓醬汁融合。
+- id: a8
+  technique: tech/combine
+  term: 用少許太白粉水勾芡，邊倒邊拌至醬汁略稠。
+  inputs: [s_simmered_dish, i_starch_slurry]
+  outputs: [s_thickened_dish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+    thickening: {type: 薄芡, starch_ref: i_starch_slurry}
+  completion:
+  - {observe: 醬汁, target: 變得滑順、能裹住肉塊而不水水的, method: 目測}
+  note: 補寫依據：來源只寫「再用少許太白粉水勾芡」，未寫火力與時間；太白粉 1 大匙加等量水調開，以中小火 30–60 秒邊倒邊拌。
+- id: a9
+  technique: tech/combine
+  term: 起鍋前淋上香油，拌勻後盛盤。
+  inputs: [s_thickened_dish, i_sesame_oil_seasoning]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 15, max_s: 30, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁表面, target: 泛著香油光澤、香氣出來, method: 目測}
+  note: 補寫依據：來源只寫「起鍋前淋上香油」，未寫時間；關火後利用餘溫淋上拌勻即可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後立即盛盤、趁熱上桌，放涼後外皮會回軟, method: null, evidence: null, note: 補寫依據：糖醋類炸物裹醬後外皮會隨時間回軟，趁熱上桌口感最好。}
+  sensory_target: {color: 醬汁紅亮、均勻包覆肉塊與甜椒, taste: 酸甜平衡、鹹香中帶五香, texture: 外皮酥、里肌肉嫩、甜椒仍帶脆度}
+notes: {total_min: '65', time_basis: 補寫依據：切肉切菜備料約 15 分鐘、醃 30 分鐘、油炸約 7 分鐘、爆炒與煮醬約 9 分鐘，加上沾粉與勾芡，合計約 65 分鐘；超過 20 分鐘，屬週末菜。}

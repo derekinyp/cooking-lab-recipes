@@ -1,0 +1,167 @@
+schema_version: '1.0'
+recipe:
+  id: congyou_ji.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/congyou_ji
+  name:
+    zh_hant: 蔥油雞
+    zh_hans: 葱油鸡
+    en: "Steamed Whole Chicken with Scallion Oil, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 全雞抹鹽與米酒醃足兩小時，用電鍋蒸熟切塊，鋪上蔥絲薑絲，淋上燒熱的油與蒸雞湯汁勾成的芡汁，雞皮油亮、雞肉軟嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以電鍋蒸全雞、再淋熱油嗆蔥薑的家常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 蔥油淋雞是台灣家庭餐桌與小吃店常見的雞肉料理, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：來源未寫份量；一隻全雞家常約 4～6 人分食，取 6 人份，每人約 2～3 塊雞肉。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蔥油雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-048"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：曹麗娟示範、出自《超級雞的手冊》；份量與作法數字全數採用此頁，未混用他頁。
+  - id: S2
+    title: 楊桃美食網〈蔥油雞(1)〉
+    url: "https://www.ytower.com.tw/recipe/A03-0748"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：雞腿水煮後淋油的做法，僅作交叉比對，份量與時間不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken
+  label: 全雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 雞1隻, evidence: S1, status: sourced}
+- id: i_scallion_shreds
+  concept: ing/scallion_shred
+  label: 蔥絲
+  role: 輔料
+  qty: {value: 0.5, unit: cup, raw_text: 蔥絲1/2杯, evidence: S1, status: sourced}
+- id: i_ginger_shreds
+  concept: ing/ginger_shred
+  label: 薑絲
+  role: 輔料
+  qty: {value: 0.5, unit: cup, raw_text: 薑絲1/2杯, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，約 1/4 小匙。, qualitative: 少許}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, raw_text: 油4大匙, evidence: S1, status: sourced}
+  note: 補寫依據：來源只寫「油」，依通則標為一般炒菜用的食用油。
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 鹽1大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 味精少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，約 1/4 小匙。, qualitative: 少許}
+- id: i_scallion_sections
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 5, unit: piece, raw_text: 蔥5段, evidence: S1, status: sourced}
+- id: i_ginger_slices
+  concept: ing/ginger_slice
+  label: 薑片
+  role: 香料
+  qty: {value: 5, unit: slice, raw_text: 薑片5片, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 0.5, unit: tbsp, raw_text: 太白粉1/2大匙, evidence: S1, status: sourced}
+  note: 補寫依據：來源與水同列於調味料Ｂ，使用時加 1 大匙水調成太白粉水。
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 水1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_seasoned, label: 抹好鹽與米酒的雞, role: intermediate}
+- {id: s_steamed, label: 蒸熟的雞, role: intermediate}
+- {id: s_broth, label: 蒸雞湯汁, role: byproduct}
+- {id: s_plated, label: 切塊鋪上蔥薑的雞, role: intermediate}
+- {id: s_oiled, label: 淋過熱油的雞, role: intermediate}
+- {id: s_final, label: 蔥油雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞擦乾後，用鹽、米酒、味精與胡椒粉抹勻雞身內外，蔥段與薑片塞入雞腹，放置醃 2 小時。
+  inputs: [i_chicken, i_salt, i_wine, i_msg, i_pepper, i_scallion_sections, i_ginger_slices]
+  outputs: [s_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 醃2小時, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞身表面, target: 鹽與米酒均勻附著、輕壓有淡淡蔥薑香, method: 目測與嗅覺}
+  note: 補寫依據：來源寫「用調味料Ａ均勻的塗抹於雞身內外，放置醃2小時」，未寫火力；蔥段與薑片一併塞入雞腹，生禽以擦乾處理、不沖洗。
+- id: a2
+  technique: tech/blanch
+  term: 雞身朝上放入電鍋，外鍋加水，蓋鍋蒸 20～25 分鐘至熟。
+  inputs: [s_seasoned]
+  outputs: [s_steamed, s_broth]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1500, raw: 20～25分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子戳得穿、流出的汁液清澈不帶血水, method: 筷子戳試與目測}
+  note: 補寫依據：原文為「放入蒸鍋內用大火蒸20～25分鐘」，家中無蒸籠，改用電鍋並於外鍋加水蒸熟；禽肉中心應達 74°C（USDA）。
+- id: a3
+  technique: tech/cut
+  term: 雞取出切塊排盤，鋪上蔥絲與薑絲，撒上胡椒粉。
+  inputs: [s_steamed, i_scallion_shreds, i_ginger_shreds, i_pepper]
+  outputs: [s_plated]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 擺盤, target: 雞塊大小相近、蔥絲與薑絲平均鋪滿表面, method: 目測}
+  note: 補寫依據：來源未寫切塊排盤所需時間，依一般家庭操作估 3～4 分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 炒鍋燒熱 4 大匙油，趁熱淋在蔥絲與薑絲上。
+  inputs: [s_plated, i_oil]
+  outputs: [s_oiled]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 燒熱, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油面與蔥薑, target: 油面微微冒煙、淋下時蔥薑發出滋滋聲, method: 目測與聽聲}
+  note: 補寫依據：來源只寫「將4大匙油燒熱」，未寫火力與時間；依一般家庭做法以大火燒 1～2 分鐘至油面微微冒煙。
+- id: a5
+  technique: tech/combine
+  term: 取 1/2 杯蒸雞湯汁煮滾，倒入調勻的太白粉水勾芡，淋在雞肉上。
+  inputs: [s_oiled, s_broth, i_starch, i_water]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芡汁, target: 略為濃稠、能薄薄附著在湯匙上, method: 目測}
+  note: 補寫依據：來源只寫「拿1/2杯蒸雞剩餘湯汁用調味料Ｂ芶芡」，未寫火力與時間；依常識表煮類中火 180～900 秒取 180～240 秒，太白粉先加 1 大匙水調勻再下鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 淋油後趁熱上桌，30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：蔥油香氣會隨降溫散去，現淋現吃最好。}
+  sensory_target: {color: 雞皮淡黃帶油光、蔥綠薑白, taste: 鹹鮮帶濃濃蔥香, texture: 雞肉軟嫩、雞皮滑順}
+notes: {total_min: '165', time_basis: 補寫依據：備料約 10 分鐘，加上醃 2 小時、蒸 20～25 分鐘與切排淋油的 6～8 分鐘，前後約 165 分鐘，屬週末菜。}
