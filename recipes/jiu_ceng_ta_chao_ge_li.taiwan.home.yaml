@@ -1,0 +1,171 @@
+schema_version: '1.0'
+recipe:
+  id: jiu_ceng_ta_chao_ge_li.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiu_ceng_ta_chao_ge_li
+  name:
+    zh_hant: 九層塔炒蛤蜊
+    zh_hans: 九层塔炒蛤蜊
+    en: "Stir-fried Clams with Basil, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 麻油冷鍋慢煎薑片，爆香蒜末後下蛤蜊，以米酒、醬油與少許糖燜到開殼，起鍋前拌入九層塔，湯汁鹹鮮、塔香濃郁。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以麻油、薑、蒜、米酒與九層塔組成的家常熱炒，是台灣家庭與快炒店的常見做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 調味只用醬油、米酒與少許糖，起鍋前下九層塔，屬台灣本地的海鮮快炒風格, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源只給蛤蜊 500 公克，海鮮未列每人份標準，依一般家庭一鍋熱炒的份量取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈九層塔炒蛤蜊〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16192404"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與八個作法步驟皆以此頁為準，未與其他來源混拼。
+  - id: S2
+    title: Cookpad 台灣〈九層塔炒蛤蜊〉（佐證版本）
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15837755"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣以蒜、米酒、醬油與九層塔炒蛤蜊，確認材料組合與順序的合理性，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_clam
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 蛤蜊 500 g, evidence: S1, status: sourced}
+- id: i_basil
+  concept: ing/thai_basil
+  label: 九層塔
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 九層塔, evidence: S1, status: inferred, note: 補寫依據：來源材料表只列九層塔未寫份量，依一般一把的份量取 30 公克。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 10, unit: g, qualitative: 少量, raw_text: 薑 蒜 少量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少量」，依一般炒一鍋的用量取 10 公克。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 3, unit: clove, qualitative: 少量, raw_text: 再加入蒜，煸出味道, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少量」，依一般爆香的用量取 3 瓣。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 冷鍋下麻油(香油), evidence: S1, status: inferred, note: 補寫依據：來源未寫麻油份量，依一般炒一鍋的用油量取 1 大匙。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 加醬油少許、糖少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「醬油少許」，依一般家常調味取 1 大匙。}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 加些米酒, evidence: S1, status: inferred, note: 補寫依據：來源寫「加些米酒」，依一般去腥提香的用量取 1 大匙。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 加醬油少許、糖少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「糖少許」，依一般家常調味取 1 小匙。}
+states:
+- {id: s_oil, label: 溫熱的麻油, role: intermediate}
+- {id: s_ginger, label: 煎乾的薑片, role: intermediate}
+- {id: s_aromatics, label: 薑蒜爆香底料, role: intermediate}
+- {id: s_clams_washed, label: 洗淨瀝乾的蛤蜊, role: intermediate}
+- {id: s_clams_pot, label: 下鍋的蛤蜊與米酒, role: intermediate}
+- {id: s_clams_open, label: 開殼的蛤蜊, role: intermediate}
+- {id: s_final, label: 九層塔炒蛤蜊, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 將蛤蜊稍微沖洗
+  inputs: [i_clam]
+  outputs: [s_clams_washed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊外殼, target: 殼面泥沙沖淨，換水後水不再混濁, method: 目測}
+  note: 補寫依據：來源只寫「稍微沖洗」，沖洗屬前處理不加熱，故不設火力，僅依一般沖洗瀝乾的時間補寫 1 至 2 分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 冷鍋下麻油
+  inputs: [i_sesame_oil]
+  outputs: [s_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麻油, target: 油面微微起紋、飄出麻油香氣，還沒冒煙, method: 目測}
+  note: 補寫依據：來源只寫「冷鍋下麻油」，未寫火力與時間；麻油不耐高溫，依爆香常識以小火 30 至 60 秒補寫。
+- id: a3
+  technique: tech/pan_fry
+  term: 加入薑片，煎到薑片變乾
+  inputs: [s_oil, i_ginger]
+  outputs: [s_ginger]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑片, target: 邊緣變乾、微微捲曲，顏色轉淺金黃而不焦黑, method: 目測}
+  note: 補寫依據：來源只寫「煎到薑片變乾」，未寫時間，依小火慢煎至乾的一般做法補寫 1 至 2 分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 再加入蒜，煸出味道
+  inputs: [s_ginger, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜, target: 蒜香明顯、蒜末仍保持淺色, method: 聞香}
+  note: 補寫依據：來源只寫「煸出味道」，未寫時間，依爆香常識以小火 30 至 60 秒補寫，避免蒜焦苦。
+- id: a5
+  technique: tech/stir_fry
+  term: 將蛤蜊加入鍋內，加些米酒
+  inputs: [s_aromatics, s_clams_washed, i_rice_wine]
+  outputs: [s_clams_pot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內蛤蜊, target: 米酒下鍋香氣升起，蛤蜊平均鋪在鍋底, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依炒的常識以中大火 30 至 60 秒補寫，蛤蜊鋪平才受熱均勻。
+- id: a6
+  technique: tech/combine
+  term: 加醬油少許、糖少許，蓋鍋蓋燜煮，等蛤蜊打開後拿掉鍋蓋
+  inputs: [s_clams_pot, i_soy_sauce, i_sugar]
+  outputs: [s_clams_open]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊, target: 殼一顆顆打開、湯汁滾起，沒開的殼挑掉, method: 目測}
+  note: 補寫依據：來源寫「燜煮一會兒」未給時間，依煮的常識以中火 3 至 5 分鐘補寫，開殼即開蓋以免肉縮。
+- id: a7
+  technique: tech/stir_fry
+  term: 加入洗淨的九層塔，稍稍拌炒後盛盤
+  inputs: [s_clams_open, i_basil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 九層塔, target: 葉片塌軟、顏色轉深綠並裹上湯汁, method: 目測}
+  note: 補寫依據：來源只寫「稍稍拌炒」，未寫時間，依炒的常識以大火 30 至 60 秒補寫，葉軟即起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，殼開了就不再回鍋久煮, method: null, evidence: null, note: 補寫依據：熱炒蛤蜊宜現做現吃，依一般家常做法補寫。}
+  sensory_target: {color: 蛤蜊殼乳白、湯汁帶醬色且清亮, taste: 鹹鮮為主，尾韻有九層塔與麻油的香氣, texture: 蛤蜊肉飽滿帶汁，九層塔葉柔軟不爛}
+notes: {total_min: '15', time_basis: 補寫依據：備料約 5 分鐘，加上冷鍋下麻油、煎薑、下蒜、沖洗、下蛤蜊、燜煮與拌九層塔各步驟時間，合計約 15 分鐘，落在平日可做的 20 分鐘內。}
