@@ -1,0 +1,182 @@
+schema_version: '1.0'
+recipe:
+  id: jiao_yan_you_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiao_yan_you_yu
+  name:
+    zh_hant: 椒鹽魷魚
+    zh_hans: 椒盐鱿鱼
+    en: "Salt and Pepper Squid, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 魷魚切花刀裹上炸粉，大火炸至金黃酥脆，再與蔥、蒜、辣椒快炒，鹹香唰嘴的台式家常菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常熱炒做法，炸後回鍋與辛香料快炒，常見於台灣小吃與家常餐桌, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的家庭版做法, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：三尾中型魷魚約 400 公克，以每人 100–120 公克生重估約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈椒鹽魷魚〉
+    url: "https://www.ytower.com.tw/recipe/B04-0593"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量、材料分組與四道作法全部採用此頁數字。
+  - id: S2
+    title: Cookpad 台灣〈椒鹽魷魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15710961"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：另一份台灣家用版本，炸粉比例與辣味用法不同，份量與步驟未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_squid
+  concept: ing/squid
+  label: 魷魚
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 魷魚 3尾, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥 2根, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜仁
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 蒜仁 30公克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 辣椒 1根, evidence: S1, status: sourced}
+- id: i_corn_starch
+  concept: ing/starch
+  label: 玉米粉
+  role: 輔料
+  qty: {value: 0.5, unit: cup, raw_text: 玉米粉 1/2杯, evidence: S1, status: sourced}
+- id: i_custard_powder
+  concept: ing/custard_powder
+  label: 吉士粉
+  role: 輔料
+  qty: {value: 0.5, unit: cup, raw_text: 吉士粉 1/2杯, evidence: S1, status: sourced}
+- id: i_garlic_minced
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜末 20公克, evidence: S1, status: sourced}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽（醃料用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽 1/4茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 細砂糖 1/4茶匙, evidence: S1, status: sourced}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 蛋黃
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: 蛋黃 1個, evidence: S1, status: sourced}
+- id: i_msg_marinade
+  concept: ing/msg
+  label: 味精（醃料用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 味精 1/4茶匙, evidence: S1, status: sourced}
+- id: i_salt_finish
+  concept: ing/salt
+  label: 鹽（起鍋前用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽 1/4茶匙, evidence: S1, status: sourced}
+- id: i_msg_finish
+  concept: ing/msg
+  label: 味精（起鍋前用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 味精 1/4茶匙, evidence: S1, status: sourced}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, qualitative: 適量, raw_text: 熱油鍋, evidence: S1, status: inferred, note: 補寫依據：來源只寫「熱油鍋」，沒有給油量；以能淹過魷魚的油量估約 500 毫升。}
+- id: i_oil_stir
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 鍋底留少許油, evidence: S1, status: inferred, note: 補寫依據：來源寫「鍋底留少許油」，以一湯匙估之。}
+states:
+- {id: s_squid, label: 去皮切花魷魚, role: intermediate}
+- {id: s_squid_seasoned, label: 拌好醃料的魷魚, role: intermediate}
+- {id: s_drymix, label: 混合炸粉, role: intermediate}
+- {id: s_aromatics, label: 切碎的蔥蒜辣椒, role: intermediate}
+- {id: s_fried, label: 炸至金黃的魷魚, role: intermediate}
+- {id: s_aromatics_fried, label: 爆香的蔥蒜辣椒, role: intermediate}
+- {id: s_final, label: 椒鹽魷魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 魷魚剪開、取出內臟軟骨並去皮膜，在內面交叉斜切花刀，再用廚紙略為吸乾水分
+  inputs: [i_squid]
+  outputs: [s_squid]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魷魚表面, target: 皮膜去淨、花刀切痕均勻且沒有切斷，表面摸起來乾爽, method: 目測與手觸}
+  note: 補寫依據：來源只寫處理順序未給時間，處理三尾魷魚約需 4–5 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 魷魚與蛋黃、鹽、細砂糖、味精拌勻；玉米粉與吉士粉混成炸粉；蔥、蒜仁與辣椒切碎備用
+  inputs: [s_squid, i_egg_yolk, i_salt_marinade, i_sugar, i_msg_marinade, i_corn_starch, i_custard_powder, i_scallion, i_garlic, i_chili]
+  outputs: [s_squid_seasoned, s_drymix, s_aromatics]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魷魚與炸粉, target: 魷魚表面均勻沾上醃料，炸粉顏色一致沒有粉粒, method: 目測}
+  note: 補寫依據：拌醃、混合炸粉與切配料約需 3–4 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 魷魚兩面均勻沾裹炸粉，油鍋燒熱後以大火炸至表皮金黃酥脆，撈出瀝油
+  inputs: [s_squid_seasoned, s_drymix, i_oil_fry]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 炸約1分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 魷魚表皮, target: 呈金黃酥脆、邊緣微微捲起, method: 目測}
+  note: 補寫依據：來源寫「炸約 1 分鐘」，熱油至油面微微冒煙約需 3–4 分鐘，未計入油炸時間；油溫以粉漿滴入立刻浮起判斷。
+- id: a4
+  technique: tech/aromatics
+  term: 鍋底留少許油，小火爆香蔥、蒜、辣椒
+  inputs: [s_aromatics, i_oil_stir]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 香味散出、顏色轉透明尚未變焦, method: 嗅聞與目測}
+  note: 補寫依據：來源未給爆香時間，依常識表爆香小火 30–120 秒。
+- id: a5
+  technique: tech/stir_fry
+  term: 放入炸好的魷魚，撒入鹽及味精，大火快速翻炒均勻後起鍋
+  inputs: [s_fried, s_aromatics_fried, i_salt_finish, i_msg_finish]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魷魚, target: 調味料拌勻、表面吸附辛香料，外皮仍酥, method: 目測與試吃}
+  note: 補寫依據：來源未給翻炒時間，依常識表炒中大火至大火 60–300 秒，取 60–120 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內吃完，久放外皮會回軟, method: null, evidence: null, note: 補寫依據：炸物回軟的特性，建議現炸現吃。}
+  sensory_target: {color: 金黃酥脆, taste: 鹹香帶蒜味, texture: 外皮酥、裡面彈牙}
+notes: {total_min: '20', time_basis: 補寫依據：處理魷魚 5 分鐘、拌料與混合炸粉 4 分鐘、熱油與油炸 4 分鐘、爆香拌炒 3 分鐘，加上前置準備約 4 分鐘，共約 20 分鐘，平日可做。}

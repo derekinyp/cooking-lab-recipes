@@ -1,0 +1,86 @@
+schema_version: '1.0'
+recipe:
+  id: qian_jian_zheng_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qian_jian_zheng_yu
+  name:
+    zh_hant: 乾煎鯖魚
+    zh_hans: 干煎鲭鱼
+    en: "Pan-Fried Mackerel, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 薄鹽鯖魚擦乾劃刀後，皮面朝下蓋鍋乾煎，魚皮金黃酥香、魚肉仍保有肉汁。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家庭常見的整尾乾煎魚做法，一只平底鍋就能完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 选用台灣家庭常買的薄鹽挪威鯖魚，整尾乾煎後直接盛盤上桌, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：S1 為整尾鯖魚一盤，依一般家庭一餐兩人各半尾估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈乾煎鯖魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24959291"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：冷凍薄鹽鯖魚冷藏解凍、擦乾後每隔 2 公分劃刀，皮面朝下蓋鍋煎 5 分鐘，翻面再蓋鍋煎 5 分鐘，起鍋前推至鍋邊瀝油。
+  - id: S2
+    title: Cookpad 台灣〈鯖魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14794084"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：半片去骨鯖魚先將皮面煎成金黃，再轉小火慢煎至魚肉熟透，與主來源「皮面朝下先煎、再煎熟」的方向一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/mackerel
+  label: 挪威鯖魚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 挪威鯖魚 1尾, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 油 1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_fish_scored, label: 擦乾劃刀的鯖魚, role: intermediate}
+- {id: s_skin_gold, label: 皮面煎至金黃的鯖魚, role: intermediate}
+- {id: s_final, label: 乾煎鯖魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 冷凍鯖魚提前放冷藏解凍，拆袋後用廚房紙巾把魚身擦乾，兩面每隔 2 公分劃刀。
+  inputs: [i_fish]
+  outputs: [s_fish_scored]
+  tool: tool/knife
+  completion:
+  - {observe: 魚身, target: 表面乾爽無水氣，刀口間距整齊, method: 目測}
+  note: 補寫依據：備料（解凍後擦乾與劃刀）約 5 分鐘，解凍時間不計入烹調時間；劃刀間距 2 公分與擦乾做法見 S1。
+- id: a2
+  technique: tech/pan_fry
+  term: 平底鍋以中小火加食用油，鍋熱後把魚皮朝下貼鍋，蓋鍋煎 5 分鐘。
+  inputs: [s_fish_scored, i_oil]
+  outputs: [s_skin_gold]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 蓋鍋煎5分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 魚皮, target: 呈金黃色，魚身不黏鍋, method: 目測}
+- id: a3
+  technique: tech/pan_fry
+  term: 翻面再蓋鍋煎 5 分鐘，起鍋前把魚推到鍋邊瀝去多餘油脂，盛盤。
+  inputs: [s_skin_gold]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 翻面後再蓋鍋煎5分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 魚肉, target: 筷子能輕鬆戳穿魚身最厚處，魚皮金黃酥香, method: 筷子戳測}
+  note: 補寫依據：翻面後火力沿用中小火，避免魚皮焦黑而魚肉未熟；魚肉中心達 63°C 即安全，家中可用筷子戳穿最厚處判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌, method: null, evidence: null, note: 補寫依據：乾煎魚起鍋時魚皮最酥，放涼後油脂回軟，趁熱上桌口感最好。}
+  sensory_target: {color: 魚皮金黃帶微微焦香，魚肉白皙, taste: 薄鹽鹹香、魚味鮮甜, texture: 皮酥脆、魚肉嫩而多汁}
+notes: {total_min: '15', time_basis: 補寫依據：備料約 5 分鐘，皮面煎 5 分鐘、翻面再煎 5 分鐘，合計約 15 分鐘，在 20 分鐘內可完成，屬平日可做的菜。}
