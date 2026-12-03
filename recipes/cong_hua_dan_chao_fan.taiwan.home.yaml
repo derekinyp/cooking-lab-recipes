@@ -1,0 +1,146 @@
+schema_version: '1.0'
+recipe:
+  id: cong_hua_dan_chao_fan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cong_hua_dan_chao_fan
+  name:
+    zh_hant: 蔥花蛋炒飯
+    zh_hans: 葱花蛋炒饭
+    en: "Scallion Egg Fried Rice, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 白飯和蛋液、紅蘿蔔絲、蔥白一起大火快炒，再用醬油炒出醬色醬香，最後拌入蔥綠，是台灣家庭最常做的快速炒飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以白飯、雞蛋、蔥花與醬油組成的家常炒飯，做法與台灣家庭日常一致, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 調味用醬油、胡椒粉與味精，是台灣家庭廚房常見的組合, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：白飯 2 碗配 2 顆蛋，約為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蔥花蛋炒飯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16805171"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法步驟皆以此頁為準。
+  - id: S2
+    title: 楊桃美食網〈蛋炒飯〉
+    url: "https://www.ytower.com.tw/recipe/iframe-recipe.asp?seq=C01-0525"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：炒飯以大火快速翻炒至粒粒分明。
+  - id: S3
+    title: 楊桃美食網〈珠蔥蛋炒飯〉
+    url: "https://www.ytower.com.tw/recipe/G01-0785"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：蛋液以中火炒至凝結。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice
+  concept: ing/steamed_rice
+  label: 白飯
+  role: 主料
+  qty: {value: 2, unit: cup, raw_text: 白飯 2 碗, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 雞蛋 2 顆, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 胡蘿蔔 切絲段 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以 1 小段約 5 公分為家用起量。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 2, unit: stalk, qualitative: 適量, raw_text: 蔥花 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以 2 根蔥切出的蔥花為家用起量，蔥白與蔥綠分開。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 油 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「油 適量」，以 1 大匙為起炒用量，視鍋況增減。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油 1 大瓢, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 胡椒粉 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「胡椒粉 適量」，以半小匙為起量，可依口味增減。}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鮮味精少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「鮮味精少許」，以半小匙為起量。}
+states:
+- {id: s_egg_liquid, label: 蛋液, role: intermediate}
+- {id: s_carrot, label: 紅蘿蔔絲段, role: intermediate}
+- {id: s_scallion_white, label: 蔥白, role: intermediate}
+- {id: s_scallion_green, label: 蔥綠, role: intermediate}
+- {id: s_aromatics, label: 炒蛋與紅蘿蔔絲、蔥白, role: intermediate}
+- {id: s_rice_mixed, label: 醬色炒飯, role: intermediate}
+- {id: s_final, label: 蔥花蛋炒飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 備料：雞蛋打勻、紅蘿蔔去皮切絲段、蔥洗淨切蔥花
+  inputs: [i_egg, i_carrot, i_scallion]
+  outputs: [s_egg_liquid, s_carrot, s_scallion_white, s_scallion_green]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 蛋黃與蛋白拌勻、看不出明顯塊狀, method: 目測}
+  - {observe: 蔥花, target: 蔥白與蔥綠分開放置，蔥花大小一致, method: 目測}
+  note: 補寫依據：洗切與打蛋依一般家庭備料速度約 4–5 分鐘，來源未寫時間。
+- id: a2
+  technique: tech/stir_fry
+  term: 熱油鍋炒蛋，再下紅蘿蔔絲段與蔥白拌炒均勻
+  inputs: [i_oil, s_egg_liquid, s_carrot, s_scallion_white]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 以中火煎至約七分熟, evidence: S3}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋, target: 凝結成塊、邊緣微金黃，聞得到蛋香, method: 目測與聞香}
+  - {observe: 紅蘿蔔絲與蔥白, target: 拌炒均勻、蔥白略軟, method: 目測}
+  note: 補寫依據：來源只寫「熱油鍋，加入蛋液，炒開炒香」，未寫火力與時間；依常識表炒用 60–300 秒，炒蛋至凝結約 1.5–2 分鐘，火力參考佐證以中火炒蛋。
+- id: a3
+  technique: tech/stir_fry
+  term: 下白飯與醬油、味精、胡椒粉，炒出醬色醬香
+  inputs: [s_aromatics, i_rice, i_soy_sauce, i_msg, i_pepper]
+  outputs: [s_rice_mixed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 以大火快速翻炒鍋中的米飯, evidence: S2}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 飯粒, target: 粒粒分明、每粒都沾上醬色, method: 目測}
+  - {observe: 香氣, target: 聞得到醬香與蛋香，鍋底沒有明顯出水, method: 聞香}
+  note: 補寫依據：來源寫「拌炒均勻，炒出醬色、醬香」但未寫時間；依常識表炒 60–300 秒，2 碗飯拌炒約 2–3 分鐘。
+- id: a4
+  technique: tech/stir_fry
+  term: 加入蔥綠拌炒均勻後起鍋盛盤
+  inputs: [s_rice_mixed, s_scallion_green]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥綠, target: 轉為翠綠、香氣出來就起鍋, method: 目測與聞香}
+  - {observe: 整體, target: 飯粒鬆散、不黏鍋鏟, method: 目測}
+  note: 補寫依據：來源只寫「再加入蔥綠拌炒均勻，起鍋盛起」，未寫火力與時間；蔥綠最後下、快炒 30–60 秒避免變黃，火力沿用中大火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱盛盤上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：炒飯趁熱吃口感最好，放涼後飯粒會回軟。}
+  sensory_target: {color: 醬色均勻的淡褐色，夾著金黃蛋塊與翠綠蔥花, taste: 醬香鹹鮮，蛋香與蔥香明顯, texture: 飯粒分明、鬆散不黏}
+notes: {total_min: '11', time_basis: 補寫依據：備料約 5 分鐘＋炒蛋與配料約 2 分鐘＋拌炒米飯約 3 分鐘＋拌蔥綠約 1 分鐘，共約 11 分鐘，平日可做。}
