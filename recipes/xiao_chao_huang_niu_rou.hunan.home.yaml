@@ -1,0 +1,168 @@
+schema_version: '1.0'
+recipe:
+  id: xiao_chao_huang_niu_rou.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiao_chao_huang_niu_rou
+  name: {zh_hant: 小炒黃牛肉, zh_hans: 小炒黄牛肉, en: Hunan-Style Stir-Fried Beef with Chili}
+  variant: 湘式家常版
+  summary: 牛肉片先抓醃，與蒜末、紅辣椒、泡椒大火快炒，起鍋前拌入香菜，醬香濃、肉片滑嫩。
+  cuisine:
+  - {id: cuisine/xiang, basis: 以辣椒與泡椒爆香、牛肉大火快炒，屬湘菜家常小炒手法, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 小炒黃牛肉為湖南家常菜，辣椒與泡椒並用反映當地嗜辣口味, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料牛肉 400 公克，以每人約 100 公克計，約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈小炒黃牛肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25410983"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，材料份量與作法皆依此頁。
+  - id: S2
+    title: 楊桃美食網 A01-1308
+    url: "https://www.ytower.com.tw/recipe/A01-1308"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證牛肉抓醃與快炒至變色的手法，份量與材料不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛肉炒片
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 賣場牛肉炒片 400g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.3333, unit: tsp, raw_text: 鹽1/3茶匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 胡椒粉 1/2茶匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油 1大匙, evidence: S1, status: sourced}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 蠔油 1大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 米酒 1茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖 1茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油 1大匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜末 20g, evidence: S1, status: sourced}
+- id: i_red_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 紅辣椒 1條, evidence: S1, status: sourced}
+- id: i_paojiao
+  concept: ing/pickled_chili
+  label: 泡椒
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: piece, raw_text: 泡椒 5條, evidence: S1, status: sourced}
+- id: i_coriander
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 香菜 1大把, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 油 3大匙, evidence: S1, status: sourced}
+states:
+- {id: s_marinated, label: 醃好的牛肉片, role: intermediate}
+- {id: s_aromatics_prep, label: 切好的蒜末、紅辣椒與泡椒, role: intermediate}
+- {id: s_coriander, label: 切段的香菜, role: intermediate}
+- {id: s_aromatic_base, label: 爆香底料, role: intermediate}
+- {id: s_final, label: 小炒黃牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛肉片與醃料用手抓勻，醃 10 分鐘
+  inputs: [i_beef, i_salt, i_pepper, i_soy_sauce, i_oyster_sauce, i_cooking_wine, i_sugar, i_sesame_oil]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛肉片, target: 每片都裹上醬汁、摸起來濕潤滑手，盆底沒有游離的湯汁, method: 目測與手觸}
+  note: 補寫依據：抓勻至每片沾附醬汁即可靜置，十分鐘後醬汁會被肉片吸收。
+- id: a2
+  technique: tech/cut
+  term: 蒜切末、紅辣椒切粒、泡椒切段
+  inputs: [i_garlic, i_red_chili, i_paojiao]
+  outputs: [s_aromatics_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蒜末與辣椒, target: 蒜成細末、紅辣椒成小粒、泡椒成小段, method: 目測}
+  note: 補寫依據：三樣辛香料切製約需 2–3 分鐘；大小以好爆香、入口不刺口為準。
+- id: a3
+  technique: tech/cut
+  term: 香菜切長段
+  inputs: [i_coriander]
+  outputs: [s_coriander]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 香菜, target: 梗與葉切成好挾的長段，沒有泥沙, method: 目測}
+  note: 補寫依據：洗淨瀝乾後切段約需 1–2 分鐘；梗葉一起下鍋才有口感。
+- id: a4
+  technique: tech/aromatics
+  term: 鍋熱下油，放入蒜末、紅辣椒、泡椒爆香
+  inputs: [i_oil, s_aromatics_prep]
+  outputs: [s_aromatic_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蒜末與辣椒, target: 蒜末邊緣微金黃、香氣明顯，辣椒與泡椒顏色轉深但未焦黑, method: 目測與聞香}
+  note: 補寫依據：爆香以中火 30–120 秒，蒜末一上色就要下牛肉，避免辣椒燒焦帶苦。
+- id: a5
+  technique: tech/stir_fry
+  term: 下牛肉片快炒至變色，再放香菜翻炒後關火
+  inputs: [s_marinated, s_aromatic_base, s_coriander]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 牛肉片, target: 由紅轉褐、表面看不到生肉血色，片身仍帶濕潤光澤, method: 目測}
+  - {observe: 香菜, target: 葉片略軟、顏色仍翠綠, method: 目測}
+  note: 補寫依據：快炒以大火 60–180 秒，肉片一變色就下香菜，拌兩下即關火，肉才不會老。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，室溫下放置不超過 2 小時, method: null, evidence: null, note: 補寫依據：熱炒菜起鍋後盡快上桌，室溫久放不宜食用。}
+  sensory_target: {color: 牛肉褐亮、香菜翠綠，紅辣椒與泡椒點綴其中, taste: 醬香鹹鮮，辣味與泡椒的酸香在後段浮出, texture: 牛肉滑嫩帶汁，香菜爽脆}
+notes: {total_min: '20', time_basis: 平日可做，補寫依據：備料約 7 分鐘、醃 10 分鐘、爆香 1 分鐘、快炒 2 分鐘，合計約 20 分鐘。}
