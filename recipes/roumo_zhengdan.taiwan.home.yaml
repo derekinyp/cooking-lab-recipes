@@ -1,0 +1,111 @@
+schema_version: '1.0'
+recipe:
+  id: roumo_zhengdan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/roumo_zhengdan
+  name:
+    zh_hant: 絞肉蒸蛋
+    zh_hans: 肉末蒸蛋
+    en: "Steamed Egg with Ground Pork, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 絞肉先汆燙去腥，拌進調味蛋液用電鍋蒸成滑嫩蒸蛋，起鍋撒上蔥花，蛋香裡帶著絞肉鹹香。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的電鍋蛋料理，絞肉與蛋液同蒸，屬家常配菜做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣食譜網站收錄的家常菜，調味只用鹽與白胡椒粉, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：四顆蛋配八十公克絞肉，約為兩人的家常配菜份量}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈肉末蒸蛋〉
+    url: "https://www.ytower.com.tw/recipe/C01-0489"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與作法皆依此頁，頁面標明出處為《餐廳大廚做菜為什麼好吃》
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 80, unit: g, raw_text: 豬絞肉80公克, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 雞蛋4顆, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 蔥花20公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.17, unit: tsp, raw_text: 鹽1/6小匙, evidence: S1, status: sourced, note: 原文寫1/6小匙，換算為0.17小匙}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.17, unit: tsp, raw_text: 白胡椒粉1/6小匙, evidence: S1, status: sourced, note: 原文寫1/6小匙，換算為0.17小匙}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 水300㏄, evidence: S1, status: sourced}
+states:
+- {id: s_pork_cooked, label: 燙熟的絞肉, role: intermediate}
+- {id: s_steam_prepared, label: 封好待蒸的蛋液, role: intermediate}
+- {id: s_egg_steamed, label: 蒸好的蛋, role: intermediate}
+- {id: s_final, label: 絞肉蒸蛋, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 汆燙豬絞肉
+  inputs: [i_pork]
+  outputs: [s_pork_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中燙熟, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絞肉, target: 由粉紅轉灰白、撥散後看不見生肉血色, method: 目測}
+  note: 補寫依據：原文只寫以滾水燙熟、未給時間，依常識表汆燙 20–180 秒，絞肉量少取 60–120 秒；絞肉不沖洗，下鍋前用廚房紙巾吸乾表面水分，水滾後再下鍋並用筷子撥散。
+- id: a2
+  technique: tech/combine
+  term: 調蛋液並鋪上絞肉
+  inputs: [i_egg, i_salt, i_pepper, i_water, s_pork_cooked]
+  outputs: [s_steam_prepared]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 顏色均勻，濾網上只剩打不散的蛋筋與泡沫, method: 目測}
+  note: 補寫依據：原文未給拌蛋時間，依一般家常操作取 2–3 分鐘；蛋液過濾後再倒入蒸碗，肉末均勻撒在表面，碗口用保鮮膜封好。
+- id: a3
+  technique: tech/combine
+  term: 電鍋蒸蛋
+  inputs: [s_steam_prepared]
+  outputs: [s_egg_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/low, raw: 以小火蒸, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 約15分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 蛋面, target: 輕敲鍋邊，蛋面沒有水波紋、不會晃動, method: 目測與輕敲}
+  note: 補寫依據：家中以電鍋取代蒸籠，外鍋加一杯水，鍋蓋留一小縫讓蒸氣排出；時間到先掀一角散氣再開蓋，避免水滴落表面。
+- id: a4
+  technique: tech/combine
+  term: 撒蔥花上桌
+  inputs: [s_egg_steamed, i_scallion]
+  outputs: [s_final]
+  completion:
+  - {observe: 蔥花, target: 均勻撒在蛋面中央，香氣散出, method: 目測}
+  note: 補寫依據：原文為取出撕去保鮮膜後撒上蔥花；撕膜時先掀一角讓蒸氣散出，再整片撕掉，避免蒸氣水滴落。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，蒸好後盡快吃完, method: null, evidence: null, note: 補寫依據：蒸蛋放涼後會出水，蔥花也會褪色，建議起鍋就上桌}
+  sensory_target: {color: 蛋面淡黃光滑、看不見孔洞，上頭點著翠綠蔥花, taste: 蛋香溫潤，絞肉帶淡淡鹹味與白胡椒香, texture: 滑嫩如布丁，湯匙舀起會微微晃動，絞肉散在蛋裡不乾柴}
+notes: {total_min: '20', time_basis: 補寫依據：平日可做，汆燙約兩分鐘、拌蛋液約三分鐘、蒸十五分鐘，含備料全程約二十分鐘}
