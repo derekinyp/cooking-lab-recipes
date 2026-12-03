@@ -12,8 +12,14 @@ recipe:
   variant: 家常版
   summary: 整尾魚兩面劃刀煎至焦黃，蔥薑辣椒爆香後回鍋，加醬油、糖、水煮滾轉小火燒至湯汁收乾。
   cuisine:
-    - {id: cuisine/taiwanese.home, basis: "主來源載體為台灣食譜平台楊桃美食網，頁面標註 #中式家常；菜品本身為泛中式家常菜，傳統菜系歸屬來源未點名，此為編者分類", claim: primary, evidence: M}
-    - {id: region/taiwan, basis: "主來源載體為台灣食譜平台；平台本身不單獨證明料理地域歸屬，此為編者分類", claim: primary, evidence: M}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「各地」。
+    claim: primary
+    evidence: M
+  - id: region/taiwan
+    basis: 主來源載體為台灣食譜平台；平台本身不單獨證明料理地域歸屬，此為編者分類
+    claim: primary
+    evidence: M
   flavor_template: null
   servings:
     value: 2

@@ -11,8 +11,14 @@ recipe:
   variant: 美式家常版
   summary: 洋菇、西芹與洋蔥炒香後加高湯與馬鈴薯熬軟，整鍋壓成泥煮成濃湯，喝得到蔬菜自然甜味。
   cuisine:
-  - {id: cuisine/american, basis: 以蘑菇與洋蔥炒香、加高湯熬煮後整鍋壓泥的濃湯做法，屬美式家常湯品, claim: primary, evidence: S1}
-  - {id: region/usa, basis: 材料為蘑菇、西芹、洋蔥、馬鈴薯與原味高湯，做法見於美式家常湯品脈絡, claim: primary, evidence: S1}
+  - id: cuisine/french
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「美國」改歸「法國」。
+    claim: primary
+    evidence: S1
+  - id: region/usa
+    basis: 材料為蘑菇、西芹、洋蔥、馬鈴薯與原味高湯，做法見於美式家常湯品脈絡
+    claim: primary
+    evidence: S1
   servings: {value: 2, status: inferred, note: 補寫依據：主料蘑菇、西芹、洋蔥、馬鈴薯合計180公克，高湯500cc，依蔬菜每人份100至150公克、湯每人份250至300毫升估算，約2人份。}
   status: cross_checked
   sources:

@@ -8,8 +8,14 @@ recipe:
   variant: 家常版
   summary: "高麗菜切細末加鹽抓出水後擠乾，拌進調味好的豬絞肉，用市售水餃皮包起來，下湯鍋煮到浮起飽滿，就是一鍋清甜多汁的家常水餃。"
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "台灣家庭以市售水餃皮包餡、湯鍋水煮的日常做法", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "高麗菜配豬絞肉的餡料是台灣最常見的水餃口味", claim: primary, evidence: S1}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「各地」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 高麗菜配豬絞肉的餡料是台灣最常見的水餃口味
+    claim: primary
+    evidence: S1
   servings: {value: 4, status: inferred, note: "補寫依據：主料合計約900公克（高麗菜600公克、豬絞肉300公克），以每人約225公克、約12顆估算，抓4人份，剛好一包50片水餃皮包完。"}
   status: cross_checked
   sources:

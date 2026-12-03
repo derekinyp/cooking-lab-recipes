@@ -8,8 +8,14 @@ recipe:
   variant: 台式家常版
   summary: 高麗菜用手撕開，小火先炒香花椒和蒜片，再大火快炒菜梗與葉子，起鍋前沿鍋邊淋醬油和醋，吃來清脆鮮甜。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 以台灣常見的高麗菜，用家用炒鍋大火快炒，調味用醬油與醋，歸為日常家常小炒, claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: 在台灣家庭廚房以瓦斯爐與一只炒鍋實作，份量和調味照本地習慣, claim: primary, evidence: S1}
+  - id: cuisine/xiang
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「湘」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 在台灣家庭廚房以瓦斯爐與一只炒鍋實作，份量和調味照本地習慣
+    claim: primary
+    evidence: S1
   servings: {value: 3, status: sourced, raw_text: 2～3 人份, evidence: S1, note: 來源寫 2～3 人份，本篇以 3 人份計。}
   status: cross_checked
   sources:

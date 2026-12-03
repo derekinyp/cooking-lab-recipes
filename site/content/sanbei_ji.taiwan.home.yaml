@@ -63,3 +63,6 @@ ing:
     suggest: 約 1 大匙
 states:
   s_braised: 收汁完成的三杯雞
+also:
+- name: 三杯杏鮑菇
+  text: 雞換成杏鮑菇，其餘照本頁做法。

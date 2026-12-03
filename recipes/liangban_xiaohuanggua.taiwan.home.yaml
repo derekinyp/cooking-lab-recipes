@@ -8,8 +8,14 @@ recipe:
   variant: 台式家常版
   summary: 小黃瓜拍裂切段，用鹽搓揉殺出水後擠乾，拌入蒜片和醬油、烏醋、砂糖、香油調成的醬汁，冷藏入味後清爽開胃。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "台灣家庭與小麵攤常見的涼拌小菜，醬油、烏醋、糖、蒜頭調味", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "兩份來源都是台灣網站的家常作法，S2 並說明這是台灣眷村風味的拍黃瓜", claim: primary, evidence: S2}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「各地」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 兩份來源都是台灣網站的家常作法，S2 並說明這是台灣眷村風味的拍黃瓜
+    claim: primary
+    evidence: S2
   servings: {value: 3, status: sourced, note: "兩份來源都以 3 根（條）小黃瓜、3 人份為準，份量沿用 S1。"}
   status: cross_checked
   sources:

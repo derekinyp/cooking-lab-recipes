@@ -59,3 +59,6 @@ steps:
 ing:
   i_fish:
     suggest: 約 1 尾
+also:
+- name: 紅燒吳郭魚
+  text: 魚種換成吳郭魚，其餘照本頁做法。

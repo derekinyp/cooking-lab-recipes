@@ -11,8 +11,14 @@ recipe:
   variant: 家常版
   summary: 魚頭先煎到雙面金黃，再添清水大火滾成乳白湯色，最後下嫩豆腐略燜，湯鮮而豆腐滑嫩。
   cuisine:
-  - {id: cuisine/yue, basis: 先煎魚頭、再以大火滾出乳白湯色，並用薑、蔥、香菜提味，屬粵式家常滾湯做法, claim: primary, evidence: S1}
-  - {id: region/hongkong, basis: 魚頭配豆腐同滾的家常湯品，在香港家庭與粵菜館都常見, claim: primary, evidence: S1}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「粵」改歸「各地」。
+    claim: primary
+    evidence: S1
+  - id: region/hongkong
+    basis: 魚頭配豆腐同滾的家常湯品，在香港家庭與粵菜館都常見
+    claim: primary
+    evidence: S1
   servings: {value: 6, status: inferred, note: 補寫依據：清水約 1500 毫升，以每人約 250 毫升湯量估算，約 6 人份。}
   status: cross_checked
   sources:

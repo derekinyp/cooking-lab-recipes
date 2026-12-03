@@ -8,8 +8,14 @@ recipe:
   variant: 台式家常版
   summary: 蛋液加玉米粉水過篩後，在平底鍋裡攤成小圓片，包入調過味的豬絞肉，對折壓緊成蛋餃。定型後再下鍋或下火鍋煮到肉餡熟透。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的火鍋料與家常蛋餃做法，用平底鍋小火即可完成, claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: Cookpad 台灣作者分享的家常版本，食材與調味貼近台灣市場, claim: primary, evidence: S1}
+  - id: cuisine/hu
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「滬」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: Cookpad 台灣作者分享的家常版本，食材與調味貼近台灣市場
+    claim: primary
+    evidence: S1
   servings: {value: 4, status: inferred, note: 補寫依據：來源寫約可做 30 顆蛋餃，以每人約 7 到 8 顆估算為 4 人份。}
   status: cross_checked
   sources:

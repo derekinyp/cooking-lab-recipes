@@ -51,3 +51,10 @@ ing:
     suggest: 2 茶匙
   i_slurry_water:
     suggest: 少許
+also:
+- name: 番茄蛋花湯
+  text: 玉米換成番茄，其餘照本頁做法。
+- name: 紫菜蛋花湯
+  text: 玉米換成紫菜，其餘照本頁做法。
+- name: 絲瓜蛋花湯
+  text: 玉米換成絲瓜，其餘照本頁做法。

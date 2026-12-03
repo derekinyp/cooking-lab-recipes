@@ -37,3 +37,10 @@ ing:
     suggest: 整尾 1 尾，或適量大小的魚片、魚排
 states:
   s_fish_steamed: 蒸熟的魚
+also:
+- name: 清蒸鱈魚
+  text: 魚換成鱈魚，其餘照本頁做法。
+- name: 破布子蒸魚
+  text: 清蒸加破布子，其餘照本頁做法。
+- name: 鹹冬瓜蒸魚
+  text: 清蒸加鹹冬瓜，其餘照本頁做法。

@@ -11,8 +11,14 @@ recipe:
   variant: 家常版
   summary: 以煸香的蝦皮提出湯底鮮味，冬瓜煮到透明、丸子軟嫩，湯清不濁的家常湯品。
   cuisine:
-  - {id: cuisine/min, basis: 以蝦皮煸香提鮮、搭配冬粉吸湯的家常湯路數，屬閩菜清湯做法。, claim: primary, evidence: S1}
-  - {id: region/fujian, basis: 蝦皮與綠豆粉絲煮清湯的組合，是福建一帶常見的家常湯品。, claim: primary, evidence: S1}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「閩」改歸「各地」。
+    claim: primary
+    evidence: S1
+  - id: region/fujian
+    basis: 蝦皮與綠豆粉絲煮清湯的組合，是福建一帶常見的家常湯品。
+    claim: primary
+    evidence: S1
   servings: {value: 4, status: sourced, note: 來源標示 4 人份。}
   status: cross_checked
   sources:

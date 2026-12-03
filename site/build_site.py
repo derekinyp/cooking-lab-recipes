@@ -1248,6 +1248,14 @@ def main():
     for stem, wk in weeklies: pages[f'weekly-{stem}.html'] = redirect_page('new.html', '最新食譜')
     pages['menu-2026-W48.html'] = redirect_page('new.html', '最新食譜')
     for m in models: pages[f'recipes/{m["slug"]}.html'] = recipe_page(m)
+    # 舊菜名網址：併入代表菜的變體導向代表菜；下架的菜導向首頁（對照表在 site/redirects.yaml）
+    rdp = SITE / 'redirects.yaml'
+    if rdp.exists():
+        for old, r in (yaml.safe_load(rdp.read_text(encoding='utf-8')) or {}).items():
+            key = f'recipes/{old}.html'
+            if key in pages: continue
+            if r.get('to') and f'recipes/{r["to"]}.html' not in pages: continue
+            pages[key] = redirect_page(f'{r["to"]}.html' if r.get('to') else '../index.html', r['title'])
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / 'recipes').mkdir(parents=True)
     vend = SITE / 'assets' / ASSET_VER

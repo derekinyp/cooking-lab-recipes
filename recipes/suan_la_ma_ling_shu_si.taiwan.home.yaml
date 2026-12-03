@@ -8,8 +8,14 @@ recipe:
   variant: 台式家常版
   summary: 馬鈴薯切絲後泡醋水去澱粉、再短暫汆燙過，用花椒油爆香蒜與紅甜椒，大火快炒，白醋分次下鍋，吃來酸香爽脆。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 台灣常見的眷村家常小炒，用白醋、醬油與花椒，在家用炒鍋即可完成, claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: 愛料理台灣食譜作者分享的家常版本，食材與調味貼近台灣市場, claim: primary, evidence: S1}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「各地」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 愛料理台灣食譜作者分享的家常版本，食材與調味貼近台灣市場
+    claim: primary
+    evidence: S1
   flavor_template: {ref: flavor/suanla, basis: "菜名為酸辣馬鈴薯絲，味型範本 flavor/suanla 的例菜含酸辣土豆絲；調味以白醋、醬油與花椒為主", evidence: S1}
   servings: {value: 4, status: sourced, raw_text: 4 人份, evidence: S1}
   status: cross_checked

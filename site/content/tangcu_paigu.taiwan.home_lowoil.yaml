@@ -67,3 +67,8 @@ ing:
     suggest: 約 2 大匙
   i_oil_stir:
     suggest: 約 1 大匙
+also:
+- name: 糖醋里肌
+  text: 排骨換成里肌，其餘照本頁做法。
+- name: 糖醋雞丁
+  text: 排骨換成雞丁，同糖醋汁，其餘照本頁做法。

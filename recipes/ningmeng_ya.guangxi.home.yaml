@@ -11,8 +11,8 @@ recipe:
   variant: 桂式家常版
   summary: 以鹹檸檬、泡椒與黃皮醬炒成的桂式家常鴨，酸香鹹鮮、微辣帶勁，起鍋前才拌入檸檬保住清香。
   cuisine:
-  - id: cuisine/yue
-    basis: 鹹檸檬、泡椒、豆腐乳與黃皮醬同炒，屬兩廣粵式家常炒鴨一路
+  - id: cuisine/gui
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「粵」改歸「桂」。
     claim: primary
     evidence: S1
   - id: region/guangxi

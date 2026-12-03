@@ -30,6 +30,7 @@ tradition:
     - {id: cuisine/e, zh: 鄂菜, alt: [湖北菜], en: Hubei cuisine, source: SELF}
     - {id: cuisine/qian, zh: 黔菜, alt: [貴州菜], en: Guizhou cuisine, source: SELF}
     - {id: cuisine/gui, zh: 桂菜, alt: [廣西菜], en: Guangxi cuisine, source: SELF}
+    - {id: cuisine/zhongguo_gedi, zh: 各地家常, alt: [全國家常], en: Chinese home cooking across regions, source: SELF, note: "不專屬單一地區的中式家常菜（振達 2026-12-03 核准的歸類）"}
     - {id: cuisine/xinjiang, zh: 新疆菜, alt: [新疆家常], en: Xinjiang cuisine, source: SELF}
     - {id: cuisine/italian, zh: 義大利菜, alt: [], en: Italian cuisine, group: 西菜, source: SELF}
     - {id: cuisine/french, zh: 法國菜, alt: [法式], en: French cuisine, group: 西菜, source: SELF}

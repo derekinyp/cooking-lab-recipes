@@ -51,3 +51,6 @@ ing:
     suggest: 5 小匙
 states:
   s_cooked: 煮至熟爛的麻油雞
+also:
+- name: 薑母鴨
+  text: 雞換成鴨，加老薑，其餘照本頁做法。

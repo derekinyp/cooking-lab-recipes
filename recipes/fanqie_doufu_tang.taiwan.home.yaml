@@ -8,8 +8,14 @@ recipe:
   variant: 台式家常版（蛋花）
   summary: 蔥白爆香，番茄炒到軟，加水煮滾後放嫩豆腐煮 5 分鐘，調味後淋入蛋液，撒蔥花，酸甜清爽的家常湯。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: "台灣家庭常見的番茄豆腐蛋花湯，一只湯鍋 10 分鐘煮好", claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: "兩份來源都是台灣食譜網站的家常作法", claim: primary, evidence: S2}
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「各地」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 兩份來源都是台灣食譜網站的家常作法
+    claim: primary
+    evidence: S2
   servings: {value: 4, status: sourced, note: "兩份來源都標示 4 人份，份量沿用 S1。"}
   status: cross_checked
   sources:

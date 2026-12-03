@@ -65,3 +65,6 @@ ing:
     suggest: 1 茶匙
   i_wine:
     suggest: 50 毫升
+also:
+- name: 藥燉排骨
+  text: 四神藥材換成當歸、川芎等中藥燉排骨，其餘照本頁做法。

@@ -1,0 +1,361 @@
+# 舊網址導向（變體併入代表菜；下架的菜回首頁）。build_site.py 讀這份產生導向頁。
+bai_zhou:
+  title: 鮮蝦皮蛋瘦肉粥
+  to: xia_pidan_shourou_zhou
+bo_cai_chao_dan:
+  title: 番茄炒蛋
+  to: fanqie_chaodan
+cai_jiao_niu_rou:
+  title: 蔥爆牛肉
+  to: congbao_niurou
+caipu_jitang:
+  title: 香菇雞湯
+  to: xianggu_jitang
+cha_wan_zheng:
+  title: 蛤蜊蒸蛋
+  to: gela_zhengdan
+chao_hua_ye_cai:
+  title: 蒜炒空心菜
+  to: chao_kongxincai
+chao_jiao_bai_sun:
+  title: 蒜炒空心菜
+  to: chao_kongxincai
+chao_mian:
+  title: 炒米粉
+  to: chao_mifen
+cong_hua_dan_chao_fan:
+  title: 蛋炒飯
+  to: danchao_fan
+cong_shao_dou_fu:
+  title: 家常豆腐
+  to: jiachang_doufu
+congyou_ji:
+  title: 白斬雞
+  to: bai_zhan_ji
+da_lu_mian:
+  title: 香菇肉羹
+  to: xianggu_rougeng
+dang_gui_ya:
+  title: 羊肉爐
+  to: yang_rou_lu
+dong_gua_ge_li_tang:
+  title: 薑絲蛤蜊湯
+  to: jiangsi_geli_tang
+donggua_paigu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+dou_fu_jian_dan:
+  title: 菜脯蛋
+  to: caipu_dan
+douchi_zheng_paigu:
+  title: 豉汁排骨
+  to: chi_zhi_pai_gu
+dougan_chao_jiucai:
+  title: 客家小炒
+  to: kejia_xiaochao
+dougan_rousi:
+  title: 客家小炒
+  to: kejia_xiaochao
+ezai_tang:
+  title: 薑絲蛤蜊湯
+  to: jiangsi_geli_tang
+fan_qie_dan_hua_tang:
+  title: 玉米蛋花湯
+  to: yumi_dandan
+fan_qie_dun_niu_rou:
+  title: 紅燒牛肉麵
+  to: hongshao_niurou_mian
+fanqie_niurou_tang:
+  title: 紅燒牛肉麵
+  to: hongshao_niurou_mian
+ge_li_ji_tang:
+  title: 香菇雞湯
+  to: xianggu_jitang
+gong_wan_tang:
+  title: 冬瓜丸子湯
+  to: dong_gua_wan_zi_tang
+guo_tie:
+  title: 高麗菜豬肉水餃
+  to: shui_jiao
+hai_dai_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+han_shi_pao_cai_jian_bing:
+  title: 韓式海鮮煎餅
+  to: han_shi_hai_xian_jian_bing
+han_shi_zha_ji:
+  title: 台式炸排骨
+  to: taishi_zha_paigu
+hao_you_niu_rou:
+  title: 蔥爆牛肉
+  to: congbao_niurou
+hong_dou_tang:
+  title: 振達廚房
+  to: null
+hong_shao_ji_tui:
+  title: 台式滷雞腿
+  to: lu_jitui
+hong_shao_niu_nan:
+  title: 紅燒牛肉麵
+  to: hongshao_niurou_mian
+hong_shao_pai_gu:
+  title: 筍乾焢肉
+  to: sungan_kongrou
+hong_shao_wu_guo_yu:
+  title: 紅燒魚
+  to: hongshao_yu
+hongshao_doufu:
+  title: 家常豆腐
+  to: jiachang_doufu
+jian_gui_yu:
+  title: 乾煎白帶魚
+  to: gan_jian_bai_dai_yu
+jiang_bao_ji_ding:
+  title: 京醬肉絲
+  to: jing_jiang_rou_si
+jiang_mu_ya:
+  title: 麻油雞
+  to: mayou_ji
+jiangsi_chao_dahuanggua:
+  title: 蒜炒空心菜
+  to: chao_kongxincai
+jiao_yan_you_yu:
+  title: 椒鹽豆腐
+  to: jiao_yan_dou_fu
+jin_zhen_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+jiu_ceng_ta_chao_ge_li:
+  title: 絲瓜蛤蜊
+  to: si_gua_ge_li
+jiu_ceng_ta_jian_dan:
+  title: 菜脯蛋
+  to: caipu_dan
+jiucai_chaodan:
+  title: 番茄炒蛋
+  to: fanqie_chaodan
+ka_li_niu_rou:
+  title: 台式咖哩雞
+  to: tai_shi_ka_li_ji
+kele_jichi:
+  title: 台式滷雞腿
+  to: lu_jitui
+ku_gua_chao_dan:
+  title: 番茄炒蛋
+  to: fanqie_chaodan
+ku_gua_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+ku_gua_xiang_rou:
+  title: 瓜仔肉
+  to: guazai_rou
+liang_ban_qie_zi:
+  title: 涼拌小黃瓜
+  to: liangban_xiaohuanggua
+lu_dan:
+  title: 茶葉蛋
+  to: chaye_dan
+lu_dougan:
+  title: 茶葉蛋
+  to: chaye_dan
+lu_hai_dai:
+  title: 茶葉蛋
+  to: chaye_dan
+lu_hua_sheng:
+  title: 茶葉蛋
+  to: chaye_dan
+lu_ji_chi:
+  title: 台式滷雞腿
+  to: lu_jitui
+lu_niu_jian:
+  title: 紅燒牛肉麵
+  to: hongshao_niurou_mian
+lu_pai_gu:
+  title: 筍乾焢肉
+  to: sungan_kongrou
+lu_wu_hua_rou:
+  title: 滷肉飯
+  to: lurou_fan
+lu_zhu_jiao:
+  title: 筍乾焢肉
+  to: sungan_kongrou
+luo_bo_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+luobogao_tang:
+  title: 蘿蔔糕
+  to: luo_bo_gao
+lv_dou_tang:
+  title: 振達廚房
+  to: null
+mei_shi_song_bing:
+  title: 振達廚房
+  to: null
+mizhi_jichi:
+  title: 台式滷雞腿
+  to: lu_jitui
+muer_chao_rousi:
+  title: 木須肉
+  to: mu_xu_rou
+nai_you_pei_gen_yi_da_li_mian:
+  title: 白醬義大利麵
+  to: pasta_bianca
+nan_gua_zhou:
+  title: 鮮蝦皮蛋瘦肉粥
+  to: xia_pidan_shourou_zhou
+pao_cai_chao_fan:
+  title: 蛋炒飯
+  to: danchao_fan
+pobuzi_zhengyu:
+  title: 清蒸魚（電鍋版）
+  to: qingzheng_yu
+qian_jian_zheng_yu:
+  title: 乾煎白帶魚
+  to: gan_jian_bai_dai_yu
+qiao_mai_liang_mian:
+  title: 麻醬麵
+  to: ma_jiang_mian
+qincai_chao_huazhi:
+  title: 芹菜炒中卷
+  to: qincai_chao_zhongjuan
+qing_mu_gua_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+qing_zheng_xue_yu:
+  title: 清蒸魚（電鍋版）
+  to: qingzheng_yu
+ri_shi_chao_wu_long_mian:
+  title: 炒米粉
+  to: chao_mifen
+rou_si_chao_fan:
+  title: 蛋炒飯
+  to: danchao_fan
+rou_zao_fan:
+  title: 滷肉飯
+  to: lurou_fan
+roumo_zhengdan:
+  title: 蛤蜊蒸蛋
+  to: gela_zhengdan
+sanbei_xingbaogu:
+  title: 三杯雞
+  to: sanbei_ji
+shan_yao_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+shimuyu_du_tang:
+  title: 薑絲蛤蜊湯
+  to: jiangsi_geli_tang
+si_gua_chao_dan:
+  title: 番茄炒蛋
+  to: fanqie_chaodan
+si_gua_dan_hua_tang:
+  title: 玉米蛋花湯
+  to: yumi_dandan
+sigua_mianxian:
+  title: 蚵仔麵線
+  to: hezai_mianxian
+sijidou_chao_rousi:
+  title: 客家小炒
+  to: kejia_xiaochao
+suan_chao_long_xu_cai:
+  title: 蒜炒空心菜
+  to: chao_kongxincai
+suan_chao_qing_hua_cai:
+  title: 蒜炒空心菜
+  to: chao_kongxincai
+suanchao_gaolicai:
+  title: 蒜炒空心菜
+  to: chao_kongxincai
+suanrong_zhengxia:
+  title: 米酒蒸蝦
+  to: mi_jiu_zheng_xia
+tang_cu_ji_ding:
+  title: 糖醋排骨
+  to: tangcu_paigu
+tang_cu_yu:
+  title: 五柳枝魚
+  to: wu_liu_zhi_yu
+tangcu_liji:
+  title: 糖醋排骨
+  to: tangcu_paigu
+tong_zai_mi_gao:
+  title: 油飯
+  to: you_fan
+xia_ren_chao_fan:
+  title: 蛋炒飯
+  to: danchao_fan
+xia_ren_zheng_dan:
+  title: 蛤蜊蒸蛋
+  to: gela_zhengdan
+xian_dan_zheng_rou_bing:
+  title: 瓜仔肉
+  to: guazai_rou
+xian_xia_zhou:
+  title: 鮮蝦皮蛋瘦肉粥
+  to: xia_pidan_shourou_zhou
+xiandan_chao_sigua:
+  title: 鹹蛋苦瓜
+  to: xiandan_kugua
+xiandonggua_zhengyu:
+  title: 清蒸魚（電鍋版）
+  to: qingzheng_yu
+xiang_gu_shao_ji:
+  title: 台式滷雞腿
+  to: lu_jitui
+xianggu_lurou_fan:
+  title: 滷肉飯
+  to: lurou_fan
+xianxia_fensi_bao:
+  title: 蒜末冬粉蒸扇貝
+  to: suan_mo_dong_fen_shan_bei
+yan_su_ji:
+  title: 台式炸排骨
+  to: taishi_zha_paigu
+yang_chun_mian:
+  title: 蔥油拌麵
+  to: cong_you_ban_mian
+yang_cong_chao_niu_rou:
+  title: 蔥爆牛肉
+  to: congbao_niurou
+yang_cong_zhu_pai:
+  title: 台式炸排骨
+  to: taishi_zha_paigu
+yangcong_chaodan:
+  title: 番茄炒蛋
+  to: fanqie_chaodan
+yao_dun_pai_gu:
+  title: 四神湯
+  to: sishen_tang
+yao_guo_ji_ding:
+  title: 小黃瓜炒雞丁
+  to: xiaohuanggua_chao_jiding
+yi_bao:
+  title: 滷肉飯
+  to: lurou_fan
+yingua_zheng_rou_bing:
+  title: 瓜仔肉
+  to: guazai_rou
+yu_mi_nong_tang:
+  title: 洋菇濃湯
+  to: mo_gu_nong_tang
+yu_mi_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+yu_tou_mi_fen_tang:
+  title: 鯧魚米粉
+  to: chang_yu_mi_fen
+yu_wan_tang:
+  title: 冬瓜丸子湯
+  to: dong_gua_wan_zi_tang
+yu_xiang_qie_zi:
+  title: 魚香肉絲
+  to: yuxiang_rousi
+yu_zi_shao:
+  title: 菜脯蛋
+  to: caipu_dan
+zhu_sun_pai_gu_tang:
+  title: 蘿蔔排骨湯
+  to: luobo_paigu_tang
+zi_cai_dan_hua_tang:
+  title: 玉米蛋花湯
+  to: yumi_dandan

@@ -11,8 +11,8 @@ recipe:
   variant: 家常版
   summary: 冷飯撥鬆後與蛋、蔥白和醬油在炒鍋裡快炒，米粒乾爽分明，蛋塊金黃柔軟。
   cuisine:
-  - id: cuisine/taiwanese.home
-    basis: 楊桃美食網收錄的台式家常炒飯，蛋液先拌進白飯再下鍋炒，用鹽和白胡椒調味。
+  - id: cuisine/zhongguo_gedi
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「各地」。
     claim: primary
     evidence: M
   - id: region/taiwan

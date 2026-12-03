@@ -12,9 +12,14 @@ recipe:
   variant: 客家家常版（推論）
   summary: 五花肉煮過、扎孔後皮朝下煎至表面起泡，與炒至水分收乾的梅乾菜排入碗中，淋略煮勻的肉片湯汁，電鍋蒸2小時後倒扣盛盤。
   cuisine:
-    - {id: cuisine/taiwanese.home, basis: "主來源為楊桃美食網家常做法，頁面標註 #中式家常（編者分類）", claim: primary, evidence: M}
-    - {id: region/taiwan, basis: "主來源為台灣食譜平台；平台本身不單獨證明料理地域歸屬，此為編者分類", claim: primary, evidence: M}
-    - {id: cuisine/yue.hakka, basis: "梅菜扣肉傳統上歸東江客家菜（推論；本批來源內文未逐字標註客家）", claim: origin_claim}
+  - id: cuisine/taiwanese.hakka
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「客家」。
+    claim: primary
+    evidence: M
+  - id: region/taiwan
+    basis: 主來源為台灣食譜平台；平台本身不單獨證明料理地域歸屬，此為編者分類
+    claim: primary
+    evidence: M
   flavor_template: null
   servings:
     value: 6

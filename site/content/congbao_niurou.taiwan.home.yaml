@@ -48,3 +48,10 @@ ing:
     suggest: 約 1 碗
   i_oil:
     suggest: 約 1 小匙
+also:
+- name: 彩椒牛肉
+  text: 蔥換成彩椒，其餘照本頁做法。
+- name: 洋蔥炒牛肉
+  text: 蔥換成洋蔥，其餘照本頁做法。
+- name: 蠔油牛肉
+  text: 調味改蠔油為主（廣式），其餘照本頁做法。

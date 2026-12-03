@@ -8,9 +8,14 @@ recipe:
   variant: 台式家常版
   summary: 豬里肌切細絲上漿後大火快炒，再裹上甜麵醬、紹興酒與糖煮成的濃醬，鹹甜醬香，配蔥白、小黃瓜與豆腐皮一起上桌。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 以台灣家庭買得到的豬里肌、甜麵醬與豆腐皮，用家用炒鍋快炒完成, claim: primary, evidence: S1}
-  - {id: cuisine/jing, basis: 北京菜以甜麵醬快炒肉絲的經典做法, claim: secondary, evidence: S1}
-  - {id: region/taiwan, basis: 在台灣家庭廚房以本地材料實作, claim: primary, evidence: S1}
+  - id: cuisine/jing
+    basis: 菜系歸類調整（振達 2026-12-03 核准）：由「台灣」改歸「京」。
+    claim: primary
+    evidence: S1
+  - id: region/taiwan
+    basis: 在台灣家庭廚房以本地材料實作
+    claim: primary
+    evidence: S1
   servings: {value: 4, status: sourced, raw_text: 食材（4 人份）, evidence: S1}
   status: cross_checked
   sources:

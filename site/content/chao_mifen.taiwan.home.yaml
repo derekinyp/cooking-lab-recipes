@@ -92,3 +92,8 @@ ing:
     suggest: 約 3 大匙
   i_celery:
     suggest: 約 2 支
+also:
+- name: 台式炒麵
+  text: 米粉換成油麵，其餘照本頁做法。
+- name: 日式炒烏龍麵
+  text: 米粉換成烏龍麵，調味改日式醬油，其餘照本頁做法。
