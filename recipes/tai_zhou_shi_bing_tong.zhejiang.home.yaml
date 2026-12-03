@@ -1,0 +1,226 @@
+schema_version: '1.0'
+recipe:
+  id: tai_zhou_shi_bing_tong.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tai_zhou_shi_bing_tong
+  name: {zh_hant: 台州食餅筒, zh_hans: 台州食饼筒, en: Taizhou Rolled Pancake Wrap}
+  variant: 浙式家常版
+  summary: 薄餅皮先鋪炒米線，再疊上炒蔬菜、豆干、豆芽、紅燒肉與蛋皮絲，捲成筒狀後淋上肉汁。
+  cuisine:
+  - {id: cuisine/zhe, basis: 台州位於浙江沿海，食餅筒是當地以薄餅捲炒餡的家常麵食，屬浙江菜系。, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 來源食譜寫明是台州端午與年節的家常吃法，台州屬浙江省。, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：五花肉 1 斤約 600 公克，按每人 100 至 120 公克生重估算約 5 人；食餅皮 10 張、每人 2 至 3 捲，取 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "9900 美食頻道〈超經典的#舌尖上的端午#臺州食餅筒在家也能做〉"
+    url: "https://www.9900.com.tw/talk/SMobile.aspx?jid=90d1fd485254004ff947&stype=Y091"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，原載豆果美食；份量與包法步驟皆取自本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice_noodle
+  concept: ing/rice_noodle
+  label: 米線
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 米線 500g, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 五花肉 1斤, evidence: S1, status: sourced}
+- id: i_wrapper
+  concept: ing/pancake_wrapper
+  label: 食餅皮
+  role: 主料
+  qty: {value: 10, unit: slice, raw_text: 食餅皮 10張, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 卷心菜 半棵, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 胡蘿卜 1條, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1只, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 雞蛋 3只, evidence: S1, status: sourced}
+- id: i_tofu
+  concept: ing/dougan
+  label: 豆干
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 豆腐干 4塊, evidence: S1, status: sourced}
+- id: i_sprout
+  concept: ing/bean_sprouts
+  label: 綠豆芽
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 綠豆芽 半斤, evidence: S1, status: sourced}
+- id: i_flat_bean
+  concept: ing/flat_bean
+  label: 扁豆
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 扁豆 半斤, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 蘑菇 6個, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 1, unit: handful, raw_text: 小蔥或韭菜 1小把, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 料酒 適量, evidence: S1, status: sourced, qualitative: 適量}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 生抽 適量, evidence: S1, status: sourced, qualitative: 適量}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 適量, evidence: S1, status: sourced, qualitative: 適量}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, status: inferred, note: 補寫依據：來源未列用油，炒餡與煎蛋皮依一般家庭炒菜用量估 4 大匙。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 300, unit: ml, status: inferred, note: 補寫依據：來源只寫紅燒肉留湯汁，未列燉煮用水，依一般紅燒加水量補 300 毫升。}
+states:
+- {id: s_prep, label: 切好的餡料, role: intermediate}
+- {id: s_noodle_boiled, label: 燙好的米線, role: intermediate}
+- {id: s_noodle, label: 炒米線, role: intermediate}
+- {id: s_egg, label: 蛋皮絲, role: intermediate}
+- {id: s_pork, label: 紅燒五花肉, role: intermediate}
+- {id: s_veg, label: 炒蔬菜, role: intermediate}
+- {id: s_tofu, label: 炒豆干, role: intermediate}
+- {id: s_sprout, label: 炒豆芽, role: intermediate}
+- {id: s_final, label: 台州食餅筒, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 高麗菜、紅蘿蔔、洋蔥、豆干、扁豆與洋菇切絲，五花肉切薄片，青蔥切段。
+  inputs: [i_cabbage, i_carrot, i_onion, i_tofu, i_flat_bean, i_mushroom, i_scallion, i_pork]
+  outputs: [s_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 切好的餡料, target: 粗細、長短大致一致, method: 目測}
+  note: 補寫依據：來源只寫食材都切成絲，未寫刀工尺寸；五花肉表面先用廚房紙巾擦乾再切，不沖洗。
+- id: a2
+  technique: tech/blanch
+  term: 湯鍋裝水燒到大滾，下米線煮到中心沒有白芯，撈起瀝乾。
+  inputs: [i_rice_noodle]
+  outputs: [s_noodle_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 米線, target: 筷子能夾斷、中心沒有白芯, method: 目測}
+  note: 補寫依據：來源未寫煮麵的火力與時間，汆燙用大火，乾米線約 2 至 3 分鐘。
+- id: a3
+  technique: tech/stir_fry
+  term: 炒鍋放油，下瀝乾的米線與醬油，中大火快速拌炒到麵條散開、鍋底沒有湯水。
+  inputs: [s_noodle_boiled, i_oil, i_soy]
+  outputs: [s_noodle]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 炒米線, target: 麵條鬆散不結塊、鍋底乾爽, method: 目測}
+  note: 補寫依據：來源只說炒麵，火力與時間依炒餡常識補寫。
+- id: a4
+  technique: tech/pan_fry
+  term: 雞蛋打散，平底鍋抹一層薄油，分次倒入蛋液攤成薄蛋皮，兩面煎定型後取出切成絲。
+  inputs: [i_egg, i_oil]
+  outputs: [s_egg]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋皮, target: 邊緣定型、表面不再流動, method: 目測}
+  note: 補寫依據：來源只寫雞蛋打散攤成薄蛋皮再切絲，火力與時間依煎蛋皮常識補寫。
+- id: a5
+  technique: tech/braise_red
+  term: 五花肉片用米酒、醬油與鹽拌勻，放進湯鍋加水淹過肉，小火燉到肉軟，湯汁留著淋餅。
+  inputs: [s_prep, i_cooking_wine, i_soy, i_salt, i_water]
+  outputs: [s_pork]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 2400, max_s: 3000, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 紅燒五花肉, target: 筷子戳得穿肉片，湯汁剩約一碗且顏色轉深, method: 目測}
+  note: 補寫依據：來源只寫紅燒肉特意多留湯汁，未寫火力與時間，依燉滷常識小火約 40 至 50 分鐘；湯汁留作淋醬。
+- id: a6
+  technique: tech/stir_fry
+  term: 炒鍋放油，先下洋蔥絲炒香，再下高麗菜絲、紅蘿蔔絲、扁豆絲與洋菇片，中大火拌炒到菜軟、湯汁收乾，最後下青蔥段與鹽拌勻。
+  inputs: [s_prep, i_oil, i_salt]
+  outputs: [s_veg]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 炒蔬菜, target: 高麗菜與扁豆變軟、鍋底沒有明顯湯汁, method: 目測}
+  note: 補寫依據：來源只說炒的時候盡量收汁，火力與時間依炒菜常識補寫。
+- id: a7
+  technique: tech/stir_fry
+  term: 炒鍋補一點油，下豆干絲與醬油，中火炒到豆干上色、邊緣微焦。
+  inputs: [s_prep, i_oil, i_soy]
+  outputs: [s_tofu]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 150, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 炒豆干, target: 豆干表面金黃、邊緣微焦, method: 目測}
+  note: 補寫依據：來源未寫豆干的炒法，火力與時間依炒豆干常識補寫。
+- id: a8
+  technique: tech/stir_fry
+  term: 炒鍋大火快炒綠豆芽，撒一點鹽，炒到豆芽出水後收乾即起鍋。
+  inputs: [i_sprout, i_oil, i_salt]
+  outputs: [s_sprout]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 炒豆芽, target: 豆芽出水後收乾、仍帶脆度, method: 目測}
+  note: 補寫依據：來源未寫豆芽的炒法，火力與時間依快炒豆芽常識補寫。
+- id: a9
+  technique: tech/combine
+  term: 攤開一張食餅皮，中間靠下鋪一層炒米線，依序放蔬菜、豆干、豆芽與紅燒肉，較乾的菜放外圍，最上面放蛋皮絲；下緣往上包住餡料，左右兩端往內折，再往上捲成筒狀，淋上紅燒肉湯汁。
+  inputs: [i_wrapper, s_noodle, s_veg, s_tofu, s_sprout, s_pork, s_egg]
+  outputs: [s_final]
+  completion:
+  - {observe: 捲好的食餅筒, target: 筒身緊實、兩端收口、拿起不會掉餡, method: 目測}
+  note: 補寫依據：來源只寫炒麵盡量攤平攤薄、較乾的菜放外圍，未寫每張餅皮放多少餡，以捲得起來、不撐破餅皮為準。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 包好後現淋肉汁，十分鐘內趁熱上桌, method: null, evidence: null, note: 補寫依據：來源寫包好後淋肉汁現吃，未寫時限，依現做現吃補寫十分鐘內。}
+  sensory_target: {color: 餅皮白透，餡料露出綠、橘、黃與醬色, taste: 米線鹹香、蔬菜清甜、紅燒肉醬香濃, texture: 餅皮薄而帶韌，內餡乾爽帶脆，咬下不破皮}
+notes: {total_min: '90', time_basis: 補寫依據：備料 20 分鐘＋汆燙 3 分鐘＋炒米線 4 分鐘＋煎蛋皮 4 分鐘＋紅燒 45 分鐘＋炒蔬菜 5 分鐘＋炒豆干 2 分鐘＋炒豆芽 1 分鐘＋包捲 6 分鐘＝90 分鐘；超過 20 分鐘，屬週末菜。}
