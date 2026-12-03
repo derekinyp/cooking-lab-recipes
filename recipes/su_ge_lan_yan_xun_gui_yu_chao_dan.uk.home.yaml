@@ -46,7 +46,7 @@ ingredients:
   role: 主料
   qty: {value: 6, unit: piece, raw_text: 6 large free-range eggs, evidence: S1, status: sourced}
 - id: i_bread
-  concept: ing/toast
+  concept: ing/bread
   label: 酸種麵包或白麵包
   role: 主料
   qty:

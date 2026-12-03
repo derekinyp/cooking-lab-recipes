@@ -1,0 +1,258 @@
+schema_version: '1.0'
+recipe:
+  id: cao_cao_ji.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cao_cao_ji
+  name:
+    zh_hant: 曹操雞
+    zh_hans: 曹操鸡
+    en: "Cao Cao Chicken (Braised Spiced Whole Chicken), Home Style"
+  variant: 家常版
+  summary: 全雞抹鹽醃入味、汆燙後刷麥芽糖煎香，再與當歸、草果等香料以高湯燜燒，皮亮肉爛的藥膳滷雞。
+  cuisine:
+  - {id: cuisine/hui, basis: 曹操雞是安徽合肥名菜，屬徽菜；來源 S1 只提供做法, claim: primary, evidence: null}
+  - {id: region/anhui, basis: 曹操雞出自安徽合肥；來源 S1 未寫產地, claim: primary, evidence: null}
+  servings: {value: 4, status: inferred, note: 補寫依據：一隻全雞去骨後約可供 4 人，每人約 100–120 公克肉，符合肉類主菜每人份量。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈補血養陰的曹操雞〉
+    url: "https://www.dachu.co/recipe/369499"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量與四道作法依此頁。補寫依據：原頁以炒鍋全程操作，家用改為炒鍋半煎炸、湯鍋燜燒。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 全雞
+  role: 主料
+  qty:
+    value: 1
+    unit: whole_bird
+    raw_text: "整雞: 一隻"
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 10
+    unit: g
+    qualitative: 適量
+    raw_text: "鹽: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「適量」，以一隻全雞裡外抹勻約 10 公克（約 2 小匙）估算。
+- id: i_maltose
+  concept: ing/maltose
+  label: 麥芽糖
+  role: 調料
+  qty:
+    value: 10
+    unit: g
+    raw_text: "麥芽糖: 10g"
+    evidence: S1
+    status: sourced
+- id: i_shaoxing
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 液體
+  qty:
+    value: 25
+    unit: g
+    raw_text: "黃酒: 25g"
+    evidence: S1
+    status: sourced
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty:
+    value: 30
+    unit: g
+    raw_text: "油: 30g"
+    evidence: S1
+    status: sourced
+- id: i_shanzhai
+  concept: ing/sand_ginger
+  label: 山奈
+  role: 香料
+  qty:
+    value: 5
+    unit: g
+    raw_text: "山奈: 5g"
+    evidence: S1
+    status: sourced
+- id: i_caoguo
+  concept: ing/caoguo
+  label: 草果
+  role: 香料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "草果: 一顆"
+    evidence: S1
+    status: sourced
+- id: i_fennel
+  concept: ing/fennel
+  label: 茴香
+  role: 香料
+  qty:
+    value: 5
+    unit: g
+    raw_text: "茴香: 5g"
+    evidence: S1
+    status: sourced
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty:
+    value: 5
+    unit: g
+    raw_text: "八角: 5g"
+    evidence: S1
+    status: sourced
+- id: i_danggui
+  concept: ing/angelica_root
+  label: 當歸
+  role: 香料
+  qty:
+    value: 6
+    unit: g
+    raw_text: "當歸: 6g"
+    evidence: S1
+    status: sourced
+- id: i_doukou
+  concept: ing/white_cardamom
+  label: 豆蔻
+  role: 香料
+  qty:
+    value: 5
+    unit: g
+    raw_text: "豆蔻: 5g"
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 15
+    unit: g
+    qualitative: 適量
+    raw_text: "姜: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「適量」，以約 5 片、15 公克估算。
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty:
+    value: 15
+    unit: g
+    qualitative: 適量
+    raw_text: "冰糖: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「適量」，以約 1 大匙、15 公克估算，用來平衡鹹味與香料苦味。
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty:
+    value: 1000
+    unit: ml
+    qualitative: 適量
+    raw_text: "高湯: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「高湯沒過雞肉」，以能淹過一隻全雞約 1000 毫升估算，實際視鍋子大小增減。
+states:
+- {id: s_seasoned, label: 鹽醃全雞, role: intermediate}
+- {id: s_blanched, label: 汆燙全雞, role: intermediate}
+- {id: s_glazed, label: 麥芽糖全雞, role: intermediate}
+- {id: s_fried, label: 炸香全雞, role: intermediate}
+- {id: s_spice_oil, label: 香料底油, role: intermediate}
+- {id: s_final, label: 曹操雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 全雞裡外抹鹽，放盆中醃 30 分鐘
+  inputs: [i_chicken, i_salt]
+  outputs: [s_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 雞加鹽醃漬30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞身表面, target: 均勻沾上鹽粒、摸起來微微濕潤, method: 目測與觸摸}
+  note: 補寫依據：全雞先擦乾再抹鹽，鹽要抹到雞腔內；醃漬時間依來源為 30 分鐘。
+- id: a2
+  technique: tech/blanch
+  term: 整隻放入滾水汆燙，撈起瀝乾
+  inputs: [s_seasoned]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入開水汆燙, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞皮與水面, target: 雞皮變色收緊、水面浮起雜沫, method: 目測}
+  note: 補寫依據：來源只寫「放入開水焯」未給時間，依汆燙大火 20–180 秒的常識，全雞取 2–3 分鐘；水滾後再下鍋。
+- id: a3
+  technique: tech/combine
+  term: 雞身刷一層麥芽糖，晾到不黏手
+  inputs: [s_blanched, i_maltose]
+  outputs: [s_glazed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1800, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞皮表面, target: 一層薄亮糖膜、摸起來不黏手, method: 觸摸與目測}
+  note: 補寫依據：來源只寫「晾乾」未給時間，依一般家庭做法晾 15–30 分鐘；麥芽糖可先隔溫水軟化比較好刷。
+- id: a4
+  technique: tech/pan_fry
+  term: 炒鍋熱油，半煎半炸整隻雞到金黃
+  inputs: [s_glazed, i_oil]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 燒至七八成熟, evidence: S1}
+    duration: {min_s: 360, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞皮, target: 皮縮皮皺、整隻呈金黃色, method: 目測}
+  note: 補寫依據：來源油量 30 公克無法整隻浸炸，改半煎炸，邊煎邊翻面並把熱油淋上雞身，約 6–10 分鐘上色；火候依來源「燒至七八成熟」取大火。
+- id: a5
+  technique: tech/aromatics
+  term: 倒出炸油留底油，下薑與香料炒香
+  inputs: [i_ginger, i_shanzhai, i_caoguo, i_fennel, i_star_anise, i_danggui, i_doukou]
+  outputs: [s_spice_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 香料與底油, target: 香料散出香氣、油色轉深, method: 聞與目測}
+  note: 補寫依據：來源只寫「倒出油，留底油，放入香料」，未寫火候時間；依爆香小火至中火 30–120 秒的常識，取中火 1–2 分鐘。
+- id: a6
+  technique: tech/lu
+  term: 加高湯、紹興酒與冰糖，放回雞加蓋燜燒
+  inputs: [s_fried, s_spice_oil, i_shaoxing, i_sugar, i_stock]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 1800, raw: 加蓋燜燒30分鐘左右, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿最厚處與湯汁, target: 筷子戳得穿、肉與骨容易分開, method: 筷子戳與試吃}
+  note: 補寫依據：來源寫「燜燒 30 分鐘左右」未寫火候，依燉滷小火至中小火 900–5400 秒的常識取中小火；以筷子戳雞腿最厚處確認熟透。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，離火後 20 分鐘內吃完, method: null, evidence: null, note: 補寫依據：滷燜全雞放涼後皮會黏、香氣轉淡，建議起鍋後 20 分鐘內上桌。}
+  sensory_target: {color: 表皮棗紅油亮、湯汁澄淨, taste: 藥材香與酒香融合、鹹鮮帶回甘, texture: 皮彈、肉軟爛易離骨}
+notes: {total_min: '103', time_basis: 補寫依據：備料約 10 分鐘，加上醃漬 30 分鐘、汆燙約 3 分鐘、晾乾約 20 分鐘、半煎炸約 8 分鐘、爆香約 2 分鐘與燜燒 30 分鐘，合計約 103 分鐘，屬週末菜。}

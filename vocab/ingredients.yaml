@@ -622,9 +622,21 @@ concepts:
   - {id: ing/seabass, zh: 鱸魚, note: "普羅旺斯馬賽魚湯 2026-12-02"}
   - {id: ing/fennel, zh: 茴香, note: "普羅旺斯馬賽魚湯 2026-12-02"}
   - {id: ing/baguette, zh: 法國麵包, note: "普羅旺斯馬賽魚湯 2026-12-02"}
+  - {id: ing/bread, zh: 麵包, alt: [酸種麵包, 白麵包, sourdough, crusty white bread], note: "蘇格蘭煙燻鮭魚炒蛋 2026-12-04"}
   - {id: ing/pork_caul, zh: 豬網油, note: "常熟叫化雞 2026-12-02"}
   - {id: ing/clay, zh: 黃泥, note: "常熟叫化雞 2026-12-02"}
   - {id: ing/pixian_chili_bean_paste, zh: 郫縣豆瓣醬, note: "大千乾燒魚 2026-12-02"}
   - {id: ing/rice_vinegar, zh: 米醋, note: "大千乾燒魚 2026-12-02"}
   - {id: ing/white_wine_vinegar, zh: 白酒醋, alt: [white wine vinegar], broader: ing/vinegar, note: "尼斯沙拉 2026-12-04"}
   - {id: ing/capers, zh: 酸豆, note: "尼斯沙拉 2026-12-02"}
+  - {id: ing/maltose, zh: 麥芽糖, note: "曹操雞 2026-12-02"}
+  - {id: ing/sand_ginger, zh: 山奈, note: "曹操雞 2026-12-02"}
+  - {id: ing/galangal, zh: 南薑, note: "潮汕滷鵝 2026-12-02"}
+  - {id: ing/lemongrass, zh: 香茅, note: "潮汕滷鵝 2026-12-02"}
+  - {id: ing/wheat_noodle, zh: 細麵, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/grass_carp, zh: 草魚片, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/pork_bone, zh: 豬骨, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/old_chicken, zh: 老母雞, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/river_shrimp, zh: 河蝦, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/small_crab, zh: 小毛蟹, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/old_stock, zh: 老湯, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
