@@ -34,28 +34,14 @@
       });
     }
     function snap(){var st={};boxes.forEach(function(b){st[keyOf(b)]=b.checked;});return st;}
-    function afterClick(st,box){
-      var st2={},k;for(k in st)st2[k]=st[k];
-      var P=parentNames();
-      function get(b){return !!st2[keyOf(b)];}
-      function set(b,v){st2[keyOf(b)]=v;}
-      if(box.name==='grp'&&P[box.value]){
-        var on=!kidsOf(box.value).every(get);
-        set(box,on);kidsOf(box.value).forEach(function(c){set(c,on);});
-      }else{
-        set(box,!get(box));
-        var p=parentVal(box.value),pb=p&&box.name==='grp'?boxOf('grp',p):null;
-        if(pb){var ks=kidsOf(p);set(pb,!!ks.length&&ks.every(get));}
-      }
-      return st2;
-    }
     function selFrom(st){
       var s={};KEYS.forEach(function(k){s[k]=[];});
       boxes.forEach(function(b){if(!s[b.name])s[b.name]=[];if(st[keyOf(b)])s[b.name].push(b.value);});
       return s;
     }
     function sel(){return selFrom(snap());}
-    function ok(c,s){for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(!s[k]||!s[k].length)continue;var v=vals(c,k);
+    // skip：不算該欄已勾的項（電商常見算法：數字＝這項自己的菜，且通過「其他欄」的篩選）
+    function ok(c,s,skip){for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(k===skip||!s[k]||!s[k].length)continue;var v=vals(c,k);
       if(!s[k].some(function(x){return v.indexOf(x)>=0;}))return false;}return true;}
     function nSel(){
       var P=parentNames(),n=0;
@@ -75,9 +61,8 @@
       list.forEach(function(c){grid.appendChild(c);});
       order.forEach(function(c){var inQ=!hm||!!hm[c.dataset.slug],vis=inQ&&ok(c,s);c.hidden=!vis;if(vis)shown++;
         var w=c.querySelector('.dc-hit'),t=hm&&hm[c.dataset.slug]?finder.why(hm[c.dataset.slug]):'';w.textContent=t;w.hidden=!t;});
-      var st=snap();
       boxes.forEach(function(b){
-        var n=order.filter(function(c){return (!hm||hm[c.dataset.slug])&&ok(c,selFrom(afterClick(st,b)));}).length;
+        var n=order.filter(function(c){return (!hm||hm[c.dataset.slug])&&ok(c,s,b.name)&&vals(c,b.name).indexOf(b.value)>=0;}).length;
         var l=b.parentNode;l.querySelector('.fopt-n').textContent=n;
         l.classList.toggle('on',b.checked);l.classList.toggle('part',!!b.indeterminate);l.classList.toggle('zero',n===0);
       });

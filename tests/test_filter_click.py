@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""點選篩選：親子連動、部分選取，以及每個選項上的數字＝現在點它之後會看到的道數。
+"""點選篩選：親子連動、部分選取，以及電商式計數（數字＝這項自己的菜，只受其他欄已選項影響）。
 用法：先 python3 site/build_site.py，再 python3 tests/test_filter_click.py
       查已上線網站：FILTER_TEST_URL=https://derekinyp.github.io/cooking-lab-recipes/ python3 tests/test_filter_click.py
 結束代碼：0 通過、1 失敗。"""
@@ -98,6 +98,33 @@ def expected_attr(pg, name, value):
         """([n, v]) => [...document.querySelectorAll('li.dish-card')]
             .filter(c => (c.dataset[n] || '').split('|').includes(v)).length""",
         [name, value])
+
+def expected_facet(pg, name, value):
+    """這項自己的菜，且通過其他欄已勾選項（同欄勾選不影響）。"""
+    return pg.evaluate(
+        """([name, value]) => {
+          const keys = ['ing','grp','tech','time'];
+          const sel = {}; keys.forEach(k => sel[k] = []);
+          document.querySelectorAll('#finder input[type=checkbox]').forEach(i => {
+            if (!sel[i.name]) sel[i.name] = [];
+            if (i.checked) sel[i.name].push(i.value);
+          });
+          return [...document.querySelectorAll('li.dish-card')].filter(c => {
+            if (!(c.dataset[name] || '').split('|').includes(value)) return false;
+            return keys.every(k => {
+              if (k === name || !(sel[k] || []).length) return true;
+              const vals = (c.dataset[k] || '').split('|');
+              return sel[k].some(x => vals.includes(x));
+            });
+          }).length;
+        }""",
+        [name, value])
+
+def section_ticked(pg, name):
+    return pg.evaluate(
+        """(name) => [...document.querySelectorAll('#finder input[type=checkbox]')]
+            .some(i => i.name === name && i.checked)""",
+        name)
 
 def check_tree(pg, width):
     global checked
@@ -212,6 +239,9 @@ def check_preview_states(pg, width):
         fails.append(f'{width}px：沒有「豬肉」選項'); return
     if not time_wd:
         fails.append(f'{width}px：沒有時間選項'); return
+    ame = '歐美料理/美洲'
+    if not any(n == 'grp' and v == ame for n, v in opts):
+        fails.append(f'{width}px：沒有「美洲」選項'); return
 
     states = [
         ('未選', []),
@@ -219,64 +249,61 @@ def check_preview_states(pg, width):
         ('八大＋豬肉', [('grp', '中華八大菜系'), ('ing', ing_pork)]),
         ('歐美＋平日可做', [('grp', '歐美料理'), ('time', time_wd)]),
     ]
+    focus = ['台灣家常', '中華八大菜系', '中華八大菜系/粵菜', '中華八大菜系/川菜',
+             '日式料理', '韓國料理', '歐美料理', '歐美料理/法國', '歐美料理/美洲']
     for sname, ticks in states:
         if not apply_state(pg, ticks):
             continue
         shown0 = vis(pg)
         print(f'  {width}px 起始「{sname}」：可見 {shown0} 道')
-        # 記錄起始時各選項數字，供回報；只在這兩個狀態印重點
         if sname in ('未選', '只選粵菜'):
-            focus = ['台灣家常', '中華八大菜系', '中華八大菜系/粵菜', '中華八大菜系/川菜',
-                     '日式料理', '韓國料理', '歐美料理', '歐美料理/法國', '歐美料理/美洲']
             for v in focus:
                 n = label_n(pg, 'grp', v)
                 if n is not None:
                     print(f'    標籤 {v}＝{n}')
-        # 四種起始狀態都要檢查「美洲」：選項存在，且點前數字＝點後可見道數
-        ame = '歐美料理/美洲'
-        if not any(n == 'grp' and v == ame for n, v in opts):
-            fails.append(f'{width}px 起始「{sname}」：沒有「美洲」選項')
-        else:
-            before = label_n(pg, 'grp', ame)
-            print(f'    「{sname}」美洲＝{before}')
-            if before is None:
-                fails.append(f'{width}px 起始「{sname}」：讀不到美洲數字')
-            elif click_opt(pg, 'grp', ame):
-                after = vis(pg)
-                checked += 1
-                if before != after:
-                    fails.append(f'{width}px 起始「{sname}」點「美洲」：點前數字 {before}，點後可見 {after}')
-            apply_state(pg, ticks)
+            for name, value in (('ing', '豬肉'), ('tech', '炒')):
+                n = label_n(pg, name, value)
+                if n is not None:
+                    print(f'    標籤 {value}＝{n}')
+        n_ame = label_n(pg, 'grp', ame)
+        exp_ame = expected_facet(pg, 'grp', ame)
+        print(f'    「{sname}」美洲＝{n_ame}（資料 {exp_ame}）')
+        if n_ame != exp_ame:
+            fails.append(f'{width}px 起始「{sname}」美洲顯示 {n_ame}，依資料應為 {exp_ame}')
+        checked += 1
+
         for name, value in opts:
-            if not apply_state(pg, ticks):
-                break
-            before = label_n(pg, name, value)
-            if before is None:
+            shown = label_n(pg, name, value)
+            exp = expected_facet(pg, name, value)
+            st = state_of(pg, name, value)
+            if shown is None:
                 fails.append(f'{width}px {sname}：讀不到 {name}={value} 的數字')
                 continue
-            if not click_opt(pg, name, value):
-                continue
-            after = vis(pg)
+            if shown != exp:
+                fails.append(f'{width}px 起始「{sname}」「{value}」顯示 {shown}，依資料應為 {exp}')
             checked += 1
-            if before != after:
-                fails.append(f'{width}px 起始「{sname}」點「{value}」：點前數字 {before}，點後可見 {after}')
-        apply_state(pg, ticks)
+            # 未勾且該欄目前沒勾任何項：點下去後，可見道數須等於這個數字
+            if st and not st['checked'] and not st['indet'] and not section_ticked(pg, name):
+                if not click_opt(pg, name, value):
+                    continue
+                after = vis(pg)
+                checked += 1
+                if after != shown:
+                    fails.append(f'{width}px 起始「{sname}」點未勾的「{value}」：點前數字 {shown}，點後可見 {after}')
+                apply_state(pg, ticks)
 
-    # 未選時，點單一葉選項，可見道數應等於帶該屬性的卡片數
-    clear(pg)
-    for val in ('中華八大菜系/粵菜', '台灣家常', '歐美料理'):
-        before = label_n(pg, 'grp', val)
-        attr = expected_attr(pg, 'grp', val)
-        click_opt(pg, 'grp', val)
-        got = vis(pg)
-        checked += 1
-        if before != attr or got != attr:
-            fails.append(f'{width}px 未選時點「{val}」：標籤 {before}、屬性 {attr}、可見 {got}')
-        clear(pg)
+    # 粵菜＋豬肉：各菜系數字應為該菜系的豬肉道數（供回報，也核對定義）
+    if apply_state(pg, [('grp', '中華八大菜系/粵菜'), ('ing', ing_pork)]):
+        print(f'  {width}px 起始「粵菜＋豬肉」：可見 {vis(pg)} 道')
+        for v in focus:
+            n, exp = label_n(pg, 'grp', v), expected_facet(pg, 'grp', v)
+            if n is not None:
+                print(f'    標籤 {v}＝{n}')
+            if n != exp:
+                fails.append(f'{width}px 粵菜＋豬肉「{v}」顯示 {n}，依資料應為 {exp}')
+            checked += 1
 
     # 會得到 0 道的選項要有虛線樣式、仍可見
-    if not apply_state(pg, [('grp', '中華八大菜系/粵菜'), ('ing', ing_pork)]):
-        return
     zeros = pg.evaluate("""() => [...document.querySelectorAll('#finder .fopt')].filter(l => {
       const n = l.querySelector('.fopt-n');
       return n && n.textContent.trim() === '0';
@@ -325,7 +352,7 @@ def main():
             ctx.close(); b.close()
     if logs:
         fails.extend('頁面腳本錯誤：' + x for x in logs)
-    print(f'共檢查 {checked} 次（含親子狀態與點前數字＝點後可見道數）')
+    print(f'共檢查 {checked} 次（含親子狀態、電商計數，以及未勾且該欄為空時點後可見＝數字）')
     if fails:
         print(f'失敗 {len(fails)} 項：')
         for x in fails:
