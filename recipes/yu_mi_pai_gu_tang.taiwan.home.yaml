@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: yu_mi_pai_gu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yu_mi_pai_gu_tang
+  name:
+    zh_hant: 玉米排骨湯
+    zh_hans: 玉米排骨汤
+    en: "Corn and Pork Rib Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 排骨先汆燙去腥，再與玉米段、白木耳同鍋慢煮，起鍋前用鹽、胡椒粉與雞粉調味，湯清味甜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以排骨、玉米與白木耳清煮，調味只用鹽、胡椒粉與雞粉，是台灣家庭常做的日常湯品, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 楊桃美食網為台灣食譜網站，材料與單位採公克、㏄、小匙等台灣家庭用法, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：排骨300公克依每人100–120公克估算約2.5–3人，水量1000毫升依每份250–300毫升估算約3.3–4人，取3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈玉米排骨湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1398"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：排骨300公克、玉米1條、白木耳10公克、水1000㏄，調味為鹽1/2小匙、胡椒粉少許、雞粉1/4小匙；作法分汆燙、切料、煮湯三段，時間寫明3分鐘、20分鐘、30分鐘。
+  - id: S2
+    title: 楊桃美食網〈玉米排骨湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-1149"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同站另一份玉米排骨湯，材料為排骨220公克、玉米2條、蔥1支、高湯1600㏄，作法較簡；僅作對照，份量與步驟不採用其數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 排骨
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 排骨300公克, evidence: S1, status: sourced}
+- id: i_corn
+  concept: ing/corn
+  label: 玉米
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 玉米1條, evidence: S1, status: sourced}
+- id: i_white_fungus
+  concept: ing/wood_ear
+  label: 白木耳
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 白木耳10公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」未給數字，以1/4小匙估算，可依口味增減。}
+- id: i_chicken_bouillon
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+states:
+- {id: s_blanched_ribs, label: 汆燙後的排骨, role: intermediate}
+- {id: s_corn_sections, label: 切段的玉米, role: intermediate}
+- {id: s_fungus_soaked, label: 泡軟的白木耳, role: intermediate}
+- {id: s_rib_broth, label: 滾沸的排骨湯水, role: intermediate}
+- {id: s_simmered_broth, label: 小火煮20分鐘的排骨湯, role: intermediate}
+- {id: s_soup_base, label: 加玉米與白木耳煮好的湯料, role: intermediate}
+- {id: s_final, label: 玉米排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 排骨以紙巾擦乾，放入滾水中汆燙約3分鐘，撈起備用。
+  inputs: [i_ribs]
+  outputs: [s_blanched_ribs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾沸水, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 汆燙約3分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 排骨表面, target: 由紅轉灰白、水面浮起浮沫, method: 目測}
+  note: 補寫依據：生肉不沖洗，改以廚房紙巾擦乾再下鍋；來源寫「撈起沖洗備用」，此處只保留汆燙與撈起備用的動作。
+- id: a2
+  technique: tech/cut
+  term: 玉米洗淨瀝乾後切小段；白木耳稍加沖淨，泡冷水至軟化後切去蒂頭。
+  inputs: [i_corn, i_white_fungus]
+  outputs: [s_corn_sections, s_fungus_soaked]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 白木耳, target: 整朵軟化、蒂頭可輕鬆切除, method: 手觸}
+  note: 補寫依據：來源只寫「泡入冷水中至軟化」未給時間，依一般家庭泡發做法估約10分鐘。
+- id: a3
+  technique: tech/combine
+  term: 湯鍋放入水與作法1的排骨，以大火煮至滾沸。
+  inputs: [i_water, s_blanched_ribs]
+  outputs: [s_rib_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 以大火煮至滾沸, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾、水面明顯翻騰, method: 目測}
+  note: 補寫依據：來源未寫煮滾所需時間，依一般家庭煮湯估3–5分鐘。
+- id: a4
+  technique: tech/combine
+  term: 轉小火續煮20分鐘。
+  inputs: [s_rib_broth]
+  outputs: [s_simmered_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 改以小火續煮20分鐘, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 小火續煮20分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 排骨, target: 筷子戳得穿、湯面微滾不翻騰, method: 目測與筷子測試}
+  note: 補寫依據：火力與時間皆照來源；小火保持湯面微微滾動，湯色較清。
+- id: a5
+  technique: tech/combine
+  term: 放入玉米段與白木耳，續煮約30分鐘。
+  inputs: [s_simmered_broth, s_corn_sections, s_fungus_soaked]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 1800, raw: 煮約30分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 玉米與湯色, target: 玉米粒飽滿透亮、湯色轉微乳白並帶玉米甜味, method: 目測與試吃}
+  note: 補寫依據：來源未另寫這段的火力，沿用前段的小火；時間照來源。
+- id: a6
+  technique: tech/combine
+  term: 加入鹽、胡椒粉與雞粉拌勻。
+  inputs: [s_soup_base, i_salt, i_pepper, i_chicken_bouillon]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯頭, target: 調味粉完全化開、試喝鹹淡適中並有胡椒香, method: 試吃}
+  note: 補寫依據：來源只寫「加調味料拌勻即可」，未寫火力與時間，依一般做法以小火拌30–60秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，當餐喝完, method: null, evidence: null, note: 補寫依據：湯品趁熱飲用風味最好，放涼後盡快冷藏。}
+  sensory_target: {color: 湯色清中帶微乳白、玉米金黃, taste: 清甜帶排骨肉香、鹹度溫和, texture: 排骨軟嫩、玉米粒飽滿、白木耳脆滑}
+notes: {total_min: '69', time_basis: 補寫依據：備料10分＋汆燙3分＋煮滾5分＋小火20分＋續煮30分＋調味拌勻1分，合計69分，超過20分鐘，屬週末菜。}

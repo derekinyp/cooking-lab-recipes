@@ -1,0 +1,155 @@
+schema_version: '1.0'
+recipe:
+  id: cong_shao_dou_fu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cong_shao_dou_fu
+  name:
+    zh_hant: 蔥燒豆腐
+    zh_hans: 葱烧豆腐
+    en: "Braised Tofu with Scallions, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 黑豆腐切塊炸定型，與香菇、紅蘿蔔、蔥白用醬油、冰糖、米酒小火燒入味，起鍋前下蔥尾、淋香油。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、冰糖、米酒燒豆腐，是台灣家庭常見的燒豆腐做法，來源將其歸類為中式家常主菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣楊桃美食網的家庭食譜，材料名稱與計量方式皆為台灣用法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料黑豆腐 2 塊約 300 公克，依蔬菜類主料每人份 100–150 公克推算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蔥燒豆腐〉
+    url: "https://www.ytower.com.tw/recipe/D01-0176"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：黑豆腐 2 塊、香菇 3 朵、紅蘿蔔 20 公克、青蔥 3 支、沙拉油 2 大匙、高湯 150㏄，調味料為醬油 3 大匙、冰糖 1 小匙、米酒 1 大匙、香油 1 小匙；四道作法含炸定型、爆香、小火燒 5 分鐘與收尾淋香油。
+  - id: S2
+    title: 楊桃美食網〈蔥燒豆腐(2)〉
+    url: "https://www.ytower.com.tw/recipe/D01-0570"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：板豆腐先煎兩面焦黃再入醬汁小火燒、起鍋勾薄芡，與主來源同為先定型後燒的架構；其份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tofu
+  concept: ing/tofu
+  label: 黑豆腐
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 黑豆腐2塊, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 香菇3朵, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 紅蘿蔔20公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 3, unit: stalk, raw_text: 青蔥3支, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 沙拉油2大匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 高湯150㏄, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油3大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 冰糖1小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_tofu_fried, label: 炸定型的豆腐塊, role: intermediate}
+- {id: s_prepped, label: 切好的香菇片、紅蘿蔔片與蔥段, role: intermediate}
+- {id: s_sauce_base, label: 蔥香醬汁底, role: intermediate}
+- {id: s_braised, label: 燒入味的豆腐, role: intermediate}
+- {id: s_final, label: 蔥燒豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 黑豆腐切塊後放入熱油鍋，以中火炸至定型。
+  inputs: [i_tofu, i_oil]
+  outputs: [s_tofu_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐塊表面, target: 外皮結成一層薄殼、邊角略金黃，鍋鏟輕推不會散, method: 目測與鍋鏟輕推}
+  note: 補寫依據：來源只寫「炸至定型」未給時間，依家庭半煎炸板豆腐每面約 2 分鐘、全程 4–5 分鐘補寫；2 大匙油屬半煎炸，豆腐分兩批下鍋，避免降溫出水。
+- id: a2
+  technique: tech/cut
+  term: 香菇以冷水泡軟後切片，紅蘿蔔切片，青蔥切段；蔥白與蔥尾分開放置。
+  inputs: [i_mushroom, i_carrot, i_scallion]
+  outputs: [s_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香菇, target: 中心沒有硬芯、按壓有彈性，切片厚薄一致, method: 手感按壓與目測}
+  note: 補寫依據：來源只寫「以冷水泡軟」，未給時間，依乾香菇冷水泡軟約 20–30 分鐘補寫；泡軟期間可同時切紅蘿蔔與蔥段，故整段備料約 20 分鐘。
+- id: a3
+  technique: tech/aromatics
+  term: 熱鍋後放入 2 大匙食用油燒熱，先下蔥白爆香，再下香菇片與紅蘿蔔片炒香，加入高湯及醬油、冰糖、米酒拌勻。
+  inputs: [i_oil, s_prepped, i_stock, i_soy_sauce, i_sugar, i_wine]
+  outputs: [s_sauce_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥白與香菇片, target: 蔥白邊緣轉透、香氣衝出，香菇片吸油後表面轉亮, method: 目測與聞香}
+  note: 補寫依據：來源寫「熱鍋後放入2大匙沙拉油燒熱」未指定火力，依爆香小火至中火補寫為中火、60–120 秒；高湯與調味料下鍋後拌勻即可，不必大滾。
+- id: a4
+  technique: tech/braise_red
+  term: 放入炸好的豆腐塊，以小火燒約 5 分鐘。
+  inputs: [s_tofu_fried, s_sauce_base]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 約5分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 醬汁與豆腐, target: 湯汁略收、豆腐上色均勻，筷子戳得穿而不散, method: 目測與筷子測試}
+  note: 補寫依據：來源明寫「以小火煮約5分鐘」，火力與時間照原文；期間只晃鍋讓醬汁覆蓋，不要用鍋鏟翻動以免豆腐破。
+- id: a5
+  technique: tech/combine
+  term: 放入蔥尾煮一下立即熄火，最後淋上香油。
+  inputs: [s_braised, i_scallion, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 煮一下立即熄火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥尾, target: 轉翠綠、仍挺立不軟爛，香油香氣揚起即離火, method: 目測與聞香}
+  note: 補寫依據：來源只寫「煮一下立即熄火」未給秒數，依家庭做法 30–60 秒補寫；蔥尾久煮會失去口感與顏色，故以聞到香氣為熄火時點。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 熄火後趁熱盛盤，5 分鐘內上桌, method: null, evidence: null, note: 補寫依據：燒豆腐趁熱香氣最足，放涼後醬汁會被豆腐吸乾、蔥尾轉黃，故以上桌 5 分鐘為時限。}
+  sensory_target: {color: 醬色紅亮帶琥珀光，蔥段翠綠點綴, taste: 醬香鹹甘、蔥香與香菇味突出，尾韻帶米酒香, texture: 豆腐外層微韌、內裡軟嫩，香菇滑口、紅蘿蔔片帶脆}
+notes: {total_min: '33', time_basis: 補寫依據：炸豆腐 5 分鐘＋泡軟香菇並切配料 20 分鐘＋爆香拌炒 2 分鐘＋小火燒 5 分鐘＋下蔥尾收尾 1 分鐘，合計 33 分鐘；超過 20 分鐘，列為週末菜。}
