@@ -611,3 +611,9 @@ concepts:
   - {id: ing/duck_egg, zh: 鴨蛋, note: "福州太平燕 2026-12-02"}
   - {id: ing/edible_alkali, zh: 食用鹼, note: "福州太平燕 2026-12-02"}
   - {id: ing/sausage, zh: 香腸, note: "問政山筍 2026-12-02"}
+  - {id: ing/sichuan_pepper_oil, zh: 花椒油, note: "九轉大腸 2026-12-02"}
+  - {id: ing/chicken_gizzard, zh: 雞胗, note: "黔江雞雜 2026-12-02"}
+  - {id: ing/chicken_liver, zh: 雞肝, note: "黔江雞雜 2026-12-02"}
+  - {id: ing/chicken_intestine, zh: 雞腸, note: "黔江雞雜 2026-12-02"}
+  - {id: ing/pickled_ginger, zh: 泡薑, note: "黔江雞雜 2026-12-02"}
+  - {id: ing/fermented_rice_wine, zh: 醪糟汁, note: "黔江雞雜 2026-12-02"}

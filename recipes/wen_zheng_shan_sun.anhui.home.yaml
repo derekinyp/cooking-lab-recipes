@@ -1,0 +1,127 @@
+schema_version: '1.0'
+recipe:
+  id: wen_zheng_shan_sun.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wen_zheng_shan_sun
+  name: {zh_hant: 問政山筍, zh_hans: 问政山笋, en: Wenzheng Mountain Bamboo Shoots}
+  variant: 家常版
+  summary: 春筍與火腿、香腸、泡發香菇相間入鍋，加高湯與紹興酒小火燉透，筍脆湯鮮、鹹香回甘，是台灣家庭做得出的徽州筍菜。
+  cuisine:
+  - {id: cuisine/hui, basis: 問政山筍是徽菜名菜，屬安徽徽州筍菜。, claim: primary, evidence: null}
+  - {id: region/anhui, basis: 問政山筍出自安徽黃山歙縣一帶。, claim: primary, evidence: null}
+  servings: {value: 4, status: inferred, note: 補寫依據：來源未寫份量；筍 600 公克加火腿、香腸、香菇，約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈問政山筍的詳細做法〉
+    url: "https://www.dachu.co/recipe/92276"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：筍 600 公克、火腿與香腸、香菇相間入鍋，旺火燒開後小火燉約 20 分鐘，起鍋前加味精。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 春筍
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 筍600克, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/shiitake
+  label: 泡發香菇
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 水發香菇香腸各50克, evidence: S1, status: sourced}
+- id: i_sausage
+  concept: ing/sausage
+  label: 香腸
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 水發香菇香腸各50克, evidence: S1, status: sourced}
+- id: i_ham
+  concept: ing/ham
+  label: 火腿
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 火腿30克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 精鹽 3克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 白糖2克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 600, unit: g, raw_text: 湯600克, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 味精1克, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 紹酒10克, evidence: S1, status: sourced}
+states:
+- {id: s_cut, label: 切好的筍塊與配料, role: intermediate}
+- {id: s_arranged, label: 相間排入湯鍋的筍與配料, role: intermediate}
+- {id: s_boiling, label: 燒滾的筍湯, role: intermediate}
+- {id: s_final, label: 問政山筍, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切筍與配料
+  inputs: [i_bamboo, i_mushroom, i_sausage, i_ham]
+  outputs: [s_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 筍塊與配料, target: 筍塊大小相近、梳齒花刀深淺一致，火腿與香腸片厚薄均勻, method: 目測}
+  note: 補寫依據：切筍、剞梳子花刀與切片的處理時間，依一般家庭刀工估 8–12 分鐘；此步不動火。
+- id: a2
+  technique: tech/combine
+  term: 相間擺入湯鍋
+  inputs: [s_cut]
+  outputs: [s_arranged]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中排法, target: 筍塊、火腿片、香腸片、香菇片一層層相間鋪滿, method: 目測}
+  note: 補寫依據：來源用砂鍋，家中改用湯鍋；相間鋪排的時間依一般家庭操作估 2–3 分鐘，此步不動火。
+- id: a3
+  technique: tech/combine
+  term: 加高湯調味並燒開
+  inputs: [s_arranged, i_stock, i_wine, i_salt, i_sugar]
+  outputs: [s_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾、筍塊邊緣轉半透明, method: 目測}
+  note: 補寫依據：來源只寫旺火燒開、未給時間，依常識表煮的 180–900 秒取 600 公克湯量的家用經驗值 5–8 分鐘。
+- id: a4
+  technique: tech/braise_red
+  term: 小火燉入味
+  inputs: [s_boiling, i_msg]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 燉約20分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 筍塊, target: 筷子戳得穿、中心不再硬挺, method: 筷子戳測}
+  - {observe: 湯汁, target: 轉淺褐、筍與火腿香腸味道融合, method: 試吃}
+  note: 補寫依據：時間與火力依來源燉約 20 分鐘、小火；味精依來源在起鍋前加入拌勻，不再多煮。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 20 分鐘內吃完, method: null, evidence: null, note: 補寫依據：筍菜放涼會出水變軟，趁熱吃口感最好。}
+  sensory_target: {color: 筍塊奶黃、火腿紅、香菇褐三色相間, taste: 筍鮮甜、火腿與香腸鹹香、湯汁回甘, texture: 筍脆嫩、湯汁清鮮不濁}
+notes: {total_min: '38', time_basis: 補寫依據：備料 10 分鐘＋擺鍋 2 分鐘＋燒開 6 分鐘＋燉 20 分鐘，合計約 38 分鐘，超過 20 分鐘，列為週末菜。}

@@ -1,0 +1,187 @@
+schema_version: '1.0'
+recipe:
+  id: jiu_zhuan_da_chang.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiu_zhuan_da_chang
+  name: {zh_hant: 九轉大腸, zh_hans: 九转大肠, en: Jiuzhuan Braised Large Intestine}
+  variant: 家常版
+  summary: 大腸套成緊實的腸段，煮透切塊後以糖色燒到深紅，湯汁收進腸裡，酸甜鹹香、軟糯帶咬勁。
+  cuisine:
+  - {id: cuisine/lu, basis: 九轉大腸是魯菜（山東濟南）的招牌菜，主清單列為魯菜必收。, claim: primary, evidence: null}
+  - {id: region/shandong, basis: 九轉大腸出自山東濟南。, claim: primary, evidence: null}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料 500 公克，依每人 100–120 公克計，約 4 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈九轉大腸的詳細做法〉
+    url: "https://www.dachu.co/recipe/113908"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；清洗搓揉、腸套腸、煮透切段、糖色燒與旺火翻炒的流程完整
+  - id: S2
+    title: 大廚網〈九轉大腸的詳細做法〉
+    url: "https://www.dachu.co/recipe/18271"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；套腸、切墩與糖色燒法的說法與主來源一致
+  extracted_by: [doubao]
+ingredients:
+- id: i_intestine
+  concept: ing/pork_intestine
+  label: 豬大腸
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 豬大腸 500g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 撒鹽、醋搓揉, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，清洗與調味共用，抓 2 大匙}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 加肉桂面、生抽、白鬍椒粉、醋、蔥末, evidence: S1, status: inferred, note: 補寫依據：清洗與最後調味各用一次，合計抓 2 大匙}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 用豬油、白糖炒糖色, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，依 500 公克大腸抓 2 大匙}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 用豬油、白糖炒糖色, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，糖色用量抓 2 大匙}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 加薑末, evidence: S1, status: inferred, note: 補寫依據：來源只寫加薑末，未標份量，抓 1 大匙}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 再加清湯、料酒、鹽, evidence: S1, status: inferred, note: 補寫依據：來源寫清湯未標份量，依 500 公克大腸抓 250 毫升}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 再加清湯、料酒、鹽, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，抓 2 大匙}
+- id: i_cinnamon
+  concept: ing/cinnamon_powder
+  label: 肉桂粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 加肉桂面、生抽、白鬍椒粉、醋、蔥末, evidence: S1, status: inferred, note: 補寫依據：來源只寫肉桂面少許，抓半小匙}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 加肉桂面、生抽、白鬍椒粉、醋、蔥末, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，抓 1 大匙}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 加肉桂面、生抽、白鬍椒粉、醋、蔥末, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，抓半小匙}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 加肉桂面、生抽、白鬍椒粉、醋、蔥末, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，抓 2 大匙}
+- id: i_pepper_oil
+  concept: ing/sichuan_pepper_oil
+  label: 花椒油
+  role: 油脂
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 上花椒油, evidence: S1, status: inferred, note: 補寫依據：來源只寫上花椒油，抓 1 小匙；不吃麻辣可省略}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜末
+  role: 輔料
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 再撒少許香菜末, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，抓 1 大匙}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, qualitative: 適量, raw_text: 把腸放入開水鍋煮透, evidence: S1, status: inferred, note: 補寫依據：來源未標水量，依蓋過腸段抓 1000 毫升}
+states:
+- {id: s_washed, label: 洗淨的大腸, role: intermediate}
+- {id: s_stuffed, label: 套好的腸段, role: intermediate}
+- {id: s_cooked, label: 煮透放涼的大腸, role: intermediate}
+- {id: s_segments, label: 切段的大腸, role: intermediate}
+- {id: s_braised, label: 燒至深紅的大腸, role: intermediate}
+- {id: s_final, label: 九轉大腸, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 大腸放進盆裡，撒鹽、醋搓揉，去除黏液與腥味，再用冷水漂洗數次。
+  inputs: [i_intestine, i_salt, i_vinegar]
+  outputs: [s_washed]
+  tool: tool/bowl
+  completion:
+  - {observe: 大腸表面, target: 摸起來不滑手, method: 手感}
+  - {observe: 漂洗的水, target: 轉為清澈、沒有腥味, method: 目測}
+  note: 補寫依據：來源未寫搓揉與漂洗的時間，約 10 分鐘，洗到水清為止
+- id: a2
+  technique: tech/combine
+  term: 把腸切成約 65 公分長段，用腸套腸的方式，大腸套小腸，一層層套起來，套兩三次。
+  inputs: [s_washed]
+  outputs: [s_stuffed]
+  tool: tool/bowl
+  completion:
+  - {observe: 套好的腸段, target: 層層套緊、兩端收口不鬆開, method: 手感}
+  note: 補寫依據：來源未寫套腸時間，約 10 分鐘
+- id: a3
+  technique: tech/blanch
+  term: 把套好的腸放入湯鍋的滾水煮透，撈出放涼。
+  inputs: [s_stuffed, i_water]
+  outputs: [s_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 開水鍋, evidence: S1}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 腸壁, target: 筷子戳得穿, method: 手感}
+  - {observe: 切面, target: 不見血色湯汁, method: 目測}
+  note: 補寫依據：來源只寫煮透未給時間，滾水下鍋約 10–15 分鐘
+- id: a4
+  technique: tech/cut
+  term: 把放涼的大腸切成大小均勻的小段。
+  inputs: [s_cooked]
+  outputs: [s_segments]
+  tool: tool/knife
+  completion:
+  - {observe: 切口, target: 平整、每段大小一致, method: 目測}
+  note: 補寫依據：來源未寫切段長度，切成約 2 公分的墩狀，依第二份來源
+- id: a5
+  technique: tech/braise_red
+  term: 炒鍋放豬油與砂糖，小火炒出糖色，下大腸與薑末拌炒，加高湯、米酒、鹽，轉小火燒到湯汁濃稠、腸身轉深紅。
+  inputs: [s_segments, i_lard, i_sugar, i_ginger, i_stock, i_wine, i_salt]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 移到小火, evidence: S1}
+    duration: {min_s: 900, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 收至濃稠、鍋底幾乎見乾, method: 目測}
+  - {observe: 腸身, target: 轉為深紅棗色, method: 目測}
+  note: 補寫依據：來源只寫燒到湯干汁濃未給時間，依 500 公克大腸與 250 毫升高湯估 15–25 分鐘；糖色以小火炒到琥珀色就下大腸，避免焦苦
+- id: a6
+  technique: tech/stir_fry
+  term: 轉大火，加肉桂粉、醬油、白胡椒粉、醋、蔥末，翻炒八至九次讓湯汁吸進腸裡，起鍋前淋花椒油，盛盤後撒香菜末。
+  inputs: [s_braised, i_cinnamon, i_soy, i_white_pepper, i_vinegar, i_scallion, i_pepper_oil, i_cilantro]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 完全吸附、鍋底不見湯水, method: 目測}
+  - {observe: 腸段, target: 表面油亮、翻動時有沙沙聲, method: 聽}
+  note: 補寫依據：來源寫反覆八至九次但未給時間，依每次翻炒 20–30 秒估 3–5 分鐘
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：大腸放涼後油脂凝結、口感變硬，建議趁熱吃完}
+  sensory_target: {color: 棗紅油亮, taste: 酸甜鹹香、醬香濃厚, texture: 外層軟糯、中心帶咬勁}
+notes: {total_min: '60', time_basis: 補寫依據：清洗與套腸約 25 分鐘、煮 10–15 分鐘、燒 15–25 分鐘、翻炒 3–5 分鐘，合計約 60 分鐘；超過 20 分鐘，屬週末菜}
