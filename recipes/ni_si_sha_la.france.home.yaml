@@ -1,0 +1,177 @@
+schema_version: '1.0'
+recipe:
+  id: ni_si_sha_la.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ni_si_sha_la
+  name:
+    zh_hant: 尼斯沙拉
+    zh_hans: 尼斯沙拉
+    en: "Niçoise Salad, French Home-Style"
+  variant: 法式家常版
+  summary: 把水煮蛋、馬鈴薯、四季豆與鮪魚鋪在冰鎮過的美生菜上，淋上白酒醋與橄欖油調成的醬汁，酸香清爽、口感層次分明。
+  cuisine:
+  - {id: cuisine/french, basis: 菜名為尼斯沙拉（Niçoise），來源 S1 只提供做法，未寫產地, claim: primary, evidence: null}
+  - {id: region/france, basis: 尼斯在法國南部，來源 S1 未寫產地, claim: primary, evidence: null}
+  servings: {value: 2, status: inferred, note: 補寫依據：蔬菜主料合計約 300 公克（美生菜 150 公克、牛番茄 1 顆約 150 公克），以每人份 100–150 公克估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈尼斯沙拉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2439315"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源。材料 11 項、作法 3 步；份量與步驟只採用此頁的數字。
+  - id: S2
+    title: Cookpad 台灣〈尼斯沙拉 Salade Niçoise〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12961887"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 對照來源，只用來確認材料組合，未採用其份量與步驟。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beans
+  concept: ing/green_bean
+  label: 四季豆
+  role: 主料
+  qty: {value: 12, unit: stalk, raw_text: 季豆削去兩端從中間對半切 約12根, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛番茄
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 牛蕃茄去籽去皮切粗條 1 顆, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/boiled_egg
+  label: 水煮蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 水煮蛋煮到熟切成四等份/ 2 顆, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 16, unit: stalk, raw_text: 馬鈴薯煮到熟後去皮切成粗條 約16根, evidence: S1, status: sourced}
+- id: i_lettuce
+  concept: ing/lettuce
+  label: 美生菜
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 美生菜泡冰水濾乾水份後 約150g, evidence: S1, status: sourced}
+- id: i_tuna
+  concept: ing/tuna
+  label: 鮪魚罐
+  role: 主料
+  qty: {value: 1, unit: can, raw_text: 鮪魚罐濾除油脂 1罐量, evidence: S1, status: sourced}
+- id: i_olive
+  concept: ing/black_olive
+  label: 黑橄欖
+  role: 輔料
+  qty: {value: 8, unit: piece, raw_text: 黑橄欖對半切 約8顆, evidence: S1, status: sourced}
+- id: i_capers
+  concept: ing/capers
+  label: 酸豆
+  role: 輔料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 酸豆 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，一盤沙拉抓 1 大匙。}
+- id: i_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白酒醋
+  role: 調料
+  qty: {value: 30, unit: ml, raw_text: 白酒醋 30 毫升, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 90, unit: ml, raw_text: 橄欖油 90 毫升, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 塩 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，一盤沙拉取約 1/4 小匙，邊拌邊試鹹度。}
+states:
+- {id: s_beans_raw, label: 四季豆對半切, role: intermediate}
+- {id: s_tomato, label: 牛番茄粗條, role: intermediate}
+- {id: s_olive, label: 黑橄欖對半切, role: intermediate}
+- {id: s_beans_blanched, label: 汆燙好的四季豆, role: intermediate}
+- {id: s_egg, label: 水煮蛋四等份, role: intermediate}
+- {id: s_potato, label: 馬鈴薯粗條, role: intermediate}
+- {id: s_lettuce, label: 冰鎮美生菜, role: intermediate}
+- {id: s_dressing, label: 白酒醋橄欖油醬汁, role: intermediate}
+- {id: s_final, label: 尼斯沙拉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 四季豆削去兩端對半切，牛番茄去籽去皮切粗條，黑橄欖對半切
+  inputs: [i_beans, i_tomato, i_olive]
+  outputs: [s_beans_raw, s_tomato, s_olive]
+  tool: tool/knife
+  completion:
+  - {observe: 切好的蔬菜, target: 四季豆對半、牛番茄成粗條、黑橄欖對半, method: 目測}
+  note: 補寫依據：來源作法第 1 步只寫依刀工配方切好，這裡把三樣材料的刀工分開寫清楚。
+- id: a2
+  technique: tech/blanch
+  term: 四季豆放入滾水，大火汆燙後撈起瀝乾
+  inputs: [s_beans_raw]
+  outputs: [s_beans_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 四季豆, target: 顏色轉翠綠、咬起來脆而不生, method: 目測＋試吃}
+  note: 補寫依據：來源只寫四季豆削去兩端對半切，沒有寫加熱；依汆燙常識大火 20–180 秒，取 60–120 秒。
+- id: a3
+  technique: tech/boil
+  term: 雞蛋放入湯鍋，水蓋過蛋，中火煮到全熟，撈起剝殼後切成四等份
+  inputs: [i_egg]
+  outputs: [s_egg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋, target: 蛋白凝固、蛋黃全熟，切開不流動, method: 切開目測}
+  note: 補寫依據：來源只寫水煮蛋煮到熟，沒有寫火力與時間；依煮蛋常識中火 8–10 分鐘。
+- id: a4
+  technique: tech/boil
+  term: 馬鈴薯整顆放入湯鍋，水蓋過馬鈴薯，中火煮到筷子戳得穿，去皮後切粗條
+  inputs: [i_potato]
+  outputs: [s_potato]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 720, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯, target: 筷子戳得穿、中心鬆軟, method: 筷子戳}
+  note: 補寫依據：來源只寫馬鈴薯煮到熟後去皮切粗條，沒有寫時間；依煮馬鈴薯常識中火 12–15 分鐘，以筷子戳得穿為準。
+- id: a5
+  technique: tech/wash_soak
+  term: 美生菜泡冰水 5 分鐘後瀝乾，撕成 5~6 片鋪在盤上
+  inputs: [i_lettuce]
+  outputs: [s_lettuce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 泡冰水約5分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 美生菜, target: 葉片挺脆、瀝到不滴水, method: 目測＋手感}
+  note: 補寫依據：來源作法第 2 步寫泡冰水約 5 分鐘、撕成 5~6 片，時間照原文。
+- id: a6
+  technique: tech/combine
+  term: 白酒醋、橄欖油與鹽拌勻成醬汁
+  inputs: [i_vinegar, i_oil, i_salt]
+  outputs: [s_dressing]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁, target: 油與醋拌到融合、嘗起來酸香不過鹹, method: 目測＋試吃}
+- id: a7
+  technique: tech/assemble
+  term: 把四季豆、牛番茄、馬鈴薯、蛋、鮪魚、黑橄欖與酸豆分區鋪在美生菜上，淋上醬汁
+  inputs: [s_lettuce, s_beans_blanched, s_tomato, s_potato, s_egg, i_tuna, s_olive, i_capers, s_dressing]
+  outputs: [s_final]
+  tool: null
+  completion:
+  - {observe: 整盤沙拉, target: 每片生菜都沾到醬汁、材料分區清楚, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 現拌現上桌，常溫食用，拌好後盡快吃完, method: null, evidence: null, note: 補寫依據：沙拉拌好後生菜會出水，依一般家庭做法現拌現吃。}
+  sensory_target: {color: 翠綠、鮮紅、金黃與黑色交錯, taste: 白酒醋酸香、橄欖油滑順，鮪魚與黑橄欖帶鹹鮮, texture: 美生菜脆、四季豆爽脆、馬鈴薯鬆軟、蛋白彈嫩}
+notes: {total_min: '35', time_basis: 補寫依據：備料約 10 分鐘，煮馬鈴薯 15 分鐘（同時煮蛋 10 分鐘），泡生菜 5 分鐘，調醬與盛盤 5 分鐘，合計約 35 分鐘；超過平日 20 分鐘的門檻，屬週末菜。}

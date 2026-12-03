@@ -1,0 +1,257 @@
+schema_version: '1.0'
+recipe:
+  id: da_qian_gan_shao_yu.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/da_qian_gan_shao_yu
+  name:
+    zh_hant: 大千乾燒魚
+    zh_hans: 大千干烧鱼
+    en: "Dry-Braised Yellow Croaker, Home Style"
+  variant: 家常版
+  summary: 黃魚煎至兩面金黃，另一鍋用五花肉丁與豆瓣醬炒出紅油，加酒、醬油、糖與熱水燒入味，最後淋米醋、澆上收濃的醬汁。
+  cuisine:
+  - {id: cuisine/chuan, basis: 菜名為大千乾燒魚，乾燒是川菜燒法；來源 S1 只提供做法，未寫菜系, claim: primary, evidence: null}
+  - {id: region/sichuan, basis: 川菜名菜，來源 S1 未寫產地, claim: primary, evidence: null}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料黃魚 750 公克，依每人份魚肉約 100–120 公克估算，整條魚可供 4 人。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 做菜菜網〈干燒魚詳細做法教程〉
+    url: "https://www.zuocaicai.com/ganshaoyu/232850.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與十一個步驟皆取自本頁，爐具與鍋具安排依家庭條件調整。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/yellow_croaker
+  label: 黃魚
+  role: 主料
+  qty: {value: 750, unit: g, raw_text: 黃魚：750克, evidence: S1, status: sourced}
+  note: 一尾約 750 公克，去鱗去內臟後擦乾
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 五花肉：100克, evidence: S1, status: sourced}
+  note: 切小丁
+- id: i_douban
+  concept: ing/pixian_chili_bean_paste
+  label: 郫縣豆瓣醬
+  role: 調料
+  optional: true
+  qty: {value: 30, unit: g, raw_text: 郫縣豆瓣：30克, evidence: S1, status: sourced}
+  note: 剁細再用
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 醬油：20克, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  note: 來源材料表寫的是黃酒，台灣用紹興酒即可
+  qty: {value: 15, unit: g, raw_text: 黃酒：15克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 鹽：2克, evidence: S1, status: sourced}
+  note: 豆瓣醬與醬油已有鹹味，鹽只放一點
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 白糖：15克, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 胡椒粉：適量, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫適量，取一小匙
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, qualitative: 適量, raw_text: 蔥：適量, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫適量，取兩根切小段
+- id: i_vinegar
+  concept: ing/rice_vinegar
+  label: 米醋
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 米醋：10克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 3, unit: clove, qualitative: 適量, raw_text: 蒜：適量, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫適量，取三瓣切小丁
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 10, unit: g, qualitative: 適量, raw_text: 姜：适量, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫適量，取一小塊切小丁
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 倒入適量的油, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：煎魚與炒醬汁分開用油，各約一大匙
+- id: i_water
+  concept: ing/water
+  label: 熱水
+  role: 液體
+  qty: {value: 350, unit: ml, qualitative: 適量, raw_text: 倒入適量的熱水, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫適量，取約可蓋到魚身一半的水量
+states:
+- {id: s_prep, label: 切配好的材料, role: intermediate}
+- {id: s_fried_fish, label: 煎至金黃的黃魚, role: intermediate}
+- {id: s_pork_rendered, label: 煸出油的五花肉丁, role: intermediate}
+- {id: s_douban_oil, label: 炒出紅油的豆瓣醬, role: intermediate}
+- {id: s_aromatics, label: 爆香的蔥薑蒜, role: intermediate}
+- {id: s_sauce_base, label: 酒香醬汁, role: intermediate}
+- {id: s_braising_liquid, label: 燒開的湯汁, role: intermediate}
+- {id: s_braising, label: 加蓋燒的魚, role: intermediate}
+- {id: s_braising_turned, label: 翻面續燒的魚, role: intermediate}
+- {id: s_fish_done, label: 燒好盛盤的魚, role: intermediate}
+- {id: s_pan_sauce, label: 鍋中收濃的醬汁, role: intermediate}
+- {id: s_final, label: 大千乾燒魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 魚處理乾淨後擦乾、兩面切花刀；五花肉切丁，蔥切小段，薑、蒜切小丁，豆瓣醬剁細
+  inputs: [i_fish, i_pork_belly, i_scallion, i_ginger, i_garlic, i_douban]
+  outputs: [s_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 魚身與配料, target: 魚身表面乾爽、兩面各劃三至四道淺刀口；五花肉成小丁、蔥成小段、薑蒜成小丁、豆瓣醬剁細, method: 目測與手觸}
+  note: 補寫依據：魚先去鱗去內臟沖淨，用紙巾把表面水分擦乾再切花刀，刀口不劃到骨。
+- id: a2
+  technique: tech/pan_fry
+  term: 鍋燒熱倒少許油，油溫八成熱時放入黃魚，大火煎至兩面金黃後先盛出
+  inputs: [s_prep, i_oil]
+  outputs: [s_fried_fish]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 八成熱時放入魚，大火煎至兩面金黃, evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚皮, target: 兩面呈金黃色、魚皮定型不黏鍋, method: 目測}
+  note: 補寫依據：一般家常煎魚每面約 2–3 分鐘，兩面共 4–6 分鐘；煎魚的油不再重複使用。
+- id: a3
+  technique: tech/stir_fry
+  term: 另起一鍋倒油，放五花肉丁煸炒出油後轉小火
+  inputs: [s_prep, i_oil]
+  outputs: [s_pork_rendered]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 煸炒出油後轉小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 五花肉丁, target: 肉丁出油、邊緣微焦呈金黃, method: 目測}
+  note: 補寫依據：五花肉小丁先以中火煸 3–5 分鐘逼出油脂，再轉小火降油溫。
+- id: a4
+  technique: tech/stir_fry
+  term: 油溫降低後放入剁細的豆瓣醬，小火慢煸
+  inputs: [s_pork_rendered, i_douban]
+  outputs: [s_douban_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 郫縣豆瓣一定要小火慢煸, evidence: S1}
+    duration: {min_s: 90, max_s: 150, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬料, target: 豆瓣醬炒出紅油、香氣明顯且不焦黑, method: 目測與嗅聞}
+  note: 補寫依據：小火慢煸 2–3 分鐘，豆瓣醬才出紅油而不苦。
+- id: a5
+  technique: tech/aromatics
+  term: 放蔥、薑、蒜，中火煸炒幾下轉大火
+  inputs: [s_douban_oil, i_scallion, i_ginger, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 中火煸炒幾下轉大火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 蔥薑蒜香氣出來、邊緣微透未焦, method: 嗅聞與目測}
+  note: 補寫依據：辛香料下鍋約 30–60 秒，約 1 分鐘內香氣出來即可。
+- id: a6
+  technique: tech/stir_fry
+  term: 放入紹興酒、醬油炒出香氣
+  inputs: [s_aromatics, i_wine, i_soy_sauce]
+  outputs: [s_sauce_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 酒氣散掉、醬香與酒香融合, method: 嗅聞}
+  note: 補寫依據：沿用上一步的大火，酒與醬油下鍋炒 30–60 秒讓香氣出來。
+- id: a7
+  technique: tech/combine
+  term: 倒入熱水，放鹽、砂糖、胡椒粉，大火將湯汁燒開
+  inputs: [s_sauce_base, i_water, i_salt, i_sugar, i_pepper]
+  outputs: [s_braising_liquid]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火將湯汁燒開, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 湯汁大滾、鹽與砂糖溶化, method: 目測}
+  note: 補寫依據：湯汁燒開約 1–3 分鐘；熱水約 350 毫升，約可蓋到魚身一半。
+- id: a8
+  technique: tech/braise_red
+  term: 把煎好的魚輕輕放入鍋中，蓋上鍋蓋
+  inputs: [s_fried_fish, s_braising_liquid]
+  outputs: [s_braising]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: 蓋鍋後湯汁再次滾起、魚身完整, method: 目測與聽聲音}
+  note: 補寫依據：魚入鍋後以中火加蓋燒開約 2 分鐘，讓魚身受熱定型再轉小火。
+- id: a9
+  technique: tech/braise_red
+  term: 轉中小火燒 5 分鐘後翻面
+  inputs: [s_braising]
+  outputs: [s_braising_turned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 轉中小火燒至5分鐘翻面, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 轉中小火燒至5分鐘翻面, is_guide: false, status: sourced}
+  completion:
+  - {observe: 魚身, target: 魚身一側熟透、用寬鏟輕推可離鍋, method: 目測與鍋鏟輕推}
+  note: 翻面時魚肉易碎，用較寬的鍋鏟從魚腹下方整片翻過去。
+- id: a10
+  technique: tech/braise_red
+  term: 續燒至湯汁濃稠油亮，將魚撈出盛盤，淋上米醋
+  inputs: [s_braising_turned, i_vinegar]
+  outputs: [s_fish_done, s_pan_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: 湯汁收成濃稠、表面油亮，魚身完整, method: 目測}
+  note: 補寫依據：翻面後以中小火續燒 3–5 分鐘收汁；湯汁快收乾時多晃鍋，避免魚皮黏鍋。
+- id: a11
+  technique: tech/combine
+  term: 鍋中湯汁大火燒開，澆在魚身上
+  inputs: [s_fish_done, s_pan_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火燒開後澆在魚身上, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 醬汁滾起、濃度能掛在魚身上, method: 目測}
+  note: 補寫依據：湯汁大火滾 30–60 秒後離火，均勻澆在魚身上。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 醬汁紅亮冒熱氣時趁熱上桌，擺放不超過 5 分鐘, method: 目測, evidence: null, note: 補寫依據：乾燒魚澆汁後趁熱吃，魚肉與醬汁風味最好。}
+  sensory_target: {color: 魚身金黃、醬汁紅亮, taste: 豆瓣鹹香帶微辣，尾韻有米醋酸香, texture: 外皮微酥、魚肉細嫩}
+notes: {total_min: '32', time_basis: 補寫依據：備料約 10 分鐘、煎魚 4–6 分鐘、炒醬汁約 5 分鐘、燒魚約 12 分鐘，合計 32 分鐘，超過 20 分鐘，屬週末菜。}
