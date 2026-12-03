@@ -1,0 +1,98 @@
+schema_version: '1.0'
+recipe:
+  id: jiangsi_chao_dahuanggua.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiangsi_chao_dahuanggua
+  name:
+    zh_hant: 薑絲炒大黃瓜
+    zh_hans: 姜丝炒黄瓜
+    en: "Stir-Fried Cucumber with Ginger, Taiwanese Style"
+  variant: 台式家常版
+  summary: 大黃瓜切薄片，與爆香的薑絲快炒後加少許水燜軟，清甜爽口。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常熱炒，薑絲爆香、加蓋燜軟，屬日常配菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭常見的大黃瓜家常做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料 200 公克，以蔬菜每人份 100–150 公克估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈薑絲炒大黃瓜〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15067586"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，材料為大黃瓜 200 公克與適量薑絲，作法為爆香、拌炒、加蓋燜熟與鹽調味。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 大黃瓜
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 大黃瓜 200 g, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑絲
+  role: 香料
+  qty: {value: 10, unit: g, qualitative: 適量, raw_text: 薑絲 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依一般家常爆香用量估約 10 公克。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 油鍋爆香薑絲～, evidence: S1, status: inferred, note: 補寫依據：來源未列油量，依炒鍋爆香薑絲估 1 大匙。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 30, unit: ml, raw_text: 一點水加蓋燜熟, evidence: S1, status: inferred, note: 補寫依據：來源只寫一點水，依鍋內燜熟所需估約 30 毫升。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鹽巴調味, evidence: S1, status: inferred, note: 補寫依據：來源只寫以鹽巴調味，未給份量，依 200 公克大黃瓜抓約半小匙。}
+states:
+- {id: s_ginger_oil, label: 爆香薑油, role: intermediate}
+- {id: s_cucumber_stir, label: 拌炒過的大黃瓜, role: intermediate}
+- {id: s_final, label: 薑絲炒大黃瓜, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 爆香薑絲
+  inputs: [i_oil, i_ginger]
+  outputs: [s_ginger_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑絲, target: 邊緣微金黃且香味明顯, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫油鍋爆香薑絲，未寫火力與時間，依爆香常識小火至中火 30–120 秒，取中火 60–120 秒。
+- id: a2
+  technique: tech/stir_fry
+  term: 下大黃瓜拌炒
+  inputs: [s_ginger_oil, i_cucumber]
+  outputs: [s_cucumber_stir]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 大黃瓜片, target: 由白轉半透明、均勻裹上油, method: 目測}
+  note: 補寫依據：來源只寫放入大黃瓜拌炒，未寫火力與時間，依炒法常識中大火至大火 60–300 秒，取中大火 120–180 秒。
+- id: a3
+  technique: tech/braise_red
+  term: 加水加蓋燜熟並以鹽調味
+  inputs: [s_cucumber_stir, i_water, i_salt]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 大黃瓜片, target: 筷子戳得穿、鍋底湯汁略收, method: 筷子戳測與目測}
+  note: 補寫依據：來源只寫一點水加蓋燜熟、鹽巴調味，未寫火力與時間，依煮法常識中火至中大火 180–900 秒，取中火 180–240 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛盤後趁熱上桌，室溫放置不超過 1 小時, method: null, evidence: null, note: 補寫依據：熱炒瓜類趁熱吃口感最好，久放容易出水變軟。}
+  sensory_target: {color: 瓜片半透明淺綠、薑絲金黃, taste: 清甜帶薑香、鹹度剛好, texture: 瓜片軟中帶脆、湯汁略收}
+notes: {total_min: '12', time_basis: 補寫依據：備料約 4 分鐘，爆香 1–2 分鐘、拌炒 2–3 分鐘、加蓋燜 3–4 分鐘，合計約 10–13 分鐘，取 12 分鐘，屬平日可做。}
