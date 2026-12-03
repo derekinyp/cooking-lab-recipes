@@ -511,3 +511,5 @@ concepts:
   - {id: ing/mung_bean, zh: 綠豆, note: "綠豆湯 2026-12-02"}
   - {id: ing/water_hot, zh: 熱水, note: "綠豆湯 2026-12-02"}
   - {id: ing/water_cold, zh: 冷水, note: "綠豆湯 2026-12-02"}
+  - {id: ing/preserved_mustard_green, zh: 福菜, note: "苦瓜鑲肉 2026-12-02"}
+  - {id: ing/egg_liquid, zh: 蛋液, note: "香菇鑲肉 2026-12-02"}

@@ -1,0 +1,143 @@
+schema_version: '1.0'
+recipe:
+  id: yu_tou_mi_fen_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yu_tou_mi_fen_tang
+  name:
+    zh_hant: 芋頭米粉湯
+    zh_hans: 芋头米粉汤
+    en: "Taro Rice Noodle Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 芋頭丁和香菇、蝦米、瘦肉爆香後加高湯煮到鬆軟，再下米粉燜煮，起鍋撒韭菜末的台式家常湯品。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 芋頭配米粉的家常湯品，材料與作法都是台灣家庭日常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 主來源為台灣食譜網站收錄的台式中式料理, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：依高湯1200毫升、每人約300毫升推算約4人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈芋頭米粉湯〉
+    url: "https://www.ytower.com.tw/recipe/G02-016"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟只採用此頁；材料為芋頭1個、米粉1包，作法3步驟，燜煮約3分鐘
+  - id: S2
+    title: 楊桃美食網〈芋頭米粉湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/F01-294"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證用，僅核對材料組合與做法方向，未採用其份量數字
+  extracted_by: [doubao]
+ingredients:
+- id: i_taro
+  concept: ing/taro
+  label: 芋頭
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 芋頭1個, evidence: S1, status: sourced}
+- id: i_rice_noodles
+  concept: ing/rice_vermicelli
+  label: 米粉
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 米粉1包, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork
+  label: 瘦肉
+  role: 輔料
+  qty: {value: 100, unit: g, qualitative: 少許, raw_text: 瘦肉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以一般家常湯品的肉絲份量約100公克計}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦米
+  role: 輔料
+  qty: {value: 10, unit: g, qualitative: 酌量, raw_text: 蝦米酌量, evidence: S1, status: inferred, note: 補寫依據：來源寫「酌量」，以一般家庭爆香用量約10公克計}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 15, unit: g, qualitative: 酌量, raw_text: 香菇酌量, evidence: S1, status: inferred, note: 補寫依據：來源寫「酌量」，以乾香菇約15公克（約4至5朵）計}
+- id: i_chives
+  concept: ing/chives
+  label: 韭菜
+  role: 香料
+  qty: {value: 30, unit: g, qualitative: 少許, raw_text: 韭菜少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以起鍋前撒用的一小把約30公克計}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 1200, unit: ml, qualitative: 適量, raw_text: 高湯適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以4人份每碗約300毫升的湯量計}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，先以1小匙起調，試味道後再增減}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 味精少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以半小匙計}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 起油鍋, evidence: S1, status: inferred, note: 補寫依據：來源作法寫「起油鍋」未給油量，以炒鍋爆香拌炒約2大匙計}
+states:
+- {id: s_cut, label: 切好的芋頭丁、瘦肉絲、香菇絲與韭菜末, role: intermediate}
+- {id: s_noodles_soaked, label: 泡軟的米粉, role: intermediate}
+- {id: s_aromatics, label: 爆香拌炒過的配料與芋頭丁, role: intermediate}
+- {id: s_taro_cooked, label: 芋頭煮熟的湯底, role: intermediate}
+- {id: s_final, label: 芋頭米粉湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 芋頭切丁，瘦肉與香菇切絲，韭菜切末，米粉泡軟備用
+  inputs: [i_taro, i_pork, i_shiitake, i_chives, i_rice_noodles]
+  outputs: [s_cut, s_noodles_soaked]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋頭丁與米粉, target: 芋頭切成約一口大小的丁，米粉泡到軟化、可以彎折, method: 目測與手捏}
+  note: 補寫依據：這步是切料與泡軟，不動火；時間依一般家庭備料與米粉泡軟約10至15分鐘估算
+- id: a2
+  technique: tech/stir_fry
+  term: 起油鍋，將香菇、蝦米與瘦肉爆香，再放入芋頭丁一起拌炒
+  inputs: [i_oil, s_cut]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香氣與芋頭丁表面, target: 香菇、蝦米與瘦肉香氣出來，芋頭丁表面略透、均勻沾到油, method: 目測與嗅覺}
+  note: 補寫依據：來源未寫火力與時間，依爆香小火至中火、拌炒中火，合計約2至4分鐘補寫
+- id: a3
+  technique: tech/combine
+  term: 加入高湯續煮到芋頭熟
+  inputs: [s_aromatics, i_stock]
+  outputs: [s_taro_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋頭丁, target: 筷子戳得穿、邊角略化開，湯色轉為帶芋頭香的微濁, method: 筷子戳與目測}
+  note: 補寫依據：來源只寫「續煮」，未給火力與時間；煮湯以中火10至15分鐘可讓芋頭丁熟透
+- id: a4
+  technique: tech/combine
+  term: 加入米粉燜煮約3分鐘，以調味料調味，起鍋前撒上韭菜末
+  inputs: [s_taro_cooked, s_noodles_soaked, s_cut, i_salt, i_msg]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 約3分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 米粉與韭菜末, target: 米粉吸飽湯汁、呈半透明而不斷裂，韭菜末翠綠，試喝鹹度剛好, method: 目測與試吃}
+  note: 補寫依據：來源寫「繼續燜煮約3分鐘」；火力未寫，以中火維持小滾補寫
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，盛碗後盡快吃完, method: null, evidence: null, note: 補寫依據：米粉放涼會吸湯變軟，起鍋後即上桌}
+  sensory_target: {color: 湯色微濁帶米白、芋頭與米粉呈米白, taste: 湯頭有香菇與蝦米的鮮、芋頭自然甜、鹹度順口, texture: 芋頭鬆軟、米粉滑順帶湯汁}
+notes: {total_min: '37', time_basis: 補寫依據：備料與泡米粉15分鐘＋爆香拌炒4分鐘＋煮芋頭15分鐘＋燜煮3分鐘，共約37分鐘，超過20分鐘，屬週末菜}

@@ -1,0 +1,127 @@
+schema_version: '1.0'
+recipe:
+  id: ku_gua_xiang_rou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ku_gua_xiang_rou
+  name:
+    zh_hant: 苦瓜鑲肉
+    zh_hans: 苦瓜镶肉
+    en: "Bitter Melon Stuffed with Minced Pork, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 苦瓜切圈填入福菜韭菜絞肉餡，加蓋小火燜煎，苦甘鹹鮮的家常配飯菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家庭餐桌與便當常見的鑲肉做法，材料單純、一鍋完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣食譜網站收錄的中式家常主菜，調味用福菜、香油與米酒, claim: primary, evidence: S1}
+  servings: {value: 1, status: inferred, note: 補寫依據：主料苦瓜 100 公克、豬絞肉 80 公克，依蔬菜每人 100–150 公克、肉類每人 100–120 公克估算，約 1 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈苦瓜鑲肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-1611"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《60道人氣快炒便當菜》；材料與三步驟作法完整，份量與步驟只用此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 80, unit: g, raw_text: 豬絞肉80公克, evidence: S1, status: sourced}
+- id: i_bitter_melon
+  concept: ing/bitter_melon
+  label: 苦瓜
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 苦瓜100公克, evidence: S1, status: sourced}
+- id: i_fulcai
+  concept: ing/preserved_mustard_green
+  label: 福菜
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 福菜10公克, evidence: S1, status: sourced}
+- id: i_chive
+  concept: ing/chives
+  label: 韭菜
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 韭菜10公克, evidence: S1, status: sourced}
+- id: i_bouillon
+  concept: ing/chicken_powder
+  label: 鮮雞粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鮮雞粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以半小匙估計。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 白胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以四分之一小匙估計。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 香油少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 小匙估計。}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 米酒少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 小匙估計。}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 太白粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 小匙估計，用來讓餡料較好黏合。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 鍋中倒入適量油燒熱, evidence: S1, status: inferred, note: 補寫依據：來源作法寫「鍋中倒入適量油燒熱」，未列於材料表，以 2 大匙估計。}
+states:
+- {id: s_filling, label: 餡料, role: intermediate}
+- {id: s_rings, label: 苦瓜圈, role: intermediate}
+- {id: s_stuffed, label: 鑲好肉的苦瓜, role: intermediate}
+- {id: s_final, label: 苦瓜鑲肉, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 福菜、韭菜切碎，與豬絞肉及調味料拌成餡料
+  inputs: [i_fulcai, i_chive, i_pork, i_bouillon, i_white_pepper, i_sesame_oil, i_rice_wine, i_starch]
+  outputs: [s_filling]
+  tool: tool/bowl
+  completion:
+  - {observe: 餡料, target: 材料分布均勻、拌出黏性, method: 目測}
+  note: 補寫依據：絞肉以廚房紙巾擦乾、不沖洗；福菜與韭菜洗淨瀝乾後再切碎，餡料較不易出水。
+- id: a2
+  technique: tech/cut
+  term: 苦瓜洗淨切圓段，去籽與內膜
+  inputs: [i_bitter_melon]
+  outputs: [s_rings]
+  tool: tool/knife
+  completion:
+  - {observe: 苦瓜圈, target: 每圈高度相近、籽與白膜挖除乾淨, method: 目測}
+  note: 補寫依據：來源只寫切成適當大小的圓段，未寫厚度，切成方便入口、能站立的圈段。
+- id: a3
+  technique: tech/combine
+  term: 苦瓜圈中央填滿肉餡
+  inputs: [s_rings, s_filling]
+  outputs: [s_stuffed]
+  tool: tool/bowl
+  completion:
+  - {observe: 鑲好的苦瓜, target: 肉餡與圈口齊平、輕壓後不留空隙, method: 目測}
+  note: 補寫依據：填餡時由中央往邊緣輕壓，肉餡與苦瓜圈口齊平，燜煎時較不易散開。
+- id: a4
+  technique: tech/pan_fry
+  term: 鍋中倒油燒熱，放入鑲好肉的苦瓜，加蓋小火燜煎
+  inputs: [s_stuffed, i_oil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 約5分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 苦瓜圈與肉餡, target: 苦瓜邊緣金黃、筷子可輕鬆戳穿、肉汁清澈, method: 目測與筷子戳測}
+  note: 補寫依據：來源寫「加蓋以小火燜煎約5分鐘」，火力與時間依來源；豬絞肉中心須達 71°C（USDA），起鍋前以筷子戳穿最厚處確認熟透。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：含豬絞肉的鑲肉放涼後口感與風味下降，建議趁熱食用。}
+  sensory_target: {color: 苦瓜圈邊緣金黃、瓜身翠綠透亮, taste: 苦甘鹹鮮，尾韻回甘, texture: 苦瓜軟中帶脆，肉餡濕潤多汁}
+notes: {total_min: '15', time_basis: 補寫依據：拌餡、切苦瓜與填餡約 10 分鐘，加蓋燜煎 5 分鐘，合計約 15 分鐘，20 分鐘內可做。}
