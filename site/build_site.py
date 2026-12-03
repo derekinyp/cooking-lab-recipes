@@ -982,9 +982,11 @@ GRP_SUBS = {}   # 組 → {細分: 道數}
 WEST_OTHER_NAME = '其他歐洲'
 MERGE_WEST_OTHER = bool(FACETS.get('merge_west_other_europe'))
 WEST_OTHER = set(FACETS.get('west_other_europe') or [])
+WEST_AMERICAS_NAME = FACETS.get('west_americas_name') or '美洲'
+WEST_AMERICAS = set(FACETS.get('west_americas') or [])
 def _nocai(x): return x[:-1] if x.endswith('菜') and len(x) > 2 else x
 def region_parts(m, plan=None, labels=None):
-    """回傳 (組名, 細分或 None)。不計數。分組看總菜單階段；歐美料理的「其他歐洲」合併由 site/facets.yaml 的 merge_west_other_europe 開關。"""
+    """回傳 (組名, 細分或 None)。不計數。分組看總菜單階段；歐美料理的「其他歐洲」合併由 site/facets.yaml 的 merge_west_other_europe 開關；美國與秘魯併為「美洲」。"""
     ph = PHASES.get(m['slug'])
     if ph:
         st, sub = ph['階段'], (ph.get('細分') or '').strip()
@@ -1001,6 +1003,7 @@ def region_parts(m, plan=None, labels=None):
         return GRP_EIGHT, sub
     sub = _nocai(sub) or '其他'
     if MERGE_WEST_OTHER and sub in WEST_OTHER: sub = WEST_OTHER_NAME
+    if sub in WEST_AMERICAS: sub = WEST_AMERICAS_NAME
     return GRP_WEST, sub
 def region_group(m, plan, labels):
     """回傳篩選用的標記：組名，和（有細分的組）『組名/細分』。"""
@@ -1009,7 +1012,7 @@ def region_group(m, plan, labels):
     GRP_SUBS.setdefault(g, {})[sub] = GRP_SUBS.get(g, {}).get(sub, 0) + 1
     return [g, f'{g}/{sub}']
 def region_label(m, plan=None, labels=None):
-    """卡片與食譜頁抬頭：①台灣家常；②顯示菜系（川菜）；④日式料理或韓國料理；③顯示國家，或合併後的「其他歐洲」。"""
+    """卡片與食譜頁抬頭：①台灣家常；②顯示菜系（川菜）；④日式料理或韓國料理；③顯示國家，或合併後的「其他歐洲」「美洲」。"""
     g, sub = region_parts(m, plan, labels)
     return sub or g
 

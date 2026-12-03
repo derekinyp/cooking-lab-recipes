@@ -14,19 +14,73 @@
     function loadPy(){if(pyState)return;pyState=1;
       fetch('assets/pinyin.json').then(function(r){return r.json();}).then(function(j){finder=ZDFind.create(Fuse,recs,j);pyState=2;run();}).catch(function(){pyState=0;});}
     function vals(c,k){return (c.dataset[k]||'').split('|');}
-    function sel(){var s={};KEYS.forEach(function(k){s[k]=[];});boxes.forEach(function(b){if(!s[b.name])s[b.name]=[];if(b.checked)s[b.name].push(b.value);});return s;}
-    function ok(c,s,skip){for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(k===skip||!s[k].length)continue;var v=vals(c,k);
+    function keyOf(b){return b.name+'\t'+b.value;}
+    function parentVal(v){var i=v.indexOf('/');return i>0?v.slice(0,i):'';}
+    function parentNames(){
+      var o={};boxes.forEach(function(b){if(b.name!=='grp')return;var p=parentVal(b.value);if(p)o[p]=1;});return o;}
+    function kidsOf(p){return boxes.filter(function(b){return b.name==='grp'&&b.value.indexOf(p+'/')===0;});}
+    function boxOf(name,val){for(var i=0;i<boxes.length;i++){if(boxes[i].name===name&&boxes[i].value===val)return boxes[i];}return null;}
+    function syncTree(from){
+      var P=parentNames();
+      if(from&&from.name==='grp'&&P[from.value]){
+        var on=from.checked;kidsOf(from.value).forEach(function(k){k.checked=on;});from.indeterminate=false;
+      }
+      Object.keys(P).forEach(function(p){
+        var pb=boxOf('grp',p);if(!pb)return;
+        var ks=kidsOf(p),n=ks.filter(function(k){return k.checked;}).length;
+        if(n===0){pb.checked=false;pb.indeterminate=false;}
+        else if(n===ks.length){pb.checked=true;pb.indeterminate=false;}
+        else{pb.checked=false;pb.indeterminate=true;}
+      });
+    }
+    function snap(){var st={};boxes.forEach(function(b){st[keyOf(b)]=b.checked;});return st;}
+    function afterClick(st,box){
+      var st2={},k;for(k in st)st2[k]=st[k];
+      var P=parentNames();
+      function get(b){return !!st2[keyOf(b)];}
+      function set(b,v){st2[keyOf(b)]=v;}
+      if(box.name==='grp'&&P[box.value]){
+        var on=!kidsOf(box.value).every(get);
+        set(box,on);kidsOf(box.value).forEach(function(c){set(c,on);});
+      }else{
+        set(box,!get(box));
+        var p=parentVal(box.value),pb=p&&box.name==='grp'?boxOf('grp',p):null;
+        if(pb){var ks=kidsOf(p);set(pb,!!ks.length&&ks.every(get));}
+      }
+      return st2;
+    }
+    function selFrom(st){
+      var s={};KEYS.forEach(function(k){s[k]=[];});
+      boxes.forEach(function(b){if(!s[b.name])s[b.name]=[];if(st[keyOf(b)])s[b.name].push(b.value);});
+      return s;
+    }
+    function sel(){return selFrom(snap());}
+    function ok(c,s){for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(!s[k]||!s[k].length)continue;var v=vals(c,k);
       if(!s[k].some(function(x){return v.indexOf(x)>=0;}))return false;}return true;}
+    function nSel(){
+      var P=parentNames(),n=0;
+      boxes.forEach(function(b){
+        if(!b.checked)return;
+        var p=b.name==='grp'?parentVal(b.value):'';
+        if(p){var pb=boxOf('grp',p);if(pb&&pb.checked)return;}
+        n++;
+      });
+      return n;
+    }
     function run(){
       var q=input.value,hits=finder.search(q),hm=null;
       if(hits){hm={};hits.forEach(function(h){hm[h.slug]=h;});}
-      var s=sel(),shown=0,nsel=boxes.filter(function(b){return b.checked;}).length;
+      var s=sel(),shown=0,nsel=nSel();
       var list=hits?hits.map(function(h){return cardBy[h.slug];}).concat(order.filter(function(c){return !hm[c.dataset.slug];})):order;
       list.forEach(function(c){grid.appendChild(c);});
       order.forEach(function(c){var inQ=!hm||!!hm[c.dataset.slug],vis=inQ&&ok(c,s);c.hidden=!vis;if(vis)shown++;
         var w=c.querySelector('.dc-hit'),t=hm&&hm[c.dataset.slug]?finder.why(hm[c.dataset.slug]):'';w.textContent=t;w.hidden=!t;});
-      boxes.forEach(function(b){var n=order.filter(function(c){return (!hm||hm[c.dataset.slug])&&ok(c,s,b.name)&&vals(c,b.name).indexOf(b.value)>=0;}).length;
-        var l=b.parentNode;l.querySelector('.fopt-n').textContent=n;l.classList.toggle('on',b.checked);l.classList.toggle('zero',n===0&&!b.checked);});
+      var st=snap();
+      boxes.forEach(function(b){
+        var n=order.filter(function(c){return (!hm||hm[c.dataset.slug])&&ok(c,selFrom(afterClick(st,b)));}).length;
+        var l=b.parentNode;l.querySelector('.fopt-n').textContent=n;
+        l.classList.toggle('on',b.checked);l.classList.toggle('part',!!b.indeterminate);l.classList.toggle('zero',n===0);
+      });
       selN.textContent=nsel?'已選 '+nsel+' 項，剩 '+shown+' 道':'';
       go.textContent='看結果（'+shown+' 道）';
       resN.textContent=(q.trim()||nsel)?'找到 '+shown+' 道（全部 '+order.length+' 道）':'共 '+order.length+' 道';
@@ -35,9 +89,9 @@
     input.addEventListener('input',function(){loadPy();clearTimeout(timer);timer=setTimeout(run,120);});
     input.addEventListener('keydown',function(e){if(e.key==='Enter'){input.blur();}});
     clr.addEventListener('click',function(){input.value='';run();input.focus();});
-    boxes.forEach(function(b){b.addEventListener('change',run);});
+    boxes.forEach(function(b){b.addEventListener('change',function(){syncTree(b);run();});});
     go.addEventListener('click',function(){fd.querySelector('.fbox').open=false;(none.hidden?grid:none).scrollIntoView({behavior:'smooth',block:'start'});});
-    fd.querySelector('.f-reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});run();});
+    fd.querySelector('.f-reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;b.indeterminate=false;});run();});
     run();})();}
   var KEY=window.ZD_KEY; if(!KEY) return;
   // 份量倍數

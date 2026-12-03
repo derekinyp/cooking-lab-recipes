@@ -40,3 +40,7 @@ cuisine_labels: {本幫菜: 上海本幫菜, 日本料理: 日本, 韓國料理:
 # 歐美料理裡只有一兩道的國家先併成「其他歐洲」。振達尚未確認這項合併；改成 false 就改回各國分開。
 merge_west_other_europe: true
 west_other_europe: [德國, 奧地利, 瑞士, 希臘, 葡萄牙]
+
+# 歐美料理裡，美國與秘魯併成「美洲」（2026-12-04 06:42 振達裁決）。
+west_americas_name: 美洲
+west_americas: [美國, 秘魯]
