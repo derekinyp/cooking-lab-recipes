@@ -1,0 +1,132 @@
+schema_version: '1.0'
+recipe:
+  id: liang_ban_qie_zi.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/liang_ban_qie_zi
+  name:
+    zh_hant: 涼拌茄子
+    zh_hans: 凉拌茄子
+    en: "Chilled Eggplant with Garlic and Vinegar Sauce, Taiwanese Style"
+  variant: 台式家常版
+  summary: 茄子汆燙後放涼瀝乾冰鎮，淋上蒜末、辣椒末與香菜末調成的醬油醋汁，冰涼爽口。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的涼拌小菜做法，以汆燙取代油炸，調味走醬油與白醋的鹹酸路線, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 調味使用醬油膏與白醋，是台灣家常冷盤的典型組合, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料茄子 300 公克，依每人份蔬菜 100–150 公克估算約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈涼拌茄子(3)〉
+    url: "https://www.ytower.com.tw/recipe/F04-0533"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：食譜出自《幫你配好家常菜》，份量與作法皆依此頁。
+  - id: S2
+    title: 楊桃美食網〈涼拌茄子(1)〉
+    url: "https://www.ytower.com.tw/recipe/F04-129"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同樣是涼拌茄子，採蒸熟手撕、麻油調味，僅供比對，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_qiezi
+  concept: ing/eggplant
+  label: 茄子
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 茄子300公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蒜末10公克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili
+  label: 辣椒末
+  role: 香料
+  optional: true
+  qty: {value: 10, unit: g, raw_text: 辣椒末10公克, evidence: S1, status: sourced}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 香菜末10公克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 0.5, unit: tbsp, raw_text: 醬油1/2大匙, evidence: S1, status: sourced}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 白醋1小匙, evidence: S1, status: sourced}
+- id: i_soy_paste
+  concept: ing/soy_paste
+  label: 醬油膏
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油膏2大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 冷開水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 冷開水2大匙, evidence: S1, status: sourced}
+states:
+- {id: s_qieduan, label: 茄子段, role: intermediate}
+- {id: s_qieduan_shu, label: 汆燙放涼的茄子, role: intermediate}
+- {id: s_sauce, label: 涼拌醬汁, role: intermediate}
+- {id: s_final, label: 涼拌茄子, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 茄子洗淨切段
+  inputs: [i_qiezi]
+  outputs: [s_qieduan]
+  tool: tool/knife
+  completion:
+  - {observe: 茄子段大小, target: 長短粗細相近，方便一口夾取, method: 目測}
+  note: 補寫依據：來源寫「切段」未給長度，依家常冷盤習慣切成方便入口的長段。
+- id: a2
+  technique: tech/blanch
+  term: 沸水汆燙茄子至熟
+  inputs: [s_qieduan]
+  outputs: [s_qieduan_shu]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 沸水, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 茄子皮色, target: 由亮紫轉為深紫、表面略皺, method: 目測}
+  - {observe: 茄子肉身, target: 筷子能輕鬆戳穿，夾起時略微下垂, method: 筷子戳測}
+  note: 補寫依據：來源只寫「汆燙至熟」，未給火力與時間，依汆燙常識以大火、2–3 分鐘為度，撈出後放涼瀝乾再冷藏。
+- id: a3
+  technique: tech/combine
+  term: 拌勻調味料並加入蒜末、辣椒末、香菜末
+  inputs: [i_sugar, i_soy_sauce, i_white_vinegar, i_soy_paste, i_water, i_garlic, i_chili, i_coriander]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁狀態, target: 糖完全化開、醬汁顏色均勻, method: 目測}
+  note: 補寫依據：來源未寫拌合順序，依一般做法先拌乾料與液體調味料，再下辛香料。
+- id: a4
+  technique: tech/combine
+  term: 淋醬拌勻後盛盤
+  inputs: [s_qieduan_shu, s_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁附著, target: 每段茄子都沾到醬色，盤底留有少量醬汁, method: 目測}
+  - {observe: 味道, target: 鹹酸平衡、蒜香與香菜香明顯, method: 試吃}
+  note: 補寫依據：來源寫淋在茄子上即可，補上拌勻與盛盤的動作。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冰涼上桌，拌好當餐吃完, method: null, evidence: null, note: 補寫依據：來源寫冷藏備用，冷盤以冰涼狀態上桌口感最好，拌醬後久放易出水，建議當餐吃完。}
+  sensory_target: {color: 茄子外皮紫亮、醬汁呈琥珀色, taste: 鹹中帶酸、蒜香與香菜香明顯，辣度可依個人口味調整, texture: 茄子軟嫩不爛，咬下仍有水分}
+notes: {total_min: '20', time_basis: 補寫依據：洗切與切末備料約 10 分鐘，汆燙 2–3 分鐘，放涼瀝乾與拌醬約 7 分鐘，合計約 20 分鐘。}

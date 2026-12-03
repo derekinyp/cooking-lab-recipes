@@ -437,3 +437,8 @@ concepts:
   - {id: ing/pine_nut, zh: 松子, note: "青醬義大利麵 2026-12-02"}
   - {id: ing/parmesan_cheese, zh: 帕馬善起司粉, note: "青醬義大利麵 2026-12-02"}
   - {id: ing/chayote_shoots, zh: 龍鬚菜, note: "蒜炒龍鬚菜 2026-12-02"}
+  - {id: ing/pork_slice, zh: 肉片, note: "炒茭白筍 2026-12-02"}
+  - {id: ing/garlic_minced, zh: 蒜末, note: "炒茭白筍 2026-12-02"}
+  - {id: ing/coriander, zh: 香菜末, note: "涼拌茄子 2026-12-02"}
+  - {id: ing/pork_bone_stock, zh: 大骨湯, note: "玉米濃湯 2026-12-02"}
+  - {id: ing/evaporated_milk, zh: 奶水, note: "玉米濃湯 2026-12-02"}

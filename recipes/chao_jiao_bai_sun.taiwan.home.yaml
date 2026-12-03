@@ -1,0 +1,172 @@
+schema_version: '1.0'
+recipe:
+  id: chao_jiao_bai_sun.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chao_jiao_bai_sun
+  name:
+    zh_hant: 炒茭白筍
+    zh_hans: 炒茭白筍
+    en: "Stir-Fried Water Bamboo Shoots, Taiwanese Style"
+  variant: 台式家常版
+  summary: 茭白筍先汆燙定型，再和肉片、紅蘿蔔大火快炒，起鍋前勾一層薄芡，筍塊軟中帶脆、湯汁薄亮。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 家常快炒、以鹽、雞粉與米酒調味的台灣家庭菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣自助餐與便當常見的筍類家常菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：茭白筍 300 公克、肉片 50 公克，以蔬菜每人份 100–150 公克估算約 2 人份，搭配其他菜色更剛好。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈炒茭白筍〉
+    url: "https://www.ytower.com.tw/recipe/F01-0548"
+    level: B
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：出自《自助餐最受歡迎的40道菜》，材料、份量與四道作法全部照此頁。
+  - id: S2
+    title: 楊桃美食網〈清炒茭白筍〉
+    url: "https://www.ytower.com.tw/recipe/F01-0884"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同為筍塊快炒，寫明開中火，用於核對筍塊炒製火候。
+  - id: S3
+    title: 楊桃美食網〈茭白筍炒肉絲〉
+    url: "https://www.ytower.com.tw/recipe/F01-0860"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：筍與肉同炒、蒜末爆香，用於核對下鍋順序。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 茭白筍
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 茭白筍300公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 紅蘿蔔100公克, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_slice
+  label: 肉片
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 肉片50公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: stalk, raw_text: 辣椒1支, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic_minced
+  label: 蒜末
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: 蒜末2小匙, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 太白粉水適量, qualitative: 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，約 2 大匙，以太白粉與水 1 比 1 調開。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 熱一鍋倒入適量的油, qualitative: 適量, evidence: S1, status: inferred, note: 補寫依據：來源只在作法寫倒入適量的油，炒這一鍋約 2 大匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: 水60㏄, evidence: S1, status: sourced}
+states:
+- {id: s_blanched, label: 汆燙好的茭白筍塊, role: intermediate}
+- {id: s_prepared, label: 切好的蔥段、辣椒片、肉片與紅蘿蔔片, role: intermediate}
+- {id: s_aromatics_pork, label: 爆香後炒至變色的肉片, role: intermediate}
+- {id: s_stirred, label: 調味後快炒均勻的筍塊與肉片, role: intermediate}
+- {id: s_final, label: 炒茭白筍, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 筍塊切好先汆燙
+  inputs: [i_bamboo]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入沸水中汆燙至軟, evidence: S1}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 筍塊, target: 邊緣略透、筷子可輕鬆戳穿, method: 目測}
+  note: 補寫依據：水滾後下筍塊，燙到筷子戳得穿的軟度約 90 至 120 秒；先汆燙可避免切口變黑。
+- id: a2
+  technique: tech/cut
+  term: 切配料
+  inputs: [i_scallion, i_chili, i_pork, i_carrot]
+  outputs: [s_prepared]
+  tool: tool/knife
+  completion:
+  - {observe: 配料, target: 蔥切段、辣椒切片、肉片與紅蘿蔔切成相近的小片, method: 目測}
+  note: 補寫依據：肉片用紙巾擦乾再切片，不沖洗，下鍋較不易出水。
+- id: a3
+  technique: tech/aromatics
+  term: 爆香蒜末與蔥段辣椒片，再下肉片炒至變色
+  inputs: [i_oil, i_garlic, s_prepared]
+  outputs: [s_aromatics_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片, target: 由粉紅轉白、邊緣微微上色, method: 目測}
+  note: 補寫依據：來源未寫火候，爆香蒜末、蔥段與辣椒片以中火約 30 至 60 秒聞到香氣，再下肉片炒到變色約 60 至 120 秒，合計 90 至 180 秒。
+- id: a4
+  technique: tech/stir_fry
+  term: 下筍塊與所有調味料大火快炒
+  inputs: [s_aromatics_pork, s_blanched, i_salt, i_chicken_powder, i_cooking_wine, i_water]
+  outputs: [s_stirred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 以大火快炒均勻, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 筍塊與配料, target: 調味料均勻附著、鍋底湯汁略收, method: 目測}
+  note: 補寫依據：大火快炒讓筍塊均勻吃味又不易出水，約 60 至 120 秒。
+- id: a5
+  technique: tech/combine
+  term: 轉中火以太白粉水勾薄芡
+  inputs: [s_stirred, i_starch]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 轉中火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+    thickening: {type: 薄芡, starch_ref: i_starch}
+  completion:
+  - {observe: 湯汁, target: 薄薄一層、能沾附筍塊而不結塊, method: 目測}
+  note: 補寫依據：太白粉水下鍋後拌勻約 30 至 60 秒即可起鍋，久煮會出水。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：勾薄芡的菜放涼會出水，溫熱時口感最好。}
+  sensory_target: {color: 筍塊淡黃、紅蘿蔔橘紅，表面帶一層薄亮芡, taste: 鹹鮮帶筍甜與淡淡米酒香，辣度可另外調整, texture: 筍塊軟中帶脆、肉片滑嫩}
+notes: {total_min: '15', time_basis: 補寫依據：備料切配約 5 分鐘，汆燙 2 分鐘、爆香炒肉 3 分鐘、快炒與勾芡 3 分鐘，合計約 15 分鐘，20 分鐘內可上桌，屬平日可做。}

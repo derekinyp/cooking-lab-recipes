@@ -1,0 +1,132 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_shu_cai_tang.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_shu_cai_tang
+  name:
+    zh_hant: 義式蔬菜湯
+    zh_hans: 义式蔬菜汤
+    en: "Italian Vegetable Soup, Home Style"
+  variant: 義式家常版
+  summary: 番茄、洋蔥與高麗菜用高湯煮滾，再以番茄醬提味，湯色清亮、蔬菜軟而不爛的家常蔬菜湯。
+  cuisine:
+  - {id: cuisine/italian, basis: 以番茄、洋蔥、甜椒與高湯熬煮，屬義式家常湯品的用料組合, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 同站分類歸於西式湯品，做法與用料貼近義大利家常蔬菜湯, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：高湯 800㏄ 依每人 250–300㏄ 計，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈義式蔬菜湯〉
+    url: "https://www.ytower.com.tw/recipe/F01-1023"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與三步作法全部採用此頁，出處《簡餐變好吃撇步大公開》。
+  - id: S2
+    title: 楊桃美食網〈義式蔬菜湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/F01-1318"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同站另一份蔬菜湯，僅作風味與用料方向的參考，份量與步驟未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 蕃茄2顆, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥1顆, evidence: S1, status: sourced}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 甜椒
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 甜椒50公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 主料
+  qty: {value: 30, unit: g, raw_text: 紅蘿蔔30公克, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 高麗菜100公克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 800, unit: ml, raw_text: 高湯800㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 番茄醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 蕃茄醬3大匙, evidence: S1, status: sourced}
+- id: i_pepper_powder
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 胡椒粉1/2小匙, evidence: S1, status: sourced}
+states:
+- {id: s_tomato_peeled, label: 去皮番茄丁, role: intermediate}
+- {id: s_prepped_veg, label: 切好的蔬菜料, role: intermediate}
+- {id: s_soup_base, label: 煮滾的蔬菜湯, role: intermediate}
+- {id: s_final, label: 義式蔬菜湯, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 番茄汆燙去皮切丁
+  inputs: [i_tomato]
+  outputs: [s_tomato_peeled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄表皮, target: 表皮裂開、放涼後可順手撕下, method: 目測}
+  note: 補寫依據：來源只寫「燙熟去皮」，未給火力與時間，依汆燙常識以大火 1–3 分鐘煮至皮裂，撈起放涼再撕皮切丁。
+- id: a2
+  technique: tech/cut
+  term: 洋蔥、紅蘿蔔去皮切丁，高麗菜與甜椒切小塊
+  inputs: [s_tomato_peeled, i_onion, i_carrot, i_cabbage, i_bell_pepper]
+  outputs: [s_prepped_veg]
+  tool: tool/knife
+  completion:
+  - {observe: 切好的蔬菜大小, target: 番茄、洋蔥、紅蘿蔔成約一口小丁，高麗菜與甜椒成小塊, method: 目測}
+  note: 補寫依據：來源只寫切丁、切小塊，未給大小，依一般家庭湯品切成約 1 公分大小、受熱一致。
+- id: a3
+  technique: tech/combine
+  term: 蔬菜料與高湯下鍋煮至沸騰
+  inputs: [s_prepped_veg, i_stock]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 540, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 全面滾沸、蔬菜浮起且邊緣略透, method: 目測}
+  note: 補寫依據：來源只寫「煮至沸騰」，未給火力與時間，依煮湯常識以中火 9–10 分鐘煮滾。
+- id: a4
+  technique: tech/combine
+  term: 加入鹽、番茄醬與胡椒粉拌勻
+  inputs: [s_soup_base, i_salt, i_ketchup, i_pepper_powder]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯色與鹹淡, target: 湯色轉為均勻的番茄紅、鹹淡順口, method: 試吃}
+  note: 補寫依據：來源只寫「拌勻即可」，未給時間，調味料下鍋拌勻約 1 分鐘即可起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，煮好 30 分鐘內食用完畢, method: null, evidence: null, note: 補寫依據：湯品趁熱喝風味最佳，室溫放置不宜超過 2 小時。}
+  sensory_target: {color: 清亮的番茄紅湯色, taste: 蔬菜清甜、尾韻帶番茄微酸, texture: 蔬菜軟而不爛、湯汁清爽不稠}
+notes: {total_min: '20', time_basis: 補寫依據：備料約 8 分鐘、汆燙 1 分鐘、煮滾 10 分鐘、調味拌勻 1 分鐘，合計約 20 分鐘，屬平日可做。}
