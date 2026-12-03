@@ -1,0 +1,140 @@
+schema_version: '1.0'
+recipe:
+  id: dong_gua_ge_li_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/dong_gua_ge_li_tang
+  name:
+    zh_hant: 冬瓜蛤蜊湯
+    zh_hans: 冬瓜蛤蜊汤
+    en: "Winter Melon and Clam Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 冬瓜與豬小排先以小火煮透，起鍋前才下蛤蜊，湯清味鮮的台式家常湯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以豬小排、冬瓜、蛤蜊搭配薑片與柴魚素調味的台式家常湯品，一鍋到底、以湯鍋完成, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭常見的家常湯，材料在傳統市場與超市都容易買到, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬小排 300 公克、冬瓜 350 公克、蛤蜊 300 公克，以肉類每人約 100 公克估算為 3 人份；湯水 2000 毫升三人分食，每人約 600 毫升。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈冬瓜蛤蜊湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/F04-0274"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源摘要：出自《客人最愛的請客菜》，材料與作法完整，含豬小排、冬瓜塊、薑片與蛤蜊，份量與步驟均以此頁為準。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_spare_rib
+  label: 豬小排
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 豬小排300公克, evidence: S1, status: sourced}
+- id: i_dong_gua
+  concept: ing/winter_melon
+  label: 冬瓜
+  role: 主料
+  qty: {value: 350, unit: g, raw_text: 冬瓜350公克, evidence: S1, status: sourced}
+- id: i_clam
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 蛤蜊300公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 6, unit: slice, raw_text: 薑片6片, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 水2000㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_bonito
+  concept: ing/bonito_flakes
+  label: 柴魚素
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 柴魚素少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以 1 公克估算，約一小撮。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 料理米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 料理米酒1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_clam_ready, label: 吐砂後的蛤蜊, role: intermediate}
+- {id: s_pork_blanched, label: 汆燙後的豬小排, role: intermediate}
+- {id: s_dong_gua_cut, label: 冬瓜塊與薑片, role: intermediate}
+- {id: s_broth, label: 冬瓜豬小排湯底, role: intermediate}
+- {id: s_final, label: 冬瓜蛤蜊湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蛤蜊泡入加鹽清水，靜置吐砂備用
+  inputs: [i_clam]
+  outputs: [s_clam_ready]
+  tool: tool/bowl
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊, target: 殼緊閉，水略濁，輕敲有回應, method: 目測}
+  note: 補寫依據：此步不開火，只在鹽水中靜置，以一般家庭做法取 30–60 分鐘讓蛤蜊吐砂，時間另計不列入總時間；鹽為調味料份量外。
+- id: a2
+  technique: tech/blanch
+  term: 豬小排以紙巾擦乾，放入沸水汆燙去除血水
+  inputs: [i_pork]
+  outputs: [s_pork_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 沸水, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬小排, target: 外表轉白，浮沫浮起, method: 目測}
+  note: 補寫依據：生肉以紙巾擦乾取代沖洗；汆燙時間依常識表大火 20–180 秒，取 60–120 秒。
+- id: a3
+  technique: tech/cut
+  term: 冬瓜去皮切小塊，薑切片
+  inputs: [i_dong_gua, i_ginger]
+  outputs: [s_dong_gua_cut]
+  tool: tool/knife
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冬瓜塊, target: 去皮去籽乾淨，大小相近, method: 目測}
+  note: 補寫依據：此步不開火；切塊與切片時間依一般家庭備料速度取 3–5 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 鍋中加水煮滾，放入豬小排、冬瓜塊與薑片，小火煮 40 分鐘
+  inputs: [i_water, s_pork_blanched, s_dong_gua_cut]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 2400, max_s: 2400, raw: 約40分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 冬瓜與豬小排, target: 冬瓜邊角透亮、筷子戳得穿，豬小排軟嫩, method: 筷子戳}
+  note: 補寫依據：火力與時間依來源所寫的小火約 40 分鐘；水量以能蓋過材料為準。
+- id: a5
+  technique: tech/combine
+  term: 加入蛤蜊煮至開口，下鹽、柴魚素與料理米酒拌勻
+  inputs: [s_broth, s_clam_ready, i_salt, i_bonito, i_wine]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊與湯, target: 蛤蜊殼開口，湯色清澄, method: 目測}
+  - {observe: 湯頭, target: 鹹淡適中，帶蛤蜊鮮味, method: 試吃}
+  note: 補寫依據：湯已滾，加蛤蜊後轉中火；蛤蜊開口時間依常識表煮 180–900 秒取短段 120–240 秒，開口即關火避免肉縮。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯滾時盛碗，趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：蛤蜊湯冷後鮮味下降、蛤蜊肉易變硬，建議起鍋後盡快上桌。}
+  sensory_target: {color: 湯色清亮略帶乳白, taste: 蛤蜊鮮味與冬瓜清甜，鹹度輕, texture: 冬瓜軟透、蛤蜊肉嫩、豬小排軟而不柴}
+notes: {total_min: '56', time_basis: 補寫依據：備料約 10 分鐘（冬瓜去皮切塊、薑切片、豬小排擦乾），汆燙約 2 分鐘，小火煮 40 分鐘，加蛤蜊至開口約 3 分鐘，調味拌勻約 1 分鐘，合計約 56 分鐘；超過 20 分鐘，屬週末菜；蛤蜊吐砂的 30–60 分鐘另計。}

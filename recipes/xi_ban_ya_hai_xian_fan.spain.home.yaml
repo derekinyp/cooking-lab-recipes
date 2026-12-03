@@ -1,0 +1,220 @@
+schema_version: '1.0'
+recipe:
+  id: xi_ban_ya_hai_xian_fan.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_ban_ya_hai_xian_fan
+  name:
+    zh_hant: 西班牙海鮮飯
+    zh_hans: 西班牙海鲜饭
+    en: "Spanish Seafood Paella, Home-Style"
+  variant: 西班牙家常版
+  summary: 紅花米與雞湯同鍋燜煮，鋪上蝦、蛤蜊、貽貝與花枝，米粒吸飽海高湯汁的一鍋飯。
+  cuisine:
+  - {id: cuisine/spanish, basis: 以番紅花米、橄欖油與多種海鮮同鍋燜煮的西班牙飯食, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 源自西班牙瓦倫西亞一帶的海鮮飯做法, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：來源未寫份數，雞腿肉與海鮮主料合計 320 公克，以每人約 100–120 公克推算為 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈西班牙海鮮飯(2)〉
+    url: "https://www.ytower.com.tw/recipe/G01-544"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《快樂廚房雜誌第35期》；份量與步驟均依此頁，酸鹹與海鮮料項沿用原文
+  - id: S2
+    title: 楊桃美食網〈西班牙海鮮飯(1)〉
+    url: "https://www.ytower.com.tw/recipe/B03-091"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《咖啡館輕食》；僅用於對照米先炒過、海鮮後下鍋的說法，份量與步驟不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_saffron_rice
+  concept: ing/saffron_rice
+  label: 紅花米
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 紅花米120g, evidence: S1, status: sourced}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 雞湯
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 雞湯100ml, evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白葡萄酒
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: 白酒60ml, evidence: S1, status: sourced}
+- id: i_chicken_thigh
+  concept: ing/chicken_thigh
+  label: 雞腿肉
+  role: 主料
+  qty: {value: 40, unit: g, raw_text: 雞腿肉40g, evidence: S1, status: sourced}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 三色椒塊
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 三色椒塊20g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥塊
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 洋蔥塊20g, evidence: S1, status: sourced}
+- id: i_sausage
+  concept: ing/hungarian_sausage
+  label: 匈牙利辣腸
+  role: 輔料
+  optional: true
+  qty: {value: 2, unit: slice, raw_text: 匈牙利辣腸2片, evidence: S1, status: sourced}
+- id: i_fish
+  concept: ing/fresh_fish
+  label: 鮮魚
+  role: 主料
+  qty: {value: 40, unit: g, raw_text: 鮮魚40g, evidence: S1, status: sourced}
+- id: i_mussel
+  concept: ing/mussel
+  label: 貽貝（淡菜）
+  role: 主料
+  qty: {value: 40, unit: g, raw_text: 貽貝40g, evidence: S1, status: sourced}
+- id: i_clam
+  concept: ing/clam
+  label: 海瓜子
+  role: 主料
+  qty: {value: 40, unit: g, raw_text: 海瓜子40g, evidence: S1, status: sourced}
+- id: i_squid
+  concept: ing/squid
+  label: 花枝
+  role: 主料
+  qty: {value: 20, unit: g, raw_text: 花枝20g, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 草蝦
+  role: 主料
+  qty: {value: 60, unit: g, raw_text: 草蝦60g, evidence: S1, status: sourced}
+- id: i_scallop
+  concept: ing/scallop
+  label: 干貝
+  role: 主料
+  qty: {value: 20, unit: g, raw_text: 干貝20g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 胡椒少許, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 20, unit: ml, raw_text: 橄欖油20ml, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 蕃茄丁
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 加入蕃茄丁、青豆仁及蝦夷蔥即可, evidence: S1, status: inferred, note: 補寫依據：來源只在作法與配菜列出蕃茄丁，未給份量，以三分之一顆番茄約 30 公克估算}
+- id: i_peas
+  concept: ing/green_peas
+  label: 青豆仁
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 加入蕃茄丁、青豆仁及蝦夷蔥即可, evidence: S1, status: inferred, note: 補寫依據：來源只在作法與配菜列出青豆仁，未給份量，以一小把約 20 公克估算}
+- id: i_chives
+  concept: ing/chives
+  label: 蝦夷蔥
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 盤飾：蝦夷蔥, evidence: S1, status: inferred, note: 補寫依據：來源只寫盤飾用的蝦夷蔥，未給份量，以一小把約 5 公克估算}
+states:
+- {id: s_chicken_browned, label: 煎香的雞腿肉, role: intermediate}
+- {id: s_base_toasted, label: 炒香的紅花米與蔬菜, role: intermediate}
+- {id: s_wine_reduced, label: 收乾白酒的炒米, role: intermediate}
+- {id: s_stock_boiling, label: 雞湯煮滾的米飯, role: intermediate}
+- {id: s_seafood_steamed, label: 燜熟的海鮮飯, role: intermediate}
+- {id: s_final, label: 西班牙海鮮飯, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 鍋子預熱後倒入橄欖油，把擦乾的雞腿肉煎到表面金黃上色。
+  inputs: [i_olive_oil, i_chicken_thigh]
+  outputs: [s_chicken_browned]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿肉表面, target: 金黃上色、邊緣微微焦香, method: 目測}
+  - {observe: 雞腿肉中心, target: 筷子戳得穿、切面不帶血水, method: 筷子戳}
+  note: 補寫依據：來源只寫「煎至上色」，未給火力與時間；依煎香肉塊的常用中大火 3–5 分鐘補寫，雞肉中心須熟透（後台食安值 74°C）。
+- id: a2
+  technique: tech/stir_fry
+  term: 放入三色椒塊、洋蔥塊與辣腸丁拌炒，再倒入紅花米炒到米粒油亮、香氣出來。
+  inputs: [s_chicken_browned, i_bell_pepper, i_onion, i_sausage, i_saffron_rice]
+  outputs: [s_base_toasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與米粒, target: 洋蔥變軟、米粒裹上一層油而油亮, method: 目測}
+  - {observe: 鍋中香氣, target: 散出蔬菜與番紅花的香氣, method: 聞氣味}
+  note: 補寫依據：來源未寫火力與時間，依炒香蔬菜與生米的中火 2–3 分鐘補寫；米粒先炒過可避免燜煮時糊掉。
+- id: a3
+  technique: tech/stir_fry
+  term: 倒入白酒，翻炒到湯汁幾乎收乾、酒氣散去。
+  inputs: [s_base_toasted, i_white_wine]
+  outputs: [s_wine_reduced]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋底, target: 幾乎沒有水分、聞不到酒氣, method: 目測與聞氣味}
+  note: 補寫依據：來源寫「待水份收乾」但未給火力與時間，依收乾白酒的中大火 1–2 分鐘補寫。
+- id: a4
+  technique: tech/combine
+  term: 加入雞湯、鹽與胡椒拌勻，煮到湯汁大滾，再把米粒集中攤平在鍋底。
+  inputs: [s_wine_reduced, i_chicken_stock, i_salt, i_pepper]
+  outputs: [s_stock_boiling]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 湯汁大滾、氣泡連續冒出, method: 目測}
+  - {observe: 米粒, target: 均勻攤平在鍋底、厚度一致, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依煮滾湯汁的中大火 3–5 分鐘補寫。
+- id: a5
+  technique: tech/combine
+  term: 把鮮魚、貽貝、海瓜子、花枝、草蝦與干貝平均鋪在米上，加蓋後以中小火燜 15 分鐘。
+  inputs: [s_stock_boiling, i_fish, i_mussel, i_clam, i_squid, i_shrimp, i_scallop]
+  outputs: [s_seafood_steamed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 以中小火燜煮15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦殼與蛤蜊, target: 蝦殼轉紅、蛤蜊與海瓜子開口, method: 目測}
+  - {observe: 鍋邊聲音, target: 由滾動聲轉為細微滋滋聲, method: 聽聲音}
+  - {observe: 魚肉與花枝, target: 筷子戳得穿、中心不透明, method: 筷子戳}
+  note: 補寫依據：火力與時間依來源「以中小火燜煮15分鐘」；魚、蝦、花枝中心須達後台食安值 63°C，蛤蜊未開口者挑掉。
+- id: a6
+  technique: tech/combine
+  term: 開蓋後加入蕃茄丁、青豆仁與蝦夷蔥，輕輕拌勻後即可起鍋。
+  inputs: [s_seafood_steamed, i_tomato, i_peas, i_chives]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 配料與米粒, target: 番茄丁與青豆均勻散佈、米粒鬆軟不糊, method: 目測}
+  note: 補寫依據：來源只寫最後加入配料，未給火力與時間，依拌入配料的小火 30–60 秒補寫。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：海鮮飯放涼後米粒會變硬，海鮮也易生腥味，依一般家常做法建議趁熱上桌並在 30 分鐘內吃完}
+  sensory_target: {color: 米粒金黃帶橘紅、海鮮點綴其中, taste: 海鮮鮮甜、帶番紅花香與辣腸鹹香, texture: 米粒鬆軟吸汁、蝦與花枝彈牙}
+notes: {total_min: '45', time_basis: 補寫依據：備料約 20 分鐘，加上各步驟合計約 25 分鐘，總計約 45 分鐘；超過 20 分鐘，列為週末菜}

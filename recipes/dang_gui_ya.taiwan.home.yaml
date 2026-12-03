@@ -1,0 +1,143 @@
+schema_version: '1.0'
+recipe:
+  id: dang_gui_ya.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/dang_gui_ya
+  name:
+    zh_hant: 當歸鴨
+    zh_hans: 当归鸭
+    en: "Angelica Duck Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 以當歸、川芎、熟地與桂枝熬出藥材湯底，再放土番鴨小火燉至軟嫩，湯頭溫潤帶藥香，是台灣家庭常見的冬令補湯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以藥材湯底燉煮全鴨，調味單純，屬台灣家庭常做的藥膳湯品。, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 使用土番鴨、米酒與台灣常見中藥材，為台灣家常當歸鴨作法。, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：土番鴨1隻與4000㏄湯量，以每人一份帶骨鴨肉與一碗湯估算，約8人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈當歸鴨〉
+    url: "https://www.ytower.com.tw/recipe/A05-053"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料份量與作法皆照此頁，頁面標示出自《羊肉爐薑母鴨》。
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck
+  concept: ing/duck
+  label: 土番鴨
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 土番鴨1隻, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: 米酒1瓶, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 5, unit: slice, raw_text: 薑片5片, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 4000, unit: ml, raw_text: 水4000㏄, evidence: S1, status: sourced}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 枸杞1錢, evidence: S1, status: sourced}
+- id: i_cassia_twig
+  concept: ing/cassia_twig
+  label: 桂枝
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 桂枝1錢, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: 八角3粒, evidence: S1, status: sourced}
+- id: i_danggui
+  concept: ing/angelica_root
+  label: 當歸
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 當歸2錢, evidence: S1, status: sourced}
+- id: i_chuanxiong
+  concept: ing/chuanxiong_root
+  label: 川芎
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 川芎2錢, evidence: S1, status: sourced}
+- id: i_shudi
+  concept: ing/prepared_rehmannia
+  label: 熟地
+  role: 香料
+  qty: {value: 1, unit: slice, raw_text: 熟地1片, evidence: S1, status: sourced}
+- id: i_chicken_bouillon
+  concept: ing/chicken_powder
+  label: 雞精粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞精粉1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_duck_pieces, label: 鴨肉塊, role: intermediate}
+- {id: s_blanched_duck, label: 汆燙鴨肉, role: intermediate}
+- {id: s_herb_broth, label: 藥材湯底, role: intermediate}
+- {id: s_final, label: 當歸鴨, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 鴨肉剁塊擦乾
+  inputs: [i_duck]
+  outputs: [s_duck_pieces]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鴨肉塊, target: 大小約一口的帶骨塊，表面乾爽, method: 目測}
+  note: 補寫依據：剁塊與擦乾約10～15分鐘；生鴨肉只用紙巾擦乾，不在水龍頭下沖洗。
+- id: a2
+  technique: tech/blanch
+  term: 汆燙鴨肉去血水
+  inputs: [s_duck_pieces]
+  outputs: [s_blanched_duck]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾水汆燙, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: 2～3分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鴨肉表面與湯水, target: 肉色轉白、血水雜質浮出, method: 目測}
+  - {observe: 鴨肉表面, target: 表面殘渣沖淨、瀝乾, method: 目測}
+  note: 補寫依據：汆燙後以冷水沖去表面殘渣，下鍋前再次瀝乾。
+- id: a3
+  technique: tech/braise_red
+  term: 煮藥材湯底
+  inputs: [i_water, i_cooking_wine, i_ginger, i_goji, i_cassia_twig, i_star_anise, i_danggui, i_chuanxiong, i_shudi]
+  outputs: [s_herb_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 約30分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯色與香氣, target: 湯色轉深、聞得到當歸與桂枝香氣, method: 目測與嗅聞}
+  note: 補寫依據：蓋緊鍋蓋以小火煮，中途不開蓋，讓藥材香氣充分留在湯裡。
+- id: a4
+  technique: tech/braise_red
+  term: 鴨肉入藥湯燉煮
+  inputs: [s_blanched_duck, s_herb_broth, i_chicken_bouillon]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 約1小時, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鴨肉, target: 筷子可輕鬆戳穿、肉質軟嫩, method: 筷子測試}
+  - {observe: 湯汁, target: 湯色深褐、表面浮油清澈, method: 目測}
+  - {observe: 味道, target: 藥香溫潤、鹹度適中, method: 試吃}
+  note: 補寫依據：雞精粉在熄火前加入拌勻，先試味道再調整用量。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗上桌，湯與鴨肉一起食用，放涼前吃完, method: null, evidence: null, note: 補寫依據：藥膳湯趁熱較順口，室溫放久容易走味。}
+  sensory_target: {color: 湯色深琥珀，鴨肉呈醬褐色, taste: 當歸與川芎的藥香溫潤，湯頭鹹鮮回甘, texture: 鴨肉軟嫩，筷子一戳即穿}
+notes: {total_min: '108', time_basis: 補寫依據：剁塊與擦乾15分鐘、汆燙3分鐘、煮藥湯30分鐘、燉煮60分鐘，合計108分鐘，超過20分鐘，屬週末菜。}

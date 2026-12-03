@@ -1,0 +1,152 @@
+schema_version: '1.0'
+recipe:
+  id: yao_dun_pai_gu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yao_dun_pai_gu
+  name:
+    zh_hant: 藥燉排骨
+    zh_hans: 药炖排骨
+    en: "Herbal Rib Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 以現成藥燉包搭配排骨、薑片與冰糖小火慢燉，起鍋前以鹽調味並拌入枸杞米酒，湯清味甘。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭以現成藥燉包燉補湯的家常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 藥燉排骨為台灣常見的夜市與家庭補湯, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：排骨 900 公克以每人約 110 公克計，湯量 2500 毫升以每碗約 300 毫升計，約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈藥燉排骨〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16725601"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟依此頁，材料與作法敘述最完整。
+  - id: S2
+    title: Cookpad 台灣〈藥燉排骨〉電鍋版
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16043998"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：以電鍋燉煮，僅參照流程，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_spare_ribs
+  concept: ing/pork_ribs
+  label: 排骨
+  role: 主料
+  qty: {value: 900, unit: g, raw_text: 排骨 1.5-2 斤, evidence: S1, status: sourced, note: 補寫依據：1 台斤約 600 公克，取 1.5 斤約 900 公克。}
+- id: i_herbal_packet
+  concept: ing/herbal_soup_packet
+  label: 藥燉排骨藥包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 現成藥燉排骨藥包 1 包, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑片、蔥段 適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：材料表寫「適量」，作法寫薑片 3 片，取 3 片。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 薑片、蔥段 適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫「適量」，以 1 根蔥段計。}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: cup, raw_text: 米酒 1碗/3大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine_goji
+  concept: ing/cooking_wine
+  label: 米酒（泡枸杞用）
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 枸杞泡3大匙米酒備用, evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: 冰糖 25 g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 鹽 2 茶匙, evidence: S1, status: sourced}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: 枸杞泡3大匙米酒備用, evidence: S1, status: inferred, note: 補寫依據：來源只寫以 3 大匙米酒浸泡，枸杞用量以 1 大匙計。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2500, unit: ml, raw_text: 加入水2500ml, evidence: S1, status: sourced}
+states:
+- {id: s_blanched_ribs, label: 汆燙好的排骨, role: intermediate}
+- {id: s_goji_wine, label: 枸杞米酒, role: intermediate}
+- {id: s_stewed_soup, label: 燉好的藥燉排骨湯, role: intermediate}
+- {id: s_rested_soup, label: 燜過的藥燉排骨湯, role: intermediate}
+- {id: s_final, label: 藥燉排骨, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 排骨與蔥、薑、米酒一起汆燙去腥
+  inputs: [i_spare_ribs, i_scallion, i_ginger, i_cooking_wine]
+  outputs: [s_blanched_ribs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 開火煮至沸騰，煮滾後再多煮個1分鐘, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 煮滾後再多煮個1分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 排骨與水, target: 表面變色、浮沫浮起, method: 目測}
+  note: 補寫依據：來源只寫沸騰後再煮 1 分鐘，未寫煮滾所需時間；汆燙後瀝乾並以紙巾擦乾，不沖洗。
+- id: a2
+  technique: tech/combine
+  term: 枸杞以米酒浸泡
+  inputs: [i_goji, i_cooking_wine_goji]
+  outputs: [s_goji_wine]
+  tool: tool/bowl
+  completion:
+  - {observe: 枸杞, target: 脹軟、米酒略帶顏色, method: 目測}
+  note: 補寫依據：來源未寫浸泡時間，以泡到枸杞脹軟為準。
+- id: a3
+  technique: tech/lu
+  term: 排骨、藥包、薑片、冰糖與米酒入湯鍋小火燉煮
+  inputs: [s_blanched_ribs, i_herbal_packet, i_ginger, i_white_sugar, i_cooking_wine, i_water]
+  outputs: [s_stewed_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 4800, max_s: 5400, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 排骨與湯, target: 筷子戳得穿、湯色轉深且藥材香氣明顯, method: 目測與試吃}
+  note: 補寫依據：家中沒有壓力鍋，改用湯鍋小火燉 80–90 分鐘；火力依燉滷常識採小火。
+- id: a4
+  technique: tech/combine
+  term: 關火燜 30 分鐘
+  inputs: [s_stewed_soup]
+  outputs: [s_rested_soup]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 燜30分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯與排骨, target: 湯面平靜、排骨更軟, method: 目測}
+  note: 補寫依據：來源寫燜 30 分鐘，未另註火力，此步不開火。
+- id: a5
+  technique: tech/combine
+  term: 回爐加熱並以鹽調味，拌入枸杞米酒
+  inputs: [s_rested_soup, i_salt, s_goji_wine]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 取出放置瓦斯爐上煮一下，並調入鹽, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯, target: 鹽拌勻、湯再滾起即可起鍋, method: 目測與試吃}
+  note: 補寫依據：來源寫「煮一下」，以中火 2–3 分鐘計。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，離火後 30 分鐘內喝完, method: null, evidence: null, note: 補寫依據：補湯放涼後風味與香氣下降，以離火 30 分鐘內為宜。}
+  sensory_target: {color: 湯色清澈帶琥珀, taste: 藥材清香、入口回甘, texture: 排骨軟嫩、枸杞微甜}
+notes: {total_min: '150', time_basis: 補寫依據：備料約 10 分鐘、汆燙 8 分鐘、泡枸杞 5 分鐘、小火燉 80–90 分鐘、燜 30 分鐘、調味 3 分鐘，合計約 150 分鐘；超過 20 分鐘，屬週末菜。}

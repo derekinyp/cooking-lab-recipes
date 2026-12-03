@@ -61,6 +61,7 @@ concepts:
   - {id: ing/butter, zh: 奶油, alt: [butter], note: "GBC_HEATHCOTE、LCB、GISSLEN"}
   - {id: ing/shallot, zh: 紅蔥頭, alt: [紅蔥, shallot], note: GBC_HEATHCOTE}
   - {id: ing/red_wine, zh: 紅酒, alt: [紅葡萄酒], broader: ing/wine_red_or_white, note: GBC_HEATHCOTE}
+  - {id: ing/white_wine, zh: 白葡萄酒, alt: [白酒（葡萄酒）], broader: ing/wine_red_or_white, note: "西班牙海鮮飯 2026-12-03"}
   - {id: ing/double_cream, zh: 高脂鮮奶油, alt: [double cream], note: "GBC_HEATHCOTE；英國 double cream，乳脂含量原文未寫"}
   - {id: ing/brandy, zh: 白蘭地, alt: [], note: GBC_HEATHCOTE}
   - {id: ing/sea_salt, zh: 海鹽, alt: [], broader: ing/salt, note: GBC_HEATHCOTE}
@@ -458,3 +459,12 @@ concepts:
   - {id: ing/fish_ball, zh: 魚丸, note: "魚丸湯 2026-12-02"}
   - {id: ing/tempura, zh: 甜不辣, note: "蘿蔔湯 2026-12-02"}
   - {id: ing/pepper, zh: 胡椒, note: "蘿蔔湯 2026-12-02"}
+  - {id: ing/saffron_rice, zh: 紅花米, note: "西班牙海鮮飯 2026-12-02"}
+  - {id: ing/hungarian_sausage, zh: 匈牙利辣腸, note: "西班牙海鮮飯 2026-12-02"}
+  - {id: ing/mussel, zh: 貽貝, note: "西班牙海鮮飯 2026-12-02"}
+  - {id: ing/green_peas, zh: 青豆仁, note: "西班牙海鮮飯 2026-12-02"}
+  - {id: ing/herbal_soup_packet, zh: 藥燉排骨藥包, note: "藥燉排骨 2026-12-02"}
+  - {id: ing/cassia_twig, zh: 桂枝, note: "當歸鴨 2026-12-02"}
+  - {id: ing/angelica_root, zh: 當歸, note: "當歸鴨 2026-12-02"}
+  - {id: ing/chuanxiong_root, zh: 川芎, note: "當歸鴨 2026-12-02"}
+  - {id: ing/prepared_rehmannia, zh: 熟地, note: "當歸鴨 2026-12-02"}
