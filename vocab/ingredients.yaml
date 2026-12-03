@@ -473,3 +473,9 @@ concepts:
   - {id: ing/shark_meat, zh: 鯊魚肉, note: "天婦羅 2026-12-02"}
   - {id: ing/dipping_sauce, zh: 沾醬, note: "天婦羅 2026-12-02"}
   - {id: ing/cashew_nut, zh: 腰果, note: "腰果雞丁 2026-12-02"}
+  - {id: ing/dashi, zh: 柴魚汁, note: "玉子燒 2026-12-02"}
+  - {id: ing/pork_spare_ribs, zh: 子排, note: "紅燒排骨 2026-12-02"}
+  - {id: ing/soba_noodles, zh: 蕎麥麵, note: "日式蕎麥涼麵 2026-12-02"}
+  - {id: ing/shredded_nori, zh: 海苔絲, note: "日式蕎麥涼麵 2026-12-02"}
+  - {id: ing/cold_boiled_water, zh: 涼開水, note: "日式蕎麥涼麵 2026-12-02"}
+  - {id: ing/raw_peanut, zh: 生花生, note: "滷豬腳 2026-12-02"}

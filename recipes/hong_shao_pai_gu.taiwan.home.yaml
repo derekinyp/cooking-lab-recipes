@@ -1,0 +1,204 @@
+schema_version: '1.0'
+recipe:
+  id: hong_shao_pai_gu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hong_shao_pai_gu
+  name:
+    zh_hant: 紅燒排骨
+    zh_hans: 红烧排骨
+    en: "Braised Pork Ribs, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 子排先炸出乾酥外層、再用電鍋蒸透，最後與薑蔥、醬油、冰糖一起煨燒上色，肉軟入味、醬汁油亮。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、冰糖、米酒煨燒，盤邊排上燙好的青江菜，是台灣家庭常見的燒肉做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的家庭料理單元，調味只用醬油、冰糖、米酒與香油, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：子排 600 公克，依肉類主菜每人 100–120 公克生重計，約 5 至 6 人份，取 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紅燒排骨〉
+    url: "https://www.ytower.com.tw/recipe/A02-593"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《最下飯的紅燒肉》。份量與步驟全部依此頁，不混用他頁數字。
+  - id: S2
+    title: 楊桃美食網〈紅燒排骨(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1137"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《一天配好30天晚餐》。同站另一版本，小排骨先泡水再醃 30 分鐘，份量與醃料不同，僅供對照，未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_spare_ribs
+  label: 子排
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 子排600公克, evidence: S1, status: sourced}
+- id: i_bokchoy
+  concept: ing/bok_choy
+  label: 青江菜
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 青江菜6棵, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑30公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_soy_marinade
+  concept: ing/soy_sauce
+  label: 醬油（醃料用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_soy_seasoning
+  concept: ing/soy_sauce
+  label: 醬油（調味用）
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 冰糖1大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 0.5, unit: tsp, raw_text: 香油1/2小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 水1杯, evidence: S1, status: sourced}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 3, unit: cup, qualitative: 適量, raw_text: 鍋中倒入足夠的油燒熱, evidence: S1, status: inferred, note: 補寫依據：來源只寫足夠的油，未給油量，依 600 公克子排油炸所需，補約 3 杯。}
+- id: i_oil_stir
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 炒鍋中倒入1大匙油燒熱, evidence: S1, status: sourced}
+states:
+- {id: s_aromatics, label: 薑片與蔥段, role: intermediate}
+- {id: s_ribs_marinated, label: 醃好的子排, role: intermediate}
+- {id: s_ribs_fried, label: 炸至乾酥的子排, role: intermediate}
+- {id: s_ribs_steamed, label: 蒸透的子排, role: intermediate}
+- {id: s_aromatics_oil, label: 爆香的薑蔥與油, role: intermediate}
+- {id: s_braise_boiling, label: 煮開的滷汁與子排, role: intermediate}
+- {id: s_ribs_braised, label: 煨燒上色的子排, role: intermediate}
+- {id: s_final, label: 紅燒排骨, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 薑去皮切片，蔥切段
+  inputs: [i_ginger, i_scallion]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 薑片, target: 厚薄一致，方便爆香時一起熟, method: 目測}
+  - {observe: 蔥段, target: 切成小段，長度一致, method: 目測}
+  note: 補寫依據：來源只寫薑先切菱形塊再切片、蔥切段，未給厚薄與長度，依一般爆香習慣補。
+- id: a2
+  technique: tech/marinate
+  term: 子排擦乾剁塊，加醃料拌勻靜置 5 分鐘
+  inputs: [i_ribs, i_soy_marinade]
+  outputs: [s_ribs_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 醃5分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 子排表面, target: 均勻沾上醬油、摸起來微濕, method: 目測}
+  note: 補寫依據：來源寫子排洗淨，依生肉不沖洗的原則，改以廚房紙巾擦乾表面，減少下油鍋時油爆；剁塊尺寸 6～7 公分長、3 公分寬依來源。
+- id: a3
+  technique: tech/pan_fry
+  term: 中火油炸至表皮乾酥
+  inputs: [s_ribs_marinated, i_oil_fry]
+  outputs: [s_ribs_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 以中火炸至表皮呈乾酥狀, evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表皮, target: 轉金黃、摸起來乾酥, method: 目測}
+  - {observe: 油泡聲, target: 由大轉小、變細密, method: 聽聲音}
+  note: 補寫依據：來源只寫中火炸至乾酥，未給時間，依塊數與油量約 5～8 分鐘；下鍋前把醃料汁瀝掉，油才不易發黑。
+- id: a4
+  technique: tech/lu
+  term: 電鍋蒸至熟透
+  inputs: [s_ribs_fried]
+  outputs: [s_ribs_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: 以中小火蒸40分鐘至熟透, evidence: S1}
+    duration: {min_s: 2400, max_s: 2400, raw: 40分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 子排, target: 筷子能輕鬆戳穿、肉質變軟, method: 筷子戳}
+  note: 補寫依據：家中沒有蒸籠，改用電鍋，外鍋加水後蒸至開關跳起，時間依來源 40 分鐘；整塊豬肉中心應達 63°C。
+- id: a5
+  technique: tech/aromatics
+  term: 炒香薑片與蔥段
+  inputs: [s_aromatics, i_oil_stir]
+  outputs: [s_aromatics_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑片與蔥段, target: 香味出來、邊緣微金黃且沒有焦黑, method: 目測}
+  note: 補寫依據：來源未寫爆香的火力與時間，依常識表爆香為小火至中火、30～120 秒，取中火約 1～2 分鐘。
+- id: a6
+  technique: tech/braise_red
+  term: 加入調味料與子排大火煮開
+  inputs: [s_aromatics_oil, s_ribs_steamed, i_soy_seasoning, i_sugar, i_wine, i_sesame_oil, i_water]
+  outputs: [s_braise_boiling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火煮開, evidence: S1}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 大滾、表面冒大泡, method: 目測}
+  note: 補寫依據：來源只寫大火煮開，未給時間，依煮的常識表取大火 2～5 分鐘至滾。
+- id: a7
+  technique: tech/braise_red
+  term: 小火煨燒至子排上色
+  inputs: [s_braise_boiling]
+  outputs: [s_ribs_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 改小火煨燒8分鐘至子排上色, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 8分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 子排, target: 表面均勻上色、醬汁收稠巴在肉上, method: 目測}
+  note: 補寫依據：來源已寫小火 8 分鐘；期間翻動一兩次避免黏鍋，湯汁收得太快可補少量水。
+- id: a8
+  technique: tech/blanch
+  term: 青江菜汆燙後排盤
+  inputs: [i_bokchoy, s_ribs_braised]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中燙熟, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青江菜, target: 葉片翠綠、菜梗變軟, method: 目測}
+  - {observe: 擺盤, target: 青江菜瀝乾後排在子排盤邊作為裝飾, method: 目測}
+  note: 補寫依據：來源未寫燙青菜時間，依汆燙常識表大火 20～180 秒，取 1～2 分鐘；另起湯鍋燒水，不必占用炒鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛盤後趁熱上桌，醬汁降溫前吃完, method: 目測, evidence: null, note: 補寫依據：帶醬汁的燒肉宜趁熱食用，室溫久放容易變質。}
+  sensory_target: {color: 醬色油亮、深紅褐, taste: 鹹甜醬香、尾韻帶一點米酒香, texture: 外層軟嫩帶咬勁、肉不乾柴}
+notes: {total_min: '63', time_basis: 補寫依據：備料 5 分鐘＋醃 5 分鐘＋炸約 6 分鐘＋電鍋蒸 40 分鐘＋爆香 2 分鐘＋煮開 3 分鐘＋煨燒 8 分鐘＋燙青菜 2 分鐘，共約 63 分鐘；超過 20 分鐘，屬週末菜。}

@@ -1,0 +1,178 @@
+schema_version: '1.0'
+recipe:
+  id: yu_zi_shao.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yu_zi_shao
+  name:
+    zh_hant: 玉子燒
+    zh_hans: 玉子烧
+    en: "Japanese Rolled Omelet, Home Style"
+  variant: 日式家常版
+  summary: 用柴魚片煮出的湯汁調蛋液，分次小火慢煎、層層捲成厚蛋燒，冷藏定型後切塊上桌。
+  cuisine:
+  - {id: cuisine/japanese, basis: 以高湯調蛋液、分層捲煎的日式蛋料理, claim: primary, evidence: S1}
+  - {id: region/japan, basis: 日本家庭與便當常見的常備配菜, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：雞蛋 6 顆約 300 公克，每人份以約 100 公克計，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈玉子燒〉
+    url: "https://www.ytower.com.tw/recipe/C01-1063"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與作法步驟全依此頁，柴魚汁以柴魚片加水煮出。
+  - id: S2
+    title: 楊桃美食網〈玉子燒(1)〉
+    url: "https://www.ytower.com.tw/recipe/C01-1086"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：只用來核對捲煎與撐起蛋捲的流程，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: 雞蛋 6顆, evidence: S1, status: sourced}
+- id: i_bonito
+  concept: ing/bonito_flakes
+  label: 柴魚片
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 柴魚片 10公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 水 500cc, evidence: S1, status: sourced}
+- id: i_mirin
+  concept: ing/mirin
+  label: 味醂
+  role: 調料
+  qty: {value: 40, unit: ml, raw_text: 味醂 40㏄, evidence: S1, status: sourced}
+- id: i_dashi
+  concept: ing/dashi
+  label: 柴魚汁
+  role: 調料
+  qty: {value: 50, unit: ml, raw_text: 柴魚汁 50㏄, evidence: S1, status: sourced, note: 補寫依據：此處的柴魚汁即步驟 a1、a2 以柴魚片與水煮出的湯汁，取 50㏄ 拌入蛋液，其餘湯汁不用。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽 1/4茶匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 煎蛋鍋底抹油加熱, evidence: S1, status: inferred, note: 補寫依據：作法只寫鍋底抹油、未給份量，依每次薄抹一層、全程約 2 大匙估算。}
+states:
+- {id: s_hot_water, label: 熱水, role: intermediate}
+- {id: s_dashi, label: 柴魚湯汁, role: intermediate}
+- {id: s_egg_mix, label: 蛋液, role: intermediate}
+- {id: s_first_layer, label: 第一層蛋皮, role: intermediate}
+- {id: s_first_roll, label: 第一捲蛋捲, role: intermediate}
+- {id: s_thick_omelet, label: 厚蛋燒, role: intermediate}
+- {id: s_seared_omelet, label: 煎定型的厚蛋燒, role: intermediate}
+- {id: s_final, label: 玉子燒, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 湯鍋加水煮滾後轉小火。
+  inputs: [i_water]
+  outputs: [s_hot_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 加水煮滾後轉小火, evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中水, target: 水面大滾、持續翻滾, method: 目測}
+  note: 補寫依據：以湯鍋大火煮 500cc 水至沸騰約需 4–6 分鐘，煮滾後轉小火，避免下柴魚片時湯汁滾散。
+- id: a2
+  technique: tech/combine
+  term: 加入柴魚片，待柴魚片濕透後關火，浸泡約 2 分鐘，再過濾掉柴魚片，留下湯汁。
+  inputs: [s_hot_water, i_bonito]
+  outputs: [s_dashi]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 待柴魚片濕透後即關火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 浸泡約2分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 柴魚片與湯汁, target: 柴魚片完全濕透下沉、湯汁清澈不濁, method: 目測}
+  note: 補寫依據：關火後用餘溫浸泡，湯汁不再滾才不帶苦味；浸泡時間依來源寫的 2 分鐘，濾掉柴魚片後湯汁留用。
+- id: a3
+  technique: tech/combine
+  term: 將雞蛋打散，加入味醂、柴魚汁與鹽，再倒入柴魚湯汁調勻成蛋液。
+  inputs: [i_egg, i_mirin, i_dashi, i_salt, s_dashi]
+  outputs: [s_egg_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋液, target: 顏色均勻、看不見蛋黃塊，鹽拌到溶解, method: 目測}
+  note: 補寫依據：打散 6 顆蛋並量取調味料拌勻約需 2–3 分鐘；柴魚湯汁取 50㏄ 拌入，蛋液調好後表面氣泡可先撇掉。
+- id: a4
+  technique: tech/pan_fry
+  term: 平底鍋底抹油加熱，倒入適量蛋液均勻佈滿鍋底，小火慢煎，氣泡鼓起時用竹筷戳破。
+  inputs: [s_egg_mix, i_oil]
+  outputs: [s_first_layer]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 用小火慢煎, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋皮表面, target: 略凝固、不再流動, method: 目測}
+  note: 補寫依據：薄薄一層蛋液以小火煎到表面略凝固約需 1–2 分鐘；鼓起的地方要戳破，厚蛋才不會留孔洞。
+- id: a5
+  technique: tech/pan_fry
+  term: 煎至略凝固時，將前端蛋皮往後捲起，推至鍋子前緣。
+  inputs: [s_first_layer]
+  outputs: [s_first_roll]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋皮, target: 捲成緊實筒狀、邊緣沒有散開, method: 目測}
+  note: 補寫依據：承接前一步的小火，捲的動作約 30–60 秒；鍋面要保持溫熱，蛋皮才好捲不破。
+- id: a6
+  technique: tech/pan_fry
+  term: 鍋底再抹油，倒入適量蛋液，用筷子撐起鍋邊蛋捲讓蛋液流入底部，煎至半熟再摺起推回鍋邊，重複到蛋液用完。
+  inputs: [s_first_roll, s_egg_mix, i_oil]
+  outputs: [s_thick_omelet]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋捲, target: 長成一整塊厚蛋、蛋液全部用完, method: 目測}
+  note: 補寫依據：剩下的蛋液分 4–6 次倒入，每層都用小火煎至半熟再摺起，全程約 5–7 分鐘。
+- id: a7
+  technique: tech/pan_fry
+  term: 將厚蛋燒每個邊都立起來煎，煎到定型且微焦香。
+  inputs: [s_thick_omelet]
+  outputs: [s_seared_omelet]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 厚蛋燒側邊, target: 定型、表面微焦香, method: 目測}
+  note: 補寫依據：四個邊輪流立起煎，火比煎蛋時稍大一點較好上色，全程約 1–2 分鐘。
+- id: a8
+  technique: tech/combine
+  term: 移至壽司竹簾上，趁熱用竹簾包起塑型，放冰箱冷藏定型，食用時切小塊。
+  inputs: [s_seared_omelet]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 切面, target: 切口平整、蛋層緊密不分離, method: 目測}
+  note: 補寫依據：趁熱包捲壓緊再冷藏 8–10 分鐘定型；家中沒有竹簾可用乾淨布巾代替，刀沾水切較平整。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 切塊後趁微涼上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：冷藏定型後取出回溫一下再切，切口較平整；切片後不久放出水，以當餐吃完為原則。}
+  sensory_target: {color: 外層金黃微焦、切面淡黃, taste: 蛋香帶柴魚湯汁與味醂的微甜, texture: 軟嫩濕潤、層層分明}
+notes: {total_min: '30', time_basis: 補寫依據：備料約 5 分鐘，煮柴魚湯汁與煎蛋捲約 17 分鐘，冷藏定型約 8 分鐘，合計約 30 分鐘；工序較多，適合週末做。}

@@ -1,0 +1,162 @@
+schema_version: '1.0'
+recipe:
+  id: qiao_mai_liang_mian.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qiao_mai_liang_mian
+  name: {zh_hant: 日式蕎麥涼麵, zh_hans: 日式荞麦凉面, en: Japanese-Style Chilled Soba Noodles}
+  variant: 日式家常版
+  summary: 蕎麥麵煮好冰鎮，配上白蝦、蛋皮絲、秋葵與海苔絲，沾柴魚醬油加味醂與檸檬汁調成的沾醬吃。
+  cuisine:
+  - {id: cuisine/japanese, basis: 以蕎麥麵搭配柴魚醬油沾醬、白蝦與秋葵的組合，屬日式麵食吃法, claim: primary, evidence: S1}
+  - {id: region/japan, basis: 蕎麥涼麵為日本夏天常見的麵食，沾醬以柴魚醬油為底, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：蕎麥麵120公克搭配白蝦3尾、雞蛋1顆與秋葵2根，做成沾醬涼麵約為兩人份的輕食。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈日式蕎麥涼麵〉
+    url: "https://www.ytower.com.tw/recipe/B03-1239"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與五個作法步驟皆取自本頁，頁面標示出處為快樂廚房雜誌第103期。
+  - id: S2
+    title: 楊桃美食網〈和風蕎麥涼麵〉
+    url: "https://www.ytower.com.tw/recipe/G02-740"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同為日式蕎麥涼麵，以冰鎮蕎麥麵搭配汆燙配料與調勻醬汁，煮麵時間與冰鎮做法一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_soba
+  concept: ing/soba_noodles
+  label: 蕎麥麵
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 蕎麥麵120公克, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/white_shrimp
+  label: 白蝦
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 白蝦3尾, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋1顆, evidence: S1, status: sourced}
+- id: i_okra
+  concept: ing/okra
+  label: 秋葵
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 秋葵2根, evidence: S1, status: sourced}
+- id: i_nori
+  concept: ing/shredded_nori
+  label: 海苔絲
+  role: 輔料
+  qty: {value: 1, unit: g, raw_text: 海苔絲少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫少許，取約1公克鋪在麵上。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 蔥花5公克, evidence: S1, status: sourced}
+- id: i_bonito_soy
+  concept: ing/soy_sauce
+  label: 柴魚醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 柴魚醬油2大匙, evidence: S1, status: sourced}
+- id: i_mirin
+  concept: ing/mirin
+  label: 味醂
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 味醂1大匙, evidence: S1, status: sourced}
+- id: i_cold_water
+  concept: ing/cold_boiled_water
+  label: 涼開水
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 涼開水1大匙, evidence: S1, status: sourced}
+- id: i_lemon_juice
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 檸檬汁2茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_noodles, label: 冰鎮蕎麥麵, role: intermediate}
+- {id: s_egg_sheet, label: 蛋皮絲, role: intermediate}
+- {id: s_okra, label: 燙熟秋葵, role: intermediate}
+- {id: s_shrimp, label: 燙熟白蝦, role: intermediate}
+- {id: s_dipping_sauce, label: 柴魚沾醬, role: intermediate}
+- {id: s_final, label: 日式蕎麥涼麵, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 煮蕎麥麵後泡冰開水降溫
+  inputs: [i_soba]
+  outputs: [s_noodles]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 煮約3分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵條, target: 由硬挺轉為柔軟、中心沒有白芯，撈起時不黏成團, method: 目測與試吃}
+  note: 補寫依據：來源只寫煮約3分鐘、未寫火力，500ｃｃ水煮滾後下麵，以中大火維持滾沸，起鍋後泡冰開水降溫。
+- id: a2
+  technique: tech/pan_fry
+  term: 蛋液煎成薄蛋皮後切絲
+  inputs: [i_egg]
+  outputs: [s_egg_sheet]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋液, target: 凝固成薄片、表面不再流動，邊緣微微上色, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，薄蛋皮以中火煎約1至2分鐘，凝固即可起鍋切絲。
+- id: a3
+  technique: tech/blanch
+  term: 秋葵汆燙至熟後泡涼對切
+  inputs: [i_okra]
+  outputs: [s_okra]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 秋葵, target: 由翠綠轉深、筷子戳得穿，泡涼後對切, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫汆燙至熟，未寫火力與時間，以大火滾水燙約1至2分鐘。
+- id: a4
+  technique: tech/blanch
+  term: 白蝦去頭去腸泥後汆燙
+  inputs: [i_shrimp]
+  outputs: [s_shrimp]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 汆燙30秒至熟, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦身, target: 由灰轉橙紅、彎成弧形且肉質緊實, method: 目測}
+  note: 補寫依據：來源寫滾水下鍋汆燙30秒，家中以湯鍋大火把水煮滾後下蝦，撈出泡涼開水再剝殼。
+- id: a5
+  technique: tech/combine
+  term: 調味料拌勻成沾醬
+  inputs: [i_bonito_soy, i_mirin, i_cold_water, i_lemon_juice, i_scallion]
+  outputs: [s_dipping_sauce]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 沾醬, target: 顏色均勻，鹹味裡帶柴魚香與檸檬酸，蔥花分布均勻, method: 試吃}
+  note: 補寫依據：來源只寫拌勻，未寫順序與時間；先放柴魚醬油、味醂與涼開水拌開，再加檸檬汁與蔥花。
+- id: a6
+  technique: tech/combine
+  term: 配料排上麵後附沾醬上桌
+  inputs: [s_noodles, s_egg_sheet, i_nori, s_okra, s_shrimp, s_dipping_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 整盤, target: 秋葵、蝦仁、蛋皮絲與海苔絲分區排在麵上，沾醬另外裝碗, method: 目測}
+  note: 補寫依據：來源寫將配料排放至麵上、食用時沾醬汁，海苔絲用餐前再鋪上以免受潮。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 麵與配料保持冰涼上桌，沾醬另附，拌好後十分鐘內吃完, method: null, evidence: null, note: 補寫依據：涼麵回溫後麵條會變軟，配料也容易出水，建議冰鎮後盡快上桌。}
+  sensory_target: {color: 麵條淡褐，蝦仁橙紅、蛋皮金黃、秋葵翠綠、海苔深綠分區排列, taste: 沾醬鹹香帶柴魚味與檸檬的微酸，配料本身清甜, texture: 麵條彈牙不黏，秋葵滑口，蝦仁緊實，蛋皮柔軟}
+notes: {total_min: '18', time_basis: 補寫依據：備料約8分鐘，煮麵3分鐘、煎蛋皮與汆燙秋葵各約1至2分鐘、汆燙白蝦30秒、拌醬與盛盤約4分鐘，合計約18分鐘，平日可做。}

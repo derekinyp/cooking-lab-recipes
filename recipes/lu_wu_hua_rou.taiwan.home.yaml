@@ -1,0 +1,151 @@
+schema_version: '1.0'
+recipe:
+  id: lu_wu_hua_rou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_wu_hua_rou
+  name:
+    zh_hant: 滷五花肉
+    zh_hans: 卤五花肉
+    en: "Braised Pork Belly, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 五花肉先煮定型再切厚片，與紅蔥、薑、蒜、八角、花椒一起用醬油滷軟，關火燜 60 分鐘，皮Q肉軟、醬香濃郁。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常滷法，先煮後滷、以醬油與糖上色，是台灣家庭常見的便當主菜與年節菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 楊桃美食網台式食譜的主菜豬肉分類，調味只用醬油、糖、水與味精, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：五花肉 600 公克為生重，依肉類主菜每人 100–120 公克估算，約 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈滷五花肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-559"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與作法全部採用此頁，出自《最受歡迎餐廳小菜》，頁面並提示五花肉先煮過、放涼之後比較好切。
+  - id: S2
+    title: 楊桃美食網〈滷控肉(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-2529"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同站另一道滷五花肉，同樣先煮後切、小火滷到軟的家常做法，並說明汆燙後再切才切得準、滷時不易碎；份量與步驟仍只用主來源。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 五花肉600克, evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥
+  role: 香料
+  qty: {value: 40, unit: g, raw_text: 紅蔥40克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑30克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜仁
+  role: 香料
+  qty: {value: 40, unit: g, raw_text: 蒜仁40克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 八角10克, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, raw_text: 花椒5克, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 200, unit: ml, raw_text: 醬油200CC, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 味精1茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 糖2大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 600, unit: ml, raw_text: 水600CC, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 放入少許油, evidence: S1, status: inferred, note: 補寫依據：原步驟只寫少許油、未給份量，以 1 大匙估。}
+states:
+- {id: s_blanched, label: 煮好切片的五花肉, role: intermediate}
+- {id: s_aromatics, label: 爆香辛香料, role: intermediate}
+- {id: s_braised, label: 滷入味的五花肉, role: intermediate}
+- {id: s_final, label: 滷五花肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 五花肉整塊擦乾後入滾水，小火煮 20 分鐘，取出沖涼切成 1.5 公分厚片；紅蔥、薑、蒜仁拍破
+  inputs: [i_pork_belly, i_shallot, i_ginger, i_garlic]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 約20分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 整塊五花肉, target: 表面全部轉白、筷子能穿過中心, method: 目測與筷子穿刺}
+  - {observe: 肉片, target: 每片約 1.5 公分厚、厚薄一致, method: 目測}
+  note: 補寫依據：生肉下鍋前只用紙巾擦乾、不沖洗；煮後沖涼是為了降溫定型、切面較平整；辛香料拍破比切碎耐滷。
+- id: a2
+  technique: tech/aromatics
+  term: 熱鍋下少許油，小火爆香紅蔥、薑、蒜仁
+  inputs: [i_cooking_oil, i_shallot, i_ginger, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: S1}
+  completion:
+  - {observe: 辛香料, target: 聞到香氣、紅蔥邊緣微微金黃、沒有焦黑, method: 目測與聞香}
+  note: 補寫依據：原步驟只寫小火爆香、未給時間，依爆香常識取 30–120 秒；聞到香氣就下調味料，避免辛香料燒焦。
+- id: a3
+  technique: tech/lu
+  term: 加入調味料、八角、花椒與五花肉片，煮滾後轉小火滷 60 分鐘
+  inputs: [s_aromatics, s_blanched, i_soy_sauce, i_sugar, i_water, i_msg, i_star_anise, i_sichuan_pepper]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 約1小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 滷汁, target: 煮滾後保持小滾、水面微微冒泡而不翻騰, method: 目測}
+  - {observe: 五花肉片, target: 醬色均勻、筷子輕戳即穿, method: 目測與筷子穿刺}
+  note: 補寫依據：醬油、砂糖、水與味精先在小碗拌勻成滷汁再下鍋；下鍋後用中大火煮滾，煮滾時間很短未計入滷的 60 分鐘。
+- id: a4
+  technique: tech/lu
+  term: 關火加蓋燜 60 分鐘
+  inputs: [s_braised]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 關火, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 燜1小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 五花肉, target: 筷子一戳就穿、皮軟帶Q、醬色深而油亮, method: 筷子穿刺與目測}
+  note: 補寫依據：燜的過程不開蓋，靠鍋內餘溫把肉悶軟；鍋蓋要蓋緊，中途掀蓋熱氣散掉會拉長時間。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，吃不完放涼後冷藏，隔餐加熱再吃, method: null, evidence: null, note: 補寫依據：熟食在室溫不宜超過 2 小時（USDA），之後要冷藏。}
+  sensory_target: {color: 醬色紅棕、表面油亮, taste: 鹹甜平衡、醬香厚實, texture: 皮Q、肥肉軟化、瘦肉一咬就散}
+notes: {total_min: '150', time_basis: 補寫依據：備料約 8 分鐘（擦乾、拍破辛香料），加上煮 20 分鐘、爆香 2 分鐘、滷 60 分鐘、燜 60 分鐘，約 150 分鐘可上桌。}

@@ -1,0 +1,181 @@
+schema_version: '1.0'
+recipe:
+  id: yu_xiang_qie_zi.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yu_xiang_qie_zi
+  name:
+    zh_hant: 魚香茄子
+    zh_hans: 鱼香茄子
+    en: "Yu-Xiang Eggplant, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 茄子先炸後回鍋燒入味，裹上絞肉與辛香料炒出的鹹甜醬汁，軟嫩下飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、糖、米酒調味，辛香末爆香後與絞肉同燒，是台灣家庭常做的下飯菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站收錄的家常菜，調味與用料貼近台灣家庭做法, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：茄子500公克加豬絞肉100公克，以每人份蔬菜約150公克計，約4人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈魚香茄子〉
+    url: "https://www.ytower.com.tw/recipe/F04-089"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料份量與作法皆依此頁，頁面標示出自《經濟合菜》，並註明魚香醬不含魚肉。
+  extracted_by: [doubao]
+ingredients:
+- id: i_eggplant
+  concept: ing/eggplant
+  label: 茄子
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 茄子500公克, evidence: S1, status: sourced}
+- id: i_pork_mince
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 豬絞肉100公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑30公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 蔥30公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 蒜頭30公克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 30, unit: g, raw_text: 辣椒30公克, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 太白粉1大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 先用2大匙油爆香, evidence: S1, status: sourced}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 再放入油鍋中炸熟, evidence: S1, status: inferred, note: 補寫依據：來源未寫油炸油量，炒鍋淺油油炸約需500毫升，可蓋過茄子一半。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 0.33, unit: cup, raw_text: 1/3杯水, evidence: S1, status: sourced}
+states:
+- {id: s_eggplant_cut, label: 茄子段, role: intermediate}
+- {id: s_aromatics, label: 辛香末, role: intermediate}
+- {id: s_eggplant_fried, label: 炸茄子, role: intermediate}
+- {id: s_meat_base, label: 絞肉醬底, role: intermediate}
+- {id: s_braised, label: 茄子與醬汁, role: intermediate}
+- {id: s_final, label: 魚香茄子, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 茄子洗淨切段，擦乾水分
+  inputs: [i_eggplant]
+  outputs: [s_eggplant_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 茄子段表面, target: 切面平整、表面乾爽不滴水, method: 目測並用紙巾按壓}
+  note: 補寫依據：來源未寫切段時間，依家庭備料一般做法估4至6分鐘。
+- id: a2
+  technique: tech/mince
+  term: 薑、蔥、蒜頭、辣椒切細末
+  inputs: [i_ginger, i_scallion, i_garlic, i_chili]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香末, target: 全部切成大小相近的細末, method: 目測}
+  note: 補寫依據：來源只寫切細末未給時間，依家庭備料一般做法估4至6分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 茄子放入油鍋炸熟，撈起瀝乾油分
+  inputs: [s_eggplant_cut, i_oil_fry]
+  outputs: [s_eggplant_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 茄子, target: 邊緣微金黃、筷子戳得透、摸起來變軟, method: 目測加筷子戳}
+  note: 補寫依據：來源未寫油炸火力與時間，油炸一般用中大火，茄子炸至軟透約2至3分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 用2大匙油爆香辛香末，加入豬絞肉炒熟
+  inputs: [s_aromatics, i_pork_mince, i_oil]
+  outputs: [s_meat_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絞肉與辛香末, target: 辛香末冒出香味、絞肉變白散開, method: 目測加聞}
+  note: 補寫依據：來源未寫火力與時間，爆香以中火約30至120秒，下絞肉後續炒至變白約1至2分鐘；絞肉須炒至全熟，後台食安值為中心71°C。
+- id: a5
+  technique: tech/braise_red
+  term: 加入米酒、醬油、糖及1/3杯水煮滾，放入茄子煮約1分鐘
+  inputs: [s_meat_base, i_rice_wine, i_soy_sauce, i_sugar, i_water, s_eggplant_fried]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 煮約1分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬汁與茄子, target: 醬汁滾起、茄子吸到醬色並變軟, method: 目測}
+  note: 補寫依據：來源寫「煮約1分鐘」為茄子下鍋後的时间；煮滾階段以中火進行，火力來源未寫。
+- id: a6
+  technique: tech/combine
+  term: 用太白粉水勾芡後淋上香油
+  inputs: [s_braised, i_starch_slurry, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芡汁, target: 湯汁略稠能裹住茄子、表面泛油光, method: 目測}
+  note: 補寫依據：來源未寫勾芡火力與時間，勾芡一般轉中小火，邊倒邊拌約30至60秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後十分鐘內吃完, method: null, evidence: null, note: 補寫依據：茄子與醬汁放涼易出水，口感會變軟爛，建議十分鐘內食用。}
+  sensory_target: {color: 醬色油亮、茄子帶紫, taste: 鹹甜帶辣、醬香明顯, texture: 茄子軟嫩、絞肉細碎有咬感}
+notes: {total_min: '17', time_basis: 補寫依據：備料10分鐘、油炸2.5分鐘、爆香炒肉2.5分鐘、煮1分鐘、勾芡1分鐘，合計約17分鐘，屬平日可做。}
