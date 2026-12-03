@@ -1,0 +1,151 @@
+schema_version: '1.0'
+recipe:
+  id: mi_lan_dun_fan.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mi_lan_dun_fan
+  name:
+    zh_hant: 米蘭燉飯
+    zh_hans: 米兰炖饭
+    en: "Saffron Risotto, Milanese Style"
+  variant: 義式家常版
+  summary: 以番紅花與牛肉高湯分次攪拌煮成的金黃燉飯，米粒外軟內有芯，起鍋前拌入帕瑪森乳酪。
+  cuisine:
+  - {id: cuisine/italian, basis: 米蘭燉飯是義大利北部倫巴底地區的經典米食, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 作法以番紅花、牛肉高湯與短粒燉飯米為核心，屬義大利米蘭一帶的家常做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源寫 2人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈米蘭燉飯 Risotto alla Milanese〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14298207"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟均依此頁；番紅花先泡熱水，分次加高湯持續攪拌20至25分鐘，起鍋前拌入乳酪
+  - id: S2
+    title: Colorado Italian American Foundation〈Risotto alla Milanese〉
+    url: "https://coiaf.org/risotto-alla-milanese/"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：番紅花先以熱高湯浸泡、起鍋前離火拌入乳酪；份量與比例不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice
+  concept: ing/risotto_rice
+  label: 義大利燉飯米
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 義大利燉飯米150公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 洋蔥50公克，切成米粒大小, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 15, unit: g, raw_text: 無鹽奶油15公克, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 不甜的白葡萄酒
+  role: 液體
+  qty: {value: 60, unit: g, raw_text: 不甜的白酒60公克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛肉高湯
+  role: 液體
+  qty: {value: 600, unit: g, raw_text: 牛肉高湯600公克, evidence: S1, status: sourced}
+- id: i_saffron
+  concept: ing/saffron
+  label: 番紅花
+  role: 香料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 番紅花一小撮，泡在20公克的熱水中, evidence: S1, status: inferred, note: 補寫依據：原文只寫一小撮，換算為1/4小匙，約0.2公克；以小匙量取即可，不必秤重}
+- id: i_hot_water
+  concept: ing/hot_water
+  label: 熱水
+  role: 液體
+  qty: {value: 20, unit: g, raw_text: 番紅花一小撮，泡在20公克的熱水中, evidence: S1, status: sourced}
+- id: i_cheese
+  concept: ing/parmesan
+  label: 帕瑪森乳酪
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 帕瑪森乳酪40公克，刨絲, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：原文只寫適量，以1小匙為上限，分次加入試味}
+states:
+- {id: s_onion, label: 炒軟的洋蔥, role: intermediate}
+- {id: s_rice, label: 炒過的燉飯米, role: intermediate}
+- {id: s_saffron_rice, label: 拌入番紅花水的米, role: intermediate}
+- {id: s_risotto, label: 加高湯煮成的燉飯, role: intermediate}
+- {id: s_final, label: 米蘭燉飯, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 以奶油炒軟洋蔥
+  inputs: [i_butter, i_onion, i_salt]
+  outputs: [s_onion]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 以中小火燒熱, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 約10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 洋蔥, target: 變軟、呈半透明，邊緣不焦, method: 目測}
+  note: 火力與時間依來源所寫的中小火與約10分鐘
+- id: a2
+  technique: tech/stir_fry
+  term: 下米炒至表層透明
+  inputs: [s_onion, i_rice]
+  outputs: [s_rice]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 米粒, target: 表層有點透明，中心仍白，聞起來有堅果香, method: 目測}
+  note: 補寫依據：來源只說炒至表層有點透明，未寫火力與時間；依炒米常識補中大火2至3分鐘
+- id: a3
+  technique: tech/combine
+  term: 嗆入白葡萄酒並拌入番紅花水
+  inputs: [s_rice, i_wine, i_saffron, i_hot_water]
+  outputs: [s_saffron_rice]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 150, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中液體, target: 白葡萄酒與番紅花水幾乎收乾，米粒均勻染成金黃，鍋底不黏, method: 目測}
+  note: 補寫依據：來源未寫白葡萄酒蒸發與番紅花水拌入的火力與時間，依一般家庭做法補中火1分半至2分半
+- id: a4
+  technique: tech/combine
+  term: 分次加高湯，持續攪拌20至25分鐘
+  inputs: [s_saffron_rice, i_stock, i_salt]
+  outputs: [s_risotto]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1500, raw: 約20至25分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 米粒與醬汁, target: 米粒外軟、中心略硬，攪拌時鍋底留痕慢慢合攏, method: 試吃與目測}
+  note: 補寫依據：來源寫20至25分鐘與持續攪拌，未寫火力；依燉飯做法補中小火，讓鍋中維持微滾
+- id: a5
+  technique: tech/combine
+  term: 起鍋前拌入帕瑪森乳酪
+  inputs: [s_risotto, i_cheese]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 燉飯, target: 乳酪拌勻，醬汁光亮濃稠，米粒完整不壓碎, method: 目測}
+  note: 補寫依據：來源只寫起鍋前拌入乳酪絲，未寫火力與時間；補小火1分鐘，避免乳酪油水分離
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤，上桌後盡快食用, method: null, evidence: null, note: 補寫依據：燉飯離鍋後容易結塊，趁溫熱時上桌口感最好}
+  sensory_target: {color: 金黃色, taste: 鹹香帶番紅花清香, texture: 米粒外軟、中心略有咬感，醬汁濃稠會流動}
+notes: {total_min: '48', time_basis: 補寫依據：備料約10分鐘，加上炒洋蔥10分鐘、炒米2至3分鐘、嗆酒與拌番紅花水1分半至2分半、加高湯攪拌20至25分鐘、起鍋拌乳酪1分鐘，合計約48分鐘，屬週末菜}

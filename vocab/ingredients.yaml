@@ -531,3 +531,10 @@ concepts:
   - {id: ing/poached_egg, zh: 荷包蛋, note: "孔府一品鍋 2026-12-02"}
   - {id: ing/cellophane_noodle, zh: 龍鬚粉, note: "孔府一品鍋 2026-12-02"}
   - {id: ing/pea_shoots, zh: 豌豆苗, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/chicken_broth, zh: 市售雞湯, note: "文思豆腐 2026-12-02"}
+  - {id: ing/risotto_rice, zh: 義大利燉飯米, note: "米蘭燉飯 2026-12-02"}
+  - {id: ing/saffron, zh: 番紅花, note: "米蘭燉飯 2026-12-02"}
+  - {id: ing/parmesan, zh: 帕瑪森乳酪, note: "米蘭燉飯 2026-12-02"}
+  - {id: ing/fermented_rice_wine_lees, zh: 紅糟, note: "糟溜蝦仁 2026-12-02"}
+  - {id: ing/pork_kidney, zh: 豬腰, note: "爆炒腰花 2026-12-02"}
+  - {id: ing/peanut_oil, zh: 花生油, note: "爆炒腰花 2026-12-02"}
