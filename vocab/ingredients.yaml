@@ -521,3 +521,13 @@ concepts:
   - {id: ing/ramen_noodles, zh: 拉麵, note: "蓬萊小麵 2026-12-02"}
   - {id: ing/lemon_zest, zh: 現剉檸檬皮, note: "希臘檸檬雞湯 2026-12-02"}
   - {id: ing/lemon_slice, zh: 檸檬片, note: "希臘檸檬雞湯 2026-12-02"}
+  - {id: ing/curing_salt, zh: 醃製鹽, note: "水晶餚肉 2026-12-02"}
+  - {id: ing/zhenjiang_vinegar, zh: 鎮江香醋, note: "水晶餚肉 2026-12-02"}
+  - {id: ing/fish_maw, zh: 泡發魚肚, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/pork_hock, zh: 白煮豬肘, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/whole_duck, zh: 白煮鴨, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/squid_roll, zh: 泡發魷魚卷, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/bamboo_shoot_slice, zh: 玉蘭片, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/poached_egg, zh: 荷包蛋, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/cellophane_noodle, zh: 龍鬚粉, note: "孔府一品鍋 2026-12-02"}
+  - {id: ing/pea_shoots, zh: 豌豆苗, note: "孔府一品鍋 2026-12-02"}

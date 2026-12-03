@@ -1,0 +1,143 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_ning_meng_ji_tang.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_ning_meng_ji_tang
+  name:
+    zh_hant: 希臘檸檬雞湯
+    zh_hans: 希腊柠檬鸡汤
+    en: "Greek Lemon Chicken Soup, Home Style"
+  variant: 家常版
+  summary: 雞高湯煮軟隔夜白飯，離火拌入檸檬蛋液，酸香濃滑的一人份湯品。
+  cuisine:
+  - {id: cuisine/greek, basis: 主來源標題標明【希臘】，以雞高湯、蛋液與檸檬汁做成, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 對照來源 Kalliopi 的希臘廚房介紹這道是希臘雞湯 Avgolemono, claim: primary, evidence: S2}
+  servings: {value: 1, status: sourced, note: 來源寫 1人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈【希臘】檸檬雞蛋湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16729217"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟全部依此頁，以雞高湯煮隔夜白飯，再拌入檸檬蛋液。
+  - id: S2
+    title: "Kalliopi's Kitchen〈Greek Chicken and Rice Soup (Kotosoupa Avgolemono)〉"
+    url: "https://www.kalliopiskitchen.com/recipes/kotosoupa-avgolemono/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：整鍋湯以雞湯為底、米煮軟後離火拌入蛋與檸檬，與主來源做法一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 350, unit: g, raw_text: 雞高湯 350 克, evidence: S1, status: sourced}
+- id: i_rice
+  concept: ing/steamed_rice
+  label: 隔夜白飯
+  role: 主料
+  qty: {value: 80, unit: g, raw_text: 隔夜剩飯 80 克, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 蛋 1 粒, evidence: S1, status: sourced}
+- id: i_lemon_juice
+  concept: ing/lemon
+  label: 現擠檸檬汁
+  role: 調料
+  qty: {value: 24, unit: g, raw_text: 現擠檸檬汁 24 克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 海塩 1 克, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 適量, raw_text: 胡椒粉 隨您喜愛, evidence: S1, status: sourced}
+- id: i_lemon_zest
+  concept: ing/lemon_zest
+  label: 現剉檸檬皮
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 現剉檸檬皮 10 克, evidence: S1, status: sourced}
+- id: i_lemon_slice
+  concept: ing/lemon_slice
+  label: 檸檬片
+  role: 輔料
+  qty: {value: 1, unit: slice, raw_text: 檸檬片 1 片, evidence: S1, status: sourced}
+states:
+- {id: s_stock_rice, label: 高湯白飯底, role: intermediate}
+- {id: s_egg_lemon, label: 檸檬蛋液, role: intermediate}
+- {id: s_tempered, label: 拌過熱湯的檸檬蛋液, role: intermediate}
+- {id: s_soup, label: 檸檬蛋湯, role: intermediate}
+- {id: s_final, label: 希臘檸檬雞湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 雞高湯加白飯，大火煮滾，轉中小火再滾3分鐘，轉小火
+  inputs: [i_stock, i_rice]
+  outputs: [s_stock_rice]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 大火煮滾，轉中小火再滾3分鐘，轉小火, evidence: S1}
+    duration: {min_s: 180, max_s: 360, raw: 再滾3分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 白飯與湯面, target: 飯粒浮起、湯面持續滾動且飯粒變軟, method: 目測}
+  note: 補寫依據：頁面只寫「再滾3分鐘」，350 公克高湯在小湯鍋大火約 2–3 分鐘沸騰，故整步抓 3–6 分鐘；轉小火後保持湯面微滾。
+- id: a2
+  technique: tech/combine
+  term: 蛋加檸檬汁打勻
+  inputs: [i_egg, i_lemon_juice]
+  outputs: [s_egg_lemon]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 看不見蛋白絲、顏色均勻, method: 目測}
+  note: 補寫依據：手打一顆蛋拌入 24 公克檸檬汁約 1 分鐘；此步不開火，故不設火力。
+- id: a3
+  technique: tech/combine
+  term: 勺入30克熱湯，打勻
+  inputs: [s_egg_lemon, s_stock_rice]
+  outputs: [s_tempered]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 摸起來溫熱、沒有結成蛋塊, method: 目測}
+  note: 補寫依據：分次舀入 30 公克熱湯拌勻約 1 分鐘，讓蛋液慢慢回溫；此步不開火，故不設火力。
+- id: a4
+  technique: tech/combine
+  term: 把打勻之檸檬蛋倒回鍋中拌勻，小火再加熟30秒
+  inputs: [s_tempered, s_stock_rice]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火再加熟30秒(邊煮邊拌勻), evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 小火再加熟30秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯面與湯汁, target: 湯變濃稠、表面只有小泡泡而不大滾, method: 目測}
+  note: 補寫依據：維持湯面微冒泡、不沸騰，蛋花才不會散開；起鍋前試喝確認酸度與鹹度。
+- id: a5
+  technique: tech/combine
+  term: 上桌，依個人喜好，放上表面材料
+  inputs: [s_soup, i_pepper, i_lemon_zest, i_lemon_slice]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗面, target: 胡椒撒勻、檸檬皮與一片檸檬浮在湯面, method: 目測}
+  note: 補寫依據：盛碗與擺放表面材料約 1 分鐘；此步不開火，故不設火力。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛碗後趁熱上桌，10 分鐘內喝完, method: null, evidence: null, note: 補寫依據：蛋湯放涼會變稀、檸檬香氣也會散掉，依一般家常做法趁熱上桌。}
+  sensory_target: {color: 乳白帶淺黃的濃湯, taste: 檸檬酸香在前、雞湯鮮甜在後，胡椒微辛, texture: 湯汁滑順濃稠，白飯軟糯，蛋花細緻}
+notes: {total_min: '15', time_basis: 補寫依據：備料 5 分鐘＋煮高湯白飯 6 分鐘＋拌蛋液 1 分鐘＋拌入熱湯 1 分鐘＋回鍋 30 秒＋盛碗 1 分鐘，約 15 分鐘，平日可做。}

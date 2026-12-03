@@ -1,0 +1,188 @@
+schema_version: '1.0'
+recipe:
+  id: shui_jing_yao_rou.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shui_jing_yao_rou
+  name:
+    zh_hant: 水晶餚肉
+    zh_hans: 水晶肴肉
+    en: "Zhenjiang Crystal Pork, Home Style"
+  variant: 蘇式家常版
+  summary: 蹄膀抹鹽冷藏醃足兩天，加香料小火燉到筷子能穿過，趁熱壓進深盤、澆上澄清原湯，冷藏凝成透明肉凍，冷切配嫩薑絲與香醋。
+  cuisine:
+  - {id: cuisine/su, basis: 鎮江位於江蘇，屬蘇菜系；此菜以鹽醃、小火燜煮、壓製凝凍為特徵，是蘇式冷盤代表。, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 鎮江肴肉又稱水晶肴蹄，是江蘇鎮江的傳統冷菜，當地早上配茶配麵吃。, claim: primary, evidence: S1}
+  servings: {value: 9, status: inferred, note: 補寫依據：原文沒寫人數；蹄膀約 1 公斤，冷盤每人約 100 公克估算。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈鎮江肴肉（水晶肴蹄）〉
+    url: "https://www.chinesefoodatlas.com/zh/foods/zhenjiang-crystal-pork/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：家庭版依 1988 年北京飯店做法縮成一隻蹄膀，材料份量與五道做法數字皆取此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_shank
+  concept: ing/pork_trotter
+  label: 蹄膀（去骨帶皮）
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 去骨帶皮豬蹄膀一隻約 1 公斤, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 60, unit: g, raw_text: 鹽 60 克, evidence: S1, status: sourced}
+- id: i_curing_salt
+  concept: ing/curing_salt
+  label: 醃製鹽（醃肉粉）
+  role: 調料
+  optional: true
+  qty: {value: null, unit: null, qualitative: 依包裝標示, raw_text: 醃肉用的亞硝酸鹽醃製鹽（市售“醃肉粉”或粉紅醃製鹽），嚴格按包裝上 1 公斤肉的用量，也可以不用, evidence: S1, status: sourced, note: 原文沒寫克數，要照包裝上 1 公斤肉的用量；不用也可以，味道一樣，只是肉色變灰褐色。}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: g, raw_text: 花椒、八角、小茴香各 1 克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 1, unit: g, raw_text: 花椒、八角、小茴香各 1 克, evidence: S1, status: sourced}
+- id: i_fennel_seed
+  concept: ing/fennel_seed
+  label: 小茴香
+  role: 香料
+  qty: {value: 1, unit: g, raw_text: 花椒、八角、小茴香各 1 克, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 6, unit: g, raw_text: 冰糖 6 克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 葱 40 克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 姜 30 克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 紹酒 1 湯匙, evidence: S1, status: sourced}
+- id: i_pork_skin
+  concept: ing/pork_skin
+  label: 豬皮（或雞爪）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 一條豬皮或四隻雞爪，讓凍更足, evidence: S1, status: sourced}
+- id: i_ginger_shred
+  concept: ing/ginger_shred
+  label: 嫩薑絲
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 吃時備嫩薑絲和鎮江香醋, evidence: S1, status: inferred, note: 補寫依據：來源只寫吃時備用、未給份量，依一般冷盤配量取 20 公克。}
+- id: i_vinegar
+  concept: ing/zhenjiang_vinegar
+  label: 鎮江香醋
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 吃時備嫩薑絲和鎮江香醋, evidence: S1, status: inferred, note: 補寫依據：來源未給蘸醋份量，依一般蘸碟取 2 大匙。}
+states:
+- {id: s_marinated, label: 醃好的蹄膀, role: intermediate}
+- {id: s_soaked, label: 泡洗淨的蹄膀, role: intermediate}
+- {id: s_blanched, label: 汆燙好的蹄膀, role: intermediate}
+- {id: s_braised, label: 燉好的蹄膀與原湯, role: intermediate}
+- {id: s_pressed, label: 壓實的肉塊, role: intermediate}
+- {id: s_chilled, label: 凝凍好的肉塊, role: intermediate}
+- {id: s_final, label: 水晶餚肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 修淨蹄膀，瘦肉扎孔後抹鹽與醃製鹽，冷藏醃兩天
+  inputs: [i_pork_shank, i_salt, i_curing_salt]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 172800, max_s: 172800, raw: 蓋好放冰箱醃兩天，中間翻一次, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 瘦肉, target: 鹽粒化開、肉色轉為深紅, method: 目測}
+  note: 補寫依據：來源寫明冷藏醃兩天並中途翻面，時間與鹽量照來源；紮孔是讓鹽吃進瘦肉。
+- id: a2
+  technique: tech/combine
+  term: 冷水浸泡兩小時，刮淨豬皮上的毛與汙物
+  inputs: [s_marinated]
+  outputs: [s_soaked]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 冷水泡兩小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬皮表面, target: 摸起來不滑手、沒有殘毛, method: 目測與手觸}
+  note: 補寫依據：來源寫冷水泡兩小時後刮淨皮，時間照來源；泡水是為了洗去表面多餘的鹽。
+- id: a3
+  technique: tech/blanch
+  term: 蹄膀連同豬皮或雞爪入滾水汆燙，撈起洗淨
+  inputs: [s_soaked, i_pork_skin]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 下開水汆燙一下, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表皮, target: 變色收緊、血水浮出, method: 目測}
+  note: 補寫依據：來源只寫下開水焯一下、未給時間，依汆燙常識取大火 60–120 秒。
+- id: a4
+  technique: tech/lu
+  term: 香料裝袋，加清水蓋過肉，放蔥、薑、冰糖與紹興酒，壓盤小火燉約兩小時
+  inputs: [s_blanched, i_star_anise, i_fennel_seed, i_scallion, i_ginger, i_rock_sugar, i_shaoxing_wine]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火燉, evidence: S1}
+    duration: {min_s: 7200, max_s: 7200, raw: 約兩小時, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 瘦肉, target: 筷子能輕鬆穿過, method: 筷子戳}
+  - {observe: 湯面, target: 只冒小泡、湯色清澈, method: 目測}
+  note: 補寫依據：來源寫小火燉約兩小時，火力與時間照來源；香料依來源裝布袋，花椒另袋不上主鍋。
+- id: a5
+  technique: tech/combine
+  term: 蹄膀皮朝下擺進深盤，原湯撇油過濾後澆滿，蓋板壓上重物
+  inputs: [s_braised]
+  outputs: [s_pressed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉塊, target: 壓得緊實、表面平整, method: 目測}
+  note: 補寫依據：來源只寫蓋板子或盤子、壓上重物、未給時間，依壓製常識取 20 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 連盤放進冰箱冷藏一夜，讓湯汁凝成肉凍
+  inputs: [s_pressed]
+  outputs: [s_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 28800, raw: 放冰箱冷藏一夜, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉凍, target: 完全凝結、按壓有彈性, method: 手觸}
+  note: 補寫依據：來源寫冷藏一夜，時間照來源；以肉凍完全凝結為準。
+- id: a7
+  technique: tech/cut
+  term: 倒出肉塊，刀沾熱水切成約 5 公分長、1 到 2 公分厚的片，配嫩薑絲與香醋，花椒另以小碟供應
+  inputs: [s_chilled, i_ginger_shred, i_vinegar, i_sichuan_pepper]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面, target: 層次分明：粉紅瘦肉、白色肥膘、貼皮的琥珀色肉凍, method: 目測}
+  note: 補寫依據：來源只寫刀蘸熱水切片、未給時間，依切片常識取 8–12 分鐘；花椒另裝袋不上主鍋，想吃麻的人小火烘香後磨粉，放小碟自己撒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冷盤上桌，切片後 30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：冷盤回溫會出水、肉凍轉軟，依冷盤常識取 30 分鐘內。}
+  sensory_target: {color: 瘦肉粉紅、皮白透亮、四周琥珀色肉凍, taste: 鹹鮮清爽，沾嫩薑絲與香醋更開胃, texture: 肉質酥嫩不塞牙、肉凍滑口}
+notes: {total_min: '287', time_basis: 補寫依據：醃兩天與冷藏凝凍一夜不算在內（要提前兩到三天開始）；備料 15 分鐘＋泡 2 小時＋汆燙 2 分鐘＋燉 2 小時＋壓 20 分鐘＋切片 10 分鐘，約 287 分鐘，屬週末菜。}

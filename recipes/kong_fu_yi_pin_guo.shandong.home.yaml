@@ -1,0 +1,256 @@
+schema_version: '1.0'
+recipe:
+  id: kong_fu_yi_pin_guo.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/kong_fu_yi_pin_guo
+  name:
+    zh_hant: 孔府一品鍋
+    zh_hans: 孔府一品锅
+    en: "Kong Family Mansion Yipin Pot, Shandong Home Style"
+  variant: 魯式家常版
+  summary: 海參、魚肚與白煮雞鴨豬肘層層疊入鍋中，以雞高湯長時間蒸製，湯濃料軟的魯菜宴席名餚。
+  cuisine:
+  - {id: cuisine/lu, basis: 以雞高湯長時間蒸製、講究葷料分層堆疊的魯菜宴席做法, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 出自曲阜孔府的傳統名菜，屬山東地方宴席菜, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：原文沒寫人數；主料合計約 3.3 公斤，其中葷料約 2 公斤，以每人一份葷料約 250 公克估算，約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛查詢〈孔府一品鍋怎麼做〉
+    url: "https://caipu.aichaxun.com/kfypg1.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、食材與步驟均依此頁原文，頁面無需登入即可讀到正文
+  - id: S2
+    title: 悅食〈孔府一品鍋〉
+    url: "https://www.noworr.com/recipe/1372703/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：菜色組成、旺火蒸約 2 小時與墊底順序的說法與主來源一致
+  extracted_by: [doubao]
+ingredients:
+- id: i_sea_cucumber
+  concept: ing/sea_cucumber
+  label: 泡發海參
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 水发海参50克, evidence: S1, status: sourced}
+- id: i_fish_maw
+  concept: ing/fish_maw
+  label: 泡發魚肚
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 水發魚肚150克, evidence: S1, status: sourced}
+- id: i_pork_hock
+  concept: ing/pork_hock
+  label: 白煮豬肘
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 白煮肘子500克, evidence: S1, status: sourced}
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 白煮母雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 白煮母鸡1只（约500克）, evidence: S1, status: sourced}
+- id: i_duck
+  concept: ing/whole_duck
+  label: 白煮鴨
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 白煮鸭1只（约750克）, evidence: S1, status: sourced}
+- id: i_squid_roll
+  concept: ing/squid_roll
+  label: 泡發魷魚卷
+  role: 主料
+  qty: {value: 10, unit: piece, raw_text: 水發魷魚卷10個, evidence: S1, status: sourced}
+- id: i_bamboo_shoot
+  concept: ing/bamboo_shoot_slice
+  label: 玉蘭片
+  role: 主料
+  qty: {value: 25, unit: g, raw_text: 玉蘭片25克, evidence: S1, status: sourced}
+- id: i_egg_pouch
+  concept: ing/poached_egg
+  label: 荷包蛋
+  role: 主料
+  qty: {value: 10, unit: piece, raw_text: 雞蛋荷包10個, evidence: S1, status: sourced}
+- id: i_yam
+  concept: ing/huai_shan
+  label: 山藥
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 山藥500克, evidence: S1, status: sourced}
+- id: i_cellophane_noodle
+  concept: ing/cellophane_noodle
+  label: 龍鬚粉（冬粉）
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 龍鬚粉250克, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/napa_cabbage
+  label: 蒸好的白菜段
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 蒸好的白菜墩150克, evidence: S1, status: sourced}
+- id: i_pea_shoots
+  concept: ing/pea_shoots
+  label: 豌豆苗
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 豌豆苗100克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 40, unit: g, raw_text: 精鹽40克, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 150, unit: g, raw_text: 料酒150克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 高湯
+  role: 液體
+  qty: {value: 1500, unit: g, raw_text: 雞湯1500克, evidence: S1, status: sourced}
+states:
+- {id: s_birds, label: 白煮雞鴨, role: intermediate}
+- {id: s_hock, label: 白煮豬肘, role: intermediate}
+- {id: s_meat_prepared, label: 拆骨切好的葷料, role: intermediate}
+- {id: s_seafood_sliced, label: 海參魚肚玉蘭片片, role: intermediate}
+- {id: s_squid_ready, label: 汆燙好的魷魚卷, role: intermediate}
+- {id: s_pea_ready, label: 汆燙好的豌豆苗, role: intermediate}
+- {id: s_noodles_soaked, label: 泡軟的龍鬚粉, role: intermediate}
+- {id: s_noodles_ready, label: 蒸熟的龍鬚粉, role: intermediate}
+- {id: s_yam_ready, label: 蒸熟的山藥, role: intermediate}
+- {id: s_cabbage_ready, label: 蒸好的白菜段, role: intermediate}
+- {id: s_assembled, label: 擺好料的一品鍋, role: intermediate}
+- {id: s_steamed, label: 蒸好的一品鍋, role: intermediate}
+- {id: s_final, label: 孔府一品鍋, role: final}
+actions:
+- id: a1
+  technique: tech/lu
+  term: 白煮全雞與全鴨
+  inputs: [i_chicken, i_duck]
+  outputs: [s_birds]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 2400, max_s: 3000, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 腿肉熟度, target: 筷子戳得穿腿肉、流出肉汁清澈, method: 目測}
+  note: 補寫依據：來源把雞鴨列為「白煮」半成品，未給火力與時間；依常識表燉滷 900–5400 秒，整隻小型雞鴨約 40–50 分鐘估。雞鴨先擦乾表面、不沖洗，冷水下鍋煮至熟透後放涼。
+- id: a2
+  technique: tech/lu
+  term: 白煮豬肘
+  inputs: [i_pork_hock]
+  outputs: [s_hock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 3000, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 皮層與中心熟度, target: 筷子穿得過皮層、切面沒有血水, method: 目測}
+  note: 補寫依據：來源只寫「白煮肘子」，未給火力與時間；依常識表燉滷 900–5400 秒，整塊豬肘約 50–60 分鐘估。豬肘擦乾表面、不沖洗，冷水下鍋。
+- id: a3
+  technique: tech/cut
+  term: 拆骨、撕塊與切厚片
+  inputs: [s_birds, s_hock]
+  outputs: [s_meat_prepared]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 葷料大小, target: 雞鴨去骨撕成入口大塊、豬肘切成厚片, method: 目測}
+  note: 補寫依據：來源寫「拆骨後撕成大塊」「切成厚片均勻鋪開」，未給時間；放涼後拆切較不易散，約 15–20 分鐘。
+- id: a4
+  technique: tech/cut
+  term: 海參、魚肚與玉蘭片切片
+  inputs: [i_sea_cucumber, i_fish_maw, i_bamboo_shoot]
+  outputs: [s_seafood_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 片形, target: 厚薄一致、邊緣完整不破碎, method: 目測}
+  note: 補寫依據：來源寫「洗淨後切成薄片」，未給時間；約 10–15 分鐘。
+- id: a5
+  technique: tech/blanch
+  term: 魷魚卷以熱高湯汆燙
+  inputs: [i_squid_roll, i_stock]
+  outputs: [s_squid_ready]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魷魚卷狀態, target: 表面轉白、捲曲挺起、沒有腥味, method: 目測}
+  note: 補寫依據：來源寫「放入熱雞湯中快速焯燙一遍」，未給火力與秒數；依常識表汆燙大火 20–180 秒，取 30–60 秒。
+- id: a6
+  technique: tech/blanch
+  term: 豌豆苗汆燙
+  inputs: [i_pea_shoots]
+  outputs: [s_pea_ready]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 沸水, evidence: S1}
+    duration: {min_s: 10, max_s: 10, raw: 放入沸水中略微汆燙燙約10秒鐘，隨即撈出過冷水, is_guide: true, status: sourced}
+  completion:
+  - {observe: 豌豆苗顏色, target: 轉翠綠、梗仍挺立不軟爛, method: 目測}
+  note: 補寫依據：秒數與過冷水做法依來源原文；沸水以大火維持。
+- id: a7
+  technique: tech/marinate
+  term: 龍鬚粉泡軟
+  inputs: [i_cellophane_noodle]
+  outputs: [s_noodles_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冬粉軟度, target: 折得斷、摸起來軟而不脆, method: 觸摸}
+  note: 補寫依據：來源寫「提前用水泡軟」，未給時間；冷水浸泡約 20–30 分鐘。
+- id: a8
+  technique: tech/lu
+  term: 電鍋蒸山藥、白菜與龍鬚粉
+  inputs: [s_noodles_soaked, i_yam, i_cabbage]
+  outputs: [s_yam_ready, s_cabbage_ready, s_noodles_ready]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 山藥熟度, target: 筷子穿得過最厚處、冬粉透軟不夾生, method: 目測}
+  note: 補寫依據：來源寫山藥、白菜墩、龍鬚粉「蒸熟備用」，未給時間與火力；電鍋外鍋加水，整根山藥約 25–30 分鐘，粉絲與白菜同鍋上層蒸製。家裡沒有蒸籠，一律用電鍋。
+- id: a9
+  technique: tech/combine
+  term: 分層擺入電鍋內鍋
+  inputs: [s_noodles_ready, s_cabbage_ready, s_yam_ready, s_meat_prepared, s_seafood_sliced, s_squid_ready, i_egg_pouch]
+  outputs: [s_assembled]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 層次與配色, target: 龍鬚粉墊底、白菜與山藥次之、豬肘雞鴨三層分明，上層五色交錯排滿, method: 目測}
+  note: 補寫依據：來源的「一品鍋」以家里現有的電鍋內鍋替代（不用砂鍋），擺盤順序依來源第二步；約 15–20 分鐘。
+- id: a10
+  technique: tech/lu
+  term: 倒入高湯調味後蒸製
+  inputs: [s_assembled, i_stock, i_cooking_wine, i_salt]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 7200, max_s: 7200, raw: 使用旺火隔水蒸制約2小時, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯汁與食材軟度, target: 湯面油亮、湯色轉濃，筷子輕鬆穿過雞肉與山藥, method: 目測}
+  note: 補寫依據：火候與時間依來源原文「旺火隔水蒸制約2小時」；以電鍋隔水蒸，外鍋水乾了要補水，蒸氣不能斷，湯汁加到食材三分之二高。
+- id: a11
+  technique: tech/combine
+  term: 撒上豌豆苗上桌
+  inputs: [s_steamed, s_pea_ready]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表層裝飾, target: 豌豆苗翠綠均勻鋪面、沒有黃葉與水傷, method: 目測}
+  note: 補寫依據：來源寫「撒上焯燙好的豌豆苗」，未給時間；開鍋後趁熱撒上即可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 整鍋趁熱上桌，離鍋後儘快食用, method: null, evidence: null, note: 補寫依據：熱菜離鍋後降溫快；上桌後以 30 分鐘內吃完為宜，隔餐再加熱至湯滾。}
+  sensory_target: {color: 湯色金黃微濁、海參魚肚烏亮、豌豆苗翠綠, taste: 雞湯鮮醇帶甘、鹹度飽滿不死鹹, texture: 海參軟糯、魚肚綿滑、雞鴨肉軟嫩、山藥鬆綿、龍鬚粉滑順}
+notes: {total_min: '255', time_basis: 補寫依據：白煮雞鴨 40–50 分鐘與豬肘 50–60 分鐘以兩口爐同時進行，計 60 分鐘；切配、汆燙與泡軟合計約 30 分鐘；電鍋蒸山藥與白菜 30 分鐘；擺鍋 15 分鐘；蒸製 120 分鐘；合計約 255 分鐘，屬週末菜。}

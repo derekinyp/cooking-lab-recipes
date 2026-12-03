@@ -143,7 +143,7 @@ actions:
     duration: {min_s: 1200, max_s: 1200, raw: 熬煮20分鐘, is_guide: false, evidence: S1, status: sourced}
   completion:
   - {observe: 魚肉與魚湯, target: 魚肉用筷子一撥就散、湯面浮沫可撇除, method: 筷子測試與目測}
-  note: 補寫依據：整條魚煮到筷子戳得穿、魚肉易剝開為準，魚肉中心應達63°C。
+  note: 補寫依據：整條魚煮到筷子戳得穿、魚肉易剝開為準。
 - id: a4
   technique: tech/cut
   term: 撈出魚，剔下魚肉切成小丁
