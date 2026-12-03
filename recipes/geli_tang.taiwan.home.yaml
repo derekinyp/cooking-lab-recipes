@@ -1,0 +1,112 @@
+schema_version: '1.0'
+recipe:
+  id: geli_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/geli_tang
+  name:
+    zh_hant: 蛤蜊湯
+    zh_hans: 蛤蜊汤
+    en: "Clam Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 蛤蜊吐沙洗淨後與薑絲同鍋煮開，以鹽和米酒調味、撒上蔥末，湯清味鮮。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以薑絲、米酒與蔥末清煮蛤蜊，是台灣家庭常見的湯品做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 用料與調味都是台灣家常湯品慣用的組合, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：湯水 450 毫升，依每人約 250 毫升湯汁估算約 2 人份；蛤蜊 150 公克兩人分食，屬配湯份量。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蛤蜊湯〉
+    url: "https://www.ytower.com.tw/recipe/B02-0269"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與作法均依此頁，不作混拼。
+  extracted_by: [doubao]
+ingredients:
+- id: i_clam
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 蛤蜊150公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑絲
+  role: 香料
+  qty: {value: 5, unit: g, qualitative: 少許, raw_text: 薑絲少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，依一鍋湯的薑絲用量估約 5 公克。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 5, unit: g, qualitative: 少許, raw_text: 蔥末少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，依起鍋前點綴用量估約 5 公克。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，依 450 毫升湯的調味量估約 2 公克，可先少量再加。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 米酒1小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 450, unit: ml, raw_text: 取鍋倒入450㏄水煮滾後, evidence: S1, status: sourced}
+states:
+- {id: s_clam_ready, label: 吐好沙的蛤蜊, role: intermediate}
+- {id: s_water_boiling, label: 滾水, role: intermediate}
+- {id: s_clam_open, label: 開殼的蛤蜊與薑絲湯, role: intermediate}
+- {id: s_final, label: 蛤蜊湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蛤蜊泡水吐沙後快速過水瀝乾
+  inputs: [i_clam]
+  outputs: [s_clam_ready]
+  tool: tool/bowl
+  note: 補寫依據：來源只寫「蛤蜊泡水吐沙後洗淨」，未給時間；頁面說明吐沙需浸泡 2 小時以上，屬事前處理，不計入下鍋時間。
+- id: a2
+  technique: tech/combine
+  term: 湯鍋倒入 450 毫升水煮滾
+  inputs: [i_water]
+  outputs: [s_water_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水面, target: 整鍋水滾起、冒大泡, method: 目測}
+  note: 補寫依據：來源只寫「取鍋倒入450㏄水煮滾」，未寫火力與時間；依常識表「煮」以中大火 180–300 秒煮至滾。
+- id: a3
+  technique: tech/combine
+  term: 放入蛤蜊與薑絲，煮到蛤蜊打開
+  inputs: [s_clam_ready, i_ginger, s_water_boiling]
+  outputs: [s_clam_open]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊殼, target: 殼口打開、蛤肉飽滿鼓起, method: 目測}
+  - {observe: 沒開殼的蛤蜊, target: 煮過仍緊閉的挑掉不食, method: 目測}
+  note: 補寫依據：來源寫「放入蛤蜊、薑絲，待蛤蜊打開後」，未寫火力與時間；依常識表「煮」以中火 180–300 秒，開殼即可。
+- id: a4
+  technique: tech/combine
+  term: 放入鹽與米酒拌勻，加入蔥末
+  inputs: [s_clam_open, i_salt, i_wine, i_scallion]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面與蔥末, target: 調味拌勻、蔥末翠綠即起鍋, method: 目測}
+  note: 補寫依據：來源寫「放入所有調味料拌勻，加入蔥末即可」，未寫火力與時間；此段只拌勻與撒蔥，以小火 30–60 秒避免蛤肉變老。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 煮好立即趁熱上桌，十分鐘內喝完, method: null, evidence: null, note: 補寫依據：蛤蜊湯放涼易腥，依一般家庭做法趁熱上桌。}
+  sensory_target: {color: 湯色清澈略帶乳白, taste: 蛤蜊鮮甜、帶淡淡薑香與米酒香, texture: 蛤蜊肉飽滿彈嫩、湯汁清爽不濃稠}
+notes: {total_min: '12', time_basis: 補寫依據：備料洗淨約 1 分鐘，煮水約 5 分鐘，下蛤蜊煮到開殼約 5 分鐘，調味與撒蔥約 1 分鐘，合計約 12 分鐘；吐沙浸泡為事前處理，不計入。}

@@ -1,0 +1,152 @@
+schema_version: '1.0'
+recipe:
+  id: caipu_jitang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/caipu_jitang
+  name:
+    zh_hant: 菜脯雞湯
+    zh_hans: 菜脯鸡汤
+    en: "Preserved Radish Chicken Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 老菜脯與蒜頭分塞雞腹與鍋底，加米酒、冰糖小火慢燉，湯頭鹹甘、雞肉軟嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常湯品，以老菜脯配蒜頭燉全雞，是台灣家庭年節與天冷常見的一鍋湯, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站，材料、用語與鍋具安排皆為台灣家庭做法, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：以湯量 1500 毫升、每人約 250 毫升估算約 6 人份；整隻土雞可分成 6 大塊。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈老菜脯雞湯〉
+    url: "https://www.ytower.com.tw/recipe/A03-0975"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：出自《開胃醃菜排行榜》，材料與四道作法完整，份量與步驟皆以此頁為準。
+  - id: S2
+    title: 楊桃美食網〈菜脯雞湯〉
+    url: "https://www.ytower.com.tw/recipe/A03-1307"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：出自《電鍋做100碗好湯》，電鍋版本、材料比例不同，僅作交叉參考，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_caipu
+  concept: ing/caipu
+  label: 老菜脯
+  role: 主料
+  qty: {value: 60, unit: g, raw_text: 陳年老菜脯60公克, evidence: S1, status: sourced}
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 土雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 土雞1隻, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 25, unit: g, raw_text: 蒜頭25公克, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 沙拉油1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 水1500㏄, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 冰糖1大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 米酒200㏄, evidence: S1, status: sourced}
+states:
+- {id: s_chicken_blanched, label: 汆燙擦乾的土雞, role: intermediate}
+- {id: s_caipu_washed, label: 洗淨的老菜脯, role: intermediate}
+- {id: s_garlic_whole, label: 洗淨的蒜頭, role: intermediate}
+- {id: s_garlic_fried, label: 爆香的蒜頭, role: intermediate}
+- {id: s_stuffed_chicken, label: 塞好料放入湯鍋的土雞, role: intermediate}
+- {id: s_simmering, label: 加水煮滾的雞湯, role: intermediate}
+- {id: s_braised, label: 燉煮九十分鐘的雞湯, role: intermediate}
+- {id: s_final, label: 菜脯雞湯, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 土雞汆燙後撈起擦乾；老菜脯與蒜頭分別洗淨
+  inputs: [i_chicken, i_caipu, i_garlic]
+  outputs: [s_chicken_blanched, s_caipu_washed, s_garlic_whole]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 土雞表面, target: 雞皮變色、表面收緊, method: 目測}
+  note: 補寫依據：來源只寫滾水汆燙，未寫火力與時間，依常識表汆燙大火 20–180 秒取 60–120 秒，整隻土雞表面變色即可；來源寫撈起後沖水瀝乾，家中做法改以紙巾把雞身內外擦乾，不沖洗生肉。
+- id: a2
+  technique: tech/aromatics
+  term: 炒鍋熱油，放入蒜頭小火爆香
+  inputs: [s_garlic_whole, i_oil]
+  outputs: [s_garlic_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 以小火爆香, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜頭, target: 香味出來、邊緣微微上色, method: 目測與嗅聞}
+  note: 補寫依據：火力照來源小火；來源未寫時間，依常識表爆香小火至中火 30–120 秒。
+- id: a3
+  technique: tech/combine
+  term: 老菜脯與蒜頭各取一半塞入雞腹，整隻雞放入湯鍋，其餘鋪在鍋底
+  inputs: [s_chicken_blanched, s_caipu_washed, s_garlic_fried]
+  outputs: [s_stuffed_chicken]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 雞腹與鍋底, target: 老菜脯與蒜頭平均分成兩份，一半在雞腹內、一半鋪在鍋底, method: 目測}
+  note: 補寫依據：來源用砂鍋，家中沒有砂鍋，改用湯鍋；此步不加热、不計時。
+- id: a4
+  technique: tech/combine
+  term: 倒入水、冰糖與米酒，煮滾
+  inputs: [s_stuffed_chicken, i_water, i_sugar, i_wine]
+  outputs: [s_simmering]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 湯面大滾、水位蓋過雞身, method: 目測}
+  note: 補寫依據：來源只寫煮滾，未寫火力與時間，依常識表煮 中火至中大火 180–900 秒，取中大火 5–8 分鐘把 1500 毫升湯水煮滾。
+- id: a5
+  technique: tech/combine
+  term: 蓋上鍋蓋，轉小火燉煮九十分鐘
+  inputs: [s_simmering]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火燉煮, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 燉煮90分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子能輕鬆戳穿, method: 筷子測試}
+  note: 補寫依據：火力與時間照來源；完成條件以筷子戳穿雞腿最厚處判斷，不用溫度計。
+- id: a6
+  technique: tech/combine
+  term: 關火再燜十分鐘
+  inputs: [s_braised]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 再燜10分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯色與味道, target: 湯色轉深、菜脯鹹甘融進湯裡, method: 試喝}
+  note: 補寫依據：時間照來源；關火後利用鍋內餘溫燜著，不再加熱，因此不設火力。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：湯品降溫後香氣與口感變差，起鍋後盡快上桌。}
+  sensory_target: {color: 湯色琥珀微深，表面浮一層金黃雞油, taste: 菜脯的鹹甘配雞湯鮮甜，尾韻帶米酒香, texture: 雞肉軟嫩，筷子一撥就骨肉分離}
+notes: {total_min: '128', time_basis: 補寫依據：備料約 15 分鐘，汆燙 1–2 分鐘、爆香 1–2 分鐘、塞料 3 分鐘、煮滾 5–8 分鐘、燉煮 90 分鐘、燜 10 分鐘，合計約 128 分鐘，超過 20 分鐘，屬週末菜。}
