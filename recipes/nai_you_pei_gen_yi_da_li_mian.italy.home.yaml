@@ -1,0 +1,139 @@
+schema_version: '1.0'
+recipe:
+  id: nai_you_pei_gen_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/nai_you_pei_gen_yi_da_li_mian
+  name:
+    zh_hant: 奶油培根義大利麵
+    zh_hans: 奶油培根义大利面
+    en: "Creamy Bacon Pasta, Italian Home Style"
+  variant: 義式家常版
+  summary: 蒜片與培根炒香後拌入市售奶油白醬，再讓煮得剛好的義大利麵均勻裹上醬汁，奶香濃而不膩。
+  cuisine:
+  - {id: cuisine/italian, basis: 以奶油白醬拌義大利麵的做法，屬義大利麵食的家常類型, claim: primary, evidence: S2}
+  - {id: region/italy, basis: 培根與奶油白醬為義大利麵食的常見組合, claim: primary, evidence: S2}
+  servings: {value: 2, status: inferred, note: 補寫依據：乾義大利麵120公克與培根50公克合計約170公克，以每人份約85公克乾麵估算，約2人份。}
+  status: cross_checked
+  sources:
+  - id: S2
+    title: 楊桃美食網〈奶油培根義大利麵(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1538"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量、材料與作法均照此頁，材料表與作法前後一致，是本菜最完整可信的一份。
+  - id: S1
+    title: Cookpad 台灣〈奶油培根義大利麵〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25002946"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同題材另一版本，份量較大（培根500公克、義大利麵2包、奶油1條、洋蔥2顆、雞粉2大匙），材料表未列作法中出現的牛奶與太白粉水，僅作版本對照，不採用其數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pasta
+  concept: ing/dried_pasta
+  label: 義大利麵
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 義大利麵120公克, evidence: S2, status: sourced}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根片
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 培根片50公克, evidence: S2, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜片
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 蒜片2顆, evidence: S2, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 橄欖油1大匙, evidence: S2, status: sourced}
+- id: i_white_sauce
+  concept: ing/cream_white_sauce
+  label: 奶油白醬
+  role: 調料
+  qty: {value: 250, unit: g, raw_text: 奶油白醬250公克, evidence: S2, status: sourced, note: 補寫依據：來源用的是現成奶油白醬，直接取市售罐裝或袋裝量取使用，不必另炒麵粉做白醬。}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 2, unit: g, qualitative: 少許, raw_text: 盛盤後可依喜好另撒入巴西里增加風味, evidence: S2, status: inferred, note: 補寫依據：來源只寫盛盤後依喜好撒入，未給份量，取一小把約2公克。}
+  optional: true
+states:
+- {id: s_pasta, label: 煮好的義大利麵, role: intermediate}
+- {id: s_aromatics, label: 蒜香橄欖油, role: intermediate}
+- {id: s_bacon_base, label: 蒜香培根, role: intermediate}
+- {id: s_white_sauce_ready, label: 培根奶油白醬, role: intermediate}
+- {id: s_final, label: 奶油培根義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 義大利麵煮至軟
+  inputs: [i_pasta]
+  outputs: [s_pasta]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中麵條, target: 麵條全部沒入水面、水持續大滾, method: 目測}
+  - {observe: 麵條, target: 麵心熟透、咬下軟而不爛，撈起時不易斷裂, method: 試吃}
+  note: 補寫依據：來源只寫「煮熟至軟」，未寫時間與火力；乾義大利麵一般煮8–10分鐘，水滾後維持中大火。
+- id: a2
+  technique: tech/aromatics
+  term: 橄欖油爆香蒜片
+  inputs: [i_olive_oil, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 45, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜片, target: 邊緣微微金黃、聞到蒜香，還沒變褐色, method: 目測}
+  note: 補寫依據：來源只寫「放入蒜片炒香」，未寫火力與時間；爆香依一般家庭做法用中火45–90秒，蒜片一變色就下培根，避免焦苦。
+- id: a3
+  technique: tech/pan_fry
+  term: 下培根炒香
+  inputs: [s_aromatics, i_bacon]
+  outputs: [s_bacon_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 150, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 培根片, target: 邊緣捲起、油脂釋出、呈金黃色, method: 目測}
+  note: 補寫依據：來源只寫「再加入培根炒香」，未寫時間；薄片培根在中火下約1分半至2分半出油上色。
+- id: a4
+  technique: tech/combine
+  term: 加奶油白醬以小火煮
+  inputs: [s_bacon_base, i_white_sauce]
+  outputs: [s_white_sauce_ready]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 以小火, evidence: S2}
+    duration: {min_s: 60, max_s: 60, raw: 約1分鐘, is_guide: true, status: sourced, evidence: S2}
+  completion:
+  - {observe: 醬汁, target: 白醬融化、與鍋中培根油脂融合，鍋邊冒小泡而不大滾, method: 目測}
+  note: 補寫依據：火力與時間照來源「以小火煮約1分鐘」，只補上邊煮邊攪、避免白醬黏鍋焦底。
+- id: a5
+  technique: tech/combine
+  term: 下義大利麵拌炒均勻
+  inputs: [s_pasta, s_white_sauce_ready, i_parsley]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條與醬汁, target: 每根麵條都裹上白醬、鍋底沒有流動的醬汁, method: 目測}
+  - {observe: 味道, target: 奶香明顯、培根鹹香不死鹹, method: 試吃}
+  note: 補寫依據：來源只寫「略拌炒均勻」，未寫時間；中火拌1–2分鐘讓麵條吸附醬汁。巴西里可留一半盛盤後再撒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛盤後趁熱上桌，10分鐘內吃完, method: null, evidence: null, note: 補寫依據：奶油白醬冷了會凝結成塊、醬汁變稠，依一般家常做法建議趁熱食用。}
+  sensory_target: {color: 奶白色醬汁裹住淡黃麵條，培根呈金黃帶紅, taste: 奶香濃、培根鹹香，蒜味在後段才浮出, texture: 麵條軟中帶彈、醬汁滑順不乾}
+notes: {total_min: '18', time_basis: 補寫依據：備料約4分鐘（蒜片切片、培根切段、量白醬）＋煮麵8分鐘＋爆香、煎培根、煮白醬與拌麵約6分鐘，合計約18分鐘，平日可做。}

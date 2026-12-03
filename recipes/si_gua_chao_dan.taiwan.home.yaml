@@ -1,0 +1,121 @@
+schema_version: '1.0'
+recipe:
+  id: si_gua_chao_dan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/si_gua_chao_dan
+  name:
+    zh_hant: 絲瓜炒蛋
+    zh_hans: 丝瓜炒蛋
+    en: "Stir-Fried Loofah with Eggs, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 絲瓜切條炒軟後拌入金黃蛋酥，清爽多汁、蛋香明顯的台灣家常菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常做的快手家常菜，材料只有絲瓜、蛋與基本調味, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以台灣常見絲瓜與雞蛋家常炒法呈現，調味單純, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：絲瓜約200公克，依每人份蔬菜100至150公克估算，搭配2顆蛋約可盛2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈絲瓜炒蛋〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25497693"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料四項、作法四個步驟，份量與步驟均依此頁，未與其他來源混用。
+  - id: S2
+    title: Cookpad 台灣〈絲瓜炒蛋〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25141788"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：另一份公開食譜，多了蒜末與水，作法相近；份量與步驟不採用，僅供交叉參考。
+  extracted_by: [doubao]
+ingredients:
+- id: i_squash
+  concept: ing/loofah
+  label: 絲瓜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 絲瓜 1條（約200g）, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 雞蛋 2顆, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 1小匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 食用油 1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_squash_cut, label: 絲瓜條, role: intermediate}
+- {id: s_egg_mixed, label: 蛋液, role: intermediate}
+- {id: s_egg_crisp, label: 蛋酥, role: intermediate}
+- {id: s_squash_soft, label: 炒軟絲瓜, role: intermediate}
+- {id: s_final, label: 絲瓜炒蛋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 絲瓜去皮後切成條狀備用
+  inputs: [i_squash]
+  outputs: [s_squash_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 絲瓜條, target: 粗細約一指寬、長短一致, method: 目測}
+  note: 補寫依據：來源寫「絲瓜去皮後切成條狀」，未寫粗細，依一般家常切法補寫為一指寬、長短一致。
+- id: a2
+  technique: tech/combine
+  term: 雞蛋打散，加少許鹽調味
+  inputs: [i_egg, i_salt]
+  outputs: [s_egg_mixed]
+  tool: tool/bowl
+  completion:
+  - {observe: 蛋液, target: 蛋白與蛋黃拌勻、看不出分明界線, method: 目測}
+  note: 補寫依據：來源寫「加少許鹽調味」，未寫打散程度，依一般打蛋做法補寫拌至完全混合。
+- id: a3
+  technique: tech/stir_fry
+  term: 熱鍋加油，倒入蛋液炒至微焦成蛋酥後盛出
+  inputs: [s_egg_mixed, i_oil]
+  outputs: [s_egg_crisp]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 凝結成金黃色塊狀，邊緣略帶微焦, method: 目測}
+  note: 補寫依據：來源只寫「熱鍋加油…炒至微焦成蛋酥」，未寫火力與時間；依一般家常炒蛋以中大火炒約1至2分鐘至凝結微焦。
+- id: a4
+  technique: tech/stir_fry
+  term: 同鍋下絲瓜條，炒至變軟出水
+  inputs: [s_squash_cut]
+  outputs: [s_squash_soft]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絲瓜條, target: 顏色轉為半透明、鍋底有湯汁, method: 目測}
+  - {observe: 絲瓜條, target: 筷子戳得穿, method: 試戳}
+  note: 補寫依據：來源只寫「炒至變軟出水」，未寫火力與時間；依炒菜常識以中大火炒約3至5分鐘至軟透出水。
+- id: a5
+  technique: tech/combine
+  term: 放回蛋酥與絲瓜拌勻，起鍋盛盤
+  inputs: [s_squash_soft, s_egg_crisp]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋酥與絲瓜, target: 蛋酥均勻散在絲瓜間、鍋中湯汁略收, method: 目測}
+  note: 補寫依據：來源最後一步只寫到絲瓜炒軟出水，未寫拌回蛋酥；依家常做法將盛出的蛋酥放回，以中火拌約30秒至1分鐘拌勻後起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後儘快食用, method: null, evidence: null, note: 補寫依據：絲瓜出水後久放會再出水，蛋酥也會回軟，建議趁熱食用。}
+  sensory_target: {color: 蛋酥金黃、絲瓜翠綠透亮, taste: 鹹鮮清爽，吃得到絲瓜自然甜味, texture: 絲瓜軟嫩多汁，蛋酥帶點微焦香}
+notes: {total_min: '13', time_basis: 補寫依據：備料約5分鐘，炒蛋約1至2分鐘，炒絲瓜約3至5分鐘，拌勻約1分鐘，合計約13分鐘，在20分鐘內，屬平日可做的菜。}

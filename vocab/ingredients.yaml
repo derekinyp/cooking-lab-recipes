@@ -431,3 +431,5 @@ concepts:
   - {id: ing/soy_salt, zh: 醬鹽, note: "絲瓜麵線 2026-12-02"}
   - {id: ing/bonito_powder, zh: 柴魚粉, note: "絲瓜麵線 2026-12-02"}
   - {id: ing/green_onion, zh: 蔥花, note: "番茄蛋花湯 2026-12-02"}
+  - {id: ing/bacon, zh: 培根片, note: "奶油培根義大利麵 2026-12-02"}
+  - {id: ing/cream_white_sauce, zh: 奶油白醬, note: "奶油培根義大利麵 2026-12-02"}
