@@ -1,0 +1,174 @@
+schema_version: '1.0'
+recipe:
+  id: jin_zhen_pai_gu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jin_zhen_pai_gu_tang
+  name:
+    zh_hant: 金針排骨湯
+    zh_hans: 金针排骨汤
+    en: "Daylily and Pork Rib Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 排骨汆燙後與薑片小火慢煮，起鍋前才放乾金針與調味，湯清味甜、金針脆口。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的一鍋到底湯品，材料只有排骨、乾金針與薑片，調味走清甜路線, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以乾金針入湯是台灣家常做法，此頁亦將其歸類為中式家常湯品, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：排骨 600 公克以每人 100–120 公克生重估算約 5–6 人；水 2000 毫升以每人 250–300 毫升估算約 6–8 人，取 6 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈金針排骨湯(3)〉
+    url: "https://www.ytower.com.tw/recipe/A02-2427"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量、材料與五個作法皆逐字取自本頁，未與他頁混拼
+  - id: S2
+    title: Cookpad 台灣〈金針排骨湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16851276"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；僅比對流程順序（先汆燙、後下金針），份量與步驟不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 排骨
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 排骨600公克, evidence: S1, status: sourced}
+- id: i_daylily
+  concept: ing/dried_lily_bud
+  label: 乾金針
+  role: 主料
+  qty: {value: 40, unit: g, raw_text: 乾金針40公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑片20公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 水2000㏄, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜末
+  role: 輔料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 芹菜末適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量」，實際以約 2 大匙估抓}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以約 1/4 小匙估抓}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 香油少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以約 1 小匙估抓}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 雞粉1/2小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 冰糖1小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_daylily, label: 洗淨瀝乾的乾金針, role: intermediate}
+- {id: s_ribs, label: 汆燙瀝乾的排骨, role: intermediate}
+- {id: s_boiled, label: 排骨薑片滾湯, role: intermediate}
+- {id: s_soup, label: 小火煮 40 分鐘的排骨湯, role: intermediate}
+- {id: s_soup_seasoned, label: 調味後的金針排骨湯, role: intermediate}
+- {id: s_final, label: 金針排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 乾金針沖洗後瀝乾
+  inputs: [i_daylily]
+  outputs: [s_daylily]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 金針表面, target: 沒有附著雜質、水分瀝乾, method: 目測}
+  note: 補寫依據：來源只寫「金針洗淨，瀝乾水份備用」，未給時間；沖洗與瀝乾依一般家庭做法約 1–2 分鐘
+- id: a2
+  technique: tech/blanch
+  term: 排骨以紙巾擦乾後放入滾水汆燙，撈出瀝乾
+  inputs: [i_ribs]
+  outputs: [s_ribs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中略汆燙, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 排骨表面, target: 由紅轉白、水面浮起雜質, method: 目測}
+  note: 補寫依據：來源寫「排骨洗淨，放入滾水中略汆燙」，未給火力與時間；滾水汆燙以大火，時間依一般家庭做法 1–3 分鐘。生肉以紙巾擦乾取代沖洗，撈出後不再沖水
+- id: a3
+  technique: tech/combine
+  term: 排骨與薑片加水，大火煮至滾沸
+  inputs: [s_ribs, i_ginger, i_water]
+  outputs: [s_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 以大火煮至滾沸, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯面, target: 全面滾沸、水面持續翻騰, method: 目測}
+  note: 補寫依據：來源寫「以大火煮至滾沸」但未給時間；2000 毫升水量以大火冷湯起煮約 5–8 分鐘沸騰
+- id: a4
+  technique: tech/combine
+  term: 轉小火續煮 40 分鐘
+  inputs: [s_boiled]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 改轉小火再煮40分鐘, evidence: S1}
+    duration: {min_s: 2400, max_s: 2400, raw: 再煮40分鐘, evidence: S1, is_guide: false, status: sourced}
+  completion:
+  - {observe: 排骨, target: 筷子戳得穿、肉質軟嫩, method: 筷子戳}
+  - {observe: 湯, target: 湯色清澈不混濁, method: 目測}
+  note: 補寫依據：來源未寫小火要維持到什麼程度；以湯面微滾、不大滾為準，避免湯汁濁掉
+- id: a5
+  technique: tech/combine
+  term: 放入金針與調味料，煮至入味
+  inputs: [s_soup, s_daylily, i_salt, i_chicken_powder, i_sugar, i_wine]
+  outputs: [s_soup_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 煮至入味, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 金針, target: 吸湯變軟、仍帶脆度, method: 試吃}
+  - {observe: 湯, target: 鹹甜平衡、有金針香氣, method: 試吃}
+  note: 補寫依據：來源只寫「煮至入味即可」，未給火力與時間；金針久煮會軟爛，以中小火 3–5 分鐘為準，依常識表煮法 180–900 秒取用
+- id: a6
+  technique: tech/combine
+  term: 上桌前加入芹菜末、胡椒粉與香油
+  inputs: [s_soup_seasoned, i_celery, i_pepper, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯面, target: 香油浮在湯面、芹菜末翠綠, method: 目測}
+  note: 補寫依據：來源寫「食用前再加入」，未給時間；拌勻即可上桌，約 30–60 秒
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放涼前喝完, method: null, evidence: null, note: 補寫依據：湯品現煮現喝，降溫後金針與排骨的香氣會走掉}
+  sensory_target: {color: 湯色清澈帶淡金黃, taste: 排骨鮮甜、金針微酸轉甘、鹹淡適中, texture: 排骨軟嫩、金針吸湯仍帶脆}
+notes: {total_min: '65', time_basis: 補寫依據：備料 10 分鐘＋汆燙 2 分鐘＋煮滾 7 分鐘＋小火 40 分鐘＋金針入味 5 分鐘＋上桌前拌料 1 分鐘，約 65 分鐘；超過 20 分鐘，屬週末菜}

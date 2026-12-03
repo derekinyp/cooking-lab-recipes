@@ -1,0 +1,149 @@
+schema_version: '1.0'
+recipe:
+  id: qing_mu_gua_pai_gu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qing_mu_gua_pai_gu_tang
+  name:
+    zh_hant: 青木瓜排骨湯
+    zh_hans: 青木瓜排骨汤
+    en: "Green Papaya and Pork Bone Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 青木瓜的清甜配上豬肉骨的濃厚，湯頭清澈甘潤，是台灣家庭餐桌常見的暖湯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以青木瓜與豬肉骨清燉，調味只用鹽、白胡椒粉與香油，是台灣家庭常見的湯品。, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 青木瓜入湯是台灣市場常見的吃法，份量與調味照台灣家庭習慣。, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料豬肉骨 600 公克，以每人 100 至 120 公克估算約 5 人份，湯量約可盛 5 碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈青木瓜排骨湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16059790"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟順序皆依此頁，材料為豬肉骨 600 公克、薑片 1 小段、青木瓜 1 個、水酌量、枸杞子 1 小碟，調味為白胡椒粉、鹽、高鮮味精與香油。
+  - id: S2
+    title: Cookpad 台灣〈青木瓜排骨湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15461939"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：僅核對先汆燙排骨、再下青木瓜的流程，份量與時間不採用此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_bone
+  concept: ing/pork
+  label: 豬肉骨
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 豬肉骨 600 g, evidence: S1, status: sourced}
+- id: i_green_papaya
+  concept: ing/green_papaya
+  label: 青木瓜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 青木瓜 1 個, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 薑片1小段, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 水 酌量, evidence: S1, status: inferred, qualitative: 酌量, note: 補寫依據：來源只寫水酌量、湯鍋裝水八分滿，以這份材料估算約 2000 毫升。}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞子
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: 枸杞子 （浸泡過）1小碟, evidence: S1, status: inferred, note: 補寫依據：來源寫一小碟，換算約 1 大匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫適量，以 1 小匙為起點，起鍋前試味道再增減。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 白胡椒粉 適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫適量，以 1 小匙為起點，起鍋前試味道再增減。}
+- id: i_msg
+  concept: ing/msg
+  label: 高鮮味精
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 高鮮昧精 適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫適量，以 1 小匙為起點，可依習慣省略。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油 少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫少許，以 1 小匙估算，起鍋前淋上。}
+states:
+- {id: s_bones_blanched, label: 汆燙後的豬肉骨, role: intermediate}
+- {id: s_prepared, label: 切好的青木瓜與薑片, role: intermediate}
+- {id: s_boiling, label: 煮沸中的湯, role: intermediate}
+- {id: s_simmered, label: 慢燉完成的湯, role: intermediate}
+- {id: s_final, label: 青木瓜排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 豬肉骨汆燙去雜質
+  inputs: [i_pork_bone]
+  outputs: [s_bones_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 豬肉骨表面, target: 表面變色、血水與雜質浮出湯面, method: 目測}
+  note: 補寫依據：來源只寫先汆燙，未寫火力與時間；依常識表汆燙以大火 20 至 180 秒，取 2 至 3 分鐘至雜質浮出，撈起瀝乾備用。
+- id: a2
+  technique: tech/cut
+  term: 青木瓜削皮去囊切塊、薑切片、枸杞子浸洗
+  inputs: [i_green_papaya, i_ginger]
+  outputs: [s_prepared]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 青木瓜塊, target: 外皮與囊籽去除乾淨、塊狀大小相近, method: 目測}
+  note: 補寫依據：來源只寫備料處理，未寫時間；削皮去囊切塊與浸泡枸杞子約需 10 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 肉骨、薑片、青木瓜入鍋，加水大火煮沸
+  inputs: [s_bones_blanched, s_prepared, i_water]
+  outputs: [s_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火煮沸, evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 整鍋大滾、浮沫與雜質浮起, method: 目測}
+  note: 補寫依據：來源寫大火煮沸但未給時間；依常識表煮 180 至 900 秒，取 5 至 7 分鐘，煮沸後先撈除浮沫。
+- id: a4
+  technique: tech/combine
+  term: 轉中小火慢燉至青木瓜軟透
+  inputs: [s_boiling]
+  outputs: [s_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 火力轉中小火慢燉, evidence: S1}
+    duration: {min_s: 1800, max_s: 2400, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 青木瓜塊, target: 筷子戳得穿、湯色清亮不濁, method: 用筷子戳}
+  note: 補寫依據：來源寫轉中小火慢燉但未給時間；依常識表燉滷 900 至 5400 秒，家常青木瓜湯取 30 至 40 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 撒入枸杞子、試味道調味，淋香油後熄火
+  inputs: [s_simmered, i_goji, i_salt, i_white_pepper, i_msg, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯頭, target: 鹹淡合口、枸杞子飽滿、香氣足, method: 試吃}
+  note: 補寫依據：來源只寫撒入枸杞子、檢視熟成度適量調味即可熄火，未寫火力與時間；依一般家庭做法以小火 30 至 60 秒拌勻即熄火，起鍋前淋香油。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌、當餐吃完, method: null, evidence: null, note: 補寫依據：湯品起鍋後趁熱上桌，室溫下不久放，當餐吃完。}
+  sensory_target: {color: 湯色清澈淡金, taste: 清甜甘潤、尾韻帶淡淡白胡椒香, texture: 青木瓜柔軟、豬肉骨上的肉軟嫩}
+notes: {total_min: '54', time_basis: 補寫依據：備料約 10 分鐘，汆燙 2 至 3 分鐘、煮滾 5 至 7 分鐘、慢燉 30 至 40 分鐘、調味 1 分鐘，合計約 54 分鐘，超過 20 分鐘，列為週末菜。}

@@ -1,0 +1,138 @@
+schema_version: '1.0'
+recipe:
+  id: shan_yao_pai_gu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shan_yao_pai_gu_tang
+  name:
+    zh_hant: 山藥排骨湯
+    zh_hans: 山药排骨汤
+    en: "Yam and Pork Rib Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 排骨先汆燙去浮沫，加薑片小火慢燉，山藥與枸杞後下，湯清味甜、排骨軟嫩、山藥綿鬆。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的清燉湯品，排骨配山藥與枸杞, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以米酒、雞粉、枸杞調味的台式家常湯品組合, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：排骨 400 公克以每人 100 公克計約 4 人份，湯水 1200 毫升以每人 250–300 毫升計約 4–5 人份，取 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈山藥排骨湯(3)〉
+    url: "https://www.ytower.com.tw/recipe/A02-3082"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與四道作法皆取自本頁，出處為《快樂廚房雜誌第78期》。
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 排骨
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 排骨400公克, evidence: S1, status: sourced}
+- id: i_yam
+  concept: ing/chinese_yam
+  label: 山藥
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 山藥400公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 薑片10公克, evidence: S1, status: sourced}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 枸杞10公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: 水1200㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_yam_cut, label: 山藥塊, role: intermediate}
+- {id: s_ribs_blanched, label: 汆燙過的排骨, role: intermediate}
+- {id: s_ribs_simmered, label: 排骨湯底, role: intermediate}
+- {id: s_soup_with_yam, label: 加了山藥與枸杞的湯, role: intermediate}
+- {id: s_final, label: 山藥排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 山藥去皮、洗淨、切塊備用。
+  inputs: [i_yam]
+  outputs: [s_yam_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 山藥, target: 去皮後切成大小相近的塊狀, method: 目測}
+  note: 補寫依據：來源未寫處理山藥的時間，依一般家庭去皮切塊的速度估 2–5 分鐘。
+- id: a2
+  technique: tech/blanch
+  term: 排骨以紙巾擦乾後汆燙，去除浮沫。
+  inputs: [i_ribs]
+  outputs: [s_ribs_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 排骨, target: 浮沫大量浮出、肉色由紅轉白, method: 目測, note: 補寫依據：以浮沫與肉色判斷汆燙完成。}
+  note: 補寫依據：來源寫「洗淨、汆燙」，家中處理生肉以紙巾擦乾取代沖水；火力與時間依常識表汆燙大火 20–180 秒取 1–3 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 排骨入鍋加水煮滾，蓋鍋蓋轉小火續煮 45 分鐘。
+  inputs: [s_ribs_blanched, i_water]
+  outputs: [s_ribs_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 2700, max_s: 2700, raw: 續煮約45分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 排骨, target: 筷子戳得穿、湯色清澈, method: 試戳, note: 補寫依據：熟度以筷子戳穿與湯色判斷；整塊豬肉中心 63°C 僅列後台食安參考。}
+  note: 補寫依據：來源僅寫轉小火續煮 45 分鐘，煮滾階段未寫火力，依一般煮湯先大火煮滾再轉小火。
+- id: a4
+  technique: tech/combine
+  term: 加入山藥及枸杞，煮約 15 分鐘。
+  inputs: [s_ribs_simmered, s_yam_cut, i_goji]
+  outputs: [s_soup_with_yam]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 煮約15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 山藥, target: 筷子戳得透、邊角略軟化, method: 試戳}
+  note: 補寫依據：來源未寫火力，依常識表煮 中火至中大火，取中火維持小滾。
+- id: a5
+  technique: tech/combine
+  term: 加入鹽、雞粉、米酒，煮勻即完成。
+  inputs: [s_soup_with_yam, i_salt, i_chicken_powder, i_wine]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯, target: 調味料完全溶解、鹹度順口, method: 試喝}
+  note: 補寫依據：來源只寫「煮勻」，依一般調味拌勻估 30–60 秒、中小火避免滾乾。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，湯面微滾時盛碗, method: null, evidence: null, note: 補寫依據：湯品宜趁熱上桌，放涼後再加熱至小滾。}
+  sensory_target: {color: 湯色清澈微白, taste: 排骨鮮甜、帶淡淡米酒香, texture: 排骨軟嫩、山藥綿鬆}
+notes: {total_min: '72', time_basis: 補寫依據：備料約 9 分鐘、汆燙 2 分鐘、燉煮 45 分鐘、續煮 15 分鐘、調味拌勻 1 分鐘，合計約 72 分鐘；超過 20 分鐘，屬週末菜。}

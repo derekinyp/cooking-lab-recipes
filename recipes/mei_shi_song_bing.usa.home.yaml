@@ -1,0 +1,114 @@
+schema_version: '1.0'
+recipe:
+  id: mei_shi_song_bing.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mei_shi_song_bing
+  name:
+    zh_hant: 美式鬆餅
+    zh_hans: 美式松饼
+    en: "American Pancakes, Home Style"
+  variant: 美式家常版
+  summary: 麵粉、泡打粉、牛奶與雞蛋拌成麵糊，靜置半小時後用平底鍋煎到表面冒出小泡泡再翻面，成品厚軟帶奶香，淋上蜂蜜、放一小塊奶油趁熱吃。
+  cuisine:
+  - {id: cuisine/american, basis: 以麵粉、泡打粉、牛奶與雞蛋調成麵糊，用平底鍋煎成圓片的早餐鬆餅, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 來源列為西式點心，配料組合與平底鍋煎法為美國家常鬆餅做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源未寫份數；低筋麵粉 120 公克、牛奶 85cc、雞蛋 1 顆的麵糊約可煎出直徑 12 公分、厚約 1 公分的鬆餅 4 片，以每人 2 片計為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈美式鬆餅(1)〉
+    url: "https://www.ytower.com.tw/recipe/G02-1461"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《快樂廚房雜誌第104期》。份量與作法只用本頁數字，未與其他頁混拼。
+  extracted_by: [doubao]
+ingredients:
+- id: i_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 低筋麵粉120公克, evidence: S1, status: sourced}
+- id: i_baking_powder
+  concept: ing/baking_powder
+  label: 泡打粉
+  role: 輔料
+  qty: {value: 5, unit: g, raw_text: 泡打粉5公克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: 糖25公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 鹽少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫「鹽少許」未給數字，取 1 公克，約手指捏一小撮。}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 85, unit: ml, raw_text: 牛奶85cc, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋1顆, evidence: S1, status: sourced}
+- id: i_butter_melted
+  concept: ing/butter
+  label: 奶油（融化）
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: 奶油(融化)20公克, evidence: S1, status: sourced}
+- id: i_honey
+  concept: ing/honey
+  label: 蜂蜜
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 蜂蜜10公克, evidence: S1, status: sourced}
+- id: i_butter_topping
+  concept: ing/butter
+  label: 奶油（上桌用）
+  role: 油脂
+  qty: {value: 1, unit: piece, raw_text: 奶油1小塊, evidence: S1, status: sourced, note: 來源寫「1小塊」，重量未寫；抹鍋與上桌都用這一份，兩處各用多少來源未分配。}
+states:
+- {id: s_batter, label: 拌好靜置的麵糊, role: intermediate}
+- {id: s_pancakes, label: 煎好的鬆餅, role: intermediate}
+- {id: s_final, label: 美式鬆餅, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 奶油先隔水加熱融化、放涼；低筋麵粉與泡打粉過篩，加糖、鹽拌勻，倒入雞蛋與牛奶拌勻，再加融化奶油拌成麵糊，蓋上靜置 30 分鐘
+  inputs: [i_flour, i_baking_powder, i_sugar, i_salt, i_egg, i_milk, i_butter_melted]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 靜置約30分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糊, target: 沒有粉粒、濃稠但會緩慢流動，靜置後表面出現細小氣泡, method: 目測}
+  note: 補寫依據：來源作法寫「中筋麵粉、低筋麵粉和泡打粉過篩」，但材料表只列低筋麵粉 120 公克、未列中筋麵粉，故只用材料表列出的低筋麵粉；奶油融化方式來源未寫，依一般家庭做法隔水加熱融化後放涼；拌勻所需時間來源未寫，另計入備料 3 分鐘。
+- id: a2
+  technique: tech/pan_fry
+  term: 平底鍋抹一層薄奶油，燒熱後倒入 1 匙麵糊，煎到表面冒出小泡泡再翻面，兩面煎熟
+  inputs: [s_batter, i_butter_topping]
+  outputs: [s_pancakes]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊表面, target: 冒出小泡泡（蜂巢狀）、邊緣不再流動, method: 目測}
+  - {observe: 鬆餅兩面, target: 金黃、輕按會回彈, method: 目測與輕按}
+  note: 補寫依據：來源只寫「取平底鍋抹上少許奶油，加熱後再倒入作法1的麵糊，煎至蜂巢小泡泡再翻面煎熟」，未寫火力與時間；依一般家庭做法以中小火、每面約 1–2 分鐘，分 2 批煎完約 5–10 分鐘；抹鍋的奶油取上桌用的那一小塊，用剩的留著上桌，兩處各用多少來源未分配。
+- id: a3
+  technique: tech/combine
+  term: 盛盤，淋上蜂蜜、放上一小塊奶油，趁熱上桌
+  inputs: [s_pancakes, i_honey, i_butter_topping]
+  outputs: [s_final]
+  completion:
+  - {observe: 奶油, target: 放在最上層、邊緣開始融化, method: 目測}
+  note: 補寫依據：來源只寫「食用時淋上蜂蜜、放上奶油即可」，未寫盛盤方式與兩樣各用多少。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 煎好趁熱上桌，放久會回軟、奶油不再融化, method: null, evidence: null, note: 補寫依據：鬆餅放涼後口感會回軟，依一般家庭做法趁熱上桌。}
+  sensory_target: {color: 兩面金黃、邊緣略深, taste: 奶香、蛋香與蜂蜜甜, texture: 厚軟蓬鬆、表面有小氣孔}
+notes: {total_min: '45', time_basis: 補寫依據：備料（量粉、融化奶油）3 分鐘＋a1 拌麵糊與靜置 30 分鐘＋a2 煎 10 分鐘＋a3 盛盤 2 分鐘，合計約 45 分鐘，超過 20 分鐘，屬週末菜。}
