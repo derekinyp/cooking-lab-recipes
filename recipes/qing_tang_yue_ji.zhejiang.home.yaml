@@ -1,0 +1,161 @@
+schema_version: '1.0'
+recipe:
+  id: qing_tang_yue_ji.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qing_tang_yue_ji
+  name:
+    zh_hant: 清湯越雞
+    zh_hans: 清汤越鸡
+    en: "Clear-Simmered Yue Chicken, Zhejiang Home Style"
+  variant: 浙式家常版
+  summary: 整隻嫩雞先汆燙去沫，加清水小火燜煮，再與火腿、冬筍、香菇用電鍋蒸透，湯清味鮮、雞肉細嫩。
+  cuisine:
+  - {id: cuisine/zhe, basis: 浙江菜系清燉湯菜，以原汁清燉、湯清見底為特色, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 浙江紹興傳統風味名菜，用紹興特產越雞烹製, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：原文沒寫人數；一隻 1 公斤的全雞連湯，家常一餐約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 中文百科全書〈清湯越雞〉
+    url: "https://www.newton.com.tw/wiki/%E6%B8%85%E6%B9%AF%E8%B6%8A%E9%9B%9E/6438768"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、步驟與注意事項皆取自此頁原文。
+  - id: S2
+    title: 食譜查詢網〈清湯越雞〉
+    url: "https://shipu.bmcx.com/qingtangyueji__shipuchaxun/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：材料與五道步驟與主來源一致，僅作交叉核對，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken
+  label: 嫩全雞
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 主料：雞(1000克), evidence: S1, status: sourced}
+- id: i_bokchoy
+  concept: ing/bok_choy
+  label: 油菜心
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 輔料：油菜心(50克) 火腿(25克) 冬筍(25克) 香菇（乾）(10克), evidence: S1, status: sourced}
+- id: i_ham
+  concept: ing/ham
+  label: 火腿
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 輔料：油菜心(50克) 火腿(25克) 冬筍(25克) 香菇（乾）(10克), evidence: S1, status: sourced}
+- id: i_winter_bamboo
+  concept: ing/winter_bamboo_shoot
+  label: 冬筍
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 輔料：油菜心(50克) 火腿(25克) 冬筍(25克) 香菇（乾）(10克), evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/dried_shiitake
+  label: 乾香菇
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 輔料：油菜心(50克) 火腿(25克) 冬筍(25克) 香菇（乾）(10克), evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: 調料：黃酒(25克) 鹽(2克) 味素(3克), evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 調料：黃酒(25克) 鹽(2克) 味素(3克), evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 調料：黃酒(25克) 鹽(2克) 味素(3克), evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 2500, unit: ml, raw_text: 舀入清水2500毫升, evidence: S1, status: sourced}
+states:
+- {id: s_blanched, label: 汆燙後的全雞, role: intermediate}
+- {id: s_prepped, label: 切好的火腿、冬筍與香菇, role: intermediate}
+- {id: s_boiling, label: 鍋中煮沸的雞與清水, role: intermediate}
+- {id: s_stewed, label: 燉好的雞與原汁, role: intermediate}
+- {id: s_steamed, label: 蒸好的雞與配料, role: intermediate}
+- {id: s_final, label: 清湯越雞, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 全雞表面用紙巾擦乾，斬去雞爪，敲斷小腿骨，從背部靠近尾端開一小口取出內臟，放入沸水鍋汆燙到表面轉白。
+  inputs: [i_chicken]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放在沸水鍋中氽一下, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞皮與表面, target: 表面轉白、血沫浮出, method: 目測}
+  note: 補寫依據：來源未寫汆燙時間，依汆燙常識取 1 至 2 分鐘；生肉以紙巾擦乾不沖洗。
+- id: a2
+  technique: tech/cut
+  term: 乾香菇泡到軟後去蒂切片，火腿與冬筍切薄片備用。
+  inputs: [i_ham, i_winter_bamboo, i_shiitake]
+  outputs: [s_prepped]
+  tool: tool/knife
+  completion:
+  - {observe: 火腿、冬筍與香菇, target: 片薄而大小相近，香菇已軟, method: 目測}
+  note: 補寫依據：來源只寫火腿片、筍片、香菇，未寫切片與泡軟，依一般家庭做法補。
+- id: a3
+  technique: tech/blanch
+  term: 雞放入湯鍋，加入清水，加蓋大火煮滾，撈除浮沫。
+  inputs: [s_blanched, i_water]
+  outputs: [s_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 加蓋用旺火燒沸, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 全面沸騰、浮沫集中, method: 目測}
+  note: 補寫依據：來源為砂鍋，改用家中湯鍋；煮滾時間未寫，依煮的常識取 5 至 10 分鐘。
+- id: a4
+  technique: tech/lu
+  term: 轉小火加蓋燜煮約 1 小時，撈出雞隻，原汁留用。
+  inputs: [s_boiling]
+  outputs: [s_stewed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 改用小火繼續燜煮約1小時, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 約1小時, is_guide: true, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處與湯汁, target: 筷子戳得穿、湯汁清澈, method: 筷子戳}
+  note: 補寫依據：來源未寫熟度判斷，以筷子戳穿與湯色清澈作為完成條件；禽肉中心應達 74 度。
+- id: a5
+  technique: tech/combine
+  term: 雞背朝下放入電鍋內鍋，倒入原汁，火腿片、筍片、香菇片鋪在雞身上，加鹽、紹興酒、味精，外鍋加水按下開關蒸約 30 分鐘。
+  inputs: [s_stewed, s_prepped, i_salt, i_shaoxing_wine, i_msg]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 加蓋上蒸籠用旺火蒸約30 分鐘, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 約30 分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 雞身與配料, target: 配料熟透、湯面清澈、香氣明顯, method: 目測與試吃}
+  note: 補寫依據：來源用蒸籠旺火蒸，家中改以電鍋、外鍋加水；雞背朝下依來源注意事項。
+- id: a6
+  technique: tech/blanch
+  term: 油菜心放入沸水汆燙至翠綠，撈起放在雞身上，連湯盛盤。
+  inputs: [s_steamed, i_bokchoy]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油菜心, target: 葉片轉翠綠、梗稍軟, method: 目測}
+  note: 補寫依據：來源只寫焯熟的油菜心，未寫時間與火力，依汆燙常識取大火 1 至 2 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：清湯菜降溫後鮮味與香氣明顯下降。}
+  sensory_target: {color: 湯清見底，雞皮白淨，火腿紅、筍片黃、油菜心翠綠, taste: 湯鮮味醇、雞肉清甜、紹興酒香隱約, texture: 雞肉細嫩、雞骨鬆脆、筍片爽脆}
+notes: {total_min: '112', time_basis: 補寫依據：備料 20 分鐘（含泡軟香菇）＋汆燙 2 分鐘＋煮滾 8 分鐘＋小火燜煮 60 分鐘＋電鍋蒸 30 分鐘＋汆燙油菜心 2 分鐘，合計約 112 分鐘，超過 20 分鐘，屬週末菜。}
