@@ -1,0 +1,231 @@
+schema_version: '1.0'
+recipe:
+  id: mu_you_chuan_ya.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mu_you_chuan_ya
+  name:
+    zh_hant: 母油船鴨
+    zh_hans: 母油船鸭
+    en: "Mu You Boat Duck, Suzhou Home Style"
+  variant: 蘇式家常版
+  summary: 整鴨半拆骨、鴨肚塞入炒香的豬肉絲與冬菜，抹母油煎至金黃後以高湯小火燉兩小時，再蒸透淋上原汁芡，鴨肉酥爛、湯色棗紅的蘇式家常菜。
+  cuisine:
+  - {id: cuisine/su, basis: 蘇州船菜改良而成的蘇幫名菜，以母油與長時間小火煨燉為特徵, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 源於太湖船家菜，後經蘇州餐館改良並定名, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：光鴨約1400公克，整鴨上桌以6人共享計，每人約230公克帶骨鴨肉，落在肉類主菜100–120公克生重的合理範圍。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 菜刀客〈母油船鸭的做法〉
+    url: "https://www.caidaoke.com/caixi/sucai/9596.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源。材料份量與四段做法完整，份量與步驟數字只用此頁。
+  - id: S2
+    title: 蘇州本地寶〈蘇幫菜之母油整鴨秘笈〉
+    url: "https://m.suzhou.bendibao.com/meishi/46489.shtm"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源。同文轉載，份量與步驟與主來源一致，用於交叉核對，不另取數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck
+  concept: ing/duck
+  label: 光鴨（約1400公克）
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 光鸭（１只，１４００克）, evidence: S1, status: sourced}
+- id: i_pork_leg
+  concept: ing/pork_leg
+  label: 豬腿肉
+  role: 輔料
+  qty: {value: 130, unit: g, raw_text: 豬腿肉（１３０克）, evidence: S1, status: sourced}
+- id: i_pork_fat
+  concept: ing/pork_fat
+  label: 豬肥肉（肥膘）
+  role: 輔料
+  qty: {value: 130, unit: g, raw_text: 肥膘（１３０克）, evidence: S1, status: sourced}
+- id: i_green_pea
+  concept: ing/green_peas
+  label: 熟青豆
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 熟青豆（４０克）, evidence: S1, status: sourced}
+- id: i_dongcai
+  concept: ing/dongcai
+  label: 川冬菜
+  role: 輔料
+  qty: {value: 165, unit: g, raw_text: 川冬菜（１６５克）, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 85, unit: g, raw_text: 蔥段（８５克）, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 加葱、姜、酒、母油、糖、糖色、味精和清汤１４００克, evidence: S1, status: inferred, note: 補寫依據：來源步驟明列下鍋加薑，材料表未列重量，依家常紅燒整鴨的用量補20公克。}
+- id: i_muyou
+  concept: ing/soy_sauce
+  label: 母油（頭抽醬油）
+  role: 調料
+  qty: {value: 85, unit: g, raw_text: 母油（８５克）, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 黃油（２０克）, evidence: S1, status: sourced, note: 補寫依據：材料表此項記為黃油，前後兩段做法均以酒入鍋調味，故按紹興酒備料，份量照原文20公克。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 40, unit: g, raw_text: 白糖（４０克）, evidence: S1, status: sourced}
+- id: i_caramel
+  concept: ing/caramel_color
+  label: 糖色
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 糖色（少許）, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，取1小匙計；糖色做法見燉煮步驟說明。}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 味精（少許）, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，取1小匙計。}
+- id: i_starch
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 16.5, unit: g, raw_text: 菱粉（１６。５克）, evidence: S1, status: sourced, note: 補寫依據：16.5公克太白粉加2大匙冷水調勻成太白粉水，即來源所稱濕菱粉。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 13, unit: g, raw_text: 麻油（１３克）, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 開大熱豬油鍋, evidence: S1, status: inferred, note: 補寫依據：來源材料表未列豬油，做法明寫以大熱豬油鍋拉成黃色，炒鍋內油量約需蓋過鴨身一半，補500毫升。}
+- id: i_stock_fill
+  concept: ing/stock_light
+  label: 高湯（填餡用）
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 又加清湯２００克, evidence: S1, status: sourced}
+- id: i_stock_braise
+  concept: ing/stock_light
+  label: 高湯（燉煮用）
+  role: 液體
+  qty: {value: 1400, unit: ml, raw_text: 清湯（１４００克）, evidence: S1, status: sourced}
+states:
+- {id: s_duck_blanched, label: 汆燙降溫的鴨, role: intermediate}
+- {id: s_filling, label: 炒香的餡料, role: intermediate}
+- {id: s_duck_stuffed, label: 塞好餡的鴨, role: intermediate}
+- {id: s_duck_seared, label: 煎炸上色的鴨, role: intermediate}
+- {id: s_duck_braised, label: 燉至八成熟的鴨, role: intermediate}
+- {id: s_duck_steamed, label: 蒸透的鴨, role: intermediate}
+- {id: s_sauce, label: 原汁芡, role: byproduct}
+- {id: s_final, label: 母油船鴨, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 鴨擦乾、去骨與汆燙
+  inputs: [i_duck]
+  outputs: [s_duck_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨皮, target: 表面變色收緊、浮沫浮起, method: 目測}
+  note: 補寫依據：來源只寫放入開水鍋川一下，未給火力與時間；依汆燙常識大火20–180秒補，實際到表面變色即撈起。鴨攤可先代為半拆骨。
+- id: a2
+  technique: tech/stir_fry
+  term: 炒餡料並燒入味
+  inputs: [i_pork_leg, i_pork_fat, i_dongcai, i_scallion, i_wine, i_muyou, i_sugar, i_msg, i_stock_fill]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 放入鍋內略炒, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 放在溫火上燒約三分鐘, evidence: S1, status: sourced, is_guide: false}
+  completion:
+  - {observe: 餡料, target: 肉絲變白、湯汁略收、香氣出來, method: 目測}
+  - {observe: 湯汁, target: 約剩一半、不再流動, method: 目測}
+  note: 補寫依據：來源先以鍋中略炒、再以溫火燒三分鐘；家庭操作先中火炒香，倒入200毫升高湯後轉小火燒三分鐘收汁。
+- id: a3
+  technique: tech/combine
+  term: 塞餡並把鴨頸打結
+  inputs: [s_duck_blanched, s_filling]
+  outputs: [s_duck_stuffed]
+  tool: tool/bowl
+  completion:
+  - {observe: 鴨肚, target: 餡料塞滿、開口收攏不外漏, method: 目測}
+  - {observe: 鴨頸, target: 與鴨膀一節打結固定, method: 目測}
+  note: 補寫依據：來源寫塞入鴨肚後將鴨頸同鴨膀的一節打一個結，防止餡料流出；餡料須放涼到不燙手再塞。
+- id: a4
+  technique: tech/pan_fry
+  term: 抹母油煎炸上色
+  inputs: [s_duck_stuffed, i_muyou, i_lard]
+  outputs: [s_duck_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 開大熱豬油鍋, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨皮, target: 全身呈金黃色、邊緣略帶焦香, method: 目測}
+  - {observe: 聲音, target: 下鍋時油泡聲密集, method: 聽覺}
+  note: 補寫依據：來源只寫大熱豬油鍋拉成黃色，未給時間；依煎炸常識中大火60–300秒補，全程翻面2–3次使受色均勻。
+- id: a5
+  technique: tech/braise_red
+  term: 換鍋加高湯小火燉煮
+  inputs: [s_duck_seared, i_scallion, i_ginger, i_wine, i_muyou, i_sugar, i_caramel, i_msg, i_stock_braise]
+  outputs: [s_duck_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 燒開後，即轉溫火燒約二小時, evidence: S1}
+    duration: {min_s: 7200, max_s: 7200, raw: 燒開後，即轉溫火燒約二小時, evidence: S1, status: sourced, is_guide: true}
+  completion:
+  - {observe: 鴨腿, target: 筷子戳入有阻力但能穿過、約八成熟, method: 觸覺}
+  - {observe: 湯汁, target: 呈棗紅色、水面微微冒泡不滾騰, method: 目測}
+  note: 補寫依據：糖色另取少許砂糖入乾鍋小火加熱融化，冒煙轉深紅褐色時加1大匙熱水拌勻即成；湯量需蓋過鴨身大半，中途翻面一次。
+- id: a6
+  technique: tech/combine
+  term: 以電鍋蒸透
+  inputs: [s_duck_braised]
+  outputs: [s_duck_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: 上籠蒸熟（約半小時）, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 約半小時, evidence: S1, status: sourced, is_guide: true}
+  completion:
+  - {observe: 鴨腿最厚處, target: 筷子一戳即穿、抽出無血水, method: 觸覺}
+  - {observe: 鴨身, target: 皮肉略收縮、形狀完整不散, method: 目測}
+  note: 補寫依據：家中無蒸籠，改用電鍋，外鍋加2杯水，鴨連同燉汁移入深碗，開關跳起後燜5分鐘。
+- id: a7
+  technique: tech/combine
+  term: 原汁勾芡
+  inputs: [s_duck_steamed, i_starch, i_sesame_oil]
+  outputs: [s_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 琉璃芡, starch_ref: i_starch}
+  completion:
+  - {observe: 芡汁, target: 舀起能薄薄掛在匙面、透亮不結塊, method: 目測}
+  note: 補寫依據：來源寫在蒸出的原汁內加濕菱粉勾芡、加麻油，未給火力與時間；依勾芡常識小火60–120秒補，太白粉水下鍋前再攪勻。
+- id: a8
+  technique: tech/combine
+  term: 盛盤澆汁
+  inputs: [s_duck_steamed, s_sauce, i_green_pea]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 整鴨, target: 肚皮朝上、形體完整, method: 目測}
+  - {observe: 芡汁, target: 均勻淋滿鴨身、盤底留少許湯汁, method: 目測}
+  note: 補寫依據：來源寫整鴨放盤內肚皮朝上，蒸出的原汁勾芡加麻油澆在鴨上，旁邊放熟青豆；青豆燙熱後瀝乾再擺盤。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 連鍋氣趁熱上桌，盛盤後10分鐘內食用, method: null, evidence: null, note: 補寫依據：來源寫上席時整鴨放盤內、澆芡即可，未給時限；勾芡菜放涼會結塊，依一般上菜習慣補10分鐘內。}
+  sensory_target: {color: 鴨身與湯汁呈棗紅油亮, taste: 母油醬香醇厚、鹹鮮帶回甘, texture: 皮糯肉酥、筷子一挾即脫骨}
+notes: {total_min: '183', time_basis: 補寫依據：備料15分鐘＋汆燙3分鐘＋炒餡3分鐘＋塞餡2分鐘＋煎炸5分鐘＋燉煮120分鐘＋蒸30分鐘＋勾芡2分鐘＋盛盤2分鐘＋上桌彈性3分鐘，合計183分鐘，屬週末菜。}

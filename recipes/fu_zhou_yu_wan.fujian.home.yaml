@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: fu_zhou_yu_wan.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_zhou_yu_wan
+  name:
+    zh_hant: 福州魚丸
+    zh_hans: 福州鱼丸
+    en: "Fuzhou Fish Balls, Home-Style"
+  variant: 閩式家常版
+  summary: 魚漿包進醬油米酒醃過的豬瘦肉，捏成小丸子用鍋邊微滾的熱水浸熟，外層彈牙、裡頭軟嫩帶汁。
+  cuisine:
+  - {id: cuisine/min, basis: 福州魚丸是閩菜裡的福州家常小吃，以魚漿裹豬肉餡、低溫浸煮定型為特色, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 源自福建福州，是當地市場與湯品裡常見的包心丸類, claim: origin_claim, evidence: S1}
+  servings: {value: 1, status: sourced, note: 主來源標示 1 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈福州魚丸〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14273524"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料為魚肉、豬瘦肉、澱粉、水、味霖、鹽、醬油與酒；作法為魚肉冰到半冰打成魚漿、裹醬油酒醃過的豬瘦肉，冷水下鍋小火浸熟。份量與步驟均依此頁。
+  - id: S2
+    title: 楊桃美食網〈福州魚丸羹〉
+    url: "https://www.ytower.com.tw/recipe/A02-409"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：福州魚丸在台灣常以羹湯形式上桌，湯底用高湯、筍絲、紅蘿蔔絲、蒜酥與柴魚片；僅作吃法佐證，未採用其份量與步驟。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/fresh_fish
+  label: 新鮮魚肉
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 新鮮魚肉....50g, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_lean
+  label: 豬瘦肉
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 豬瘦肉....50g, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch
+  label: 澱粉
+  role: 輔料
+  qty: {value: 0.5, unit: tsp, raw_text: 澱粉....1/2小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: tsp, raw_text: 水....1小匙, evidence: S1, status: sourced}
+- id: i_mirin
+  concept: ing/mirin
+  label: 味霖
+  role: 調料
+  qty: {value: 2, unit: ml, raw_text: 味霖....2cc, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 鹽....少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，換算約四分之一小匙，捏一小撮先調底味。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: ml, raw_text: 醬油....2cc, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: ml, raw_text: 酒....2cc, evidence: S1, status: sourced}
+states:
+- {id: s_pork_minced, label: 剁碎豬瘦肉, role: intermediate}
+- {id: s_pork_filling, label: 豬肉餡, role: intermediate}
+- {id: s_fish_chilled, label: 半冰魚肉, role: intermediate}
+- {id: s_fish_paste, label: 魚漿, role: intermediate}
+- {id: s_fish_balls, label: 生魚丸, role: intermediate}
+- {id: s_final, label: 福州魚丸, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 豬瘦肉先切成小塊，再用刀剁碎。
+  inputs: [i_pork]
+  outputs: [s_pork_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 豬瘦肉, target: 剁成細末、看不到明顯顆粒, method: 目測}
+  note: 補寫依據：來源只寫「豬瘦肉打碎」，未寫時間與工具；家中沒有調理機，以刀剁成細末約 1–2 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 倒入醬油與米酒拌勻，放進冰箱冷藏備用。
+  inputs: [s_pork_minced, i_soy_sauce, i_cooking_wine]
+  outputs: [s_pork_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 900, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 豬肉餡, target: 醬色拌得均勻、摸起來冰涼, method: 目測}
+  note: 補寫依據：來源只寫「冷藏備用」，未給時間，依一般家庭做法冷藏 5–15 分鐘讓肉餡定味。
+- id: a3
+  technique: tech/cut
+  term: 魚肉切成小塊，放進冷凍庫冰約一個鐘頭，冰到半冰就好。
+  inputs: [i_fish]
+  outputs: [s_fish_chilled]
+  tool: tool/knife
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 一個鐘頭左右, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚肉, target: 表面結一層薄霜、中心按下去還微軟, method: 手感}
+  note: 補寫依據：來源寫「先冷凍一個鐘頭左右（半冰就好）」，冰透變硬會打不動，以表面結霜、中心微軟為準。
+- id: a4
+  technique: tech/combine
+  term: 半冰的魚肉與澱粉、水、味霖及鹽一起攪拌成細泥，看硬度酌量加水，不要太硬也不要太軟。
+  inputs: [s_fish_chilled, i_starch, i_water, i_mirin, i_salt]
+  outputs: [s_fish_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚漿, target: 質地黏稠、舀起來會緩慢垂落，按下去軟而不散, method: 手感}
+  note: 補寫依據：來源未寫攪拌時間；家中沒有調理機，先剁細再於碗中同方向攪拌 2–4 分鐘至出黏性。
+- id: a5
+  technique: tech/combine
+  term: 旁邊準備一盆冷水；手與湯匙沾點水，取一份魚漿攤平、包進豬肉餡，裹成球型後用湯匙切下放入冷水裡。
+  inputs: [s_fish_paste, s_pork_filling]
+  outputs: [s_fish_balls]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 生魚丸, target: 每顆大小相近、表面光滑，餡料包在中央沒有露出, method: 目測}
+  note: 補寫依據：來源未寫捏製時間，這份魚漿約可捏 6–8 顆，約 3–5 分鐘。
+- id: a6
+  technique: tech/blanch
+  term: 鍋中水煮滾後馬上轉小火，把生魚丸連同盆裡的冷水一起滑入，維持鍋邊冒泡、水面不翻滾，燙到魚丸熟透。
+  inputs: [s_fish_balls]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 沸騰馬上轉小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚丸, target: 全部浮起、按下去有彈性，切開中央沒有生肉色, method: 目測與試吃}
+  note: 補寫依據：來源只寫「燙魚丸夠熟即可」並強調控制溫度，未給時間；以鍋邊持續冒小泡、水面不翻動為準，小火浸 3–5 分鐘，水大滾魚漿會散開。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌, method: null, evidence: null, note: 補寫依據：魚丸撈起後泡在熱湯裡上桌，放涼會變硬，半小時內吃完。}
+  sensory_target: {color: 魚丸外層乳白微透、湯水清澈, taste: 魚鮮帶豬肉鹹香與味霖微甘, texture: 外層彈牙、咬下肉餡軟嫩帶汁}
+notes: {total_min: '85', time_basis: 補寫依據：冷凍 60 分鐘、冷藏 10 分鐘，加上剁肉、攪拌、捏丸與浸煮約 15 分鐘，合計約 85 分鐘，超過 20 分鐘，屬週末菜。}

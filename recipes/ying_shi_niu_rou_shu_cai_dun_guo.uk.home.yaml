@@ -1,0 +1,202 @@
+schema_version: '1.0'
+recipe:
+  id: ying_shi_niu_rou_shu_cai_dun_guo.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_shi_niu_rou_shu_cai_dun_guo
+  name:
+    zh_hant: 英式牛肉蔬菜燉鍋
+    zh_hans: 英式牛肉蔬菜炖锅
+    en: "English Beef and Vegetable Stew, Home-Style"
+  variant: 家常版
+  summary: 牛肉裹粉後與蒜末、洋蔥煎香，加牛高湯小火燉軟，再分次下馬鈴薯、紅蘿蔔與豌豆，湯汁濃稠、肉軟菜整。
+  cuisine:
+  - id: cuisine/british
+    basis: "佐證來源 Farm & Table 標明這是經典英式牛肉燉鍋（Classic British Beef Stew）"
+    claim: primary
+    evidence: S2
+  - {id: region/uk, basis: 佐證來源是英國網站，介紹這道為英國家常燉菜, claim: primary, evidence: S2}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料牛肉 450 公克，依肉類主菜每人 100–120 公克生重推算約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Just Average Jen〈Easy Beef Stew with Potatoes, Carrots & Peas〉"
+    url: "https://www.justaveragejen.com/beef-stew.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，份量與步驟數字全部依此頁；頁面為爐上湯鍋做法，與家中設備相符。
+  - id: S2
+    title: "Farm & Table〈Classic British Beef Stew〉"
+    url: "https://farmandtable.co.uk/recipes/beef-stew"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源，僅用於確認英式燉鍋的蔬菜下鍋順序與慢燉邏輯，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_stewing_meat
+  label: 燉煮用瘦牛肉（切塊）
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: 450g lean beef stewing meat (cut in cubes), evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 30, unit: g, raw_text: 30g flour, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 2 tbsp olive oil, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp salt, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp pepper, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: 1 clove of garlic, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥（切碎）
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 100g chopped onion (fresh or frozen), evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 950, unit: ml, raw_text: 950ml beef stock, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯（切塊）
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 3 potatoes (cubed), evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔（切塊）
+  role: 輔料
+  qty:
+    value: 100
+    unit: g
+    raw_text: "100g carrots (cubed, fresh or frozen)"
+    evidence: S1
+    status: sourced
+- id: i_peas
+  concept: ing/green_peas
+  label: 豌豆
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 100g peas (fresh or frozen), evidence: S1, status: sourced}
+states:
+- {id: s_seasoned_beef, label: 裹好粉的牛肉, role: intermediate}
+- {id: s_aromatics, label: 爆香蒜與洋蔥的鍋底, role: intermediate}
+- {id: s_browned_beef, label: 煎香的牛肉, role: intermediate}
+- {id: s_stew_base, label: 加高湯煮滾的燉鍋, role: intermediate}
+- {id: s_tender_beef, label: 燉至略軟的牛肉與湯汁, role: intermediate}
+- {id: s_veg_stew, label: 加了馬鈴薯與紅蘿蔔的燉鍋, role: intermediate}
+- {id: s_stewed, label: 燉煮完成的牛肉蔬菜鍋, role: intermediate}
+- {id: s_final, label: 英式牛肉蔬菜燉鍋, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 牛肉調味並裹上麵粉
+  inputs: [i_beef, i_salt, i_pepper, i_flour]
+  outputs: [s_seasoned_beef]
+  tool: tool/bowl
+  completion:
+  - {observe: 牛肉表面, target: 均勻附著一層薄粉，沒有濕黏的粉塊, method: 目測}
+  note: 補寫依據：牛肉先以紙巾擦乾再裹粉，粉層較薄且不易脫落；鹽與胡椒粉在裹粉前撒上，較能附著。
+- id: a2
+  technique: tech/aromatics
+  term: 橄欖油爆香蒜末與洋蔥
+  inputs: [i_oil, i_garlic, i_onion]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與蒜末, target: 洋蔥變軟透、蒜香明顯但未變色, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫 saute 至 fragrant，未寫火力與時間；依爆香常識以中火 30–120 秒操作，取 60–120 秒避免蒜末焦苦。
+- id: a3
+  technique: tech/pan_fry
+  term: 牛肉下鍋煎至每面上色
+  inputs: [s_seasoned_beef, s_aromatics]
+  outputs: [s_browned_beef]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉表面, target: 每面呈金黃褐色，中心仍帶生, method: 目測}
+  note: 補寫依據：來源只寫 sear on all sides，未寫火力與時間；依煎肉常識以中大火 60–300 秒，牛肉分兩批鋪平煎較易上色。
+- id: a4
+  technique: tech/combine
+  term: 倒入牛高湯煮滾
+  inputs: [s_browned_beef, i_stock]
+  outputs: [s_stew_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: Add beef stock and bring to a boil, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 全面滾起，浮沫已撈除, method: 目測}
+  note: 補寫依據：來源寫煮滾但未給時間；依煮常識大火 180–900 秒，950 毫升高湯約 3–5 分鐘可滾。
+- id: a5
+  technique: tech/braise_red
+  term: 轉小火慢燉牛肉至略軟
+  inputs: [s_stew_base]
+  outputs: [s_tender_beef]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: Lower temperature and simmer, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: simmer for approximately 30 minutes, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛肉, target: 筷子戳得穿但仍帶一點阻力，湯面只有小泡泡, method: 筷子戳測與目測}
+  note: 補寫依據：來源明寫約 30 分鐘；火力由 lower temperature 判為小火，維持微滾避免肉塊散開。
+- id: a6
+  technique: tech/braise_red
+  term: 下馬鈴薯與紅蘿蔔續燉
+  inputs: [s_tender_beef, i_potato, i_carrot]
+  outputs: [s_veg_stew]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: Add cubed potatoes and carrots and continue to simmer, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯與紅蘿蔔, target: 筷子戳得穿、邊角不散開, method: 筷子戳測}
+  note: 補寫依據：來源只寫續燉，未給新鮮蔬菜的時間；依燉滷常識 900–5400 秒與一般家庭做法取 20 分鐘。若用冷凍蔬菜，依來源須先續燉 30 分鐘再下鍋。
+- id: a7
+  technique: tech/braise_red
+  term: 下豌豆再燉 10 分鐘
+  inputs: [s_veg_stew, i_peas]
+  outputs: [s_stewed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: continue to simmer for another 10 minutes, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: Add frozen peas and continue to simmer for another 10 minutes., is_guide: false, status: sourced}
+  completion:
+  - {observe: 豌豆與湯汁, target: 豌豆熟透、湯汁略收濃且不糊, method: 目測與試吃}
+  note: 補寫依據：來源明寫 10 分鐘；沿用前段小火，避免豌豆煮爛。
+- id: a8
+  technique: tech/combine
+  term: 試味道調整後盛盤
+  inputs: [s_stewed, i_salt, i_pepper]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯汁鹹淡, target: 鹹淡適中、牛肉與蔬菜味清楚, method: 試吃}
+  note: 補寫依據：來源寫 season to taste if necessary，僅補鹽與胡椒粉，不另加油或勾芡；湯汁靠裹粉與馬鈴薯自然收濃。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛入湯碗趁熱上桌，室溫放置不超過 2 小時, method: null, evidence: null, note: 補寫依據：燉鍋類料理宜熱食；依 USDA 食安常識，熟食於室溫放置不宜超過 2 小時。}
+  sensory_target: {color: 深褐色湯汁、蔬菜顏色分明, taste: 牛肉鮮味與蔬菜甜味，鹹淡適中不膩, texture: 牛肉軟嫩帶咬勁、馬鈴薯綿密、紅蘿蔔與豌豆保有口感}
+notes: {total_min: '85', time_basis: 補寫依據：備料約 14 分鐘（切肉、切菜、量材料）＋各步驟共約 71 分鐘，全流程超過 20 分鐘，列為週末菜。}

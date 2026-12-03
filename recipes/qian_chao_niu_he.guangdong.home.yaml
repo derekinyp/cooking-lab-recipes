@@ -1,0 +1,173 @@
+schema_version: '1.0'
+recipe:
+  id: qian_chao_niu_he.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qian_chao_niu_he
+  name:
+    zh_hant: 乾炒牛河
+    zh_hans: 干炒牛河
+    en: "Stir-Fried Rice Noodles with Beef, Cantonese Style"
+  variant: 廣式家常版
+  summary: 大火快炒河粉與醃過的牛肉片，用蔭油上色，拌入豆芽、韭黃與洋蔥，吃來乾香滑順。
+  cuisine:
+  - {id: cuisine/yue, basis: 廣東炒河粉的做法，河粉以大火乾炒、蔭油上色，牛肉另鍋炒熟再回鍋拌合, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 乾炒牛河是廣州茶樓與大排檔的經典河粉菜，主料為沙河粉, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：未寫份數，河粉 2 張配 60 公克牛肉與 100 公克蔬菜，依一般家庭食量估為 2 人份的小份主食。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈乾炒牛河〉
+    url: "https://www.ytower.com.tw/recipe/G01-509"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：收錄《亞洲經典炒麵》的乾炒牛河，材料、調味料分組與三步驟作法完整，份量與步驟皆以此份為準。
+  - id: S2
+    title: 楊桃美食網〈乾炒牛河(1)〉
+    url: "https://www.ytower.com.tw/recipe/A01-293"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：收錄《快炒河粉》的乾炒牛河，作法分七步寫出醃漬與拌炒順序，用來核對下鍋次序，份量與步驟數字不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice_noodle
+  concept: ing/rice_noodle
+  label: 河粉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 河粉2張, evidence: S1, status: sourced}
+- id: i_beef
+  concept: ing/beef_slices
+  label: 牛肉片
+  role: 主料
+  qty: {value: 60, unit: g, raw_text: 牛肉片60公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥絲
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥絲1/2顆, evidence: S1, status: sourced}
+- id: i_bean_sprouts
+  concept: ing/bean_sprouts
+  label: 豆芽
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 豆芽50公克, evidence: S1, status: sourced}
+- id: i_chive_yellow
+  concept: ing/yellow_chives
+  label: 韭黃段
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 韭黃段50公克, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 調料
+  qty: {value: 0.5, unit: piece, raw_text: 蛋白1/2個, evidence: S1, status: sourced}
+- id: i_soy_sauce_a
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油1小匙, evidence: S1, status: sourced}
+- id: i_cornstarch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉1小匙, evidence: S1, status: sourced}
+- id: i_dark_soy
+  concept: ing/soy_sauce_dark
+  label: 蔭油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 老抽1小匙, evidence: S1, status: sourced}
+- id: i_soy_sauce_b
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.33, unit: tsp, raw_text: 鹽1/3小匙, evidence: S1, status: sourced}
+- id: i_chicken_bouillon
+  concept: ing/chicken_bouillon
+  label: 雞精粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞精粉1小匙, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 起鍋下油(油量稍多), evidence: S1, status: inferred, note: 補寫依據：材料表未列油，作法寫「起鍋下油(油量稍多)」與「放入少許油」，依一般炒河粉用量估 3 大匙，炒牛肉用 2 大匙、炒河粉用 1 大匙。}
+states:
+- {id: s_beef_marinated, label: 抓勻入味的牛肉片, role: intermediate}
+- {id: s_noodle_strips, label: 切好的河粉寬條, role: intermediate}
+- {id: s_beef_cooked, label: 炒至八分熟的牛肉片, role: intermediate}
+- {id: s_noodle_loosened, label: 炒散的河粉, role: intermediate}
+- {id: s_noodle_seasoned, label: 調味均勻的河粉, role: intermediate}
+- {id: s_final, label: 乾炒牛河, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛肉片用蛋白、醬油、太白粉抓勻入味，河粉切成寬條並剝散
+  inputs: [i_beef, i_egg_white, i_soy_sauce_a, i_cornstarch, i_rice_noodle]
+  outputs: [s_beef_marinated, s_noodle_strips]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉片, target: 每片都均勻裹上一層薄漿，表面帶一點黏性, method: 目測}
+  - {observe: 河粉, target: 切成約兩指寬的長條，條條分開不黏在一起, method: 目測}
+  note: 補寫依據：只寫抓勻入味與切寬條，未寫時間；依一般家庭做法抓勻後靜置 8–10 分鐘，同時把洋蔥絲、韭黃段與豆芽備好。
+- id: a2
+  technique: tech/stir_fry
+  term: 鍋裡多放一點油，大火把牛肉片炒到八分熟就盛起瀝油
+  inputs: [s_beef_marinated, i_cooking_oil]
+  outputs: [s_beef_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 先將牛肉片以大火炒至8分熟時盛起, evidence: S1}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉片, target: 表面變色、邊緣微微焦香，中心還帶一點粉紅, method: 目測}
+  note: 補寫依據：寫大火炒至八分熟但未寫秒數，60 公克薄牛肉片在大火下約 60–90 秒；後面還會回鍋拌炒，起鍋時不必全熟。
+- id: a3
+  technique: tech/stir_fry
+  term: 另起一鍋燒熱，大火把河粉炒到全部散開
+  inputs: [s_noodle_strips, i_cooking_oil]
+  outputs: [s_noodle_loosened]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 另熱一鍋，放入少許油，先以大火炒作法1的河粉至全部散開後, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 河粉, target: 條條散開、不再黏成團，表面略帶透明感, method: 目測}
+  note: 補寫依據：未寫炒河粉的秒數，依炒類常識表大火 60–300 秒，取 60–120 秒；鍋要燒熱再下油，河粉才不會黏鍋出水。
+- id: a4
+  technique: tech/stir_fry
+  term: 下蔭油、醬油、鹽與雞精粉，大火快炒到每條河粉都上色
+  inputs: [s_noodle_loosened, i_dark_soy, i_soy_sauce_b, i_salt, i_chicken_bouillon]
+  outputs: [s_noodle_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 先以大火炒作法1的河粉至全部散開後，放入調味料B，快炒至味道均勻時, evidence: S1}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 河粉, target: 顏色均勻呈醬色，沒有深淺不一的白條, method: 目測}
+  note: 補寫依據：寫快炒至味道均勻但未寫秒數，依炒類常識表取 60–90 秒；蔭油先下較容易炒開，鹽與雞精粉後下避免局部過鹹。
+- id: a5
+  technique: tech/stir_fry
+  term: 放回牛肉，加洋蔥絲、豆芽與韭黃段，大火炒勻後起鍋
+  inputs: [s_noodle_seasoned, s_beef_cooked, i_onion, i_bean_sprouts, i_chive_yellow]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 放入作法1的牛肉及豆芽、韭黃段大火炒勻即可, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆芽與韭黃, target: 轉為翠綠、略微軟身但仍帶脆度, method: 目測}
+  - {observe: 牛肉片, target: 切面不再帶粉紅，沒有生肉的腥味, method: 試吃}
+  note: 補寫依據：材料表列有洋蔥絲但作法未寫下鍋時機，依一般乾炒牛河做法在河粉調味後連同牛肉、豆芽、韭黃一起下鍋炒勻；時間依炒類常識表取 60–120 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後立刻盛盤、趁熱上桌，放久河粉會出水變軟, method: null, evidence: null, note: 補寫依據：炒河粉趁熱吃口感最好，冷掉或久放會出水。}
+  sensory_target: {color: 河粉均勻裹上醬色，韭黃與豆芽翠綠點綴, taste: 醬香鹹鮮，吃不出焦苦味, texture: 河粉滑順有咬勁、不黏牙，豆芽與韭黃仍有脆度}
+notes: {total_min: '17', time_basis: 補寫依據：備料與醃漬 10 分鐘，炒牛肉 1.5 分鐘，炒河粉 2 分鐘，下調味料 1.5 分鐘，回鍋拌炒 2 分鐘，合計 17 分鐘，屬平日可做的菜色。}

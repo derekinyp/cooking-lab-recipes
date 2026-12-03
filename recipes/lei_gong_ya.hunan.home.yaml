@@ -1,0 +1,175 @@
+schema_version: '1.0'
+recipe:
+  id: lei_gong_ya.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lei_gong_ya
+  name:
+    zh_hant: 雷公鴨
+    zh_hans: 雷公鸭
+    en: "Leigong Duck, Hunan Home Style"
+  variant: 湘式家常版
+  summary: 鴨塊先和八角、肉桂、薑片炒到金黃，再用乾辣椒、米酒與陳醋收汁，最後用電鍋蒸到入味，醬色紅亮、鴨肉軟嫩還帶咬勁。
+  cuisine:
+  - {id: cuisine/xiang, basis: 湘菜館的招牌菜色，以乾辣椒、米酒與陳醋調味，走湘式紅燒的重口味路線, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 出自湖南湘菜館的出品，用料與調味組合是湖南地方風味, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：一隻鴨 2.3–2.5 斤（約 1.2 公斤，帶骨），去骨後可食肉約 700 公克，以每人 100–120 公克計約 6 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 花匠小妙招〈鴨子這麼吃才夠味丨味上菜品：雷公鴨〉
+    url: "https://www.huajiangbk.com/newsview1879034.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，轉載《湘菜》雜誌的餐廳出品配方，含主料、滷水調料與五個製作步驟
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck
+  concept: ing/duck
+  label: 鴨
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 主料：鸭10只2.3-2.5斤（10份）。, evidence: S1, status: inferred, note: 補寫依據：餐廳配方是 10 隻鴨做 10 份，家裡做一隻}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 將鍋中放油、八角、桂皮炒香, evidence: S1, status: inferred, note: 補寫依據：炒香料與炒鴨要能鋪底又不黏鍋，約 3 大匙，量可視鍋子大小增減}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 八角200克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 200 公克，這裡按一隻鴨取十分之一}
+- id: i_cinnamon
+  concept: ing/cassia_bark
+  label: 肉桂
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 桂皮200克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 200 公克，這裡按一隻鴨取十分之一}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 75, unit: g, raw_text: 姜750克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 750 公克，這裡按一隻鴨取十分之一}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 50, unit: g, raw_text: 干黄椒500克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 500 公克乾黃椒，這裡按一隻鴨取十分之一}
+- id: i_tangerine_peel
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 0.5, unit: g, raw_text: 陈皮5克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 5 公克，這裡按一隻鴨取十分之一，約一小片}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 9.5, unit: g, raw_text: 盐95克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 95 公克，這裡按一隻鴨取十分之一}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 味精150克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 150 公克，這裡按一隻鴨取十分之一}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 350, unit: ml, raw_text: 胡子酒7瓶, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 7 瓶鬍子酒，這裡按一隻鴨取十分之一，以每瓶 500 毫升換算}
+- id: i_chicken_powder
+  concept: ing/chicken_bouillon
+  label: 雞精
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 鸡精30克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 30 公克，這裡按一隻鴨取十分之一}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 胡椒粉30克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 30 公克，這裡按一隻鴨取十分之一}
+- id: i_vinegar
+  concept: ing/aged_vinegar
+  label: 陳醋
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: 陈醋80克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 80 公克，這裡按一隻鴨取十分之一}
+- id: i_malt_powder
+  concept: ing/malt_powder
+  label: 麥芽粉
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 麦芽粉8-10克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 8–10 公克，這裡按一隻鴨取十分之一}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 蚝油100克, evidence: S1, status: inferred, note: 補寫依據：餐廳配方以 10 隻鴨配 100 公克，這裡按一隻鴨取十分之一}
+states:
+- {id: s_aroma, label: 香料油, role: intermediate}
+- {id: s_browned, label: 鴨塊炒至金黃, role: intermediate}
+- {id: s_reduced, label: 收汁鴨塊, role: intermediate}
+- {id: s_coated, label: 調味鴨塊, role: intermediate}
+- {id: s_final, label: 雷公鴨, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 鍋裡放油，下八角與肉桂炒香
+  inputs: [i_oil, i_star_anise, i_cinnamon]
+  outputs: [s_aroma]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香料, target: 八角與肉桂浮在油面、香氣明顯但沒有焦黑, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫炒香，未給火力與時間，依爆香常識取小火至中火 1–2 分鐘；香料先下鍋才不會炒焦。
+- id: a2
+  technique: tech/stir_fry
+  term: 下薑片與鴨塊炒至金黃，再放乾辣椒與陳皮炒香
+  inputs: [s_aroma, i_ginger, i_duck, i_dried_chili, i_tangerine_peel]
+  outputs: [s_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨塊表面, target: 呈金黃色、鍋底有焦香, method: 目測}
+  note: 補寫依據：來源寫炒至金黃色後才放乾辣椒、陳皮，未給時間，依炒的常識取中大火 4–5 分鐘；鴨塊先擦乾、分兩批下鍋比較容易上色。
+- id: a3
+  technique: tech/braise_red
+  term: 下鹽、味精與米酒，煮到湯汁收到鴨塊一半高度
+  inputs: [s_browned, i_salt, i_msg, i_wine]
+  outputs: [s_reduced]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 收到鴨塊一半高度、表面油亮, method: 目測}
+  note: 補寫依據：來源寫放鹽、味精、鬍子酒後收汁，未給時間，依煮的常識取中火 5–8 分鐘；湯汁不要收到全乾，留著蒸才不會柴。
+- id: a4
+  technique: tech/combine
+  term: 起鍋前下雞精、白胡椒粉、陳醋、麥芽粉與蠔油，快速翻炒讓鴨塊裹勻
+  inputs: [s_reduced, i_chicken_powder, i_white_pepper, i_vinegar, i_malt_powder, i_oyster_sauce]
+  outputs: [s_coated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨塊表面, target: 均勻裹上一層亮醬、聞得到醋香, method: 目測與嗅聞}
+  note: 補寫依據：來源寫翻炒幾下，未給時間與火力，依炒的常識取中大火 1 分鐘；這幾樣最後下才不會被蒸氣帶走香氣。
+- id: a5
+  technique: tech/lu
+  term: 鴨塊連同湯汁盛入深碗，用電鍋蒸到入味
+  inputs: [s_coated]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 1800, raw: 放入蒸櫃蒸半小時，再選成每隻每份即可。, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨腿肉, target: 筷子戳得進去、湯汁清澈紅亮, method: 以筷子戳}
+  note: 補寫依據：來源用蒸櫃蒸半小時，家中改用電鍋，外鍋加 2 杯水、按下加熱鍵蒸 30 分鐘；碗要加蓋或封上耐熱保鮮膜，避免蒸氣水滴回碗裡。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 連碗取出後趁熱上桌，10 分鐘內吃完風味最好, method: null, evidence: null, note: 補寫依據：鴨肉離鍋後降溫快，醬汁冷了會結膠、香氣也散掉。}
+  sensory_target: {color: 醬色紅亮、鴨皮油亮, taste: 鹹香帶辣、尾韻微酸, texture: 肉質軟嫩、帶一點咬勁}
+notes: {total_min: '57', time_basis: 補寫依據：備料 15 分鐘＋爆香 1 分鐘＋炒 5 分鐘＋收汁 5 分鐘＋翻炒 1 分鐘＋電鍋蒸 30 分鐘，合計 57 分鐘，屬週末菜。}
