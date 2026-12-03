@@ -1,0 +1,181 @@
+schema_version: '1.0'
+recipe:
+  id: lu_dan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_dan
+  name:
+    zh_hant: 滷蛋
+    zh_hans: 卤蛋
+    en: "Braised Eggs, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 白煮蛋去殼後放進香料滷汁小火滷，再熄火浸泡入味，做出醬色均勻、蛋白彈牙的台式滷蛋。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家庭常備滷味，以醬油、冰糖與香料滷製蛋品, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 楊桃美食網台式小吃分類收錄的家常滷蛋作法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料雞蛋5顆，以每人份2至3顆估，約2人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈滷蛋〉
+    url: "https://www.ytower.com.tw/recipe/C01-137"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出處《茶葉蛋》；材料份量與作法步驟全部取自本頁
+  - id: S2
+    title: 楊桃美食網〈五香滷蛋〉
+    url: "https://www.ytower.com.tw/recipe/C01-0866"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，香料與滷汁架構相近，份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 5, unit: piece, raw_text: 雞蛋5顆, evidence: S1, status: sourced}
+- id: i_salt_boil
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 鹽1大匙, evidence: S1, status: sourced}
+- id: i_teabag
+  concept: ing/teabag
+  label: 茶包袋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 茶包袋1個, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 大茴香
+  role: 香料
+  qty: {value: 6, unit: g, raw_text: 大茴香6公克, evidence: S1, status: sourced}
+- id: i_fennel_seed
+  concept: ing/fennel_seed
+  label: 小茴香
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 小茴香3公克, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, raw_text: 花椒5公克, evidence: S1, status: sourced}
+- id: i_cinnamon_bark
+  concept: ing/cassia_bark
+  label: 肉桂
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 桂皮10公克, evidence: S1, status: sourced}
+- id: i_tangerine_peel
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 陳皮2公克, evidence: S1, status: sourced}
+- id: i_dried_ginger
+  concept: ing/dried_ginger
+  label: 乾薑
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 乾薑2公克, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 0.5, unit: cup, raw_text: 醬油1/2杯, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 冰糖1大匙, evidence: S1, status: sourced}
+- id: i_salt_season
+  concept: ing/salt
+  label: 鹽（調味用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: 水2杯, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_washed_eggs, label: 洗淨的雞蛋, role: intermediate}
+- {id: s_herb_pack, label: 藥材包, role: intermediate}
+- {id: s_boiled_eggs, label: 去殼白煮蛋, role: intermediate}
+- {id: s_lu_zhi, label: 香料滷汁, role: intermediate}
+- {id: s_lu_dan_braised, label: 滷過的蛋, role: intermediate}
+- {id: s_final, label: 滷蛋, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 洗蛋、裝藥材包
+  inputs: [i_egg, i_teabag, i_star_anise, i_fennel_seed, i_sichuan_pepper, i_cinnamon_bark, i_tangerine_peel, i_dried_ginger]
+  outputs: [s_washed_eggs, s_herb_pack]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋殼與藥材包, target: 蛋殼表面乾淨沒有泥沙、藥材包綁緊不會散開, method: 目測}
+  note: 補寫依據：洗淨蛋殼、備一盆冷水與包好香料，依一般家庭備料速度估約5分鐘
+- id: a2
+  technique: tech/blanch
+  term: 加鹽煮蛋後泡冷水去殼
+  inputs: [s_washed_eggs, i_salt_boil]
+  outputs: [s_boiled_eggs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 以大火煮沸騰後，轉為中火煮3分鐘, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 轉為中火煮3分鐘撈起, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蛋, target: 蛋白凝固定型、蛋殼剝得開不黏蛋身, method: 剝殼後目測與手觸}
+  note: 補寫依據：水量要蓋過雞蛋，水滾後才開始計時3分鐘；煮好立刻泡冷水，蛋身收縮比較好剝
+- id: a3
+  technique: tech/lu
+  term: 調味料煮滾後放藥材包煮成滷汁
+  inputs: [i_soy_sauce, i_rock_sugar, i_salt_season, i_water, i_cooking_wine, i_sesame_oil, s_herb_pack]
+  outputs: [s_lu_zhi]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 開火煮滾後關小火，以小火煮製10分鐘, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 以小火煮製10分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 滷汁, target: 聞到明顯香料香氣、醬色均勻、表面維持小滾, method: 目測與聞}
+  note: 補寫依據：先讓香料在滷汁裡滾出味道再放蛋，全程只讓滷汁小滾，避免水分蒸散太快
+- id: a4
+  technique: tech/lu
+  term: 白煮蛋入滷汁小火滷
+  inputs: [s_boiled_eggs, s_lu_zhi]
+  outputs: [s_lu_dan_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 再放入白煮蛋以小火續滷製約1小時, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 以小火續滷製約1小時, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蛋, target: 蛋身整顆轉成均勻醬褐色、表面沒有破裂, method: 目測}
+  note: 補寫依據：滷汁維持小滾即可，不要大火滾煮，蛋才不會被撞破
+- id: a5
+  technique: tech/marinate
+  term: 熄火靜置浸泡入味
+  inputs: [s_lu_dan_braised]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 熄火靜置浸泡約1小時至入味即可, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蛋, target: 切開後外圈醬色已滲入、中心還留一圈淺色, method: 切開目測}
+  note: 補寫依據：熄火後不再加熱，靠餘溫與滷汁浸泡入味，泡得越久顏色越深
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 溫熱或放涼都可上桌，上桌後2小時內吃完；沒吃完連滷汁冷藏, method: null, evidence: null, note: 補寫依據：滷蛋屬於滷味類，常溫久放容易變質，比照一般家庭滷味存放習慣}
+  sensory_target: {color: 整顆醬褐色均勻透亮, taste: 鹹香帶冰糖回甘與淡淡香料尾韻, texture: 蛋白彈牙不軟爛、蛋黃綿密不乾}
+notes: {total_min: '138', time_basis: 週末菜（補寫依據：備料5分鐘＋煮蛋3分鐘＋煮滷汁10分鐘＋滷60分鐘＋浸泡60分鐘，共138分鐘）}

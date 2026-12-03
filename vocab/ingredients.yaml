@@ -409,3 +409,6 @@ concepts:
   - {id: ing/snow_pea, zh: 甜豆, note: "紅燒豆腐 2026-12-02"}
   - {id: ing/flavor_seasoning, zh: 鮮味露, note: "紅燒豆腐 2026-12-02"}
   - {id: ing/shiitake_powder, zh: 香菇粉, note: "鹹蛋炒絲瓜 2026-12-02"}
+  - {id: ing/teabag, zh: 茶包袋, note: "滷蛋 2026-12-02"}
+  - {id: ing/dried_tangerine_peel, zh: 陳皮, note: "滷蛋 2026-12-02"}
+  - {id: ing/dried_ginger, zh: 乾薑, note: "滷蛋 2026-12-02"}

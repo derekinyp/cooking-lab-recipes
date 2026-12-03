@@ -1,0 +1,174 @@
+schema_version: '1.0'
+recipe:
+  id: xiandan_chao_sigua.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiandan_chao_sigua
+  name:
+    zh_hant: 鹹蛋炒絲瓜
+    zh_hans: 鹹蛋炒絲瓜
+    en: "Stir-Fried Loofah with Salted Egg, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 澎湖絲瓜和壓碎的熟鹹蛋一起炒，用薑絲和香菇粉提鮮去腥，起鍋前淋香油，湯汁金黃鹹香、絲瓜清甜軟嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以澎湖絲瓜配熟鹹蛋同炒，調味只用香菇粉，是台灣家庭日常的家常菜色, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 主料指名澎湖絲瓜，調味與作法貼近台灣本地家常習慣, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：澎湖絲瓜 2 條約 500 公克，依蔬菜每人份 100–150 公克估算約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈鹹蛋炒絲瓜〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17059898"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟數字全部依此頁，材料為熟鹹蛋 3 顆、澎湖絲瓜 2 條、香菇粉 1/2 茶匙、薑絲適量、枸杞子 1 湯匙、香油適量。
+  - id: S2
+    title: Cookpad 台灣〈鹹蛋絲瓜〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16971927"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：只用於比對「鹹蛋先炒香、絲瓜後下鍋」的先後順序，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_salted_egg
+  concept: ing/salted_egg
+  label: 熟鹹蛋
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 熟鹹蛋 3 顆, evidence: S1, status: sourced}
+- id: i_loofah
+  concept: ing/loofah
+  label: 澎湖絲瓜
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 澎湖絲瓜 2 條, evidence: S1, status: sourced}
+- id: i_shiitake_powder
+  concept: ing/shiitake_powder
+  label: 香菇粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 香菇粉 1/2 茶匙, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑絲
+  role: 香料
+  qty: {value: 10, unit: g, qualitative: 適量, raw_text: 薑絲 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以絲瓜 2 條的份量估約 10 公克，相當於 3–4 片薑切絲。}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞子
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: 枸杞子 1 湯匙, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 倒入1湯匙蔬菜油, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 香油 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「滴適量香油」，起鍋前淋約 1 小匙。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 0.33, unit: cup, raw_text: 將1/3杯水加入鍋, evidence: S1, status: sourced}
+states:
+- {id: s_loofah_prepped, label: 切段的澎湖絲瓜, role: intermediate}
+- {id: s_goji_ready, label: 沖洗過的枸杞子, role: intermediate}
+- {id: s_egg_crushed, label: 壓碎的熟鹹蛋, role: intermediate}
+- {id: s_egg_fried, label: 炒香的鹹蛋碎, role: intermediate}
+- {id: s_ginger_fried, label: 薑絲鹹蛋底, role: intermediate}
+- {id: s_broth, label: 鹹蛋薑絲湯底, role: intermediate}
+- {id: s_loofah_soft, label: 燜軟的絲瓜, role: intermediate}
+- {id: s_loofah_ready, label: 加了枸杞子的絲瓜, role: intermediate}
+- {id: s_final, label: 鹹蛋炒絲瓜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 絲瓜削皮切段，枸杞子用清水沖洗一下
+  inputs: [i_loofah, i_goji]
+  outputs: [s_loofah_prepped, s_goji_ready]
+  tool: tool/knife
+  completion:
+  - {observe: 絲瓜段, target: 每段大小相近、約一口大小, method: 目測}
+- id: a2
+  technique: tech/smash
+  term: 鹹蛋切開，以叉子挖出來後壓碎備用
+  inputs: [i_salted_egg]
+  outputs: [s_egg_crushed]
+  tool: tool/bowl
+  completion:
+  - {observe: 鹹蛋, target: 蛋黃與蛋白都壓成不均勻的碎粒, method: 目測}
+- id: a3
+  technique: tech/stir_fry
+  term: 熱鍋倒入食用油，把壓碎的鹹蛋炒香
+  inputs: [i_cooking_oil, s_egg_crushed]
+  outputs: [s_egg_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鹹蛋碎, target: 起泡、散出香氣、顏色轉金黃, method: 目測}
+  note: 補寫依據：來源只寫「炒香」未寫火力與時間，依一般家庭炒鹹蛋至起泡約 1–2 分鐘、中大火快速翻炒避免焦苦。
+- id: a4
+  technique: tech/aromatics
+  term: 薑絲入鍋拌炒，炒出薑香
+  inputs: [s_egg_fried, i_ginger]
+  outputs: [s_ginger_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑絲, target: 聞到薑香、邊緣略軟不焦, method: 目測與聞香}
+  note: 補寫依據：來源未寫火力與時間，依爆香常識以中火 30–60 秒。
+- id: a5
+  technique: tech/combine
+  term: 把水加入鍋中，湯汁煮滾後加入香菇粉
+  inputs: [s_ginger_fried, i_water, i_shiitake_powder]
+  outputs: [s_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 滾起、香菇粉拌勻化開, method: 目測}
+  note: 補寫依據：來源只寫「湯汁煮滾」，未寫火力與時間，依煮的常識以中大火 3–4 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 絲瓜入鍋拌炒一下，蓋上鍋蓋燜煮5分鐘
+  inputs: [s_broth, s_loofah_prepped]
+  outputs: [s_loofah_soft]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 燜煮5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 絲瓜, target: 由白轉透綠、邊緣略軟，鍋裡仍有湯汁, method: 目測}
+  note: 補寫依據：來源寫明燜煮 5 分鐘但未寫火力，燜煮維持湯汁微滾以中小火。
+- id: a7
+  technique: tech/combine
+  term: 打開鍋蓋加入枸杞子翻炒一下，再蓋上鍋蓋燜煮3分鐘
+  inputs: [s_loofah_soft, s_goji_ready]
+  outputs: [s_loofah_ready]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 再蓋上鍋蓋燜煮3分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 絲瓜, target: 筷子戳得穿、枸杞子脹開, method: 筷子測試}
+  note: 補寫依據：來源寫明續燜 3 分鐘但未寫火力，維持中小火微滾。
+- id: a8
+  technique: tech/combine
+  term: 盛盤，滴上適量香油
+  inputs: [s_loofah_ready, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品, target: 絲瓜完整不散、湯汁略收, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：絲瓜離火後會持續出水、口感轉軟，趁熱上桌最清甜。}
+  sensory_target: {color: 絲瓜翠綠、金黃鹹蛋碎散在湯汁中, taste: 鹹香帶鮮、甜味來自絲瓜本身, texture: 絲瓜軟嫩多汁、湯汁略稠不油}
+notes: {total_min: '20', time_basis: 補寫依據：備料約 4 分鐘，加上炒鹹蛋 2 分鐘、爆香 1 分鐘、煮滾 4 分鐘、兩段燜煮 8 分鐘與盛盤 1 分鐘，合計 20 分鐘，屬平日可做（20 分鐘內）。}
