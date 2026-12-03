@@ -1,0 +1,181 @@
+schema_version: '1.0'
+recipe:
+  id: chao_mian.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chao_mian
+  name:
+    zh_hant: 台式炒麵
+    zh_hans: 台式炒面
+    en: "Taiwanese Stir-Fried Noodles, Home Style"
+  variant: 台式家常版
+  summary: 用油蔥酥與蝦米爆香，加醬油、烏醋調味，把油麵和豬肉絲、洋蔥、紅蘿蔔一起燜炒到收汁，起鍋前拌入韭菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 油麵配油蔥酥、蝦米、醬油與烏醋，是台灣家庭常做的麵食組合, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣美食網站收錄的台式炒麵，調味走醬油、烏醋、白胡椒的家常路線, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：油麵與配料合計約 270 公克，以每人約 135 公克計，約 2 人份，須搭配其他菜餚。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈台式炒麵〉
+    url: "https://www.ytower.com.tw/recipe/A02-1985"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料、調味份量與四道作法都以此頁為準。
+  - id: S2
+    title: 楊桃美食網〈辣味炒麵〉
+    url: "https://www.ytower.com.tw/recipe/G02-559"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同為台灣油麵炒法，先爆香、下料拌炒、再下麵翻炒收汁的順序一致。
+  - id: S3
+    title: 李錦記〈肉絲炒麵〉
+    url: "https://hk.lkk.com/zh-hk/recipes/stir-fried-shredded-pork-with-egg-noodles"
+    level: C
+    type: official
+    accessed: '2026-12-03'
+    note: 佐證：肉絲先炒熟再下麵炒勻的手法，與本食譜相同。
+  extracted_by: [doubao]
+ingredients:
+- id: i_noodles
+  concept: ing/oil_noodles
+  label: 油麵
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 油麵150公克, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_strips
+  label: 豬肉絲
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 豬肉絲50公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 洋蔥30公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 紅蘿蔔10公克, evidence: S1, status: sourced}
+- id: i_chives
+  concept: ing/chives
+  label: 韭菜
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 韭菜10公克, evidence: S1, status: sourced}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦米
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 蝦米10公克, evidence: S1, status: sourced}
+- id: i_fried_shallot
+  concept: ing/fried_shallot
+  label: 油蔥酥
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 油蔥酥10公克, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 加入適量油燒熱, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依一般炒麵用油抓 2 大匙。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 糖1/2小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 雞粉1/2小匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 白胡椒粉1/2小匙, evidence: S1, status: sourced}
+- id: i_black_vinegar
+  concept: ing/black_vinegar
+  label: 烏醋
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 黑醋1小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 水400㏄, evidence: S1, status: sourced}
+states:
+- {id: s_aromatic_veg, label: 洋蔥絲與紅蘿蔔絲, role: intermediate}
+- {id: s_chives_seg, label: 韭菜段, role: intermediate}
+- {id: s_aromatics, label: 爆香底料, role: intermediate}
+- {id: s_noodles_mixed, label: 拌炒好的麵與肉絲, role: intermediate}
+- {id: s_braised, label: 收汁炒麵, role: intermediate}
+- {id: s_final, label: 台式炒麵, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切料備用
+  inputs: [i_chives, i_onion, i_carrot]
+  outputs: [s_aromatic_veg, s_chives_seg]
+  tool: tool/knife
+  completion:
+  - {observe: 韭菜、洋蔥與紅蘿蔔, target: 韭菜切成段，洋蔥與紅蘿蔔切成粗細一致的細絲, method: 目測}
+  note: 補寫依據：來源只寫洗淨切段、切絲，備料含洗切約 10 分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 爆香油蔥酥與蝦米
+  inputs: [i_cooking_oil, i_fried_shallot, i_dried_shrimp, s_aromatic_veg]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油蔥酥、蝦米與洋蔥, target: 香味飄出，洋蔥邊緣轉透明, method: 目測與聞香}
+  note: 補寫依據：來源只寫油燒熱後炒香，未寫火力與時間，依爆香常識以中火 30 至 120 秒補寫。
+- id: a3
+  technique: tech/stir_fry
+  term: 下肉絲、油麵與調味料拌炒
+  inputs: [s_aromatics, i_pork, i_noodles, i_soy_sauce, i_sugar, i_chicken_powder, i_white_pepper, i_black_vinegar, i_water]
+  outputs: [s_noodles_mixed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肉絲與麵條, target: 肉絲變白、沒有粉紅色，麵條拌散並均勻沾上醬色, method: 目測}
+  note: 補寫依據：來源只寫拌炒均勻，未寫火力與時間，依炒常識以中大火 60 至 120 秒補寫；食安參考 USDA 豬肉 63°C，實際以肉絲變白、無粉紅為準。
+- id: a4
+  technique: tech/braise_red
+  term: 加蓋燜煮至湯汁略收乾
+  inputs: [s_noodles_mixed]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 湯汁略收乾，鍋底只剩薄薄一層，麵條軟透, method: 目測}
+  note: 補寫依據：來源只寫加鍋蓋燜煮至水份略收乾，未寫火力與時間，依煮常識以中火 180 至 300 秒補寫；水量 400㏄ 需收至略乾。
+- id: a5
+  technique: tech/stir_fry
+  term: 下韭菜段拌炒均勻
+  inputs: [s_braised, s_chives_seg]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 韭菜段, target: 韭菜轉翠綠、略軟但仍挺立, method: 目測}
+  note: 補寫依據：來源只寫略拌炒均勻，未寫火力與時間，依炒常識以中大火 60 至 90 秒補寫，韭菜久炒會變黃。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤，離火後 10 分鐘內上桌吃完, method: null, evidence: null, note: 補寫依據：炒麵放久會吸乾湯汁、韭菜轉黃，依一般家常上桌習慣抓 10 分鐘。}
+  sensory_target: {color: 麵條均勻裹上淡醬色，韭菜與紅蘿蔔點綴其間, taste: 鹹香帶一點烏醋的酸與白胡椒的香, texture: 麵條滑順帶咬勁，盤底不積湯汁}
+notes: {total_min: '18', time_basis: 補寫依據：備料約 10 分鐘，爆香 1 分鐘、拌炒 1.5 分鐘、燜煮 4 分鐘、拌韭菜 1.5 分鐘，合計約 18 分鐘。}

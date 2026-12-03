@@ -491,3 +491,8 @@ concepts:
   - {id: ing/salmon, zh: 鮭魚, note: "煎鮭魚 2026-12-02"}
   - {id: ing/custard_powder, zh: 吉士粉, note: "椒鹽魷魚 2026-12-02"}
   - {id: ing/oil_noodles, zh: 油麵, note: "台式炒麵 2026-12-02"}
+  - {id: ing/celery_mince, zh: 芹菜末, note: "乾拌麵 2026-12-02"}
+  - {id: ing/instant_noodle, zh: 泡麵麵條, note: "乾拌麵 2026-12-02"}
+  - {id: ing/instant_noodle_seasoning, zh: 泡麵調味料包, note: "乾拌麵 2026-12-02"}
+  - {id: ing/ginger_duck_broth, zh: 薑母鴨高湯, note: "麻油麵線 2026-12-02"}
+  - {id: ing/hot_water, zh: 熱開水, note: "麻油麵線 2026-12-02"}
