@@ -1,0 +1,175 @@
+schema_version: '1.0'
+recipe:
+  id: yang_cong_chao_niu_rou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yang_cong_chao_niu_rou
+  name:
+    zh_hant: 洋蔥炒牛肉
+    zh_hans: 洋葱炒牛肉
+    en: "Stir-Fried Beef with Onion, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 洋蔥炒到透亮微軟，牛肉片滑嫩，裹著沙茶與蒜香的鹹鮮醬汁，配白飯很下飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以沙茶醬與香油醃牛肉、洋蔥蒜頭爆香後快炒，是台灣家庭常見的熱炒做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 這道菜在台灣常被歸為中式家常菜與便當菜，家庭餐桌與自助餐都常見, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料牛肉350公克，依每人約100至120公克生重估為3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈洋蔥炒牛肉〉
+    url: "https://www.ytower.com.tw/recipe/A01-0889"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量、醃料、調味料與四道作法皆依此頁，出自《一盤料理只要2樣材料》。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛肉
+  role: 主料
+  qty: {value: 350, unit: g, raw_text: 牛肉350公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥1粒, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜頭3粒, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 辣椒1條, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉1小匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油1小匙, evidence: S1, status: sourced}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「鹽少許」，未給數字，以約四分之一小匙估量。}
+- id: i_pepper_marinade
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 白胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「白胡椒粉少許」，未給數字，以約四分之一小匙估量。}
+- id: i_sha_cha
+  concept: ing/shacha_sauce
+  label: 沙茶醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 沙茶醬1小匙, evidence: S1, status: sourced}
+- id: i_salt_season
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源調味料欄只寫「鹽少許」，未給數字，以約四分之一小匙估量。}
+- id: i_pepper_season
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 白胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源調味料欄只寫「白胡椒粉少許」，未給數字，以約四分之一小匙估量。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 熱鍋，加入1大匙沙拉油, evidence: S1, status: sourced}
+- id: i_oil_deep
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 300, unit: ml, raw_text: 將作法1醃漬過的牛肉片放入190℃的油鍋中，過油後撈起備用。, evidence: S1, status: inferred, note: 補寫依據：來源只寫190℃的油鍋，未寫油量，依炒鍋過油需約蓋過牛肉片估為300毫升。}
+states:
+- {id: s_beef_sliced, label: 牛肉片, role: intermediate}
+- {id: s_beef_marinated, label: 醃好的牛肉片, role: intermediate}
+- {id: s_aromatics, label: 切好的洋蔥與蒜頭辣椒, role: intermediate}
+- {id: s_beef_oiled, label: 過油的牛肉片, role: intermediate}
+- {id: s_aromatics_fried, label: 爆香的洋蔥蒜頭, role: intermediate}
+- {id: s_final, label: 洋蔥炒牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛肉切成片狀
+  inputs: [i_beef]
+  outputs: [s_beef_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 150, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉, target: 厚薄一致、約一口大小的片狀, method: 目測}
+  note: 補寫依據：來源只寫「牛肉切成片狀」，未寫時間，依350公克牛肉手工切片約2至2.5分鐘估。
+- id: a2
+  technique: tech/marinate
+  term: 牛肉片加醃料拌勻後靜置
+  inputs: [s_beef_sliced, i_starch, i_sesame_oil, i_salt_marinade, i_pepper_marinade]
+  outputs: [s_beef_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 醃漬約15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛肉片表面, target: 每片都裹上一層薄薄醃料、摸起來微黏, method: 目測與手觸}
+  note: 補寫依據：來源寫「醃漬約15分鐘」，時間照原文；容器與拌勻方式依一般家庭做法補。
+- id: a3
+  technique: tech/cut
+  term: 洋蔥切絲，蒜頭與辣椒切片
+  inputs: [i_onion, i_garlic, i_chili]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 150, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥、蒜頭與辣椒, target: 洋蔥切成粗細相近的絲，蒜頭與辣椒切成薄片, method: 目測}
+  note: 補寫依據：來源只寫切絲與切片，未寫時間，依一顆洋蔥加三粒蒜頭、一條辣椒約2至2.5分鐘估。
+- id: a4
+  technique: tech/stir_fry
+  term: 牛肉片下油鍋過油後撈起
+  inputs: [s_beef_marinated, i_oil_deep]
+  outputs: [s_beef_oiled]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 45, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉片, target: 表面變色、邊緣略帶油亮，肉片仍柔軟, method: 目測}
+  note: 補寫依據：來源寫190℃油鍋與過油，未寫火力與時間；依過油需油溫足夠取中大火，薄肉片表面變色即撈起約30至45秒。
+- id: a5
+  technique: tech/aromatics
+  term: 原鍋爆香洋蔥、蒜頭與辣椒
+  inputs: [s_aromatics, i_oil]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 以中火爆香, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥, target: 轉半透明、邊緣微軟，蒜香與辣椒香氣出來, method: 目測與聞香}
+  note: 補寫依據：火力依來源「以中火爆香」照原文，來源未寫時間，依爆香常識表中火30至120秒取60至120秒。
+- id: a6
+  technique: tech/stir_fry
+  term: 加入牛肉片與調味料翻炒均勻
+  inputs: [s_beef_oiled, s_aromatics_fried, i_sha_cha, i_salt_season, i_pepper_season]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉與洋蔥, target: 醬料均勻附著、洋蔥透亮微軟，牛肉片沒有粉紅生色, method: 目測與試吃}
+  note: 補寫依據：來源只寫加入牛肉片與調味料後翻炒均勻，未寫火力與時間，依炒的常識表中大火至大火取中大火，翻炒約1.5至2分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，當餐吃完，沒吃完放涼後盡快冷藏, method: null, evidence: null, note: 補寫依據：熱炒菜起鍋後趁熱食用風味最佳，隔餐再加熱至熱透。}
+  sensory_target: {color: 洋蔥透亮帶淺褐醬色，牛肉片深褐有油光, taste: 鹹鮮帶沙茶與蒜香，辣椒可加可不加, texture: 牛肉片軟嫩，洋蔥微軟仍帶一點脆}
+notes: {total_min: '24', time_basis: 補寫依據：牛肉切片約2.5分鐘、醃漬15分鐘、切配料約2.5分鐘、過油約1分鐘、爆香約2分鐘、翻炒約2分鐘，合計約24分鐘；超過20分鐘，定位為週末菜。}
