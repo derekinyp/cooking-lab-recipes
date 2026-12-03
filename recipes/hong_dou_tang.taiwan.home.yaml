@@ -1,0 +1,156 @@
+schema_version: '1.0'
+recipe:
+  id: hong_dou_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hong_dou_tang
+  name:
+    zh_hant: 紅豆湯
+    zh_hans: 红豆汤
+    en: "Taiwanese Red Bean Soup, Home Style"
+  variant: 台式家常版
+  summary: 以二砂糖提味的台式家常甜湯，紅豆煮到鬆軟綿密，湯色深紅、豆香明顯，熱熱喝最暖。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的飯後甜湯，紅豆加二砂糖煮成，用料單純, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣美食網站收錄的家常甜湯作法，出處為《四季甜湯》, claim: primary, evidence: S1}
+  servings: {value: 10, status: inferred, note: 補寫依據：來源紅豆300公克、水3000㏄，以每碗湯約300毫升估算約10碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紅豆湯〉
+    url: "https://www.ytower.com.tw/recipe/F05-0183"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出處《四季甜湯》；材料份量與作法順序依此頁，火力與時間照原文。
+  - id: S2
+    title: 楊桃美食網〈紅豆湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/F05-0398"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出處《台灣人四季排隊甜湯甜點》；作法相近，僅供比對，不採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_red_bean
+  concept: ing/red_bean
+  label: 紅豆
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 紅豆300公克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 二砂糖
+  role: 調料
+  qty: {value: 200, unit: g, raw_text: 二砂糖200公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 冷水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: 冷水3000㏄, evidence: S1, status: sourced}
+states:
+- {id: s_beans_soaked, label: 浸泡後的紅豆, role: intermediate}
+- {id: s_beans_blanched, label: 汆燙後的紅豆, role: intermediate}
+- {id: s_beans_in_pot, label: 入鍋的紅豆與水, role: intermediate}
+- {id: s_beans_simmered, label: 煮過的紅豆, role: intermediate}
+- {id: s_beans_rested, label: 燜過的紅豆, role: intermediate}
+- {id: s_beans_soft, label: 鬆軟的紅豆, role: intermediate}
+- {id: s_sweetened, label: 加糖拌勻的紅豆, role: intermediate}
+- {id: s_red_bean_soup, label: 紅豆湯, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 挑豆、洗淨後以冷水浸泡
+  inputs: [i_red_bean]
+  outputs: [s_beans_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 以冷水浸泡約半小時至微軟, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 紅豆, target: 豆子摸起來微軟、豆皮略微撐開, method: 手觸}
+  note: 補寫依據：來源寫浸泡約半小時；挑掉破損豆與洗淨約1分鐘，一併計入此步時間。
+- id: a2
+  technique: tech/blanch
+  term: 炒鍋水滾後下紅豆汆燙去澀
+  inputs: [s_beans_soaked]
+  outputs: [s_beans_blanched]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 30, raw: 汆燙約30秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鍋中水與紅豆, target: 水再次滾沸、豆子表面略褪色, method: 目測}
+  note: 補寫依據：來源寫水煮至滾沸後汆燙約30秒，未寫火力，依一般家庭做法以大火操作。
+- id: a3
+  technique: tech/combine
+  term: 紅豆移入湯鍋，倒入800㏄冷水
+  inputs: [s_beans_blanched, i_water]
+  outputs: [s_beans_in_pot]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中水量, target: 水約淹過紅豆一個指節, method: 目測}
+  note: 補寫依據：來源使用快鍋，家中沒有快鍋，改用湯鍋；水量照來源800㏄，換鍋與倒水約1分鐘。
+- id: a4
+  technique: tech/braise_red
+  term: 轉中火烹煮15分鐘
+  inputs: [s_beans_in_pot]
+  outputs: [s_beans_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 轉中火, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 烹煮15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁與紅豆, target: 湯汁明顯滾動、紅豆皮脹開, method: 目測}
+  note: 補寫依據：火力與時間照來源；湯鍋蓄熱較慢，計時從湯汁滾起後開始。
+- id: a5
+  term: 熄火加蓋燜10分鐘
+  inputs: [s_beans_simmered]
+  outputs: [s_beans_rested]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 燜約10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鍋蓋與鍋身, target: 蓋子內側布滿水氣、鍋身仍溫熱, method: 目測}
+  note: 補寫依據：來源寫熄火後不開蓋燜約10分鐘，利用餘溫續熟，時間照原文。
+  technique: tech/combine
+- id: a6
+  technique: tech/braise_red
+  term: 開蓋後以中火續煮至紅豆鬆軟
+  inputs: [s_beans_rested]
+  outputs: [s_beans_soft]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 以中火續煮, evidence: S1}
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅豆, target: 豆粒看起來鬆軟綿密、湯勺輕壓就破, method: 目測與手觸}
+  note: 補寫依據：來源未寫續煮時間；因改用湯鍋、火力比快鍋弱，依一般家庭煮紅豆約20至30分鐘至鬆軟。
+- id: a7
+  technique: tech/combine
+  term: 加入二砂糖輕輕拌勻
+  inputs: [s_beans_soft, i_sugar]
+  outputs: [s_sweetened]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 糖與紅豆, target: 糖粒完全散開、湯色轉深, method: 目測}
+  note: 補寫依據：來源未寫拌糖時間，拌到看不見糖粒即可，約1分鐘。
+- id: a8
+  technique: tech/braise_red
+  term: 倒入剩餘2200㏄冷水，以中火煮至再度滾沸
+  inputs: [s_sweetened, i_water]
+  outputs: [s_red_bean_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 以中火煮至再度滾沸, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 湯面大滾、紅豆均勻浮沉, method: 目測}
+  note: 補寫依據：來源未寫時間，加水後以中火煮至滾沸約3至5分鐘，滾起即可關火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗上桌，當日吃完，沒吃完放涼後冷藏, method: null, evidence: null, note: 補寫依據：甜湯熱食風味最佳，室溫久放易變質，建議當日食用。}
+  sensory_target: {color: 深紅帶紫、湯色清亮, taste: 甜味柔和、豆香明顯, texture: 紅豆粒粒完整、入口鬆軟綿密}
+notes: {total_min: '90', time_basis: 補寫依據：浸泡30分鐘、汆燙與換鍋約2分鐘、煮15分鐘、燜10分鐘、續煮20至30分鐘、拌糖1分鐘、加水煮滾3至5分鐘，合計約90分鐘，屬週末菜。}

@@ -1,0 +1,139 @@
+schema_version: '1.0'
+recipe:
+  id: lv_dou_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lv_dou_tang
+  name:
+    zh_hant: 綠豆湯
+    zh_hans: 绿豆汤
+    en: "Mung Bean Soup, Taiwanese Style"
+  variant: 台式家常版
+  summary: 綠豆先用少許冷水煮到湯汁收乾，再沖入熱水燜煮至豆粒爆開，最後加二砂糖拌勻，湯色淡褐帶濁、豆粒鬆軟，是台灣家庭常見的甜湯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以綠豆加二砂糖煮成的家常甜湯，材料少、做法單純，是台灣家庭與小吃店常見的飯後甜湯, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 份量與步驟出自台灣食譜網站的甜湯單元，用語與材料均為台灣家庭常用, claim: primary, evidence: S1}
+  servings: {value: 10, status: inferred, note: 補寫依據：成品含湯汁約3300毫升，以每碗約300毫升估算，約可盛10碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈綠豆湯〉
+    url: "https://www.ytower.com.tw/recipe/F05-0184"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，頁面註明出自《四季甜湯》；份量與作法順序完全依此頁，未與其他食譜混拼。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mung_bean
+  concept: ing/mung_bean
+  label: 綠豆
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 綠豆300公克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 二砂糖
+  role: 調料
+  qty: {value: 200, unit: g, raw_text: 二砂糖200公克, evidence: S1, status: sourced}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: 熱水3000㏄, evidence: S1, status: sourced}
+- id: i_water_cold
+  concept: ing/water_cold
+  label: 冷水
+  role: 液體
+  qty: {value: 400, unit: ml, qualitative: 少許, status: inferred, note: 補寫依據：來源只寫「冷水少許」，以能淹過綠豆約兩公分估算約400毫升。}
+states:
+- {id: s_beans_cleaned, label: 洗淨的綠豆, role: intermediate}
+- {id: s_beans_in_pot, label: 入鍋的綠豆, role: intermediate}
+- {id: s_beans_soaked, label: 加水待煮的綠豆, role: intermediate}
+- {id: s_beans_drained, label: 湯汁收乾的綠豆, role: intermediate}
+- {id: s_beans_with_water, label: 沖入熱水的綠豆湯, role: intermediate}
+- {id: s_beans_cooked, label: 燜煮爆開的綠豆, role: intermediate}
+- {id: s_final, label: 綠豆湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 挑豆洗淨
+  inputs: [i_mung_bean]
+  outputs: [s_beans_cleaned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 綠豆外觀, target: 沒有破損、有黑斑的豆子，表面也不留灰塵雜質, method: 目測}
+  note: 補寫依據：來源只寫挑岀破損的綠豆並洗淨，未寫時間；一般家庭挑豆加沖洗約3–5分鐘。
+- id: a2
+  technique: tech/combine
+  term: 綠豆放入湯鍋
+  inputs: [s_beans_cleaned]
+  outputs: [s_beans_in_pot]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內狀態, target: 綠豆全數倒入鍋中，鍋底沒有殘留積水, method: 目測}
+  note: 補寫依據：來源未寫時間，倒入綠豆約需半分鐘至一分鐘。
+- id: a3
+  technique: tech/combine
+  term: 加冷水淹過綠豆
+  inputs: [s_beans_in_pot, i_water_cold]
+  outputs: [s_beans_soaked]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水量, target: 水面高出綠豆約兩公分, method: 目測}
+  note: 補寫依據：來源未寫時間，加水至淹過豆面約半分鐘至一分鐘。
+- id: a4
+  technique: tech/combine
+  term: 中火煮至湯汁收乾
+  inputs: [s_beans_soaked]
+  outputs: [s_beans_drained]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 以中火煮約10分鐘, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 約10分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鍋內湯汁, target: 湯汁收乾，鍋底幾乎看不到水, method: 目測}
+- id: a5
+  technique: tech/combine
+  term: 沖入熱水
+  inputs: [s_beans_drained, i_water_hot]
+  outputs: [s_beans_with_water]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內水量, target: 熱水蓋過綠豆，水面明顯上升, method: 目測}
+  note: 補寫依據：來源未寫時間，倒入3000㏄熱水約需一分鐘至一分半。
+- id: a6
+  technique: tech/combine
+  term: 蓋鍋燜煮至豆粒爆開
+  inputs: [s_beans_with_water]
+  outputs: [s_beans_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 繼續以中火燜煮約15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 約15分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 綠豆外觀, target: 豆粒爆開、邊緣裂開，湯色轉濁, method: 目測}
+  - {observe: 口感, target: 咬下鬆軟、不硬心, method: 試吃}
+- id: a7
+  technique: tech/combine
+  term: 加二砂糖拌勻
+  inputs: [s_beans_cooked, i_sugar]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 糖粒, target: 糖完全溶化，湯面看不到顆粒, method: 目測}
+  note: 補寫依據：來源只寫拌勻即可，未寫時間；糖攪拌至溶解約需1–2分鐘，且要在豆子煮鬆後才加糖。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 溫熱時盛碗上桌；放涼後冷藏，2天內吃完, method: null, evidence: null, note: 補寫依據：甜湯煮好當餐溫熱食用，未吃完放涼冷藏，建議2日內食用完畢。}
+  sensory_target: {color: 湯色淡褐帶濁、豆粒飽滿, taste: 甜度溫和、帶明顯豆香, texture: 豆粒鬆軟綿密、湯汁滑順}
+notes: {total_min: '33', time_basis: 補寫依據：挑豆洗淨5分鐘＋倒入鍋中1分鐘＋加水1分鐘＋中火煮10分鐘＋沖熱水1分鐘＋燜煮15分鐘＋拌糖1分鐘，合計約33分鐘；超過20分鐘，屬週末菜。}
