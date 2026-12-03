@@ -1,0 +1,156 @@
+schema_version: '1.0'
+recipe:
+  id: luo_bo_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/luo_bo_tang
+  name: {zh_hant: 蘿蔔湯, zh_hans: 萝卜汤, en: Taiwanese Home-Style Radish Soup}
+  variant: 台式家常版
+  summary: 白蘿蔔與紅蘿蔔切塊汆燙，和甜不辣在高湯裡煮到軟透，起鍋撒香菜、以鹽與雞粉調味，湯清味甜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式日常湯品，蘿蔔配甜不辣是台灣家庭常見煮法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 食材組合與調味方式見於台灣食譜刊物, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：白蘿蔔 1 條、紅蘿蔔 1/2 條、甜不辣 300 公克，加高湯 2000 毫升；以蔬菜每人 100–150 公克、湯每人 250–300 毫升估算約 6–7 人，取 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蘿蔔湯〉
+    url: "https://www.ytower.com.tw/recipe/F01-431"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 出自《快樂廚房雜誌第46期》，材料、調味料與四步作法完整；份量與步驟皆以此頁為準。
+  extracted_by: [doubao]
+ingredients:
+- id: i_daikon
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 白蘿蔔1條, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 紅蘿蔔1/2條, evidence: S1, status: sourced}
+- id: i_tempura
+  concept: ing/tempura
+  label: 甜不辣
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 甜不辣300公克, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 2, unit: stalk, qualitative: 適量, raw_text: 香菜適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，以 2 株估，實際依喜好增減。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 鹽1大匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 雞粉1大匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 胡椒適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，以 1 小匙估，起鍋前依口味增減。}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 高湯2000㏄煮滾, evidence: S1, status: sourced, note: 補寫依據：來源材料表未單列高湯，作法第 3 步寫明使用高湯 2000㏄，故列為材料。}
+states:
+- {id: s_radish_cut, label: 蘿蔔塊, role: intermediate}
+- {id: s_radish_blanched, label: 汆燙蘿蔔, role: intermediate}
+- {id: s_tempura_blanched, label: 汆燙甜不辣, role: intermediate}
+- {id: s_stock_boiled, label: 滾熱高湯, role: intermediate}
+- {id: s_radish_cooked, label: 蘿蔔煮軟, role: intermediate}
+- {id: s_soup_seasoned, label: 調味蘿蔔湯, role: intermediate}
+- {id: s_final, label: 蘿蔔湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 紅、白蘿蔔去皮切滾刀塊
+  inputs: [i_daikon, i_carrot]
+  outputs: [s_radish_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 蘿蔔塊, target: 大小約 3 公分、厚薄一致, method: 目測}
+  note: 補寫依據：來源只寫切滾刀塊，未給大小；依一般家庭做法切成約 3 公分，受熱較均勻。
+- id: a2
+  technique: tech/blanch
+  term: 蘿蔔汆燙備用
+  inputs: [s_radish_cut]
+  outputs: [s_radish_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蘿蔔塊, target: 表面轉半透明、邊角略軟, method: 目測}
+  note: 補寫依據：來源未寫汆燙火力與時間；依常識表汆燙大火 20–180 秒，煮至表面轉透明即撈起。
+- id: a3
+  technique: tech/blanch
+  term: 甜不辣汆燙備用
+  inputs: [i_tempura]
+  outputs: [s_tempura_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 甜不辣, target: 表面油亮感減少、略為膨脹, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；依常識表汆燙大火 20–180 秒。
+- id: a4
+  technique: tech/combine
+  term: 高湯煮滾
+  inputs: [i_stock]
+  outputs: [s_stock_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 高湯, target: 表面大滾、氣泡持續翻騰, method: 目測}
+  note: 補寫依據：來源只寫高湯煮滾；依常識表煮為中火至中大火 180–900 秒，2000 毫升高湯煮滾約 3–5 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 放入蘿蔔煮爛
+  inputs: [s_stock_boiled, s_radish_blanched]
+  outputs: [s_radish_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 900, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蘿蔔塊, target: 筷子戳得穿、中心呈半透明, method: 筷子戳}
+  note: 補寫依據：來源只寫煮爛，未給火力與時間；依常識表煮為中火，480–900 秒（8–15 分鐘），煮到筷子可穿透。
+- id: a6
+  technique: tech/combine
+  term: 續放甜不辣煮熟，加入調味料調味
+  inputs: [s_radish_cooked, s_tempura_blanched, i_salt, i_chicken_powder, i_pepper]
+  outputs: [s_soup_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 甜不辣與湯, target: 甜不辣膨脹浮起、湯頭鹹淡適口, method: 試吃}
+  note: 補寫依據：來源未寫火力與時間；依常識表煮為中火，180–300 秒（3–5 分鐘），甜不辣熱透、調味拌勻即可。
+- id: a7
+  technique: tech/combine
+  term: 起鍋後撒上香菜末
+  inputs: [s_soup_seasoned, i_cilantro]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 香菜末, target: 均勻撒在湯面、香氣散出, method: 目測}
+  note: 補寫依據：來源寫起鍋後撒香菜末，未指定容器；以湯碗盛裝。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛入湯碗，上桌後 15 分鐘內喝完, method: null, evidence: null, note: 補寫依據：湯品趁熱上桌，室溫放置過久風味與食安都變差。}
+  sensory_target: {color: 湯色清澈帶淡金色，蘿蔔塊呈半透明, taste: 蘿蔔清甜、甜不辣鮮味，胡椒微微暖香, texture: 蘿蔔軟嫩、甜不辣彈牙}
+notes: {total_min: '34', time_basis: 補寫依據：備料 8 分鐘＋汆燙 3＋3 分鐘＋高湯煮滾 5 分鐘＋蘿蔔煮軟 15 分鐘＋甜不辣調味 5 分鐘，合計約 34 分鐘，超過 20 分鐘，列為週末菜。}

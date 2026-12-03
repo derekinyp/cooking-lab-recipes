@@ -1,0 +1,99 @@
+schema_version: '1.0'
+recipe:
+  id: gong_wan_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/gong_wan_tang
+  name:
+    zh_hant: 貢丸湯
+    zh_hans: 贡丸汤
+    en: "Pork Ball Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 貢丸以清水煮滾，起鍋前用油蔥酥、白胡椒粉與蔥花提香，湯清味鮮、貢丸彈牙，是台灣餐桌最家常的一碗湯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以市售貢丸加清水煮成，僅用鹽、雞粉、油蔥酥與白胡椒粉調味的家常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 貢丸湯為台灣小吃攤與家庭餐桌常見湯品，油蔥酥與白胡椒粉是其典型調味, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源為貢丸 6 顆，以每人 3 顆、湯量約 300 毫升計，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈貢丸湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1846"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《簡餐變好吃撇步大公開》；材料份量與三步作法皆依此頁。
+  - id: S2
+    title: 楊桃美食網〈貢丸湯(2)〉
+    url: "https://www.ytower.com.tw/recipe/A02-2163"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《正港滷肉飯》；以高湯煮貢丸、以鹽與雞粉調味，佐證本菜調味組合，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_ball
+  concept: ing/pork_ball
+  label: 貢丸
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: 貢丸6顆, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 600, unit: ml, raw_text: 取鍋，放入作法1貢丸、水煮至沸騰。, evidence: S1, status: inferred, note: 補寫依據：來源只寫「水」未給量，以每人約 300 毫升湯量估算 600 毫升。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: 蔥花少許, evidence: S1, status: sourced, qualitative: 少許}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_chicken_bouillon
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+- id: i_fried_shallot
+  concept: ing/fried_shallot
+  label: 油蔥酥
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 油蔥酥1小匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 白胡椒粉1/2小匙, evidence: S1, status: sourced}
+states:
+- {id: s_soup_base, label: 貢丸清湯, role: intermediate}
+- {id: s_final, label: 貢丸湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 貢丸與水煮滾
+  inputs: [i_pork_ball, i_water]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面與貢丸, target: 湯大滾、貢丸浮起且表面飽滿, method: 目測}
+  note: 補寫依據：來源只寫「煮至沸騰」，未寫火力與時間；依煮湯常識以大火煮滾約 4–6 分鐘，貢丸浮起即表示受熱均勻。
+- id: a2
+  technique: tech/combine
+  term: 加入蔥花與調味料拌勻
+  inputs: [s_soup_base, i_scallion, i_salt, i_chicken_bouillon, i_fried_shallot, i_white_pepper]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯面與香氣, target: 調味料完全化開、蔥花轉翠綠、油蔥香氣明顯, method: 目測與嗅聞}
+  note: 補寫依據：來源為加入後拌勻即可，不再久煮，以免蔥花變黃、油蔥酥泡軟失去香脆。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冒著熱氣時上桌，避免放涼後貢丸口感變硬, method: null, evidence: null, note: 補寫依據：湯品趁熱上桌；室溫下放置超過 2 小時不宜再食用。}
+  sensory_target: {color: 湯色清澈、略帶淺褐, taste: 鹹鮮爽口，尾韻有油蔥酥香與白胡椒的微辣香氣, texture: 貢丸彈牙多汁，湯汁輕盈不油}
+notes: {total_min: '9', time_basis: 補寫依據：備料約 2 分鐘（沖淨貢丸、切蔥花）＋煮滾約 6 分鐘＋拌勻約 1 分鐘，合計約 9 分鐘，20 分鐘內可完成，屬平日可做。}

@@ -454,3 +454,7 @@ concepts:
   - {id: ing/shortening, zh: 白油, note: "鮪魚三明治 2026-12-02"}
   - {id: ing/tuna, zh: 鮪魚, note: "鮪魚三明治 2026-12-02"}
   - {id: ing/cheese, zh: 乳酪, note: "鮪魚三明治 2026-12-02"}
+  - {id: ing/pork_ball, zh: 貢丸, note: "貢丸湯 2026-12-02"}
+  - {id: ing/fish_ball, zh: 魚丸, note: "魚丸湯 2026-12-02"}
+  - {id: ing/tempura, zh: 甜不辣, note: "蘿蔔湯 2026-12-02"}
+  - {id: ing/pepper, zh: 胡椒, note: "蘿蔔湯 2026-12-02"}
