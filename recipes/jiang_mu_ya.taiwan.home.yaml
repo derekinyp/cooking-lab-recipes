@@ -1,0 +1,184 @@
+schema_version: '1.0'
+recipe:
+  id: jiang_mu_ya.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiang_mu_ya
+  name:
+    zh_hant: 薑母鴨
+    zh_hans: 姜母鸭
+    en: "Ginger Duck Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 老薑用麻油小火煸香，與紅面番鴨、米酒同鍋慢熬，湯色金黃、薑香溫潤的台式家常暖鍋。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭冬令以麻油煸老薑再燉鴨的常見做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣街頭與家庭都常見的薑母鴨鍋物形式, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：主料紅面番鴨 1600 公克為帶骨重量，去骨後每人份鴨肉約 130 公克、湯約 300 毫升，約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈薑母鴨〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25288649"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟全數取自本頁，紅面番鴨 1600 克、老薑 500 克、麻油 30 克、沙拉油 30 克、米酒 300 克，熬煮 45 分鐘後續熬 5 分鐘。
+  - id: S2
+    title: Cookpad 台灣〈薑母鴨〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25144171"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證用：同樣以黑麻油小火煸老薑、鴨肉拌炒後加水燉煮，順序與主來源一致；份量與材料不採用本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck
+  concept: ing/duck
+  label: 紅面番鴨
+  role: 主料
+  qty: {value: 1600, unit: g, raw_text: 紅面番鴨 1600克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 老薑
+  role: 香料
+  qty: {value: 500, unit: g, raw_text: 老薑 500克, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 麻油 30克, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 沙拉油 30克, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 300, unit: g, raw_text: 米酒 300克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2500, unit: ml, raw_text: 放入已燒滾的熱水湯鍋中熬煮., evidence: S1, status: inferred, note: 補寫依據：來源只寫用已燒滾的熱水湯鍋，未寫水量，依 8 人份湯量與湯鍋容量補 2500 毫升。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 最後加入米酒和適度調味後再續熬5分鐘即可盛出~, evidence: S1, status: inferred, note: 補寫依據：來源寫「適度調味」未指定調味料，以鹽 1 小匙起鍋前試味調整。}
+states:
+- {id: s_ginger_sliced, label: 老薑片, role: intermediate}
+- {id: s_ginger_smashed, label: 拍壓過的老薑片, role: intermediate}
+- {id: s_hot_water, label: 湯鍋滾水, role: intermediate}
+- {id: s_fried_ginger, label: 煸香的薑片與薑油, role: intermediate}
+- {id: s_ginger_mince, label: 煸薑細末, role: intermediate}
+- {id: s_ginger_broth, label: 薑味湯底, role: intermediate}
+- {id: s_duck_seared, label: 煸白的鴨肉, role: intermediate}
+- {id: s_duck_stewed, label: 燉煮中的鴨肉與湯, role: intermediate}
+- {id: s_final, label: 薑母鴨, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 老薑刷洗乾淨後切片
+  inputs: [i_ginger]
+  outputs: [s_ginger_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 薑片, target: 刷洗乾淨、切成約 0.3 公分厚的片, method: 目測}
+  note: 補寫依據：來源只寫切片與刷洗，未寫厚度，依一般煸薑需求取 0.3 公分厚片。
+- id: a2
+  technique: tech/smash
+  term: 薑片再用刀背拍壓
+  inputs: [s_ginger_sliced]
+  outputs: [s_ginger_smashed]
+  tool: tool/knife
+  completion:
+  - {observe: 薑片, target: 每片被刀背拍出裂口、略為扁塌, method: 目測}
+  note: 補寫依據：來源寫拍壓過的薑片煸過更香，未寫拍壓程度，以出現裂口、薑片略扁為準。
+- id: a3
+  technique: tech/combine
+  term: 湯鍋裝水，開中大火煮滾備用
+  inputs: [i_water]
+  outputs: [s_hot_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水, target: 鍋底冒大泡、整鍋大滾, method: 目測}
+  note: 補寫依據：來源只寫「已燒滾的熱水」，未寫火力與時間，依煮的常識以中大火煮 5–8 分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 炒鍋燒熱後倒入食用油和麻油，再放入薑片小火慢煸
+  inputs: [i_cooking_oil, i_sesame_oil, s_ginger_smashed]
+  outputs: [s_fried_ginger]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火慢煸, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑片, target: 邊緣微捲、香氣明顯飄出, method: 目測}
+  note: 補寫依據：火力依來源「小火慢煸」，時間來源未寫，依爆香常識以小火煸 1–2 分鐘。
+- id: a5
+  technique: tech/mince
+  term: 取適量煸過的薑片剁成細末，薑汁一起留用
+  inputs: [s_fried_ginger]
+  outputs: [s_ginger_mince]
+  tool: tool/knife
+  completion:
+  - {observe: 薑末, target: 剁成如米粒大小的細末、砧板上留有薑汁, method: 目測}
+  note: 補寫依據：來源以調理機打成細末再裝進棉布袋擠汁，家中無調理機與棉布袋，改以刀剁成細末、薑汁連同薑末直接下鍋，同樣增加辣度與香氣。
+- id: a6
+  technique: tech/braise_red
+  term: 煸香的薑片、薑末與薑油放入滾水湯鍋，轉中小火熬出薑味
+  inputs: [s_hot_water, s_fried_ginger, s_ginger_mince]
+  outputs: [s_ginger_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯, target: 湯色轉金黃、薑香明顯, method: 目測}
+  note: 補寫依據：來源只寫放入湯鍋熬煮，未寫火力與時間，依燉煮常識以中小火熬 10–15 分鐘。
+- id: a7
+  technique: tech/stir_fry
+  term: 鴨肉塊下炒鍋，中大火煸炒至表面翻白
+  inputs: [i_duck]
+  outputs: [s_duck_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨肉, target: 表面全部翻白、鍋底沒有血色汁水, method: 目測}
+  note: 補寫依據：來源寫「熱鍋中煸炒至翻白」，未寫火力與時間，依炒的常識以中大火炒 3–5 分鐘；鴨肉下鍋前用紙巾擦乾表面水分。
+- id: a8
+  technique: tech/braise_red
+  term: 煸白的鴨肉放入薑湯鍋中，小火熬煮
+  inputs: [s_duck_seared, s_ginger_broth]
+  outputs: [s_duck_stewed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 2700, max_s: 2700, raw: 熬煮45分, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鴨肉, target: 筷子戳得穿、骨邊肉略為收縮, method: 目測}
+  note: 補寫依據：時間依來源「熬煮45分」，火力來源未寫，以中小火維持湯面微滾。
+- id: a9
+  technique: tech/combine
+  term: 加入米酒與鹽調味，續熬後盛出
+  inputs: [s_duck_stewed, i_cooking_wine, i_salt]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 續熬5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯頭, target: 酒氣轉為甜香、鹹淡順口, method: 試喝}
+  note: 補寫依據：時間依來源「續熬5分鐘」，火力來源未寫，以中小火續滾；鹽量依來源「適度調味」以 1 小匙起鍋前試味調整。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯面微滾時盛入大碗趁熱上桌，離火後 30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：湯冷後薑香與麻油香會走味，沒吃完可回鍋加熱再上桌。}
+  sensory_target: {color: 湯色金黃透亮, taste: 薑香辛香而不嗆、米酒甜味與麻油香明顯、鹹淡順口, texture: 鴨肉軟嫩帶嚼感、骨邊肉一咬即離}
+notes: {total_min: '93', time_basis: 補寫依據：備料約 15 分鐘，煮水、煸薑、剁薑末、熬薑湯與煸鴨合計約 28 分鐘，熬煮 45 分鐘、續熬 5 分鐘，全程約 93 分鐘，超過 20 分鐘，屬週末菜。}

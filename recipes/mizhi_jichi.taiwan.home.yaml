@@ -1,0 +1,176 @@
+schema_version: '1.0'
+recipe:
+  id: mizhi_jichi.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mizhi_jichi
+  name:
+    zh_hant: 蜜汁雞翅
+    zh_hans: 蜜汁鸡翅
+    en: "Honey-Glazed Chicken Wings, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 雞翅先煎到兩面恰恰，用蒜頭、醬油與米酒嗆出醬香，加水燒入味，最後才拌蜂蜜收汁。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、米酒、蒜頭與蜂蜜燒煮的二節翅，是台灣家庭常見的家常燒菜做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 調味組合與「先煎後燒、最後拌蜜」的順序見於台灣家常食譜, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：二節翅 7–8 支約 600 公克，去骨後可食肉約 350 公克，依每人份肉類主菜 100–120 公克估算約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蜜汁雞翅〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24198238"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟全部採用此頁，材料為二節翅 7–8 支、蒜頭 5 瓣、水 130cc、醬油 2 大匙、米酒 1 大匙、蜂蜜 1 大匙、熟白芝麻 1/4 茶匙。
+  - id: S2
+    title: Cookpad 台灣〈蜜汁雞翅〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17282080"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：走「先醃後煎」路線、材料未列水與油，僅作作法交叉比對，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_wing
+  concept: ing/chicken_wing
+  label: 雞翅（二節翅）
+  role: 主料
+  qty: {value: 7, unit: piece, raw_text: 雞翅（二節翅）7-8支, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 蒜頭 5瓣, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 起鍋，開小火，放入1大匙的油，放入雞翅。, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油 2大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒 1大匙, evidence: S1, status: sourced}
+- id: i_honey
+  concept: ing/honey
+  label: 蜂蜜
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 蜂蜜 1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 130, unit: ml, raw_text: 水 130cc, evidence: S1, status: sourced}
+- id: i_sesame
+  concept: ing/white_sesame
+  label: 熟白芝麻
+  role: 輔料
+  qty: {value: 0.25, unit: tsp, raw_text: 熟白芝麻 1/4茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_wing_trimmed, label: 擦乾的二節翅, role: intermediate}
+- {id: s_garlic_smashed, label: 拍裂的蒜瓣, role: intermediate}
+- {id: s_wing_browned, label: 煎到恰恰的雞翅, role: intermediate}
+- {id: s_wing_garlic, label: 雞翅與蒜香, role: intermediate}
+- {id: s_wing_sauced, label: 上醬色的雞翅, role: intermediate}
+- {id: s_wing_braised, label: 燒煮入味的雞翅, role: intermediate}
+- {id: s_wing_honey, label: 裹上蜜汁的雞翅, role: intermediate}
+- {id: s_final, label: 蜜汁雞翅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞翅去除雜毛，以廚房紙巾擦乾
+  inputs: [i_wing]
+  outputs: [s_wing_trimmed]
+  tool: tool/knife
+  completion:
+  - {observe: 雞翅表面, target: 無殘留雜毛、表面乾爽不濕, method: 目測與手摸}
+  note: 補寫依據：生禽肉以廚房紙巾擦乾、不沖洗，表面乾爽下鍋才煎得出恰恰，也較不易油爆。
+- id: a2
+  technique: tech/smash
+  term: 蒜頭輕拍破裂，去蒂與外膜
+  inputs: [i_garlic]
+  outputs: [s_garlic_smashed]
+  tool: tool/knife
+  completion:
+  - {observe: 蒜瓣, target: 裂開、香氣明顯, method: 目測與嗅聞}
+  note: 補寫依據：拍裂比切片更容易釋放香氣，表面積小也較不易燒焦。
+- id: a3
+  technique: tech/pan_fry
+  term: 鍋中放油，雞翅兩面煎至微微恰恰
+  inputs: [s_wing_trimmed, i_oil]
+  outputs: [s_wing_browned]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 開小火, evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞翅表面, target: 兩面呈金黃恰恰、皮略收緊, method: 目測}
+  note: 補寫依據：來源寫開小火煎、未寫時間；依煎雞翅常識兩面各 3–4 分鐘，共 6–8 分鐘＝360–480 秒。
+- id: a4
+  technique: tech/aromatics
+  term: 放入蒜頭炒出香氣
+  inputs: [s_wing_browned, s_garlic_smashed]
+  outputs: [s_wing_garlic]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 開小火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜頭邊緣與鍋中香氣, target: 蒜邊微金、聞到蒜香而不焦黑, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫炒出香氣、未寫時間；依爆香常識 30–60 秒，維持小火避免蒜頭焦苦。
+- id: a5
+  technique: tech/stir_fry
+  term: 下醬油與米酒嗆鍋翻炒，讓雞翅上醬色
+  inputs: [s_wing_garlic, i_soy, i_wine]
+  outputs: [s_wing_sauced]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞翅表面, target: 均勻上醬色、醬香冒出, method: 目測與嗅聞}
+  note: 補寫依據：來源寫嗆鍋翻炒幾下、未寫火力；依炒醬常識以中火 30–60 秒，火力太小醬油不易上色。
+- id: a6
+  technique: tech/braise_red
+  term: 加水蓋鍋蓋小火燒煮，中途翻面，湯汁收至八分乾
+  inputs: [s_wing_sauced, i_water]
+  outputs: [s_wing_braised]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 以小火燒煮, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 以小火燒煮約10分鐘（約燒煮5分鐘開蓋將雞翅翻面，再續煮）, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁與雞翅最厚處, target: 湯汁剩八分乾、筷子可戳穿最厚處且流出汁液清澈無血水, method: 目測與筷子戳穿}
+  note: 補寫依據：來源寫約 10 分鐘、中途 5 分鐘翻面；禽肉中心需達 74°C（USDA），家中無溫度計，改以筷子戳穿、汁液清澈判斷熟度。
+- id: a7
+  technique: tech/combine
+  term: 加入蜂蜜拌勻後關火
+  inputs: [s_wing_braised, i_honey]
+  outputs: [s_wing_honey]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 蜜汁均勻附著雞翅、醬汁略稠呈琥珀色, method: 目測}
+  note: 補寫依據：來源未寫火力；續用小火拌勻後立即關火，蜂蜜才不會燒焦變苦，拌勻約 30–60 秒。
+- id: a8
+  technique: tech/combine
+  term: 起鍋盛盤，撒上熟白芝麻
+  inputs: [s_wing_honey, i_sesame]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品表面, target: 芝麻均勻撒佈、蜜汁油亮, method: 目測}
+  note: 補寫依據：起鍋後才撒芝麻，芝麻不會吸汁變軟，也較能留在雞翅表面。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放久蜜汁會黏結, method: null, evidence: null, note: 補寫依據：蜜汁冷卻後會黏成一團，起鍋後趁熱上桌風味最好。}
+  sensory_target: {color: 醬色油亮偏琥珀, taste: 鹹甜平衡、蜂蜜香明顯而不死甜, texture: 外皮微恰恰、肉嫩多汁、骨邊不帶血水}
+notes: {total_min: '25', time_basis: 補寫依據：備料約 5 分鐘＋煎 6–8 分鐘＋爆香與嗆鍋各約 1 分鐘＋燒煮 10 分鐘＋拌蜜與盛盤約 2 分鐘，共約 25 分鐘；超過 20 分鐘，列為週末菜。}
