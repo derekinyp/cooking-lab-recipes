@@ -1,0 +1,184 @@
+schema_version: '1.0'
+recipe:
+  id: jia_xiang_niang_ling_yu.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jia_xiang_niang_ling_yu
+  name:
+    zh_hant: 家鄉釀鯪魚
+    zh_hans: 家乡酿鲮鱼
+    en: "Stuffed Dace, Cantonese Home Style"
+  variant: 廣式家常版
+  summary: 整條鯪魚去骨後釀回蝦米冬菇魚肉餡，煎至金黃再淋上蠔油醬汁，魚皮帶焦香、魚肉軟嫩。
+  cuisine:
+  - {id: cuisine/yue, basis: 整魚去骨釀餡、煎香後淋醬，屬粵菜家常手法, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 珠江三角洲一帶的家鄉魚菜，以鯪魚為主角, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源未寫份數，主料為一條約 500 公克的鯪魚，以每人份肉類主菜 100–120 公克生重估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 德國寶食譜〈家鄉釀鯪魚〉
+    url: "https://www.germanpool.com/chi/cooking/recipe_page.php?id=495"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料與五個步驟皆依此頁；頁面標示 30 分鐘以下。
+  - id: S2
+    title: 大廚網〈煎釀鯪魚〉
+    url: "https://zh.dachu.co/recipe/387688"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證同類釀魚手法，魚皮內側抹澱粉、小火慢煎再翻面；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/dace
+  label: 鯪魚（去骨）
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 鯪魚 (去骨和肉), evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，以一條中型鯪魚計，約 500 公克，請魚攤代為去骨並取下魚肉。}
+- id: i_dace_meat
+  concept: ing/dace_flesh
+  label: 鯪魚肉
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 鯪魚肉, evidence: S1, status: inferred, note: 補寫依據：來源只列材料未給份量，取約 150 公克魚肉剁成餡。}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦米
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 蝦米, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取約 15 公克泡軟切碎。}
+- id: i_tangerine_peel
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 陳皮, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取一小片泡軟後切碎。}
+- id: i_shiitake
+  concept: ing/dried_shiitake
+  label: 冬菇
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 冬菇, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取兩朵泡軟切碎。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 3, unit: stalk, raw_text: 蔥, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取三根，餡料用兩根、醬汁用一根。}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 芫茜, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取兩小株切碎。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 4, unit: slice, raw_text: 薑, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取四片薑片。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 油, evidence: S1, status: inferred, note: 補寫依據：來源只寫「下油」，取兩大匙煎魚。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，餡料以一小匙鹽調味，可依口味略為增減。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 胡椒粉, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取一小匙提味。}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蠔油, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，醬汁取兩大匙。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 麻油, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，醬汁取一小匙。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 生抽, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，醬汁取一大匙。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，醬汁取一小匙平衡鹹味。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 水, evidence: S1, status: inferred, note: 補寫依據：來源只寫「水」，取約 150 毫升調成醬汁。}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 3, unit: tbsp, raw_text: 生粉, evidence: S1, status: inferred, note: 補寫依據：來源未寫份量，取三大匙，其中兩大匙沾魚身、一大匙勾芡。}
+states:
+- {id: s_filling, label: 鯪魚餡, role: intermediate}
+- {id: s_stuffed, label: 釀好餡的鯪魚, role: intermediate}
+- {id: s_fried, label: 煎好的鯪魚, role: intermediate}
+- {id: s_sauce, label: 蠔油醬汁, role: intermediate}
+- {id: s_final, label: 家鄉釀鯪魚, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 蝦米、陳皮、冬菇、蔥、香菜切碎，加入鯪魚肉以鹽與胡椒粉拌成餡
+  inputs: [i_dace_meat, i_dried_shrimp, i_tangerine_peel, i_shiitake, i_scallion, i_cilantro, i_salt, i_white_pepper]
+  outputs: [s_filling]
+  tool: tool/bowl
+  completion:
+  - {observe: 餡料, target: 材料分布均勻、抓起能成團, method: 手感}
+  note: 補寫依據：來源未給時間，切碎與拌餡約 10 分鐘；餡料拌到出現黏性才不易散開。
+- id: a2
+  technique: tech/combine
+  term: 魚身內外擦乾後沾上太白粉，把餡料釀入魚肚
+  inputs: [i_fish, i_starch, s_filling]
+  outputs: [s_stuffed]
+  tool: tool/knife
+  completion:
+  - {observe: 魚肚, target: 餡料填滿、魚身恢復飽滿不溢出, method: 目測}
+  note: 補寫依據：魚身先擦乾再沾粉，粉層才附著得住；此步驟約 5 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 薑片下油爆香後放魚，兩面煎至熟透
+  inputs: [i_oil, i_ginger, s_stuffed]
+  outputs: [s_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 420, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚身表面, target: 兩面金黃、魚皮定型不再黏鍋, method: 目測}
+  - {observe: 魚身最厚處, target: 筷子可輕鬆戳透、流出汁液清澈, method: 筷子戳}
+  note: 補寫依據：來源只寫煎熟未給火力與時間，按家常煎全魚以中火煎 7–10 分鐘，一面定型後再翻面；魚肉中心達 63°C 以上。
+- id: a4
+  technique: tech/combine
+  term: 水與蠔油、醬油、麻油、砂糖、太白粉調成汁煮滾，起鍋前加蔥段
+  inputs: [i_water, i_oyster_sauce, i_soy_sauce, i_sesame_oil, i_sugar, i_starch, i_scallion]
+  outputs: [s_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+    thickening: {type: 薄芡, starch_ref: i_starch}
+  completion:
+  - {observe: 醬汁, target: 微滾、略為收稠能附著匙面, method: 目測}
+  note: 補寫依據：來源只寫煮滾未給火力與時間，以中火煮 3–5 分鐘，太白粉先用少量水調開再下鍋較不易結塊。
+- id: a5
+  technique: tech/combine
+  term: 將醬汁淋上煎好的鯪魚，趁熱上桌
+  inputs: [s_fried, s_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  completion:
+  - {observe: 成品, target: 醬汁均勻覆蓋魚身、盤底留一層醬汁, method: 目測}
+  note: 補寫依據：淋醬與盛盤約 2 分鐘，魚塊可分切成幾塊再淋汁，較好分食。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，煎好後 10 分鐘內食用, method: null, evidence: null, note: 補寫依據：魚皮離鍋後久放會回軟，煎好盡快淋汁上桌。}
+  sensory_target: {color: 魚身金黃帶醬色、醬汁透亮, taste: 魚肉鮮甜、餡料鹹香帶陳皮清香, texture: 魚皮微脆、魚肉與餡料軟嫩濕潤}
+notes: {total_min: '30', time_basis: 補寫依據：來源標示 30 分鐘以下；切碎拌餡約 10 分鐘、沾粉釀餡約 5 分鐘、煎魚 7–10 分鐘、煮醬汁 3–5 分鐘、淋醬上桌約 2 分鐘，合計約 30 分鐘，超過 20 分鐘，列為週末菜。}

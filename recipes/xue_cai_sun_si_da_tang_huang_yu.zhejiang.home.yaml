@@ -1,0 +1,176 @@
+schema_version: '1.0'
+recipe:
+  id: xue_cai_sun_si_da_tang_huang_yu.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xue_cai_sun_si_da_tang_huang_yu
+  name: {zh_hant: 雪菜筍絲大湯黃魚, zh_hans: 雪菜笋丝大汤黄鱼, en: Braised Yellow Croaker with Pickled Mustard Greens and Bamboo Shoots}
+  variant: 浙式家常版
+  summary: 黃魚煎香後與雪菜、筍絲用高湯同燜，湯鮮魚嫩，是浙式家常的大湯做法。
+  cuisine:
+  - {id: cuisine/zhe, basis: 以雪菜、筍絲配黃魚同燜，並用醬油、砂糖、米酒調味的浙式家常做法, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 雪菜筍絲配黃魚是浙江沿海家常的組合，湯寬味鮮, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源寫 4人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈雪菜黃魚 - 重陽節拜拜菜變身〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16281779"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：黃魚與雪菜的份量、下鍋順序與燜煮時間皆依此頁。
+  - id: S2
+    title: Cookpad 台灣〈雪菜燒黃魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15431072"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：筍絲與高湯的份量依此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_huangyu
+  concept: ing/yellow_croaker
+  label: 黃魚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 黃魚 1 條, evidence: S1, status: sourced}
+- id: i_xuecai
+  concept: ing/pickled_mustard_greens
+  label: 雪菜
+  role: 輔料
+  qty: {value: 1, unit: cup, raw_text: 雪菜 約1米杯, evidence: S1, status: sourced, note: 補寫依據：來源寫約一米杯，取一杯計。}
+- id: i_sun
+  concept: ing/bamboo_shoot
+  label: 熟筍絲
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 真空包熟筍 100 克, evidence: S2, status: sourced}
+- id: i_jiang
+  concept: ing/ginger
+  label: 薑絲
+  role: 香料
+  qty: {value: 10, unit: g, qualitative: 少許, raw_text: 薑絲 少許, evidence: S2, status: inferred, note: 補寫依據：來源寫少許，一條魚配約 10 公克薑絲。}
+- id: i_chili
+  concept: ing/chili_pepper
+  label: 辣椒絲
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, qualitative: 少許, raw_text: 薑、辣椒切絲, evidence: S1, status: inferred, note: 補寫依據：來源只寫辣椒切絲未給量，取半根約 5 公克。}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油 1 小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 砂糖 1 小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 米酒 2 小匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: 高湯 2 碗, evidence: S2, status: sourced, note: 補寫依據：來源寫兩碗，以一碗約一杯換算。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 鍋中放油爆香薑絲、辣椒, evidence: S1, status: inferred, note: 補寫依據：來源只寫放油，煎魚與爆香各約一大匙。}
+states:
+- {id: s_greens_prepped, label: 洗切好的雪菜與筍絲, role: intermediate}
+- {id: s_ginger_prepped, label: 切好的薑絲, role: intermediate}
+- {id: s_chili_prepped, label: 切好的辣椒絲, role: intermediate}
+- {id: s_fish_fried, label: 煎香的黃魚, role: intermediate}
+- {id: s_aromatics, label: 爆香的薑絲與油, role: intermediate}
+- {id: s_greens_cooked, label: 炒過的雪菜與筍絲, role: intermediate}
+- {id: s_braised, label: 燜煮五分鐘的黃魚與雪菜筍絲, role: intermediate}
+- {id: s_soup, label: 燜好的雪菜筍絲黃魚, role: intermediate}
+- {id: s_final, label: 雪菜筍絲大湯黃魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雪菜洗淨擰乾切小段，熟筍切絲，薑與辣椒切細絲
+  inputs: [i_xuecai, i_sun, i_jiang, i_chili]
+  outputs: [s_greens_prepped, s_ginger_prepped, s_chili_prepped]
+  tool: tool/knife
+  completion:
+  - {observe: 雪菜與筍絲, target: 雪菜洗去多餘鹽分並擰乾，筍絲與薑絲粗細一致, method: 目測}
+  note: 補寫依據：來源只寫雪菜洗淨、筍切絲、薑與辣椒切絲，擰乾與粗細一致的判斷依一般家庭做法。
+- id: a2
+  technique: tech/pan_fry
+  term: 黃魚擦乾後下鍋煎至兩面金黃，先起鍋備用
+  inputs: [i_huangyu, i_oil]
+  outputs: [s_fish_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 420, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 魚皮, target: 兩面金黃酥香、魚皮定型不破，輕推鍋身可滑動, method: 目測}
+  note: 補寫依據：來源只寫煎熟，未寫火力與時間；煎魚以中大火，單面約 3 分鐘、兩面共 6–7 分鐘。
+- id: a3
+  technique: tech/aromatics
+  term: 炒鍋放油，爆香薑絲
+  inputs: [s_ginger_prepped, i_oil]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 薑絲, target: 邊緣微捲、香氣出來但未變色, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，爆香以小火至中火 30–120 秒，取 1–1.5 分鐘。
+- id: a4
+  technique: tech/stir_fry
+  term: 放入雪菜、筍絲與醬油翻炒
+  inputs: [s_greens_prepped, i_soy, s_aromatics]
+  outputs: [s_greens_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雪菜與筍絲, target: 雪菜油亮、筍絲邊緣略透，醬油香氣出來, method: 目測}
+  note: 補寫依據：來源只寫翻炒一下，未寫火力與時間；以中大火炒 1.5–2 分鐘。
+- id: a5
+  technique: tech/braise_red
+  term: 放入煎好的黃魚，倒入高湯兩碗，加砂糖與米酒，蓋鍋燜煮 5 分鐘後翻面
+  inputs: [s_fish_fried, s_greens_cooked, i_stock, i_sugar, i_wine]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 蓋上鍋蓋燜煮5分鐘後翻面, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁與魚身, target: 湯汁微滾、魚身定型，翻面時魚皮完整不散, method: 目測}
+  note: 補寫依據：時間依來源；來源未寫火力，以中火讓湯汁保持微滾；液體量依佐證頁的高湯兩碗。
+- id: a6
+  technique: tech/braise_red
+  term: 翻面後蓋鍋續燜 3 分鐘即完成
+  inputs: [s_braised]
+  outputs: [s_soup]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 再悶煮3分鐘即可, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 魚肉與湯汁, target: 筷子戳魚身最厚處可輕鬆穿過，湯汁略收、雪菜吸飽湯味, method: 目測}
+  note: 補寫依據：時間依來源；來源未寫火力，維持中火。
+- id: a7
+  technique: tech/combine
+  term: 起鍋盛盤上桌，辣椒絲單獨放小碟，要吃辣的人自己加
+  inputs: [s_soup, s_chili_prepped]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 辣椒絲, target: 切得細、顏色鮮紅，另放小碟不混入鍋中, method: 目測}
+  note: 補寫依據：家中有一份要不辣，辣椒改為最後另附的配料，不與魚同鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，湯汁還冒著熱氣時吃，放置過久魚肉會轉乾, method: null, evidence: null, note: 補寫依據：魚肉與雪菜久放會出水轉乾，依一般家庭上菜習慣。}
+  sensory_target: {color: 湯色乳白帶淺醬色，雪菜翠綠、筍絲金黃, taste: 鹹鮮帶雪菜的酸香與回甘，湯汁不死鹹, texture: 魚肉細嫩、筍絲脆口，湯汁略稠滑}
+notes: {total_min: '25', time_basis: 補寫依據：備料約 8 分鐘＋煎魚 6–7 分鐘＋爆香 1–1.5 分鐘＋拌炒 1.5–2 分鐘＋燜煮 5 分鐘＋續燜 3 分鐘，合計約 24–26 分鐘，超過 20 分鐘，列為週末菜。}
