@@ -564,3 +564,6 @@ concepts:
   - {id: ing/tender_ginger, zh: 子薑, note: "永州血鴨 2026-12-02"}
   - {id: ing/japanese_mayonnaise, zh: 日式美奶滋, note: "德式馬鈴薯沙拉 2026-12-02"}
   - {id: ing/scallion_or_parsley, zh: 蔥花或巴西里碎, note: "德式馬鈴薯沙拉 2026-12-02"}
+  - {id: ing/wonton_wrapper, zh: 餛飩皮, note: "紅油抄手 2026-12-02"}
+  - {id: ing/vegetable_heart, zh: 菜心, note: "博山豆腐箱 2026-12-02"}
+  - {id: ing/aromatic_vinegar, zh: 香醋, note: "博山豆腐箱 2026-12-02"}

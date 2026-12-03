@@ -1,0 +1,210 @@
+schema_version: '1.0'
+recipe:
+  id: bo_shan_dou_fu_xiang.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_shan_dou_fu_xiang
+  name: {zh_hant: 博山豆腐箱, zh_hans: 博山豆腐箱, en: Boshan Tofu Boxes}
+  variant: 魯式家常版
+  summary: 板豆腐炸成金黃小箱，填入炒香的絞肉餡，用電鍋蒸透後淋上薄芡，外皮香、內餡多汁。
+  cuisine:
+  - {id: cuisine/lu, basis: 博山在山東淄博，這道菜是魯菜裡以炸豆腐挖箱填餡著稱的功夫菜。, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 菜名取自山東淄博博山一帶，是當地宴客與家常都常見的代表菜。, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：主料豆腐500公克與豬絞肉200公克合計約700公克，以每人份約120公克估算，約6人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈博山豆腐箱〉
+    url: "https://zh.dachu.co/recipe/86853"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與作法順序皆以此頁為準。
+  - id: S2
+    title: 大廚網〈博山豆腐箱〉（簡體版）
+    url: "https://zh.dachu.co/zh-hans/recipe/86853"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 同一份食譜的簡體版頁面，用來核對材料與步驟用字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tofu
+  concept: ing/firm_tofu
+  label: 板豆腐
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 北豆腐500g, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 豬肉餡200g, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦米
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 海米50g, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/wood_ear
+  label: 泡發木耳
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 水發木耳30g, evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/winter_bamboo_shoot
+  label: 冬筍
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 冬筍30g, evidence: S1, status: sourced}
+- id: i_greens
+  concept: ing/vegetable_heart
+  label: 菜心
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 菜心30g, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 蔥1茶匙（5g）, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 大薑末1茶匙（5g）, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1茶匙（5g）, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 白砂糖2茶匙（10g）, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/aromatic_vinegar
+  label: 香醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 香醋1湯匙（15ml）, evidence: S1, status: sourced}
+- id: i_dark_soy
+  concept: ing/soy_sauce_dark
+  label: 蔭油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 老抽2湯匙（30ml）, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 90, unit: ml, raw_text: 高湯（或水）90ml, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 水澱粉2湯匙（30ml）, evidence: S1, status: sourced, note: 補寫依據：以太白粉與冷水等量調勻備用，取2大匙下鍋勾芡。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1500, unit: ml, raw_text: 油1500ml（實耗30ml）, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 小磨香油1湯匙（15ml）, evidence: S1, status: sourced}
+states:
+- {id: s_prep, label: 備好的配料, role: intermediate}
+- {id: s_tofu_raw, label: 豆腐塊, role: intermediate}
+- {id: s_tofu_fried, label: 炸好的豆腐, role: intermediate}
+- {id: s_tofu_box, label: 豆腐箱, role: intermediate}
+- {id: s_filling, label: 餡料, role: intermediate}
+- {id: s_steamed, label: 蒸好的豆腐箱, role: intermediate}
+- {id: s_sauce, label: 芡汁, role: intermediate}
+- {id: s_final, label: 博山豆腐箱, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蝦米泡軟剁碎，木耳分切碎與撕片，冬筍切片，蔥薑切末
+  inputs: [i_shrimp, i_mushroom, i_bamboo, i_greens, i_scallion, i_ginger]
+  outputs: [s_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 海米用溫水浸泡20分鐘以上, is_guide: true, status: sourced}
+  completion:
+  - {observe: 蝦米, target: 泡到軟透、瀝乾後可輕鬆剁碎, method: 目測}
+  note: 補寫依據：泡蝦米的時間用來同時處理其他配料；木耳一半切末當餡，另一半撕片留著煮芡汁。
+- id: a2
+  technique: tech/cut
+  term: 豆腐切成4公分見方、3公分厚的塊狀並吸乾表面水分
+  inputs: [i_tofu]
+  outputs: [s_tofu_raw]
+  tool: tool/knife
+  completion:
+  - {observe: 豆腐表面, target: 沒有水光、摸起來乾爽, method: 目測}
+- id: a3
+  technique: tech/pan_fry
+  term: 豆腐塊下鍋炸至六面金黃
+  inputs: [s_tofu_raw, i_oil]
+  outputs: [s_tofu_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 大火加熱炸鍋中的油，至6成熱時（即手放在油上方剛能感覺到熱氣），改中火，放入豆腐塊慢炸。, evidence: S1}
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐表面, target: 六面金黃、外皮摸起來微硬, method: 目測}
+  note: 補寫依據：來源只寫炸至六面均呈金黃色、未寫時間；一鍋分兩批慢炸，約需8–12分鐘。
+- id: a4
+  technique: tech/cut
+  term: 沿豆腐頂部切開一面，挖出豆腐瓤成箱狀
+  inputs: [s_tofu_fried]
+  outputs: [s_tofu_box]
+  tool: tool/knife
+  completion:
+  - {observe: 豆腐, target: 側面完整、頂部留一片可當蓋子, method: 目測}
+  note: 補寫依據：切開的一面不切斷，留下來當蓋子，挖出的豆腐瓤可以留著煮湯。
+- id: a5
+  technique: tech/stir_fry
+  term: 香油爆香蔥薑，下餡料炒勻
+  inputs: [i_sesame_oil, s_prep, i_pork, i_dark_soy, i_sugar, i_salt]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火加熱炒鍋中的小磨香油，先爆香蔥末、薑末, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬絞肉, target: 完全變色、沒有血水, method: 目測}
+  note: 補寫依據：來源未寫炒餡時間；爆香約30秒後下餡料，續炒3–5分鐘至豬肉全熟。
+- id: a6
+  technique: tech/combine
+  term: 餡料填入豆腐箱，蓋好後用電鍋蒸
+  inputs: [s_tofu_box, s_filling]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 大火上屜蒸5分鐘（需要控出盤中的水分）, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 大火上屜蒸5分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 豆腐箱, target: 餡料熱透、豆腐柔軟, method: 筷子戳豆腐邊緣可輕鬆穿透}
+  note: 補寫依據：改用電鍋，盤子直接放進鍋裡、外鍋加一杯水，含升溫約15分鐘，開關跳起後再燜5分鐘；蒸好要把盤中水分倒掉。
+- id: a7
+  technique: tech/stir_fry
+  term: 高湯煮配料，調味後勾薄芡
+  inputs: [i_stock, s_prep, i_salt, i_vinegar, i_starch]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火加熱鍋中的高湯，依次放木耳片、冬筍片、菜心和鹽，調入香醋。, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芡汁, target: 湯汁微稠、能薄薄掛在匙上, method: 目測}
+  note: 補寫依據：來源未寫煮汁時間；燒沸約2分鐘後邊倒太白粉水邊攪，勾成薄芡，全程約3–5分鐘。
+- id: a8
+  technique: tech/combine
+  term: 芡汁淋在蒸好的豆腐箱上
+  inputs: [s_steamed, s_sauce]
+  outputs: [s_final]
+  completion:
+  - {observe: 成品, target: 每塊豆腐箱都淋到芡汁與配料, method: 目測}
+  note: 補寫依據：先倒掉蒸盤裡的水再淋汁，芡汁才不會被稀釋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌、淋汁後10分鐘內吃完, method: null, evidence: null, note: 補寫依據：豆腐箱放涼後外皮會回軟，淋汁後盡快上桌。}
+  sensory_target: {color: 外皮金黃、芡汁透亮, taste: 鹹香帶點醋酸與蔭油甘味, texture: 外皮微韌、內餡鬆軟多汁}
+notes: {total_min: '65', time_basis: 補寫依據：泡蝦米20分鐘可同時切配料、切豆腐與吸乾10分鐘、炸豆腐8–12分鐘、挖箱5分鐘、炒餡3–5分鐘、電鍋蒸約15分鐘、煮芡汁3–5分鐘，合計約65分鐘，屬週末菜。}
