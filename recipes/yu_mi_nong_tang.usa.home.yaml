@@ -1,0 +1,141 @@
+schema_version: '1.0'
+recipe:
+  id: yu_mi_nong_tang.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yu_mi_nong_tang
+  name:
+    zh_hant: 玉米濃湯
+    zh_hans: 玉米浓汤
+    en: "Creamy Corn Soup, American Home Style"
+  variant: 美式家常版
+  summary: 以玉米醬與大骨湯為底，加入洋蔥、馬鈴薯小丁煮軟，勾薄芡後拌入奶水與蛋花，喝來濃稠滑順、玉米甜香明顯。
+  cuisine:
+  - {id: cuisine/american, basis: 以罐裝玉米醬搭配奶水煮成的家庭濃湯，常見於美國家常餐桌, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 美式家常湯品的作法脈絡，以玉米醬為主要材料, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：玉米醬、大骨湯與奶水合計約 550 毫升，以每人份湯品 250 至 300 毫升估算為 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈玉米濃湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/F05-0447"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：家常玉米濃湯，材料份量與作法順序沿用此頁
+  - id: S2
+    title: 楊桃美食網〈法式玉米濃湯〉
+    url: "https://www.ytower.com.tw/recipe/F05-021"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：以奶油炒麵粉製造濃稠感的作法，供步驟順序參考，份量未採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_corn_cream
+  concept: ing/cream_style_corn
+  label: 玉米醬
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 玉米醬1罐, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 洋蔥20公克, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 馬鈴薯30公克, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋1顆, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/pork_bone_stock
+  label: 大骨湯
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 大骨湯200㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 細砂糖1茶匙, evidence: S1, status: sourced}
+- id: i_evaporated_milk
+  concept: ing/evaporated_milk
+  label: 奶水
+  role: 液體
+  qty: {value: 50, unit: ml, raw_text: 奶水50㏄, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 太白粉水1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_prep, label: 洋蔥丁、馬鈴薯丁與蛋液, role: intermediate}
+- {id: s_base, label: 玉米醬高湯底, role: intermediate}
+- {id: s_thickened, label: 勾芡奶香湯底, role: intermediate}
+- {id: s_final, label: 玉米濃湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥與馬鈴薯切小丁，雞蛋打散備用
+  inputs: [i_onion, i_potato, i_egg]
+  outputs: [s_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 洋蔥丁與馬鈴薯丁, target: 切成約 1 公分見方、大小相近的小丁, method: 目測}
+  - {observe: 蛋液, target: 蛋黃與蛋白攪拌均勻、看不出分離, method: 目測}
+  note: 補寫依據：切丁尺寸與備料時間依一般家庭做法，備料約 7 分鐘
+- id: a2
+  technique: tech/combine
+  term: 玉米醬與大骨湯倒入湯鍋，加入洋蔥丁、馬鈴薯丁、鹽與細砂糖拌勻，以中火煮滾後續煮 3 分鐘
+  inputs: [s_prep, i_corn_cream, i_stock, i_salt, i_sugar]
+  outputs: [s_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 時間設定3分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯面, target: 滾起並冒出蒸氣, method: 目測}
+  - {observe: 洋蔥丁, target: 由白轉透明、邊緣略軟, method: 目測}
+  note: 補寫依據：來源以微波蒸氣加熱 3 分鐘，家中無微波爐，改用湯鍋在瓦斯爐以中火煮，時間沿用來源的 3 分鐘設定
+- id: a3
+  technique: tech/combine
+  term: 轉小火，淋入調開的太白粉水勾薄芡，加入奶水拌勻，再淋入打散的蛋液略攪拌
+  inputs: [s_base, i_starch_slurry, i_evaporated_milk, i_egg]
+  outputs: [s_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+    thickening: {type: 薄芡, starch_ref: i_starch_slurry}
+  completion:
+  - {observe: 湯汁, target: 略稠、能薄薄附著湯匙, method: 目測}
+  - {observe: 蛋花, target: 成細絲狀浮起、散開不結塊, method: 目測}
+  note: 補寫依據：勾芡與下蛋液需小火避免結塊，時間依一般家庭做法抓 30 至 60 秒；太白粉水以太白粉與等量冷水調勻；來源未寫火力與時間
+- id: a4
+  technique: tech/combine
+  term: 再以中火煮 3 分鐘，煮至蛋花凝固、湯面微滾即可
+  inputs: [s_thickened]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 時間設定3分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蛋花, target: 完全凝固、呈細絲浮在湯面, method: 目測}
+  - {observe: 馬鈴薯丁, target: 筷子戳得穿、中心軟透, method: 筷子穿刺}
+  - {observe: 湯汁, target: 略稠能附著湯匙、鍋邊滾起小泡, method: 目測}
+  note: 補寫依據：來源以微波再加熱 3 分鐘，改用湯鍋以中火煮 3 分鐘；蛋液下鍋後需煮至凝固
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯面冒煙、入口燙口時上桌，離火後 10 分鐘內喝完, method: null, evidence: null, note: 補寫依據：濃湯含奶水與蛋花，放涼後表面易結膜、風味下降，建議趁熱飲用}
+  sensory_target: {color: 淡黃乳白、蛋花呈淺黃細絲, taste: 玉米甜香為主、鹹淡適中帶奶香, texture: 濃稠滑順、蛋花細嫩、馬鈴薯丁軟透}
+notes: {total_min: '14', time_basis: 補寫依據：備料約 7 分鐘＋煮 3 分鐘＋勾芡 1 分鐘＋續煮 3 分鐘，合計約 14 分鐘，屬平日可做的湯品}

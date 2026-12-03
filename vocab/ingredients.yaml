@@ -442,3 +442,6 @@ concepts:
   - {id: ing/coriander, zh: 香菜末, note: "涼拌茄子 2026-12-02"}
   - {id: ing/pork_bone_stock, zh: 大骨湯, note: "玉米濃湯 2026-12-02"}
   - {id: ing/evaporated_milk, zh: 奶水, note: "玉米濃湯 2026-12-02"}
+  - {id: ing/vegetarian_braising_sauce, zh: 素肉臊滷汁, note: "紅燒冬瓜 2026-12-02"}
+  - {id: ing/broccoli, zh: 冷凍青花菜, note: "蒜炒青花菜 2026-12-02"}
+  - {id: ing/tomato_salsa, zh: 蕃茄莎莎醬, note: "蝦仁豆腐 2026-12-02"}
