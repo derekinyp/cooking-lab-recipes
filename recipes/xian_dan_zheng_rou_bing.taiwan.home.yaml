@@ -1,0 +1,125 @@
+schema_version: '1.0'
+recipe:
+  id: xian_dan_zheng_rou_bing.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xian_dan_zheng_rou_bing
+  name:
+    zh_hant: 鹹蛋蒸肉餅
+    zh_hans: 咸蛋蒸肉饼
+    en: "Steamed Pork Patty with Salted Duck Egg, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 豬絞肉拌入切碎的鹹蛋、蒜末與蔥末，填碗後放上完整鹹蛋黃，用電鍋蒸成軟嫩帶汁、鹹香下飯的肉餅。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的電鍋蒸肉餅，材料好取得、一個碗拌好就能蒸, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以電鍋蒸製、配白飯上桌的台灣家常主菜, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬絞肉300公克，肉類主菜每人抓100至120公克，約3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈鹹蛋蒸肉餅(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-0932"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：出處《絞肉料理讓你作菜不煩惱》，份量與作法全部依此頁。
+  - id: S2
+    title: 楊桃美食網〈鹹蛋蒸肉餅(3)〉
+    url: "https://www.ytower.com.tw/recipe/A02-1970"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同站另一版本，材料比例與壓扁鋪蛋黃的作法可交叉參考，未採用其份量與時間。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 豬絞肉300公克, evidence: S1, status: sourced}
+- id: i_salted_egg
+  concept: ing/salted_egg
+  label: 鹹蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 鹹蛋2顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蒜末10公克, evidence: S1, status: sourced}
+- id: i_scallion_chopped
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蔥末10公克, evidence: S1, status: sourced}
+- id: i_scallion_garnish
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 蔥花適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取一大匙約夠撒滿肉餅表面。}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 蠔油1大匙, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 糖1/4小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+states:
+- {id: s_salted_egg_chopped, label: 切碎的鹹蛋, role: intermediate}
+- {id: s_yolk_whole, label: 完整鹹蛋黃, role: intermediate}
+- {id: s_pork_mixture, label: 拌好的肉餡, role: intermediate}
+- {id: s_final, label: 鹹蛋蒸肉餅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 鹹蛋剝殼，留一顆蛋黃不切，其餘蛋白與蛋黃切碎，分開放。
+  inputs: [i_salted_egg]
+  outputs: [s_salted_egg_chopped, s_yolk_whole]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鹹蛋, target: 一顆蛋黃完整不破、其餘切成小丁, method: 目測}
+  note: 補寫依據：來源未寫處理時間，依一般家庭備料抓約2分鐘；切碎的鹹蛋和完整蛋黃分開放，後面才好分別使用。
+- id: a2
+  technique: tech/combine
+  term: 豬絞肉、切碎的鹹蛋、蒜末、蔥末與蠔油、米酒、糖、雞粉同方向拌到帶黏性。
+  inputs: [i_pork, s_salted_egg_chopped, i_garlic, i_scallion_chopped, i_oyster_sauce, i_rice_wine, i_sugar, i_chicken_powder]
+  outputs: [s_pork_mixture]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡, target: 調味料拌勻、整團帶黏性不散, method: 目測與手感}
+  note: 補寫依據：來源未寫拌餡時間，依一般家庭做法抓約3分鐘，拌到起黏性蒸後才不易散開。
+- id: a3
+  technique: tech/steam
+  term: 肉餡填入碗中壓平，放上完整鹹蛋黃，移入電鍋、外鍋加一杯水，蒸約15分鐘，取出撒上蔥花。
+  inputs: [s_pork_mixture, s_yolk_whole, i_scallion_garnish]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 蒸約15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉餅中心, target: 筷子戳得穿、流出的汁液清澈不帶粉紅, method: 目測與筷子測試}
+  - {observe: 鹹蛋黃, target: 表面油亮、邊緣略凝固, method: 目測}
+  note: 補寫依據：來源以蒸籠蒸15分鐘，家中改用電鍋、外鍋加一杯水，時間與火力以蒸氣充足、開關跳起為準，記為大火；鹹蛋黃鋪面不切，蒸後才有一顆完整蛋黃。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，室溫放置不超過2小時, method: null, evidence: null, note: 補寫依據：依一般家常上菜習慣與食安原則，熱食趁熱吃，絞肉中心要熟透。}
+  sensory_target: {color: 肉餅淺褐帶汁、鹹蛋黃橘紅油亮, taste: 鹹香鮮甜、鹹蛋味濃而不死鹹, texture: 肉餅軟嫩帶汁、筷子一夾就斷}
+notes: {total_min: '20', time_basis: 補寫依據：切鹹蛋2分鐘、拌餡3分鐘，加上蒸15分鐘，合計20分鐘，平日可做。}

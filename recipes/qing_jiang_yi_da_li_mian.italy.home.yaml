@@ -1,0 +1,153 @@
+schema_version: '1.0'
+recipe:
+  id: qing_jiang_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qing_jiang_yi_da_li_mian
+  name:
+    zh_hant: 青醬義大利麵
+    zh_hans: 青酱意大利面
+    en: "Pesto Pasta, Italian Home Style"
+  variant: 義式家常版
+  summary: 把九層塔、蒜頭、鯷魚剁成泥，加橄欖油拌成青醬，拌上剛煮好的義大利麵，再撒番茄丁、松子與起司粉。
+  cuisine:
+  - {id: cuisine/italian, basis: 以生打青醬拌義大利麵，屬義式家常麵食, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 青醬是義大利家常醬料，本頁歸於西式料理的麵食, claim: origin_claim, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料義大利麵 100 公克，以每人份約 50 公克乾麵的小份計，約 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈青醬義大利麵〉
+    url: "https://www.ytower.com.tw/recipe/F07-0472"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與三道作法皆依此頁
+  - id: S2
+    title: 楊桃美食網〈青醬義大利麵(1)〉
+    url: "https://www.ytower.com.tw/recipe/G02-1350"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：只用於炒松子的小火火力，份量與步驟不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_basil
+  concept: ing/thai_basil
+  label: 九層塔
+  role: 香料
+  qty: {value: 100, unit: g, raw_text: 九層塔100g, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 去皮的大蒜1顆, evidence: S1, status: sourced}
+- id: i_anchovy
+  concept: ing/anchovy
+  label: 醃漬鯷魚
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: 醃漬鯷魚2尾, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 100, unit: ml, raw_text: 橄欖油100～120cc, evidence: S1, status: sourced, note: 補寫依據：來源寫 100～120cc，本表以 100cc 為基準，可依喜好加到 120cc}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: sourced, note: 補寫依據：材料表寫「鹽少許」，作法2 寫「加入1匙鹽」，本表以 1 小匙計，煮麵水與青醬共用}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 胡椒少許, evidence: S1, status: sourced, note: 補寫依據：材料表只寫「胡椒少許」，未寫分量，以 1 公克計}
+- id: i_pasta
+  concept: ing/dried_pasta
+  label: 義大利麵
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 義大利麵100g, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄丁
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 蕃茄丁適量, evidence: S1, status: sourced, note: 補寫依據：來源寫「蕃茄丁適量」，以 1 顆牛番茄切丁計}
+- id: i_pine_nuts
+  concept: ing/pine_nut
+  label: 松子
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 松子50g, evidence: S1, status: sourced, note: 補寫依據：材料表列 50g，作法1 取 30g 打醬、作法3 取 20g 撒面，本表沿用此分配}
+- id: i_cheese
+  concept: ing/parmesan_cheese
+  label: 帕馬善起司粉
+  role: 調料
+  qty: {value: 50, unit: g, raw_text: 帕馬善起司粉50g, evidence: S1, status: sourced, note: 補寫依據：材料表列 50g，作法1 取 40g 拌入青醬，其餘留作最後撒面}
+states:
+- {id: s_pine_nuts, label: 炒香的松子, role: intermediate}
+- {id: s_pesto, label: 青醬, role: intermediate}
+- {id: s_pasta, label: 煮好的義大利麵, role: intermediate}
+- {id: s_dressed, label: 拌好青醬的麵, role: intermediate}
+- {id: s_final, label: 青醬義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 平底鍋小火乾炒松子
+  inputs: [i_pine_nuts]
+  outputs: [s_pine_nuts]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 以小火炒至外觀呈金黃色, evidence: S2}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 松子外觀, target: 整顆轉金黃、聞到堅果香氣, method: 目測}
+  note: 補寫依據：來源只寫最後撒上「烤過的松子」，未寫烤法與時間；家中沒有烤箱，改用平底鍋小火乾炒 2～3 分鐘。來源原句「松子放入鍋中，以小火炒至外觀呈金黃色，撈起備用。」
+- id: a2
+  technique: tech/combine
+  term: 用刀把九層塔、蒜頭、鯷魚與松子剁成細泥，倒進碗裡拌入橄欖油、鹽、胡椒與起司粉成青醬
+  inputs: [i_basil, i_garlic, i_anchovy, i_olive_oil, i_salt, i_pepper, s_pine_nuts, i_cheese]
+  outputs: [s_pesto]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青醬狀態, target: 細密濃稠、看不見明顯葉片顆粒, method: 目測}
+  note: 補寫依據：來源只寫打至細密的濃稠狀，未寫時間，改用刀剁成細泥（無果汁機），依剁細泥常識補 5～6 分鐘；松子取 30g、起司粉取 40g 下醬。來源原句「取一果汁機放入30g的松子及材料A打至細密的濃稠狀，倒入碗盆中，再加入40g的帕馬善起司粉拌勻，作成青醬備用。」
+- id: a3
+  technique: tech/blanch
+  term: 深鍋煮水，下鹽與義大利麵煮熟
+  inputs: [i_pasta, i_salt]
+  outputs: [s_pasta]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 540, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條, target: 麵心熟透、咬下沒有太白粉味, method: 試吃}
+  note: 補寫依據：來源只寫煮水至滾沸、放入麵煮熟，未寫火力與時間；先大火把水煮滾，下麵後轉中大火煮 8～9 分鐘至麵心熟透。來源原句「取一深鍋煮水至滾沸，加入1匙鹽，再放入義大利麵煮熟後撈起盛盤」
+- id: a4
+  technique: tech/combine
+  term: 趁麵還熱時把青醬拌進麵裡
+  inputs: [s_pasta, s_pesto]
+  outputs: [s_dressed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條顏色, target: 每根麵都裹上青醬、顏色均勻, method: 目測}
+  note: 補寫依據：來源未寫拌麵的火力與時間，離火趁熱拌 1～2 分鐘即均勻。來源原句「馬上加入作法1的青醬（用量依個人喜好）和麵一起拌勻。」
+- id: a5
+  technique: tech/combine
+  term: 撒上番茄丁、松子與起司粉
+  inputs: [s_dressed, s_pine_nuts, i_tomato, i_cheese]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 配料分布, target: 番茄丁、松子與起司粉平均鋪在麵上, method: 目測}
+  note: 補寫依據：來源未寫撒料時間，依原文順序依序撒上即可，約半分鐘。來源原句「最後麵上灑蕃茄丁、20g烤過的松子、帕馬善起司粉即可。」
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好就趁熱上桌，麵還冒煙時吃最香, method: null, evidence: null, note: 補寫依據：青醬遇冷會黏成一團，拌好後盡快上桌}
+  sensory_target: {color: 麵條裹著深綠色青醬，上頭點綴紅色番茄丁與淡黃松子, taste: 九層塔清香、鯷魚與起司的鹹鮮, texture: 麵條彈牙、松子脆口、番茄丁多汁}
+notes: {total_min: '20', time_basis: 補寫依據：先煮一鍋水約 6 分鐘，同時花約 2 分鐘洗九層塔、剝蒜、切番茄；炒松子 2～3 分鐘、剁青醬 5～6 分鐘、煮麵 8～9 分鐘、拌麵 1～2 分鐘、撒料半分鐘，剁青醬與炒松子在煮水、煮麵時同步進行，全程約 20 分鐘，平日可做}
