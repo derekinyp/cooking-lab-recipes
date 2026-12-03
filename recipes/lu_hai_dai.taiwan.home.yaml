@@ -1,0 +1,172 @@
+schema_version: '1.0'
+recipe:
+  id: lu_hai_dai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_hai_dai
+  name:
+    zh_hant: 滷海帶
+    zh_hans: 卤海带
+    en: "Braised Kelp, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 海帶片在香料滷汁裡短煮後關火浸泡，起鍋瀝乾就是鹹香回甘的台式家常滷海帶。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、砂糖、米酒與八角、花椒等香料煮成滷汁後短煮浸泡入味，是台灣家庭常見的滷味做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 材料與調味組合為台灣家常滷味慣用的配置, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料海帶片 600 公克，依蔬菜每人份 100–150 公克估算為 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈滷海帶〉
+    url: "https://www.ytower.com.tw/recipe/F06-0557"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟均依此頁，材料表與作法逐字引用。
+  - id: S2
+    title: Cookpad 台灣〈滷海帶〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14027269"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同為台式滷海帶做法，僅比對流程與調味方向，份量未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_kelp
+  concept: ing/kelp
+  label: 海帶片
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 海帶片 600公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥段 2根, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 50, unit: g, raw_text: 薑 50公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜仁
+  role: 香料
+  qty: {value: 50, unit: g, raw_text: 蒜仁 50公克, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 放入約3大匙油, evidence: S1, status: sourced}
+- id: i_cao_guo
+  concept: ing/caoguo
+  label: 草果
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 草果 2顆, evidence: S1, status: sourced}
+- id: i_sand_ginger
+  concept: ing/sannai
+  label: 沙薑
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 沙薑 5公克, evidence: S1, status: sourced}
+- id: i_fennel_seed
+  concept: ing/fennel_seed
+  label: 小茴
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 小茴 2公克, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: g, raw_text: 花椒 2公克, evidence: S1, status: sourced}
+- id: i_licorice_root
+  concept: ing/licorice
+  label: 甘草
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 甘草 15公克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 八角 5公克, evidence: S1, status: sourced}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 丁香 2公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 水 1500cc, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 500, unit: ml, raw_text: 醬油 500cc, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 100, unit: g, raw_text: 細砂糖 100公克, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 50, unit: ml, raw_text: 米酒 50cc, evidence: S1, status: sourced}
+states:
+- {id: s_aromatics, label: 爆香過的蔥薑蒜, role: intermediate}
+- {id: s_spice_packet, label: 滷包, role: intermediate}
+- {id: s_lu_zhi, label: 滷汁, role: intermediate}
+- {id: s_final, label: 滷海帶, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 小火爆香蔥段、薑與蒜仁
+  inputs: [i_oil, i_scallion, i_ginger, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火爆香, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔥段、薑、蒜仁, target: 香味散出、邊緣微金黃但不焦黑, method: 目測與嗅聞}
+  note: 補寫依據：原文只寫小火爆香未給時間，依常識表爆香小火 30–120 秒補寫；薑與蒜先拍鬆再下鍋。
+- id: a2
+  technique: tech/combine
+  term: 香料拍裂後裝成滷包
+  inputs: [i_cao_guo, i_sand_ginger, i_fennel_seed, i_sichuan_pepper, i_licorice_root, i_star_anise, i_clove]
+  outputs: [s_spice_packet]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 滷包, target: 草果已拍裂、其餘香料全數裝入袋中並綁緊, method: 目測}
+  note: 補寫依據：原文材料表列出七種香料、作法寫「滷包」，補寫成拍裂草果後與其餘香料一起裝袋綁緊。
+- id: a3
+  technique: tech/lu
+  term: 滷包與調味料煮成滷汁
+  inputs: [s_aromatics, s_spice_packet, i_water, i_soy_sauce, i_sugar, i_rice_wine]
+  outputs: [s_lu_zhi]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 開大火煮滾後轉小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 煮約20分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 滷汁, target: 香料味明顯散出、湯色轉深, method: 嗅聞與目測}
+  note: 補寫依據：原文寫大火煮滾後轉小火煮 20 分鐘，火力欄以滾後小火計。
+- id: a4
+  technique: tech/lu
+  term: 海帶片下鍋煮滾後關火浸泡
+  inputs: [s_lu_zhi, i_kelp]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 煮滾約3分鐘關火浸泡, evidence: S1}
+    duration: {min_s: 180, max_s: 780, raw: 煮滾約3分鐘關火浸泡，10分鐘後撈出, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 海帶片, target: 顏色轉深褐、筷子戳得穿、試吃柔軟帶脆, method: 目測與試吃}
+  note: 補寫依據：海帶片洗淨瀝乾後才下鍋；煮滾 3 分鐘後關火浸泡 10 分鐘，合計 13 分鐘，關火後不再開火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 放涼至微溫後盛盤上桌，當餐吃完，未吃完放涼冷藏並儘快食用, method: null, evidence: null, note: 補寫依據：滷味放涼後風味較定，室溫不耐久放，故以當餐吃完為原則。}
+  sensory_target: {color: 深褐醬色, taste: 鹹香回甘、尾韻帶香料香, texture: 柔軟帶脆、咬下不費力}
+notes: {total_min: '45', time_basis: 補寫依據：備料約 10 分鐘（洗淨海帶、拍鬆蔥薑蒜、香料裝袋），爆香 2 分鐘、滷汁煮 20 分鐘、海帶煮 3 分鐘與浸泡 10 分鐘，合計約 45 分鐘，超過 20 分鐘，屬週末菜。}

@@ -1,0 +1,104 @@
+schema_version: '1.0'
+recipe:
+  id: lu_hua_sheng.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_hua_sheng
+  name:
+    zh_hant: 滷花生
+    zh_hans: 卤花生
+    en: "Braised Peanuts, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 花生泡軟後用電鍋滷透，放涼再冰鎮，是鹹甜帶八角香的常備小菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 電鍋滷製、冰鎮後當涼拌小菜的家庭做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭以電鍋滷花生、冷藏後上桌的常見做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料花生 300 公克，屬小菜類，依蔬菜類每人份 100–150 公克推算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈滷花生(3)〉
+    url: "https://www.ytower.com.tw/recipe/F05-0508"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：楊桃美食網，出自《冰鎮料理大集合》，材料與三步驟完整，份量全依此份。
+  - id: S2
+    title: 網站〈白滷花生〉
+    url: "https://www.ytower.com.tw/recipe/F05-0280"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣以八角滷花生、汆燙後再滷並冷藏入味，用於佐證技法與冰鎮吃法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_peanut
+  concept: ing/peanut
+  label: 花生
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 花生300公克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: 八角3粒, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000cc, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油3大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
+states:
+- {id: s_soaked, label: 泡軟的花生, role: intermediate}
+- {id: s_cooked, label: 滷透的花生, role: intermediate}
+- {id: s_final, label: 冰鎮滷花生, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 花生洗淨後泡水 6 小時，再洗淨瀝乾
+  inputs: [i_peanut]
+  outputs: [s_soaked]
+  tool: tool/bowl
+  completion:
+  - {observe: 花生, target: 表皮皺起、捏起來略軟, method: 目測與觸摸}
+  note: 補寫依據：泡水 6 小時為來源明寫；洗淨與瀝乾約 5 分鐘，依一般家庭做法補寫。
+- id: a2
+  technique: tech/lu
+  term: 花生放入電鍋內鍋，加醬油、糖、鹽、八角與水，外鍋加 2 杯水煮至開關跳起
+  inputs: [s_soaked, i_soy_sauce, i_sugar, i_salt, i_star_anise, i_water]
+  outputs: [s_cooked]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 1500, max_s: 2100, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 花生, target: 捏得破、咬下鬆軟沒有硬芯, method: 試吃}
+  note: 補寫依據：來源只寫外鍋加 2 杯水煮至開關跳起，未寫火力與分鐘；電鍋加熱強度以中火計，外鍋 2 杯水約 25–35 分鐘跳起。
+- id: a3
+  technique: tech/combine
+  term: 放涼後盛盤，封上保鮮膜冷藏至冰涼
+  inputs: [s_cooked]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 花生, target: 摸起來冰涼、湯汁冰透, method: 觸摸}
+  note: 補寫依據：來源寫冷藏至冰涼但未給時間，依一般家用冰箱約 2 小時；離火放涼約 30 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冰涼時上桌，離開冰箱後 2 小時內吃完, method: null, evidence: null, note: 補寫依據：涼拌小菜以冰涼口感最好，室溫久放易走味。}
+  sensory_target: {color: 花生呈醬色、表面油亮, taste: 鹹甜平衡、尾韻帶八角香, texture: 鬆軟不硬、咬下有彈性又冰涼爽口}
+notes: {total_min: '545', time_basis: 補寫依據：洗淨與泡水 365 分鐘＋電鍋 25–35 分鐘（取 30 分鐘）＋放涼 30 分鐘＋冷藏 120 分鐘，合計約 545 分鐘；遠超過 20 分鐘，屬週末菜。}

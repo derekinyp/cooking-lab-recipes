@@ -507,3 +507,7 @@ concepts:
   - {id: ing/peanut, zh: 花生, note: "滷花生 2026-12-02"}
   - {id: ing/clove, zh: 丁香, note: "滷海帶 2026-12-02"}
   - {id: ing/seaweed_powder, zh: 海苔粉, note: "蒸蛋糕 2026-12-02"}
+  - {id: ing/red_bean, zh: 紅豆, note: "紅豆湯 2026-12-02"}
+  - {id: ing/mung_bean, zh: 綠豆, note: "綠豆湯 2026-12-02"}
+  - {id: ing/water_hot, zh: 熱水, note: "綠豆湯 2026-12-02"}
+  - {id: ing/water_cold, zh: 冷水, note: "綠豆湯 2026-12-02"}
