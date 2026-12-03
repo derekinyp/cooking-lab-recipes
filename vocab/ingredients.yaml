@@ -606,3 +606,8 @@ concepts:
   - {id: ing/crab_stick, zh: 蟹味棒, alt: [蟹肉棒, 仿蟹肉], note: "八寶冬瓜盅 2026-12-04"}
   - {id: ing/mutton, zh: 帶皮羊腿肉, note: "蘇州藏書羊肉湯鍋 2026-12-02"}
   - {id: ing/mutton_bone, zh: 羊骨, note: "蘇州藏書羊肉湯鍋 2026-12-02"}
+  - {id: ing/pork_leg_lean, zh: 豬後腿瘦肉, note: "福州太平燕 2026-12-02"}
+  - {id: ing/pork_ground, zh: 豬夾心絞肉, note: "福州太平燕 2026-12-02"}
+  - {id: ing/duck_egg, zh: 鴨蛋, note: "福州太平燕 2026-12-02"}
+  - {id: ing/edible_alkali, zh: 食用鹼, note: "福州太平燕 2026-12-02"}
+  - {id: ing/sausage, zh: 香腸, note: "問政山筍 2026-12-02"}

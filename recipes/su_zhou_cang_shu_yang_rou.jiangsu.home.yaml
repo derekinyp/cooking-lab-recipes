@@ -1,0 +1,217 @@
+schema_version: '1.0'
+recipe:
+  id: su_zhou_cang_shu_yang_rou.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/su_zhou_cang_shu_yang_rou
+  name: {zh_hant: 蘇州藏書羊肉, zh_hans: 苏州藏书羊肉, en: Suzhou Cangshu Lamb Soup}
+  variant: 家常版
+  summary: 帶皮羊腿肉與羊骨先大火沖白、再小火慢燉，湯色乳白、肉酥不爛，最後下白菜、油豆腐與冬粉，是蘇州藏書鎮的家常羊肉湯鍋。
+  cuisine:
+  - {id: cuisine/su, basis: 藏書羊肉是蘇州藏書鎮的白湯羊肉，屬蘇菜；主來源只提供做法。, claim: primary, evidence: null}
+  - {id: region/jiangsu, basis: 藏書鎮在江蘇蘇州。, claim: primary, evidence: null}
+  servings: {value: 5, status: inferred, note: 補寫依據：羊肉 600 公克，以每人 120 公克估算為 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 悅食〈藏書羊肉湯鍋〉
+    url: "https://www.noworr.com/recipe/542135/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；12 種材料、21 個步驟，含羊骨 500 公克與旺火、文火的完整時間。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mutton
+  concept: ing/mutton
+  label: 帶皮羊腿肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 我这里用的是带皮的羊腿肉，羊腿肉的口感更好点，洗干净待用, evidence: S1, status: inferred, note: 補寫依據：來源只說用帶皮羊腿肉，未給份量，依每人 120 公克、5 人份估算為 600 公克。}
+- id: i_mutton_bone
+  concept: ing/mutton_bone
+  label: 羊骨
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 羊骨500克，洗乾淨, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: 加入水, evidence: S1, status: inferred, note: 補寫依據：來源未給水量，依肉與骨總重約 3 倍、足夠 90 分鐘文火燉煮後仍有湯汁估算為 3000 毫升。}
+- id: i_scallion_white
+  concept: ing/scallion_white
+  label: 蔥白
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 将香料袋和姜片，葱白，黄酒，大蒜头加入锅里, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 2 支蔥白。}
+- id: i_ginger_slice
+  concept: ing/ginger_slice
+  label: 薑片
+  role: 香料
+  qty: {value: 5, unit: slice, raw_text: 将香料袋和姜片，葱白，黄酒，大蒜头加入锅里, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 5 片。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜頭
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 将香料袋和姜片，葱白，黄酒，大蒜头加入锅里, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，整顆大蒜頭 1 顆入鍋。}
+- id: i_red_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 紅花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 紅花椒和白芷泡一下水，現在的香料也不是很乾淨，泡一下放心, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 1 小匙；花椒屬麻味材料，可省略。}
+- id: i_bai_zhi
+  concept: ing/bai_zhi
+  label: 白芷
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 白芷真的是好東西，做羊湯白芷是絕對不能少的使用, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 2 片。}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 将香料袋和姜片，葱白，黄酒，大蒜头加入锅里, evidence: S1, status: inferred, note: 補寫依據：來源寫黃酒未給份量，依 5 人份湯鍋估 2 大匙，台灣以紹興酒代替。}
+- id: i_napa_cabbage
+  concept: ing/napa_cabbage
+  label: 白菜
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 白菜切開, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估半顆。}
+- id: i_vermicelli
+  concept: ing/glass_noodles
+  label: 冬粉
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 龙口粉丝泡软，龙口粉丝不需要过开水，等会直接下入汤里，汤的温度足够将粉丝泡熟，还不会让粉丝过烂。, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 2 把（以 piece 記錄）。}
+- id: i_fried_tofu
+  concept: ing/fried_tofu_puff
+  label: 油豆腐
+  role: 輔料
+  qty: {value: 8, unit: piece, raw_text: 油豆腐切開, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 8 個。}
+states:
+- {id: s_raw_meat, label: 擦乾的羊肉與羊骨, role: intermediate}
+- {id: s_spice_bag, label: 花椒白芷香料袋, role: intermediate}
+- {id: s_blanched_meat, label: 汆燙後的羊肉與羊骨, role: intermediate}
+- {id: s_soup_boiling, label: 旺火滾煮中的羊湯, role: intermediate}
+- {id: s_soup_simmered, label: 文火慢燉的羊湯, role: intermediate}
+- {id: s_soup_rich, label: 旺火沖白的羊湯, role: intermediate}
+- {id: s_mutton_sliced, label: 放涼切片的羊肉, role: intermediate}
+- {id: s_vegetables_cut, label: 切好的白菜與油豆腐, role: intermediate}
+- {id: s_vermicelli_soaked, label: 泡軟的冬粉, role: intermediate}
+- {id: s_soup_with_vegetables, label: 加了白菜與油豆腐的羊湯, role: intermediate}
+- {id: s_final, label: 蘇州藏書羊肉, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 羊肉以紙巾擦乾；羊骨擦乾後把黑色血汙刮除乾淨
+  inputs: [i_mutton, i_mutton_bone]
+  outputs: [s_raw_meat]
+  tool: tool/knife
+  completion:
+  - {observe: 羊肉與羊骨表面, target: 乾爽無血水，羊骨沒有黑色血汙, method: 目測}
+  note: 補寫依據：生肉以擦乾取代沖洗，避免水花污染；黑色血污留在湯裡會腥，來源亦特別提醒。
+- id: a2
+  technique: tech/combine
+  term: 紅花椒與白芷先泡水，撈起裝進香料袋並把袋口綁緊
+  inputs: [i_red_sichuan_pepper, i_bai_zhi]
+  outputs: [s_spice_bag]
+  tool: tool/bowl
+  completion:
+  - {observe: 香料, target: 香料袋綁緊，香料不會散在湯裡, method: 目測}
+  note: 補寫依據：來源只寫泡一下水、裝袋封緊，未給泡水時間。
+- id: a3
+  technique: tech/blanch
+  term: 羊肉與羊骨冷水下鍋，大火煮開後撈出，這鍋水倒掉
+  inputs: [s_raw_meat, i_water]
+  outputs: [s_blanched_meat]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 旺火煮開, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水面與肉塊表面, target: 浮沫浮起、肉塊表面變色，撈出後把整鍋水倒掉, method: 目測}
+  note: 補寫依據：來源未給汆燙時間，依汆燙大火 20–180 秒常識取 120–180 秒。
+- id: a4
+  technique: tech/lu
+  term: 羊骨墊底、羊肉放在骨頭上，放入香料袋、薑片、蔥白、紹興酒與大蒜頭，加水後大火滾煮
+  inputs: [s_blanched_meat, s_spice_bag, i_scallion_white, i_ginger_slice, i_garlic, i_cooking_wine, i_water]
+  outputs: [s_soup_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 旺火煮開，持續旺火燒5分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 持續旺火燒5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯面, target: 持續大滾、浮沫集中，湯開始轉白, method: 目測}
+  note: 羊肉放在羊骨上，避免直接貼鍋底焦掉；來源特別提醒這一步。
+- id: a5
+  technique: tech/lu
+  term: 轉文火慢燉，讓羊肉酥軟、湯色轉為乳白
+  inputs: [s_soup_boiling]
+  outputs: [s_soup_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 文火, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 開文火煮90分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 羊肉與湯色, target: 筷子戳得穿羊肉，湯色呈乳白, method: 筷子戳}
+  note: 文火維持湯面微滾即可，不要大滾，湯才不會濁。
+- id: a6
+  technique: tech/lu
+  term: 再度大火沖湯，讓湯更濃白並徹底去除腥味
+  inputs: [s_soup_simmered]
+  outputs: [s_soup_rich]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 旺火沖湯, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 旺火沖湯15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯色, target: 湯色乳白濃稠、香氣厚實, method: 目測}
+  note: 補寫依據：來源說明最後的旺火一是讓湯更濃白、二是徹底去腥。
+- id: a7
+  technique: tech/cut
+  term: 羊肉撈出放涼後切片，湯留在鍋裡
+  inputs: [s_soup_rich]
+  outputs: [s_mutton_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 羊肉, target: 完全放涼後再切，切面平整不散, method: 目測}
+  note: 來源特別提醒一定要放涼再切，熱的時候切容易散。
+- id: a8
+  technique: tech/cut
+  term: 白菜切大塊，油豆腐切開
+  inputs: [i_napa_cabbage, i_fried_tofu]
+  outputs: [s_vegetables_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 白菜與油豆腐, target: 大小相近，油豆腐切面朝下好吸湯, method: 目測}
+  note: 補寫依據：來源只寫切開，未給大小。
+- id: a9
+  technique: tech/combine
+  term: 冬粉以冷水泡軟，不用熱水煮
+  inputs: [i_vermicelli, i_water]
+  outputs: [s_vermicelli_soaked]
+  tool: tool/bowl
+  completion:
+  - {observe: 冬粉, target: 變軟可彎、中心沒有硬芯, method: 目測}
+  note: 補寫依據：來源只寫泡軟，未給時間；冬粉等下直接下湯，湯的溫度就夠泡熟，泡過頭會爛。
+- id: a10
+  technique: tech/lu
+  term: 白菜與油豆腐加入湯裡，煮開後燒到軟
+  inputs: [s_soup_rich, s_vegetables_cut]
+  outputs: [s_soup_with_vegetables]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 煮開，燒軟, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白菜與湯, target: 白菜梗變軟透、湯再次滾起, method: 目測}
+  note: 補寫依據：來源未給時間，依煮 180–900 秒常識取下限 180–300 秒。
+- id: a11
+  technique: tech/combine
+  term: 關火後把羊肉片鋪在湯上，加入冬粉，利用湯溫泡熟即可上桌
+  inputs: [s_soup_with_vegetables, s_vermicelli_soaked, s_mutton_sliced]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 冬粉與羊肉片, target: 冬粉變軟透明、羊肉片回溫, method: 目測}
+  note: 補寫依據：來源說冬粉最後下、湯的溫度就夠泡熟，因此關火後再加，避免過爛。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯滾燙時上桌，離火後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：湯鍋類趁熱上桌，久放湯溫下降、冬粉會糊。}
+  sensory_target: {color: 湯色乳白, taste: 羊肉鮮甜、帶紹興酒與香料的清香, texture: 羊肉酥軟、冬粉滑順、白菜軟透}
+notes: {total_min: '145', time_basis: 補寫依據：備料 10 分鐘、汆燙 3 分鐘、旺火 5 分鐘、文火 90 分鐘、旺火沖湯 15 分鐘、放涼切片 10 分鐘、切菜 3 分鐘、冬粉泡軟 5 分鐘、白菜油豆腐煮 4 分鐘，合計約 145 分鐘；超過 20 分鐘，列為週末菜。}

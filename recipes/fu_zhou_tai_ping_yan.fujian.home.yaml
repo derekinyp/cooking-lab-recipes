@@ -1,0 +1,223 @@
+schema_version: '1.0'
+recipe:
+  id: fu_zhou_tai_ping_yan.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_zhou_tai_ping_yan
+  name: {zh_hant: 福州太平燕, zh_hans: 福州太平燕, en: Fuzhou Taiping Yan (Pork-Skin Dumpling Soup with Duck Eggs)}
+  variant: 家常版
+  summary: 豬後腿肉捶成泥擀成透光燕皮，包入蝦仁豬肉餡，配鴨蛋與清湯的福州宴席湯菜。
+  cuisine:
+  - {id: cuisine/min, basis: 屬閩菜福州菜系，福州婚宴與壽宴必上的湯菜, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 源於福州，肉燕取其太平之意，配鴨蛋上桌, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: sourced, note: 補寫依據：來源標示份量 4 人，高湯 1200 毫升換算每人約 300 毫升，與份量相符。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: chinbeat〈太平燕〉
+    url: "https://www.chinbeat.com/zh-cn/meishi/tai-ping-yan/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、捶肉、加鹼、和粉、擀皮、調餡、包燕、煮蛋、汆燕與裝碗的完整家用流程，份量與步驟只取此份。
+  - id: S2
+    title: 福州市人民政府〈福州市第一批閩菜保護名錄〉
+    url: "https://www.fuzhou.gov.cn/zwgk/zxwj/bmwj_1/202105/P020251117575622315359.pdf"
+    level: B
+    type: official
+    accessed: '2026-12-04'
+    note: 佐證：名錄列扁肉燕（小長春），載明餡料與高湯沖碗的做法，可佐證本菜屬閩菜福州菜；本食譜份量與步驟不取自此件。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_leg
+  concept: ing/pork_leg_lean
+  label: 豬後腿瘦肉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 豬後腿瘦肉 500 g, evidence: S1, status: sourced}
+- id: i_pork_mince
+  concept: ing/pork_ground
+  label: 豬夾心絞肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 豬夾心肉末 200 g, evidence: S1, status: sourced}
+- id: i_duck_egg
+  concept: ing/duck_egg
+  label: 鴨蛋
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 鴨蛋 4 個, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: 蝦仁 60 g, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 蔥花 10 g, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜末
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 芹菜末 15 g, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: 高湯 1200 ml, evidence: S1, status: sourced}
+- id: i_alkali
+  concept: ing/edible_alkali
+  label: 食用鹼
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 食用鹼 1/2 茶匙, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty: {value: 250, unit: g, raw_text: 紅薯澱粉 250 g, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 紹酒 2 湯匙, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 生抽 2 湯匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 鹽 1.5 茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 白糖 1 茶匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 白胡椒粉 1/2 茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油 1 茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_meat_paste, label: 捶好的肉泥, role: intermediate}
+- {id: s_alkali_paste, label: 加鹼肉泥, role: intermediate}
+- {id: s_dough, label: 燕皮麵團, role: intermediate}
+- {id: s_yanpi, label: 燕皮, role: intermediate}
+- {id: s_filling, label: 肉餡, role: intermediate}
+- {id: s_raw_yan, label: 生肉燕, role: intermediate}
+- {id: s_boiled_egg, label: 煮好的鴨蛋, role: intermediate}
+- {id: s_cooked_yan, label: 煮好的肉燕, role: intermediate}
+- {id: s_final, label: 福州太平燕, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: 豬後腿瘦肉剔淨筋膜、切小塊，用木槌或擀麵棍反覆捶打，邊捶邊挑出白筋
+  inputs: [i_pork_leg]
+  outputs: [s_meat_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 2400, max_s: 2400, raw: 反覆捶打 40 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉泥, target: 細膩黏手、看不見成條白筋, method: 目測與觸摸}
+  note: 補寫依據：此步為檯面捶打、不使用火力；時間 40 分鐘依 S1；木槌或擀麵棍為家中現成工具。
+- id: a2
+  technique: tech/smash
+  term: 肉泥加食用鹼與 1 小匙鹽，繼續捶打 5 分鐘
+  inputs: [s_meat_paste, i_alkali, i_salt]
+  outputs: [s_alkali_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 繼續捶 5 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉泥, target: 變得更黏、拉起來有筋性, method: 觸摸}
+  note: 補寫依據：不用火力；時間依 S1「繼續捶 5 分鐘」；鹽量為來源 1.5 小匙中此步用掉的 1 小匙。
+- id: a3
+  technique: tech/combine
+  term: 地瓜粉分五次撒入，每次揉勻再加，揉成不黏手、有彈性的麵團
+  inputs: [s_alkali_paste, i_starch]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵團, target: 不黏手、按下去有彈性, method: 觸摸}
+  note: 補寫依據：來源未寫時間，依手工分次揉粉的經驗取 8～12 分鐘；分五次是此步的重點。
+- id: a4
+  technique: tech/cut
+  term: 麵團分小份擀壓，邊擀邊撒乾地瓜粉，擀到 1 毫米薄、透光見字，切 8 公分見方
+  inputs: [s_dough]
+  outputs: [s_yanpi]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燕皮, target: 1 毫米薄、隔著皮看得見字，邊緣不破, method: 目測}
+  note: 補寫依據：來源未寫時間，取手工擀壓與切片的 15～20 分鐘；防黏的乾粉取自同份地瓜粉。
+- id: a5
+  technique: tech/combine
+  term: 絞肉加蝦仁碎、紹興酒、醬油、鹽、砂糖、白胡椒粉、香油、蔥花，順一個方向攪到起膠
+  inputs: [i_pork_mince, i_shrimp, i_wine, i_soy, i_salt, i_sugar, i_pepper, i_sesame_oil, i_scallion]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 黏稠起膠、抓起一團不會散, method: 目測與觸摸}
+  note: 補寫依據：來源未寫時間，取攪拌起膠的 5～8 分鐘；拌勻方向固定才會有黏性。
+- id: a6
+  technique: tech/combine
+  term: 燕皮攤平放一小團餡，對折捏成半月形，兩角向中間一攏捏緊
+  inputs: [s_yanpi, s_filling]
+  outputs: [s_raw_yan]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 外形, target: 半月形、兩角攏成元寶狀、收口捏緊不開, method: 目測}
+  note: 補寫依據：來源未寫時間，取 4 人份全部包完的 15～20 分鐘；餡量以一小團為度。
+- id: a7
+  technique: tech/blanch
+  term: 鴨蛋冷水下鍋煮 8 分鐘，過涼水剝殼，每個切成兩半
+  inputs: [i_duck_egg]
+  outputs: [s_boiled_egg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 480, raw: 冷水下鍋煮 8 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 蛋黃, target: 凝固全熟、蛋白切面平整不流動, method: 切開目測}
+  note: 補寫依據：來源未寫火力，冷水起煮以中火維持沸騰；時間依 S1「煮 8 分鐘」；全熟以蛋黃凝固為準，不以溫度計量測。
+- id: a8
+  technique: tech/blanch
+  term: 水燒開後轉小火，肉燕下鍋煮至浮起
+  inputs: [s_raw_yan]
+  outputs: [s_cooked_yan]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 水燒開轉小火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 肉燕下鍋煮 3 分鐘至浮起, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉燕, target: 全部浮起、燕皮完整沒破, method: 目測}
+  note: 補寫依據：水大滾會撐破薄皮，故依 S1 轉小火；時間依 S1「煮 3 分鐘」。
+- id: a9
+  technique: tech/combine
+  term: 碗裡放高湯、鹽、白胡椒粉，舀入肉燕與鴨蛋，撒芹菜末、點香油
+  inputs: [s_cooked_yan, s_boiled_egg, i_stock, i_salt, i_pepper, i_celery, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯頭, target: 湯清不濁、鹹淡適中, method: 試吃}
+  note: 補寫依據：來源未寫時間，取分碗與調味的 2～3 分鐘；高湯先加熱到冒煙再沖入碗中。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯熱上桌、肉燕不泡軟，起鍋後儘快端上, method: null, evidence: null, note: 補寫依據：燕皮久泡會軟爛、湯涼了鮮味走掉，故不久放。}
+  sensory_target: {color: 湯色清亮帶淡醬色、燕皮半透明透出肉餡, taste: 湯鮮帶豬肉與蝦的甜、鹹度清爽, texture: 燕皮滑中帶脆、肉餡彈牙、鴨蛋綿密}
+notes: {total_min: '120', time_basis: 補寫依據：來源標示 120 分鐘；備料約 9 分鐘加上捶肉 45 分鐘、和粉與擀皮 23～32 分鐘、調餡與包製 20～28 分鐘、煮蛋與汆煮 11 分鐘、裝碗 2～3 分鐘，合計約 110～128 分鐘，超過 20 分鐘，列為週末菜。}
