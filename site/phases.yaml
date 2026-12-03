@@ -1,0 +1,2070 @@
+# 每道菜屬於哪個階段（①台灣家常 ②八大菜系 ③西方國家 ④日本或韓國）與細分類。由 tools/sync_phases.py 從總菜單產生。
+# 首頁「菜系或地區」篩選照這份檔分組；新菜一上線就跑一次 sync_phases.py，沒在檔裡的菜建置時會提醒。
+a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+an_qing_shan_fen_yuan_zi_shao_rou:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+ao_di_li_ping_guo_chao_ma_ling_shu_zuo_pei_gen:
+  依據: 總菜單
+  細分: 奧地利
+  階段: ③
+ba_bao_dong_gua_zhong:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+ba_gong_shan_dou_fu:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+ba_yuan_ke_bao_yu:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+bai_jiu_nai_you_dan_cai:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+bai_zhan_he_tian_ji:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+bai_zhan_ji:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+bai_zhou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+bai_zhuo_xia:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+bai_zhuo_zhong_juan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+baicai_lu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ban_yue_chen_jiang:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+bao_chao_yao_hua:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+bao_gong_yu:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+bao_zai_fan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+bi_feng_tang_chao_xie:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+bi_li_shi_dan_cai_shu_tiao:
+  依據: 總菜單
+  細分: 比利時
+  階段: ③
+bo_cai_chao_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+bo_lan_suan_cai_dun_rou:
+  依據: 總菜單
+  細分: 波蘭
+  階段: ③
+bo_shan_dou_fu_xiang:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+bo_shan_su_guo:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+cai_jiao_niu_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+caipu_dan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+caipu_jitang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+cangying_tou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+cao_cao_ji:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+cha_shao:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+cha_wan_zheng:
+  依據: 批次清單
+  細分: 日本
+  階段: ④
+chang_shu_jiao_hua_ji:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+chang_yu_mi_fen:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+chao_hua_ye_cai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+chao_jiao_bai_sun:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+chao_kongxincai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+chao_mian:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+chao_mifen:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+chao_shan_lu_e:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+chaye_dan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+chi_you_ji:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+chi_zhi_pai_gu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+chun_he_lou_xiang_su_ji:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+cong_hua_dan_chao_fan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+cong_shao_dou_fu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+cong_shao_hai_shen:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+cong_you_ban_mian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+congbao_niurou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+congyou_bing:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+congyou_ji:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+da_liang_chao_niu_nai:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+da_lu_mian:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+da_qian_gan_shao_yu:
+  依據: 批次清單
+  細分: 川菜
+  階段: ②
+da_zhu_gan_si:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+dan_dan_mian:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+dan_jiao:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+dan_zao_xia_ren:
+  依據: 批次清單
+  細分: 閩菜
+  階段: ②
+danchao_fan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+dang_gui_ya:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+de_shi_dun_niu_rou:
+  依據: 總菜單
+  細分: 德國
+  階段: ③
+de_shi_ma_ling_shu_sha_la:
+  依據: 總菜單
+  細分: 德國
+  階段: ③
+de_shi_niu_rou_juan:
+  依據: 總菜單
+  細分: 德國
+  階段: ③
+de_shi_suan_cai_dun_zhu_rou:
+  依據: 總菜單
+  細分: 德國
+  階段: ③
+de_zhou_ba_ji:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+deng_ying_niu_rou:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+di_san_xian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ding_bian_hu:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+dong_an_zi_ji:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+dong_gua_ge_li_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+dong_gua_wan_zi_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+dong_po_rou:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+donggua_paigu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+dou_fu_jian_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+douchi_zheng_paigu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+dougan_chao_jiucai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+dougan_rousi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+duo_jiao_yu_tou:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+e_shi_nai_you_niu_rou_si:
+  依據: 總菜單
+  細分: 俄羅斯
+  階段: ③
+eggs_benedict:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+ezai_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+fa_shi_dun_ji:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_gui_yu_zuo_bai_jiu_nai_you_jiang:
+  依據: 批次清單
+  細分: 法國
+  階段: ③
+fa_shi_jie_mo_dun_tu:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_ju_kao_ma_ling_shu:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_nai_you_dun_xiao_niu_rou:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_nai_you_jian_bi_mu_yu:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_ou_mu_dan:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_shu_cai_niu_rou_guo:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_shu_cai_qing_tang:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_xiang_jian_ya_xiong:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_shi_yang_cong_tang:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+fa_si_niu_bai_ye:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+fan_qie_dan_hua_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+fan_qie_dun_niu_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+fan_qie_hong_jiang_yi_da_li_mian:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+fanqie_chaodan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+fanqie_doufu_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+fanqie_niurou_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+fen_zheng_pai_gu:
+  依據: 批次清單
+  細分: 湘菜
+  階段: ②
+fen_zheng_rou:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+feng_li_xia_qiu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+fengli_kugua_ji:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+fo_tiao_qiang:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+fu_ding_rou_pian:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+fu_qi_fei_pian:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+fu_ru_shao_rou:
+  依據: 批次清單
+  細分: 徽菜
+  階段: ②
+fu_yang_fen_ji:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+fu_zhou_cha_cheng:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+fu_zhou_hong_zao_ji:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+fu_zhou_tai_ping_yan:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+fu_zhou_yu_wan:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+furu_chao_acai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+gan_jian_bai_dai_yu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+gan_shao_xia_ren:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+gan_zha_xiang_ling:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+ganbian_sijidou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ganguo_huacai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+gaolicai_fan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ge_li_ji_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+gela_zhengdan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+gong_wan_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+gongbao_jiding:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+gu_lao_rou:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+guan_dong_zhu:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+guang_zhou_wen_chang_ji:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+guazai_rou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+guo_ta_dou_fu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+guo_tie:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+guo_you_rou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+hai_dai_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+han_shi_da_jiang_tang:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+han_shi_hai_dai_ya_tang:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+han_shi_hai_xian_jian_bing:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+han_shi_kao_niu_rou:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+han_shi_kao_wu_hua_rou:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+han_shi_pao_cai_jian_bing:
+  依據: 批次清單
+  細分: 韓國
+  階段: ④
+han_shi_za_cai:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+han_shi_zha_ji:
+  依據: 批次清單
+  細分: 韓國
+  階段: ④
+hang_zhou_jiang_ya:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+hang_zhou_you_bao_xia:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+hao_you_niu_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+haoyou_jielan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+he_die:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+he_lan_wan_dou_nong_tang:
+  依據: 總菜單
+  細分: 其他歐洲
+  階段: ③
+he_ye_nuo_mi_ji:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+hei_hu_jiao_niu_liu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+heng_yang_yu_lin_xiang_yao:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+hezai_mianxian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+hong_dou_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+hong_jiu_dun_niu_rou:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+hong_shao_hai_shuang_wei:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+hong_shao_hua_shui:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+hong_shao_ji_tui:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+hong_shao_kao_fu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+hong_shao_niu_nan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+hong_shao_pai_gu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+hong_shao_shi_zi_tou:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+hong_shao_wu_guo_yu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+hong_you_chao_shou:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+hongshao_doufu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+hongshao_niurou_mian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+hongshao_yu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+hu_jiao_zhu_du_ji:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+hu_shi_yi_pin_guo:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+hu_zhou_qian_zhang_bao_zi:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+hua_chao_li_ji_rou_si:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+hua_gu_wu_huang_dan:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+hua_juan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+huadan_xiaren:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+huai_nan_niu_rou_tang:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+huang_shan_dun_ge:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+hui_guo_rou:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+hui_wu_yu_dan:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+hujiao_xia:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+huo_shan_feng_qian_yang:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+huo_tui_dun_ji:
+  依據: 批次清單
+  細分: 徽菜
+  階段: ②
+ji_dou_hua:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+ji_nan_ba_zi_rou:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+ji_tang_cuan_hai_bang:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+jia_li_xi_ya_zhang_yu:
+  依據: 總菜單
+  細分: 西班牙
+  階段: ③
+jia_xiang_niang_ling_yu:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+jia_xing_xian_rou_zong:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+jiachang_doufu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jian_gui_yu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jian_niang_dou_fu:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+jiang_bao_ji_ding:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jiang_mu_ya:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jiang_shao_zhu_rou:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+jiangshao_hebaodan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jiangsi_chao_dahuanggua:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jiangsi_geli_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jiao_ma_ji:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jiao_yan_dou_fu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jiao_yan_mi_ji:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+jiao_yan_you_yu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jin_ling_yan_shui_ya:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+jin_zhen_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jing_jiang_rou_si:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jing_jiang_xie_huang_tang_bao:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+jirou_fan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jiu_cai_he_zi:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+jiu_ceng_ta_chao_ge_li:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jiu_ceng_ta_jian_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+jiu_zhuan_da_chang:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+jiucai_chaodan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+ka_li_niu_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+kai_sa_sha_la:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+kai_shui_bai_cai:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+ke_jia_pen_cai:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+ke_jia_xian_zhu_rou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ke_jia_yan_ju_ji:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+kejia_xiaochao:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+kele_jichi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+kong_fu_yi_pin_guo:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+ku_gua_chao_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+ku_gua_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+ku_gua_xiang_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+kun_shan_ao_zao_mian:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+la_jiao_chao_rou:
+  依據: 批次清單
+  細分: 湘菜
+  階段: ②
+la_wei_he_zheng:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+la_zi_ji:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+lan_hu_shan_si:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+le_shan_bo_bo_ji:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+lei_gong_ya:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+lei_la_jiao_pi_dan:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+li_hong_zhang_za_hui:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+li_zhi_rou:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+liang_ban_dou_gan_si:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+liang_ban_qie_zi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+liang_xi_cui_shan:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+liangban_luzhusun:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+liangban_xiaohuanggua:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+liu_rou_duan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+long_jiang_zhu_jiao:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+long_jing_xia_ren:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+lu_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_dougan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_hai_dai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_hua_sheng:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_ji_chi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_jitui:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_niu_jian:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_pai_gu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_wu_hua_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lu_yi_si_an_na_hai_xian_qiu_kui_tang:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+lu_yi_si_an_na_shen_jin_fan:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+lu_zhu_jiao:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+luo_bo_gao:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+luo_bo_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+luo_han_zhai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+luo_ma_qi_si_hu_jiao_yi_da_li_mian:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+luo_ma_shi_dun_niu_wei:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+luo_ma_shi_nai_you_pei_gen_yi_da_li_mian:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+luo_song_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+luobo_paigu_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+luobogao_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+lurou_fan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+lv_dou_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+ma_jiang_mian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ma_la_zai_ji:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+ma_ling_shu_ni:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
+ma_yi_shang_shu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mao_shi_hong_shao_rou:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+mao_xue_wang:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+mapo_doufu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mayou_chao_hongfengcai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mayou_ji:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mei_shi_chao_dan:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+mei_shi_han_bao_pai_zuo_qi_si:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+mei_shi_kao_le_pai:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+mei_shi_la_rou_jiang:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+mei_shi_ma_ling_shu_sha_la:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+mei_shi_ru_lao_tong_xin_fen:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
+mei_shi_song_bing:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
+mei_shi_zha_ji:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+meigan_kourou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mi_jiu_zheng_xia:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mi_lan_dun_fan:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+mi_lan_shi_zha_xiao_niu_pai:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+mi_lu_chao_niu_rou:
+  依據: 批次清單
+  細分: 秘魯
+  階段: ③
+mizhi_jichi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+mo_gu_dun_fan:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+mo_gu_nong_tang:
+  依據: 批次清單
+  細分: 法國
+  階段: ③
+mo_xi_ge_ji_rou_mo_lei_jiang:
+  依據: 總菜單
+  細分: 墨西哥
+  階段: ③
+mu_xu_rou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+mu_you_chuan_ya:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+muer_chao_rousi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+na_bu_le_si_fan_qie_rou_wan:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+nai_tang_pu_cai:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+nai_you_jiang_shao_xian_gu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+nai_you_pei_gen_yi_da_li_mian:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
+nan_gua_zhou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+nan_jian_gan:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+ni_si_sha_la:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+ningmeng_ya:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+nuo_wei_nai_you_gui_yu_tang:
+  依據: 總菜單
+  細分: 其他歐洲
+  階段: ③
+o_a_jian:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+pao_cai_chao_fan:
+  依據: 批次清單
+  細分: 韓國
+  階段: ④
+pasta_bianca:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+pei_gen_dan_zhi_yi_da_li_mian:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+peng_lai_xiao_mian:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+pian_er_chuan:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+pidan_doufu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+pijiu_ya:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+pobuzi_zhengyu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+pu_luo_wang_si_dun_cai:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+pu_luo_wang_si_ma_sai_yu_tang:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+pu_shi_ge_li_chao_zhu_rou:
+  依據: 批次清單
+  細分: 葡萄牙
+  階段: ③
+pu_shi_hai_xian_dun_fan:
+  依據: 總菜單
+  細分: 葡萄牙
+  階段: ③
+pu_shi_lv_tang:
+  依據: 總菜單
+  細分: 葡萄牙
+  階段: ③
+pu_shi_xian_xue_yu_chao_dan:
+  依據: 總菜單
+  細分: 葡萄牙
+  階段: ③
+pu_tian_lu_mian:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+qian_chao_niu_he:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+qian_jian_zheng_yu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+qian_jiang_ji_za:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+qiao_mai_liang_mian:
+  依據: 批次清單
+  細分: 日本
+  階段: ④
+qie_zhi_hui_yu_pian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+qin_zi_don:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+qincai_chao_huazhi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+qincai_chao_zhongjuan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+qing_jiang_yi_da_li_mian:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
+qing_mu_gua_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+qing_tang_yu_yuan:
+  依據: 批次清單
+  細分: 浙菜
+  階段: ②
+qing_tang_yue_ji:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+qing_zheng_xue_yu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+qingzheng_yu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ri_shi_chao_wu_long_mian:
+  依據: 批次清單
+  細分: 日本
+  階段: ④
+ri_shi_ma_ling_shu_dun_rou:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+rou_si_chao_fan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+rou_zao_fan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+roumo_zhengdan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+ruan_dou_chang_yu:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+rui_dian_rou_wan:
+  依據: 總菜單
+  細分: 瑞典
+  階段: ③
+rui_shi_qi_si_guo:
+  依據: 總菜單
+  細分: 瑞士
+  階段: ③
+rui_shi_su_li_shi_xiao_niu_rou:
+  依據: 總菜單
+  細分: 瑞士
+  階段: ③
+san_he_mi_jiao:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+sanbei_ji:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+sanbei_xingbaogu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+sha_guo_ya_yu:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+shacha_niurou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+shan_yao_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+shao_xing_zui_ji:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+shen_ji_tang:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+shi_guo_ban_fan:
+  依據: 總菜單
+  細分: 韓國
+  階段: ④
+shimuyu_du_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+shou_si_gao_li_cai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+shou_xi_shao:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+shuan_jiu_men_tou:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+shui_jiao:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+shui_jing_xia_jiao:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+shui_jing_yao_rou:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+shui_zhu_niu_rou:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+si_gua_chao_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+si_gua_dan_hua_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+si_gua_ge_li:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+sigua_mianxian:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+sijidou_chao_rousi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+sishen_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+song_sao_yu_geng:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+song_shu_gui_yu:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+spaghetti_aglio_olio:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+steak_au_poivre:
+  依據: 總菜單
+  細分: 法國
+  階段: ③
+su_ge_lan_yan_xun_gui_yu_chao_dan:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+su_zhou_cang_shu_yang_rou:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+su_zhou_feng_zhen_da_mian:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+suan_cai_yu:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+suan_chao_long_xu_cai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+suan_chao_qing_hua_cai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+suan_la_ma_ling_shu_si:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suan_miao_chao_la_rou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suan_mo_dong_fen_shan_bei:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suan_tang_yu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suancai_dupian_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suanchao_gaolicai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+suanla_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suanni_bairou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+suanrong_zhengxia:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+sun_qian_shao_rou:
+  依據: 批次清單
+  細分: 徽菜
+  階段: ②
+sungan_kongrou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+tagliatelle_al_ragu:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+tai_cai_tuo_huang_yu:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+tai_he_yang_rou_ban_mian:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+tai_shi_ka_li_ji:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+tai_zhou_shi_bing_tong:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+taishi_paocai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+taishi_zha_paigu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+tang_cu_ji_ding:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+tang_cu_yu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+tang_pao_du_jian:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+tangcu_liji:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+tangcu_paigu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+tasuan_qiezi:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+tong_zai_mi_gao:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+tortilla_de_patatas:
+  依據: 總菜單
+  細分: 西班牙
+  階段: ③
+wei_er_si_qi_si_tu_si:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+wei_fang_chao_tian_guo:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+wei_fang_ji_ya_he_le:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+wei_tuo_xiao_niu_rou:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+wei_ye_na_niu_rou_tang_zhu_niu_rou:
+  依據: 總菜單
+  細分: 奧地利
+  階段: ③
+wei_ye_na_zha_xiao_niu_pai:
+  依據: 總菜單
+  細分: 奧地利
+  階段: ③
+wei_zeng_tang:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+wei_zeng_zhu_qing_yu:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+wen_si_dou_fu:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+wen_zheng_shan_sun:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+wu_liu_zhi_yu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+wu_xi_jiang_pai_gu:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+wu_yi_xun_e:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+xi_ban_ya_bai_dou_dun_rou:
+  依據: 總菜單
+  細分: 西班牙
+  階段: ③
+xi_ban_ya_hai_xian_fan:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
+xi_ban_ya_suan_tang:
+  依據: 總菜單
+  細分: 西班牙
+  階段: ③
+xi_ban_ya_suan_wei_xia:
+  依據: 總菜單
+  細分: 西班牙
+  階段: ③
+xi_ban_ya_suan_xiang_ji:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
+xi_ban_ya_ying_zui_dou_chao_bo_cai:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
+xi_ban_ya_zha_you_yu_quan:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
+xi_hu_chun_cai_tang:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+xi_hu_cu_yu:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+xi_la_chuan_kao_rou:
+  依據: 總菜單
+  細分: 希臘
+  階段: ③
+xi_la_dou_tang:
+  依據: 總菜單
+  細分: 希臘
+  階段: ③
+xi_la_kao_yang_pai:
+  依據: 總菜單
+  細分: 希臘
+  階段: ③
+xi_la_ning_meng_ji_tang:
+  依據: 總菜單
+  細分: 希臘
+  階段: ③
+xi_la_sha_la:
+  依據: 批次清單
+  細分: 希臘
+  階段: ③
+xi_xi_li_qie_zi_dun_cai:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+xia_pidan_shourou_zhou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xia_ren_chao_fan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xia_ren_wei_mian:
+  依據: 批次清單
+  細分: 徽菜
+  階段: ②
+xia_ren_zheng_dan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xian_dan_zheng_rou_bing:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xian_tang_yuan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xian_xia_yun_tun_mian:
+  依據: 批次清單
+  細分: 粵菜
+  階段: ②
+xian_xia_zhou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xiandan_chao_sigua:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xiandan_kugua:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xiandonggua_zhengyu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xiang_gu_shao_ji:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xiang_xi_tu_fei_zhu_gan:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+xianggu_jitang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xianggu_lurou_fan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xianggu_rougeng:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xianxia_fensi_bao:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+xiao_chao_huang_niu_rou:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+xiao_yu_xian_cai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xiaohuanggua_chao_jiding:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xin_hua_san_he_tang:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+xin_ying_ge_lan_ge_li_qiao_da_nong_tang:
+  依據: 總菜單
+  細分: 美國
+  階段: ③
+xiong_ya_li_la_jiao_dun_ji:
+  依據: 總菜單
+  細分: 匈牙利
+  階段: ③
+xu_yi_xiao_long_xia:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+xu_zhou_di_guo_ji:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+xue_cai_bai_ye_mao_dou:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+xue_cai_sun_si_da_tang_huang_yu:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+xue_dong_shao_bai:
+  依據: 總菜單
+  細分: 徽菜
+  階段: ②
+yan_jian_rou:
+  依據: 批次清單
+  細分: 川菜
+  階段: ②
+yan_su_ji:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yan_tai_men_zi:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+yanduxian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+yang_chun_mian:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yang_cong_chao_niu_rou:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yang_cong_zhu_pai:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yang_rou_lu:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+yang_zhou_fei_cui_shao_mai:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+yang_zhou_san_ding_bao:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+yangcong_chaodan:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yao_dun_pai_gu:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yao_guo_ji_ding:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yi_bao:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yi_bin_ran_mian:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+yi_shi_dun_niu_rou:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+yi_shi_dun_niu_xi:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+yi_shi_fan_qie_mian_bao_tang:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
+yi_shi_hai_xian_dun_fan:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+yi_shi_ma_ling_shu_mian_ge_da:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+yi_shi_ning_meng_nai_you_ji_pai:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
+yi_shi_qian_ceng_mian:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+yi_shi_shu_cai_tang:
+  依據: 總菜單
+  細分: 義大利
+  階段: ③
+yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
+yin_shi_he_zai:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+ying_shi_jiu_cong_ji_rou_dun_guo:
+  依據: 批次清單
+  細分: 英國
+  階段: ③
+ying_shi_ka_li_ji:
+  依據: 批次清單
+  細分: 英國
+  階段: ③
+ying_shi_mu_yang_ren_pai:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+ying_shi_niu_rou_shu_cai_dun_guo:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+ying_shi_wan_dou_nong_tang:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+ying_shi_xiang_chang_ma_ling_shu_ni:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+ying_shi_zha_yu_shu_tiao:
+  依據: 總菜單
+  細分: 英國
+  階段: ③
+yingua_zheng_rou_bing:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yong_ding_yu_zi_bao:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+yong_zhou_xue_ya:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+you_bao_shuang_cui:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+you_fan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+you_men_chun_sun:
+  依據: 總菜單
+  細分: 浙菜
+  階段: ②
+you_men_da_xia:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+you_po_mian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+yu_mi_nong_tang:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
+yu_mi_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yu_tou_dou_fu_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+yu_tou_mi_fen_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yu_wan_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yu_xiang_qie_zi:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+yu_zi_shao:
+  依據: 批次清單
+  細分: 日本
+  階段: ④
+yumi_dandan:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+yuxiang_rousi:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+zao_liu_xia_ren:
+  依據: 批次清單
+  細分: 浙菜
+  階段: ②
+zao_liu_yu_pian:
+  依據: 總菜單
+  細分: 魯菜
+  階段: ②
+zhacai_rousi_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+zhajiang_mian:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+zhang_cha_ya:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+zhang_sha_chou_dou_fu:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+zhang_sha_kou_wei_xia:
+  依據: 總菜單
+  細分: 湘菜
+  階段: ②
+zhao_shao_ji:
+  依據: 總菜單
+  細分: 日本
+  階段: ④
+zhe_zhe_ji:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+zhen_jiang_guo_gai_mian:
+  依據: 總菜單
+  細分: 蘇菜
+  階段: ②
+zhen_zhu_wan_zi:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+zhong_qing_huo_guo:
+  依據: 總菜單
+  細分: 川菜
+  階段: ②
+zhu_hou_niu_nan:
+  依據: 總菜單
+  細分: 粵菜
+  階段: ②
+zhu_jiao_jiang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+zhu_sun_pai_gu_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+zhu_xiang_nan_ri_bao:
+  依據: 總菜單
+  細分: 閩菜
+  階段: ②
+zhu_xue_tang:
+  依據: 總菜單
+  細分: ''
+  階段: ①
+zi_cai_dan_hua_tang:
+  依據: 批次清單
+  細分: ''
+  階段: ①
+zi_ran_yang_rou:
+  依據: 總菜單
+  細分: ''
+  階段: ①

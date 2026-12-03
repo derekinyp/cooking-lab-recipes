@@ -36,3 +36,7 @@ technique_ignore: [tech/aromatics, tech/render, tech/reheat, tech/melt_butter, t
 
 # 菜系名稱在篩選上的顯示（比較好懂的說法）
 cuisine_labels: {本幫菜: 上海本幫菜, 日本料理: 日本, 韓國料理: 韓國}
+
+# 歐美料理裡只有一兩道的國家先併成「其他歐洲」。振達尚未確認這項合併；改成 false 就改回各國分開。
+merge_west_other_europe: true
+west_other_europe: [德國, 奧地利, 瑞士, 希臘, 葡萄牙]

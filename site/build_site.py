@@ -63,8 +63,35 @@ CN_RX = re.compile('|'.join(t.get('rx') or re.escape(t['cn']) for t in TW['terms
 def has_cn(s):
     """是不是大陸用語（只能當搜尋別名，不能顯示）。"""
     return bool(CN_RX.search(s2t(str(s))))
+# 估算依據、來源缺漏這類「對做菜沒用」的說明：依據留在食譜資料檔（recipes/*.yaml 的 note、status、basis，給 K4b 核對），頁面不顯示。
+# 先把「來源建議／照來源的做法」這類開頭拿掉、留下有用的內容；再把整個小句都在講來源或估算依據的刪掉。
+BASIS_LEAD = re.compile(r'來源寫[^，；。]{1,12}，就是[^，；。]{1,8}[。；]?|（來源建議）|[照依按]來源的(?:替代)?做法|來源(?:也)?建議|原食譜也寫')
+BASIS_CLAUSE = re.compile(
+    r'補寫|估算|原文|草稿|存檔|無法核實|家庭改法|推論|'
+    r'(?<![味氣要])來源(?:只|也|還)?(?:寫|用|使用|建議|沒|未|標|說|有|提|註|照|的|是|為|以)|'
+    r'原食譜.{0,6}沒有|沒給|未給|沒有給|沒寫|未寫|未註明|沒有註明|未標|沒標|這裡以.{1,8}顯示')
+PUB_SCRUBBED = []
+def scrub_basis(t):
+    """回傳拿掉估算依據／來源缺漏說明後的文字；整句都是這類說明就回傳 None。"""
+    if not isinstance(t, str) or not t: return t
+    x = BASIS_LEAD.sub('', t)
+    outs = []
+    for sent in x.split('。'):
+        parts = re.split(r'([，；])', sent)
+        keep = []   # (小句, 它後面原本的標點)
+        for i in range(0, len(parts), 2):
+            c = parts[i]
+            if c.strip() and not BASIS_CLAUSE.search(c): keep.append((c.strip(), parts[i + 1] if i + 1 < len(parts) else ''))
+        if keep: outs.append(''.join(c + (sp if j < len(keep) - 1 else '') for j, (c, sp) in enumerate(keep)))
+    res = '。'.join(outs) + ('。' if t.endswith('。') and outs else '')
+    return res if len(res) >= 2 else None
+
 def pub_ok(t, where=''):
     """說明文字裡有過程用語就整句不顯示（資料該補寫，不是把「沒有」寫給讀者看）。"""
+    if isinstance(t, str) and t and not FORB_RX.search(t):   # 原本整句就被擋的照舊整句不顯示，不拿來拆
+        t2 = scrub_basis(t)
+        if t2 != t and (where, t) not in [(w, o) for w, o, _ in PUB_SCRUBBED]: PUB_SCRUBBED.append((where, t, t2))
+        t = t2
     if t and FORB_RX.search(str(t)):
         PUB_DROPPED.append(f'{where}: {t}'); return None
     return t
@@ -537,7 +564,7 @@ SEASON_ROLES = {'調料', '香料', '油脂', '芡粉', '液體'}
 def ing_li(ing, m):
     opt = '（可省）' if ing.get('optional') and '可省' not in ing['label'] else ''
     buy = '（買現成的）' if ing.get('product') and '市售' not in ing['label'] and '購買' not in ing['label'] else ''
-    note = ((m['ov'].get('ing') or {}).get(ing['id']) or {}).get('note')
+    note = pub_ok(((m['ov'].get('ing') or {}).get(ing['id']) or {}).get('note'), m['rid'] + ' ' + ing['id'] + ' note')
     nt = f'<span class="ing-note">{E(note)}</span>' if note else ''
     return f'<li><span class="ing-name">{E(m['clean'](ing["label"]))}{opt}{buy}{nt}</span><span class="ing-qty">{qty_html(ing, m)}</span></li>'
 
@@ -726,7 +753,7 @@ def serving_html(m):
         if st.get(k):
             t = m['clean'](st[k])
             if not re.search(r'[A-Za-z]{3,}', t): lis.append(f'{lab}：{t}')
-    lis = [x for x in lis if not FORB_RX.search(x)]
+    lis = [x for x in (scrub_basis(x) for x in lis) if x and not FORB_RX.search(x)]
     if not lis: return ''
     return f'<section class="block" aria-labelledby="sv-h"><h2 class="h2" id="sv-h">上桌：成品該有的樣子</h2><ul class="card plain-list">{"".join(f"<li>{E(x)}</li>" for x in lis)}</ul></section>'
 
@@ -820,7 +847,7 @@ def recipe_page(m):
     ov = m['ov']; r = m['r']
     step_lane, maxc, over = lanes(m)
     svg, W = flow_svg(m)
-    cuis = '・'.join(dict.fromkeys(VZH.get(c['id'], '') for c in r.get('cuisine') or [] if VZH.get(c['id'])))
+    cuis = region_label(m)
     intro = pub_ok(ov.get('intro'), m['rid'] + ' intro') or pub_ok(m['clean'](r.get('summary') or ''), m['rid'] + ' summary') or ''
     variant = pub_ok(ov.get('variant'), m['rid'] + ' variant') or (pub_ok(m['clean'](r.get('variant')), m['rid'] + ' variant') if r.get('variant') else '')
     tmin = total_min(m)
@@ -932,12 +959,54 @@ def dish_facets(m, plan):
         CUIS_N[c] = CUIS_N.get(c, 0) + 1; CUIS_WEST[c] = int(is_west(m, plan))
     return {'line': [LINE_WEST if is_west(m, plan) else LINE_HOME], 'ing': list(dict.fromkeys(ings)),
             'tech': list(dict.fromkeys(t for t in techs if t)), 'cuis': list(dict.fromkeys(cuis)) or ['其他'],
-            'time': [TAGS[m['tag']][0]]}
+            'grp': region_group(m, plan, cuis), 'time': [TAGS[m['tag']][0]]}
 
-FACET_GROUPS = [('line', '中式家常或歐美經典'), ('ing', '主要食材'), ('cuis', '菜系或地區'), ('tech', '做法'), ('time', '要花多少時間')]
+# 「菜系或地區」篩選：固定五組。分組看總菜單的階段（site/phases.yaml，由 tools/sync_phases.py 產生），不看菜目前掛的菜系標籤。
+#   ① 台灣家常（不細分） ② 中華八大菜系（細分川粵魯蘇浙閩湘徽） ③ 歐美料理（細分各國，或合併為其他歐洲） ④ 日式料理、韓國料理（各自一組）
+# 組名依 2026-12-04 05:28 振達原話：「文字要優化：中華八大菜系、日式料理、韓國料理、歐美料理」。
+GRP_HOME, GRP_EIGHT, GRP_JP, GRP_KR, GRP_WEST = '台灣家常', '中華八大菜系', '日式料理', '韓國料理', '歐美料理'
+GRP_TOP = [GRP_HOME, GRP_EIGHT, GRP_JP, GRP_KR, GRP_WEST]
+EIGHT = ['川菜', '粵菜', '魯菜', '蘇菜', '浙菜', '閩菜', '湘菜', '徽菜']
+PHASES = yaml.safe_load((SITE / 'phases.yaml').read_text(encoding='utf-8')) if (SITE / 'phases.yaml').exists() else {}
+PHASE_WARN = []
+GRP_SUBS = {}   # 組 → {細分: 道數}
+WEST_OTHER_NAME = '其他歐洲'
+MERGE_WEST_OTHER = bool(FACETS.get('merge_west_other_europe'))
+WEST_OTHER = set(FACETS.get('west_other_europe') or [])
+def _nocai(x): return x[:-1] if x.endswith('菜') and len(x) > 2 else x
+def region_parts(m, plan=None, labels=None):
+    """回傳 (組名, 細分或 None)。不計數。分組看總菜單階段；歐美料理的「其他歐洲」合併由 site/facets.yaml 的 merge_west_other_europe 開關。"""
+    ph = PHASES.get(m['slug'])
+    if ph:
+        st, sub = ph['階段'], (ph.get('細分') or '').strip()
+    else:
+        PHASE_WARN.append(f"{m['slug']}（{m['name']}）")
+        lab = (labels or [''])[0]
+        st = '③' if is_west(m, plan) else '④' if lab in ('日本', '韓國') else '②' if lab in EIGHT else '①'
+        sub = lab if st in '②③④' else ''
+    if st == '①': return GRP_HOME, None
+    if st == '④': return (GRP_JP if sub.startswith('日本') else GRP_KR), None
+    if st == '②':
+        sub = sub if sub.endswith('菜') else sub + '菜'
+        if sub not in EIGHT: PHASE_WARN.append(f"{m['slug']}：中華八大菜系的細分「{sub}」不在八個之中")
+        return GRP_EIGHT, sub
+    sub = _nocai(sub) or '其他'
+    if MERGE_WEST_OTHER and sub in WEST_OTHER: sub = WEST_OTHER_NAME
+    return GRP_WEST, sub
+def region_group(m, plan, labels):
+    """回傳篩選用的標記：組名，和（有細分的組）『組名/細分』。"""
+    g, sub = region_parts(m, plan, labels)
+    if not sub: return [g]
+    GRP_SUBS.setdefault(g, {})[sub] = GRP_SUBS.get(g, {}).get(sub, 0) + 1
+    return [g, f'{g}/{sub}']
+def region_label(m, plan=None, labels=None):
+    """卡片與食譜頁抬頭：①台灣家常；②顯示菜系（川菜）；④日式料理或韓國料理；③顯示國家，或合併後的「其他歐洲」。"""
+    g, sub = region_parts(m, plan, labels)
+    return sub or g
+
+FACET_GROUPS = [('ing', '主要食材'), ('grp', '菜系或地區'), ('tech', '做法'), ('time', '要花多少時間')]
 def facet_order(key, values):
-    if key == 'line': pref = [LINE_HOME, LINE_WEST]
-    elif key == 'ing': pref = [g['name'] for g in FACETS['ingredient_groups']] + ['其他']
+    if key == 'ing': pref = [g['name'] for g in FACETS['ingredient_groups']] + ['其他']
     elif key == 'tech': pref = [g['name'] for g in FACETS['technique_groups']]
     elif key == 'time': pref = [TAGS[k][0] for k in TAGS]
     else: pref = []
@@ -994,7 +1063,7 @@ def index_page(models, plan):
         ov = m['ov']; spm = (ov.get('spice') or {}).get('mode', 'none')
         fc = dish_facets(m, plan); facets[m['slug']] = fc
         recs.append(search_record(m, al))
-        cuis = '・'.join(fc['line'] + [c for c in fc['cuis'] if c != '其他'])
+        cuis = region_label(m, plan)
         data = ' '.join(f'data-{k}="{E("|".join(fc[k]))}"' for k, _ in FACET_GROUPS)
         photo = dish_photo(m['slug'])
         thumb = ''
@@ -1010,7 +1079,18 @@ def index_page(models, plan):
 <p class="zd-small dc-meta">{E(card_meta(m))}</p>
 <p class="zd-small dc-hit" hidden></p></a></li>''')
     groups = []
+    def pill(key, v, shown=None):
+        return (f'<label class="fopt"><input type="checkbox" name="{key}" value="{E(v)}"><span class="fopt-t">{E(shown or v)}</span>'
+                f'<span class="fopt-n">{sum(1 for fc in facets.values() if v in fc[key])}</span></label>')
     for key, label in FACET_GROUPS:
+        if key == 'grp':
+            subs = {GRP_EIGHT: EIGHT, GRP_WEST: sorted(GRP_SUBS.get(GRP_WEST, {}), key=lambda c: (-GRP_SUBS[GRP_WEST][c], c))}
+            body = '<div class="fopts">' + ''.join(pill(key, g) for g in GRP_TOP) + '</div>'
+            for g in (GRP_EIGHT, GRP_WEST):
+                body += (f'<details class="fsub"><summary class="fsub-s">{E(g)}：展開細分</summary><div class="fopts">'
+                         + ''.join(pill(key, f'{g}/{c}', c) for c in subs[g]) + '</div></details>')
+            groups.append(f'<fieldset class="fgroup"><legend class="fgroup-h">{E(label)}</legend>{body}</fieldset>')
+            continue
         vals = facet_order(key, {v for fc in facets.values() for v in fc[key]})
         opts = ''.join(f'<label class="fopt"><input type="checkbox" name="{key}" value="{E(v)}"><span class="fopt-t">{E(v)}</span>'
                        f'<span class="fopt-n">{sum(1 for fc in facets.values() if v in fc[key])}</span></label>' for v in vals)
@@ -1285,11 +1365,14 @@ def main():
     probs = lint(pages) + ['外文原句沒有中文說明：' + x for x in DROPPED]
     if FACET_WARN:  # 只提醒、不擋：先歸「其他」或不列做法，補上 site/facets.yaml 後重跑即可
         print('找菜分類提醒：'); [print('  ' + p) for p in sorted(set(FACET_WARN))]
+    if PHASE_WARN:  # 只提醒、不擋：跑 tools/sync_phases.py 補進 site/phases.yaml
+        print('找菜「菜系或地區」分組提醒（總菜單裡查不到階段，暫時依食譜檔菜系歸組）：'); [print('  ' + p) for p in sorted(set(PHASE_WARN))]
     for m in models: probs += number_guard(m)
     # 字型涵蓋檢查
     fonts_dir = vend / 'fonts'
-    print(f'產生 {len(pages)} 頁 → {OUT}；被擋掉的過程用語說明 {len(PUB_DROPPED)} 句')
+    print(f'產生 {len(pages)} 頁 → {OUT}；被擋掉的過程用語說明 {len(PUB_DROPPED)} 句；拿掉的估算依據說明 {len(PUB_SCRUBBED)} 處')
     if os.environ.get('ZD_SHOW_DROPPED'): [print('  擋掉：' + x) for x in PUB_DROPPED]
+    if os.environ.get('ZD_SHOW_DROPPED'): [print(f'  不顯示依據：{w}: {o} → {n}') for w, o, n in PUB_SCRUBBED]
     if probs:
         print('需要處理：'); [print('  ' + p) for p in probs]
         sys.exit(1)
