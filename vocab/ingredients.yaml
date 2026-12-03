@@ -496,3 +496,6 @@ concepts:
   - {id: ing/instant_noodle_seasoning, zh: 泡麵調味料包, note: "乾拌麵 2026-12-02"}
   - {id: ing/ginger_duck_broth, zh: 薑母鴨高湯, note: "麻油麵線 2026-12-02"}
   - {id: ing/hot_water, zh: 熱開水, note: "麻油麵線 2026-12-02"}
+  - {id: ing/cooked_noodles, zh: 熟麵條, note: "大滷麵 2026-12-02"}
+  - {id: ing/white_rice, zh: 白米, note: "白粥 2026-12-02"}
+  - {id: ing/umeboshi, zh: 梅干, note: "白粥 2026-12-02"}

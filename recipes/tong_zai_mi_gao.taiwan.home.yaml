@@ -1,0 +1,213 @@
+schema_version: '1.0'
+recipe:
+  id: tong_zai_mi_gao.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tong_zai_mi_gao
+  name:
+    zh_hant: 筒仔米糕
+    zh_hans: 筒仔米糕
+    en: "Taiwanese Tube Rice Cake, Home Style"
+  variant: 台式家常版
+  summary: 長糯米先用電鍋煮熟，再拌入炒香的香菇、蝦米與梅花肉餡，填杯蒸透後倒扣，米粒透亮、餡料鹹香、口感軟糯彈牙。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭以電鍋加炒鍋就能完成的米食小吃，常當正餐或點心, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 出自台灣市場與廟口常見的筒仔米糕，做法為糯米飯拌餡後填杯再蒸, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：長糯米600公克與梅花肉150公克做成8杯，兩顆鹹蛋黃各切4份，每杯一份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈筒仔米糕(2)〉
+    url: "https://www.ytower.com.tw/recipe/G01-0837"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，份量與步驟皆依此頁，出自《滷肉飯怎麼做最好吃》
+  - id: S2
+    title: 楊桃美食網〈筒仔米糕(3)〉
+    url: "https://www.ytower.com.tw/recipe/G01-0894"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，僅用於確認填杯壓緊與倒扣上桌的做法，份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_mushroom
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 5, unit: piece, raw_text: 香菇泡軟，剪除蒂頭, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_shoulder
+  label: 梅花肉
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 梅花肉150公克, evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥末
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 紅蔥末30公克, evidence: S1, status: sourced}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦米
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 蝦米50公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 薑末5公克, evidence: S1, status: sourced}
+- id: i_water_filling
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 再加入200㏄的水煮約1分鐘, evidence: S1, status: sourced}
+- id: i_salted_yolk
+  concept: ing/salted_egg_yolk
+  label: 鹹蛋黃
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 鹹蛋黃2顆, evidence: S1, status: sourced}
+- id: i_glutinous_rice
+  concept: ing/glutinous_rice
+  label: 長糯米
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 長糯米洗淨、瀝乾, evidence: S1, status: sourced}
+- id: i_rice_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 650, unit: ml, raw_text: 加入450㏄的水放入電鍋內鍋中，外鍋加200㏄的水, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 醬油4大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 細砂糖1大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, status: inferred, note: 補寫依據：來源寫「胡椒粉少許」，換算約1/4小匙。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 熱鍋，加入2大匙沙拉油，爆香紅蔥末至金黃色後取出，備用。, evidence: S1, status: sourced}
+states:
+- {id: s_mushroom_pork, label: 泡軟香菇與肉絲, role: intermediate}
+- {id: s_fried_shallot, label: 紅蔥酥, role: intermediate}
+- {id: s_filling_base, label: 炒入味的餡料, role: intermediate}
+- {id: s_filling, label: 餡料與鍋中湯汁, role: intermediate}
+- {id: s_rice, label: 糯米飯, role: intermediate}
+- {id: s_mixed_rice, label: 拌好湯汁的糯米飯, role: intermediate}
+- {id: s_assembled, label: 填好杯的生米糕, role: intermediate}
+- {id: s_final, label: 筒仔米糕, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 香菇泡軟剪去蒂頭，梅花肉切絲
+  inputs: [i_mushroom, i_pork]
+  outputs: [s_mushroom_pork]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香菇, target: 傘面與蒂頭都泡到軟，用手就能捏開, method: 目測與手感}
+  note: 補寫依據：乾香菇泡軟約需20–30分鐘，時間依常識表與一般家庭做法補；梅花肉切絲後用紙巾擦乾，不沖洗。
+- id: a2
+  technique: tech/aromatics
+  term: 以2大匙油小火爆香紅蔥末至金黃
+  inputs: [i_oil, i_shallot]
+  outputs: [s_fried_shallot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅蔥末, target: 邊緣轉金黃、香氣出來但沒有焦黑, method: 目測}
+  note: 補寫依據：來源只寫爆香至金黃色，火力與時間依常識表爆香小火至中火30–120秒補，這裡取1–2分鐘。
+- id: a3
+  technique: tech/stir_fry
+  term: 炒香薑末、香菇、蝦米與肉絲，下調味料炒至入味
+  inputs: [s_mushroom_pork, i_ginger, i_dried_shrimp, i_soy_sauce, i_sugar, i_wine, i_pepper]
+  outputs: [s_filling_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 肉絲變色、香菇與蝦米香氣出來、醬汁收附在料上, method: 目測與嗅覺}
+  note: 補寫依據：來源寫「爆香」「炒香」「炒至入味」，火力未寫，依常識表炒用中大火至大火60–300秒補，這裡取2–5分鐘。
+- id: a4
+  technique: tech/stir_fry
+  term: 加200㏄水煮約1分鐘後熄火，瀝乾湯汁取出餡料
+  inputs: [s_filling_base, i_water_filling]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 煮約1分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 鍋中湯汁, target: 煮沸後湯汁略收，餡料撈起時濕潤但不流湯, method: 目測}
+  note: 補寫依據：時間照來源「煮約1分鐘後熄火」，火力未寫，依常識表煮用中火至中大火補，取中火；湯汁留在鍋中拌飯用。
+- id: a5
+  technique: tech/combine
+  term: 長糯米洗淨瀝乾，加450㏄水用電鍋煮熟，跳起後燜10分鐘再拌鬆
+  inputs: [i_glutinous_rice, i_rice_water]
+  outputs: [s_rice]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 外鍋加200㏄的水，按下開關煮至開關跳起, evidence: S1}
+    duration: {min_s: 1800, max_s: 2400, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 糯米飯, target: 米粒透亮沒有白芯，撥鬆時不結塊, method: 試吃與目測}
+  note: 補寫依據：內鍋450㏄、外鍋200㏄照來源；來源只寫燜約10分鐘，煮至跳起的時間依一般電鍋約20–30分鐘補，合計約30–40分鐘。
+- id: a6
+  technique: tech/stir_fry
+  term: 糯米飯與鍋中湯汁、紅蔥酥拌炒均勻
+  inputs: [s_rice, s_filling, s_fried_shallot]
+  outputs: [s_mixed_rice]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 糯米飯, target: 每粒米均勻上色、鍋底沒有流動湯汁, method: 目測}
+  note: 補寫依據：來源寫「與湯汁拌炒均勻」，火力與時間依常識表炒用中火1–3分鐘補；紅蔥酥在來源為取出備用，此時拌回飯中。
+- id: a7
+  technique: tech/combine
+  term: 取小碗先放餡料與1/4顆鹹蛋黃，再填糯米飯壓緊填平
+  inputs: [s_filling, s_mixed_rice, i_salted_yolk]
+  outputs: [s_assembled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 杯口, target: 飯面壓平壓實，沒有鬆散空隙, method: 目測與手感}
+  note: 補寫依據：家中沒有米糕筒模，改用飯碗或馬克杯，重複填杯至材料用完約5–8分鐘；每杯鹹蛋黃1/4顆照來源。
+- id: a8
+  technique: tech/combine
+  term: 放入電鍋，外鍋加水蒸約20分鐘
+  inputs: [s_assembled]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 放入蒸鍋中以大火蒸約20分鐘, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 蒸約20分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 米糕, target: 筷子戳得穿、飯粒透亮，倒扣後仍維持杯形, method: 筷子測試與目測}
+  note: 補寫依據：來源用蒸鍋大火20分鐘，家中改用電鍋，外鍋加水到蓋過底部再按開關；時間照來源。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱倒扣上桌，20分鐘內吃完, method: null, evidence: null, note: 補寫依據：糯米冷掉後會變硬，趁熱吃口感最好，時限依一般家庭經驗補。}
+  sensory_target: {color: 米粒淡醬色帶亮、餡料金黃, taste: 鹹香帶紅蔥與香菇香，鹹蛋黃鬆沙, texture: 糯米軟糯彈牙、餡料濕潤不乾}
+notes: {total_min: '80', time_basis: 補寫依據：備料約20分鐘、炒餡與煮飯約35分鐘、填杯與蒸約25分鐘，合計約80分鐘；超過20分鐘，列為週末菜。}
