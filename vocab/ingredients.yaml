@@ -503,3 +503,7 @@ concepts:
   - {id: ing/frozen_dumplings, zh: 冷凍水餃, note: "煎餃 2026-12-02"}
   - {id: ing/steamed_bun, zh: 饅頭, note: "刈包 2026-12-02"}
   - {id: ing/alfalfa_sprout, zh: 苜蓿芽, note: "刈包 2026-12-02"}
+  - {id: ing/pumpkin, zh: 南瓜, note: "南瓜粥 2026-12-02"}
+  - {id: ing/peanut, zh: 花生, note: "滷花生 2026-12-02"}
+  - {id: ing/clove, zh: 丁香, note: "滷海帶 2026-12-02"}
+  - {id: ing/seaweed_powder, zh: 海苔粉, note: "蒸蛋糕 2026-12-02"}

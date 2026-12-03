@@ -1,0 +1,182 @@
+schema_version: '1.0'
+recipe:
+  id: yi_bao.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_bao
+  name:
+    zh_hant: 刈包
+    zh_hans: 刈包
+    en: "Taiwanese Gua Bao, Home Style"
+  variant: 台式家常版
+  summary: 五花肉炸過再滷到軟爛，夾進蒸熱的饅頭，配小黃瓜絲、苜蓿芽與花生粉，鹹甜滷香的台式家常點心。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、滷包、冰糖滷五花肉夾入饅頭，屬台灣家庭日常小吃做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 刈包為台灣常見小吃，來源為台灣食譜網站的家庭示範, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料五花肉 300 公克，每人 100–120 公克，搭配 2 個饅頭，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈刈包(2)〉
+    url: "https://www.ytower.com.tw/recipe/H01-142"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：曹麗娟示範、出自《快樂廚房雜誌第13期》；份量與步驟數字全部照此頁，未與其他來源混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bun
+  concept: ing/steamed_bun
+  label: 饅頭
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 饅頭2個, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 五花肉1/2斤, evidence: S1, status: sourced}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 小黃瓜1/2條, evidence: S1, status: sourced}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 香菜適量, evidence: S1, status: sourced}
+- id: i_alfalfa
+  concept: ing/alfalfa_sprout
+  label: 苜蓿芽
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 苜蓿芽適量, evidence: S1, status: sourced}
+- id: i_lu_pack
+  concept: ing/braising_spice_pouch
+  label: 滷包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 滷包1包, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 0.5, unit: cup, raw_text: 醬油1/2杯, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 冰糖1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3, unit: cup, raw_text: 水3杯, evidence: S1, status: sourced}
+- id: i_peanut_powder
+  concept: ing/peanut_powder
+  label: 花生粉
+  role: 調料
+  qty: {value: 0.33, unit: tbsp, raw_text: 花生粉1/3大匙, evidence: S1, status: sourced}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 辣椒醬
+  role: 調料
+  optional: true
+  qty: {value: 0.33, unit: tbsp, raw_text: 辣椒醬1/3大匙, evidence: S1, status: sourced}
+- id: i_fry_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 2, unit: cup, raw_text: 先炸過後撈起, evidence: S1, status: inferred, note: 補寫依據：原文只寫先炸過，未列油量；半斤五花肉片在炒鍋中約需 2 杯油才能蓋過肉片。}
+states:
+- {id: s_seared_pork, label: 炸過的五花肉片, role: intermediate}
+- {id: s_soy_pork, label: 醬油上色的五花肉, role: intermediate}
+- {id: s_braised_pork, label: 焢肉, role: intermediate}
+- {id: s_veg_prepared, label: 小黃瓜絲與配菜, role: intermediate}
+- {id: s_steamed_bun, label: 蒸熱的饅頭, role: intermediate}
+- {id: s_bun_slit, label: 切開口的饅頭, role: intermediate}
+- {id: s_final, label: 刈包, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 五花肉切厚片後油炸
+  inputs: [i_pork, i_fry_oil]
+  outputs: [s_seared_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片表面, target: 金黃微焦、肥肉出油, method: 目測}
+  note: 補寫依據：原文只寫「先炸過後撈起」，未寫火力與時間；中大火炸 2–3 分鐘至表面金黃、豬皮略起泡即可。肉片下鍋前先用紙巾擦乾，不要沖洗。
+- id: a2
+  technique: tech/lu
+  term: 五花肉先用醬油滷十分鐘上色
+  inputs: [s_seared_pork, i_soy_sauce]
+  outputs: [s_soy_pork]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: 跟醬油一起先滷10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉片顏色, target: 均勻上醬色、醬油汁略收, method: 目測}
+  note: 補寫依據：原文只寫與醬油同滷 10 分鐘，未寫火力；取中小火避免醬油燒焦，中途翻面一次。
+- id: a3
+  technique: tech/lu
+  term: 加入滷包、冰糖、香油與水滷到軟爛
+  inputs: [s_soy_pork, i_lu_pack, i_rock_sugar, i_sesame_oil, i_water]
+  outputs: [s_braised_pork]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 2700, max_s: 3600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 五花肉, target: 筷子戳得穿、肥肉軟透、滷汁清澈, method: 筷子戳與目測}
+  note: 補寫依據：原文只寫「滷到五花肉熟爛」，未寫時間；依燉滷常識以小火滷 45–60 分鐘。
+- id: a4
+  technique: tech/cut
+  term: 蔬菜洗淨、小黃瓜切絲
+  inputs: [i_cucumber, i_coriander, i_alfalfa]
+  outputs: [s_veg_prepared]
+  tool: tool/knife
+  completion:
+  - {observe: 小黃瓜絲, target: 粗細一致、約牙籤粗, method: 目測}
+  note: 補寫依據：原文只寫洗淨與切絲，未寫規格；切約 0.2 公分細絲口感較脆，香菜與苜蓿芽挑去老梗後瀝乾。
+- id: a5
+  technique: tech/combine
+  term: 饅頭放入電鍋蒸熱
+  inputs: [i_bun]
+  outputs: [s_steamed_bun]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 720, raw: 蒸10～12分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 饅頭, target: 摸起來軟熱、按下去會回彈, method: 手摸}
+  note: 補寫依據：家中以電鍋蒸，外鍋加 1 杯水，開關跳起後再悶 2 分鐘取出；火力由電鍋固定，時間照包裝說明 10–12 分鐘。
+- id: a6
+  technique: tech/cut
+  term: 饅頭橫切出開口
+  inputs: [s_steamed_bun]
+  outputs: [s_bun_slit]
+  tool: tool/knife
+  completion:
+  - {observe: 開口, target: 橫切到底、尾端相連不切斷, method: 目測}
+  note: 補寫依據：原文寫尾端不要切斷，切時刀尖朝內、深度約三分之二，兩邊厚度平均。
+- id: a7
+  technique: tech/combine
+  term: 依序抹醬、撒粉、夾入配料
+  inputs: [s_braised_pork, s_veg_prepared, s_bun_slit, i_peanut_powder, i_chili_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 刈包, target: 配料夾滿、外皮不裂、滷肉還溫熱, method: 目測}
+  note: 補寫依據：依原文順序辣椒醬、花生粉、小黃瓜絲、苜蓿芽、焢肉、香菜依序夾入；辣椒醬用的小匙另放小碗，要辣的人自己抹。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：外皮放涼會變硬、滷肉油脂會凝結，現包現吃口感最好。}
+  sensory_target: {color: 滷肉紅亮、外皮米白、香菜與苜蓿芽翠綠, taste: 鹹甜滷香，花生粉與香菜提味，辣味最後自行添加, texture: 外皮軟、焢肉軟嫩帶膠質、小黃瓜脆}
+notes: {total_min: '90', time_basis: 補寫依據：備料約 14 分鐘＋炸 3 分鐘＋醬油滷 10 分鐘＋續滷 50 分鐘＋蒸 11 分鐘＋包料 2 分鐘，共 90 分鐘，超過 20 分鐘，屬週末菜。}

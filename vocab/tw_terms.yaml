@@ -18,7 +18,7 @@ terms:
   - {cn: 紅糖, tw: 黑糖, kind: 調味}
   - {cn: 白砂糖, tw: 砂糖, kind: 調味}
   - {cn: 白糖, tw: 砂糖, kind: 調味}
-  - {cn: 生粉, tw: 太白粉, kind: 調味}
+  - {cn: 生粉, rx: "(?<!花)生粉", tw: 太白粉, kind: 調味}
   - {cn: 水澱粉, tw: 太白粉水, kind: 調味}
   - {cn: 水淀粉, tw: 太白粉水, kind: 調味}
   - {cn: 香葉, tw: 月桂葉, kind: 調味}

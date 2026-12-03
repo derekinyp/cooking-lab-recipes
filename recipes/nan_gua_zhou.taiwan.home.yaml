@@ -1,0 +1,136 @@
+schema_version: '1.0'
+recipe:
+  id: nan_gua_zhou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/nan_gua_zhou
+  name:
+    zh_hant: 南瓜粥
+    zh_hans: 南瓜粥
+    en: "Pumpkin Congee, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 南瓜蒸軟壓成泥後加水與少許糯米粉煮成金黃綿滑的粥，甜度可依個人口味調整。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以電鍋蒸南瓜、再以糯米粉勾濃的家常甜粥做法，屬台灣家庭常見煮法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站，材料與份量寫法為台灣家庭慣用, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：一顆南瓜煮成一鍋粥，約可供四人每人一碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈南瓜粥〉
+    url: "https://www.ytower.com.tw/recipe/F04-128"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料為南瓜一個、糯米粉一大匙、糖適量，作法為蒸熟壓泥後加水煮開，再下糯米粉邊煮邊攪拌至濃稠。
+  - id: S2
+    title: 楊桃美食網〈南瓜粥〉（以白飯煮製）
+    url: "https://www.ytower.com.tw/recipe/F04-0561"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；同樣以南瓜加水煮成粥，確認南瓜先處理、入鍋煮稠、最後調味的順序。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pumpkin
+  concept: ing/pumpkin
+  label: 南瓜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 南瓜 1個, evidence: S1, status: sourced}
+- id: i_glutinous_rice_flour
+  concept: ing/rice_vermicelli
+  label: 糯米粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 糯米粉 1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3, unit: cup, qualitative: 適量, raw_text: 加入適量水, evidence: S1, status: inferred, note: 補寫依據：水量約三杯，視南瓜含水量與喜歡的濃稠度增減。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 糖 適量, evidence: S1, status: inferred, note: 補寫依據：約一大匙，依個人口味增減，也可以不加。}
+states:
+- {id: s_pumpkin_cut, label: 南瓜塊, role: intermediate}
+- {id: s_pumpkin_steamed, label: 蒸熟南瓜塊, role: intermediate}
+- {id: s_pumpkin_puree, label: 南瓜泥, role: intermediate}
+- {id: s_pumpkin_soup, label: 南瓜湯底, role: intermediate}
+- {id: s_thickened, label: 濃稠粥底, role: intermediate}
+- {id: s_final, label: 南瓜粥, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 南瓜洗淨、去皮，切成塊狀
+  inputs: [i_pumpkin]
+  outputs: [s_pumpkin_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 南瓜塊, target: 大小一致、切口平整, method: 目測}
+  note: 補寫依據：去皮後切成約 3 公分的塊狀，大小一致較易蒸透；備料約八到十分鐘。
+- id: a2
+  technique: tech/combine
+  term: 南瓜塊放入電鍋內鍋，外鍋加一杯水蒸至軟透
+  inputs: [s_pumpkin_cut]
+  outputs: [s_pumpkin_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: 蒸熟, evidence: S1}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 南瓜, target: 筷子一戳就穿、邊角軟化, method: 筷子戳}
+  note: 補寫依據：家中以電鍋蒸，外鍋一杯水，約 15 到 20 分鐘。
+- id: a3
+  technique: tech/smash
+  term: 趁熱以大匙將蒸熟的南瓜壓成泥
+  inputs: [s_pumpkin_steamed]
+  outputs: [s_pumpkin_puree]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 南瓜泥, target: 沒有明顯顆粒、質地綿細, method: 目測}
+  note: 補寫依據：趁熱壓泥較省力，約 2 到 3 分鐘可壓細。
+- id: a4
+  technique: tech/combine
+  term: 南瓜泥放入湯鍋，加入三杯水以小火煮開
+  inputs: [s_pumpkin_puree, i_water]
+  outputs: [s_pumpkin_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 整鍋滾起、南瓜泥與水拌勻, method: 目測}
+  note: 補寫依據：小火煮開約 5 到 10 分鐘；水量可視濃稠度增減。
+- id: a5
+  technique: tech/combine
+  term: 加入糯米粉，邊煮邊攪拌至濃稠
+  inputs: [s_pumpkin_soup, i_glutinous_rice_flour]
+  outputs: [s_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 粥, target: 明顯濃稠、攪拌時有阻力, method: 目測}
+  note: 補寫依據：糯米粉分次撒入並持續攪拌，約 3 到 4 分鐘可達濃稠。
+- id: a6
+  technique: tech/combine
+  term: 熄火後加入砂糖拌勻調味
+  inputs: [s_thickened, i_sugar]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 甜度, target: 依個人口味、仍吃得到南瓜自然甜味, method: 試吃}
+  note: 補寫依據：來源寫熄火後調味，故以餘溫拌勻；先加一部分試味，不夠再加。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗上桌，起鍋後十分鐘內吃完, method: null, evidence: null, note: 補寫依據：含糯米粉的粥放涼會更稠，冷掉後口感變硬。}
+  sensory_target: {color: 金黃帶橘, taste: 南瓜自然甜味、甜度可自行調整, texture: 綿滑濃稠、沒有顆粒}
+notes: {total_min: '42', time_basis: 補寫依據：備料約 10 分鐘、電鍋蒸約 20 分鐘、壓泥約 3 分鐘、煮開約 5 分鐘、邊煮邊攪拌約 3 分鐘、調味約 1 分鐘，合計約 42 分鐘。}
