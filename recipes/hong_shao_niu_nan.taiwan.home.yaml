@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: hong_shao_niu_nan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hong_shao_niu_nan
+  name:
+    zh_hant: 紅燒牛腩
+    zh_hans: 红烧牛腩
+    en: "Braised Beef Brisket, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 牛腩與白蘿蔔、紅蘿蔔一鍋紅燒，醬油與滷包慢燉出深色醬汁，牛腩軟嫩、蘿蔔吸飽湯汁，是台式家常的配飯主菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、米酒、滷包紅燒的台式家庭主菜做法，一鍋到底、配白飯上桌, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 取自台灣食譜網站的紅燒牛腩家常版本，調味為醬油、米酒與滷包組合, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：牛腩 600 公克，以每人份肉類主菜 100–120 公克估算，取 5 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紅燒牛腩〉
+    url: "https://www.ytower.com.tw/recipe/A01-146"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，份量與步驟皆採此頁；頁面含微波爐與電磁爐兩種作法，本食譜採鍋煮版本
+  - id: S2
+    title: 庫克派台灣〈紅燒牛腩〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24397780"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，以香料包與豆瓣醬紅燒的家庭版本；份量與步驟未採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_brisket
+  label: 牛腩
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 牛腩600g, evidence: S1, status: sourced}
+- id: i_daikon
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 白蘿蔔100g, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 紅蘿蔔100g, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 30, unit: g, raw_text: 糖30g, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 125, unit: ml, raw_text: 醬油125㏄, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 45, unit: ml, raw_text: 米酒45㏄, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 白胡椒粉5g, evidence: S1, status: sourced}
+- id: i_sesame
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 15, unit: g, raw_text: 香油15g, evidence: S1, status: sourced}
+- id: i_spice_pack
+  concept: ing/braising_spice_pouch
+  label: 滷包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 滷包1包, evidence: S1, status: sourced, note: 補寫依據：市售滷包整包下鍋，滷味已配好，不需另備香料}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: 加水淹過材料即可, evidence: S1, status: inferred, note: 補寫依據：原文只寫淹過材料，以 600 公克牛腩加 200 公克蘿蔔、湯鍋大小估算約 1200 毫升}
+states:
+- {id: s_cut, label: 切好的牛腩與蘿蔔塊, role: intermediate}
+- {id: s_soaked, label: 鍋中材料與水, role: intermediate}
+- {id: s_boiled, label: 大火煮滾的紅燒牛腩, role: intermediate}
+- {id: s_simmered, label: 取出滷包後的紅燒牛腩, role: intermediate}
+- {id: s_final, label: 紅燒牛腩, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛腩與蘿蔔切塊
+  inputs: [i_beef, i_daikon, i_carrot]
+  outputs: [s_cut]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 牛腩與蘿蔔, target: 切成大小相近的塊狀, method: 目測}
+  note: 補寫依據：原文只寫切塊，大小依一般紅燒習慣切成一口大小，牛腩表面用紙巾擦乾、不沖洗
+- id: a2
+  technique: tech/combine
+  term: 材料入鍋並加水淹過
+  inputs: [s_cut, i_water]
+  outputs: [s_soaked]
+  tool: tool/stock_pot
+  params: {}
+  completion:
+  - {observe: 鍋中材料, target: 水淹過所有材料, method: 目測}
+  note: 補寫依據：原文以水淹過材料為準，未給水量；家中沒有砂鍋，改用湯鍋
+- id: a3
+  technique: tech/braise_red
+  term: 加入調味料以大火煮滾
+  inputs: [s_soaked, i_sugar, i_soy, i_wine, i_pepper, i_sesame, i_spice_pack]
+  outputs: [s_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 強火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 強火加熱10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁, target: 大滾、表面冒大泡, method: 目測}
+  note: 補寫依據：來源為電磁爐強火，換成瓦斯爐以大火對應
+- id: a4
+  technique: tech/lu
+  term: 改中火續煮後取出滷包
+  inputs: [s_boiled, i_spice_pack]
+  outputs: [s_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 中火加熱15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛腩與蘿蔔, target: 表面轉深褐醬色、蘿蔔邊緣略透, method: 目測}
+  - {observe: 滷包, target: 已撈起鍋外, method: null}
+  note: 補寫依據：原文寫明中火 15 分鐘後取出滷包，避免香料久煮壓過牛肉味
+- id: a5
+  technique: tech/lu
+  term: 改小火慢燉至牛腩軟嫩
+  inputs: [s_simmered]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 弱火, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 弱火加熱60分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛腩, target: 筷子可輕鬆戳穿, method: 筷子戳}
+  - {observe: 湯汁, target: 鹹香回甘、牛腩入味, method: 試吃}
+  note: 補寫依據：來源為電磁爐弱火，換成瓦斯爐以小火對應；完成條件以筷子戳穿與試味判斷，不用溫度計
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱連湯汁一起上桌，室溫擺放不超過 2 小時, method: null, evidence: null, note: 補寫依據：紅燒含肉類湯汁，熱食上桌並留意擺放時間}
+  sensory_target: {color: 深褐帶紅的醬油色, taste: 鹹香帶甘、牛腩入味, texture: 牛腩軟嫩、蘿蔔綿透}
+notes: {total_min: '95', time_basis: 補寫依據：備料約 10 分鐘＋大火 10 分鐘＋中火 15 分鐘＋小火 60 分鐘，共約 95 分鐘，超過 20 分鐘，屬週末菜}
