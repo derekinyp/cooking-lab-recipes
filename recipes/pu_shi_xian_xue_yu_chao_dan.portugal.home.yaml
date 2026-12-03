@@ -1,0 +1,203 @@
+schema_version: '1.0'
+recipe:
+  id: pu_shi_xian_xue_yu_chao_dan.portugal.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pu_shi_xian_xue_yu_chao_dan
+  name:
+    zh_hant: 葡式鹹鱈魚炒蛋
+    zh_hans: 葡式咸鳕鱼炒蛋
+    en: "Bacalhau a Brás, Home Style"
+  variant: 家常版
+  summary: 泡水去鹽的鹹鱈魚與洋蔥、蒜末用橄欖油炒香，拌入細馬鈴薯脆條與半熟蛋，起鍋撒洋香菜、擺黑橄欖。
+  cuisine:
+  - {id: cuisine/portuguese, basis: 主來源標明這是葡萄牙傳統菜 Bacalhau à Brás, claim: primary, evidence: S1}
+  - {id: region/portugal, basis: 主來源介紹這道是葡萄牙用鹹鱈魚做的家常菜, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源寫 4 people}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 196 Flavors〈Bacalhau à Brás〉
+    url: "https://www.196flavors.com/portugal-bacalhau-a-bras/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與 14 個原作步驟均取自本頁，份量不與其他來源混拼。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cod
+  concept: ing/cod
+  label: 鹹鱈魚
+  role: 主料
+  qty: {value: 454, unit: g, raw_text: 1 lb salted cod, evidence: S1, status: sourced, note: 補寫依據：來源以 1 磅標示，換算為 454 公克。}
+- id: i_potato_sticks
+  concept: ing/potato_sticks
+  label: 細馬鈴薯脆條
+  role: 主料
+  qty: {value: 227, unit: g, raw_text: 8 oz. matchstick potato chips, evidence: S1, status: sourced, note: 補寫依據：來源以 8 盎司標示，換算為 227 公克。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1 onion, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: 4 cloves garlic, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 120, unit: ml, raw_text: ½ cup olive oil, evidence: S1, status: sourced, note: 補寫依據：來源以半杯標示，換算為 120 毫升。}
+- id: i_eggs
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 8, unit: piece, raw_text: 8 eggs, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: Salt, evidence: S1, status: inferred, note: 補寫依據：來源只列鹽、未給份量，以半小匙調蛋液。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: Pepper, evidence: S1, status: inferred, note: 補寫依據：來源只列胡椒、未給份量，以半小匙調味。}
+- id: i_parsley
+  concept: ing/parsley
+  label: 洋香菜
+  role: 香料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: Chopped parsley, evidence: S1, status: inferred, note: 補寫依據：來源只寫切碎的洋香菜，未給份量，以兩大匙裝飾。}
+- id: i_black_olives
+  concept: ing/black_olive
+  label: 黑橄欖
+  role: 輔料
+  qty: {value: 8, unit: piece, qualitative: 適量, raw_text: Black olives, evidence: S1, status: inferred, note: 補寫依據：來源只列黑橄欖，未給份量，以 8 顆擺盤。}
+states:
+- {id: s_cod_soaked, label: 泡水後的鹹鱈魚, role: intermediate}
+- {id: s_cod_cooked, label: 汆燙後的鱈魚, role: intermediate}
+- {id: s_cod_shredded, label: 鱈魚絲, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥蒜末, role: intermediate}
+- {id: s_cod_mixture, label: 鱈魚洋蔥料, role: intermediate}
+- {id: s_mixture_with_half_chips, label: 拌入半份脆條的鱈魚料, role: intermediate}
+- {id: s_beaten_eggs, label: 調味蛋液, role: intermediate}
+- {id: s_eggs_half_cooked, label: 半熟蛋鱈魚, role: intermediate}
+- {id: s_assembled, label: 盛盤的鹹鱈魚炒蛋, role: intermediate}
+- {id: s_final, label: 葡式鹹鱈魚炒蛋, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 鹹鱈魚泡水去鹽：放冰箱泡 24 小時，中途換水 2–3 次。
+  inputs: [i_cod]
+  outputs: [s_cod_soaked]
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 86400
+      max_s: 86400
+      raw: "Soak the salted cod in water for 24 hours, changing the water 2 or 3 times."
+      is_guide: false
+      evidence: S1
+      status: sourced
+  completion:
+  - {observe: 魚肉, target: 泡足 24 小時、肉質回軟，試吃邊角沒有明顯鹹味, method: 試吃}
+  note: 補寫依據：來源只寫泡 24 小時與換水 2–3 次，未寫容器與保存方式；放冰箱可避免室溫久泡變質。
+- id: a2
+  technique: tech/blanch
+  term: 湯鍋燒水，水滾後轉小火，放入泡好的鱈魚煮約 10 分鐘。
+  inputs: [s_cod_soaked]
+  outputs: [s_cod_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: Lower the temperature, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: simmer the cod for about 10 minutes, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚肉, target: 筷子戳得穿、魚肉呈不透明的乳白色, method: 目測與筷子測試}
+  note: 補寫依據：來源寫水滾後降溫續煮，未寫火力段；以小火保持微滾，魚肉才不會散開。
+- id: a3
+  technique: tech/cut
+  term: 撈起瀝乾，去皮去刺，順著紋理把魚肉剝成細絲。
+  inputs: [s_cod_cooked]
+  outputs: [s_cod_shredded]
+  tool: tool/knife
+  completion:
+  - {observe: 魚肉, target: 摸不到魚皮與細刺，剝成均勻細絲, method: 手摸}
+  note: 補寫依據：來源只寫去皮剝絲，未寫工具；用手順紋理剝，細刺用小刀挑掉。
+- id: a4
+  technique: tech/aromatics
+  term: 炒鍋中火倒橄欖油，下洋蔥末與蒜末爆香 5 分鐘。
+  inputs: [i_olive_oil, i_onion, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: over medium heat, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: saute for 5 minutes, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥與蒜末, target: 洋蔥透明柔軟、蒜香出來但沒有焦色, method: 目測}
+  note: 補寫依據：來源寫中火炒 5 分鐘；蒜末比洋蔥容易焦，若先變色可先鏟起，洋蔥炒到透明即可。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入鱈魚絲拌炒 5 分鐘。
+  inputs: [s_aromatics, s_cod_shredded]
+  outputs: [s_cod_mixture]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: continue to cook for 5 minutes, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鱈魚絲, target: 魚絲與洋蔥拌勻、鍋裡沒有多餘水分, method: 目測}
+  note: 補寫依據：來源未另寫火力，沿用前段中火；炒到水分收乾、魚絲鬆開即可。
+- id: a6
+  technique: tech/combine
+  term: 拌入一半的細馬鈴薯脆條。
+  inputs: [s_cod_mixture, i_potato_sticks]
+  outputs: [s_mixture_with_half_chips]
+  tool: tool/wok
+  completion:
+  - {observe: 脆條與魚料, target: 脆條均勻散在魚料裡, method: 目測}
+  note: 補寫依據：來源只寫拌入一半脆條，未寫時間；拌勻就好，不要久煮。
+- id: a7
+  technique: tech/combine
+  term: 雞蛋加鹽與黑胡椒打散。
+  inputs: [i_eggs, i_salt, i_black_pepper]
+  outputs: [s_beaten_eggs]
+  tool: tool/bowl
+  completion:
+  - {observe: 蛋液, target: 蛋黃蛋白完全打散、鹽與胡椒拌勻, method: 目測}
+  note: 補寫依據：來源寫加一撮鹽與胡椒，未寫份量；以半小匙為家庭用量。
+- id: a8
+  technique: tech/stir_fry
+  term: 蛋液倒入鍋中，拌到半熟就離火。
+  inputs: [s_mixture_with_half_chips, s_beaten_eggs]
+  outputs: [s_eggs_half_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 蛋液還有流動感、約半熟, method: 目測}
+  note: 補寫依據：來源只寫拌到半熟，未寫火力與時間；以中小火拌 1–2 分鐘，蛋液還濕潤就離火。
+- id: a9
+  technique: tech/combine
+  term: 拌入剩下的脆條，起鍋盛盤。
+  inputs: [s_eggs_half_cooked, i_potato_sticks]
+  outputs: [s_assembled]
+  tool: tool/wok
+  completion:
+  - {observe: 整鍋, target: 脆條均勻分布、蛋呈金黃濕潤, method: 目測}
+  note: 補寫依據：來源只寫再拌一次，未寫時間；離火後拌勻，脆條才不會軟掉。
+- id: a10
+  technique: tech/combine
+  term: 撒上洋香菜末、擺上黑橄欖。
+  inputs: [s_assembled, i_parsley, i_black_olives]
+  outputs: [s_final]
+  completion:
+  - {observe: 表面, target: 洋香菜均勻撒開、黑橄欖平均擺放, method: 目測}
+  note: 補寫依據：來源只寫以洋香菜與黑橄欖裝飾，未寫份量；洋香菜切末、黑橄欖整顆擺上。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：蛋料理放久會出水變乾，建議 10 分鐘內上桌。}
+  sensory_target: {color: 金黃與乳白相間, taste: 鹹鮮帶蛋香, texture: 濕潤軟嫩，脆條偶有卡滋口感}
+notes: {total_min: '40', time_basis: 補寫依據：鹹鱈魚泡水 24 小時不算在內（要提前一天開始）；備料約 15 分鐘、煮魚 10 分鐘、炒洋蔥 5 分鐘、炒魚 5 分鐘、拌蛋 1–2 分鐘，加上剝魚絲與擺盤，約 40 分鐘，屬週末菜。}

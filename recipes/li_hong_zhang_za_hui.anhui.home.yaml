@@ -1,0 +1,226 @@
+schema_version: '1.0'
+recipe:
+  id: li_hong_zhang_za_hui.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/li_hong_zhang_za_hui
+  name:
+    zh_hant: 李鴻章雜燴
+    zh_hans: 李鸿章杂烩
+    en: "Li Hongzhang Assorted Dish, Home Style"
+  variant: 徽式家常版
+  summary: 雞肉為主料，配海參、魚肚、魷魚、筍片、香菇等十餘樣材料，以雞湯燒燴後扣碗蒸透，再淋米湯薄芡，鹹鮮醇香、湯汁濃潤。
+  cuisine:
+  - {id: cuisine/hui, basis: 頁面載明此菜屬安徽菜、合肥菜, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 頁面載明發源於合肥，為合肥傳統名菜, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：原文沒寫人數；主料合計約990公克（含鴿蛋十二個與干貝十粒），以每人份約120公克估算為8人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 中文百科全書〈李鴻章雜燴〉
+    url: "https://www.newton.com.tw/wiki/%E6%9D%8E%E9%B4%BB%E7%AB%A0%E9%9B%9C%E7%87%B4"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源。頁面完整列出所需食材與五道製作方法，份量與步驟皆取自本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken
+  label: 雞肉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 雞肉100克, evidence: S1, status: sourced}
+- id: i_sea_cucumber
+  concept: ing/sea_cucumber
+  label: 海參（泡發）
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 水發海參50克, evidence: S1, status: sourced}
+- id: i_cooked_chicken
+  concept: ing/chicken
+  label: 熟雞肉
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 熟白雞肉50克, evidence: S1, status: sourced, note: 來源寫 40 克切片燒燴、10 克切絲擺盤。}
+- id: i_ham
+  concept: ing/ham
+  label: 熟火腿
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 熟火腿50克, evidence: S1, status: sourced, note: 來源寫 40 克切片燒燴、10 克切絲擺盤。}
+- id: i_fish_maw
+  concept: ing/fish_maw
+  label: 油發魚肚
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 油發魚肚50克, evidence: S1, status: sourced}
+- id: i_squid
+  concept: ing/squid
+  label: 魷魚（泡發）
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 水發魷魚50克, evidence: S1, status: sourced}
+- id: i_tofu_skin
+  concept: ing/tofu_skin
+  label: 腐竹
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 水腐竹50克, evidence: S1, status: sourced}
+- id: i_egg_yolk_cake
+  concept: ing/egg_yolk_cake
+  label: 蛋黃糕
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 蛋黃糕50克, evidence: S1, status: sourced}
+- id: i_pigeon_eggs
+  concept: ing/pigeon_egg
+  label: 鴿蛋
+  role: 主料
+  qty: {value: 12, unit: piece, raw_text: 鴿蛋12個, evidence: S1, status: sourced}
+- id: i_fish
+  concept: ing/fish
+  label: 淨魚肉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 淨魚肉100克, evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 玉蘭片
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 水發玉蘭片100克, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇（泡發）
+  role: 主料
+  qty: {value: 30, unit: g, raw_text: 水發香菇30克, evidence: S1, status: sourced}
+- id: i_pork_stomach
+  concept: ing/pork_stomach
+  label: 熟豬肚
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 熟白豬肚100克, evidence: S1, status: sourced}
+- id: i_scallop
+  concept: ing/dried_scallop
+  label: 干貝
+  role: 主料
+  qty: {value: 10, unit: piece, raw_text: 干貝10粒, evidence: S1, status: sourced}
+- id: i_spinach_stem
+  concept: ing/spinach
+  label: 大菠菜梗
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 大菠菜梗1根, evidence: S1, status: sourced}
+- id: i_salted_duck_yolk
+  concept: ing/salted_egg_yolk
+  label: 熟鹹鴨蛋黃
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 熟鹹鴨蛋黃1個, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥（打成結）
+  role: 香料
+  qty: {value: 25, unit: g, raw_text: 蔥結25克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 25, unit: g, raw_text: 薑片25克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: 精鹽25克, evidence: S1, status: sourced}
+- id: i_shaoxing
+  concept: ing/cooking_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: 紹酒25克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞湯
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 雞湯250克, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 熟豬油
+  role: 油脂
+  qty: {value: 60, unit: g, raw_text: 熟豬油60克, evidence: S1, status: sourced}
+states:
+- {id: s_cut, label: 切好的片與絲, role: intermediate}
+- {id: s_quail_eggs, label: 煮熟的鴿蛋, role: intermediate}
+- {id: s_braised, label: 燒燴入味的雜燴料, role: intermediate}
+- {id: s_steamed, label: 蒸透的扣碗雜燴, role: intermediate}
+- {id: s_plated, label: 倒扣擺盤的雜燴, role: intermediate}
+- {id: s_sauce, label: 米湯芡汁, role: intermediate}
+- {id: s_final, label: 雜燴成品, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切料：切片與切絲，干貝泡發
+  inputs: [i_chicken, i_sea_cucumber, i_ham, i_cooked_chicken, i_fish_maw, i_squid, i_tofu_skin, i_egg_yolk_cake, i_fish, i_bamboo, i_pork_stomach]
+  outputs: [s_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 切片大小, target: 長約5公分、寬約1公分, method: 目測}
+  note: 補寫依據：頁面只點名海參、魚肚、玉蘭片、腐竹、熟豬肚、火腿與熟雞肉切片，其餘主料同樣切成同尺寸的片；火腿與熟雞肉各留10公克切絲，干貝另以溫水泡發備用。
+- id: a2
+  technique: tech/blanch
+  term: 鴿蛋冷水下鍋煮熟後剝殼
+  inputs: [i_pigeon_eggs]
+  outputs: [s_quail_eggs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴿蛋, target: 蛋白凝固、剝殼後表面完整, method: 目測}
+  note: 補寫依據：水量蓋過蛋，冷水起煮，水滾後轉中大火煮4–7分鐘（240–420秒），撈出泡冷水再剝殼。
+- id: a3
+  technique: tech/combine
+  term: 下鍋燒燴：材料、雞湯與調味料同燒，揀去蔥薑
+  inputs: [s_cut, s_quail_eggs, i_shiitake, i_scallop, i_scallion, i_ginger, i_stock, i_salt, i_shaoxing]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁與食材, target: 湯汁略收、食材吸到味道，蔥薑已揀除, method: 試吃}
+  note: 補寫依據：雞湯250毫升對近1公斤材料，家庭炒鍋以中火燒燴5–10分鐘（300–600秒）至湯汁略收；干貝連泡發的水一同下鍋。
+- id: a4
+  technique: tech/combine
+  term: 碼碗後以電鍋蒸透
+  inputs: [s_braised]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: 上籠蒸十分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 香氣與碗的溫度, target: 香氣透出、碗中央摸起來燙手, method: 目測}
+  note: 補寫依據：家中沒有蒸籠，改用電鍋，外鍋加一杯水，碗放進電鍋蒸十分鐘；香菇面朝下墊碗底，碎料放上層。
+- id: a5
+  technique: tech/combine
+  term: 潷出原湯、倒扣、鴿蛋圍邊、擺上火腿絲與雞肉絲
+  inputs: [s_steamed, s_quail_eggs, s_cut]
+  outputs: [s_plated]
+  tool: tool/bowl
+  completion:
+  - {observe: 扣碗與擺盤, target: 香菇朝上、鴿蛋圍成一圈、火腿絲與雞肉絲交叉放在香菇四周, method: 目測}
+  note: 補寫依據：原湯先潷到鍋中留著勾芡；倒扣動作要快，避免湯汁灑出。
+- id: a6
+  technique: tech/combine
+  term: 原湯燒開，勾米湯芡，淋入熟豬油
+  inputs: [s_steamed, i_lard]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 呈米湯般略稠、能掛在匙背, method: 目測}
+  note: 補寫依據：原湯約一碗，中火燒開後邊攪邊煮2–5分鐘（120–300秒）收成薄芡，起鍋前淋入熟豬油拌勻。
+- id: a7
+  technique: tech/combine
+  term: 澆芡於雜燴上，香菇頂放鹹蛋黃，菠菜梗倒插
+  inputs: [s_plated, s_sauce, i_salted_duck_yolk, i_spinach_stem]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品, target: 芡汁均勻覆蓋、鹹蛋黃與菠菜梗立在香菇上, method: 目測}
+  note: 補寫依據：菠菜梗先以滾水汆燙30秒瀝乾再倒插，較好入口；芡汁從盤中央往外澆，避免配料移位。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，盡快吃完, method: null, evidence: null, note: 補寫依據：燴菜放涼後芡汁會變稠、香氣走失，建議趁熱食用。}
+  sensory_target: {color: 湯汁淡褐清亮、配料顏色分明, taste: 鹹鮮醇香、鮮而不腥、不膩口, texture: 海參軟糯、魚肚鬆軟、筍片爽脆、鴿蛋彈嫩}
+notes: {total_min: '60', time_basis: 補寫依據：備料約20分鐘、煮鴿蛋4–7分鐘、燒燴5–10分鐘、電鍋蒸10分鐘、勾芡2–5分鐘、擺盤約5分鐘，合計約60分鐘，超過20分鐘，列為週末菜。}

@@ -538,3 +538,12 @@ concepts:
   - {id: ing/fermented_rice_wine_lees, zh: 紅糟, note: "糟溜蝦仁 2026-12-02"}
   - {id: ing/pork_kidney, zh: 豬腰, note: "爆炒腰花 2026-12-02"}
   - {id: ing/peanut_oil, zh: 花生油, note: "爆炒腰花 2026-12-02"}
+  - {id: ing/potato_sticks, zh: 細馬鈴薯脆條, note: "葡式鹹鱈魚炒蛋 2026-12-02"}
+  - {id: ing/black_olive, zh: 黑橄欖, note: "葡式鹹鱈魚炒蛋 2026-12-02"}
+  - {id: ing/egg_yolk_cake, zh: 蛋黃糕, note: "李鴻章雜燴 2026-12-02"}
+  - {id: ing/pigeon_egg, zh: 鴿蛋, note: "李鴻章雜燴 2026-12-02"}
+  - {id: ing/fish, zh: 淨魚肉, note: "李鴻章雜燴 2026-12-02"}
+  - {id: ing/dried_scallop, zh: 干貝, note: "李鴻章雜燴 2026-12-02"}
+  - {id: ing/dace, zh: 鯪魚, note: "家鄉釀鯪魚 2026-12-02"}
+  - {id: ing/dace_flesh, zh: 鯪魚肉, note: "家鄉釀鯪魚 2026-12-02"}
+  - {id: ing/dried_shiitake, zh: 冬菇, note: "家鄉釀鯪魚 2026-12-02"}
