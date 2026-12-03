@@ -1,0 +1,136 @@
+schema_version: '1.0'
+recipe:
+  id: xianxia_fensi_bao.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xianxia_fensi_bao
+  name:
+    zh_hant: 鮮蝦冬粉煮
+    zh_hans: 鲜虾粉丝煲
+    en: "Braised Shrimp with Glass Noodles, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 白蝦先炸到外殼酥香，再跟冬粉、高湯和黑胡椒肉片醬在湯鍋裡悶煮入味，起鍋前撒上蒜苗絲。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以現成黑胡椒肉片醬加高湯悶煮冬粉，是台灣家庭常見的鍋物做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣美食網站的雜誌食譜，材料與用語都是台灣家庭習慣, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 補寫依據：份量沿用來源標示的 4 人份，未另行推算。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈鮮蝦粉絲煲(3)〉
+    url: "https://www.ytower.com.tw/recipe/B03-1150"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：《快樂廚房雜誌第99期》食譜，材料與作法完整；份量與步驟數字全部照此份。
+  - id: S2
+    title: Cookpad 台灣〈鮮蝦粉絲煲〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25438650"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同菜色的另一種家常做法，僅供做法對照，未採用其材料份量與調味數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/white_shrimp
+  label: 白蝦
+  role: 主料
+  qty: {value: 15, unit: piece, raw_text: 白蝦15隻, evidence: S1, status: sourced}
+- id: i_noodles
+  concept: ing/glass_noodles
+  label: 冬粉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 冬粉2把, evidence: S1, status: sourced}
+- id: i_garlic_sprout
+  concept: ing/garlic_sprout
+  label: 蒜苗絲
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 蒜苗絲2大匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 高湯
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 高湯200㏄, evidence: S1, status: sourced}
+- id: i_black_pepper_sauce
+  concept: ing/black_pepper_pork_sauce
+  label: 黑胡椒肉片醬
+  role: 調料
+  optional: true
+  qty: {value: 3, unit: tbsp, raw_text: 黑胡椒肉片醬3大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 400, unit: ml, raw_text: 取鍋加入油燒熱, evidence: S1, status: inferred, note: 補寫依據：來源只寫加入油、未給油量；以炒鍋炸 15 隻白蝦，油量大約要蓋過蝦身一半，估 400 毫升。}
+states:
+- {id: s_shrimp_prepped, label: 處理好的白蝦, role: intermediate}
+- {id: s_noodles_soaked, label: 泡軟剪短的冬粉, role: intermediate}
+- {id: s_shrimp_fried, label: 炸香的白蝦, role: intermediate}
+- {id: s_sauce, label: 黑胡椒高湯醬汁, role: intermediate}
+- {id: s_final, label: 鮮蝦冬粉煮, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 白蝦去泥腸、開背
+  inputs: [i_shrimp]
+  outputs: [s_shrimp_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦背, target: 蝦背劃開、泥腸清乾淨, method: 目測}
+  note: 補寫依據：來源只寫去泥腸開背，未給時間；處理 15 隻白蝦大約 3 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 冬粉泡入水中至軟後剪短
+  inputs: [i_noodles]
+  outputs: [s_noodles_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冬粉, target: 呈半透明、指甲掐得斷, method: 手觸}
+  note: 補寫依據：來源寫泡入水中至軟、未給時間；用溫水泡約 2 分鐘就掐得斷，泡好剪成好入口的長度。
+- id: a3
+  technique: tech/pan_fry
+  term: 白蝦下油鍋炸至外觀酥脆
+  inputs: [s_shrimp_prepped, i_oil]
+  outputs: [s_shrimp_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 燒熱, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦殼, target: 轉紅、摸起來酥脆, method: 目測}
+  note: 補寫依據：來源只寫炸至外觀酥脆，未給火力與時間；依炒鍋油炸常識以大火炸約 2 分鐘，蝦殼轉紅酥脆就撈起瀝油。
+- id: a4
+  technique: tech/combine
+  term: 高湯與黑胡椒肉片醬拌勻煮 2 分鐘
+  inputs: [i_stock, i_black_pepper_sauce]
+  outputs: [s_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: 煮約2分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 拌勻、表面微滾且香氣出來, method: 目測}
+  note: 補寫依據：來源寫煮約 2 分鐘、未寫火力，以中火加熱到微滾；家中沒有砂鍋，改用湯鍋。
+- id: a5
+  technique: tech/combine
+  term: 放入冬粉與白蝦，蓋鍋略悶煮至入味，撒上蒜苗絲
+  inputs: [s_sauce, s_noodles_soaked, s_shrimp_fried, i_garlic_sprout]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冬粉, target: 吸飽湯汁、顏色轉透且入味, method: 試吃}
+  - {observe: 湯汁, target: 鍋底留少量湯汁、沒有收乾, method: 目測}
+  note: 補寫依據：來源寫略悶煮至冬粉入味、未給火力與時間，以中火悶約 1 分鐘；家中沒有砂鍋，改用湯鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯汁微滾時離火、趁熱連鍋上桌, method: null, evidence: null, note: 補寫依據：鍋物放涼後冬粉會把湯汁吸乾，因此趁熱上桌。}
+  sensory_target: {color: 蝦殼鮮紅、冬粉呈半透明、湯汁深褐, taste: 黑胡椒鹹香帶蝦鮮, texture: 冬粉滑順帶汁、蝦身彈脆}
+notes: {total_min: '10', time_basis: 補寫依據：處理蝦 3 分鐘＋泡冬粉 2 分鐘＋炸蝦 2 分鐘＋煮醬汁 2 分鐘＋悶煮 1 分鐘＝10 分鐘，與來源標示的製作時間相符。}

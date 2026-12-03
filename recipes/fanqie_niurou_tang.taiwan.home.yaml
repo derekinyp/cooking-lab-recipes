@@ -1,0 +1,108 @@
+schema_version: '1.0'
+recipe:
+  id: fanqie_niurou_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fanqie_niurou_tang
+  name:
+    zh_hant: 蕃茄牛肉湯
+    zh_hans: 番茄牛肉汤
+    en: "Tomato Beef Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 蔬菜與蕃茄先以電鍋蒸出甜味，再下牛肉、米酒與鹽續蒸，湯色橘紅、牛肉軟嫩，是單純以電鍋完成的家常湯品。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以電鍋分兩段蒸煮、調味單純的台灣家庭湯品, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台式家常電鍋湯，蔬菜先蒸軟再下肉片, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：牛肉 120 公克、蔬菜合計約 500 公克、水 400 毫升，依每人份肉類 100–120 公克估算，蔬菜蒸後出水使湯量增加，取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蕃茄牛肉湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24656402"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料份量與兩段電鍋蒸煮步驟均取自本頁，未混用其他來源數字。
+  - id: S2
+    title: Cookpad 台灣〈蕃茄牛肉湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16358544"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；同為蕃茄牛肉湯，做法為炒香後下鍋煮，份量與步驟未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛肉
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 牛肉 120克, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛蕃茄
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 牛蕃茄 2顆, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: 高麗菜 150克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 紅蘿蔔 50克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 薑 2片, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒 1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 水 400cc, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依 400 毫升湯量與 2 人份，暫定 1 小匙，起鍋前試味道再調整。, qualitative: 適量}
+states:
+- {id: s_veg_base, label: 蒸軟的蔬菜湯底, role: intermediate}
+- {id: s_final, label: 蕃茄牛肉湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 高麗菜、牛蕃茄、紅蘿蔔洗淨後切成入口大小的塊狀，與薑片、水一起放入電鍋內鍋，外鍋加一杯水蒸至開關跳起。
+  inputs: [i_tomato, i_cabbage, i_carrot, i_ginger, i_water]
+  outputs: [s_veg_base]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: 外鍋1杯水, evidence: S1}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 高麗菜與紅蘿蔔, target: 筷子戳得穿、蕃茄釋出湯色, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫外鍋一杯水，未寫時間與火力；依一般家庭電鍋經驗，外鍋一杯水約蒸 15–20 分鐘，加熱強度以中火計。蔬菜切塊大小一致，蒸的時間才不會落差太大。
+- id: a2
+  technique: tech/combine
+  term: 加入牛肉、米酒與鹽調味，外鍋再加入半杯水續蒸，等開關跳起即完成。
+  inputs: [s_veg_base, i_beef, i_wine, i_salt]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: 外鍋在加入半杯水, evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 牛肉, target: 完全變色、湯汁清澈, method: 目測}
+  - {observe: 湯的味道, target: 鹹淡適中、帶蕃茄微酸, method: 試吃}
+  note: 補寫依據：來源只寫外鍋再加半杯水；依一般家庭電鍋經驗約蒸 8–10 分鐘。牛肉下鍋前用紙巾擦乾，不要沖洗。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放涼前食用, method: null, evidence: null, note: 補寫依據：湯品趁熱上桌風味最好，室溫久放易走味。}
+  sensory_target: {color: 湯色橘紅、帶蕃茄紅, taste: 牛肉鮮甜、蕃茄微酸、鹹淡適中, texture: 牛肉軟嫩、蔬菜軟透}
+notes: {total_min: '35', time_basis: 補寫依據：備料約 10 分鐘，兩次電鍋蒸煮約 25 分鐘（15–20 分鐘＋8–10 分鐘），合計約 35 分鐘；超過 20 分鐘，屬週末菜。}

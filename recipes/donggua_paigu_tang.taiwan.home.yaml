@@ -1,0 +1,149 @@
+schema_version: '1.0'
+recipe:
+  id: donggua_paigu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/donggua_paigu_tang
+  name:
+    zh_hant: 冬瓜排骨湯
+    zh_hans: 冬瓜排骨汤
+    en: "Winter Melon and Pork Rib Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 排骨先汆燙去浮渣，再與冬瓜、薑片同鍋慢煮，湯清味甜、冬瓜軟透，起鍋前以鹽、雞精粉與米酒調味。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 材料與調味單純、一鍋到底的家常湯品，常見於台灣家庭餐桌, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以雞精粉與米酒調味的台式家常湯品，材料以公克與㏄標示, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料合計 400 公克、湯水 700 毫升，依每人份蔬菜 100–150 公克、湯 250–300 毫升估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈冬瓜排骨湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-1282"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料份量、調味料與作法步驟全部取自本頁
+  - id: S2
+    title: Cookpad 台灣〈冬瓜排骨湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24912978"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；僅用於交叉確認材料項目與「先汆燙再入鍋煮」的順序，份量與時間不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 排骨
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 排骨200公克, evidence: S1, status: sourced}
+- id: i_winter_melon
+  concept: ing/winter_melon
+  label: 冬瓜
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 冬瓜200公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 8, unit: g, raw_text: 薑片8公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 700, unit: ml, raw_text: 水700㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1茶匙, evidence: S1, status: sourced}
+- id: i_chicken_bouillon
+  concept: ing/chicken_bouillon_powder
+  label: 雞精粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞精粉1茶匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 米酒1茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_ribs_cut, label: 切好的排骨塊, role: intermediate}
+- {id: s_blanched_ribs, label: 汆燙後的排骨, role: intermediate}
+- {id: s_melon_cut, label: 切好的冬瓜塊, role: intermediate}
+- {id: s_blanched_melon, label: 汆燙後的冬瓜, role: intermediate}
+- {id: s_simmered, label: 未調味的冬瓜排骨湯, role: intermediate}
+- {id: s_final, label: 冬瓜排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 排骨切成小塊備用。
+  inputs: [i_ribs]
+  outputs: [s_ribs_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 排骨塊, target: 大小一致、約一口大小, method: 目測}
+  note: 補寫依據：來源只寫「切小塊」，未寫大小；依一般家常做法切成一口大小，受熱較均勻。
+- id: a2
+  technique: tech/blanch
+  term: 排骨放入滾沸的水中汆燙，撈起後以冷水沖涼、瀝乾備用。
+  inputs: [s_ribs_cut]
+  outputs: [s_blanched_ribs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾沸的水中汆燙約1分鐘撈起, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 約1分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 排骨表面, target: 肉色轉白、浮沫釋出, method: 目測}
+  note: 汆燙用的水另燒一鍋，不計入湯品的 700㏄。
+- id: a3
+  technique: tech/cut
+  term: 冬瓜削去外皮，切成小塊備用。
+  inputs: [i_winter_melon]
+  outputs: [s_melon_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 冬瓜塊, target: 大小相近、厚薄一致, method: 目測}
+  note: 補寫依據：來源只寫「去皮切小塊」，未寫規格；依一般家常做法切成長寬相近的小塊，較易煮透。
+- id: a4
+  technique: tech/blanch
+  term: 冬瓜塊放入滾沸的水中汆燙，撈起後以冷水沖涼、瀝乾備用。
+  inputs: [s_melon_cut]
+  outputs: [s_blanched_melon]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾沸的水中汆燙約1分鐘撈起, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 約1分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 冬瓜塊, target: 邊緣略呈透明、中心仍保有硬度, method: 目測}
+  note: 汆燙用的水與排骨分開，避免湯色混濁。
+- id: a5
+  technique: tech/combine
+  term: 將排骨塊與冬瓜塊放入湯鍋，加入薑片、水，以中火煮至滾沸後轉微火，保持湯面微微滾沸約 30 分鐘。
+  inputs: [s_blanched_ribs, s_blanched_melon, i_ginger, i_water]
+  outputs: [s_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 以中火將冬瓜排骨湯煮至滾沸，轉至微火使湯保持在微微滾沸的狀態下煮約30分鐘, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 約30分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 冬瓜, target: 呈半透明、筷子戳得穿, method: 筷子測試}
+  - {observe: 排骨, target: 肉質軟嫩、輕推可從骨頭分離, method: 筷子測試}
+  note: 來源先以中火煮至滾沸再轉微火慢煮；火力欄位記慢煮階段的微火。
+- id: a6
+  technique: tech/combine
+  term: 放入鹽、雞精粉與米酒拌勻，試味後關火。
+  inputs: [s_simmered, i_salt, i_chicken_bouillon, i_cooking_wine]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯頭, target: 鹹度柔和、帶淡淡米酒香, method: 試吃}
+  note: 補寫依據：來源只寫「放入所有調味料調味即可」，未寫火力與時間；沿用同一鍋的微火，拌勻試味約 30–60 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌、湯面仍在冒煙；室溫放置超過 2 小時不再食用, method: null, evidence: null, note: 補寫依據：湯品宜趁熱食用，室溫久放風味變差也有食安顧慮。}
+  sensory_target: {color: 湯色清亮、略帶乳白, taste: 冬瓜清甜與排骨鮮味，鹹度柔和, texture: 冬瓜軟透、排骨肉軟嫩}
+notes: {total_min: '38', time_basis: 補寫依據：備料 5 分鐘（排骨切塊 2 分鐘、冬瓜去皮切塊 3 分鐘），加上汆燙排骨 1 分鐘、汆燙冬瓜 1 分鐘、慢煮 30 分鐘與調味 1 分鐘，共 38 分鐘；超過 20 分鐘，屬週末菜。}
