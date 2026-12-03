@@ -1,0 +1,150 @@
+schema_version: '1.0'
+recipe:
+  id: kele_jichi.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/kele_jichi
+  name:
+    zh_hant: 可樂雞翅
+    zh_hans: 可乐鸡翅
+    en: "Cola Chicken Wings, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 雞翅先煎至金黃，再用可樂、醬油與米酒燉煮，最後大火收成油亮醬汁，鹹甜下飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以可樂、醬油與米酒燉煮雞翅，是台灣家庭常見的下飯家常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 調味與份量依台灣家庭慣用的醬油、米酒與罐裝可樂配置, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：雞翅 10 隻生重約 500–600 公克，以每人份肉類主菜 100–120 公克估算約 2–3 人，取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈可樂雞翅〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25774614"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源。材料與六道作法完整，份量與步驟皆採用此頁數字。
+  - id: S2
+    title: Cookpad 台灣〈可樂雞翅〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24182205"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源。材料與作法較簡略，僅作交叉參照，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_wing
+  concept: ing/chicken_wing
+  label: 雞翅
+  role: 主料
+  qty: {value: 10, unit: piece, raw_text: 雞翅 10隻, evidence: S1, status: sourced}
+- id: i_cola
+  concept: ing/cola
+  label: 可樂
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 可樂 300ml (1罐), evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 100, unit: ml, raw_text: 醬油 100ml, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒 1大匙, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑片 2-3片, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜頭 2-3瓣, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 熱鍋加少許油, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，取炒鍋煎雞翅約 1 大匙。}
+states:
+- {id: s_wing_scored, label: 劃刀雞翅, role: intermediate}
+- {id: s_wing_browned, label: 煎香雞翅, role: intermediate}
+- {id: s_aromatics_wing, label: 薑蒜炒香雞翅, role: intermediate}
+- {id: s_seasoned, label: 調味液入鍋, role: intermediate}
+- {id: s_braised, label: 燉煮完成雞翅, role: intermediate}
+- {id: s_final, label: 可樂雞翅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞翅擦乾，正反面各劃兩刀
+  inputs: [i_wing]
+  outputs: [s_wing_scored]
+  tool: tool/knife
+  completion:
+  - {observe: 雞翅表面, target: 乾爽無水氣，正反面各有兩道刀痕且未切斷, method: 目測與手觸}
+- id: a2
+  technique: tech/pan_fry
+  term: 熱鍋下油，雞翅煎至兩面金黃
+  inputs: [s_wing_scored, i_oil]
+  outputs: [s_wing_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞翅表面, target: 兩面金黃、雞皮收緊，推動時不黏鍋, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；煎雞翅以中火每面約 3–4 分鐘至金黃。
+- id: a3
+  technique: tech/aromatics
+  term: 加入薑片、蒜頭炒香
+  inputs: [s_wing_browned, i_ginger, i_garlic]
+  outputs: [s_aromatics_wing]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 薑片與蒜頭, target: 香氣出來，薑片邊緣微捲、蒜頭微黃但沒有燒黑, method: 嗅聞與目測}
+  note: 補寫依據：來源未寫火力與時間；爆香以小火至中火 30–120 秒。
+- id: a4
+  technique: tech/combine
+  term: 倒入可樂、醬油、米酒，液體蓋過雞翅一半以上
+  inputs: [s_aromatics_wing, i_cola, i_soy_sauce, i_cooking_wine]
+  outputs: [s_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中液面, target: 調味液拌勻，液面蓋過雞翅一半以上, method: 目測}
+  note: 補寫依據：來源未寫拌勻時間；下液體後略拌 30–60 秒即進入加熱。
+- id: a5
+  technique: tech/braise_red
+  term: 大火煮滾後轉小火，燉煮 10–15 分鐘
+  inputs: [s_seasoned]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 大火煮滾後轉小火, evidence: S1}
+    duration: {min_s: 600, max_s: 900, raw: 10-15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞翅與醬汁, target: 雞翅熟透，筷子戳最厚處能穿過，肉汁清澈不帶粉紅, method: 筷子戳與目測}
+  note: 補寫依據：來源寫明大火煮滾後轉小火燉 10–15 分鐘；禽肉中心需達 74°C，以筷子戳穿與肉汁清澈判斷。
+- id: a6
+  technique: tech/braise_red
+  term: 轉大火收汁，讓醬汁濃稠包裹雞翅
+  inputs: [s_braised]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 轉大火, evidence: S1}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁, target: 醬汁濃稠能裹住雞翅，鍋底氣泡變大、聲音轉響, method: 目測與聽聲音}
+  note: 補寫依據：來源未寫收汁時間；大火收汁約 2–5 分鐘，期間翻動避免鍋底燒焦。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：醬汁含糖，冷卻後會黏稠結塊，建議趁熱食用。}
+  sensory_target: {color: 醬汁紅亮油光，雞翅呈均勻金褐色, taste: 鹹甜平衡，醬油香與可樂甜味融合, texture: 雞皮軟嫩帶醬汁黏度，肉質濕潤不乾柴}
+notes: {total_min: '30', time_basis: 補寫依據：備料約 5 分鐘，煎 6–8 分鐘、炒香 1–2 分鐘、拌勻 1 分鐘、燉煮 10–15 分鐘、收汁 2–5 分鐘，合計約 30 分鐘，屬週末菜。}
