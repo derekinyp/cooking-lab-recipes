@@ -1,0 +1,115 @@
+schema_version: '1.0'
+recipe:
+  id: pobuzi_zhengyu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pobuzi_zhengyu
+  name:
+    zh_hant: 破布子蒸魚
+    zh_hans: 破布子蒸鱼
+    en: "Steamed Fish with Pickled Pobuzi, Taiwanese Style"
+  variant: 台式家常版
+  summary: 破布子連醬汁鋪在魚上，用電鍋蒸到筷子一戳即穿，起鍋補上新鮮蔥段與辣椒，甘鹹鮮嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭以破布子（樹子）蒸魚的日常做法，蔥薑與樹子醬汁調味, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 食材與調味皆為台灣家常慣用，鹹水吳郭魚為常見養殖魚, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈樹子蒸魚/破布子蒸魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24374817"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量、材料與蒸煮時間均取自本頁。
+  - id: S2
+    title: Cookpad 台灣〈破布子蒸魚_電鍋料理〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24141308"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：電鍋外鍋加水、蒸氣冒出後再入鍋的家常作法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/fresh_fish
+  label: 鹹水吳郭魚
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 鹹水吳郭魚：中型2尾, evidence: S1, status: sourced}
+- id: i_pobuzi
+  concept: ing/pickled_pobuzi
+  label: 樹子（破布子）
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 甘醇樹子(破布子含醬汁)：3T, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 青蔥：2支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 子薑（嫩薑）
+  role: 輔料
+  qty: {value: 10, unit: slice, raw_text: 子薑：10片, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 紅辣椒：1條, evidence: S1, status: sourced}
+- id: i_seasoning
+  concept: ing/seasoning_powder
+  label: 鮮味炒手
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鮮味炒手：1t, evidence: S1, status: sourced}
+states:
+- {id: s_prep, label: 蔥段、薑片與辣椒片, role: intermediate}
+- {id: s_arranged, label: 擺好盤的生魚, role: intermediate}
+- {id: s_steamed, label: 蒸熟的魚, role: intermediate}
+- {id: s_final, label: 破布子蒸魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 青蔥切段，子薑切片，紅辣椒切斜刀
+  inputs: [i_scallion, i_ginger, i_chili]
+  outputs: [s_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 蔥段、薑片與辣椒片, target: 長短厚薄一致，方便同時熟透, method: 目測}
+  note: 補寫依據：辛香料切段、切片與切斜刀約需 3 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 魚盤先均勻鋪上蔥段，放上擦乾並切過斜刀的生魚，鋪辣椒片（不辣的那份先省略），淋上樹子與醬汁，撒上 1 小匙鮮味炒手
+  inputs: [i_fish, s_prep, i_pobuzi, i_seasoning]
+  outputs: [s_arranged]
+  tool: tool/bowl
+  completion:
+  - {observe: 魚身與醬汁, target: 樹子與醬汁均勻鋪滿魚身，調味料撒勻, method: 目測}
+  note: 補寫依據：生魚刮鱗後以廚房紙巾擦乾、不沖洗；魚盤先鋪蔥段可避免沾盤；處理魚與擺盤約需 6 分鐘。
+- id: a3
+  technique: tech/steam
+  term: 電鍋外鍋加水，按下開關，待蒸氣冒出後放入魚盤，蓋上鍋蓋蒸 7 分鐘，魚厚一些可蒸 6 到 8 分鐘
+  inputs: [s_arranged]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium_high, raw: 轉中大火, evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: 蒸煮7分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚背最厚處, target: 筷子可輕易穿透、不沾黏魚肉, method: 以筷子測試}
+  note: 補寫依據：家中以電鍋取代蒸鍋，外鍋加水、待蒸氣冒出再放魚盤；時間照來源 7 分鐘，魚較厚時 6 至 8 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 開蓋夾除上層的蔥段與辣椒，換上新鮮的蔥段與紅辣椒
+  inputs: [s_steamed, i_scallion, i_chili]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 表面裝飾, target: 換上翠綠新鮮的蔥段與辣椒，魚身完整不破, method: 目測}
+  note: 補寫依據：換蔥約需 2 分鐘，起鍋後趁熱上桌。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌, method: null, evidence: null, note: 補寫依據：蒸魚放涼後肉質轉硬，起鍋後 10 分鐘內食用。}
+  sensory_target: {color: 魚身白淨、樹子醬汁呈琥珀色, taste: 甘鹹帶鮮、破布子回甘, texture: 魚肉細嫩、筷子一夾就開}
+notes: {total_min: '18', time_basis: 補寫依據：備料 3 分鐘＋處理魚與擺盤 6 分鐘＋蒸 7 分鐘＋換蔥 2 分鐘。}
