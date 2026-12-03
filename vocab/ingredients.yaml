@@ -675,3 +675,8 @@ concepts:
   - {id: ing/leek, zh: 韭蔥, note: "維也納牛肉湯煮牛肉 2026-12-02"}
   - {id: ing/horseradish, zh: 新鮮辣根, note: "維也納牛肉湯煮牛肉 2026-12-02"}
   - {id: ing/aromatics, zh: 蔥薑蒜, note: "徐州地鍋雞 2026-12-02"}
+  - {id: ing/veal_shoulder, zh: 小牛肩肉或胸肉, note: "法式奶油燉小牛肉 2026-12-02"}
+  - {id: ing/frozen_peas, zh: 冷凍豌豆, note: "英式豌豆濃湯 2026-12-02"}
+  - {id: ing/mint, zh: 新鮮薄荷葉, note: "英式豌豆濃湯 2026-12-02"}
+  - {id: ing/dried_tofu_skin, zh: 豆皮, note: "乾炸響鈴 2026-12-02"}
+  - {id: ing/sweet_paprika, zh: 紅甜椒粉, note: "西班牙蒜湯 2026-12-02"}

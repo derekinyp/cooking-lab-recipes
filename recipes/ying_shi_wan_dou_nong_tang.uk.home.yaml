@@ -1,0 +1,195 @@
+schema_version: '1.0'
+recipe:
+  id: ying_shi_wan_dou_nong_tang.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_shi_wan_dou_nong_tang
+  name:
+    zh_hant: 英式豌豆濃湯
+    zh_hans: 英式豌豆浓汤
+    en: "British Pea Soup, Home Style"
+  variant: 家常版
+  summary: 冷凍豌豆與炒軟的洋蔥、蒜末用雞高湯短煮，用湯杓壓碎成濃湯，最後拌入鮮奶油與檸檬汁，撒上薄荷與白胡椒。
+  cuisine:
+  - {id: cuisine/british, basis: 豌豆湯是英國家常湯品, claim: primary, evidence: S1}
+  - {id: region/uk, basis: 源自英國, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 主來源標示 4 人份；冷凍豌豆 500 公克，每人約 125 公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Meowchelin〈英式豌豆湯 British Pea Soup〉
+    url: "https://themeowchelin.com/recipe/british-pea-soup"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量、材料與各段步驟時間均取自本頁，未混用其他來源數字
+  - id: S2
+    title: "BBC Good Food〈Pea & mint soup〉"
+    url: "https://www.bbcgoodfood.com/recipes/pea-mint-soup/amp"
+    level: B
+    type: media
+    accessed: '2026-12-04'
+    note: 佐證來源；核對豌豆短煮、薄荷後下、打泥後再拌入奶類與酸味的順序，份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_peas
+  concept: ing/frozen_peas
+  label: 冷凍豌豆
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 冷凍豌豆 500 g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1 顆（中型）, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: 大蒜 1 瓣, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 25, unit: g, raw_text: 無鹽牛油 25 g, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 雞高湯 500 ml, evidence: S1, status: sourced}
+- id: i_mint
+  concept: ing/mint
+  label: 新鮮薄荷葉
+  role: 香料
+  qty: {value: 6, unit: slice, raw_text: 新鮮薄荷 6, evidence: S1, status: sourced, note: 來源寫 6，以片計，另留幾片表面裝飾}
+- id: i_cream
+  concept: ing/fresh_cream
+  label: 動物性鮮奶油
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 鮮奶油 2 大匙, evidence: S1, status: sourced, note: 1 大匙拌入湯中，另 1 大匙淋面}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: sourced, note: 來源只寫適量，實際用量依口味調整}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 白胡椒 適量, evidence: S1, status: sourced, note: 來源只寫適量，實際用量依口味調整}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 檸檬汁 1 小匙, evidence: S1, status: sourced}
+states:
+- {id: s_onion_diced, label: 洋蔥丁, role: intermediate}
+- {id: s_garlic_minced, label: 蒜末, role: intermediate}
+- {id: s_onion_soft, label: 炒軟的洋蔥, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥與蒜末, role: intermediate}
+- {id: s_stock_hot, label: 滾熱的雞高湯, role: intermediate}
+- {id: s_pea_coarse, label: 煮好的豌豆湯料, role: intermediate}
+- {id: s_puree, label: 壓碎的豌豆濃湯, role: intermediate}
+- {id: s_seasoned, label: 調好味的豌豆濃湯, role: intermediate}
+- {id: s_final, label: 英式豌豆濃湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥切丁、大蒜切末
+  inputs: [i_onion, i_garlic]
+  outputs: [s_onion_diced, s_garlic_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥, target: 切成約 1 公分的小丁，大小相近, method: 目測}
+  - {observe: 大蒜, target: 切成細末、沒有大塊蒜粒, method: 目測}
+  note: 補寫依據：來源只寫洋蔥切碎、大蒜切末，未給備料時間；一般家庭切 1 顆洋蔥與 1 瓣蒜約 5 分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 牛油融化後把洋蔥炒軟
+  inputs: [i_butter, s_onion_diced]
+  outputs: [s_onion_soft]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 3 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 變軟、略呈透明，但沒有上色, method: 目測}
+- id: a3
+  technique: tech/aromatics
+  term: 下蒜末炒香
+  inputs: [s_onion_soft, s_garlic_minced]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 30, raw: 30 秒, is_guide: false, status: sourced}
+  completion:
+  - {observe: 蒜末, target: 聞到蒜香、顏色仍是淺黃沒有變褐, method: 目測}
+  note: 補寫依據：來源只寫蒜末炒 30 秒、未寫火力；接在洋蔥之後維持中火，30 秒內炒香即可，避免蒜末焦苦。
+- id: a4
+  technique: tech/combine
+  term: 倒入雞高湯煮滾
+  inputs: [s_aromatics, i_stock]
+  outputs: [s_stock_hot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 整鍋滾動、邊緣冒出持續的氣泡, method: 目測}
+  note: 補寫依據：來源只寫倒入雞高湯、煮滾，未給火力與時間；500 毫升高湯在湯鍋中以中大火約 1.5 分鐘沸騰，火力依煮的常識範圍取中大火。
+- id: a5
+  technique: tech/combine
+  term: 加豌豆與薄荷，重新煮滾後只煮 3 分鐘
+  inputs: [s_stock_hot, i_peas, i_mint]
+  outputs: [s_pea_coarse]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 只煮 3 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 豌豆, target: 豌豆變軟、湯色仍是翠綠, method: 目測}
+  - {observe: 香氣, target: 聞得到薄荷的清涼味, method: 鼻聞}
+  note: 補寫依據：來源只寫重新煮滾後只煮 3 分鐘、未寫火力；取中大火維持小滾，豌豆久煮會失綠、甜味也會變淡，薄荷在起鍋前才下。
+- id: a6
+  technique: tech/smash
+  term: 轉小火，用湯杓背面把豌豆貼著鍋壁壓碎成濃湯
+  inputs: [s_pea_coarse]
+  outputs: [s_puree]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯體, target: 大部分豌豆都已壓破，湯變濃稠、還帶一點顆粒, method: 目測}
+  - {observe: 口感, target: 舀起時濃稠、豌豆皮不會整顆完整, method: 試吃}
+  note: 補寫依據：來源用手持攪拌棒打至完全滑順；清單規定不用攪拌棒或果汁機、改壓碎。豌豆煮 3 分鐘已軟，用湯杓背面在鍋裡壓約 4 分鐘可壓破大部分豌豆。
+- id: a7
+  technique: tech/combine
+  term: 拌入鮮奶油、檸檬汁，用鹽與白胡椒調味
+  inputs: [s_puree, i_cream, i_lemon, i_salt, i_pepper]
+  outputs: [s_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 味道, target: 豌豆的甜味明顯，酸味只作提味、不搶味, method: 試吃}
+  - {observe: 濃度, target: 湯匙舀起會緩慢流下，不會整團堆在匙上, method: 目測}
+  note: 補寫依據：來源未寫火力，拌入鮮奶油與檸檬汁時轉小火或先離火，避免鮮奶油分離、湯色轉暗；此處只拌入 1 大匙鮮奶油，另 1 大匙留作淋面，太稠可加少量高湯調整。
+- id: a8
+  technique: tech/combine
+  term: 盛碗，淋鮮奶油、放薄荷葉、磨白胡椒
+  inputs: [s_seasoned, i_cream, i_mint, i_pepper]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: 2 min, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯面, target: 一圈鮮奶油、幾片薄荷葉，表面現磨白胡椒, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗上桌，沒吃完的 2 小時內冷藏, method: null, evidence: null, note: 補寫依據：湯裡有鮮奶油，離火後不宜久放室溫。}
+  sensory_target: {color: 翠綠色, taste: 以豌豆清甜為主，尾韻帶薄荷清涼與檸檬微酸, texture: 濃稠、帶一點豌豆顆粒}
+notes: {total_min: '20', time_basis: 補寫依據：備料 5 分鐘、炒洋蔥 3 分鐘、蒜末 30 秒、煮滾高湯 1.5 分鐘、煮豌豆 3 分鐘、壓碎 4 分鐘、拌入調味 1 分鐘、盛碗 2 分鐘，合計約 20 分鐘，平日可做。}
