@@ -479,6 +479,7 @@ concepts:
   - {id: ing/shredded_nori, zh: 海苔絲, note: "日式蕎麥涼麵 2026-12-02"}
   - {id: ing/cold_boiled_water, zh: 涼開水, note: "日式蕎麥涼麵 2026-12-02"}
   - {id: ing/raw_peanut, zh: 生花生, note: "滷豬腳 2026-12-02"}
+  - {id: ing/peanut_powder, zh: 花生粉, alt: [花生粉末], note: "刈包 2026-12-03"}
   - {id: ing/beef_rib_finger, zh: 牛肋條, note: "蕃茄燉牛肉 2026-12-02"}
   - {id: ing/udon_noodle, zh: 烏龍麵, note: "日式炒烏龍麵 2026-12-02"}
   - {id: ing/fish_cake, zh: 魚板, note: "日式炒烏龍麵 2026-12-02"}
@@ -499,3 +500,6 @@ concepts:
   - {id: ing/cooked_noodles, zh: 熟麵條, note: "大滷麵 2026-12-02"}
   - {id: ing/white_rice, zh: 白米, note: "白粥 2026-12-02"}
   - {id: ing/umeboshi, zh: 梅干, note: "白粥 2026-12-02"}
+  - {id: ing/frozen_dumplings, zh: 冷凍水餃, note: "煎餃 2026-12-02"}
+  - {id: ing/steamed_bun, zh: 饅頭, note: "刈包 2026-12-02"}
+  - {id: ing/alfalfa_sprout, zh: 苜蓿芽, note: "刈包 2026-12-02"}

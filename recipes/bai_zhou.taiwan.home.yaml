@@ -1,0 +1,131 @@
+schema_version: '1.0'
+recipe:
+  id: bai_zhou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bai_zhou
+  name:
+    zh_hant: 白粥
+    zh_hans: 白粥
+    en: "Plain Rice Porridge, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 白米加水煮滾後轉小火慢熬，熬成米粒軟糯、粥汁濃稠的清粥，配梅干與鹽昆布一起上桌。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭日常的清粥做法，米加水慢熬，配料用梅干與鹽昆布, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭早餐與胃口不好時常煮的白粥, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：白米 160 公克加水 710 毫升，煮成約 870 毫升的粥，以每份約 290 毫升計，約 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈白粥〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/22559741"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法順序依此頁，米 160 公克、水 710 毫升、鹽 2 公克，配料梅干與鹽昆布
+  - id: S2
+    title: The Bittman Project〈Basic White Congee〉
+    url: "https://bittmanproject.com/recipe/basic-white-congee-%E7%99%BD%E7%B2%A5-baizhou/"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：水滾後下泡過的米，再滾後轉小火加蓋慢熬，偶爾攪拌避免黏鍋底
+  - id: S3
+    title: Dim Sum Guide〈Plain Congee〉
+    url: "https://dimsumguide.com/site/view/Plain-Congee"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：大火煮滾後轉小火，蓋子留縫續煮，邊煮邊攪拌
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice
+  concept: ing/white_rice
+  label: 白米
+  role: 主料
+  qty: {value: 160, unit: g, raw_text: 米 160g, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 710, unit: ml, raw_text: 水 710ml, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 鹽 2g, evidence: S1, status: sourced}
+- id: i_umeboshi
+  concept: ing/umeboshi
+  label: 梅干
+  role: 輔料
+  qty: {value: 3, unit: piece, qualitative: 適量, raw_text: 梅干 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量」，以每碗 1 顆、共 3 顆計}
+- id: i_salt_kombu
+  concept: ing/kombu
+  label: 鹽昆布
+  role: 輔料
+  qty: {value: 6, unit: g, qualitative: 適量, raw_text: 鹽昆布 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量」，以每碗約 2 公克、共 6 公克計}
+states:
+- {id: s_rice_soaked, label: 泡好的白米, role: intermediate}
+- {id: s_porridge_boiling, label: 煮滾的粥水, role: intermediate}
+- {id: s_porridge, label: 熬好的白粥, role: intermediate}
+- {id: s_seasoned_porridge, label: 調好味的白粥, role: intermediate}
+- {id: s_final, label: 白粥, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 白米洗淨後泡水，瀝乾備用
+  inputs: [i_rice]
+  outputs: [s_rice_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 泡水10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 白米, target: 米粒吸飽水、瀝乾後不再滴水, method: 目測}
+  note: 補寫依據：來源寫「米泡水10分鐘後瀝乾」，泡水時間照原文十分鐘，洗米與瀝乾在同一段完成
+- id: a2
+  technique: tech/combine
+  term: 米與水入湯鍋，以中大火煮滾
+  inputs: [s_rice_soaked, i_water]
+  outputs: [s_porridge_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中粥水, target: 整鍋大滾、米粒隨滾水翻動, method: 目測}
+  note: 補寫依據：來源以機器程序「入爐內輸入No.126」烹調，未寫火力與時間，改以湯鍋在瓦斯爐上中大火煮滾，約 4–5 分鐘
+- id: a3
+  technique: tech/combine
+  term: 轉小火，鍋蓋留縫，慢熬成粥
+  inputs: [s_porridge_boiling]
+  outputs: [s_porridge]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 米粒與粥汁, target: 米粒開花、粥汁濃稠並微微附著鍋邊, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依一般家庭熬粥做法以小火慢熬 15–20 分鐘，中途偶爾攪拌避免黏底；佐證見 S2、S3 的煮滾後轉小火加蓋慢熬
+- id: a4
+  technique: tech/combine
+  term: 加鹽拌勻
+  inputs: [s_porridge, i_salt]
+  outputs: [s_seasoned_porridge]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 鹹味, target: 鹹淡均勻、不死鹹, method: 試吃}
+  note: 補寫依據：來源寫「烹調完成，加鹽使用橡皮刮刀攪拌」，在家中用鍋裡的刮刀或湯匙拌到鹽散開即可
+- id: a5
+  technique: tech/combine
+  term: 盛碗，佐梅干與鹽昆布食用
+  inputs: [s_seasoned_porridge, i_umeboshi, i_salt_kombu]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 配料, target: 每碗粥面都擺上梅干與鹽昆布, method: 目測}
+  note: 補寫依據：來源寫「添加梅干及鹽昆布食用」，份量依「適量」以每碗 1 顆梅干、約 2 公克鹽昆布計
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，粥未放涼前吃完, method: null, evidence: null, note: 補寫依據：白粥放涼後會更稠、米香也變淡，宜趁熱食用}
+  sensory_target: {color: 米白帶點透亮, taste: 米香清甜、淡鹹, texture: 米粒軟糯、粥汁濃稠滑順}
+notes: {total_min: '40', time_basis: 補寫依據：洗米備料約 3 分鐘＋泡水 10 分鐘＋煮滾 5 分鐘＋小火熬煮 20 分鐘＋拌鹽與盛碗約 2 分鐘，合計約 40 分鐘；超過 20 分鐘，列為週末菜}
