@@ -1,0 +1,174 @@
+schema_version: '1.0'
+recipe:
+  id: mei_shi_zha_ji.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mei_shi_zha_ji
+  name:
+    zh_hant: 美式炸雞
+    zh_hans: 美式炸鸡
+    en: "American Fried Chicken, Home Style"
+  variant: 美式家常版
+  summary: 大雞腿先用醬油、米酒與洋蔥末醃入味，再裹上脆漿粉調的薄麵糊油炸，外皮金黃酥脆、雞肉多汁。
+  cuisine:
+  - {id: cuisine/american, basis: 網站將此道列在西式料理主菜，作法為醃後裹麵糊油炸的美式炸雞, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 菜名即美式炸雞，站上分類為西式料理，屬美國家常炸雞做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料為大雞腿 2 隻，每隻切成 2 塊，以每人一隻腿估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈美式炸雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-192"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與作法步驟皆以此頁為準，出自《30種炸雞秘方曝光》；頁面另註明用脆漿粉可增加奶香、炸好不易回軟。
+  - id: S2
+    title: 楊桃美食網〈美式炸雞(1)〉
+    url: "https://www.ytower.com.tw/recipe/A03-413"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：另一份美式炸雞食譜，採麵粉、蛋液、麵包粉三段裹粉再回炸，作為裹粉與搶酥順序的對照。
+  extracted_by: [doubao]
+ingredients:
+- id: i_leg
+  concept: ing/chicken_leg
+  label: 大雞腿
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 大雞腿2隻, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 蛋1顆, evidence: S1, status: sourced}
+- id: i_cake_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 低筋麵粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以拌入麵糊約 1 大匙估算。}
+- id: i_batter_flour
+  concept: ing/crispy_batter_flour
+  label: 脆漿粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 脆漿粉1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 4, unit: tbsp, qualitative: 適量, raw_text: 水適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，以拌成可薄薄掛筷的麵糊約 4 大匙估算。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 油1小匙, evidence: S1, status: sourced}
+- id: i_dust_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉（拍粉用）
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, qualitative: 少許, raw_text: 將作法1的大雞腿拍上薄薄的一層低筋麵粉(份量外), evidence: S1, status: inferred, note: 補寫依據：來源註明份量外，以拍薄層約 2 大匙估算。}
+- id: i_fry_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 倒入約1/2鍋的油量, evidence: S1, status: inferred, note: 補寫依據：來源只寫約半鍋油，以一般炒鍋半鍋約 500 毫升估算。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥末
+  role: 輔料
+  qty: {value: 2, unit: tbsp, qualitative: 少許, raw_text: 洋蔥末少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以約 2 大匙估算。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 薑片2片, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 生抽1小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 砂糖少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以約 1 小匙估算。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 黑胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以約半小匙估算。}
+states:
+- {id: s_marinated, label: 醃入味的雞腿, role: intermediate}
+- {id: s_batter, label: 脆漿麵糊, role: intermediate}
+- {id: s_coated, label: 裹好麵糊的雞腿, role: intermediate}
+- {id: s_fried, label: 炸至定型的雞腿, role: intermediate}
+- {id: s_final, label: 美式炸雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞腿擦乾後每隻切成兩塊，與洋蔥末、薑片、醬油、米酒、砂糖、黑胡椒粉拌勻，醃約 30 分鐘至入味。
+  inputs: [i_leg, i_onion, i_ginger, i_soy, i_wine, i_sugar, i_black_pepper]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 以所有醃料醃約30分鐘至入味備用, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞腿表面, target: 均勻沾附醃料、洋蔥與黑胡椒香氣明顯, method: 目測與聞香}
+  note: 補寫依據：來源寫洗淨切塊，家中做法改為擦乾，避免帶水下油鍋油爆；醃料拌勻後加蓋放冰箱，中途翻面一次。
+- id: a2
+  technique: tech/combine
+  term: 脆漿粉、低筋麵粉、蛋、水與 1 小匙食用油拌成濃稠可掛筷的麵糊。
+  inputs: [i_batter_flour, i_cake_flour, i_egg, i_water, i_oil]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 45, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊, target: 沒有粉粒，舀起時能薄薄掛在筷子上, method: 目測}
+  note: 補寫依據：來源只寫「將材料B均勻混合成麵糊狀」，未給時間，依一般做法拌約 45–60 秒至無粉粒。
+- id: a3
+  technique: tech/combine
+  term: 雞腿表面先拍上薄薄一層低筋麵粉，再整塊裹上脆漿麵糊。
+  inputs: [s_marinated, i_dust_flour, s_batter]
+  outputs: [s_coated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿, target: 表面均勻覆蓋麵糊、看不到裸露的雞皮, method: 目測}
+  note: 補寫依據：來源未給裹粉時間，依一般做法約 1.5–2 分鐘；先拍薄粉可讓麵糊附著更牢。
+- id: a4
+  technique: tech/pan_fry
+  term: 炒鍋倒入約半鍋油，中火燒熱後放入雞腿，轉小火炸約 4 分鐘。
+  inputs: [s_coated, i_fry_oil]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 隨即轉小火炸約4分鐘, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: 隨即轉小火炸約4分鐘, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞腿外層, target: 麵糊定型、顏色轉為淺黃，鍋邊油泡細密, method: 目測}
+  note: 補寫依據：來源寫以中火燒熱後轉小火，油量約半鍋；油面開始冒出細泡再下鍋，雞腿下鍋後先不翻動，等外層定型再翻面。
+- id: a5
+  technique: tech/pan_fry
+  term: 轉中火再炸約 1 分鐘，至表面金黃酥脆後起鍋瀝油。
+  inputs: [s_fried]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 再轉為中火炸約1分鐘至表面呈金黃色, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 再轉為中火炸約1分鐘至表面呈金黃色, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞腿表面與最厚處, target: 外皮金黃酥脆，筷子戳最厚處能穿透、流出的汁液清澈, method: 目測與筷子測試}
+  - {observe: 靠骨頭的肉, target: 挑最大塊從骨頭旁切開，肉不帶粉紅、骨邊沒有血水；還有粉紅就轉小火再炸 2–3 分鐘再看, method: 切開看}
+  note: 補寫依據：來源只寫炸至金黃，未給熟度判斷；雞腿較厚時以筷子戳最厚處能穿透、汁液清澈為準，禽肉中心需達 74°C，必要時延長 1–2 分鐘，起鍋後瀝油 1–2 分鐘再盛盤。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋瀝油後趁熱上桌，放超過 10 分鐘外皮會回軟, method: null, evidence: null, note: 補寫依據：炸物離鍋後水氣回吸，外皮約 10 分鐘後開始變軟。}
+  sensory_target: {color: 金黃色，邊角略深, taste: 醬油、洋蔥與黑胡椒的鹹香，尾韻帶一點米酒的甜, texture: 外皮酥脆、裡頭雞肉多汁不乾}
+notes: {total_min: '43', time_basis: 補寫依據：備料約 5 分鐘、醃 30 分鐘、調麵糊約 1 分鐘、裹粉約 2 分鐘、油炸 4 分鐘與 1 分鐘，合計約 43 分鐘，超過 20 分鐘，列為週末菜。}

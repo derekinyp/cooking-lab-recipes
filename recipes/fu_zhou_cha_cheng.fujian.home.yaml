@@ -1,0 +1,129 @@
+schema_version: '1.0'
+recipe:
+  id: fu_zhou_cha_cheng.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_zhou_cha_cheng
+  name:
+    zh_hant: 福州插蟶
+    zh_hans: 福州插蛏
+    en: "Fuzhou-Style Razor Clams Steamed in Shaoxing Wine, Home Style"
+  variant: 家常版
+  summary: 老蟶立著插進碗裡，只用薑、鹽與紹興酒提味，電鍋蒸到殼開，湯鮮肉嫩。
+  cuisine:
+  - {id: region/fujian, basis: 福州傳統做法，當地年節與酒席常見的一道菜, claim: primary, evidence: S1}
+  - {id: cuisine/min, basis: 閩菜家常海鮮，以蒸法吃老蟶的原味, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料 500 公克帶殼老蟶，以每人份約 250 公克帶殼貝類計，取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 美食天下〈插酒蟶〉
+    url: "https://home.meishichina.com/recipe-431774.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：福州插酒蟶的家常做法，含份量、泡鹽水去沙與蒸 10 分鐘的完整步驟。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cheng
+  concept: ing/razor_clam
+  label: 老蟶
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 老蟶 500g, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 30, unit: g, raw_text: 福建老酒 30g, evidence: S1, status: sourced}
+  note: 補寫依據：來源用福建老酒，屬黃酒，台灣家庭以紹興酒替代，份量照來源 30 公克。
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 生薑 10g, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 蔥葉 10g, evidence: S1, status: sourced}
+  note: 來源寫蔥葉，取蔥綠部分切成蔥花。
+- id: i_salt_soak
+  concept: ing/sea_salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 一勺鹽, evidence: S1, status: inferred, note: 補寫依據：來源寫「一勺鹽」未給匙量，以 1 大匙（約 15 公克）計，用於泡 500 公克老蟶的鹽水。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, qualitative: 少許, raw_text: 少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許鹽」，以 2 公克估算，排碗時調味用。}
+states:
+- {id: s_soaked, label: 吐淨沙的老蟶, role: intermediate}
+- {id: s_ginger, label: 薑絲, role: intermediate}
+- {id: s_scallion, label: 蔥花, role: intermediate}
+- {id: s_arranged, label: 入碗調味的老蟶, role: intermediate}
+- {id: s_steamed, label: 蒸熟的老蟶, role: intermediate}
+- {id: s_final, label: 福州插蟶, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 老蟶刷洗後泡鹽水吐沙
+  inputs: [i_cheng, i_salt_soak]
+  outputs: [s_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 浸泡1個小時, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 盆底與水色, target: 水略濁、盆底沉沙，蟶身不再吐泥, method: 目測}
+  note: 補寫依據：來源寫「洗乾淨，放入一勺鹽，浸泡 1 個小時」，水量需蓋過老蟶；泡好後再逐隻刷洗外殼。
+- id: a2
+  technique: tech/cut
+  term: 薑切絲、青蔥切蔥花
+  inputs: [i_ginger, i_scallion]
+  outputs: [s_ginger, s_scallion]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑絲與蔥花, target: 薑絲粗細如牙籤，蔥花大小一致, method: 目測}
+  note: 補寫依據：來源只寫「切絲」「切蔥花」，未給時間，依一般家庭切配料約 3 分鐘估算。
+- id: a3
+  technique: tech/combine
+  term: 老蟶立著插進碗裡，鋪薑絲、撒鹽、淋酒
+  inputs: [s_soaked, s_ginger, i_salt, i_wine]
+  outputs: [s_arranged]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗裡的老蟶, target: 每隻立起、殼口朝上，湯汁留在碗裡, method: 目測}
+  note: 補寫依據：來源寫「插入碗裡，放入少許鹽」「倒入 30g 老酒」，未給時間，排碗約 4 分鐘估算；薑絲鋪碗底再插蟶。
+- id: a4
+  technique: tech/combine
+  term: 整碗放入電鍋，外鍋加半杯水蒸 10 分鐘
+  inputs: [s_arranged]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: 大火蒸10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蟶殼與湯汁, target: 殼全開、湯汁清澈沸騰, method: 目測}
+  - {observe: 蟶肉, target: 筷子戳得穿、不緊縮, method: 試吃}
+  note: 補寫依據：家中沒有蒸籠，改用電鍋，外鍋加半杯水，水氣上來後放碗、蓋鍋蓋，開關跳起約 10 分鐘；來源的「大火」以電鍋全火對應。
+- id: a5
+  technique: tech/combine
+  term: 撒上蔥花，趁熱上桌
+  inputs: [s_steamed, s_scallion]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥花與湯面, target: 蔥花均勻散開、香氣冒出, method: 目測}
+  note: 補寫依據：來源寫「撒上蔥花即可」，未給時間，以 1 分鐘計。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 10 分鐘內趁熱上桌, method: null, evidence: null, note: 補寫依據：貝類冷掉後肉質變硬、腥味變明顯，建議 10 分鐘內上桌。}
+  sensory_target: {color: 湯色淡金、蔥花翠綠, taste: 酒香清雅、蟶的鮮甜明顯、鹹度輕, texture: 蟶肉彈嫩、湯汁飽滿}
+notes: {total_min: '78', time_basis: 補寫依據：泡鹽水 60 分鐘＋切配料 3 分鐘＋排碗 4 分鐘＋電鍋蒸 10 分鐘＋撒蔥 1 分鐘，合計約 78 分鐘；超過 20 分鐘，屬週末菜。}

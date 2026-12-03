@@ -1,0 +1,366 @@
+schema_version: '1.0'
+recipe:
+  id: ying_shi_mu_yang_ren_pai.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_shi_mu_yang_ren_pai
+  name:
+    zh_hant: 英式牧羊人派
+    zh_hans: 英式牧羊人派
+    en: "English Shepherd's Pie, Home Style"
+  variant: 家常版
+  summary: 炒香的絞肉與蔬菜醬鋪底，蓋上帶起司的馬鈴薯泥，用厚底鍋小火悶到邊緣醬汁滾沸，薯泥綿密、醬汁濃郁。
+  cuisine:
+  - {id: cuisine/british, basis: 牧羊人派是英國家常菜，羊絞肉醬上鋪馬鈴薯泥, claim: primary, evidence: null}
+  - {id: region/uk, basis: 源自英國與愛爾蘭鄉間, claim: primary, evidence: null}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料絞肉 450 公克，以每人 100～120 公克生重推算約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈英式牧羊人派〉
+    url: "https://icook.tw/recipes/72212"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，份量與作法以其標示為準
+  extracted_by: [doubao]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 黃金馬鈴薯
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: 黃金馬鈴薯 Yukon Gold Potatoes 1~1 1/2 磅, evidence: S1, status: sourced, note: 補寫依據：1～1 又 1/2 磅約 450～680 公克，取 450 公克為基準，馬鈴薯較大時可加到 680 公克。}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "[馬鈴薯泥]無鹽奶油 1 大匙"
+    evidence: S1
+    status: sourced
+- id: i_nutmeg
+  concept: ing/nutmeg_powder
+  label: 肉荳蔻粉
+  role: 香料
+  qty:
+    value: 0.125
+    unit: tsp
+    raw_text: "[馬鈴薯泥]肉荳蔻粉 ground nutmeg （依喜好或省略） 1 小撮"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：一小撮約為 1/8 小匙，可依喜好省略。
+- id: i_salt_pepper_mash
+  concept: ing/salt_and_pepper
+  label: 鹽及研磨胡椒
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "[馬鈴薯泥]鹽及研磨胡椒 適量"
+    evidence: S1
+    status: sourced
+- id: i_yogurt
+  concept: ing/greek_yogurt
+  label: 希臘優格
+  role: 輔料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: "[馬鈴薯泥]希臘優格 Greek Yogurt 2 大匙"
+    evidence: S1
+    status: sourced
+- id: i_cheese
+  concept: ing/cheddar
+  label: 刨絲切達起司
+  role: 輔料
+  qty:
+    value: 55
+    unit: g
+    raw_text: "[馬鈴薯泥]愛爾蘭切達起司，刨絲 Irish Cheddar Cheese 2~3 oz"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：2～3 盎司約 55～85 公克，取 55 公克為基準，喜歡起司味可加到 85 公克。
+- id: i_milk
+  concept: ing/milk
+  label: 鮮奶
+  role: 液體
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: "[馬鈴薯泥]鮮奶（依薯泥濕度調整） 2 大匙"
+    evidence: S1
+    status: sourced
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "[愛爾蘭肉醬]烹調用橄欖油 1 大匙"
+    evidence: S1
+    status: sourced
+- id: i_onion
+  concept: ing/onion
+  label: 甜洋蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: cup
+    raw_text: "[愛爾蘭肉醬]甜洋蔥，切丁 1 杯"
+    evidence: S1
+    status: sourced
+- id: i_meat
+  concept: ing/ground_meat
+  label: 羊絞肉（或牛絞肉）
+  role: 主料
+  qty:
+    value: 450
+    unit: g
+    raw_text: "[愛爾蘭肉醬]牛絞肉或羊絞肉 1 磅"
+    evidence: S1
+    status: sourced
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: "[愛爾蘭肉醬]中筋麵粉 2 大匙"
+    evidence: S1
+    status: sourced
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 蕃茄糊
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "[愛爾蘭肉醬]蕃茄糊 tomato paste（可以蕃茄醬取代） 1 大匙"
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty:
+    value: 2
+    unit: clove
+    raw_text: "[愛爾蘭肉醬]蒜頭，切末 2 瓣"
+    evidence: S1
+    status: sourced
+- id: i_rosemary
+  concept: ing/fresh_rosemary
+  label: 新鮮迷迭香葉
+  role: 香料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[愛爾蘭肉醬]新鮮迷迭香葉，切末 fresh rosemary 1 小匙"
+    evidence: S1
+    status: sourced
+- id: i_paprika
+  concept: ing/paprika
+  label: 匈牙利紅椒粉
+  role: 調料
+  qty:
+    value: 0.5
+    unit: tsp
+    raw_text: "[愛爾蘭肉醬]匈牙利紅椒粉 paprika 1/2 小匙"
+    evidence: S1
+    status: sourced
+- id: i_salt_pepper_meat
+  concept: ing/salt_and_pepper
+  label: 鹽及研磨胡椒
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "[愛爾蘭肉醬]鹽及研磨胡椒 適量"
+    evidence: S1
+    status: sourced
+- id: i_stout
+  concept: ing/irish_stout
+  label: 愛爾蘭黑啤酒
+  role: 液體
+  qty:
+    value: 1
+    unit: cup
+    raw_text: "[愛爾蘭肉醬]愛爾蘭黑啤酒（Stout, Ale或以深色啤酒取代） 1 杯"
+    evidence: S1
+    status: sourced
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛骨高湯
+  role: 液體
+  qty:
+    value: 0.5
+    unit: cup
+    raw_text: "[愛爾蘭肉醬]牛骨高湯 1/2 杯"
+    evidence: S1
+    status: sourced
+- id: i_peas
+  concept: ing/green_peas
+  label: 青豆仁
+  role: 輔料
+  qty:
+    value: 1
+    unit: cup
+    raw_text: "[愛爾蘭肉醬]冷凍或新鮮青豆仁 1 杯"
+    evidence: S1
+    status: sourced
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty:
+    value: 1
+    unit: cup
+    raw_text: "[愛爾蘭肉醬]紅蘿蔔，切丁 1 杯"
+    evidence: S1
+    status: sourced
+states:
+- {id: s_potato_boiled, label: 煮軟的馬鈴薯, role: intermediate}
+- {id: s_mashed_potato, label: 拌入奶油的薯泥基底, role: intermediate}
+- {id: s_mash, label: 馬鈴薯泥, role: intermediate}
+- {id: s_onion, label: 炒至金黃的洋蔥, role: intermediate}
+- {id: s_meat, label: 炒散的絞肉, role: intermediate}
+- {id: s_seasoned_meat, label: 拌好粉料與香料的絞肉, role: intermediate}
+- {id: s_meat_simmered, label: 啤酒高湯熬煮的肉料, role: intermediate}
+- {id: s_meat_sauce, label: 肉醬, role: intermediate}
+- {id: s_filled, label: 鋪好肉醬的鍋, role: intermediate}
+- {id: s_assembled, label: 組裝完成的派, role: intermediate}
+- {id: s_final, label: 英式牧羊人派, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 煮馬鈴薯
+  inputs: [i_potato]
+  outputs: [s_potato_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: 與冷水一同入鍋煮約15~20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 馬鈴薯塊, target: 筷子或刀尖可輕鬆穿透, method: 筷子戳}
+  note: 補寫依據：來源未寫火力，以中火維持小滾煮至可穿透；冷水下鍋可讓薯塊內外熟度一致。
+- id: a2
+  technique: tech/smash
+  term: 壓碎薯泥並拌入奶油
+  inputs: [s_potato_boiled, i_butter, i_nutmeg, i_salt_pepper_mash]
+  outputs: [s_mashed_potato]
+  tool: tool/bowl
+  completion:
+  - {observe: 薯泥, target: 沒有明顯顆粒、質地鬆軟, method: 目測與手壓}
+  note: 補寫依據：瀝乾後趁熱拌入奶油較易化開，先壓泥再調味較均勻。
+- id: a3
+  technique: tech/combine
+  term: 拌入優格、起司與鮮奶調整薯泥
+  inputs: [s_mashed_potato, i_yogurt, i_cheese, i_milk]
+  outputs: [s_mash]
+  tool: tool/bowl
+  completion:
+  - {observe: 薯泥, target: 可輕鬆抹開、試吃鹹度剛好, method: 試吃}
+  note: 補寫依據：鮮奶分次加入調整濕度；起司帶鹹味，鹽最後補。
+- id: a4
+  technique: tech/aromatics
+  term: 小火炒洋蔥至金黃
+  inputs: [i_olive_oil, i_onion]
+  outputs: [s_onion]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 洋蔥丁, target: 變軟且表面呈金黃，鍋底帶焦糖色, method: 目測}
+  note: 補寫依據：來源只寫小火炒至金黃未給時間，洋蔥炒軟到金黃約需 2～5 分鐘。
+- id: a5
+  technique: tech/stir_fry
+  term: 小火炒散絞肉
+  inputs: [s_onion, i_meat]
+  outputs: [s_meat]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 絞肉, target: 全部變色、沒有粉紅色, method: 目測}
+  note: 補寫依據：來源未給時間，絞肉以小火炒散至變色約 2～4 分鐘；後台食安參考值為絞肉中心 71℃。
+- id: a6
+  technique: tech/stir_fry
+  term: 拌炒麵粉與調味料
+  inputs: [s_meat, i_flour, i_tomato_paste, i_garlic, i_rosemary, i_paprika, i_salt_pepper_meat]
+  outputs: [s_seasoned_meat]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉料, target: 粉料與調味拌勻、香氣出來且沒有太白粉味, method: 目測與聞}
+  note: 補寫依據：來源未寫火力與時間，加麵粉後以中小火拌炒 1～2 分鐘，避免粉料焦苦。
+- id: a7
+  technique: tech/braise_red
+  term: 加啤酒刮起鍋底再下高湯熬煮
+  inputs: [s_seasoned_meat, i_stout, i_stock]
+  outputs: [s_meat_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 熬煮約10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 酒精味散去、湯汁略收, method: 聞與目測}
+  note: 補寫依據：先以大火煮滾讓酒精揮發，再下高湯續煮；啤酒倒入時順手刮起鍋底焦香。
+- id: a8
+  technique: tech/combine
+  term: 加青豆仁與紅蘿蔔丁煮入味
+  inputs: [s_meat_simmered, i_peas, i_carrot]
+  outputs: [s_meat_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 小火煮5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉醬, target: 紅蘿蔔丁筷子可穿透、青豆熟透、醬汁濃稠可附著, method: 筷子戳與目測}
+  note: 補寫依據：起鍋前以鹽及研磨胡椒調整味道，醬汁太稀可再小火收一下。
+- id: a9
+  technique: tech/combine
+  term: 肉醬鋪底
+  inputs: [s_meat_sauce]
+  outputs: [s_filled]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 鍋中肉醬, target: 平鋪鍋底約五分滿, method: 目測}
+  note: 補寫依據：來源以烤盅鋪底，家中沒有烤盅，改在同一只厚底鍋直接鋪平。
+- id: a10
+  technique: tech/combine
+  term: 覆蓋薯泥並劃出紋路
+  inputs: [s_filled, s_mash]
+  outputs: [s_assembled]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 表面, target: 薯泥厚度平均、以叉子劃出波浪紋路, method: 目測}
+  note: 補寫依據：薯泥由中間往鍋邊鋪，厚度平均較容易受熱一致。
+- id: a11
+  technique: tech/pan_fry
+  term: 蓋鍋小火加熱至醬汁滾沸
+  inputs: [s_assembled]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 表面, target: 起司融化、薯泥熱透, method: 目測}
+  - {observe: 鍋邊, target: 醬汁沿鍋邊滾沸出聲, method: 聽聲音}
+  - {observe: 上桌, target: 離火靜置 10 分鐘再分盛, method: null}
+  note: 補寫依據：家中沒有烤箱，改以厚底鍋蓋上鍋蓋小火加熱，火候與時間依一般家庭做法補寫為 15～20 分鐘；鍋底易焦，火勿過大。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 離火靜置 10 分鐘後趁熱上桌, method: null, evidence: null, note: 補寫依據：靜置讓薯泥定形、醬汁收穩，放涼後口感與風味都會變差。}
+  sensory_target: {color: 薯泥表面微金黃、肉醬深褐色, taste: 絞肉鹹香帶啤酒與迷迭香的甘味，薯泥有奶香與起司鹹香, texture: 薯泥綿密可抹開，肉醬濃稠並吃得到青豆與紅蘿蔔丁}
+notes: {total_min: '90', time_basis: 補寫依據：備料約 15 分鐘，煮薯泥 15～20 分鐘、炒肉醬與熬煮約 25 分鐘、組裝與加熱 20 分鐘、靜置 10 分鐘，合計約 90 分鐘，屬週末菜。}

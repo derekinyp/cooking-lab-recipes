@@ -670,3 +670,7 @@ concepts:
   - {id: ing/irish_stout, zh: 愛爾蘭黑啤酒, note: "英式牧羊人派 2026-12-02"}
   - {id: ing/crispy_batter_flour, zh: 脆漿粉, note: "美式炸雞 2026-12-02"}
   - {id: ing/razor_clam, zh: 老蟶, note: "福州插蟶 2026-12-02"}
+  - {id: ing/veal_cutlet, zh: 帶骨小牛肉, note: "米蘭式炸小牛排 2026-12-02"}
+  - {id: ing/beef_tafelspitz, zh: 帶脂肪層的牛臀肉, note: "維也納牛肉湯煮牛肉 2026-12-02"}
+  - {id: ing/leek, zh: 韭蔥, note: "維也納牛肉湯煮牛肉 2026-12-02"}
+  - {id: ing/horseradish, zh: 新鮮辣根, note: "維也納牛肉湯煮牛肉 2026-12-02"}
