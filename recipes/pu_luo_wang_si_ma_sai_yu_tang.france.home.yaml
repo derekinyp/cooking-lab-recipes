@@ -1,0 +1,218 @@
+schema_version: '1.0'
+recipe:
+  id: pu_luo_wang_si_ma_sai_yu_tang.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pu_luo_wang_si_ma_sai_yu_tang
+  name:
+    zh_hant: 普羅旺斯馬賽魚湯
+    zh_hans: 普罗旺斯马赛鱼汤
+    en: "Provence Marseille Fish Soup, Home Style"
+  variant: 法式家常版
+  summary: 魚骨與蔬菜炒香後熬成橙紅湯底，濾清再加魚片煮熟，湯鮮濃郁，配烙熱的法國麵包上桌。
+  cuisine:
+  - {id: cuisine/french, basis: 來源 S1 簡介寫「法國南部的經典海鮮湯」, claim: primary, evidence: S1}
+  - {id: region/france, basis: 來源 S1 簡介寫「法國南部的經典海鮮湯」, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：魚肉主料合計 600 公克，每人約 120 公克；湯汁約 1.5 公升，每人約 300 毫升，約 5 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈馬賽魚湯（簡易版）〉
+    url: "https://icook.tw/recipes/488474"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟數字全部取自本頁，魚骨、兩種魚片、蔬菜與番紅花熬湯的家常做法
+  - id: S2
+    title: 愛料理〈馬賽魚湯〉
+    url: "https://icook.tw/recipes/62101"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同樣以魚骨炒香後加白酒、番茄與番紅花熬湯，最後下魚蝦煮熟，僅作做法比對，未取其份量
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish_bones
+  concept: ing/fish_bones
+  label: 魚骨
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 魚骨 500克, evidence: S1, status: sourced}
+- id: i_grouper
+  concept: ing/grouper
+  label: 石斑魚
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 石斑魚 300克, evidence: S1, status: sourced}
+- id: i_seabass
+  concept: ing/seabass
+  label: 鱸魚
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 鱸魚 300克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1顆, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 西洋芹 2根, evidence: S1, status: sourced}
+- id: i_fennel
+  concept: ing/fennel
+  label: 茴香
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 茴香 ( Fennel ) 1根, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 大蒜 5瓣, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 番茄 2顆, evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 蕃茄糊 3大匙, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 橄欖油 1大匙, evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白酒
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 白酒 1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 加入熱水蓋過食材, evidence: S1, status: inferred, note: 補寫依據：來源只寫蓋過食材，以湯鍋容量估約 1500 毫升}
+- id: i_saffron
+  concept: ing/saffron
+  label: 番紅花
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 番紅花 1大匙, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 月桂葉 2片, evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme
+  label: 百里香
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 百里香 1根, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 鹽 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，暫以 1 小匙為上限，邊煮邊試味道}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 黑胡椒 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，暫以 1 小匙為上限}
+- id: i_baguette
+  concept: ing/baguette
+  label: 法國麵包
+  role: 輔料
+  qty: {value: 5, unit: slice, qualitative: 適量, raw_text: 搭配烤過的法棍麵包一起享用, evidence: S1, status: inferred, note: 補寫依據：來源只寫搭配麵包，依 5 人份估每人 1 片；家中無烤箱，改用平底鍋烙熱}
+states:
+- {id: s_aromatics, label: 炒軟的蔬菜料, role: intermediate}
+- {id: s_base, label: 番茄魚骨底, role: intermediate}
+- {id: s_stock, label: 魚湯底, role: intermediate}
+- {id: s_strained, label: 濾清的魚高湯, role: intermediate}
+- {id: s_soup, label: 煮好魚片的魚湯, role: intermediate}
+- {id: s_bread, label: 烙熱的法國麵包, role: intermediate}
+- {id: s_final, label: 普羅旺斯馬賽魚湯, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 湯鍋中熱橄欖油，放入切碎的洋蔥、西洋芹、茴香與大蒜，炒至軟化。
+  inputs: [i_olive_oil, i_onion, i_celery, i_fennel, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 蔬菜, target: 洋蔥轉透明、西洋芹與茴香按下去變軟, method: 目測與鍋鏟按壓}
+  note: 補寫依據：來源只寫爆香炒軟，未寫火力與時間，依常識表中火炒蔬菜，估 2–4 分鐘。
+- id: a2
+  technique: tech/stir_fry
+  term: 加入番茄丁與番茄糊炒至軟爛，再放入魚骨炒至變色。
+  inputs: [s_aromatics, i_tomato, i_tomato_paste, i_fish_bones]
+  outputs: [s_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 番茄糊與魚骨, target: 番茄糊炒出紅色油光、魚骨表面由紅轉白, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，番茄炒至軟爛約需中火 4–6 分鐘，魚骨炒至變色即可。
+- id: a3
+  technique: tech/braise_red
+  term: 倒入白酒嗆鍋，加熱水蓋過食材，放月桂葉、百里香與番紅花，大火煮滾後轉小火燉煮。
+  inputs: [s_base, i_white_wine, i_water, i_bay_leaf, i_thyme, i_saffron]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 大火煮滾後轉小火燉煮約40分鐘, evidence: S1}
+    duration: {min_s: 2400, max_s: 2400, raw: 燉煮約40分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 湯色橙紅、香料味明顯，魚骨輕推就散, method: 目測與聞香}
+  note: 補寫依據：40 分鐘與火力轉換照來源；嗆鍋後再加熱水，湯面保持小滾不要大滾。
+- id: a4
+  technique: tech/combine
+  term: 濾出高湯，丟棄魚骨與蔬菜渣，湯汁重新煮滾。
+  inputs: [s_stock]
+  outputs: [s_strained]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 湯汁重新煮滾, evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 濾過後沒有渣，重新滾起, method: 目測}
+  note: 補寫依據：來源未寫時間，重新煮滾約需大火 2–4 分鐘；濾湯用細篩或紗布，渣不要壓太用力以免湯濁。
+- id: a5
+  technique: tech/combine
+  term: 將石斑魚與鱸魚的魚片放入湯中，加鹽與黑胡椒調味，煮至熟透。
+  inputs: [s_strained, i_grouper, i_seabass, i_salt, i_black_pepper]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: 煮約 3-5 分鐘熟透即可, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚片, target: 魚肉整片轉白、筷子輕撥就分開, method: 目測與筷子測試}
+  note: 補寫依據：3–5 分鐘照來源，火力依常識表煮法中火；鹽與黑胡椒來源只列在材料，於此步驟調味。
+- id: a6
+  technique: tech/pan_fry
+  term: 平底鍋不加油，把法國麵包兩面烙熱至微脆。
+  inputs: [i_baguette]
+  outputs: [s_bread]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 麵包, target: 兩面金黃、摸起來微脆, method: 目測與觸摸}
+  note: 補寫依據：來源寫烤過的麵包，家中無烤箱，改用平底鍋乾烙，中火約 1–2 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 湯盛入碗中，與烙熱的麵包一起上桌。
+  inputs: [s_soup, s_bread]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品, target: 湯熱、麵包溫熱一同上桌, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯滾熱時盛碗，20 分鐘內上桌, method: null, evidence: null, note: 補寫依據：魚湯冷後腥味較明顯，趁熱上桌；湯與麵包分開盛裝，麵包不要泡在湯裡}
+  sensory_target: {color: 湯色橙紅帶油光, taste: 海味鮮甜、番茄微酸、番紅花香在後段, texture: 湯汁濃而不稠，魚片軟嫩不散}
+notes: {total_min: '70', time_basis: 補寫依據：備料約 10 分鐘，炒蔬菜與炒番茄魚骨約 8 分鐘、燉煮 40 分鐘、濾湯與煮魚片約 8 分鐘，加上烙麵包與盛盤，全程約 70 分鐘，屬週末菜。}

@@ -1,0 +1,175 @@
+schema_version: '1.0'
+recipe:
+  id: chang_shu_jiao_hua_ji.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chang_shu_jiao_hua_ji
+  name:
+    zh_hant: 常熟叫化雞
+    zh_hans: 常熟叫化鸡
+    en: "Changshu Beggar's Chicken, Lotus-Leaf Steamed Home Style"
+  variant: 家常版
+  summary: 整隻嫩母雞用醬料與香料醃透，包上豬網油與荷葉，放進電鍋蒸到酥嫩，剪開荷葉後雞肉帶著荷香。
+  cuisine:
+  - {id: cuisine/su, basis: 菜名為常熟叫化雞，常熟屬江蘇；來源 S1 只提供叫化雞的做法，並把它標為浙菜。, claim: primary, evidence: null}
+  - {id: region/jiangsu, basis: 常熟在江蘇蘇州。, claim: primary, evidence: null}
+  servings: {value: 4, status: sourced, note: 來源 S1 標示 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 節奏中國 chinbeat〈叫化童雞〉
+    url: "https://www.chinbeat.com/zh-hant/meishi/jiao-hua-tong-ji/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與醃、燙荷葉、包網油、裹荷葉依此頁；此版依清單備註「荷葉包燜，不做泥烤」，不用泥殼與烤箱，也不用其鑄鐵鍋乾燒法，改用電鍋蒸。
+  - id: S2
+    title: 藍雅美食網〈荷葉叫化雞〉
+    url: "https://www.lanyaa.com/zuofa/105936"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：荷葉把雞包緊、用繩子綁緊，再上鍋蒸 1 小時的家常做法（該頁用半隻三黃雞）。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 嫩母雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 嫩母雞（約 1200 g）, evidence: S1, status: sourced}
+- id: i_fresh_lotus
+  concept: ing/lotus_leaf
+  label: 鮮荷葉
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 鮮荷葉, evidence: S1, status: sourced}
+- id: i_dry_lotus
+  concept: ing/lotus_leaf
+  label: 乾荷葉
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 幹荷葉, evidence: S1, status: sourced}
+- id: i_pork_caul
+  concept: ing/pork_caul
+  label: 豬網油
+  role: 油脂
+  qty: {value: 1, unit: piece, raw_text: 豬網油, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 50, unit: g, raw_text: 蔥段, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑片, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: 八角, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 花椒, evidence: S1, status: sourced}
+- id: i_five_spice
+  concept: ing/five_spice_powder
+  label: 五香粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 五香粉, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 熟豬油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 熟豬油, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 60, unit: ml, raw_text: 生抽, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 鹽, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 白糖, evidence: S1, status: sourced}
+- id: i_shaoxing
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 紹酒, evidence: S1, status: sourced}
+states:
+- {id: s_marinated, label: 醃好的雞, role: intermediate}
+- {id: s_fresh_lotus, label: 燙軟的鮮荷葉, role: intermediate}
+- {id: s_dry_lotus, label: 泡軟的乾荷葉, role: intermediate}
+- {id: s_wrapped, label: 荷葉包雞, role: intermediate}
+- {id: s_steamed, label: 蒸好的荷葉包雞, role: intermediate}
+- {id: s_final, label: 常熟叫化雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞身擦乾，用鹽把雞身內外搓一遍，腹腔塞蔥段、薑片、八角、花椒；紹興酒、醬油、砂糖、五香粉調勻抹遍雞身，再抹一層熟豬油，冷藏醃 2 小時，中途翻一次面。
+  inputs: [i_chicken, i_salt, i_scallion, i_ginger, i_star_anise, i_sichuan_pepper, i_shaoxing, i_soy, i_sugar, i_five_spice, i_lard]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 冷藏醃 2 小時，中途翻一次面, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞身與醬色, target: 表面均勻上色、醬汁略收乾，腹腔香料塞得飽滿, method: 目測}
+  note: 補寫依據：醃製時間與翻面依來源；熟豬油在抹醬後薄薄刷一層，讓雞皮更香。
+- id: a2
+  technique: tech/blanch
+  term: 燒一鍋沸水，鮮荷葉下鍋汆燙 30 秒至軟，撈起過涼水、擦乾；乾荷葉留在同一鍋熱水裡泡到軟，撈起瀝乾、擦乾。
+  inputs: [i_fresh_lotus, i_dry_lotus]
+  outputs: [s_fresh_lotus, s_dry_lotus]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 沸水, evidence: S1}
+    duration: {min_s: 30, max_s: 300, raw: 入沸水燙 30 秒至軟, is_guide: true, status: inferred, evidence: S1}
+  completion:
+  - {observe: 荷葉, target: 葉片變軟、顏色轉深綠，摸起來有韌性, method: 目測與手觸}
+  note: 補寫依據：鮮荷葉 30 秒依來源；乾荷葉泡軟約 5 分鐘為一般家庭做法，火力依沸水換算為大火。
+- id: a3
+  technique: tech/combine
+  term: 豬網油攤開，把醃好的雞放上去包一層；先用兩張鮮荷葉把雞包嚴，再包兩張乾荷葉，每層換個方向、包口朝下，用棉線捆三道並打活結。
+  inputs: [s_marinated, i_pork_caul, s_fresh_lotus, s_dry_lotus]
+  outputs: [s_wrapped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 360, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 荷葉包, target: 包口朝下、棉線三道綁緊不鬆脫，網油不外露, method: 目測}
+  note: 補寫依據：包裹與捆線約 6 分鐘，依一般家庭操作估算。
+- id: a4
+  technique: tech/steam
+  term: 把荷葉包放進電鍋內鍋，外鍋加水，按下開關蒸；外鍋水燒乾跳起後再補水續蒸，總共蒸約 90 分鐘。
+  inputs: [s_wrapped]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null}
+    duration: {min_s: 5400, max_s: 5400, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿最厚處, target: 用筷子戳進去沒有粉紅色，流出的肉汁清澈，肉軟到筷子輕鬆戳穿, method: 筷子試戳}
+  note: 補寫依據：荷葉包燜、不做泥烤是清單備註。S2 用半隻三黃雞蒸 1 小時；這裡是整隻約 1200 公克，時間加長取約 90 分鐘，電鍋外鍋水燒乾會跳起，跳起後補水再按一次。S1 沒有蒸的做法。
+- id: a5
+  technique: tech/plate
+  term: 取出靜置 10 分鐘，剪開棉線與荷葉，整隻盛盤，淋一點荷葉裡的原汁。
+  inputs: [s_steamed]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 取出稍放 10 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞皮與腿肉, target: 荷葉打開有荷香，腿肉輕拉即離, method: 目測與試吃}
+  note: 靜置 10 分鐘依來源；剪開荷葉與盛盤約 5 分鐘為一般做法。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 剪開荷葉後趁熱上桌, method: null, evidence: null, note: 補寫依據：蒸好的雞放久會變乾，剪開後趁熱吃最好。}
+  sensory_target: {color: 雞皮金黃油亮、荷葉邊緣微焦, taste: 鹹香帶五香與荷葉清香，尾韻有淡淡酒香, texture: 皮薄肉嫩、腿肉一撕即離、肉汁飽滿}
+notes: {total_min: '260', time_basis: 補寫依據：備料約 20 分鐘，加上醃 2 小時、燙荷葉與包裹約 15 分鐘、電鍋蒸約 90 分鐘、靜置 10 分鐘，共約 4 小時 15 分鐘，取 260 分鐘，屬週末菜。}
