@@ -1,0 +1,145 @@
+schema_version: '1.0'
+recipe:
+  id: ezai_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ezai_tang
+  name:
+    zh_hant: 蚵仔湯
+    zh_hans: 蚵仔汤
+    en: "Oyster Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 蚵仔洗淨後下大滾薑湯，淋米酒、湯一滾就熄火，蚵仔鮮嫩不縮，起鍋前撒上蔥花或九層塔。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭與小吃店常見的湯品，只用薑片與米酒提鮮，不加中藥材, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以台灣常見的鮮蚵搭配九層塔或蔥花，是本地家常煮法, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：湯量約1050毫升，以每人份250–300毫升計，約4人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈蚵仔湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24694478"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源摘要：材料為新鮮蚵仔1斤、水1000cc、米酒50cc、薑片少許、蔥花或九層塔適量、鹽1匙、鮮味炒手1匙；作法為洗淨蚵仔、薑片煮水5分鐘、撈除薑片調味後大滾下蚵仔、湯滾即熄火
+  - id: S2
+    title: 網站〈蚵仔湯米粉〉
+    url: "https://www.ytower.com.tw/recipe/G02-339"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同為蚵仔湯品，蚵仔只需稍微再燙過就放入湯中，並以九層塔提香
+  extracted_by: [doubao]
+ingredients:
+- id: i_oyster
+  concept: ing/oyster
+  label: 新鮮蚵仔
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 新鮮蚵仔1斤, evidence: S1, status: sourced, note: 補寫依據：來源以台斤計量，1台斤換算為600公克}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000cc, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 50, unit: ml, raw_text: 米酒50cc, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 4, unit: slice, raw_text: 薑片少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源僅寫「少許」，取4片約拇指大小的薑片提味}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1匙，鮮味炒手1匙, evidence: S1, status: sourced, note: 補寫依據：來源寫「1匙」，以1小匙計}
+- id: i_seasoning
+  concept: ing/seasoning_powder
+  label: 鮮味炒手
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1匙，鮮味炒手1匙, evidence: S1, status: sourced, note: 補寫依據：來源寫「1匙」，以1小匙計}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 蔥花或九層塔適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫「蔥花或九層塔適量」且兩者擇一，取1根青蔥切花}
+- id: i_basil
+  concept: ing/thai_basil
+  label: 九層塔
+  role: 輔料
+  qty: {value: 10, unit: piece, raw_text: 蔥花或九層塔適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫「蔥花或九層塔適量」且兩者擇一，取約10片葉}
+states:
+- {id: s_oyster_washed, label: 瀝乾的蚵仔, role: intermediate}
+- {id: s_ginger_broth, label: 薑味湯底, role: intermediate}
+- {id: s_garnish, label: 蔥花與九層塔, role: intermediate}
+- {id: s_soup_cooked, label: 煮好未撒配料的蚵仔湯, role: intermediate}
+- {id: s_final, label: 蚵仔湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蚵仔撿掉碎殼，快速過水後立刻瀝乾
+  inputs: [i_oyster]
+  outputs: [s_oyster_washed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蚵仔, target: 沒有殘留殼屑、瀝到不滴水, method: 目測}
+  note: 補寫依據：來源寫「可以用2個容器，反覆換水，直到蚵仔的水清澈為止」；家中改為快速過水去掉泥沙後立刻瀝乾、不要浸泡，約1–2分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 水中放薑片煮5分鐘提出薑味
+  inputs: [i_water, i_ginger]
+  outputs: [s_ginger_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 水中先放薑片煮個5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯面, target: 大滾且聞得到薑的香氣, method: 目測與聞}
+  note: 補寫依據：來源未寫火力，補為中火，讓薑味慢慢釋出又不會把水燒乾
+- id: a3
+  technique: tech/cut
+  term: 趁煮湯時切蔥花、備九層塔
+  inputs: [i_scallion, i_basil]
+  outputs: [s_garnish]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥花與九層塔, target: 青蔥切成細花、九層塔洗淨摘下葉片, method: 目測}
+  note: 補寫依據：來源寫「等待的時間先切好蔥花備好九層塔」，未給時間，切洗約1–2分鐘
+- id: a4
+  technique: tech/combine
+  term: 撈除薑片、加入調味料，水大滾下蚵仔並淋米酒
+  inputs: [s_ginger_broth, s_oyster_washed, i_salt, i_seasoning, i_wine]
+  outputs: [s_soup_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 水大滾下蚵仔, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蚵仔, target: 由灰轉乳白、邊緣收緊但沒有縮小, method: 目測}
+  - {observe: 湯面, target: 再次大滾, method: 目測}
+  note: 補寫依據：來源只寫「水大滾下蚵仔」「湯又重新滾起來的時候就馬上熄火」，未給秒數，依煮湯常識補為60–120秒
+- id: a5
+  technique: tech/combine
+  term: 熄火後撒上蔥花或九層塔，盛碗上桌
+  inputs: [s_soup_cooked, s_garnish]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蚵仔, target: 熟透、入口柔嫩不硬, method: 試吃}
+  - {observe: 湯, target: 清澈、聞得到米酒與薑的香氣, method: 目測與品嘗}
+  note: 補寫依據：熄火後餘溫仍會讓蚵仔續熟，盛碗到上桌約1–2分鐘
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 熄火後趁熱上桌，5分鐘內食用完畢, method: null, evidence: null, note: 補寫依據：蚵仔泡在熱湯裡會續熟變硬，建議5分鐘內上桌食用}
+  sensory_target: {color: 湯色清亮微乳白、蚵仔灰白飽滿, taste: 鮮甜帶米酒香與淡薑味、鹹度清爽, texture: 蚵仔外層柔嫩、咬下飽滿多汁不緊縮}
+notes: {total_min: '14', time_basis: 補寫依據：處理蚵仔約1–2分鐘＋煮薑片水5分鐘＋下蚵1–2分鐘＋盛碗1–2分鐘，約14分鐘，平日可做}
