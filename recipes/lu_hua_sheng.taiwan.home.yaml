@@ -83,7 +83,7 @@ actions:
   outputs: [s_cooked]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1500, max_s: 2100, raw: null, is_guide: true, status: inferred, evidence: null}
   completion:
   - {observe: 花生, target: 捏得破、咬下鬆軟沒有硬芯, method: 試吃}

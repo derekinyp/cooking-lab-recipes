@@ -91,7 +91,7 @@ actions:
   outputs: [s_egg_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/low, raw: 以小火蒸, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 900, max_s: 900, raw: 約15分鐘, is_guide: true, status: sourced}
   completion:
   - {observe: 蛋面, target: 輕敲鍋邊，蛋面沒有水波紋、不會晃動, method: 目測與輕敲}

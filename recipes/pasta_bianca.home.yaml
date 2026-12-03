@@ -246,7 +246,6 @@ actions:
     outputs: [s_final]
     tool: tool/wok
     completion: [{observe: 成品, target: 用盤子裝起來, method: 目測, evidence: M}]
-    optional_branch: {at: 盛盤後, action: "想做成焗烤：上面灑滿起司，放入烤箱烤到起司稍微焦黃（M 的選做；起司量、烤溫、時間原文沒寫，本檔不做）"}
 
 serving:
   completion:

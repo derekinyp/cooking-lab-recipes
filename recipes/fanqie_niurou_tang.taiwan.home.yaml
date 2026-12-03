@@ -83,7 +83,7 @@ actions:
   outputs: [s_veg_base]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: 外鍋1杯水, evidence: S1}
+    heat: {level: null, raw: "外鍋1杯水"}
     duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred, evidence: null}
   completion:
   - {observe: 高麗菜與紅蘿蔔, target: 筷子戳得穿、蕃茄釋出湯色, method: 目測與筷子測試}
@@ -95,7 +95,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: 外鍋在加入半杯水, evidence: S1}
+    heat: {level: null, raw: "外鍋在加入半杯水"}
     duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
   completion:
   - {observe: 牛肉, target: 完全變色、湯汁清澈, method: 目測}

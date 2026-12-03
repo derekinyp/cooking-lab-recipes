@@ -153,10 +153,7 @@ actions:
     params:
       duration: {min_s: 600, max_s: 600, raw: "計時10分鐘", is_guide: true, evidence: C1, status: sourced}
       loading: {note: "C1 食譜卡寫盤子裡放幾根筷子把魚墊高，前文另寫『盤子裡放兩根筷子』。電鍋鍋底加個蒸架或墊高板，不要直接把盤子放進鍋底蒸（原文）"}
-      heat:
-        level: heat/high
-        raw: null
-        evidence: null
+      heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     control: "先放外鍋水按下開關，等電鍋大量冒蒸汽後才放入蒸魚盤，蓋上鍋蓋，開始計時（原文）"
     completion:
       - {observe: 魚眼, target: 魚眼蒸到爆凸就是熟了（僅適用於帶魚眼的整尾或魚頭在的魚；作者並註『據說魚要夠新鮮才會蒸出魚眼爆凸的效果』，自己未驗證不新鮮的魚）, method: 目測, evidence: C1}

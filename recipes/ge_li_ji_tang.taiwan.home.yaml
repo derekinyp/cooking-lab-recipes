@@ -131,7 +131,7 @@ actions:
   outputs: [s_soup_cooked]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 文蛤與雞肉, target: 文蛤開口、雞肉用筷子戳得穿、湯面清澈, method: 目測與筷子測試}
@@ -143,7 +143,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/low, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1200, max_s: 1200, raw: 再悶20分鐘, is_guide: false, status: sourced}
   completion:
   - {observe: 湯面與香氣, target: 蔥花香氣散出、湯面浮一層香油, method: 目測與嗅覺}

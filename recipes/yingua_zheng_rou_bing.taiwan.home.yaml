@@ -110,7 +110,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 肉餅, target: 中心熟透、筷子能戳穿、湯汁清澈, method: 筷子戳}

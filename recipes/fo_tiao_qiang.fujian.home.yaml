@@ -184,7 +184,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1800, max_s: 2400, raw: null, is_guide: true, status: inferred, evidence: null}
   completion:
   - {observe: 湯汁與食材, target: 開關跳起後湯色轉濃，芋頭鬆軟、豬腳用筷子戳得穿。, method: 目測與筷子測試}

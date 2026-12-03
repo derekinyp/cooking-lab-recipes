@@ -177,7 +177,7 @@ actions:
 
 serving:
   completion:
-    - {observe: 菜品中心溫度, target: "70°C 以上", method: null, evidence: S1, note: "不用溫度計版；原文沒寫感官判斷法，推論：出鍋即上桌"}
+    - {observe: 起鍋時, target: 四季豆表皮起皺、整盤冒熱氣, method: 目測, note: "來源要求菜品中心 70℃ 以上；不用溫度計版；原文沒寫感官判斷法，推論：出鍋即上桌"}
     - {observe: 起鍋至食用, target: "≤10 分鐘為宜", evidence: S1}
   sensory_target: {color: "黃綠帶少許焦斑（少油版，W1）；官方過油版為色澤碧綠（S1）", taste: 味道鹹鮮, texture: 乾香軟嫩}
 

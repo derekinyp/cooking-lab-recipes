@@ -101,7 +101,7 @@ actions:
   outputs: [s_steamed_shrimp]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 放入蒸籠以大火蒸5分鐘至熟後取出, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 300, max_s: 300, raw: 大火蒸5分鐘至熟, is_guide: true, status: sourced, evidence: S1}
   completion:
   - {observe: 蝦殼與蝦肉, target: 蝦殼全部轉紅、蝦肉變白，盤底湯汁清澈, method: 目測}

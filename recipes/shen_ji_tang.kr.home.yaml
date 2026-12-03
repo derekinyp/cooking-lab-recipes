@@ -69,7 +69,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: 外鍋兩杯水＋保溫時間約一小時, evidence: S1}
+    heat: {level: null, raw: "外鍋兩杯水＋保溫時間約一小時"}
     duration: {min_s: 3600, max_s: 3600, raw: 保溫時間約一小時, is_guide: true, status: sourced, evidence: S1}
   completion: [{observe: 雞肉與糯米, target: 筷子能輕鬆插入最厚的部位，腹中糯米已軟、吸滿湯汁, method: 目測與試吃}]
   note: 補寫依據：來源寫外鍋兩杯水加保溫約一小時；電鍋跳起後不要開蓋，繼續保溫到時間到再試味道、加鹽。

@@ -78,7 +78,7 @@ actions:
   outputs: [s_pumpkin_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: 蒸熟, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 南瓜, target: 筷子一戳就穿、邊角軟化, method: 筷子戳}

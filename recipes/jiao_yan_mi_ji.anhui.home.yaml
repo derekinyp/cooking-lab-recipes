@@ -167,7 +167,7 @@ actions:
   outputs: [s_rice_cooked]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, evidence: null, status: inferred}
   completion:
   - {observe: 糯米, target: 米粒熟透、沒有硬芯, method: 試吃}
@@ -225,7 +225,7 @@ actions:
   outputs: [s_chicken_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 2400, max_s: 2400, raw: 蒸40分鐘, is_guide: false, evidence: S1, status: sourced}
   completion:
   - {observe: 雞腿最厚處, target: 筷子能穿透、關節汁液清澈, method: 筷子戳}
@@ -258,7 +258,7 @@ actions:
   outputs: [s_chicken_fried]
   tool: tool/wok
   params:
-    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    heat: {level: heat/high, raw: 大火}
     duration: {min_s: 540, max_s: 660, raw: 炸10分鐘左右, is_guide: true, evidence: S1, status: sourced}
   completion:
   - {observe: 外皮, target: 金黃、敲起來酥脆, method: 目測}

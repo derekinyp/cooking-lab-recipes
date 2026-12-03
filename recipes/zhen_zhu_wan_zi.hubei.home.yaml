@@ -144,7 +144,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 900, max_s: 900, raw: 普通蒸鍋蒸 15 分鐘, is_guide: false, status: sourced}
   completion: [{observe: 丸子, target: 表面糯米呈半透明、筷子戳得穿、流出的肉汁清澈, method: 目測與筷子測試}]
   note: 補寫依據：來源寫普通蒸鍋蒸 15 分鐘，家中改用電鍋，外鍋一杯水約 15 分鐘跳起；來源未寫火力，蒸氣充足即視為大火。

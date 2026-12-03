@@ -332,7 +332,7 @@ actions:
     tool: tool/electric_cooker
     must_finish_before: [a11]
     params:
-      heat: {level: heat/high, raw: null}
+      heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
       duration:
         min_s: 180
         max_s: 300

@@ -54,7 +54,7 @@ ingredients:
   qty: {value: 200, unit: g, raw_text: 蘑菇200公克, evidence: S1, status: sourced}
 - id: i_broccoli
   concept: ing/broccoli
-  label: 青花菜
+  label: 綠花椰菜
   role: 輔料
   qty: {value: 200, unit: g, raw_text: 青花菜200公克, evidence: S1, status: sourced}
 - id: i_butter
@@ -119,22 +119,22 @@ ingredients:
   qty: {value: 1, unit: g, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「鹽少許」，換算約1公克，起鍋前試味道再增減}
 states:
 - {id: s_root_apple_cut, label: 切塊的紅蘿蔔與蘋果, role: intermediate}
-- {id: s_mushroom_broccoli_cut, label: 切好的洋菇與青花菜, role: intermediate}
+- {id: s_mushroom_broccoli_cut, label: 切好的洋菇與綠花椰菜, role: intermediate}
 - {id: s_beef_blanched, label: 汆燙後切塊的牛肋條, role: intermediate}
-- {id: s_mushroom_broccoli_blanched, label: 燙熟的洋菇與青花菜, role: intermediate}
+- {id: s_mushroom_broccoli_blanched, label: 燙熟的洋菇與綠花椰菜, role: intermediate}
 - {id: s_butter_melted, label: 融化的奶油, role: intermediate}
 - {id: s_aromatics_base, label: 蒜末洋蔥末爆香底, role: intermediate}
 - {id: s_veg_sweated, label: 炒過的紅蘿蔔與蘋果, role: intermediate}
 - {id: s_wine_combined, label: 拌入紅酒的牛肉蔬菜料, role: intermediate}
 - {id: s_liquid_ready, label: 加高湯與褐醬的燉料, role: intermediate}
 - {id: s_stewed, label: 燉好的牛肉與蔬菜, role: intermediate}
-- {id: s_stew_with_veg, label: 加入青花菜與洋菇的燉鍋, role: intermediate}
+- {id: s_stew_with_veg, label: 加入綠花椰菜與洋菇的燉鍋, role: intermediate}
 - {id: s_roux, label: 奶油麵糊, role: intermediate}
 - {id: s_final, label: 紅酒燉牛肉, role: final}
 actions:
 - id: a1
   technique: tech/cut
-  term: 紅蘿蔔洗淨切塊；蘋果去蒂切塊泡鹽水；洋菇洗淨切半；青花菜剝小顆洗淨
+  term: 紅蘿蔔洗淨切塊；蘋果去蒂切塊泡鹽水；洋菇洗淨切半；綠花椰菜剝小顆洗淨
   inputs: [i_carrot, i_apple, i_mushroom, i_broccoli]
   outputs: [s_root_apple_cut, s_mushroom_broccoli_cut]
   tool: tool/knife
@@ -142,10 +142,10 @@ actions:
     duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 蔬菜, target: 切成大小相近的塊狀，蘋果泡過鹽水不變色, method: 目測}
-  note: 補寫依據：來源未寫備料時間，依一般家庭切料與泡鹽水速度估10分鐘；蔬菜分成兩組，蘋果與紅蘿蔔之後炒香，蘑菇與青花菜先燙熟
+  note: 補寫依據：來源未寫備料時間，依一般家庭切料與泡鹽水速度估10分鐘；蔬菜分成兩組，蘋果與紅蘿蔔之後炒香，蘑菇與綠花椰菜先燙熟
 - id: a2
   technique: tech/blanch
-  term: 牛肋條汆燙切小塊備用；洋菇、青花菜燙熟備用
+  term: 牛肋條汆燙切小塊備用；洋菇、綠花椰菜燙熟備用
   inputs: [i_beef_ribs, s_mushroom_broccoli_cut]
   outputs: [s_beef_blanched, s_mushroom_broccoli_blanched]
   tool: tool/stock_pot
@@ -154,7 +154,7 @@ actions:
     duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 牛肋條表面, target: 變色、血水浮沫浮起，撈起後切小塊, method: 目測}
-  - {observe: 青花菜梗, target: 轉翠綠、筷子戳得穿, method: 筷子測試}
+  - {observe: 綠花椰菜梗, target: 轉翠綠、筷子戳得穿, method: 筷子測試}
   note: 補寫依據：來源未寫火候與時間，汆燙依常識表用大火20–180秒，牛肋條600公克取2–3分鐘；牛肋條不必沖洗，直接下滾水
 - id: a3
   technique: tech/combine
@@ -231,7 +231,7 @@ actions:
   note: 補寫依據：來源明寫以小火燉煮約1.5小時，火力與時間照原文，不需另行估算
 - id: a9
   technique: tech/braise_red
-  term: 放入青花菜和洋菇拌煮
+  term: 放入綠花椰菜和洋菇拌煮
   inputs: [s_stewed, s_mushroom_broccoli_blanched]
   outputs: [s_stew_with_veg]
   tool: tool/stock_pot
@@ -239,7 +239,7 @@ actions:
     heat: {level: heat/medium, raw: null, evidence: null}
     duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
   completion:
-  - {observe: 青花菜與洋菇, target: 受熱均勻、青花菜仍翠綠, method: 目測}
+  - {observe: 綠花椰菜與洋菇, target: 受熱均勻、綠花椰菜仍翠綠, method: 目測}
   note: 補寫依據：來源只寫拌煮，未寫火候與時間；配料已燙熟，煮依常識表用中火180–900秒，取3–5分鐘
 - id: a10
   technique: tech/stir_fry

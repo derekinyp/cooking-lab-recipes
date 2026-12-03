@@ -163,7 +163,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1800, max_s: 1800, raw: 放入蒸櫃蒸半小時，再選成每隻每份即可。, is_guide: false, evidence: S1, status: sourced}
   completion:
   - {observe: 鴨腿肉, target: 筷子戳得進去、湯汁清澈紅亮, method: 以筷子戳}

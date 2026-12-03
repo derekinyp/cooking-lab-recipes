@@ -168,7 +168,7 @@ actions:
 
 serving:
   completion:
-    - {observe: 上桌溫度與食用時限, target: 蝦肉中心達 63°C 後趁熱上桌。, method: null, evidence: null, note: 補寫依據：依美國農業部食品安全與檢驗局建議，蝦等魚貝類中心至少達 63°C。}
+    - {observe: 上桌溫度與食用時限, target: 蝦殼全紅、蝦肉由透明轉白且捲成 C 字後趁熱上桌。, method: null, evidence: null, note: 補寫依據：依美國農業部食品安全與檢驗局建議，蝦等魚貝類中心至少達 63°C。}
   sensory_target: {taste: 黑白胡椒香氣濃，帶紹興酒香與鹹味。, texture: 蝦肉緊實彈嫩，外層乾爽不帶湯汁。}
 
 notes:

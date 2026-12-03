@@ -144,7 +144,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 大水蒸5分鐘, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 300, max_s: 300, raw: 大水蒸5分鐘, is_guide: false, status: sourced}
   completion:
   - {observe: 貝肉與盤底湯汁, target: 貝肉轉白不透明、湯汁清澈、冬粉透亮, method: 目測}

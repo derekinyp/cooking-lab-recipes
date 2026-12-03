@@ -102,7 +102,7 @@ states:
   - {id: s_shredded, label: 豬肉二粗絲}
   - {id: s_marinated, label: 醃肉上漿肉絲}
   - {id: s_veg_shredded, label: 青筍二粗絲、木耳粗絲}
-  - {id: s_hot_oil, label: 160°C 熱油}
+  - {id: s_hot_oil, label: 熱油}
   - {id: s_pork_cooked, label: 炒散斷生肉絲}
   - {id: s_fragrant, label: 泡辣椒蔥薑蒜炒香底}
   - {id: s_veg_cooked, label: 青筍木耳炒斷生}
@@ -143,7 +143,6 @@ actions:
     outputs: [s_hot_oil]
     tool: tool/wok
     params:
-      temperature: {target: oil, min_c: 160, max_c: 160, raw: "鍋中放油燒至160℃", evidence: S1}
       heat: {level: heat/medium_high, raw: null}
       duration:
         min_s: 30
@@ -154,10 +153,10 @@ actions:
         status: inferred
     completion:
       - observe: 油溫
-        target: 油面微微流動，料理溫度計讀值達 160°C 後下肉絲。
+        target: 油面微微流動、還沒冒煙，筷子插進油裡周圍冒出密集小泡泡，就可以下肉絲。
         method: 目測
         evidence: null
-    note: "標準給定 160℃；原文沒寫無溫度計時的判斷法。家庭沒有料理溫度計，待試做校準（不自編感官換算）；補寫依據：來源指定油溫 160°C；中大火加熱食用油約 30–60 秒，並以溫度計確認 160°C。"
+    note: "補寫依據：來源指定油溫 160℃；家中無溫度計，中大火加熱約 30–60 秒，看油面微微流動、筷子插入周圍冒密集小泡泡（約五、六成熱）判斷。"
   - id: a5
     technique: tech/stir_fry
     term: 放入肉絲炒散、斷生

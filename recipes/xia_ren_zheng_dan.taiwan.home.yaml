@@ -93,7 +93,7 @@ actions:
   outputs: [s_egg_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 放入電鍋蒸15分鐘（要夾筷子或紙巾）, evidence: S1}
+    heat: {level: null, raw: "放入電鍋蒸15分鐘（要夾筷子或紙巾）"}
     duration: {min_s: 900, max_s: 900, raw: 15分鐘, is_guide: false, status: sourced, evidence: S1}
   completion:
   - {observe: 蛋液, target: 表面凝固、輕晃碗不會流動, method: 目測}
@@ -127,7 +127,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 再蒸8分鐘, evidence: S1}
+    heat: {level: null, raw: "再蒸8分鐘"}
     duration: {min_s: 480, max_s: 480, raw: 8分鐘, is_guide: false, status: sourced, evidence: S1}
   completion:
   - {observe: 蝦仁與蛋面, target: 蝦仁轉粉紅熟透、蛋面平滑不出水, method: 目測與試吃}

@@ -67,7 +67,7 @@ steps:
     - 冬粉先與醬汁拌勻，再拌入菠菜、炒好的蔬菜與牛肉，最後撒上炒香白芝麻。
 ing:
   i_beef:
-    note: 來源寫西冷牛肉，台灣常叫沙朗；火鍋薄片也可以。用紙巾擦乾再切，不要沖洗。
+    note: 用沙朗牛肉；火鍋薄片也可以。用紙巾擦乾再切，不要沖洗。
   i_noodle:
     note: 地瓜澱粉做的韓式冬粉，煮好瀝乾後用剪刀剪成一口長。
   i_spinach:
@@ -77,7 +77,7 @@ ing:
   i_onion:
     note: 切薄片，炒過仍保有一點脆度。
   i_shiitake:
-    note: 來源寫冬菇，就是香菇。去蒂後切薄片。
+    note: 冬菇就是香菇。去蒂後切薄片。
   i_red_pepper:
     note: 去籽後切細條。
   i_yellow_pepper:
@@ -85,4 +85,4 @@ ing:
   i_garlic:
     note: 切細末，香氣比較出得來。
   i_sesame_oil:
-    note: 來源寫麻油，用芝麻油即可。
+    note: 用芝麻油即可。

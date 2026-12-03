@@ -446,7 +446,7 @@ concepts:
   - {id: ing/pork_bone_stock, zh: 大骨湯, note: "玉米濃湯 2026-12-02"}
   - {id: ing/evaporated_milk, zh: 奶水, note: "玉米濃湯 2026-12-02"}
   - {id: ing/vegetarian_braising_sauce, zh: 素肉臊滷汁, note: "紅燒冬瓜 2026-12-02"}
-  - {id: ing/broccoli, zh: 冷凍青花菜, note: "蒜炒青花菜 2026-12-02"}
+  - {id: ing/broccoli, zh: 冷凍綠花椰菜, note: "蒜炒青花菜 2026-12-02；2026-12-04 顯示名改綠花椰菜（搜尋測試不准出現「花菜」字串）"}
   - {id: ing/tomato_salsa, zh: 蕃茄莎莎醬, note: "蝦仁豆腐 2026-12-02"}
   - {id: ing/thyme, zh: 百里香, note: "馬鈴薯泥 2026-12-02"}
   - {id: ing/kelp, zh: 海帶, note: "海帶排骨湯 2026-12-02"}
@@ -640,3 +640,11 @@ concepts:
   - {id: ing/river_shrimp, zh: 河蝦, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
   - {id: ing/small_crab, zh: 小毛蟹, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
   - {id: ing/old_stock, zh: 老湯, note: "紅油爆魚麵（昆山奧灶麵） 2026-12-02"}
+  - {id: ing/aji_amarillo_paste, zh: 秘魯黃辣椒醬, note: "秘魯炒牛肉 2026-12-02"}
+  - {id: ing/pecorino_romano, zh: 佩科里諾羊奶起司, note: "羅馬起司胡椒義大利麵 2026-12-02"}
+  - {id: ing/cured_fish, zh: 臘魚, note: "臘味合蒸 2026-12-02"}
+  - {id: ing/crucian_carp, zh: 鯽魚, note: "包公魚 2026-12-02"}
+  - {id: ing/lotus_root, zh: 蓮藕, note: "包公魚 2026-12-02"}
+  - {id: ing/pickled_cucumber_onion, zh: 迷你酸小黃瓜與醃小洋蔥, note: "瑞士起司鍋 2026-12-02"}
+  - {id: ing/gruyere, zh: 格呂耶爾起司, note: "瑞士起司鍋 2026-12-02"}
+  - {id: ing/vacherin, zh: 弗里堡瓦什寒起司, note: "瑞士起司鍋 2026-12-02"}

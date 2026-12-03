@@ -68,13 +68,13 @@ ing:
   i_chili_oil:
     note: 現成麻椒紅油適量，預設可省，只加在要吃辣的那一份。
   i_salt:
-    note: 來源寫適量，醃雞、煮雞時分次放，最後以試吃調整。
+    note: 醃雞、煮雞時分次放，最後以試吃調整。
   i_peppercorn:
     note: 20 公克花椒粒，預設可省；煮雞和煉油都可以用。
   i_majiao:
     note: 50 公克麻椒粒，預設可省，麻味主要來自這一項。
   i_pepper_powder:
-    note: 10 公克花椒粉，預設可省；來源用來抹在雞上醃味。
+    note: 10 公克花椒粉，預設可省；用來抹在雞上醃味。
   i_ginger:
     note: 10 公克薑，切片後下煮雞鍋。
   i_peppercorn_w:

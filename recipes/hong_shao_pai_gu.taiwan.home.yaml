@@ -143,7 +143,7 @@ actions:
   outputs: [s_ribs_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: 以中小火蒸40分鐘至熟透, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 2400, max_s: 2400, raw: 40分鐘, is_guide: false, status: sourced}
   completion:
   - {observe: 子排, target: 筷子能輕鬆戳穿、肉質變軟, method: 筷子戳}

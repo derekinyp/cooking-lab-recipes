@@ -109,7 +109,7 @@ actions:
   outputs: [s_cod_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 外鍋加1/2杯水, evidence: S1}
+    heat: {level: null, raw: "外鍋加1/2杯水"}
     duration: {min_s: 720, max_s: 900, raw: 蒸12～15分鐘, is_guide: false, evidence: S1, status: sourced}
   completion:
   - {observe: 魚肉, target: 魚肉轉為雪白、筷子能輕鬆戳穿最厚處, method: 目測與筷子測試}

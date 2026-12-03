@@ -112,7 +112,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 900, max_s: 900, raw: 蒸約15分鐘, is_guide: false, status: sourced, evidence: S1}
   completion:
   - {observe: 肉餅中心, target: 筷子戳得穿、流出的汁液清澈不帶粉紅, method: 目測與筷子測試}

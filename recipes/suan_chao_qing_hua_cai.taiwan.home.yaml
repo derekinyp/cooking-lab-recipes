@@ -9,7 +9,7 @@ recipe:
     zh_hans: 蒜炒西兰花
     en: "Stir-Fried Broccoli with Garlic, Taiwanese Home Style"
   variant: 台式家常版
-  summary: 冷凍青花菜用中小火與拍碎的蒜頭一起爆香拌炒，加水略燜後以鮮味炒手調味，蒜香濃、花球翠綠的家常配菜。
+  summary: 冷凍綠花椰菜用中小火與拍碎的蒜頭一起爆香拌炒，加水略燜後以鮮味炒手調味，蒜香濃、花球翠綠的家常配菜。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 蒜頭爆香、鮮味炒手調味的家庭快炒做法，是台灣餐桌常見的配菜形式, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 冷凍青花菜搭配鮮味炒手，是台灣超市與家庭常用的食材組合, claim: primary, evidence: S1}
@@ -34,7 +34,7 @@ recipe:
 ingredients:
 - id: i_broccoli
   concept: ing/broccoli
-  label: 冷凍青花菜
+  label: 冷凍綠花椰菜
   role: 主料
   qty: {value: 454, unit: g, raw_text: 冷凍青花菜454g, evidence: S1, status: sourced}
 - id: i_garlic

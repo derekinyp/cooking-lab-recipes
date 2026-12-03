@@ -139,7 +139,7 @@ actions:
       temperature: {target: core, min_c: null, max_c: null, raw: "until rare（中心溫度原文沒寫）"}
     completion:
       - observe: 牛排熟度
-        target: 煎至表面上色，中心保持偏紅；牛排中心至少達 63°C，依美國農業部整塊牛肉安全溫度。
+        target: 煎至表面上色，中心保持偏紅。
         method: 目測
         evidence: null
     note: 補寫依據：煎的火候以中火至中小火、每面 120–300 秒為常見範圍；此食譜要求熱鍋煎牛排，採較高火力並依厚度觀察。

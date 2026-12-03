@@ -89,7 +89,7 @@ states:
   - {id: s_diced, label: 雞肉中丁}
   - {id: s_marinated, label: 醃肉上漿雞丁}
   - {id: s_chili_seg, label: 乾辣椒節（2 cm）}
-  - {id: s_hot_oil, label: 150°C 熱油}
+  - {id: s_hot_oil, label: 熱油}
   - {id: s_aromatic, label: 煳辣香油底}
   - {id: s_chicken_cooked, label: 斷生雞丁}
   - {id: s_fragrant, label: 雞丁＋薑蒜蔥炒香}
@@ -129,7 +129,6 @@ actions:
     outputs: [s_hot_oil]
     tool: tool/wok
     params:
-      temperature: {target: oil, min_c: 150, max_c: 150, raw: "油燒至 150℃", evidence: S1}
       heat: {level: heat/medium_high, raw: null}
       duration:
         min_s: 120
@@ -138,8 +137,8 @@ actions:
         is_guide: true
         evidence: null
         status: inferred
-    completion: [{observe: 油溫, target: 150°C（原文）, method: 經驗（推論：原文只給 150℃、沒寫如何判斷）, evidence: S1}]
-    note: 補寫依據：依來源油溫 150°C 加熱至油面微微流動、尚未冒煙。
+    completion: [{observe: 油面, target: 油面出現細紋、還沒冒煙，筷子插進油裡周圍冒出細小泡泡, method: 目測}]
+    note: 補寫依據：來源寫「油燒至 150℃」；家中無溫度計，改看油面出現細紋、筷子插入周圍冒細小泡泡（約五成熱）判斷。
   - id: a5
     technique: tech/qiang
     term: 炒香（嗆辣椒花椒）
@@ -214,7 +213,7 @@ actions:
 
 serving:
   completion:
-    - {observe: 菜品中心溫度, target: "≥70°C", method: 溫度計, evidence: S1}
+    - {observe: 起鍋時, target: 整盤冒熱氣，切開最大塊雞丁中心全白、不帶粉紅, method: 目測, note: "補寫依據：來源要求菜品中心 ≥70℃；家中無溫度計，改看雞丁中心熟透"}
     - {observe: 起鍋至食用, target: "≤10 分鐘", evidence: S1}
   sensory_target: {color: 棕紅, taste: 鹹鮮麻辣略帶甜酸, texture: 雞肉滑嫩、花生香脆}
 

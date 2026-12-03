@@ -192,7 +192,7 @@ actions:
     tool: tool/electric_cooker
     params:
       duration: {min_s: 7200, max_s: 7200, raw: "放入電鍋蒸2小時", is_guide: true, evidence: M, status: sourced}
-      heat: {level: heat/high, raw: null, evidence: M}
+      heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     completion:
       - observe: 肉片
         target: 筷子可輕易戳入肉片，肉質軟嫩，梅乾菜吸飽湯汁。

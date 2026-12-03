@@ -289,7 +289,7 @@ actions:
 serving:
   completion:
     - observe: 上桌狀態
-      target: 熱食；來源建議立即食用
+      target: 熱食；做好立即食用
       method: 試吃
       evidence: GZ
   sensory_target:

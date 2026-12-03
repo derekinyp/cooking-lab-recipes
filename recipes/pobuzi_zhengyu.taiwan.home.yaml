@@ -94,7 +94,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium_high, raw: 轉中大火, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 360, max_s: 480, raw: 蒸煮7分鐘, is_guide: true, evidence: S1, status: sourced}
   completion:
   - {observe: 魚背最厚處, target: 筷子可輕易穿透、不沾黏魚肉, method: 以筷子測試}

@@ -176,7 +176,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 用大火蒸約30分鐘, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1800, max_s: 1800, raw: 蒸約30分鐘, is_guide: false, status: sourced, evidence: S1}
   completion:
   - {observe: 排骨, target: 筷子戳得穿、肉汁清澈不帶血水, method: 筷子戳測}

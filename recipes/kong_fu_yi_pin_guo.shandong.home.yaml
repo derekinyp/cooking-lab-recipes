@@ -210,7 +210,7 @@ actions:
   outputs: [s_yam_ready, s_cabbage_ready, s_noodles_ready]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/medium, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 山藥熟度, target: 筷子穿得過最厚處、冬粉透軟不夾生, method: 目測}
@@ -233,7 +233,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 7200, max_s: 7200, raw: 使用旺火隔水蒸制約2小時, is_guide: true, status: sourced}
   completion:
   - {observe: 湯汁與食材軟度, target: 湯面油亮、湯色轉濃，筷子輕鬆穿過雞肉與山藥, method: 目測}

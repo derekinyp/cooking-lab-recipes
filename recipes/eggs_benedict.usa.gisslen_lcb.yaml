@@ -282,7 +282,7 @@ actions:
 serving:
   completion:
     - {observe: 出餐, target: 立刻上桌（Serve immediately）, evidence: G1}
-    - {observe: 荷蘭醬保溫, target: "63°C（145°F）保溫、不可再熱太多，最多 2 小時；不可用鋁製容器，用不鏽鋼", method: 溫度計, evidence: G2}
+    - {observe: 荷蘭醬保溫, target: "放在溫熱處保溫：摸碗外側溫熱不燙手、醬汁保持滑順不結塊不出油；最多 2 小時；不可用鋁製容器，用不鏽鋼", method: 目測與手摸, note: "來源要求約 63°C（145°F）保溫；家中無溫度計，改以手摸溫熱、醬汁不油水分離判斷", evidence: G2}
   sensory_target: {color: null, taste: 檸檬奶油味, texture: "水波蛋蛋白結實軟嫩、蛋黃溫熱流動；荷蘭醬濃稠可倒"}
 
 notes:

@@ -166,7 +166,7 @@ actions:
   outputs: [s_rice]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 外鍋加200㏄的水，按下開關煮至開關跳起, evidence: S1}
+    heat: {level: null, raw: "外鍋加200㏄的水，按下開關煮至開關跳起"}
     duration: {min_s: 1800, max_s: 2400, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 糯米飯, target: 米粒透亮沒有白芯，撥鬆時不結塊, method: 試吃與目測}
@@ -201,7 +201,7 @@ actions:
   outputs: [s_final]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 放入蒸鍋中以大火蒸約20分鐘, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1200, max_s: 1200, raw: 蒸約20分鐘, is_guide: true, status: sourced}
   completion:
   - {observe: 米糕, target: 筷子戳得穿、飯粒透亮，倒扣後仍維持杯形, method: 筷子測試與目測}

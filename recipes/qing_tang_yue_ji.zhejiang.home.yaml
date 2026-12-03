@@ -137,7 +137,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: 加蓋上蒸籠用旺火蒸約30 分鐘, evidence: S1}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 1800, max_s: 1800, raw: 約30 分鐘, is_guide: true, status: sourced}
   completion:
   - {observe: 雞身與配料, target: 配料熟透、湯面清澈、香氣明顯, method: 目測與試吃}

@@ -95,7 +95,7 @@ states:
   - {id: s_tofu_cut, label: 豆腐大丁}
   - {id: s_tofu_soaked, label: 鹽水浸泡中的豆腐}
   - {id: s_garlic_sprout_cut, label: 蒜苗段（馬耳朵形或長約 3 cm 的節）}
-  - {id: s_oil_100, label: 100°C 油}
+  - {id: s_oil_100, label: 溫油}
   - {id: s_red_oil_base, label: 豆瓣紅油底}
   - {id: s_braised, label: 燒熟的豆腐}
   - {id: s_thickened, label: 收成干二流芡的麻婆豆腐}
@@ -146,12 +146,11 @@ actions:
     completion: [{observe: 蒜苗, target: 馬耳朵形或約 3 cm 的節, method: 目測, evidence: S1}]
   - id: m6
     technique: tech/heat_oil
-    term: 鍋中放油燒至 100°C
+    term: 鍋中放油，小火燒到溫熱
     inputs: [m_oil]
     outputs: [s_oil_100]
     tool: tool/wok
     params:
-      temperature: {target: oil, min_c: 100, max_c: 100, raw: "鍋中放油燒至 100℃", evidence: S1}
       heat: {level: heat/low, raw: null}
       duration:
         min_s: 30
@@ -162,13 +161,13 @@ actions:
         status: inferred
     completion:
       - observe: 油
-        target: 油面微微流動、尚未冒煙時即可下香料。
+        target: 油面剛開始微微流動、完全沒冒煙，放一小撮豆瓣醬下去只冒少許小泡、不會劈啪作響，就可以下香料。
         method: 目測
         evidence: null
     must_finish_before: [m7]
     requires_state: [s_beef_cooked]
     constraint: "家庭安排（非原文）：與牛肉臊子共用同一只炒鍋，牛肉臊子炒好盛起後才開始這一步"
-    note: 補寫依據：來源要求油加熱至 100°C，依一般家庭做法用小火慢慢加熱食用油約 30–60 秒。
+    note: 補寫依據：來源要求油加熱至 100℃；家中無溫度計，小火慢慢加熱約 30–60 秒，看油面剛開始流動、放少許豆瓣只冒小泡（約三成熱）判斷。
   - id: m7
     technique: tech/aromatics
     term: 放郫縣豆瓣、辣椒粉、蒜米、豆豉炒香
@@ -218,7 +217,7 @@ actions:
 
 serving:
   completion:
-    - {observe: 菜品中心溫度, target: "70°C 以上", method: null, evidence: S1, note: "不用溫度計版；原文沒寫感官判斷法，推論：出鍋即上桌、仍冒熱氣"}
+    - {observe: 起鍋時, target: 整鍋大滾冒泡、豆腐燙口, method: 目測, note: "來源要求菜品中心 70℃ 以上；不用溫度計版；原文沒寫感官判斷法，推論：出鍋即上桌、仍冒熱氣"}
     - {observe: 起鍋至食用, target: "≤10 分鐘為宜", evidence: S1}
     - observe: 上桌溫度與時限
       target: 起鍋後趁熱盛碗上桌，放涼後盡快冷藏。

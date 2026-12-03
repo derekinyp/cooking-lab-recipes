@@ -151,7 +151,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: null, evidence: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 900, max_s: 1200, raw: 於外鍋加1杯水燜煮至開關跳起即可, is_guide: true, evidence: S1, status: inferred}
   completion:
   - {observe: 排骨, target: 筷子戳得進肉、骨邊不見血水, method: 目測與筷子試探}

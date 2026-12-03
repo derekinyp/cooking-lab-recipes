@@ -152,7 +152,7 @@ actions:
   outputs: [s_steamed]
   tool: tool/electric_cooker
   params:
-    heat: {level: heat/high, raw: null}
+    heat: {level: null, raw: "電鍋按下開關，無火力檔位"}
     duration: {min_s: 5400, max_s: 5400, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 雞腿最厚處, target: 用筷子戳進去沒有粉紅色，流出的肉汁清澈，肉軟到筷子輕鬆戳穿, method: 筷子試戳}
