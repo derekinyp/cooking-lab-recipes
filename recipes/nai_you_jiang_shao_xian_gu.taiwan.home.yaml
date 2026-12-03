@@ -1,0 +1,133 @@
+schema_version: '1.0'
+recipe:
+  id: nai_you_jiang_shao_xian_gu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/nai_you_jiang_shao_xian_gu
+  name:
+    zh_hant: 奶油醬燒鮮菇
+    zh_hans: 奶油酱烧鲜菇
+    en: "Butter-Glazed King Oyster Mushrooms, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 厚切杏鮑菇劃格紋煎香，用奶油、蒜末與冰糖拌出甜香，再以醬油、黑胡椒與玫瑰鹽燒到入味。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常做法，以奶油、醬油與冰糖燒菇，屬台灣家庭餐桌的配菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的在地家常版本，調味以醬油、冰糖與玫瑰鹽為主, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源寫 4人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蒜香奶油杏鮑菇〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/22666413"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量與步驟均依此頁，材料八項、作法兩段，成品為鹹甜醬香。
+  - id: S2
+    title: Cookpad 台灣〈蒜香奶油杏鮑菇-佐松露醬油〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25088084"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；只借用乾煎不放油、奶油蒜末下鍋順序與最後淋醬油收汁的概念，份量與調味不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mushroom
+  concept: ing/king_oyster_mushroom
+  label: 杏鮑菇
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 杏鮑菇 4根, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜頭 3粒, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 1, unit: piece, raw_text: 奶油 1小塊, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 黑胡椒粒 適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源寫「適量」，以四根杏鮑菇的份量抓半小匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 玫瑰鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 玫瑰鹽 少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫「少許」，醬油已有鹹度，抓 1 公克，起鍋前試味道再增減。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 冰糖 1小匙, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 淡醬油 1大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 水 1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_mushroom_prepped, label: 切好劃格的杏鮑菇厚片, role: intermediate}
+- {id: s_garlic_minced, label: 蒜末, role: intermediate}
+- {id: s_mushroom_browned, label: 煎至恰恰上色的杏鮑菇片, role: intermediate}
+- {id: s_butter_garlic, label: 裹上奶油蒜香與冰糖的菇片, role: intermediate}
+- {id: s_final, label: 奶油醬燒鮮菇, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 杏鮑菇洗淨擦乾後切厚片，兩面劃上格紋，蒜頭切末
+  inputs: [i_mushroom, i_garlic]
+  outputs: [s_mushroom_prepped, s_garlic_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 菇片與蒜末, target: 菇片厚薄一致、表面乾爽不滴水，蒜末細碎均勻, method: 目測與手觸}
+  note: 補寫依據：洗淨、擦乾、切厚片、劃格紋與切蒜末合計約 5–8 分鐘。
+- id: a2
+  technique: tech/pan_fry
+  term: 平底鍋燒熱後放菇片，兩面煎到焦香恰恰上色
+  inputs: [s_mushroom_prepped]
+  outputs: [s_mushroom_browned]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 菇片表面, target: 兩面金黃帶焦香、邊緣恰恰，中心仍保水挺立, method: 目測與香氣}
+  note: 補寫依據：來源寫「油鍋煎杏鮑菇 2 面焦香恰恰上色」，未寫火力與時間；材料表未列油品，以平底鍋直接煎，中大火每面約 90–150 秒，兩面合計 180–300 秒。
+- id: a3
+  technique: tech/aromatics
+  term: 轉小火加入奶油、蒜末與冰糖，拌到奶油融化、蒜香出來
+  inputs: [s_mushroom_browned, s_garlic_minced, i_butter, i_sugar]
+  outputs: [s_butter_garlic]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中奶油與蒜末, target: 奶油完全融化、蒜末香氣出來但沒有焦褐, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫「加入奶油，蒜末，冰糖拌勻」，未寫火力與時間；奶油與蒜末易焦，取爆香級距的小火 30–60 秒。
+- id: a4
+  technique: tech/stir_fry
+  term: 加入醬油、水、黑胡椒粒與玫瑰鹽，拌勻燒到醬汁略收、裹上菇片
+  inputs: [s_butter_garlic, i_soy, i_water, i_pepper, i_salt]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁與菇片, target: 醬汁略收成薄薄一層、表面發亮，嚐起來鹹甜平衡, method: 目測與試吃}
+  note: 補寫依據：來源未寫時間與火力；醬油與水各 1 大匙、量少，中火拌燒 60–120 秒即可收成薄芡狀醬汁。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，醬汁還亮、菇片溫熱時吃, method: null, evidence: null, note: 補寫依據：奶油醬燒放涼後香氣會散、醬汁會凝，起鍋後趁熱上桌。}
+  sensory_target: {color: 金黃帶醬色、格紋處顏色較深, taste: 鹹甜平衡，奶油香與蒜香明顯, texture: 外層微焦、中心多汁有咬勁}
+notes: {total_min: '16', time_basis: 補寫依據：備料約 5–8 分鐘、煎 3–5 分鐘、拌炒 30–60 秒、燒 1–2 分鐘，合計約 16 分鐘，20 分鐘內可完成，屬平日可做。}

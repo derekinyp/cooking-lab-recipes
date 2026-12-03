@@ -519,3 +519,5 @@ concepts:
   - {id: ing/sherry_vinegar, zh: 雪莉酒醋, note: "西班牙蒜香雞 2026-12-02"}
   - {id: ing/sea_bream, zh: 加吉魚, note: "蓬萊小麵 2026-12-02"}
   - {id: ing/ramen_noodles, zh: 拉麵, note: "蓬萊小麵 2026-12-02"}
+  - {id: ing/lemon_zest, zh: 現剉檸檬皮, note: "希臘檸檬雞湯 2026-12-02"}
+  - {id: ing/lemon_slice, zh: 檸檬片, note: "希臘檸檬雞湯 2026-12-02"}
