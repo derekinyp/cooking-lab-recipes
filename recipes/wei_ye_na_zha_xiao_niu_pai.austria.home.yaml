@@ -1,0 +1,161 @@
+schema_version: '1.0'
+recipe:
+  id: wei_ye_na_zha_xiao_niu_pai.austria.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_ye_na_zha_xiao_niu_pai
+  name: {zh_hant: 維也納炸小牛排, zh_hans: 维也纳炸小牛排, en: Wiener-Style Pork Schnitzel}
+  variant: 豬里肌版
+  summary: 豬里肌排拍薄裹上細麵包粉，用豬油半煎半炸到外衣鼓起金黃，配奶油巴西里馬鈴薯與檸檬角。
+  cuisine:
+  - {id: cuisine/austrian, basis: 主來源稱這是維也納的國民美食。, claim: primary, evidence: S1}
+  - {id: region/austria, basis: 維也納是奧地利首都。, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料肉排 280 公克，以每人約 100–120 公克生重估算為 2 人份，也與來源的兩片肉排相符。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈維也納炸肉排〉
+    url: "https://rookiepan.com/zh/recipes/schnitzel/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與七個作法步驟全部依此頁，未與其他來源混用。
+  - id: S2
+    title: 料理台灣〈維也納炸豬排〉
+    url: "https://ryoritaiwan.fcdc.org.tw/columns/1353"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：台灣版本的同一菜式，確認拍肉、依序沾麵粉蛋液麵包粉與油炸的做法一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_veal
+  concept: ing/pork_loin
+  label: 豬里肌肉排（代替小牛肉）
+  role: 主料
+  qty: {value: 280, unit: g, raw_text: 小牛後腿肉排（每片約140g，也可用豬里脊） 280g, evidence: S1, status: sourced, note: 來源用小牛後腿肉排，並寫明也可用豬里脊；這裡改用豬里肌，份量相同。}
+- id: i_potato
+  concept: ing/potato
+  label: 蠟質馬鈴薯
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 蠟質土豆（小個新土豆最好） 400g, evidence: S1, status: sourced}
+- id: i_salt_meat
+  concept: ing/salt
+  label: 鹽（醃肉用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽（醃肉用） ½茶匙, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 中筋面粉50g, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋 1個, evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 牛奶（或淡奶油） 1湯匙, evidence: S1, status: sourced}
+- id: i_breadcrumbs
+  concept: ing/breadcrumbs
+  label: 細麵包粉
+  role: 輔料
+  qty: {value: 90, unit: g, raw_text: 细干面包糠（不用日式粗面包糠）90g, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油（油炸用）
+  role: 油脂
+  qty: {value: 480, unit: g, raw_text: 豬油（或澄清黃油、食用油） 480g, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（馬鈴薯用）
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: 黃油（土豆用） 20g, evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/italian_parsley
+  label: 義大利巴西里（切碎）
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 意大利欧芹（切碎） 2汤匙, evidence: S1, status: sourced}
+- id: i_salt_potato
+  concept: ing/salt
+  label: 鹽（馬鈴薯用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽（土豆用） 適量, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。, qualitative: 適量}
+  note: 補寫依據：來源寫適量，這裡取約 1 小匙，邊拌邊試味道再增減。
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 檸檬（切角） ½個, evidence: S1, status: sourced}
+states:
+- {id: s_potato_cooked, label: 煮好的馬鈴薯, role: intermediate}
+- {id: s_meat_pounded, label: 拍好的肉排, role: intermediate}
+- {id: s_meat_breaded, label: 裹好粉的肉排, role: intermediate}
+- {id: s_fried_steak, label: 炸好的肉排, role: intermediate}
+- {id: s_potato_buttered, label: 奶油巴西里馬鈴薯, role: intermediate}
+- {id: s_final, label: 維也納炸豬排, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 馬鈴薯去皮，大的切成 4 公分塊，放入湯鍋加冷水與一小撮鹽，大火煮開後轉中火煮 15 分鐘；刀尖能輕鬆插入就倒掉水，蓋上鍋蓋保溫。
+  inputs: [i_potato]
+  outputs: [s_potato_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 用大火煮開後轉中火煮15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 用大火煮開後轉中火煮15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 馬鈴薯, target: 刀尖能輕鬆插進去, method: 手感, evidence: S1, note: null}
+- id: a2
+  technique: tech/smash
+  term: 肉排用廚房紙吸乾水分；厚度超過 1 公分就從側面片開但不切斷，像書一樣攤開。夾在兩張保鮮膜之間，用肉錘平面或小鍋底從中間向外推著拍成 4 到 5 公釐的均勻厚度；邊緣切 2 到 3 道 1 公分小口，下鍋前在兩面撒鹽。
+  inputs: [i_veal, i_salt_meat]
+  outputs: [s_meat_pounded]
+  tool: tool/knife
+  completion:
+  - {observe: 肉排厚度, target: 整片厚薄一致、邊緣有幾道小口, method: 目測, evidence: null, note: null}
+- id: a3
+  technique: tech/combine
+  term: 三個寬盤分別放麵粉、蛋液（加牛奶用叉子攪到蛋清散開即可）與麵包粉。肉排先裹麵粉並抖掉多餘的，再浸蛋液讓多餘的滴落，然後放在麵包粉上、表面也撒滿麵包粉，輕輕抖掉；不要用手壓，外衣才會鼓起來。裹好馬上下鍋。
+  inputs: [s_meat_pounded, i_flour, i_egg, i_milk, i_breadcrumbs]
+  outputs: [s_meat_breaded]
+  tool: tool/bowl
+  completion:
+  - {observe: 肉排外衣, target: 均勻沾滿細麵包粉、表面鬆散不結塊, method: 目測, evidence: null, note: null}
+- id: a4
+  technique: tech/pan_fry
+  term: 平底鍋放豬油化開約 1 公分深，中大火加熱 6 分鐘；丟幾粒麵包粉立刻冒泡浮起就是合適的油溫。肉排朝遠離自己的方向輕輕放入，馬上前後輕晃鍋子讓熱油漫過表面，外衣會脫離肉面鼓成波浪狀。中大火炸 2 分鐘，底面呈深金黃後用鍋鏟翻面再炸 1 分半；一次炸一片，共炸 2 次，中間撈掉焦黑的麵包粉，等 1 分鐘讓油溫回升。
+  inputs: [s_meat_breaded, i_lard]
+  outputs: [s_fried_steak]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: 用中大火加熱6分鐘，到約170℃, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 用中大火炸2分鐘，底面呈深金黃色後用鍋鏟翻面，再炸1分鐘30秒。一次炸一片，共炸2次，每次之間撈出焦黑的麵包糠，等1分鐘讓油溫回升。, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉排外衣, target: 深金黃、鼓起成波浪狀, method: 目測, evidence: S1, note: null}
+- id: a5
+  technique: tech/combine
+  term: 馬鈴薯鍋加入奶油與巴西里，用小火晃鍋 1 分鐘，讓馬鈴薯裹上一層亮澤，再用鹽調味。
+  inputs: [s_potato_cooked, i_butter, i_parsley, i_salt_potato]
+  outputs: [s_potato_buttered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 用小火晃鍋1分鐘, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 用小火晃鍋1分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 馬鈴薯表面, target: 裹上一層油亮、巴西里拌勻, method: 目測, evidence: S1, note: null}
+- id: a6
+  technique: tech/combine
+  term: 肉排放在溫熱的盤子上，檸檬切角，配奶油巴西里馬鈴薯立刻上桌；吃之前再擠檸檬汁。
+  inputs: [s_fried_steak, s_potato_buttered, i_lemon]
+  outputs: [s_final]
+  completion:
+  - {observe: 擺盤, target: 肉排與馬鈴薯都還溫熱、檸檬角放在盤邊, method: 目測, evidence: null, note: null}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 現炸趁熱上桌，上桌後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：外衣離鍋後會回軟，一般家庭做法趁熱上桌最好吃。}
+  sensory_target: {color: 外衣深金黃、表面有波浪般鼓起, taste: 鹹香，擠上檸檬後帶微酸解膩, texture: 外衣酥脆鼓起、裡面的肉排軟嫩多汁}
+notes: {total_min: '40', time_basis: 補寫依據：備料約 14 分鐘（拍肉 6 分鐘、裹粉 8 分鐘）＋煮馬鈴薯 15 分鐘＋油炸 8 分鐘＋拌薯 1 分鐘＋盛盤 2 分鐘，約 40 分鐘；煮薯可與備料部分重疊，實際約 35 至 40 分鐘，屬週末菜。}

@@ -1,0 +1,247 @@
+schema_version: '1.0'
+recipe:
+  id: ying_shi_ka_li_ji.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_shi_ka_li_ji
+  name: {zh_hant: 英式咖哩雞, zh_hans: 英式咖喱鸡, en: British-Style Chicken Curry}
+  variant: 家常版
+  summary: 雞胸先以現成印度咖哩醬與優格醃透，洋蔥、肉桂棒與綠豆蔻炒香後下番茄與高湯小火燉煮，起鍋前用綜合香料粉與檸檬汁收出溫潤濃稠的咖哩醬。
+  cuisine:
+  - {id: cuisine/british, basis: 主來源 BBC 稱這道咖哩雞是英國的經典菜，屬英式咖哩。, claim: primary, evidence: S1}
+  - {id: region/uk, basis: 主來源 BBC 稱它是典型的英國菜。, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 主來源標示 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: BBC Food〈Chicken tikka masala〉
+    url: "https://www.bbc.co.uk/food/recipes/chickentikkamasala_67780"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、步驟順序與時間全數取自本頁，頁面為公開的英式咖哩雞示範食譜，無需登入即可讀取正文。
+  - id: S2
+    title: BBC Food〈Chicken curry with spiced cabbage〉
+    url: "https://www.bbc.co.uk/food/recipes/chicken_curry_with_08704"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：另一份公開咖哩雞做法，只用來比對工序與火候，份量與材料未混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_breast
+  label: 去皮去骨雞胸肉
+  role: 主料
+  qty:
+    value: 4
+    unit: piece
+    raw_text: "4 skinless, boneless chicken breasts"
+    evidence: S1
+    status: sourced
+- id: i_paste
+  concept: ing/tikka_masala_paste
+  label: 現成印度咖哩醬
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 4 tbsp ready-made tikka masala curry paste, evidence: S1, status: sourced}
+- id: i_yoghurt
+  concept: ing/plain_yoghurt
+  label: 原味優格
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2 tbsp natural yoghurt, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 3 tbsp vegetable oil or ghee (clarified butter), evidence: S1, status: sourced, note: 補寫依據：家中沒有酥油，全部用食用油；來源為植物油或印度酥油三湯匙。}
+- id: i_cinnamon
+  concept: ing/cinnamon_stick
+  label: 肉桂棒
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 1 cinnamon stick, evidence: S1, status: sourced}
+- id: i_cardamom
+  concept: ing/green_cardamom
+  label: 綠豆蔻
+  role: 香料
+  qty: {value: 8, unit: piece, raw_text: 8 cardamom pods, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 大顆洋蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "1 large onion, finely chopped"
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "3cm/1¼in piece of fresh ginger, peeled and finely grated"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：長約三公分的一段，去皮後磨成泥。
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty:
+    value: 2
+    unit: clove
+    raw_text: "2 garlic cloves, crushed"
+    evidence: S1
+    status: sourced
+- id: i_cumin
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp ground cumin, evidence: S1, status: sourced}
+- id: i_coriander
+  concept: ing/ground_coriander
+  label: 香菜籽粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp ground coriander, evidence: S1, status: sourced}
+- id: i_turmeric
+  concept: ing/ground_turmeric
+  label: 薑黃粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: ½ tsp ground turmeric, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/canned_chopped_tomatoes
+  label: 切塊番茄罐頭
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: half a 400g can chopped tomatoes, evidence: S1, status: sourced, note: 補寫依據：一罐四百公克取半罐，約兩百公克。}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 調料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: ½–1 tsp cayenne pepper (depending on how hot you like it), evidence: S1, status: sourced, note: 補寫依據：來源寫半至一小匙，這裡取半小匙為基本量，嗜辣可加到一小匙。}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 150ml/5fl oz chicken stock or water, evidence: S1, status: sourced, note: 補寫依據：沒有高湯時等量用水代替。}
+- id: i_garam
+  concept: ing/garam_masala
+  label: 印度綜合香料粉
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: 1½ tsp garam masala, evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty:
+    value: 0.5
+    unit: piece
+    raw_text: "½ lemon, juice only"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：半顆檸檬現擠，約一大匙汁。
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: ½ tsp salt, evidence: S1, status: sourced}
+states:
+- {id: s_marinated_chicken, label: 醃好的雞肉, role: intermediate}
+- {id: s_fried_onion, label: 炒香的洋蔥與原粒香料, role: intermediate}
+- {id: s_spice_base, label: 炒勻的香料底, role: intermediate}
+- {id: s_seared_chicken, label: 表面定型的咖哩雞肉, role: intermediate}
+- {id: s_curry, label: 燉好的咖哩雞, role: intermediate}
+- {id: s_final, label: 英式咖哩雞, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞胸切塊並拌入醃料
+  inputs: [i_chicken, i_paste, i_yoghurt]
+  outputs: [s_marinated_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 43200, raw: Marinate in a non-metallic dish in the fridge for at least a couple of hours (or overnight), is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞肉表面, target: 每塊都均勻裹上橘紅色醃料、缽底沒有乾粉, method: 目測}
+  note: 補寫依據：雞胸先擦乾再切約一口大小，用非金屬容器冷藏醃漬，中途翻拌一次；至少兩小時，隔夜更入味。
+- id: a2
+  technique: tech/aromatics
+  term: 炒香肉桂、豆蔻與洋蔥
+  inputs: [i_oil, i_cinnamon, i_cardamom, i_onion]
+  outputs: [s_fried_onion]
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/medium_high
+      raw: "Heat the oil or ghee in a deep frying pan, and when it's very hot add the cinnamon, cardamom pods and onion."
+      evidence: S1
+    duration:
+      min_s: 300
+      max_s: 360
+      raw: "Fry for 5–6 minutes, or until beginning to brown"
+      is_guide: true
+      evidence: S1
+      status: sourced
+  completion:
+  - {observe: 洋蔥, target: 邊緣轉金黃褐、鍋中飄出肉桂與豆蔻香氣, method: 目測}
+  note: 補寫依據：油加熱到熱但還沒冒煙就下原粒香料，洋蔥炒五到六分鐘至開始轉褐，火太大要先降一階。
+- id: a3
+  technique: tech/stir_fry
+  term: 下薑、蒜與香料粉炒約一分鐘
+  inputs: [s_fried_onion, i_ginger, i_garlic, i_cumin, i_coriander, i_turmeric]
+  outputs: [s_spice_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: After the spices have cooked for about a minute, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 香料粉與洋蔥, target: 拌成均勻糊狀、香氣冒出且沒有焦黑顆粒, method: 目測}
+  note: 補寫依據：粉料容易焦，火轉中火並持續拌炒約一分鐘；辣椒粉依家中要吃一份不辣，改到最後另外加。
+- id: a4
+  technique: tech/pan_fry
+  term: 下醃好的雞肉連醃料拌炒
+  inputs: [s_spice_base, s_marinated_chicken]
+  outputs: [s_seared_chicken]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: Fry for 3–4 minutes, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞肉塊, target: 表面由粉紅轉白並略微上色、醃料黏附在肉上, method: 目測}
+  note: 補寫依據：整碗連醃料一起下鍋，炒三到四分鐘讓表面定型，不用先瀝掉醃料。
+- id: a5
+  technique: tech/braise_red
+  term: 加番茄、高湯與香料粉小火燉煮
+  inputs: [s_seared_chicken, i_tomato, i_stock, i_garam, i_lemon, i_salt]
+  outputs: [s_curry]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: Bring the curry to a simmer and cook on a low heat for about 10 minutes, evidence: S1}
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: "cook on a low heat for about 10 minutes, or until the chicken is cooked through"
+      is_guide: true
+      evidence: S1
+      status: sourced
+  completion:
+  - {observe: 雞肉與醬汁, target: 筷子戳得穿雞肉、切面沒有粉紅、汁液清澈，醬汁略為收稠, method: 目測與試吃}
+  note: 補寫依據：煮滾後轉小火、蓋上鍋蓋燉十分鐘，中途翻一次避免黏底；雞肉切開中心不再粉紅即熟。
+- id: a6
+  technique: tech/combine
+  term: 分裝後依個人口味拌入辣椒粉
+  inputs: [s_curry, i_cayenne]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 分裝後的咖哩, target: 要吃辣的那份拌入辣椒粉後顏色略深、另一份維持原色不辣, method: 目測}
+  note: 補寫依據：辣椒粉最後才加，先盛出不辣的一份，其餘再拌入半至一小匙，拌約半分鐘即可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱盛盤上桌，二十分鐘內吃完, method: null, evidence: null, note: 補寫依據：咖哩放涼後醬汁與油脂容易分離、風味走掉，趁熱配白飯或烤餅吃。}
+  sensory_target: {color: 橘紅帶褐的濃稠醬汁, taste: 溫潤的咖哩香與番茄微酸，尾韻有檸檬清香, texture: 醬汁濃稠滑順，雞肉塊咬下軟嫩帶汁}
+notes: {total_min: '150', time_basis: 補寫依據：備料約十分鐘＋冷藏醃漬一百二十分鐘＋炒洋蔥五到六分鐘＋炒香料一分鐘＋炒雞肉三到四分鐘＋燉煮十分鐘，合計約一百五十分鐘，屬週末菜。}

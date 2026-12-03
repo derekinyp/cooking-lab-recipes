@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: yang_zhou_fei_cui_shao_mai.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yang_zhou_fei_cui_shao_mai
+  name: {zh_hant: 揚州翡翠燒賣, zh_hans: 扬州翡翠烧卖, en: Yangzhou Emerald Shaomai}
+  variant: 家常版
+  summary: 燙麵薄皮包進甜潤的菠菜豬油餡，蒸好後皮子透出翠綠，是在家就能做的揚州點心。
+  cuisine:
+  - {id: cuisine/su, basis: 揚州翡翠燒賣是淮揚點心，以菠菜甜餡包成燒賣，主來源即此做法。, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 揚州屬江蘇省。, claim: primary, evidence: S1}
+  servings: {value: 10, status: inferred, note: 補寫依據：主料菠菜 1250 公克，以每人 125 公克估算約 10 人份；成品約 50 只，每人 5 只左右。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈翡翠燒麥〉
+    url: "https://www.dachu.co/recipe/24083"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：提供材料份量與汆燙、剁餡、拌餡、燙麵、擀皮、包製、蒸製的完整流程；份量與步驟數字全依此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 小麥麵粉500克, evidence: S1, status: sourced}
+- id: i_spinach
+  concept: ing/spinach
+  label: 菠菜
+  role: 主料
+  qty: {value: 1250, unit: g, raw_text: 菠菜1250克, evidence: S1, status: sourced}
+- id: i_boiling_water
+  concept: ing/water
+  label: 沸水
+  role: 液體
+  qty: {value: 150, unit: g, raw_text: 加沸水150克左右, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 100, unit: g, raw_text: 再加清水100克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 350, unit: g, raw_text: 白砂糖350克, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 200, unit: g, raw_text: 豬油200克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 鹽1克, evidence: S1, status: sourced}
+states:
+- {id: s_blanched, label: 燙好的菠菜, role: intermediate}
+- {id: s_drained, label: 壓乾的菠菜末, role: intermediate}
+- {id: s_filling, label: 翡翠餡, role: intermediate}
+- {id: s_dough, label: 燙麵糰, role: intermediate}
+- {id: s_wrappers, label: 燒賣皮, role: intermediate}
+- {id: s_raw, label: 燒賣生坯, role: intermediate}
+- {id: s_final, label: 翡翠燒賣, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 菠菜挑掉黃葉、洗淨，放入滾水快速汆燙，撈起泡冷水漂涼
+  inputs: [i_spinach]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入沸水鍋內燙一下, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菠菜, target: 葉片轉深綠、梗按下去變軟, method: 目測}
+  note: 補寫依據：主來源只寫「燙一下」未給秒數，菠菜葉薄，滾水 30–60 秒即可撈起，燙久會爛；水量要足、水要大滾才下鍋。
+- id: a2
+  technique: tech/mince
+  term: 菠菜擰掉水分後剁成細末，裝進布袋或紗布用力壓乾
+  inputs: [s_blanched]
+  outputs: [s_drained]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菠菜末, target: 捏一把幾乎不再滴水, method: 手感}
+  note: 補寫依據：剁碎與壓乾約需 5–7 分鐘；壓得越乾，蒸的時候餡越不會出水、皮也越不容易破。
+- id: a3
+  technique: tech/combine
+  term: 壓乾的菠菜末放進盆裡，加砂糖、鹽與豬油拌成翡翠餡
+  inputs: [s_drained, i_sugar, i_salt, i_lard]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 顏色均勻翠綠、捏起來能成團, method: 目測}
+  - {observe: 味道, target: 甜中帶一點鹹、豬油香明顯, method: 試吃}
+  note: 補寫依據：主來源未給拌餡時間，拌到砂糖與豬油完全吃進菜末即可，約 1–2 分鐘；餡放著會出水，拌好盡快包。
+- id: a4
+  technique: tech/combine
+  term: 麵粉放盆中，沖入沸水拌成雪花片狀，再加清水揉成光滑麵糰
+  inputs: [i_flour, i_boiling_water, i_water]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糰, target: 表面光滑、按下去會回彈、不黏手, method: 手感}
+  note: 補寫依據：主來源只寫揉至麵糰光滑未給時間，燙麵要揉 8–10 分鐘才出筋；沸水先拌成片狀散熱，再加清水才不會燙手。
+- id: a5
+  technique: tech/combine
+  term: 麵糰搓成長條，摘成每隻 15 公克左右的坯子，擀成直徑 9 公分左右、邊如荷葉、底似銅錢的皮
+  inputs: [s_dough]
+  outputs: [s_wrappers]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燒賣皮, target: 直徑約 9 公分，邊緣呈荷葉波浪、中間略厚, method: 目測}
+  note: 補寫依據：坯重 15 公克與皮徑 9 公分照主來源所述；張數多，新手擀完約需 20–30 分鐘，邊薄中厚才不易破底。
+- id: a6
+  technique: tech/combine
+  term: 皮子攤在左手掌上，放上翡翠餡，往中間收攏捏出腰身，再用刮板把餡面壓平
+  inputs: [s_wrappers, s_filling]
+  outputs: [s_raw]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燒賣生坯, target: 腰身捏緊、餡面平整，放著不塌、開口不散, method: 目測}
+  note: 補寫依據：主來源寫每只放餡心 40 公克，與本份餡料總量、皮張數不合；以餡料拌好約 1000 公克分給約 50 張皮計，每張放 20 公克左右，捏攏後餡面與皮口齊平，包製約 25–30 分鐘。
+- id: a7
+  technique: tech/lu
+  term: 生坯排在耐熱盤上放入電鍋，外鍋加水，按下開關蒸 10 分鐘
+  inputs: [s_raw]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 在旺火上蒸10分鐘, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 蒸10分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 燒賣, target: 皮轉透明、透出翠綠餡色，筷子夾起不黏盤, method: 目測}
+  - {observe: 餡, target: 入口菜甜、沒有生麵味, method: 試吃}
+  note: 補寫依據：家中沒有蒸籠，改用電鍋，外鍋加 1 杯水，開關跳起後燜 1–2 分鐘再開蓋；生坯之間留點空隙，時間照主來源 10 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：燒賣放涼後皮會變硬、餡會出水，現蒸現吃口感最好。}
+  sensory_target: {color: 皮薄透出翠綠, taste: 甜潤帶菠菜清香與豬油香, texture: 皮軟Q、餡細綿}
+notes: {total_min: '80', time_basis: 補寫依據：洗菜、剁餡、拌餡、揉麵、擀皮與包製合計約 70 分鐘，蒸 10 分鐘，共約 80 分鐘，屬週末菜。}

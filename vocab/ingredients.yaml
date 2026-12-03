@@ -587,3 +587,16 @@ concepts:
   - {id: ing/pineapple_sauce, zh: 鳳梨罐頭醬汁, note: "杭州油爆蝦 2026-12-02"}
   - {id: ing/pancake_wrapper, zh: 食餅皮, note: "台州食餅筒 2026-12-02"}
   - {id: ing/flat_bean, zh: 扁豆, note: "台州食餅筒 2026-12-02"}
+  - {id: ing/tikka_masala_paste, zh: 現成印度咖哩醬, note: "英式咖哩雞 2026-12-02"}
+  - {id: ing/plain_yoghurt, zh: 原味優格, note: "英式咖哩雞 2026-12-02"}
+  - {id: ing/ground_coriander, zh: 香菜籽粉, note: "英式咖哩雞 2026-12-02"}
+  - {id: ing/ground_turmeric, zh: 薑黃粉, note: "英式咖哩雞 2026-12-02"}
+  - {id: ing/canned_chopped_tomatoes, zh: 切塊番茄罐頭, note: "英式咖哩雞 2026-12-02"}
+  - {id: ing/garam_masala, zh: 印度綜合香料粉, note: "英式咖哩雞 2026-12-02"}
+  - {id: ing/green_cardamom, zh: 綠豆蔻, alt: [cardamom], note: "英式咖哩雞 2026-12-04"}
+  - {id: ing/rosemary, zh: 迷迭香, note: "普羅旺斯燉菜 2026-12-02"}
+  - {id: ing/italian_parsley, zh: 義大利香芹, note: "普羅旺斯燉菜 2026-12-02"}
+  - {id: ing/veal_steak, zh: 小牛後腿肉排, note: "維也納炸小牛排 2026-12-02"}
+  - {id: ing/breadcrumbs, zh: 細麵包粉, note: "維也納炸小牛排 2026-12-02"}
+  - {id: ing/beef_blood, zh: 牛血, note: "新化三合湯 2026-12-02"}
+  - {id: ing/litsea_pepper_oil, zh: 山胡椒油, note: "新化三合湯 2026-12-02"}

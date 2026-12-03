@@ -72,11 +72,11 @@ ingredients:
   label: 母油（頭抽醬油）
   role: 調料
   qty: {value: 85, unit: g, raw_text: 母油（８５克）, evidence: S1, status: sourced}
-- id: i_wine
-  concept: ing/cooking_wine
-  label: 紹興酒
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
   role: 調料
-  qty: {value: 20, unit: g, raw_text: 黃油（２０克）, evidence: S1, status: sourced, note: 補寫依據：材料表此項記為黃油，前後兩段做法均以酒入鍋調味，故按紹興酒備料，份量照原文20公克。}
+  qty: {value: 20, unit: g, raw_text: 黃油（２０克）, evidence: S1, status: sourced, note: 原文材料表這一項是奶油 20 公克；原文做法只寫「加酒」，材料表沒有列酒，這裡照材料表用奶油。}
 - id: i_sugar
   concept: ing/white_sugar
   label: 砂糖
@@ -142,7 +142,7 @@ actions:
 - id: a2
   technique: tech/stir_fry
   term: 炒餡料並燒入味
-  inputs: [i_pork_leg, i_pork_fat, i_dongcai, i_scallion, i_wine, i_muyou, i_sugar, i_msg, i_stock_fill]
+  inputs: [i_pork_leg, i_pork_fat, i_dongcai, i_scallion, i_butter, i_muyou, i_sugar, i_msg, i_stock_fill]
   outputs: [s_filling]
   tool: tool/wok
   params:
@@ -178,7 +178,7 @@ actions:
 - id: a5
   technique: tech/braise_red
   term: 換鍋加高湯小火燉煮
-  inputs: [s_duck_seared, i_scallion, i_ginger, i_wine, i_muyou, i_sugar, i_caramel, i_msg, i_stock_braise]
+  inputs: [s_duck_seared, i_scallion, i_ginger, i_butter, i_muyou, i_sugar, i_caramel, i_msg, i_stock_braise]
   outputs: [s_duck_braised]
   tool: tool/stock_pot
   params:
