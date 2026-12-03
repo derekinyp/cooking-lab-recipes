@@ -1,0 +1,186 @@
+schema_version: '1.0'
+recipe:
+  id: lu_pai_gu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_pai_gu
+  name:
+    zh_hant: 滷排骨
+    zh_hans: 卤排骨
+    en: "Braised Pork Chop, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 排骨拍薄醃入味、過油定型，再放進淡滷汁略煮，起鍋切條盛盤，是台灣便當與家常餐桌的鹹香主菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭與便當店常見的滷排骨做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 鹹香帶甘、配白飯食用的台式主菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料豬大排 150 公克，切條盛盤屬共享主菜，依每份約 75 公克估算約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈滷排骨〉
+    url: "https://www.ytower.com.tw/recipe/A02-0961"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《醃肉秘方完整公開》；份量與步驟皆依此頁。
+  - id: S2
+    title: 楊桃美食網〈滷排骨(1)〉
+    url: "https://www.ytower.com.tw/recipe/A02-2540"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《名店排骨好吃的祕方》；對照炸後再滷的順序與不要久滾的提醒。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_chop
+  label: 豬大排
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 豬大排150公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_sugar_marinade
+  concept: ing/white_sugar
+  label: 細砂糖（醃料用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 細砂糖1小匙, evidence: S1, status: sourced}
+- id: i_sugar_lu
+  concept: ing/white_sugar
+  label: 細砂糖（滷汁用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 細砂糖1/2小匙, evidence: S1, status: sourced}
+- id: i_wine_marinade
+  concept: ing/cooking_wine
+  label: 料理米酒（醃料用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 料理米酒1大匙, evidence: S1, status: sourced}
+- id: i_wine_lu
+  concept: ing/cooking_wine
+  label: 料理米酒（滷汁用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 料理米酒1大匙, evidence: S1, status: sourced}
+- id: i_water_marinade
+  concept: ing/water
+  label: 水（醃料用）
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000㏄, evidence: S1, status: sourced}
+- id: i_water_lu
+  concept: ing/water
+  label: 水（滷汁用）
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 水2000㏄, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥1支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 薑2片, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 八角1粒, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 太白粉1大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1000, unit: ml, raw_text: 熱一鍋，放入1000㏄的油燒熱至140℃後, evidence: S1, status: sourced}
+states:
+- {id: s_pork_sliced, label: 排骨片, role: intermediate}
+- {id: s_pork_marinated, label: 醃好的排骨, role: intermediate}
+- {id: s_pork_oiled, label: 過油後的排骨, role: intermediate}
+- {id: s_lu_sauce, label: 滷汁, role: intermediate}
+- {id: s_pork_braised, label: 滷好的排骨, role: intermediate}
+- {id: s_final, label: 滷排骨, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 排骨擦乾切片並拍鬆
+  inputs: [i_pork]
+  outputs: [s_pork_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片厚度, target: 每片約 45 公克重、厚薄拍得均勻而略薄, method: 目測}
+  note: 補寫依據：來源只寫洗淨、切成約 45 公克片狀並捶打至稍薄，未寫時間，依一般切片拍肉抓約 3–5 分鐘（180–300 秒）；依家庭做法以紙巾擦乾取代沖洗，家中沒有肉槌，用刀背拍鬆即可。
+- id: a2
+  technique: tech/marinate
+  term: 拌勻醃料醃排骨
+  inputs: [s_pork_sliced, i_scallion, i_ginger, i_star_anise, i_soy_sauce, i_sugar_marinade, i_wine_marinade, i_starch, i_water_marinade]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃約10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 排骨表面, target: 均勻沾附醃料、肉色略深, method: 目測}
+  note: 補寫依據：來源寫「將所有醃料放入混合拌勻後，放入作法1的豬大排醃約10分鐘」；醃料含水 1000㏄，需用大碗或盆拌勻，讓排骨整片泡到。
+- id: a3
+  technique: tech/pan_fry
+  term: 高溫過油定型
+  inputs: [s_pork_marinated, i_oil]
+  outputs: [s_pork_oiled]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 燒熱至140℃, evidence: S1}
+    duration: {min_s: 30, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 排骨表面, target: 表面轉白定型、邊緣略帶金黃, method: 目測}
+  note: 補寫依據：來源寫「過油後稍炸一下，立即撈起」，未寫秒數，依 140℃ 油溫抓約 30–90 秒；家中沒有料理溫度計，油面出現細微油紋、筷子插入周圍冒出小泡泡即可下鍋。
+- id: a4
+  technique: tech/combine
+  term: 煮勻滷汁
+  inputs: [i_salt, i_sugar_lu, i_wine_lu, i_water_lu]
+  outputs: [s_lu_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 滷汁, target: 湯汁滾沸、鹽與糖完全化開, method: 目測}
+  note: 補寫依據：來源只寫「混合煮勻」，未寫火力與時間，依煮 中火至中大火 180–900 秒的常識抓約 3–4 分鐘（180–240 秒）。
+- id: a5
+  technique: tech/lu
+  term: 排骨入滷汁略煮
+  inputs: [s_lu_sauce, s_pork_oiled]
+  outputs: [s_pork_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: 煮約2～3分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 排骨, target: 表面吸附滷汁、肉質軟嫩，筷子戳得穿, method: 筷子戳與目測}
+  note: 補寫依據：來源未寫火力，依煮以中火保持微滾；佐證 S2 小撇步提醒不要滾太久，以免排骨上的炸皮脫落。
+- id: a6
+  technique: tech/cut
+  term: 切條盛盤
+  inputs: [s_pork_braised]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 切面, target: 切面平整、每條寬度相近、肉汁不大量流失, method: 目測}
+  note: 補寫依據：來源寫「撈起並切條狀擺盤」，未寫時間，依略放涼後切條擺盤抓約 2–3 分鐘（120–180 秒）。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 滷汁瀝乾後趁熱上桌, method: null, evidence: null, note: 補寫依據：來源寫撈起即擺盤，依一般家庭做法趁熱上桌，起鍋後盡快食用。}
+  sensory_target: {color: 醬色油亮帶炸過的焦香, taste: 鹹香中帶甘、滷汁味清爽不死鹹, texture: 外層帶炸過的香氣、肉質軟嫩不柴}
+notes: {total_min: '24', time_basis: 補寫依據：備料約 5 分鐘＋醃 10 分鐘＋過油約 1 分鐘＋煮滷汁約 3～4 分鐘＋排骨入滷汁 2～3 分鐘＋切盤約 2～3 分鐘，合計約 24 分鐘；超過 20 分鐘，列為週末菜。}

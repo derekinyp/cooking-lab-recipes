@@ -470,3 +470,6 @@ concepts:
   - {id: ing/prepared_rehmannia, zh: 熟地, note: "當歸鴨 2026-12-02"}
   - {id: ing/pear_sauce, zh: 梨香醬, note: "香菇蒸雞 2026-12-02"}
   - {id: ing/shichimi, zh: 七味粉, note: "日式漢堡排 2026-12-02"}
+  - {id: ing/shark_meat, zh: 鯊魚肉, note: "天婦羅 2026-12-02"}
+  - {id: ing/dipping_sauce, zh: 沾醬, note: "天婦羅 2026-12-02"}
+  - {id: ing/cashew_nut, zh: 腰果, note: "腰果雞丁 2026-12-02"}

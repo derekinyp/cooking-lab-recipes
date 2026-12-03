@@ -1,0 +1,190 @@
+schema_version: '1.0'
+recipe:
+  id: yao_guo_ji_ding.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yao_guo_ji_ding
+  name:
+    zh_hant: 腰果雞丁
+    zh_hans: 腰果鸡丁
+    en: "Cashew Chicken, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 雞腿肉先以醬油、黑醋、香油醃過，再和腰果一起下鍋大火拌炒收汁，起鍋前另加辣椒與花椒添香。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、黑醋、香油、米酒調味，是台灣家庭常做的雞丁炒法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 調味料與鍋具都採台灣家庭廚房常備的醬料與平底鍋, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：去骨雞腿肉2支約300至350公克，依肉類主菜每人100至120公克估算為2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈腰果雞丁〉
+    url: "https://www.ytower.com.tw/recipe/A03-248"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與步驟數字全部取自本頁，採平底鍋（電磁爐）作法。
+  - id: S2
+    title: 楊桃美食網〈腰果雞丁(3)〉
+    url: "https://www.ytower.com.tw/recipe/A03-1025"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：雞丁先醃、腰果最後拌入的手法參考，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_thigh
+  label: 去骨雞腿肉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 去骨雞腿肉2支, evidence: S1, status: sourced}
+- id: i_cashew
+  concept: ing/cashew_nut
+  label: 腰果
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 腰果40g, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 45, unit: ml, raw_text: 沙拉油45㏄, evidence: S1, status: sourced}
+- id: i_soy_marinade
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 20, unit: ml, raw_text: 醬油20㏄, evidence: S1, status: sourced}
+- id: i_sugar_marinade
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 糖10g, evidence: S1, status: sourced}
+- id: i_black_vinegar
+  concept: ing/black_vinegar
+  label: 黑醋
+  role: 調料
+  qty: {value: 5, unit: ml, raw_text: 黑醋5㏄, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 3, unit: ml, raw_text: 香油3㏄, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 5, unit: g, raw_text: 太白粉5g, evidence: S1, status: sourced}
+- id: i_soy_season
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 醬油15㏄, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: 水60㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「鹽適量」，以2公克估算，起鍋前試味道再增減。}
+- id: i_sugar_season
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 5, unit: g, qualitative: 適量, raw_text: 糖適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「糖適量」，以5公克估算，可平衡醬油的鹹。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 白胡椒粉3g, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 10, unit: ml, raw_text: 米酒10㏄, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 紅辣椒1根, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒粒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 花椒粒適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「花椒粒適量」，以1小匙估算。}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 高湯
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 再加入作法1的雞丁、調味料Ｂ及高湯250㏄，用強火加熱5分鐘至湯汁收乾即可。, evidence: S1, status: sourced}
+states:
+- {id: s_chicken_marinated, label: 醃好的雞丁, role: intermediate}
+- {id: s_seasoning_a, label: 調味汁, role: intermediate}
+- {id: s_cashew_base, label: 炒香的腰果, role: intermediate}
+- {id: s_dish_base, label: 收汁後的腰果雞丁, role: intermediate}
+- {id: s_final, label: 腰果雞丁, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞腿肉以紙巾擦乾後切成丁，加入醃料拌勻，放10分鐘
+  inputs: [i_chicken, i_soy_marinade, i_sugar_marinade, i_black_vinegar, i_sesame_oil]
+  outputs: [s_chicken_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞丁表面, target: 均勻沾上醃料、顏色轉深, method: 目測}
+  note: 補寫依據：來源未寫洗淨，生肉改以紙巾擦乾後直接切丁，避免沖洗濺汙；醃10分鐘照來源。
+- id: a2
+  technique: tech/combine
+  term: 把太白粉、醬油、水、鹽、糖、白胡椒粉與米酒拌成調味汁
+  inputs: [i_starch, i_soy_season, i_water, i_salt, i_sugar_season, i_white_pepper, i_cooking_wine]
+  outputs: [s_seasoning_a]
+  tool: tool/bowl
+  completion:
+  - {observe: 調味汁, target: 太白粉完全化開、看不到粉粒, method: 目測}
+  note: 補寫依據：來源把這幾項列為調味料Ａ一組，先拌成汁較不易結粉；份量照來源不變。
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋倒油燒熱，下腰果與調味汁，以大火拌炒3分鐘
+  inputs: [i_oil, i_cashew, s_seasoning_a]
+  outputs: [s_cashew_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 強火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 3分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 腰果, target: 表面沾勻醬汁、邊緣微微上色，聞到堅果香, method: 目測與聞香}
+  note: 補寫依據：火力與時間照來源「以強火加熱拌炒3分鐘」；腰果容易焦，翻炒不要停手。
+- id: a4
+  technique: tech/stir_fry
+  term: 下雞丁與高湯，以大火翻炒5分鐘至湯汁收乾
+  inputs: [s_chicken_marinated, s_cashew_base, i_stock]
+  outputs: [s_dish_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 強火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 收乾，鍋底只剩薄薄一層醬汁, method: 目測}
+  - {observe: 雞丁, target: 整塊變白、筷子戳得穿、切開沒有血色, method: 筷子戳與目測}
+  note: 補寫依據：火力與時間照來源；食安上禽肉中心應達74°C（USDA），家中沒有溫度計，以筷子戳穿、汁液清澈不帶血色判斷。
+- id: a5
+  technique: tech/aromatics
+  term: 先盛出不辣的一份，再用小火把紅辣椒與花椒粒炒香，拌入要辣的那份
+  inputs: [s_dish_base, i_chili, i_sichuan_pepper]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辣椒與花椒, target: 香味出來、辣椒邊緣微皺但沒有變黑, method: 目測與聞香}
+  note: 補寫依據：來源把紅辣椒與花椒粒列為調味料Ｂ，與雞丁同鍋；家中要留一份不辣，改在最後以小火炒香30至120秒再拌入，先盛出的那份不加。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：腰果放久會回軟，收汁後趁熱上桌口感最好。}
+  sensory_target: {color: 醬色油亮，雞丁白嫩、腰果金黃, taste: 醬香帶一點黑醋的微酸，辣麻版本多了椒香, texture: 雞丁嫩、腰果脆}
+notes: {total_min: '20', time_basis: 補寫依據：備料2分鐘、醃10分鐘、炒腰果3分鐘、收汁5分鐘、炒香辣麻配料1分鐘，合計約20分鐘，平日可做。}
