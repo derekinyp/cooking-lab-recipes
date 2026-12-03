@@ -1,0 +1,94 @@
+schema_version: '1.0'
+recipe:
+  id: jiu_ceng_ta_jian_dan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiu_ceng_ta_jian_dan
+  name: {zh_hant: 九層塔煎蛋, zh_hans: 九层塔煎蛋, en: Taiwanese Basil Omelette}
+  variant: 台式家常版
+  summary: 九層塔嫩葉切碎拌進蛋液，中火煎到兩面金黃，蛋香與香草香氣一起上桌。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的蛋料理，楊桃美食網將其歸在便當菜與快速上桌類, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 九層塔是台灣家常菜常用香草，此為台灣家庭做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：3 顆蛋加 75 公克九層塔約為一道家常小菜，足夠 2 人配飯食用}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈九層塔煎蛋〉
+    url: "https://www.ytower.com.tw/recipe/C01-037"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，份量與作法數字全依此頁，另有小撇步建議上桌前分切
+  - id: S2
+    title: 楊桃美食網〈九層塔煎蛋(3)〉
+    url: "https://www.ytower.com.tw/recipe/F02-0646"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，只用於比對材料組合，份量與步驟不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 雞蛋3個, evidence: S1, status: sourced}
+- id: i_basil
+  concept: ing/thai_basil
+  label: 九層塔
+  role: 主料
+  qty: {value: 75, unit: g, raw_text: 九層塔2兩(75公克), evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 燒熱鍋子，加入2大匙油，並搖晃鍋子，讓鍋子周圍都圴勻沾上油份，倒入作法1的蛋液, evidence: S1, status: sourced}
+states:
+- {id: s_egg_mixture, label: 九層塔蛋液, role: intermediate}
+- {id: s_half, label: 單面煎至金黃的蛋餅, role: intermediate}
+- {id: s_final, label: 九層塔煎蛋, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 摘下九層塔嫩葉，洗淨後切成細丁，與雞蛋、鹽一起打勻
+  inputs: [i_basil, i_egg, i_salt]
+  outputs: [s_egg_mixture]
+  tool: tool/bowl
+  completion:
+  - {observe: 蛋液, target: 蛋黃蛋白完全融合，九層塔細丁分布均勻，看不到鹽粒, method: 目測}
+  note: 補寫依據：來源作法是摘下嫩葉、洗淨切細丁後與蛋、鹽打勻，拌好的蛋液即為下鍋前的狀態。
+- id: a2
+  technique: tech/pan_fry
+  term: 炒鍋燒熱，加入食用油並搖晃鍋子讓鍋面均勻沾油，倒入蛋液，煎到一面凝固金黃
+  inputs: [i_oil, s_egg_mixture]
+  outputs: [s_half]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋液底面, target: 整片凝固並呈金黃色，邊緣微微焦香, method: 目測}
+  note: 補寫依據：來源只寫燒熱鍋子後把一面煎熟，未寫火力與時間；依一般家庭煎蛋以中火慢煎，第一面約 2–3 分鐘至凝固上色，火太大容易外焦內生。
+- id: a3
+  technique: tech/pan_fry
+  term: 翻面續煎到另一面也金黃熟透，盛盤上桌，可先分切成方便入口的大小
+  inputs: [s_half]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 兩面與中心, target: 兩面金黃，中心不流動，筷子戳得穿, method: 目測與筷子測試}
+  note: 補寫依據：來源寫翻面再煎至熟透後盛盤，未寫時間；第二面約 2–3 分鐘，起鍋前用筷子戳中心確認不再流出蛋液。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 10 分鐘內食用, method: null, evidence: null, note: 補寫依據：煎蛋放涼後香氣與軟嫩口感會下降，家常趁熱吃最好。}
+  sensory_target: {color: 表面金黃，夾著九層塔的翠綠碎葉, taste: 蛋香濃、九層塔清香，鹹度剛好, texture: 外緣微焦、中心軟嫩}
+notes: {total_min: '10', time_basis: 補寫依據：備料約 4 分鐘（摘葉、洗切、打蛋拌勻），兩面各煎 2–3 分鐘，合計約 10 分鐘，平日可做。}

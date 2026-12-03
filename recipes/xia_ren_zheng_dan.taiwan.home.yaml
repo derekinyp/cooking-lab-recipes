@@ -1,0 +1,139 @@
+schema_version: '1.0'
+recipe:
+  id: xia_ren_zheng_dan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xia_ren_zheng_dan
+  name:
+    zh_hant: 蝦仁蒸蛋
+    zh_hans: 虾仁蒸蛋
+    en: "Steamed Eggs with Shrimp, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: "蛋液按 1:1.5 的水比例拌勻過篩，用電鍋先蒸到定型，再鋪上以鹽、白胡椒、醬油醃過的蝦仁續蒸，蛋面平滑滑嫩，蝦仁鮮甜。"
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以電鍋蒸蛋，只用醬油、鹽與白胡椒調味，是台灣家庭日常的蛋料理做法。, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 分兩段用電鍋蒸，靠外鍋水與鍋蓋留縫控制蒸氣，符合台灣家庭廚房條件。, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：蛋 3 顆加蝦仁 6 隻，約可盛 2 碗，供 2 人食用。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蝦仁蒸蛋〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25947023"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: "主來源：份量與步驟皆依此頁，蛋 3 顆、水 1:1.5、蝦仁 6 隻，電鍋蒸 15 分鐘後鋪蝦再蒸 8 分鐘。"
+  - id: S2
+    title: Cookpad 台灣〈火燒蝦仁蒸蛋〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24547278"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣以電鍋留縫蒸蛋、蝦仁先醃再鋪面，確認這套家用做法可行。
+  extracted_by: [doubao]
+ingredients:
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 蛋 3顆, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 225
+    unit: ml
+    raw_text: "蛋加1:1.5的水，過篩"
+    evidence: S1
+    status: inferred
+    note: "補寫依據：來源寫蛋與水比例 1:1.5、未寫水量，以 3 顆蛋約 150 毫升換算，水約 225 毫升。"
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: 蝦仁 6隻, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 解凍並加入鹽、白胡椒、醬油醃製蝦仁10分鐘, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源只寫加入鹽、未給份量，以 3 顆蛋與 6 隻蝦的醃料抓半小匙。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 解凍並加入鹽、白胡椒、醬油醃製蝦仁10分鐘, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源只寫加入白胡椒、未給份量，少量提味即可。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 0.5, unit: tbsp, raw_text: 解凍並加入鹽、白胡椒、醬油醃製蝦仁10分鐘, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源只寫加入醬油、未給份量，以 6 隻蝦的醃料抓半大匙。}
+states:
+- {id: s_egg_mix, label: 過篩蛋液, role: intermediate}
+- {id: s_shrimp_marinated, label: 醃好的蝦仁, role: intermediate}
+- {id: s_egg_steamed, label: 蒸至定型的蛋, role: intermediate}
+- {id: s_shrimp_on_egg, label: 鋪好蝦仁的蒸蛋, role: intermediate}
+- {id: s_final, label: 蝦仁蒸蛋, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蛋加水拌勻後過篩
+  inputs: [i_egg, i_water]
+  outputs: [s_egg_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 拌勻且過篩後沒有蛋筋與明顯泡沫, method: 目測}
+  note: "補寫依據：來源寫「蛋加1:1.5的水，過篩」，拌勻連同過篩約需 3 分鐘。"
+- id: a2
+  technique: tech/combine
+  term: 放入電鍋蒸 15 分鐘
+  inputs: [s_egg_mix]
+  outputs: [s_egg_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 放入電鍋蒸15分鐘（要夾筷子或紙巾）, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蛋液, target: 表面凝固、輕晃碗不會流動, method: 目測}
+  note: 補寫依據：外鍋加 1 杯水，鍋蓋夾一根筷子或墊紙巾留縫，讓蒸氣有出路；火力以外鍋水滾、持續冒出蒸氣為準。
+- id: a3
+  technique: tech/marinate
+  term: 蝦仁解凍後以鹽、白胡椒、醬油醃 10 分鐘
+  inputs: [i_shrimp, i_salt, i_white_pepper, i_soy_sauce]
+  outputs: [s_shrimp_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 解凍並加入鹽、白胡椒、醬油醃製蝦仁10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦仁, target: 完全解凍，表面均勻沾上醃料, method: 目測}
+  note: 補寫依據：來源寫「解凍並加入鹽、白胡椒、醬油醃製蝦仁10分鐘」，時間照來源；蝦仁解凍後用紙巾壓乾再醃。
+- id: a4
+  technique: tech/combine
+  term: 蛋成形後鋪上醃好的蝦仁
+  inputs: [s_egg_steamed, s_shrimp_marinated]
+  outputs: [s_shrimp_on_egg]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋面, target: 蛋已凝固能承託蝦仁，鋪好後蝦仁不會陷進蛋液, method: 目測}
+  note: 補寫依據：來源寫「蛋成形後加入蝦仁」，開蓋鋪蝦動作要快，約 1 分鐘內完成，減少蒸氣散失。
+- id: a5
+  technique: tech/combine
+  term: 蓋回鍋蓋再蒸 8 分鐘
+  inputs: [s_shrimp_on_egg]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 再蒸8分鐘, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 8分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦仁與蛋面, target: 蝦仁轉粉紅熟透、蛋面平滑不出水, method: 目測與試吃}
+  note: 補寫依據：來源寫「再蒸8分鐘」；外鍋若已乾，先補一點水再蓋回鍋蓋續蒸，時間仍以 8 分鐘為準。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：蒸蛋離鍋後久放會出水，趁熱上桌口感最好。}
+  sensory_target: {color: 淡鵝黃的蛋面配上粉紅蝦仁, taste: 蛋香與蝦鮮，帶醬油鹹香與白胡椒香, texture: 滑嫩細緻，入口即化}
+notes: {total_min: '37', time_basis: 補寫依據：拌蛋過篩 3 分鐘＋第一次蒸 15 分鐘＋醃蝦 10 分鐘＋鋪蝦 1 分鐘＋續蒸 8 分鐘，合計約 37 分鐘，超過 20 分鐘，屬週末菜。}
