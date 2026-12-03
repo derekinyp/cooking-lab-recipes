@@ -1,0 +1,161 @@
+schema_version: '1.0'
+recipe:
+  id: ri_shi_chao_wu_long_mian.jp.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ri_shi_chao_wu_long_mian
+  name: {zh_hant: 日式炒烏龍麵, zh_hans: 日式炒乌冬面, en: Japanese-style Stir-fried Udon}
+  variant: 日式家常版
+  summary: 梅花豬肉片先炒香起鍋，再與高麗菜、鮮香菇、魚板用柴魚高湯和鰹魚醬油把烏龍麵煮到收汁，一鍋到底的日式家常麵。
+  cuisine:
+  - {id: cuisine/japanese, basis: 以鰹魚醬油、柴魚高湯與烏龍麵組成的日式家常麵食, claim: primary, evidence: S1}
+  - {id: region/japan, basis: 日式烏龍麵的家庭常備做法, claim: primary, evidence: S1}
+  servings: {value: 1, status: inferred, note: 補寫依據：主料烏龍麵 1 包 200 公克約一人份，搭配 100 公克肉片與 50 公克高麗菜，換算為一人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈日式炒烏龍麵〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26481698"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與作法步驟全部依此份，未與其他來源混拼。
+  - id: S2
+    title: Cookpad 台灣〈日式炒烏龍麵〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24384821"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣以烏龍麵一包配鰹魚醬油與水，蓋鍋悶煮後拌炒上桌，確認家用炒鍋可行的做法脈絡。
+  extracted_by: [doubao]
+ingredients:
+- id: i_udon
+  concept: ing/udon_noodle
+  label: 烏龍麵
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 烏龍麵 1包(200g), evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_sliced
+  label: 梅花豬肉片
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 梅花豬肉片 100g, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 高麗菜 50g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.25, unit: piece, raw_text: 洋蔥 1/4顆, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake_fresh
+  label: 鮮香菇
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 鮮香菇 1朵, evidence: S1, status: sourced}
+- id: i_fishcake
+  concept: ing/fish_cake
+  label: 魚板
+  role: 輔料
+  qty: {value: 3, unit: slice, qualitative: 少許, raw_text: 魚板 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，依一般家庭做法取約 3 片，可依喜好增減。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 青蔥 1支, evidence: S1, status: sourced}
+- id: i_dashi
+  concept: ing/bonito_flakes
+  label: 柴魚片
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 柴魚片/高湯包 10g/1包, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 鰹魚醬油
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 鰹魚醬油 15ml, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 水 200ml, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 原鍋補一點油, evidence: S1, status: inferred, note: 補寫依據：來源材料表未列油，作法寫「補一點油」，取約 1 大匙分兩次使用。}
+- id: i_shichimi
+  concept: ing/shichimi
+  label: 七味粉
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 七味粉 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取約 1 小匙，盛盤前依個人口味撒。}
+states:
+- {id: s_prepared, label: 切好的配料與柴魚包, role: intermediate}
+- {id: s_pork_seared, label: 七分熟的梅花豬肉片, role: intermediate}
+- {id: s_aromatics, label: 爆香完成的蔥白、洋蔥、香菇與魚板, role: intermediate}
+- {id: s_simmering, label: 煮滾的烏龍麵與配料, role: intermediate}
+- {id: s_final, label: 日式炒烏龍麵, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 青蔥切段，肉片切適口大小，洋蔥、高麗菜切條，鮮香菇、魚板切段，柴魚片分裝進滷包袋
+  inputs: [i_pork, i_cabbage, i_onion, i_shiitake, i_fishcake, i_scallion, i_dashi]
+  outputs: [s_prepared]
+  tool: tool/knife
+  completion:
+  - {observe: 配料, target: 洋蔥與高麗菜成條狀、肉片成一口大小、柴魚片完整裝入滷包袋, method: 目測}
+  note: 補寫依據：切法與分裝依來源作法敍述，未另加時間與火力；蔥白與蔥綠分開放，方便先爆香後撒花。
+- id: a2
+  technique: tech/stir_fry
+  term: 肉片下鍋炒至七分熟後先起鍋
+  inputs: [s_prepared, i_oil]
+  outputs: [s_pork_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片, target: 表面變色、邊緣略帶焦香，中心還留一點粉紅, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依常識表炒法取中大火 60 至 300 秒，肉片薄、約 2 分鐘可達七分熟；起鍋後回鍋會全熟，食安參考整塊豬肉中心 63°C（USDA）。
+- id: a3
+  technique: tech/aromatics
+  term: 原鍋補一點油，加入蔥白、洋蔥炒出香氣，再加入鮮香菇及魚板拌炒
+  inputs: [s_prepared, i_oil]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔥白與洋蔥, target: 呈半透明、香氣明顯出來，香菇與魚板受熱均勻, method: 目測與聞香}
+  note: 補寫依據：來源未寫火力與時間，依常識表爆香取小火至中火 30 至 120 秒，取中火 1 至 2 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 加入高麗菜與肉片翻拌，放入烏龍麵、柴魚包、水及鰹魚醬油煮滾
+  inputs: [s_aromatics, s_pork_seared, s_prepared, i_udon, i_water, i_soy]
+  outputs: [s_simmering]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中湯汁與麵條, target: 湯汁滾沸、烏龍麵散開並均勻沾上醬色, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依常識表煮法取中火至中大火 180 至 900 秒，家用炒鍋約 3 至 4 分鐘可滾。
+- id: a5
+  technique: tech/stir_fry
+  term: 蓋鍋以中小火煮約 2 分鐘，開鍋取出柴魚包並翻拌收汁，撒上七味粉、蔥花
+  inputs: [s_simmering, i_shichimi, i_scallion]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 約2分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁與麵條, target: 湯汁略收、麵條彈牙，鍋底留有薄薄一層醬汁, method: 目測與試吃}
+  note: 補寫依據：火力與時間依來源原文；關火前先取出柴魚包，避免久煮出苦味。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，煮好後盡快吃完，不要久放, method: null, evidence: null, note: 補寫依據：烏龍麵放涼會吸乾湯汁、口感變軟，建議趁熱食用。}
+  sensory_target: {color: 醬色均勻、高麗菜翠綠, taste: 鹹香帶柴魚鮮味, texture: 麵條彈牙、湯汁略收不濕軟}
+notes: {total_min: '14', time_basis: 補寫依據：備料 5 分鐘，炒肉 2 分鐘，爆香 1.5 分鐘，煮滾 3.5 分鐘，收汁 2 分鐘，合計約 14 分鐘，20 分鐘內可完成，屬平日可做。}

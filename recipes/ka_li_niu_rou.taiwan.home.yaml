@@ -1,0 +1,207 @@
+schema_version: '1.0'
+recipe:
+  id: ka_li_niu_rou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ka_li_niu_rou
+  name: {zh_hant: 咖哩牛肉, zh_hans: 咖喱牛肉, en: Taiwanese Home-Style Beef Curry}
+  variant: 台式家常版
+  summary: 以奶油炒香牛臀肉與蘋果，再加入蔬菜、咖哩粉和牛高湯慢燉，湯汁濃稠、牛肉軟嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以台灣家庭常見的咖哩粉、牛高湯與奶油炒香做法呈現，屬家常餐桌版本, claim: secondary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭廚房以小家庭常用鍋具與食材操作的咖哩牛肉, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料牛臀肉400公克，按每份肉類主菜100公克估算，約4人份，搭配蔬菜與湯汁適合配飯。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈咖哩牛肉〉
+    url: "https://www.ytower.com.tw/recipe/A01-207"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與作法皆取自本頁。
+  - id: S2
+    title: 楊桃美食網〈鮮奶咖哩牛肉〉
+    url: "https://www.ytower.com.tw/recipe/A01-0939"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；同站另一道咖哩牛肉，僅供做法方向參照，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_round
+  label: 牛臀肉
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 牛臀肉400g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥1個, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 蒜頭15g, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西芹
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 西芹50g, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 紅蘿蔔50g, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 8, unit: g, raw_text: 薑8g, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 紅番茄
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 紅蕃茄1個, evidence: S1, status: sourced}
+- id: i_apple
+  concept: ing/apple
+  label: 蘋果
+  role: 輔料
+  qty: {value: 0.33, unit: piece, raw_text: 蘋果1/3個, evidence: S1, status: sourced}
+- id: i_butter_1
+  concept: ing/butter
+  label: 奶油（炒牛肉用）
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 奶油30g, evidence: S1, status: sourced}
+- id: i_butter_2
+  concept: ing/butter
+  label: 奶油（炒蔬菜用）
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 奶油30g, evidence: S1, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: slice, raw_text: 月桂葉1片, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉
+  role: 芡粉
+  qty: {value: 15, unit: g, raw_text: 低筋麵粉15g, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 1600, unit: ml, raw_text: 牛高湯1600c.c, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 25, unit: ml, raw_text: 米酒25c.c, evidence: S1, status: sourced}
+- id: i_curry
+  concept: ing/curry_powder
+  label: 咖哩粉
+  role: 香料
+  qty: {value: 25, unit: g, raw_text: 咖哩粉25g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，依一般家庭口味估1小匙，燉好後再試味道增減。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粗粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒粗粉適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，依一般家庭口味估1小匙。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 糖適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，依一般家庭口味估1小匙。}
+states:
+- {id: s_beef_prep, label: 牛肉塊, role: intermediate}
+- {id: s_apple_prep, label: 蘋果塊, role: intermediate}
+- {id: s_veg_prep, label: 蔬菜碎, role: intermediate}
+- {id: s_butter_aroma, label: 奶油月桂香, role: intermediate}
+- {id: s_browned_beef, label: 炒香牛肉, role: intermediate}
+- {id: s_beef_broth, label: 牛肉高湯, role: intermediate}
+- {id: s_curry_base, label: 咖哩蔬菜底, role: intermediate}
+- {id: s_final, label: 咖哩牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛肉切大塊後用紙巾擦乾；洋蔥、蒜頭、西芹、紅蘿蔔、薑、紅番茄切碎；蘋果切小塊。
+  inputs: [i_beef, i_onion, i_garlic, i_celery, i_carrot, i_ginger, i_tomato, i_apple]
+  outputs: [s_beef_prep, s_apple_prep, s_veg_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉與蔬菜, target: 牛肉擦乾、蔬菜切成大小相近的碎末, method: 目測}
+  note: 補寫依據：來源未寫備料時間，依一般家庭刀工估15–20分鐘；生牛肉以紙巾擦乾，不沖洗。
+- id: a2
+  technique: tech/aromatics
+  term: 炒鍋放奶油30 公克與月桂葉，小火炒香。
+  inputs: [i_butter_1, i_bay]
+  outputs: [s_butter_aroma]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 奶油與月桂葉, target: 奶油融化、香氣出來，但沒有焦褐, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫小火炒香、未寫時間；依爆香常識估30–120秒，香氣出來即可，避免焦化。
+- id: a3
+  technique: tech/stir_fry
+  term: 放入牛肉塊、蘋果塊、鹽、黑胡椒粗粉、糖，拌炒至牛肉變色。
+  inputs: [s_butter_aroma, s_beef_prep, s_apple_prep, i_salt, i_pepper, i_sugar]
+  outputs: [s_browned_beef]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: 拌炒約3~5分鐘至牛肉變色, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛肉表面, target: 牛肉變色、蘋果略軟, method: 目測}
+  note: 補寫依據：來源已寫3~5分鐘至牛肉變色，未寫火力；以中大火快速拌炒，讓表面變色而不出水。
+- id: a4
+  technique: tech/combine
+  term: 倒入牛高湯與米酒，續煮45分鐘。
+  inputs: [s_browned_beef, i_stock, i_wine]
+  outputs: [s_beef_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 2700, max_s: 2700, raw: 續煮約45分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯與牛肉, target: 湯面微滾、牛肉可用筷子戳入, method: 目測與試戳}
+  note: 補寫依據：來源已寫續煮約45分鐘，未寫火力；以中小火維持微滾，避免湯汁蒸散過快。
+- id: a5
+  technique: tech/stir_fry
+  term: 另取一湯鍋放奶油30 公克，炒香蔬菜碎，再放低筋麵粉與咖哩粉拌炒至香味出來。
+  inputs: [i_butter_2, s_veg_prep, i_flour, i_curry]
+  outputs: [s_curry_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜與咖哩粉, target: 蔬菜軟化、咖哩粉與麵粉香氣出來、沒有太白粉味, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫炒香至香味出來、未寫火力與時間；以中小火炒2–4分鐘，讓蔬菜軟化、香料香氣釋出。
+- id: a6
+  technique: tech/braise_red
+  term: 把牛肉連湯倒入咖哩蔬菜鍋，小火燉煮50分鐘。
+  inputs: [s_beef_broth, s_curry_base]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 3000, max_s: 3000, raw: 燉煮約50分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯汁與牛肉, target: 湯汁濃稠、牛肉軟嫩、蔬菜化開, method: 目測與試吃}
+  note: 補寫依據：來源已寫小火燉煮約50分鐘；期間偶爾攪拌鍋底，避免麵粉沉底焦黏。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，室溫放置不超過2小時；上桌前先試吃確認鹹淡, method: null, evidence: null, note: 補寫依據：依一般家庭用餐與食品安全慣例，做好後趁熱上桌，室溫不放置超過2小時。}
+  sensory_target: {color: 深褐色, taste: 咖哩香濃、牛肉鮮甜、鹹淡適中, texture: 牛肉軟嫩、湯汁濃稠}
+notes: {total_min: '126', time_basis: 補寫依據：備料20分鐘＋炒香2分鐘＋拌炒5分鐘＋煮45分鐘＋炒咖哩底4分鐘＋燉煮50分鐘，共126分鐘；超過20分鐘，適合週末做。}
