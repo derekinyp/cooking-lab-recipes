@@ -1,0 +1,118 @@
+schema_version: '1.0'
+recipe:
+  id: huo_shan_feng_qian_yang.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/huo_shan_feng_qian_yang
+  name:
+    zh_hant: 霍山風乾羊
+    zh_hans: 霍山风干羊
+    en: "Huo Shan Air-Dried Lamb, Home-Style"
+  variant: 徽式家常版
+  summary: 羊肉先燉到鬆軟，再移進炒鍋與原湯以小火收成乾鍋，肉質鬆軟、湯汁乳白，香氣醇厚。
+  cuisine:
+  - {id: cuisine/hui, basis: 霍山風乾羊肉是徽菜裡以風乾羊入饌的代表做法，原文歸在燉菜／燴菜類, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 原文標明流行地區為六安市，城市霍山縣，省級安徽, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料羊肉 300 公克，依肉類主菜每人 100 公克估算，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 美食精選網站〈霍山風乾羊〉
+    url: "https://www.micselect.com/cn/foods/huoshanfengganyang"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；風乾羊肉的由來、風乾方式、鍋仔與火鍋兩種吃法、去膻佐料與火候都出自此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_lamb
+  concept: ing/lamb
+  label: 羊肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 切下羊肉的一部分，洗净后放到锅里炖煮, evidence: S1, status: inferred, note: 補寫依據：原文用霍山風乾羊肉，台灣買不到，依清單改用新鮮羊肉；原文只寫切下一部分，未給重量，300 公克約為 3 人份的肉量，也約為半台斤。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 4, unit: slice, qualitative: 適量, raw_text: 文火燒煮，適度使用調料，以辣椒、生薑、蔥白、大料、小茴香等佐料去膻保鮮, evidence: S1, status: inferred, note: 補寫依據：原文只寫適度使用調料，未給分量，取 4 片。}
+- id: i_scallion
+  concept: ing/scallion_white
+  label: 蔥白
+  role: 香料
+  qty: {value: 2, unit: stalk, qualitative: 適量, raw_text: 文火燒煮，適度使用調料，以辣椒、生薑、蔥白、大料、小茴香等佐料去膻保鮮, evidence: S1, status: inferred, note: 補寫依據：原文未給分量，取 2 支的蔥白段。}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 2, unit: piece, qualitative: 適量, raw_text: 文火燒煮，適度使用調料，以辣椒、生薑、蔥白、大料、小茴香等佐料去膻保鮮, evidence: S1, status: inferred, note: 補寫依據：原文寫大料，即八角，未給分量，取 2 粒。}
+- id: i_fennel
+  concept: ing/fennel_seed
+  label: 小茴香
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 文火燒煮，適度使用調料，以辣椒、生薑、蔥白、大料、小茴香等佐料去膻保鮮, evidence: S1, status: inferred, note: 補寫依據：原文未給分量，取 1 小匙。}
+- id: i_chili
+  concept: ing/chili_pepper
+  label: 辣椒
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 文火燒煮，適度使用調料，以辣椒、生薑、蔥白、大料、小茴香等佐料去膻保鮮, evidence: S1, status: inferred, note: 補寫依據：原文把辣椒列為佐料，未給分量，取 1 根；家中有一份不吃辣，改成另外炒成配料。}
+states:
+- {id: s_lamb_piece, label: 洗淨切塊的羊肉, role: intermediate}
+- {id: s_lamb_boiling, label: 煮滾的羊肉與湯水, role: intermediate}
+- {id: s_lamb_soft, label: 燉軟的羊肉, role: intermediate}
+- {id: s_lamb_broth, label: 燉羊肉的肉湯, role: intermediate}
+- {id: s_hot_pot, label: 霍山風乾羊, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 羊肉 300 公克切塊，以清水洗淨表面後擦乾。
+  inputs: [i_lamb]
+  outputs: [s_lamb_piece]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 羊肉表面, target: 沒有附著的塵土與雜屑，切口乾爽, method: 目測}
+  note: 補寫依據：原文寫切下羊肉洗淨後燉煮；改用新鮮羊肉，切塊後擦乾即可。
+- id: a2
+  technique: tech/lu
+  term: 羊肉放入湯鍋，加水至淹過肉面，中大火煮滾。
+  inputs: [s_lamb_piece]
+  outputs: [s_lamb_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 水面持續翻滾、蒸氣大量冒出, method: 目測}
+  note: 補寫依據：原文只寫放到鍋裡燉煮，未寫火候與時間；煮依常識表中火至中大火 180–900 秒，取 6–10 分鐘煮滾。
+- id: a3
+  technique: tech/braise_red
+  term: 轉小火，放入薑片、蔥白、八角與小茴香，加蓋燉到羊肉稍爛，撈出羊肉，肉湯留用。
+  inputs: [s_lamb_boiling, i_ginger, i_scallion, i_star_anise, i_fennel]
+  outputs: [s_lamb_soft, s_lamb_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 文火燒煮, evidence: S1}
+    duration: {min_s: 3600, max_s: 5400, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊肉, target: 筷子能戳穿肉塊中心，肉質鬆軟, method: 筷子戳穿}
+  - {observe: 肉湯, target: 湯色轉濃、表面浮著一層油光, method: 目測}
+  note: 補寫依據：原文寫文火燒煮、肉稍爛之後撈出，未給時間；燉滷依常識表小火 900–5400 秒，取 60–90 分鐘。
+- id: a4
+  technique: tech/braise_red
+  term: 羊肉塊移入炒鍋，倒入燉羊肉的肉湯至大約淹過肉面八分滿，小火慢燉收汁；想吃辣的人此時放入切碎的辣椒，不吃辣就不放。
+  inputs: [s_lamb_soft, s_lamb_broth, i_chili]
+  outputs: [s_hot_pot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 在文火上慢燉, evidence: S1}
+    duration: {min_s: 900, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 收至原本的一半左右，鍋底留一層濃湯, method: 目測}
+  - {observe: 羊肉, target: 筷子一夾就鬆開，入口軟而不散, method: 試吃}
+  note: 補寫依據：原文只寫在文火上慢燉，未給時間；依燉滷常識表取 15–30 分鐘，讓湯汁收濃。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 離火後立刻連鍋上桌，趁熱在 30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：乾鍋放涼後湯汁會凝成凍、香氣減弱，故趁熱上桌。}
+  sensory_target: {color: 湯汁乳白, taste: 醇厚鹹鮮，辣味可省略, texture: 肉質鬆軟}
+notes: {total_min: '113', time_basis: 補寫依據：備料 10 分鐘＋煮滾 8 分鐘＋燉 75 分鐘＋收乾鍋 20 分鐘，約 113 分鐘，屬週末菜。}

@@ -1,0 +1,172 @@
+schema_version: '1.0'
+recipe:
+  id: fen_zheng_pai_gu.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fen_zheng_pai_gu
+  name:
+    zh_hant: 粉蒸排骨
+    zh_hans: 粉蒸排骨
+    en: "Steamed Spare Ribs with Rice Powder, Hunan Style"
+  variant: 湘式家常版
+  summary: 小排骨以辣豆瓣醬醃足入味，裹上蒸肉粉，墊著荷葉與地瓜用電鍋蒸到軟嫩。
+  cuisine:
+  - {id: cuisine/xiang, basis: 以辣豆瓣醬醃漬、裹蒸肉粉同蒸，是湘菜常見的家常蒸菜做法, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 蒸肉粉蒸菜為湖南家常菜色，常見於湘式家常餐桌, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料小排骨 1 台斤（600 公克），以每人份肉類生重 100–120 公克估算，約 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈粉蒸排骨〉
+    url: "https://www.ytower.com.tw/recipe/A02-245"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與作法步驟均依此頁原文；此頁小撇步另提供電鍋替代蒸法。
+  - id: S2
+    title: 楊桃美食網〈粉蒸排骨(5)〉
+    url: "https://www.ytower.com.tw/recipe/F01-1035"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證用：同為蒸肉粉蒸排骨類做法（此頁為芋頭版本），作為電鍋蒸製流程的佐證，未採用其份量與材料。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_spare_ribs
+  label: 小排骨
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 小排骨1斤, evidence: S1, status: sourced}
+- id: i_sweet_potato
+  concept: ing/sweet_potato
+  label: 地瓜
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 地瓜2個, evidence: S1, status: sourced}
+- id: i_lotus
+  concept: ing/lotus_leaf
+  label: 荷葉
+  role: 輔料
+  qty: {value: 1, unit: slice, raw_text: 荷葉1片, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 輔料
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 蔥末少許, evidence: S1, status: sourced}
+- id: i_powder
+  concept: ing/steamed_rice_powder
+  label: 蒸肉粉
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 蒸肉粉100公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 薑末少許, evidence: S1, status: sourced}
+- id: i_chili_bean
+  concept: ing/pixian_doubanjiang
+  label: 辣豆瓣醬
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: 辣豆瓣醬2大匙, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: 蛋1個, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酒1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_marinated, label: 醃好的小排骨, role: intermediate}
+- {id: s_coated, label: 沾好蒸肉粉的排骨, role: intermediate}
+- {id: s_lotus_ready, label: 泡軟汆燙過的荷葉, role: intermediate}
+- {id: s_sweet_potato, label: 切好的地瓜塊, role: intermediate}
+- {id: s_arranged, label: 入鍋前排好的排骨與地瓜, role: intermediate}
+- {id: s_steamed, label: 蒸好的粉蒸排骨, role: intermediate}
+- {id: s_final, label: 粉蒸排骨, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 小排骨切小塊後擦乾，拌入辣豆瓣醬、蛋、醬油、米酒、砂糖與薑末，靜置入味
+  inputs: [i_pork, i_chili_bean, i_egg, i_soy, i_wine, i_sugar, i_ginger]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 靜置約1小時, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 排骨, target: 每塊都均勻沾附醃料、肉色略轉深, method: 目測}
+  note: 補寫依據：生肉以紙巾擦乾取代沖洗，避免表面水分讓蒸肉粉結塊；靜置 60 分鐘為來源標明時間。此步不動火，故不設火力參數。
+- id: a2
+  technique: tech/combine
+  term: 把醃好的排骨均勻沾裹蒸肉粉
+  inputs: [s_marinated, i_powder]
+  outputs: [s_coated]
+  tool: tool/bowl
+  completion:
+  - {observe: 排骨表面, target: 每塊都裹上一層薄粉、摸起來不濕黏, method: 目測與手觸}
+- id: a3
+  technique: tech/blanch
+  term: 荷葉以冷水泡軟後，放入滾水汆燙再瀝乾
+  inputs: [i_lotus]
+  outputs: [s_lotus_ready]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入熱水中汆燙, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 荷葉, target: 整片變軟、顏色轉深且不再硬挺, method: 目測與手觸}
+  note: 補寫依據：來源未寫泡軟與汆燙時間，冷水泡軟約 10 分鐘，滾水汆燙 30–60 秒（依汆燙大火 20–180 秒常識取中段）。
+- id: a4
+  technique: tech/cut
+  term: 地瓜去皮切小塊
+  inputs: [i_sweet_potato]
+  outputs: [s_sweet_potato]
+  tool: tool/knife
+  completion:
+  - {observe: 地瓜塊, target: 切成約 3 公分、大小一致的塊狀, method: 目測}
+- id: a5
+  technique: tech/combine
+  term: 電鍋內鍋鋪上荷葉，排骨放中央，地瓜沿邊排入，再把荷葉包起
+  inputs: [s_lotus_ready, s_coated, s_sweet_potato]
+  outputs: [s_arranged]
+  tool: tool/electric_cooker
+  completion:
+  - {observe: 鋪排, target: 排骨集中在中間、地瓜沿著肉邊排成一圈，荷葉包覆不外露, method: 目測}
+- id: a6
+  technique: tech/lu
+  term: 放入電鍋，外鍋加水，蒸到排骨軟透
+  inputs: [s_arranged]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: 於外鍋加1杯水燜煮至開關跳起即可, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 排骨, target: 筷子戳得進肉、骨邊不見血水, method: 目測與筷子試探}
+  - {observe: 湯汁, target: 清澈不混濁, method: 目測}
+  note: 補寫依據：家中沒有蒸籠，依來源小撇步改用電鍋，外鍋加 1 杯水燜煮至開關跳起；來源未寫電鍋時間，外鍋 1 杯水約 15–20 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 取出後灑上蔥末，連荷葉一起端上桌
+  inputs: [s_steamed, i_scallion]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 表面, target: 蔥末均勻撒在排骨上、還冒著蒸氣, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 離鍋後趁熱上桌，不要放涼再端出, method: null, evidence: null, note: 補寫依據：蒸菜放涼後油脂凝結、香氣散失，離鍋後儘快上桌。}
+  sensory_target: {color: 排骨表面醬色均勻、地瓜金黃, taste: 鹹香帶豆瓣醬的微辣與地瓜的甘甜, texture: 排骨軟嫩、輕咬即離骨，地瓜鬆綿}
+notes: {total_min: '100', time_basis: 補寫依據：醃漬 60 分鐘＋荷葉泡軟與汆燙 11 分鐘＋切料 5 分鐘＋電鍋蒸約 20 分鐘＋收尾，約 100 分鐘，屬週末菜。}

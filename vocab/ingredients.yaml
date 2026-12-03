@@ -63,6 +63,7 @@ concepts:
   - {id: ing/red_wine, zh: 紅酒, alt: [紅葡萄酒], broader: ing/wine_red_or_white, note: GBC_HEATHCOTE}
   - {id: ing/white_wine, zh: 白葡萄酒, alt: [白酒（葡萄酒）], broader: ing/wine_red_or_white, note: "西班牙海鮮飯 2026-12-03"}
   - {id: ing/double_cream, zh: 高脂鮮奶油, alt: [double cream], note: "GBC_HEATHCOTE；英國 double cream，乳脂含量原文未寫"}
+  - {id: ing/fresh_cream, zh: 鮮奶油, alt: [動物性鮮奶油], note: "瑞士蘇黎世小牛肉 2026-12-04"}
   - {id: ing/brandy, zh: 白蘭地, alt: [], note: GBC_HEATHCOTE}
   - {id: ing/sea_salt, zh: 海鹽, alt: [], broader: ing/salt, note: GBC_HEATHCOTE}
   - {id: ing/english_muffin, zh: 英式瑪芬, alt: [English muffin], note: GISSLEN}
@@ -555,3 +556,11 @@ concepts:
   - {id: ing/yellow_chives, zh: 韭黃, note: "乾炒牛河 2026-12-02"}
   - {id: ing/pork_leg, zh: 豬腿肉, note: "母油船鴨 2026-12-02"}
   - {id: ing/caramel_color, zh: 糖色, note: "母油船鴨 2026-12-02"}
+  - {id: ing/lotus_leaf, zh: 荷葉, note: "粉蒸排骨 2026-12-02"}
+  - {id: ing/steamed_rice_powder, zh: 蒸肉粉, note: "粉蒸排骨 2026-12-02"}
+  - {id: ing/paprika, zh: 紅椒粉, note: "瑞士蘇黎世小牛肉 2026-12-02"}
+  - {id: ing/duck_meat, zh: 鴨肉, note: "永州血鴨 2026-12-02"}
+  - {id: ing/duck_blood, zh: 鴨血, note: "永州血鴨 2026-12-02"}
+  - {id: ing/tender_ginger, zh: 子薑, note: "永州血鴨 2026-12-02"}
+  - {id: ing/japanese_mayonnaise, zh: 日式美奶滋, note: "德式馬鈴薯沙拉 2026-12-02"}
+  - {id: ing/scallion_or_parsley, zh: 蔥花或巴西里碎, note: "德式馬鈴薯沙拉 2026-12-02"}

@@ -1,0 +1,185 @@
+schema_version: '1.0'
+recipe:
+  id: rui_shi_su_li_shi_xiao_niu_rou.switzerland.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/rui_shi_su_li_shi_xiao_niu_rou
+  name: {zh_hant: 瑞士蘇黎世小牛肉, zh_hans: 瑞士苏黎世小牛肉, en: Zurich-Style Sliced Pork in Cream Sauce}
+  variant: 家常版
+  summary: 豬里肌片以咖哩粉與紅椒粉略醃，和洋蔥、白洋菇、白葡萄酒、鮮奶油煮成濃稠奶醬，肉嫩醬滑。
+  cuisine:
+  - {id: cuisine/swiss, basis: 蘇黎世小牛肉（Zürcher Geschnetzeltes）是瑞士蘇黎世的代表家常菜，來源以此為名, claim: primary, evidence: S1}
+  - {id: region/switzerland, basis: 菜名所指的蘇黎世位於瑞士, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 主來源標示 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蘇黎世小牛肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12500657"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：材料含豬里肌、白蘑菇、洋蔥、月桂葉、白酒、鮮奶油與醃肉香料，做法七個步驟完整。
+  extracted_by: [doubao]
+ingredients:
+- id: i_veal
+  concept: ing/pork_tenderloin
+  label: 豬里肌
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 牛肉/豬肉/雞肉（擇一） 300 g, evidence: S1, status: sourced, note: 道地做法用小牛肉，台灣不好買，依清單改用豬里肌；來源也寫牛肉、豬肉、雞肉擇一 300 公克}
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 白洋菇
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 白蘑菇切片 80 g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥切絲或切丁一顆, evidence: S1, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 月桂葉一片, evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白葡萄酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 白酒 200 ml, evidence: S1, status: sourced}
+- id: i_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 鮮奶油 250 ml, evidence: S1, status: sourced}
+- id: i_curry
+  concept: ing/curry_powder
+  label: 咖哩粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 咖哩粉一些, evidence: S1, status: inferred, note: 補寫依據：來源只寫「一些」，以 1 小匙作為家用基準。}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 紅椒粉Paprika一些, evidence: S1, status: inferred, note: 補寫依據：來源只寫「一些」，以 1 小匙作為家用基準。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鹽一些, evidence: S1, status: inferred, note: 補寫依據：來源只寫「一些」，以半小匙作為家用基準。}
+- id: i_cooking_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 橄欖油一些, evidence: S1, status: inferred, note: 補寫依據：來源只寫「一些」，以 1 大匙作為家用基準。}
+states:
+- {id: s_meat_raw, label: 切好的豬里肌片, role: intermediate}
+- {id: s_onion_cut, label: 洋蔥絲, role: intermediate}
+- {id: s_mushroom_cut, label: 洋菇片, role: intermediate}
+- {id: s_marinated, label: 醃好的豬里肌片, role: intermediate}
+- {id: s_seared, label: 煎過的豬里肌片, role: intermediate}
+- {id: s_onion_base, label: 洋蔥月桂葉底, role: intermediate}
+- {id: s_mushroom_base, label: 洋菇洋蔥底, role: intermediate}
+- {id: s_wine_reduced, label: 白酒收汁底, role: intermediate}
+- {id: s_cream_sauce, label: 鮮奶油醬汁, role: intermediate}
+- {id: s_final, label: 瑞士蘇黎世小牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬里肌逆紋切片，洋蔥切絲，洋菇切片
+  inputs: [i_veal, i_onion, i_mushroom]
+  outputs: [s_meat_raw, s_onion_cut, s_mushroom_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片與蔬菜, target: 肉片厚薄一致、洋蔥成細絲、洋菇成薄片, method: 目測}
+  note: 補寫依據：來源只寫「食材切法如下」，未寫時間，以家常備料約 10 分鐘計。
+- id: a2
+  technique: tech/marinate
+  term: 肉片拌入咖哩粉、紅椒粉、鹽與油，靜置入味
+  inputs: [s_meat_raw, i_curry, i_paprika, i_salt, i_cooking_oil]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 再放30分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉片表面, target: 香料與油均勻沾附，沒有乾粉, method: 目測}
+  note: 來源寫明「以下混合再放30分鐘即可」，時間照原文；室溫靜置即可。
+- id: a3
+  technique: tech/pan_fry
+  term: 肉片下鍋煎至表面變色，先盛出
+  inputs: [s_marinated]
+  outputs: [s_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片表面, target: 表面轉白帶淺褐色，中心仍略生, method: 目測}
+  note: 補寫依據：來源只寫「肉表面稍微炒一下，不需要全熟」，未寫火力與時間；依炒法取中大火 2–3 分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 原鍋炒洋蔥與月桂葉
+  inputs: [s_onion_cut, i_bay]
+  outputs: [s_onion_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥, target: 轉透明微軟，月桂葉香氣明顯, method: 目測}
+  note: 補寫依據：來源只寫「加入炒洋蔥和月桂葉」，未寫火力與時間；依爆香取中火 1–2 分鐘。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入洋菇片快炒
+  inputs: [s_onion_base, s_mushroom_cut]
+  outputs: [s_mushroom_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋菇, target: 略軟但顏色仍白，鍋中沒有大量出水, method: 目測}
+  note: 補寫依據：來源提醒「不要炒太久，蘑菇會變黑」，未寫時間；依炒法取中火 1–1.5 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 倒入白葡萄酒收汁
+  inputs: [s_mushroom_base, i_white_wine]
+  outputs: [s_wine_reduced]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: 收至約剩一半，聞起來沒有生酒味, method: 目測}
+  note: 補寫依據：來源只寫「加入白酒收汁」，未寫火力與時間；依煮法取中大火 4–5 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 加入鮮奶油，小火燉煮
+  inputs: [s_wine_reduced, i_cream]
+  outputs: [s_cream_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 略為濃稠，能薄薄掛在匙背, method: 目測}
+  note: 補寫依據：來源只寫「加入鮮奶油，燉煮一下」，未寫火力與時間；依燉滷取中小火 15–20 分鐘。
+- id: a8
+  technique: tech/combine
+  term: 肉片回鍋煮沸，取出月桂葉後起鍋
+  inputs: [s_cream_sauce, s_seared]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁與肉片, target: 醬汁冒小泡、肉片熱透，肉片嚐來軟嫩不柴, method: 試吃}
+  note: 補寫依據：來源只寫「加入肉，煮沸，月桂葉取出完成」，未寫時間；依煮法取中火 3–4 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，醬汁降溫前吃完, method: null, evidence: null, note: 補寫依據：奶醬冷卻後會結皮、風味變鈍，建議起鍋後 10 分鐘內上桌。}
+  sensory_target: {color: 醬汁淡金黃帶紅椒的暖色, taste: 奶香濃、牛肉鮮甜，尾韻有咖哩與紅椒的香氣, texture: 肉片軟嫩、洋菇仍帶脆度、醬汁滑順能裹住肉片}
+notes: {total_min: '66', time_basis: 補寫依據：切料 10 分鐘、醃肉 30 分鐘，加上煎炒、收汁與燉煮各步驟約 26 分鐘，合計約 66 分鐘；超過 20 分鐘，屬於週末菜。}
