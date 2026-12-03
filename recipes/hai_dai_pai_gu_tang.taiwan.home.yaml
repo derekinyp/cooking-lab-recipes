@@ -1,0 +1,136 @@
+schema_version: '1.0'
+recipe:
+  id: hai_dai_pai_gu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hai_dai_pai_gu_tang
+  name:
+    zh_hant: 海帶排骨湯
+    zh_hans: 海带排骨汤
+    en: "Pork Rib and Kelp Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 排骨汆燙後與水小火慢燉，再下冬瓜、海帶、薑末與蔥段續煮，起鍋前以米酒、鹽和雞粉調味，湯清料多的台式家常湯品。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家庭以排骨配海帶、冬瓜的清湯做法，常見於家常餐桌與小吃店的湯品, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站收錄的中式家常湯品，調味以米酒、鹽、雞粉為主, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：排骨 400 公克以每人約 100 公克估算為 4 人份，湯量與海帶、冬瓜合計足夠 4 人分食。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈海帶排骨湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-3075"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：出自《快樂廚房雜誌第78期》，材料與作法完整，份量與步驟全部照此頁。
+  - id: S2
+    title: Cookpad 台灣〈海帶排骨湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/17302636"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：材料比例與器具（萬用鍋）和主來源不同，僅作交叉比對，未採用其任何數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_ribs
+  concept: ing/pork_ribs
+  label: 排骨
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 排骨400公克, evidence: S1, status: sourced}
+- id: i_seaweed
+  concept: ing/kelp
+  label: 海帶
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 海帶200公克, evidence: S1, status: sourced}
+- id: i_winter_melon
+  concept: ing/winter_melon
+  label: 冬瓜
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 冬瓜200公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 薑末15公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蔥段10公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1300, unit: ml, raw_text: 水1300㏄, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 雞粉少許, evidence: S1, status: sourced}
+states:
+- {id: s_pork_blanched, label: 汆燙排骨, role: intermediate}
+- {id: s_veg_cut, label: 切好的冬瓜與海帶, role: intermediate}
+- {id: s_pork_stock, label: 排骨湯底, role: intermediate}
+- {id: s_final, label: 海帶排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 排骨汆燙去血水後擦乾
+  inputs: [i_pork_ribs]
+  outputs: [s_pork_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 排骨放入滾沸的水中略為汆燙, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 排骨表面, target: 由紅轉灰白、浮沫浮起, method: 目測}
+  note: 補寫依據：來源只寫「略為汆燙」未給秒數，依常識表汆燙大火 20–180 秒取 1–2 分鐘；來源寫「撈出洗淨瀝乾水分」，家中做法改以紙巾擦乾、不沖洗生肉。
+- id: a2
+  technique: tech/cut
+  term: 冬瓜去皮去籽切塊，海帶洗淨切片
+  inputs: [i_winter_melon, i_seaweed]
+  outputs: [s_veg_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 冬瓜塊與海帶片, target: 冬瓜塊大小一致、約一口大小，海帶片寬約兩指, method: 目測}
+  note: 來源為「冬瓜去皮、去籽後洗淨切塊；海帶洗淨切片」，此步不動火，無火力與時間。
+- id: a3
+  technique: tech/combine
+  term: 排骨加水煮滾後轉小火燉 30 分鐘
+  inputs: [s_pork_blanched, i_water]
+  outputs: [s_pork_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 倒入水以大火煮至滾沸，改小火燉煮約30分鐘, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 約30分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯面與排骨, target: 湯面保持微滾冒小泡，筷子戳得穿排骨, method: 目測與筷子測試}
+  note: 補寫依據：火力依來源「改小火燉煮」，時間 30 分鐘照來源，與常識表燉滷 900–5400 秒相符。
+- id: a4
+  technique: tech/combine
+  term: 下冬瓜、海帶、薑末、蔥段續煮，起鍋前調味
+  inputs: [s_pork_stock, s_veg_cut, i_ginger, i_scallion, i_rice_wine, i_salt, i_chicken_powder]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1500, max_s: 1500, raw: 約25分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 冬瓜, target: 呈半透明、筷子一夾就斷, method: 筷子測試}
+  - {observe: 湯頭, target: 試喝一口，鹹淡剛好、帶海帶與排骨的鮮味, method: 試吃}
+  note: 補寫依據：來源未再寫火力，沿用前段小火續煮；時間 25 分鐘照來源，調味料於最後加入拌勻。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯滾熱時盛入湯碗，當餐吃完，放涼後要再加熱至滾沸, method: null, evidence: null, note: 補寫依據：湯品趁熱上桌，未吃完放涼後再加熱至滾沸。}
+  sensory_target: {color: 湯色清亮微綠，浮少量油光, taste: 湯頭鮮甜、海帶帶海味、鹹淡適中, texture: 排骨軟嫩、冬瓜透軟、海帶仍留一點脆度}
+notes: {total_min: '67', time_basis: 補寫依據：備料 10 分鐘＋汆燙 2 分鐘＋燉煮 30 分鐘＋續煮 25 分鐘，共約 67 分鐘，屬週末菜。}

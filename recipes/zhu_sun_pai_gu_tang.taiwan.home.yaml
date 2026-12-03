@@ -1,0 +1,116 @@
+schema_version: '1.0'
+recipe:
+  id: zhu_sun_pai_gu_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhu_sun_pai_gu_tang
+  name:
+    zh_hant: 竹筍排骨湯
+    zh_hans: 竹笋排骨汤
+    en: "Bamboo Shoot and Pork Rib Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 筍片與排骨汆燙後以清水小火燜煮，湯色清亮、筍香甘甜，起鍋前用薑片、鹽與雞精粉調味。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 筍片配排骨的清湯是台灣家庭餐桌常見的家常湯品，來源歸類為中式家常湯, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以台灣常見的筍片、排骨與清水清燉做法為本，調味只用鹽與雞精粉, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料排骨250公克、竹筍150公克，依肉類主菜每人約100至120公克生重估算約2人份；湯量1000cc分2碗，每碗約500cc，比一般每碗250至300毫升多，建議配飯分食。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈竹筍排骨湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-775"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《快樂廚房雜誌第44期》：材料份量、調味料與四段作法全部取自本頁；小撇步提到加薑片可讓湯頭清爽不油膩，筍子若切成筍塊則燜煮需40至60分鐘。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_spare_rib
+  label: 排骨
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 排骨250公克, evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 竹筍
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 竹筍150公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000cc, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑片少許, qualitative: 少許, evidence: S1, status: inferred, note: 補寫依據：原文寫「薑片少許」，以3片估算，實際依薑的厚度與個人口味增減。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 鹽1公克, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_bouillon_powder
+  label: 雞精粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞精粉1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_prepared, label: 切好的筍片與擦乾的排骨, role: intermediate}
+- {id: s_blanched, label: 汆燙過的筍片與排骨, role: intermediate}
+- {id: s_boiling, label: 大滾的筍片排骨湯, role: intermediate}
+- {id: s_final, label: 竹筍排骨湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 竹筍洗淨後切片，排骨用紙巾把表面水分擦乾，備用
+  inputs: [i_pork, i_bamboo]
+  outputs: [s_prepared]
+  tool: tool/knife
+  completion:
+  - {observe: 筍片, target: 片狀完整、厚薄相近, method: 目測}
+  - {observe: 排骨, target: 表面沒有水珠與殘血, method: 目測}
+  note: 補寫依據：原文為「將竹筍洗淨切片…排骨洗淨後乾水份」，生肉改以紙巾擦乾、不沖洗，避免水花四濺；筍片厚薄以家常湯片大小目測即可。
+- id: a2
+  technique: tech/blanch
+  term: 煮一鍋水，水滾後把筍片與排骨放入汆燙，撈起備用
+  inputs: [s_prepared]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 起一鍋水，待水煮沸後，將作法1放入沸水中汆燙一下，撈起備用。, evidence: S1}
+    duration: {min_s: 20, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 排骨表面, target: 由紅轉灰白、不再冒出血水, method: 目測}
+  - {observe: 湯水, target: 浮沫浮起, method: 目測}
+  note: 補寫依據：原文只寫「汆燙一下」，未給時間與火力；依常識表汆燙為大火20至180秒，取20至60秒，水大滾後才下料。
+- id: a3
+  technique: tech/combine
+  term: 湯鍋倒入水煮滾，放入汆燙好的筍片與排骨一起煮
+  inputs: [s_blanched, i_water]
+  outputs: [s_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 將水倒入鍋中一起拌煮，再將作法1及作法2放入鍋中，一起煮。, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾、水面持續翻動, method: 目測}
+  note: 補寫依據：原文未寫火力與時間，依常識表「煮」為中火至中大火180至900秒，取煮到滾約3至5分鐘。
+- id: a4
+  technique: tech/combine
+  term: 轉小火蓋上鍋蓋燜煮30分鐘，開蓋加入薑片、鹽與雞精粉拌煮調味
+  inputs: [s_boiling, i_ginger, i_salt, i_chicken_powder]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 馬上將火轉至小火，並蓋上鍋蓋後，燜煮30分鐘, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 燜煮30分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 排骨, target: 筷子戳得穿、肉質軟嫩不爛, method: 試戳}
+  - {observe: 湯頭, target: 清澈帶筍香，試喝有筍甜與適度鹹味, method: 試吃}
+  note: 補寫依據：火力與燜煮30分鐘依原文；原文小撇步指出筍子若切成筍塊，燜煮時間需拉長至40至60分鐘，本食譜用筍片故維持30分鐘。薑片最後下鍋是依小撇步「加薑片讓湯頭清爽不油膩」。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，室溫放置超過2小時不再飲用，隔餐食用需重新煮滾, method: null, evidence: null, note: 補寫依據：湯品以熱湯狀態上桌，久放室溫不建議飲用。}
+  sensory_target: {color: 湯色淡金、清澈微帶乳白, taste: 筍甜清鮮、鹹度剛好不死鹹, texture: 筍片脆嫩，排骨軟透帶咬勁}
+notes: {total_min: '46', time_basis: 補寫依據：備料10分鐘＋汆燙1分鐘＋煮滾5分鐘＋燜煮30分鐘，合計46分鐘；超過20分鐘，屬週末菜。}
