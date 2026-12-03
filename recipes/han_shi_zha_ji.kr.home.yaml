@@ -1,0 +1,212 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_zha_ji.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_zha_ji
+  name:
+    zh_hant: 韓式炸雞
+    zh_hans: 韩式炸鸡
+    en: "Korean Fried Chicken, Home-Style"
+  variant: 韓式家常版
+  summary: 雞翅沾太白粉炸至金黃，再與韓式辣醬、蜂蜜煮成的醬汁和年糕一起裹勻，甜辣鹹香、外酥內多汁。
+  cuisine:
+  - {id: cuisine/korean, basis: 以韓式辣醬、韓式年糕入菜，屬韓國常見的甜辣炸雞作法, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 韓國家庭與街頭都常見的炸雞吃法，醬汁甜辣、常與年糕同炒, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：來源未標份數；雞全翅 6 支剁開後為 12 塊，依肉類主菜每人約 110 公克（約 3 塊）估算為 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈韓式炸雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-2177"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《快樂廚房雜誌第96期》；份量與步驟全部採用此頁數字，材料分為材料、醬料、醃料三組。
+  - id: S2
+    title: Cookpad 台灣〈韓式炸雞〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25383989"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：以雞柳條裹片栗粉油炸後拌韓式辣醬醬汁，作法結構與主來源一致；未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_wing
+  label: 雞全翅
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: 雞全翅6支, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 100, unit: g, raw_text: 太白粉100公克, evidence: S1, status: sourced}
+- id: i_rice_cake
+  concept: ing/korean_rice_cake
+  label: 韓式年糕
+  role: 輔料
+  qty: {value: 8, unit: piece, raw_text: 韓式年糕8條, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 蒜末30公克, evidence: S1, status: sourced}
+- id: i_green_onion
+  concept: ing/scallion
+  label: 蔥花
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 蔥花30公克, evidence: S1, status: sourced}
+- id: i_gochujang
+  concept: ing/gochujang
+  label: 韓式辣醬
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: 韓式辣醬2大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 80, unit: ml, raw_text: 水80㏄, evidence: S1, status: sourced}
+- id: i_honey
+  concept: ing/honey
+  label: 蜂蜜
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蜂蜜2大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 細砂糖1茶匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 白胡椒粉1/2茶匙, evidence: S1, status: sourced}
+- id: i_garlic_powder
+  concept: ing/garlic_powder
+  label: 香蒜粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 香蒜粉1/2茶匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 600, unit: ml, raw_text: 熱油鍋，待油溫燒熱至約160℃, evidence: S1, status: inferred, note: 補寫依據：來源材料表未列炸油，作法第3步驟寫「熱油鍋」，故補列油炸用油，油量需能蓋過雞翅。}
+states:
+- {id: s_wings, label: 剁開擦乾的雞翅, role: intermediate}
+- {id: s_marinated, label: 醃漬完成的雞翅, role: intermediate}
+- {id: s_coated, label: 沾裹太白粉反潮的雞翅, role: intermediate}
+- {id: s_fried, label: 炸至金黃的雞翅, role: intermediate}
+- {id: s_aromatics, label: 炒香的蒜末蔥花, role: intermediate}
+- {id: s_sauce, label: 韓式甜辣醬汁, role: intermediate}
+- {id: s_glazed, label: 裹上醬汁的雞翅與年糕, role: intermediate}
+- {id: s_final, label: 韓式炸雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞翅用廚房紙巾擦乾，再將雞翅腿與兩節翅剁開，備用。
+  inputs: [i_chicken]
+  outputs: [s_wings]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞翅表面, target: 沒有血水、摸起來乾爽, method: 目測與觸摸}
+  note: 補寫依據：來源寫洗淨瀝乾，依生肉不沖洗的原則改為擦乾；剁開與擦乾約需 8–12 分鐘。
+- id: a2
+  technique: tech/marinate
+  term: 將鹽、細砂糖、白胡椒粉、香蒜粉與米酒拌勻，放入雞翅醃漬 30 分鐘。
+  inputs: [s_wings, i_salt, i_sugar, i_white_pepper, i_garlic_powder, i_cooking_wine]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞翅, target: 表面均勻沾附醃料、沒有乾粉殘留, method: 目測}
+  note: 補寫依據：來源只寫「醃料所有材料拌勻」，補寫在碗中拌勻的操作；份量與時間照來源。
+- id: a3
+  technique: tech/combine
+  term: 將醃好的雞翅均勻沾裹太白粉，靜置 30 秒至反潮。
+  inputs: [s_marinated, i_starch]
+  outputs: [s_coated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 30, raw: 30秒, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞翅表面的太白粉, target: 由乾粉轉為濕潤反潮、看不到白色粉粒, method: 目測}
+  note: 補寫依據：來源寫「均勻地沾裹上太白粉」，補寫以碗承接落粉的操作；靜置秒數照來源。
+- id: a4
+  technique: tech/pan_fry
+  term: 油鍋燒熱後放入雞翅，以中火炸約 10 分鐘，至表皮金黃酥脆時撈出瀝油。
+  inputs: [s_coated, i_oil]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 約10分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞翅表皮, target: 金黃酥脆，筷子戳得穿雞肉最厚處且流出清澈汁液, method: 目測與筷子戳}
+  note: 補寫依據：來源寫油溫約 160℃，家中沒有料理溫度計，改以筷子插入油中、周圍冒出細密泡泡判斷油溫已足；雞翅分兩批下鍋，避免擠在一起降溫。
+- id: a5
+  technique: tech/aromatics
+  term: 鍋底留少許油，放入蒜末與蔥花以小火炒香。
+  inputs: [i_garlic, i_green_onion, i_oil]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蒜末與蔥花, target: 聞到蒜香、蔥花略微軟化但沒有變色, method: 聞與目測}
+  note: 補寫依據：來源只寫「炒香」未寫火力與時間，依爆香常識補為小火 30–120 秒；蒜末易焦，不用大火。
+- id: a6
+  technique: tech/combine
+  term: 加入韓式辣醬、蜂蜜與水，煮至醬料拌勻。
+  inputs: [s_aromatics, i_gochujang, i_honey, i_water]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁, target: 顏色紅亮均勻、邊緣冒出小泡泡, method: 目測}
+  note: 補寫依據：來源只寫「煮至均勻」未寫火力與時間，依煮的常識補為中火 3–4 分鐘。
+- id: a7
+  technique: tech/stir_fry
+  term: 放入雞翅與年糕沾裹醬料，炒至湯汁收乾。
+  inputs: [s_fried, s_sauce, i_rice_cake]
+  outputs: [s_glazed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋底湯汁與年糕, target: 醬汁巴在雞翅與年糕上、鍋底不再有流動湯汁，年糕軟糯, method: 目測與試吃}
+  note: 補寫依據：來源未寫火力與時間，依炒的常識補為中大火 3–5 分鐘，期間持續翻動避免年糕黏鍋。
+- id: a8
+  technique: tech/combine
+  term: 盛盤後撒上蔥花。
+  inputs: [s_glazed, i_green_onion]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 30, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 成品表面, target: 蔥花均勻分布在雞翅與年糕上, method: 目測}
+  note: 補寫依據：來源寫「撒上一些蔥花」，未寫時間，補為 30 秒；蔥花份量照來源 30 公克。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 醬汁還熱、年糕未變硬前趁熱上桌，常溫放置不超過 2 小時, method: null, evidence: null, note: 補寫依據：裹醬後放涼會黏成團，依一般家庭上菜習慣補寫趁熱上桌；常溫 2 小時為一般熟食保存常識。}
+  sensory_target: {color: 醬汁紅亮、雞翅金黃, taste: 甜中帶辣、鹹香夠味, texture: 外皮酥、雞肉多汁，年糕軟糯有嚼勁}
+notes: {total_min: '60', time_basis: 補寫依據：剁雞翅與備料 10 分鐘、醃漬 30 分鐘、沾粉靜置 30 秒、油炸 10 分鐘、炒醬與裹醬約 9 分鐘、撒蔥花 30 秒，合計約 60 分鐘；超過 20 分鐘，屬週末菜。}

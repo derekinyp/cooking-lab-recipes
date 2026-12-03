@@ -1,0 +1,217 @@
+schema_version: '1.0'
+recipe:
+  id: cai_jiao_niu_rou.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cai_jiao_niu_rou
+  name:
+    zh_hant: 彩椒牛肉
+    zh_hans: 彩椒牛肉
+    en: "Stir-Fried Beef with Bell Peppers, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 牛霜降肉片先醃再過油，與青椒、紅甜椒、黃甜椒大火快炒，蠔油醬汁鹹鮮微甜，甜椒保持脆度。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、蠔油、香油調味的家庭快炒，先醃後過油是台灣熱炒常見做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣家庭兩口爐、一只炒鍋即可完成的家常菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：牛霜降肉片 1 盒約 200–250 公克，青椒、黃甜椒、紅甜椒共 1.5 個約 200 公克，依每人蔬菜 100–150 公克、肉類主菜 100–120 公克估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈彩椒牛肉〉
+    url: "https://www.ytower.com.tw/recipe/A01-1002"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源摘要：材料、醃料、調味料與三步作法完整，份量與步驟全部照此頁，不與其他來源混用。
+  - id: S2
+    title: Cookpad 台灣〈彩椒牛肉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16737919"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：以牛肋條製作的版本，材料與調味和主來源不同，僅用來對照三椒下鍋順序，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_slices
+  label: 牛霜降肉片
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 牛霜降肉片 1盒, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 主料
+  qty: {value: 0.5, unit: piece, raw_text: 青椒 1/2個, evidence: S1, status: sourced}
+- id: i_yellow_bell
+  concept: ing/yellow_bell_pepper
+  label: 黃甜椒
+  role: 主料
+  qty: {value: 0.5, unit: piece, raw_text: 黃甜椒 1/2個, evidence: S1, status: sourced}
+- id: i_red_bell
+  concept: ing/bell_pepper
+  label: 紅甜椒
+  role: 主料
+  qty: {value: 0.5, unit: piece, raw_text: 紅甜椒 1/2個, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥 1支, evidence: S1, status: sourced}
+- id: i_scallion_2
+  concept: ing/scallion
+  label: 蔥（爆香用）
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥 1支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 0.5, unit: slice, qualitative: 少許, raw_text: 薑 少許, evidence: S1, status: sourced, note: 補寫依據：來源寫「少許」，換算約半片。}
+- id: i_ginger_slices
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 薑 2片, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酒水 1大匙, evidence: S1, status: sourced, note: 補寫依據：來源列為醃料中的「酒水」，此處以米酒計。}
+- id: i_pepper
+  concept: ing/pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 胡椒 少許, evidence: S1, status: sourced, note: 補寫依據：來源寫「少許」，約四分之一小匙。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油 1大匙, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 蛋白 1小匙, evidence: S1, status: sourced}
+- id: i_starch_marinade
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 太白粉 少許, evidence: S1, status: sourced, note: 補寫依據：來源寫「少許」，約半小匙，用於醃料。}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 1.5, unit: tbsp, raw_text: 蠔油 1又1/2大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine_2
+  concept: ing/cooking_wine
+  label: 米酒（調味用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 酒 1小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖 1小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3, unit: tbsp, raw_text: 水 3大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 香油 少許, evidence: S1, status: sourced, note: 補寫依據：來源寫「少許」，約半小匙，起鍋前才淋。}
+- id: i_starch_seasoning
+  concept: ing/potato_starch
+  label: 太白粉（調味用）
+  role: 芡粉
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 太白粉 少許, evidence: S1, status: sourced, note: 補寫依據：來源寫「少許」，約半小匙，與水調成太白粉水。}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 倒入1大匙油, evidence: S1, status: sourced}
+states:
+- {id: s_beef_sliced, label: 牛肉小片, role: intermediate}
+- {id: s_cut_veg, label: 三椒片、蔥段與薑末, role: intermediate}
+- {id: s_seasoning, label: 拌勻的調味料, role: intermediate}
+- {id: s_marinated_beef, label: 醃好的牛肉片, role: intermediate}
+- {id: s_beef_seared, label: 過油牛肉, role: intermediate}
+- {id: s_aromatics, label: 爆香的蔥薑, role: intermediate}
+- {id: s_final, label: 彩椒牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切料
+  inputs: [i_beef, i_green_pepper, i_yellow_bell, i_red_bell, i_scallion, i_ginger]
+  outputs: [s_beef_sliced, s_cut_veg]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 材料, target: 大小相近的小片，牛肉約一口大小, method: 目測}
+  note: 補寫依據：來源寫「切小片」，未寫時間；家庭刀工約 4–5 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 拌勻調味料
+  inputs: [i_oyster_sauce, i_cooking_wine_2, i_sugar, i_water, i_starch_seasoning]
+  outputs: [s_seasoning]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 調味料, target: 拌到糖與太白粉看不見顆粒, method: 目測}
+  note: 補寫依據：來源寫「所有調味料（香油除外）拌勻」，未寫時間；拌勻約 1 分鐘。
+- id: a3
+  technique: tech/marinate
+  term: 醃牛肉
+  inputs: [s_beef_sliced, i_cooking_wine, i_pepper, i_soy_sauce, i_egg_white, i_starch_marinade]
+  outputs: [s_marinated_beef]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃約10分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛肉片, target: 表面均勻沾附醃料、略帶黏性, method: 目測}
+  note: 補寫依據：來源寫「醃約10分鐘」，時間照來源，不另加長。
+- id: a4
+  technique: tech/pan_fry
+  term: 牛肉過油
+  inputs: [s_marinated_beef, i_cooking_oil]
+  outputs: [s_beef_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉片, target: 表面變色、邊緣略熟，中心仍軟, method: 目測}
+  note: 補寫依據：來源寫「過油」未寫火力與時間；家中以食譜標示的 1 大匙油快速過油，中大火約 1 分鐘，肉片變色就起鍋，過久會老。
+- id: a5
+  technique: tech/aromatics
+  term: 爆香蔥薑
+  inputs: [i_scallion_2, i_ginger_slices]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥薑, target: 聞到香氣、蔥白邊緣微透不焦, method: 目測與聞味}
+  note: 補寫依據：來源寫「熱鍋…爆香」未寫火力與時間；沿用過油後的餘油，中火 30–90 秒，依爆香常識表。
+- id: a6
+  technique: tech/stir_fry
+  term: 大火拌炒三椒與牛肉
+  inputs: [s_beef_seared, s_aromatics, s_cut_veg, s_seasoning, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 甜椒與牛肉, target: 甜椒邊緣微透仍脆、牛肉熟透、醬汁裹勻, method: 目測}
+  note: 補寫依據：來源寫「拌炒…炒勻，起鍋前淋香油」未寫火力與時間；大火 2–3 分鐘，太白粉水先與水調勻再下鍋，依炒的常識表。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，十分鐘內吃完, method: null, evidence: null, note: 補寫依據：甜椒與牛肉久放會出水、口感變軟，炒好趁熱上桌最好。}
+  sensory_target: {color: 紅、黃、綠三色分明，醬汁油亮, taste: 蠔油鹹鮮帶微甜，牛肉入味, texture: 甜椒脆、牛肉滑嫩}
+notes: {total_min: '21', time_basis: 補寫依據：備料 5 分＋拌調味料 1 分＋醃 10 分＋過油 1 分＋爆香 1 分＋拌炒 3 分，約 21 分鐘，超過 20 分鐘，屬週末菜。}
