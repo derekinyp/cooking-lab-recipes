@@ -1,0 +1,274 @@
+schema_version: '1.0'
+recipe:
+  id: hong_jiu_dun_niu_rou.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hong_jiu_dun_niu_rou
+  name:
+    zh_hant: 紅酒燉牛肉
+    zh_hans: 红酒炖牛肉
+    en: "Red Wine Braised Beef, French Home Style"
+  variant: 法式家常版
+  summary: 牛肋條與紅蘿蔔、蘋果用紅酒小火慢燉，最後以奶油麵糊勾芡收汁，是法式家常的燉牛肉。
+  cuisine:
+  - {id: cuisine/french, basis: 以紅酒、月桂葉、百里香與褐醬慢燉牛肉，屬法式燉煮做法, claim: primary, evidence: S1}
+  - {id: region/france, basis: 菜名與香料組合源自法國家庭燉牛肉, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：牛肋條600公克、蔬菜配料約700公克，依每人約100公克肉、約120公克蔬菜估算為6人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紅酒燉牛肉(1)〉
+    url: "https://www.ytower.com.tw/recipe/A01-0468"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，份量與作法依此頁逐字採用
+  - id: S2
+    title: 楊桃美食網〈紅酒燉牛肉(4)〉
+    url: "https://www.ytower.com.tw/recipe/A01-0922"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣是紅酒燉牛肉，改用番茄糊與水燉煮、起鍋前加奶油，作為流程對照
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef_ribs
+  concept: ing/beef_rib_finger
+  label: 牛肋條
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 牛肋條600公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 紅蘿蔔300公克, evidence: S1, status: sourced}
+- id: i_apple
+  concept: ing/apple
+  label: 蘋果
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 蘋果2個, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 蘑菇200公克, evidence: S1, status: sourced}
+- id: i_broccoli
+  concept: ing/broccoli
+  label: 青花菜
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 青花菜200公克, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（炒料用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 奶油2大匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 蒜末15公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥末
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 洋蔥末15公克, evidence: S1, status: sourced}
+- id: i_beef_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 牛高湯2000㏄, evidence: S1, status: sourced}
+- id: i_red_wine
+  concept: ing/red_wine
+  label: 紅酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 紅酒200㏄, evidence: S1, status: sourced}
+- id: i_brown_sauce
+  concept: ing/brown_sauce
+  label: 褐醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 褐醬2大匙, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 月桂葉2片, evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme_powder
+  label: 百里香粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 百里香粉1小匙, evidence: S1, status: sourced}
+- id: i_oregano
+  concept: ing/oregano_powder
+  label: 俄力岡粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 俄力岡粉1小匙, evidence: S1, status: sourced}
+- id: i_butter_roux
+  concept: ing/butter
+  label: 奶油（拌麵糊用）
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 奶油30公克, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 芡粉
+  qty: {value: 30, unit: g, raw_text: 麵粉30公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「鹽少許」，換算約1公克，起鍋前試味道再增減}
+states:
+- {id: s_root_apple_cut, label: 切塊的紅蘿蔔與蘋果, role: intermediate}
+- {id: s_mushroom_broccoli_cut, label: 切好的洋菇與青花菜, role: intermediate}
+- {id: s_beef_blanched, label: 汆燙後切塊的牛肋條, role: intermediate}
+- {id: s_mushroom_broccoli_blanched, label: 燙熟的洋菇與青花菜, role: intermediate}
+- {id: s_butter_melted, label: 融化的奶油, role: intermediate}
+- {id: s_aromatics_base, label: 蒜末洋蔥末爆香底, role: intermediate}
+- {id: s_veg_sweated, label: 炒過的紅蘿蔔與蘋果, role: intermediate}
+- {id: s_wine_combined, label: 拌入紅酒的牛肉蔬菜料, role: intermediate}
+- {id: s_liquid_ready, label: 加高湯與褐醬的燉料, role: intermediate}
+- {id: s_stewed, label: 燉好的牛肉與蔬菜, role: intermediate}
+- {id: s_stew_with_veg, label: 加入青花菜與洋菇的燉鍋, role: intermediate}
+- {id: s_roux, label: 奶油麵糊, role: intermediate}
+- {id: s_final, label: 紅酒燉牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 紅蘿蔔洗淨切塊；蘋果去蒂切塊泡鹽水；洋菇洗淨切半；青花菜剝小顆洗淨
+  inputs: [i_carrot, i_apple, i_mushroom, i_broccoli]
+  outputs: [s_root_apple_cut, s_mushroom_broccoli_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜, target: 切成大小相近的塊狀，蘋果泡過鹽水不變色, method: 目測}
+  note: 補寫依據：來源未寫備料時間，依一般家庭切料與泡鹽水速度估10分鐘；蔬菜分成兩組，蘋果與紅蘿蔔之後炒香，蘑菇與青花菜先燙熟
+- id: a2
+  technique: tech/blanch
+  term: 牛肋條汆燙切小塊備用；洋菇、青花菜燙熟備用
+  inputs: [i_beef_ribs, s_mushroom_broccoli_cut]
+  outputs: [s_beef_blanched, s_mushroom_broccoli_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肋條表面, target: 變色、血水浮沫浮起，撈起後切小塊, method: 目測}
+  - {observe: 青花菜梗, target: 轉翠綠、筷子戳得穿, method: 筷子測試}
+  note: 補寫依據：來源未寫火候與時間，汆燙依常識表用大火20–180秒，牛肋條600公克取2–3分鐘；牛肋條不必沖洗，直接下滾水
+- id: a3
+  technique: tech/combine
+  term: 熱鍋後放入奶油煮至融化
+  inputs: [i_butter]
+  outputs: [s_butter_melted]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 奶油, target: 完全融化成液體、起小泡但未變褐, method: 目測}
+  note: 補寫依據：來源只寫熱鍋後放奶油煮至融化，未寫火力；奶油怕焦，依一般家庭做法用小火，約1分鐘
+- id: a4
+  technique: tech/aromatics
+  term: 再放入蒜末、洋蔥末爆香
+  inputs: [s_butter_melted, i_garlic, i_onion]
+  outputs: [s_aromatics_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 45, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末與洋蔥末, target: 香氣出來、呈淺金黃而未焦黑, method: 目測}
+  note: 補寫依據：來源未寫火候與時間，爆香依常識表用小火至中火30–120秒，蒜末量少取45–90秒
+- id: a5
+  technique: tech/stir_fry
+  term: 放入紅蘿蔔塊，再放入蘋果塊
+  inputs: [s_aromatics_base, s_root_apple_cut]
+  outputs: [s_veg_sweated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅蘿蔔與蘋果, target: 表面均勻沾上油脂、邊緣略透, method: 目測}
+  note: 補寫依據：來源未寫火候與時間，炒依常識表用中大火60–300秒，取1.5–2分鐘
+- id: a6
+  technique: tech/stir_fry
+  term: 放入牛肋條，再放入紅酒拌勻
+  inputs: [s_veg_sweated, s_beef_blanched, i_red_wine]
+  outputs: [s_wine_combined]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內, target: 牛肋條與紅酒拌勻、酒氣燒散只剩果香, method: 目測與聞氣味}
+  note: 補寫依據：來源未寫火候與時間，拌炒依常識表用中大火60–300秒，取1–1.5分鐘把酒氣燒掉
+- id: a7
+  technique: tech/combine
+  term: 放入牛高湯，再放褐醬調色
+  inputs: [s_wine_combined, i_beef_stock, i_brown_sauce]
+  outputs: [s_liquid_ready]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 褐醬拌開後顏色均勻、煮至滾, method: 目測}
+  note: 補寫依據：來源未寫火候與時間，煮依常識表用中火至中大火180–900秒，取3–5分鐘煮滾；牛高湯份量多，需換深湯鍋
+- id: a8
+  technique: tech/braise_red
+  term: 放入月桂葉、百里香粉、俄力岡粉，並以小火燉煮
+  inputs: [s_liquid_ready, i_bay_leaf, i_thyme, i_oregano]
+  outputs: [s_stewed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 以小火燉煮, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 約1.5小時, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛肋條, target: 筷子戳得穿、流出清澈湯汁, method: 筷子測試}
+  - {observe: 湯汁, target: 略收、表面油亮, method: 目測}
+  note: 補寫依據：來源明寫以小火燉煮約1.5小時，火力與時間照原文，不需另行估算
+- id: a9
+  technique: tech/braise_red
+  term: 放入青花菜和洋菇拌煮
+  inputs: [s_stewed, s_mushroom_broccoli_blanched]
+  outputs: [s_stew_with_veg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青花菜與洋菇, target: 受熱均勻、青花菜仍翠綠, method: 目測}
+  note: 補寫依據：來源只寫拌煮，未寫火候與時間；配料已燙熟，煮依常識表用中火180–900秒，取3–5分鐘
+- id: a10
+  technique: tech/stir_fry
+  term: 另起一鍋加熱奶油，加入麵粉炒勻成麵糊
+  inputs: [i_butter_roux, i_flour]
+  outputs: [s_roux]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊, target: 滑順無粉粒、呈淺褐色, method: 目測與攪動手感}
+  note: 補寫依據：來源未寫火候與時間，炒依常識表60–300秒；奶油炒麵粉用中小火避免焦黑，取1–1.5分鐘
+- id: a11
+  technique: tech/combine
+  term: 把麵糊倒入燉鍋勾芡，並加入鹽調味
+  inputs: [s_stew_with_veg, s_roux, i_salt]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 燴芡}
+  completion:
+  - {observe: 醬汁, target: 略為濃稠、能薄薄附在肉塊上, method: 目測}
+  - {observe: 味道, target: 鹹淡適中, method: 試吃}
+  note: 補寫依據：來源只寫勾芡並加鹽調味，未寫火候與時間；煮依常識表用小火180–900秒，取3–4分鐘拌勻
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後30分鐘內吃完, method: null, evidence: null, note: 補寫依據：燉菜放涼後醬汁會更稠，建議趁熱上桌}
+  sensory_target: {color: 醬汁深紅褐色、表面油亮, taste: 紅酒果香與牛肉鮮味融合、鹹淡適中, texture: 牛肋條軟嫩、紅蘿蔔與蘋果入口即化、醬汁滑順}
+notes: {total_min: '120', time_basis: 補寫依據：備料10分鐘＋汆燙2–3分鐘＋融化奶油與爆香約3分鐘＋炒料與拌酒3–4分鐘＋加高湯煮滾3–5分鐘＋小火燉煮90分鐘＋拌煮配料與勾芡7–9分鐘，合計約116–125分鐘，取約120分鐘；超過20分鐘，屬週末菜}
