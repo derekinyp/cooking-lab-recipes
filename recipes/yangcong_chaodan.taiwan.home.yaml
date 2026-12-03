@@ -1,0 +1,128 @@
+schema_version: '1.0'
+recipe:
+  id: yangcong_chaodan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yangcong_chaodan
+  name:
+    zh_hant: 洋蔥炒蛋
+    zh_hans: 洋葱炒蛋
+    en: "Onion and Egg Stir-Fry, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 洋蔥切粗絲炒軟，拌入先炒至凝固的蛋塊，以鹽、雞粉與黑胡椒調味，鹹香帶甜，是平日快速上桌的配飯菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 洋蔥與蛋分開炒再合拌的台式家常熱炒, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台灣美食網站收錄的家庭常備菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：半顆洋蔥約 130 公克、三顆蛋約 150 公克，合計約 280 公克，依每人約 140 公克估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈洋蔥炒蛋〉
+    url: "https://www.ytower.com.tw/recipe/F01-0622"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出處《每天都要吃蔬菜》；份量與作法皆依此頁。補寫依據：火力與時間來源未載，依炒法常識補寫。
+  extracted_by: [doubao]
+ingredients:
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 主料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥1/2顆, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 雞蛋3顆, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 沙拉油3大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_bouillon_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 雞粉1/2小匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 黑胡椒粉1/2小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}
+states:
+- {id: s_onion_sliced, label: 洋蔥粗絲, role: intermediate}
+- {id: s_egg_beaten, label: 蛋液, role: intermediate}
+- {id: s_egg_cooked, label: 炒蛋, role: intermediate}
+- {id: s_onion_cooked, label: 炒軟洋蔥, role: intermediate}
+- {id: s_final, label: 洋蔥炒蛋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥去皮，切粗絲
+  inputs: [i_onion]
+  outputs: [s_onion_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 洋蔥絲, target: 片層分開不黏疊，粗細一致, method: 目測}
+  note: 補寫依據：來源未寫備料時間，去皮切粗絲約 3 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 雞蛋打散成蛋液
+  inputs: [i_egg]
+  outputs: [s_egg_beaten]
+  tool: tool/bowl
+  completion:
+  - {observe: 蛋液, target: 蛋黃蛋白混合均勻，沒有明顯塊狀, method: 目測}
+  note: 補寫依據：來源未寫備料時間，打散三顆蛋約 2 分鐘。
+- id: a3
+  technique: tech/stir_fry
+  term: 炒鍋燒熱，倒入 2 大匙食用油，下蛋液炒至凝固後盛起
+  inputs: [s_egg_beaten, i_oil]
+  outputs: [s_egg_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 150, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 凝結成塊不再流動，表面仍柔軟, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依炒蛋常用中大火、三顆蛋炒至凝固約 90–150 秒補寫。
+- id: a4
+  technique: tech/stir_fry
+  term: 原鍋倒入 1 大匙食用油，下洋蔥絲炒至變軟
+  inputs: [s_onion_sliced, i_oil]
+  outputs: [s_onion_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 洋蔥絲, target: 轉為半透明、邊緣變軟，體積略縮, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依炒洋蔥至軟常用中大火 120–180 秒補寫。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入水 2 大匙與鹽、雞粉、黑胡椒粉拌炒，再放回炒蛋拌勻
+  inputs: [s_onion_cooked, s_egg_cooked, i_water, i_salt, i_chicken_powder, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 成品, target: 蛋塊與洋蔥絲均勻混合，鍋底湯汁略收，黑胡椒分布均勻, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依拌炒收汁常用中大火 60–90 秒補寫。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：來源未寫上桌時限，依家常熱炒趁熱食用補寫。}
+  sensory_target: {color: 蛋金黃、洋蔥半透明，黑胡椒細點均勻, taste: 鹹香帶洋蔥甜，蛋香明顯, texture: 蛋軟嫩、洋蔥粗絲微脆帶軟}
+notes: {total_min: '11', time_basis: 補寫依據：備料約 5 分鐘（去皮切絲 3 分鐘、打蛋 2 分鐘），炒蛋約 2 分鐘、炒洋蔥約 2.5 分鐘、拌炒約 1 分鐘，合計約 11 分鐘，屬平日可做。}

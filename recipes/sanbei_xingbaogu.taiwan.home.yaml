@@ -1,0 +1,173 @@
+schema_version: '1.0'
+recipe:
+  id: sanbei_xingbaogu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/sanbei_xingbaogu
+  name:
+    zh_hant: 三杯杏鮑菇
+    zh_hans: 三杯杏鲍菇
+    en: "Three-Cup King Oyster Mushrooms, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 杏鮑菇與地瓜先炸過，再用麻油薑片爆香，加三杯醬與高湯大火收汁，起鍋前拌入九層塔。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 麻油、薑片、九層塔與三杯醬汁的家常組合，台灣家庭餐桌與熱炒店常見, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 收錄於台灣食譜網站的台式三杯料理單元, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：杏鮑菇與地瓜共350公克，以蔬菜每份100–150公克估算約2–3人，取3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈三杯杏鮑菇〉
+    url: "https://www.ytower.com.tw/recipe/F06-092"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《簡單好吃的三杯料理》，含10項材料與六道作法，份量與步驟皆以此頁為準。
+  - id: S2
+    title: 楊桃美食網〈三杯杏鮑菇(6)〉
+    url: "https://www.ytower.com.tw/recipe/F06-0498"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，出自《快樂廚房雜誌第86期》，為加雞腿的版本；僅比對「菇先炸再拌炒」的手法，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_xingbaogu
+  concept: ing/king_oyster_mushroom
+  label: 杏鮑菇
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 杏鮑菇200公克, evidence: S1, status: sourced}
+- id: i_digua
+  concept: ing/sweet_potato
+  label: 地瓜
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 地瓜150公克, evidence: S1, status: sourced}
+- id: i_basil
+  concept: ing/thai_basil
+  label: 九層塔
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 九層塔20公克, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 麻油2大匙, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger_slice
+  label: 薑片
+  role: 香料
+  qty: {value: 4, unit: slice, raw_text: 薑片4片, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 辣椒1條, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 0.5, unit: stalk, raw_text: 蔥1/2支, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 6, unit: clove, raw_text: 蒜頭6粒, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 高湯1杯, evidence: S1, status: sourced}
+- id: i_threecup_sauce
+  concept: ing/three_cup_sauce
+  label: 海鮮用三杯醬汁
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 海鮮用三杯醬汁2茶匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 4, unit: cup, status: inferred, raw_text: 放入150℃六分滿的油鍋中, evidence: S1, note: 補寫依據：直徑約30公分的炒鍋裝到六分滿約需4杯油，足以先後炸杏鮑菇與地瓜。}
+states:
+- {id: s_prepped, label: 切好的杏鮑菇、地瓜與辛香料, role: intermediate}
+- {id: s_xingbaogu_fried, label: 炸至梗部金黃的杏鮑菇, role: intermediate}
+- {id: s_digua_fried, label: 炸至表面皺的地瓜, role: intermediate}
+- {id: s_aromatics, label: 麻油爆香的薑片、蒜頭、辣椒與蔥段, role: intermediate}
+- {id: s_braised, label: 收汁入味的三杯杏鮑菇與地瓜, role: intermediate}
+- {id: s_final, label: 三杯杏鮑菇, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 處理材料
+  inputs: [i_xingbaogu, i_digua, i_chili, i_scallion]
+  outputs: [s_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 杏鮑菇與地瓜, target: 切成大小相近的塊、表面沒有水滴, method: 目測}
+  note: 補寫依據：洗切備料約8分鐘；杏鮑菇切約3公分滾刀塊後瀝乾，地瓜削皮切約2公分塊，辣椒與蔥切段。
+- id: a2
+  technique: tech/pan_fry
+  term: 杏鮑菇入油鍋炸至梗部金黃
+  inputs: [s_prepped, i_oil]
+  outputs: [s_xingbaogu_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 約2分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 杏鮑菇的梗, target: 邊緣略呈金黃色, method: 目測}
+- id: a3
+  technique: tech/pan_fry
+  term: 地瓜入同一油鍋炸至表面脫水
+  inputs: [s_prepped, i_oil]
+  outputs: [s_digua_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 地瓜表面, target: 表面脫水、呈現皺皺的樣子, method: 目測}
+  note: 補寫依據：地瓜塊比菇厚，炸到表面皺約需2–3分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 麻油煸薑片，再爆香辣椒、蔥段與蒜頭
+  inputs: [i_sesame_oil, i_ginger, i_garlic, i_chili, i_scallion]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 薑片, target: 邊緣捲曲、香氣出來, method: 目測與聞香}
+  note: 補寫依據：麻油不耐大火，先以小火把薑片煸約1分鐘至捲曲，再下蒜頭、辣椒與蔥段爆香約30秒，全程約1–2分鐘。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入三杯醬、高湯與炸好的杏鮑菇、地瓜，大火拌炒至收汁
+  inputs: [s_aromatics, i_threecup_sauce, i_stock, s_xingbaogu_fried, s_digua_fried]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: 收到幾乎見底、材料均勻上色, method: 目測}
+  note: 補寫依據：一杯高湯以大火拌炒收汁約需3–5分鐘，中途翻動避免地瓜黏鍋。
+- id: a6
+  technique: tech/combine
+  term: 拌入九層塔後起鍋
+  inputs: [s_braised, i_basil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 九層塔, target: 葉片塌軟、香氣衝出, method: 目測與聞香}
+  note: 補寫依據：九層塔只需拌勻受熱，約30秒–1分鐘即可起鍋，久炒會變黑。
+serving:
+  completion:
+  - {observe: 上桌溫度, target: 趁熱上桌, method: null, evidence: null, note: 補寫依據：三杯料理放涼後醬汁會凝、九層塔會變黑，建議趁熱食用。}
+  sensory_target: {color: 醬色油亮、九層塔翠綠, taste: 鹹香帶麻油與醬香，尾韻微甜, texture: 菇身彈牙、地瓜外層微皺而內鬆軟}
+notes: {total_min: '20', time_basis: 補寫依據：備料約8分鐘、油炸約5分鐘、爆香與拌炒收汁約6分鐘，加上油鍋預熱，合計約20分鐘，屬平日可做。}
