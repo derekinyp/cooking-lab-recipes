@@ -1,0 +1,218 @@
+schema_version: '1.0'
+recipe:
+  id: ma_la_zai_ji.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ma_la_zai_ji
+  name:
+    zh_hant: 麻辣仔雞
+    zh_hans: 麻辣仔鸡
+    en: "Ma La Zi Ji, Hunan Home Style"
+  variant: 湘式家常版
+  summary: 雞腿切塊抓醃沾粉後炸至金黃，再用花椒、蒜片與辣椒炒香，加入番茄醬、砂糖、水與小黃瓜燒成紅亮醬汁，最後把雞塊拌回鍋裡收汁。
+  cuisine:
+  - {id: cuisine/xiang, basis: 以花椒與乾辣椒炒香，再用番茄醬、砂糖燒成紅亮醬汁的家常炒法，屬湘式風味, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 麻辣仔雞是湖南家常菜，仔雞指肉質細嫩的小土雞, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：仿土雞雞腿 1 隻帶骨約 350–400 公克，可食部分約 250–300 公克，依肉類主菜每人 100 公克估算約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈麻辣雞丁〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/5731377"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、醃與炸的做法、醬汁比例與火力用語全部取自本頁。
+  - id: S2
+    title: 楊桃美食網〈辣子雞丁〉
+    url: "https://www.ytower.com.tw/recipe/A03-170"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同菜名做法，雞腿肉先醃再過油、後段加小黃瓜拌炒，用於交叉比對品項與順序，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 仿土雞雞腿
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 仿土雞雞腿 1 隻, evidence: S1, status: sourced}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 小黃瓜 1 條, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜頭 3 瓣, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/red_chili
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 辣椒 1 根, evidence: S1, status: sourced}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 6, unit: piece, raw_text: 乾辣椒 6 根, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: 花椒 1 大匙, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 番茄醬
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 番茄醬 4 大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 白砂糖 2 大匙, evidence: S1, status: sourced}
+- id: i_coating_starch
+  concept: ing/potato_starch
+  label: 太白粉（沾粉用）
+  role: 芡粉
+  qty: {value: 0.33, unit: cup, raw_text: 片栗粉 1/3 米杯, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 純米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 純米酒 1 大匙, evidence: S1, status: sourced}
+- id: i_marinade_starch
+  concept: ing/potato_starch
+  label: 太白粉（醃肉料）
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 片栗粉 1 大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 加入水1杯, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 6, unit: tbsp, qualitative: 適量, raw_text: 放進適量的油, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量的油」，以能蓋過雞丁一半高度的油量估算為 6 大匙。}
+states:
+- {id: s_chicken_cubes, label: 雞腿塊, role: intermediate}
+- {id: s_cucumber_dice, label: 小黃瓜丁, role: intermediate}
+- {id: s_garlic_chili, label: 蒜片與辣椒丁, role: intermediate}
+- {id: s_marinade, label: 醃肉料, role: intermediate}
+- {id: s_coated_chicken, label: 沾粉雞塊, role: intermediate}
+- {id: s_fried_chicken, label: 炸雞塊, role: intermediate}
+- {id: s_oil_in_wok, label: 鍋中餘油, role: intermediate}
+- {id: s_pepper_oil, label: 花椒油, role: intermediate}
+- {id: s_chili_base, label: 蒜辣香料底, role: intermediate}
+- {id: s_sauce, label: 番茄醬汁, role: intermediate}
+- {id: s_final, label: 麻辣仔雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞腿用廚房紙巾擦乾，切成一口大小的塊狀。
+  inputs: [i_chicken_leg]
+  outputs: [s_chicken_cubes]
+  tool: tool/knife
+  completion:
+  - {observe: 雞塊大小, target: 每塊約一口大小、厚薄相近, method: 目測}
+  note: 補寫依據：來源寫「雞腿洗淨切一口大小的塊狀」，生肉改以紙巾擦乾、不沖洗；切塊大小照來源的一口大小。
+- id: a2
+  technique: tech/cut
+  term: 小黃瓜切丁，蒜頭切片，辣椒切丁備用。
+  inputs: [i_cucumber, i_garlic, i_chili]
+  outputs: [s_cucumber_dice, s_garlic_chili]
+  tool: tool/knife
+  completion:
+  - {observe: 小黃瓜丁與蒜片、辣椒丁, target: 小黃瓜切丁、蒜頭切片、辣椒切丁，大小相近, method: 目測}
+  note: 補寫依據：來源作法第 1 步寫「小黃瓜切丁，蒜頭切片，辣椒切丁備用」，這裡獨立成備料步驟。
+- id: a3
+  technique: tech/combine
+  term: 純米酒與太白粉先拌成醃肉料。
+  inputs: [i_cooking_wine, i_marinade_starch]
+  outputs: [s_marinade]
+  tool: tool/bowl
+  completion:
+  - {observe: 醃肉料, target: 米酒與太白粉拌勻、沒有乾粉結塊, method: 目測}
+  note: 補寫依據：來源把醃肉料列為複合材料，這裡先拌勻再拌入雞塊，用量照來源的純米酒 1 大匙、太白粉 1 大匙。
+- id: a4
+  technique: tech/marinate
+  term: 雞塊加入醃肉料拌至有黏性，再分別沾上太白粉。
+  inputs: [s_chicken_cubes, s_marinade, i_coating_starch]
+  outputs: [s_coated_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞塊表面, target: 每塊均勻沾附太白粉、摸起來有黏性且不濕黏, method: 目測}
+  note: 補寫依據：來源只寫「拌至有黏性，再分別沾上太白粉」，未給時間，依一般家庭抓醃沾粉約 4–6 分鐘補寫。
+- id: a5
+  technique: tech/pan_fry
+  term: 鍋中放油燒熱，放入雞丁炸至金黃熟透後撈起。
+  inputs: [s_coated_chicken, i_oil]
+  outputs: [s_fried_chicken, s_oil_in_wok]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: 待油溫180°, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞塊顏色與切口, target: 表面金黃、切口汁液清澈、筷子戳得穿, method: 目測}
+  note: 補寫依據：來源只寫「待油溫180°放入雞丁炸熟至金黃色撈起」，未給火力級別與時間，以中大火、每批 3–5 分鐘補寫；雞肉中心需達 74°C 以上（USDA）。
+- id: a6
+  technique: tech/aromatics
+  term: 倒出多餘的油，放入花椒炒出香氣後立即撈出。
+  inputs: [s_oil_in_wok, i_sichuan_pepper]
+  outputs: [s_pepper_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: S1}
+    duration: {min_s: 30, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 花椒香氣, target: 聞到花椒香氣、花椒顏色略深但沒有焦黑, method: 聞}
+  note: 補寫依據：來源未寫火力與時間，花椒易焦苦，依爆香常識表以小火 30–90 秒補寫。
+- id: a7
+  technique: tech/aromatics
+  term: 放入蒜片與辣椒炒香。
+  inputs: [s_pepper_oil, s_garlic_chili]
+  outputs: [s_chili_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜片與辣椒, target: 蒜片邊緣微金黃、辣椒香氣出來且沒有焦黑, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依爆香常識表中火 1–2 分鐘補寫。
+- id: a8
+  technique: tech/combine
+  term: 加入水、番茄醬、砂糖與小黃瓜拌勻。
+  inputs: [s_chili_base, i_water, i_ketchup, i_sugar, s_cucumber_dice]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 番茄醬、砂糖與水拌開，小黃瓜丁均勻散在醬汁裡, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依煮的常識表中火 3–4 分鐘補寫。
+- id: a9
+  technique: tech/stir_fry
+  term: 倒回雞丁，以中小火拌炒至醬汁黏稠收汁，盛盤。
+  inputs: [s_sauce, s_fried_chicken]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁濃稠度, target: 醬汁濃稠、均勻沾附雞塊，鍋底只剩薄薄一層, method: 目測}
+  note: 補寫依據：來源寫明中小火與「拌炒至黏稠收汁」，未給秒數，依炒的常識表 3–5 分鐘補寫。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：醬汁收乾後放涼會變稠、香氣散失，依一般家常上菜習慣補寫。}
+  sensory_target: {color: 醬汁紅亮、雞塊金黃, taste: 先香後麻、辣中帶甜，醬汁鹹甜下飯, texture: 雞肉嫩、外層醬汁濃稠、小黃瓜仍帶脆}
+notes: {total_min: '30', time_basis: 補寫依據：備料約 10 分鐘（切雞塊、切小黃瓜與蒜辣椒、調醃肉料），醃 4–6 分鐘、炸 3–5 分鐘、花椒爆香 30–90 秒、蒜辣炒香 1–2 分鐘、燒醬 3–4 分鐘、收汁 3–5 分鐘，合計約 28–34 分鐘，取整 30 分鐘；超過 20 分鐘，列為週末菜。}

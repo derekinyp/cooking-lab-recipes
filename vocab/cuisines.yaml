@@ -35,6 +35,9 @@ tradition:
     - {id: cuisine/italian, zh: 義大利菜, alt: [], en: Italian cuisine, group: 西菜, source: SELF}
     - {id: cuisine/french, zh: 法國菜, alt: [法式], en: French cuisine, group: 西菜, source: SELF}
     - {id: cuisine/spanish, zh: 西班牙菜, alt: [], en: Spanish cuisine, group: 西菜, source: SELF}
+    - {id: cuisine/german, zh: 德國菜, alt: [德式], en: German cuisine, group: 西菜, source: SELF, note: "第 1 批 2026-12-04"}
+    - {id: cuisine/greek, zh: 希臘菜, alt: [希臘式], en: Greek cuisine, group: 西菜, source: SELF, note: "第 1 批 2026-12-04"}
+    - {id: cuisine/portuguese, zh: 葡萄牙菜, alt: [葡式], en: Portuguese cuisine, group: 西菜, source: SELF, note: "第 1 批 2026-12-04"}
     - {id: cuisine/japanese, zh: 日本料理, alt: [日式], en: Japanese cuisine, group: 其他, source: SELF}
     - {id: cuisine/korean, zh: 韓國料理, alt: [韓式], en: Korean cuisine, group: 其他, source: SELF}
     - {id: cuisine/american, zh: 美國菜, alt: [美式], en: American cuisine, group: 西菜, source: SELF, note: "P1 新增：班尼迪克蛋（GISSLEN 早餐章）"}
@@ -89,5 +92,8 @@ region:
     - {id: region/spain, zh: 西班牙}
     - {id: region/spain.valencia, zh: 瓦倫西亞, broader: region/spain}
     - {id: region/usa, zh: 美國, note: "P1 新增：班尼迪克蛋"}
+    - {id: region/germany, zh: 德國}
+    - {id: region/greece, zh: 希臘}
+    - {id: region/portugal, zh: 葡萄牙}
     - {id: region/japan, zh: 日本}
     - {id: region/korea, zh: 韓國}

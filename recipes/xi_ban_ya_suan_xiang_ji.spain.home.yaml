@@ -1,0 +1,170 @@
+schema_version: '1.0'
+recipe:
+  id: xi_ban_ya_suan_xiang_ji.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_ban_ya_suan_xiang_ji
+  name:
+    zh_hant: 西班牙蒜香雞
+    zh_hans: 西班牙蒜香鸡
+    en: "Spanish Garlic Chicken, Andalusian Home Style"
+  variant: 西班牙家常版
+  summary: 橄欖油慢火炸香大量整顆蒜瓣，再用蒜香油脂把擦乾的雞塊煎到皮酥，最後以不甜白葡萄酒與雪莉酒醋收成油亮醬汁。
+  cuisine:
+  - {id: cuisine/spanish, basis: 蒜香雞為西班牙常見家常菜，以大量蒜瓣與橄欖油為骨幹, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 來源為西班牙安達魯西亞地方飲食網站的家常食譜, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源寫 4 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Andalucía 365〈Pollo al Ajillo〉
+    url: "https://www.andalucia365.com/eat-drink/recipes/pollo-al-ajillo"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與九道步驟皆取自本頁；家庭版僅把陶鍋改為平底鍋。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken
+  label: 帶骨雞塊
+  role: 主料
+  qty:
+    value: 1200
+    unit: g
+    raw_text: "1.2kg (roughly 2 1/2 lbs) chicken, jointed into small, bone-in pieces, or skin-on chicken thighs"
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜瓣
+  role: 香料
+  qty:
+    value: 12
+    unit: clove
+    raw_text: "12 to 15 large cloves of garlic, peeled but left whole or lightly crushed"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源寫 12 至 15 顆，取 12 顆為下限。
+- id: i_olive_oil
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 150, unit: ml, raw_text: 150ml (5 fl oz) extra virgin olive oil, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 不甜白葡萄酒
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 150ml (5 fl oz) dry white wine or dry Fino sherry, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/sherry_vinegar
+  label: 雪莉酒醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 1 tablespoon sherry vinegar, evidence: S1, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 2 bay leaves, evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty:
+    value: 10
+    unit: g
+    qualitative: 一把
+    raw_text: "A handful of fresh flat-leaf parsley, finely chopped"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫一把，估約 10 公克，僅作起鍋前點綴。
+- id: i_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: Sea salt and freshly ground black pepper, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，以 1 小匙估算，可依口味增減。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 現磨黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: Sea salt and freshly ground black pepper, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，以 1 小匙估算，可依口味增減。}
+states:
+- {id: s_seasoned_chicken, label: 擦乾調味的雞塊, role: intermediate}
+- {id: s_garlic_oil, label: 蒜香橄欖油, role: intermediate}
+- {id: s_fried_garlic, label: 金黃蒜瓣, role: intermediate}
+- {id: s_browned_chicken, label: 金黃酥皮雞塊, role: intermediate}
+- {id: s_chicken_with_garlic, label: 回鍋蒜瓣與月桂葉的雞塊, role: intermediate}
+- {id: s_braised_chicken, label: 酒醋收汁雞塊, role: intermediate}
+- {id: s_final, label: 西班牙蒜香雞, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 擦乾雞塊並兩面調味
+  inputs: [i_chicken, i_salt, i_pepper]
+  outputs: [s_seasoned_chicken]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 雞塊表面, target: 摸起來乾爽不濕，每一面都均勻沾到鹽與黑胡椒, method: 手觸與目測}
+  note: 補寫依據：生肉以廚房紙巾擦乾、不沖洗，表面乾爽下鍋才煎得出酥皮。
+- id: a2
+  technique: tech/aromatics
+  term: 橄欖油小火爆香整顆蒜瓣
+  inputs: [i_olive_oil, i_garlic]
+  outputs: [s_garlic_oil, s_fried_garlic]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: over a medium heat, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜瓣, target: 每面轉金黃、香氣明顯但沒有焦黑, method: 目測}
+  note: 補寫依據：來源只寫炸到金黃，未給時間；依爆香常識以中小火 1 至 2 分鐘，金黃即先撈起備用。
+- id: a3
+  technique: tech/pan_fry
+  term: 雞皮朝下以蒜香油脂煎至酥脆
+  inputs: [s_seasoned_chicken, s_garlic_oil]
+  outputs: [s_browned_chicken]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: Increase the heat slightly, evidence: S1}
+    duration: {min_s: 600, max_s: 900, raw: about 10 to 15 minutes, is_guide: true, status: sourced}
+  completion:
+  - {observe: 雞皮, target: 呈深金黃、邊角酥脆, method: 目測}
+  - {observe: 雞肉, target: 筷子戳最厚處可輕鬆穿過、流出清澈汁液, method: 筷子戳測試}
+  note: 補寫依據：雞塊量多可分兩批下鍋，避免鍋溫下滑出水。
+- id: a4
+  technique: tech/combine
+  term: 放回金黃蒜瓣並加入月桂葉
+  inputs: [s_browned_chicken, s_fried_garlic, i_bay]
+  outputs: [s_chicken_with_garlic]
+  tool: tool/frying_pan
+  params: {}
+  completion:
+  - {observe: 鍋中, target: 蒜瓣與月桂葉均勻分布在雞塊之間, method: 目測}
+- id: a5
+  technique: tech/braise_red
+  term: 倒入白葡萄酒與雪莉酒醋，刮起鍋底焦香後小火收汁
+  inputs: [s_chicken_with_garlic, i_wine, i_vinegar]
+  outputs: [s_braised_chicken]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: Reduce the heat to low, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: about 10 minutes, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 收掉約一半、鍋底帶薄薄光澤, method: 目測}
+  - {observe: 雞肉, target: 筷子戳得穿、切面無血色, method: 筷子戳測試}
+  note: 補寫依據：禽肉中心應達 74°C，家用以外觀、汁液清澈與筷子戳測試判斷。
+- id: a6
+  technique: tech/combine
+  term: 撒上巴西里拌勻裹汁
+  inputs: [s_braised_chicken, i_parsley]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params: {}
+  completion:
+  - {observe: 成品, target: 巴西里均勻沾附，醬汁薄薄包住每塊雞肉, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，起鍋後 20 分鐘內吃完, method: null, evidence: null, note: 補寫依據：蒜香與酒醋香氣放涼後會轉淡，保溫過久雞皮也會回軟。}
+  sensory_target: {color: 金黃油亮，醬汁薄薄包住雞塊, taste: 蒜香濃厚、尾韻帶酒醋的微酸, texture: 雞皮酥香、雞肉軟嫩含汁}
+notes: {total_min: '45', time_basis: 來源寫準備 15 分鐘、烹調 30 分鐘，合計 45 分鐘；超過 20 分鐘，屬週末菜。}

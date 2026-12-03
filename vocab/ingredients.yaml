@@ -513,3 +513,9 @@ concepts:
   - {id: ing/water_cold, zh: 冷水, note: "綠豆湯 2026-12-02"}
   - {id: ing/preserved_mustard_green, zh: 福菜, note: "苦瓜鑲肉 2026-12-02"}
   - {id: ing/egg_liquid, zh: 蛋液, note: "香菇鑲肉 2026-12-02"}
+  - {id: ing/beef_round_slices, zh: 牛後腿肉薄片, note: "德式牛肉捲 2026-12-02"}
+  - {id: ing/german_mustard, zh: 德式芥末醬, note: "德式牛肉捲 2026-12-02"}
+  - {id: ing/dill_pickle, zh: 酸小黃瓜, alt: [蒔蘿醃小黃瓜], note: "德式牛肉捲 2026-12-04"}
+  - {id: ing/sherry_vinegar, zh: 雪莉酒醋, note: "西班牙蒜香雞 2026-12-02"}
+  - {id: ing/sea_bream, zh: 加吉魚, note: "蓬萊小麵 2026-12-02"}
+  - {id: ing/ramen_noodles, zh: 拉麵, note: "蓬萊小麵 2026-12-02"}
