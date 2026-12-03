@@ -1,0 +1,269 @@
+schema_version: '1.0'
+recipe:
+  id: qian_jiang_ji_za.chongqing.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qian_jiang_ji_za
+  name:
+    zh_hant: 黔江雞雜
+    zh_hans: 黔江鸡杂
+    en: "Qianjiang Chicken Offal, Home Style"
+  variant: 家常版
+  summary: 雞雜以豆瓣醬、泡椒與花椒炒出紅油後大火快炒，鋪在大白菜上，起鍋淋熱油嗆出椒香。
+  cuisine:
+  - {id: cuisine/chuan, basis: 來源頁標示為重慶黔江雞雜，以豆瓣醬、泡椒、花椒炒出的川渝乾鍋做法, claim: primary, evidence: S1}
+  - {id: region/chongqing, basis: 來源頁標題為重慶黔江雞雜, claim: primary, evidence: S1}
+  servings: {value: 1, status: sourced, note: 來源頁標示 1 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 京細菜譜〈重慶黔江雞雜〉
+    url: "https://m.jxcaipu.com/zh-hant/recipe/iiec4bb3.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量與作法順序依此頁，火力與時間依常識補寫。
+  extracted_by: [doubao]
+ingredients:
+- id: i_gizzard
+  concept: ing/chicken_gizzard
+  label: 雞胗
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 雞胗 3個, evidence: S1, status: sourced}
+- id: i_liver
+  concept: ing/chicken_liver
+  label: 雞肝
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 雞肝 2個, evidence: S1, status: sourced}
+- id: i_intestine
+  concept: ing/chicken_intestine
+  label: 雞腸
+  role: 主料
+  qty: {value: 3, unit: stalk, raw_text: 雞腸 3根, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 6, unit: tbsp, qualitative: 適量, raw_text: 油 適量, evidence: S1, status: inferred, note: 補寫依據：炒香辣底與最後淋油合計約 6 大匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：抓醃雞雜約需 1 小匙。}
+- id: i_napa
+  concept: ing/napa_cabbage
+  label: 大白菜
+  role: 輔料
+  qty: {value: 300, unit: g, qualitative: 適量, raw_text: 大白菜 適量, evidence: S1, status: inferred, note: 補寫依據：約半顆小型大白菜，足夠鋪滿湯鍋底。}
+- id: i_pickled_ginger
+  concept: ing/pickled_ginger
+  label: 泡薑
+  role: 調料
+  qty: {value: 30, unit: g, qualitative: 適量, raw_text: 泡姜 適量, evidence: S1, status: inferred, note: 補寫依據：約 5 至 6 片，切段後約 30 公克。}
+- id: i_pickled_chili
+  concept: ing/pickled_chili
+  label: 泡椒
+  role: 調料
+  optional: true
+  qty: {value: 40, unit: g, qualitative: 適量, raw_text: 泡椒 適量, evidence: S1, status: inferred, note: 補寫依據：約 6 至 8 根。}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 調料
+  optional: true
+  qty: {value: 10, unit: g, qualitative: 適量, raw_text: 幹辣椒 適量, evidence: S1, status: inferred, note: 補寫依據：約 8 至 10 根，剪段去籽。}
+- id: i_peppercorn
+  concept: ing/sichuan_pepper
+  label: 乾花椒粒
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, qualitative: 適量, raw_text: 乾花椒粒 適量, evidence: S1, status: inferred, note: 補寫依據：約 1 大匙。}
+- id: i_peppercorn_powder
+  concept: ing/sichuan_pepper_powder
+  label: 花椒粉
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: g, qualitative: 適量, raw_text: 花椒粉 適量, evidence: S1, status: inferred, note: 補寫依據：約 1 小匙，起鍋後撒用。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 料酒 適量, evidence: S1, status: inferred, note: 補寫依據：抓醃與調味各 1 勺，合計 2 大匙。}
+- id: i_doubanjiang
+  concept: ing/pixian_doubanjiang
+  label: 豆瓣醬
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 豆瓣醬 適量, evidence: S1, status: inferred, note: 補寫依據：炒紅油約需 2 大匙。}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 再調入1勺醬油, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 白糖 適量, evidence: S1, status: inferred, note: 補寫依據：約 1 小匙，用來平衡鹹辣。}
+- id: i_bouillon
+  concept: ing/chicken_bouillon
+  label: 雞精
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 雞精 適量, evidence: S1, status: inferred, note: 補寫依據：約 1 小匙。}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜
+  role: 輔料
+  qty: {value: 20, unit: g, qualitative: 適量, raw_text: 香菜 適量, evidence: S1, status: inferred, note: 補寫依據：約 1 小把，切段。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 5, unit: clove, qualitative: 適量, raw_text: 大蒜 適量, evidence: S1, status: inferred, note: 補寫依據：約 5 瓣，切片。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 洋蔥 適量, evidence: S1, status: inferred, note: 補寫依據：約 1 顆小型洋蔥，重約 150 公克。}
+- id: i_fermented_rice
+  concept: ing/fermented_rice_wine
+  label: 醪糟汁
+  role: 調料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 醪糟汁 適量, evidence: S1, status: inferred, note: 補寫依據：約 2 大匙。}
+- id: i_red_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 2, unit: piece, qualitative: 適量, raw_text: 紅辣椒 適量, evidence: S1, status: inferred, note: 補寫依據：約 2 根，去籽切長條。}
+- id: i_baking_soda
+  concept: ing/baking_soda
+  label: 小蘇打
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 加入鹽、料酒，小蘇打，生粉醃製, evidence: S1, status: inferred, note: 補寫依據：約半小匙，幫助雞胗軟化。}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 加入鹽、料酒，小蘇打，生粉醃製, evidence: S1, status: inferred, note: 補寫依據：約 1 大匙，抓醃時鎖住水分。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 再調入1勺醬油，1勺料酒、胡椒粉和醪糟汁，, evidence: S1, status: inferred, note: 補寫依據：來源作法寫胡椒粉，取 1 小匙白胡椒粉。}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 高湯
+  role: 液體
+  qty: {value: 100, unit: ml, qualitative: 少許, raw_text: 摻入少許鮮湯, evidence: S1, status: inferred, note: 補寫依據：約 100 毫升；沒有雞高湯可用清水代替。}
+states:
+- {id: s_offal_marinated, label: 抓醃好的雞雜, role: intermediate}
+- {id: s_aromatics, label: 切好的辛香料, role: intermediate}
+- {id: s_vegetables_cut, label: 切好的蔬菜配料, role: intermediate}
+- {id: s_spice_base, label: 炒出紅油的辣底, role: intermediate}
+- {id: s_offal_seared, label: 炒至變色的雞雜, role: intermediate}
+- {id: s_seasoned, label: 下調味料的雞雜, role: intermediate}
+- {id: s_cooked, label: 收汁炒熟的雞雜, role: intermediate}
+- {id: s_assembled, label: 鋪上白菜的雞雜, role: intermediate}
+- {id: s_final, label: 黔江雞雜, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 雞胗、雞肝切片，雞腸切長段，加鹽、米酒、小蘇打與太白粉抓勻，靜置入味
+  inputs: [i_gizzard, i_liver, i_intestine, i_salt, i_wine, i_baking_soda, i_starch]
+  outputs: [s_offal_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞雜表面, target: 均勻裹上一層薄薄的太白粉、摸起來滑手, method: 目測與手觸}
+  note: 補寫依據：來源只寫醃製，未寫時間；抓醃後靜置 5 至 10 分鐘，讓雞雜入味並軟化。
+- id: a2
+  technique: tech/cut
+  term: 大蒜切片，泡椒、泡薑切段，乾辣椒剪段備用
+  inputs: [i_garlic, i_pickled_ginger, i_pickled_chili, i_dried_chili]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 辛香料大小, target: 蒜片厚薄一致、辣椒段長短相近, method: 目測}
+- id: a3
+  technique: tech/cut
+  term: 洋蔥切小塊，紅辣椒切長條，香菜切段，大白菜洗淨剝片
+  inputs: [i_onion, i_red_chili, i_coriander, i_napa]
+  outputs: [s_vegetables_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 蔬菜切塊, target: 洋蔥塊約一口大小、白菜成大片, method: 目測}
+- id: a4
+  technique: tech/aromatics
+  term: 炒鍋放油，小火炒豆瓣醬至紅油析出，再下花椒粒、乾辣椒、泡薑、泡椒與蒜片炒香
+  inputs: [i_oil, i_doubanjiang, i_peppercorn, s_aromatics]
+  outputs: [s_spice_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油脂顏色, target: 轉為紅亮、豆瓣醬與辣椒香氣明顯, method: 目測與嗅聞}
+  note: 補寫依據：來源未寫火力與時間；豆瓣醬容易焦，以小火炒 1 至 2 分鐘至紅油析出。
+- id: a5
+  technique: tech/stir_fry
+  term: 轉大火，下醃好的雞雜快速翻炒至表面變色
+  inputs: [s_spice_base, s_offal_marinated]
+  outputs: [s_offal_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞雜顏色, target: 由粉紅轉白、邊緣帶點焦香, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；雞雜量少，以大火快炒 1 至 2 分鐘，久炒會變硬出水。
+- id: a6
+  technique: tech/combine
+  term: 加入醬油、米酒、白胡椒粉與醪糟汁，拌炒均勻
+  inputs: [s_offal_seared, i_soy, i_wine, i_white_pepper, i_fermented_rice]
+  outputs: [s_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞雜表面, target: 醬汁均勻附著、香氣融合, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；調味料下鍋後以中大火拌炒 30 至 60 秒，讓味道吃進去。
+- id: a7
+  technique: tech/stir_fry
+  term: 下洋蔥與紅辣椒，倒入高湯，以砂糖、雞精調味，炒到湯汁幾乎收乾、雞雜熟透
+  inputs: [s_seasoned, s_vegetables_cut, i_sugar, i_bouillon, i_stock]
+  outputs: [s_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁與雞胗, target: 湯汁幾乎收乾、筷子能戳穿雞胗且沒有血水, method: 目測與筷子測試}
+  note: 補寫依據：來源未寫火力與時間；以中大火炒 2 至 3 分鐘至湯汁將乾。
+- id: a8
+  technique: tech/combine
+  term: 湯鍋底鋪上大白菜，把炒好的雞雜連汁盛入
+  inputs: [s_cooked, s_vegetables_cut]
+  outputs: [s_assembled]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 鍋底鋪面, target: 白菜均勻鋪滿鍋底、沒有露起鍋面, method: 目測}
+- id: a9
+  technique: tech/aromatics
+  term: 另起一只平底鍋燒熱油，關火後淋在花椒粉上，撒上香菜
+  inputs: [s_assembled, i_peppercorn_powder, i_oil, s_vegetables_cut]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 花椒粉表面, target: 熱油淋下立刻起泡、椒香衝出, method: 目測與聽聲音}
+  note: 補寫依據：來源未寫火力與時間；油量少，以中火燒 1 至 2 分鐘，油面開始波動、竹筷插入冒小泡就關火，避免過熱。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 淋油後立刻上桌，2 小時內吃完, method: null, evidence: null, note: 補寫依據：熱油淋下後香氣最好，放久白菜會出水。}
+  sensory_target: {color: 紅亮油潤，白菜白綠相間, taste: 鹹香帶麻辣與泡椒的酸香, texture: 雞胗脆、雞肝嫩、白菜爽脆}
+notes: {total_min: '30', time_basis: 補寫依據：備料與切料約 10 分鐘，加上醃 10 分鐘、炒製 8 分鐘與淋油 2 分鐘，合計 30 分鐘；超過 20 分鐘，屬週末菜。}

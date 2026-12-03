@@ -1,0 +1,195 @@
+schema_version: '1.0'
+recipe:
+  id: li_zhi_rou.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/li_zhi_rou
+  name:
+    zh_hant: 荔枝肉
+    zh_hans: 荔枝肉
+    en: "Fuzhou Lychee Pork, Home Style"
+  variant: 家常版
+  summary: 大里肌肉切花刀後油炸成球狀，裹上糖醋醬汁，形似荔枝，吃來外酥內嫩、酸甜開胃。
+  cuisine:
+  - {id: cuisine/min, basis: 來源 S2 標題為福州荔枝肉, claim: primary, evidence: S2}
+  - {id: region/fujian, basis: 來源 S2 標題為福州荔枝肉, claim: primary, evidence: S2}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料大里肌肉 300 公克，以肉類主菜每人份 100 公克估算，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈荔枝肉〉
+    url: "https://icook.tw/recipes/173108"
+    level: C
+    type: web
+    accessed: 2026-12-04
+    note: 主來源，份量與步驟皆依此頁；材料為紅糟、荸薺、蒜頭、青椒、大里肌肉，醬汁為水、番茄醬、糖、醋、鹽巴。
+  - id: S2
+    title: 大廚網〈荔枝肉〉
+    url: "https://zh.dachu.co/recipe/118165"
+    level: C
+    type: web
+    accessed: 2026-12-04
+    note: 佐證來源，同樣是先以花刀處理瘦肉、包入荸薺油炸再裹糖醋汁的作法，僅供比對，不採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_loin
+  label: 大里肌肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 大里肌肉 300g, evidence: S1, status: sourced}
+- id: i_water_chestnut
+  concept: ing/water_chestnut
+  label: 荸薺
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 荸薺 100g, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 青椒 1/2個, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜頭 20g, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 切薑末, evidence: S1, status: inferred, note: 補寫依據：來源作法提到切薑末，材料表未列份量，約 10 公克。}
+- id: i_red_yeast
+  concept: ing/fermented_rice_wine_lees
+  label: 紅糟
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 紅糟 少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫「少許」，家中抓醃上色約 1 小匙。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 2瓢水, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 番茄醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 3瓢番茄醬, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2大瓢糖, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2大瓢醋, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽巴
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1t鹽巴, evidence: S1, status: sourced, note: 來源醬汁列 1 小匙鹽巴，醃肉時同樣提到放鹽巴，兩處共用這一份。}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 紅麴加入里肌肉放入鹽巴太白粉, evidence: S1, status: inferred, note: 補寫依據：來源作法寫拌入太白粉但未給份量，約 2 大匙。}
+- id: i_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 醬料煮開勾芡, evidence: S1, status: inferred, note: 補寫依據：來源寫勾芡但未給份量，以太白粉與水等量調開，約 1 大匙。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 改刀的那一面下油鍋, evidence: S1, status: inferred, note: 補寫依據：來源只寫下油鍋，未給油量，以炒鍋油炸約需 500 毫升。}
+states:
+- {id: s_sauce, label: 糖醋醬汁, role: intermediate}
+- {id: s_prep, label: 切好的青椒、蒜末與薑末, role: intermediate}
+- {id: s_marinated_pork, label: 切花並醃好的里肌肉, role: intermediate}
+- {id: s_fried, label: 炸好的肉球與荸薺, role: intermediate}
+- {id: s_aromatics, label: 爆香的蒜末與薑末, role: intermediate}
+- {id: s_thickened_sauce, label: 勾芡後的糖醋醬汁, role: intermediate}
+- {id: s_final, label: 荔枝肉, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 調糖醋醬汁
+  inputs: [i_water, i_ketchup, i_sugar, i_vinegar, i_salt]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁, target: 拌勻、糖與鹽巴化開, method: 目測}
+  note: 補寫依據：來源醬汁為 2 瓢水、3 瓢番茄醬、2 大瓢糖、2 大瓢醋、1t 鹽巴，家中以 2 大匙水、3 大匙番茄醬、2 大匙砂糖、2 大匙醋、1 小匙鹽巴拌勻備用。
+- id: a2
+  technique: tech/cut
+  term: 切青椒、蒜末與薑末
+  inputs: [i_green_pepper, i_garlic, i_ginger]
+  outputs: [s_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 青椒片, target: 大小相近的菱形片、白膜已去除, method: 目測}
+  note: 補寫依據：來源作法為青椒去白膜、對半再改 3 切菱形片並切薑末；材料表的蒜頭 20 公克一併切末。
+- id: a3
+  technique: tech/marinate
+  term: 切花刀並抓醃里肌肉
+  inputs: [i_pork, i_red_yeast, i_salt, i_starch]
+  outputs: [s_marinated_pork]
+  tool: tool/bowl
+  completion:
+  - {observe: 肉塊, target: 刀口均勻沾附紅糟與太白粉, method: 目測}
+  note: 補寫依據：來源作法是里肌肉切十字刀、斜刀，再把紅麴與鹽巴、太白粉拌入；太白粉份量來源未寫，約 2 大匙。
+- id: a4
+  technique: tech/pan_fry
+  term: 油炸里肌肉與荸薺
+  inputs: [s_marinated_pork, i_water_chestnut, i_oil]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉塊, target: 外表金黃、形狀定型成球, method: 目測}
+  - {observe: 荸薺, target: 外表微金黃、邊緣略透, method: 目測}
+  note: 補寫依據：來源只寫「改刀的那一面下油鍋，荸薺下去稍炸後撈起」，未寫火力與時間；依一般油炸以大火熱油，肉面朝下炸至定型約 90–180 秒，荸薺稍炸即可撈起。食安參考 USDA 整塊豬肉中心 63°C，家中以筷子戳得穿、汁液清澈判斷。
+- id: a5
+  technique: tech/aromatics
+  term: 爆香蒜末與薑末
+  inputs: [s_prep, i_oil]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末與薑末, target: 香氣出來、顏色微金黃不焦, method: 聞與目測}
+  note: 補寫依據：來源作法未寫爆香，蒜頭為材料表所列，家中先以中火炒香蒜末與薑末；依常識表爆香小火至中火 30–120 秒，取 60–120 秒。
+- id: a6
+  technique: tech/combine
+  term: 煮開醬汁並勾芡
+  inputs: [s_sauce, s_aromatics, i_slurry]
+  outputs: [s_thickened_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 煮開後呈濃稠、能薄薄附著在匙上, method: 目測}
+  note: 補寫依據：來源寫「醬料煮開勾芡」，未寫火力與時間；依常識表煮中火至中大火 180–900 秒，取 180–300 秒，太白粉水分次淋入拌勻。
+- id: a7
+  technique: tech/stir_fry
+  term: 下炸料與青椒拌炒起鍋
+  inputs: [s_fried, s_thickened_sauce, s_prep]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉塊與青椒, target: 醬汁均勻包裹、青椒翠綠微軟, method: 目測}
+  - {observe: 味道, target: 酸甜中帶鹹、紅糟香氣明顯, method: 試吃}
+  note: 補寫依據：來源寫「放入炸好的料及青椒下去炒，起鍋完成」，未寫火力與時間；依常識表炒中大火至大火 60–300 秒，取 120–180 秒，拌勻即起鍋以免回軟。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱盛盤上桌，醬汁還亮、外皮還酥時吃完, method: null, evidence: null, note: 補寫依據：炸物裹醬後放久會回軟，趁熱上桌最好吃。}
+  sensory_target: {color: 醬汁紅亮、青椒翠綠, taste: 酸甜帶鹹、尾韻有紅糟香, texture: 外層酥、肉嫩、荸薺脆口}
+notes: {total_min: '24', time_basis: 補寫依據：備料 12 分鐘（調醬汁 2、切料 5、切肉抓醃 5）＋油炸 3 分鐘＋爆香 2 分鐘＋煮醬 4 分鐘＋拌炒 3 分鐘，合計約 24 分鐘，超過 20 分鐘，列為週末菜。}

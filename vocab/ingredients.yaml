@@ -617,3 +617,10 @@ concepts:
   - {id: ing/chicken_intestine, zh: 雞腸, note: "黔江雞雜 2026-12-02"}
   - {id: ing/pickled_ginger, zh: 泡薑, note: "黔江雞雜 2026-12-02"}
   - {id: ing/fermented_rice_wine, zh: 醪糟汁, note: "黔江雞雜 2026-12-02"}
+  - {id: ing/fish_bones, zh: 魚骨, note: "普羅旺斯馬賽魚湯 2026-12-02"}
+  - {id: ing/grouper, zh: 石斑魚, note: "普羅旺斯馬賽魚湯 2026-12-02"}
+  - {id: ing/seabass, zh: 鱸魚, note: "普羅旺斯馬賽魚湯 2026-12-02"}
+  - {id: ing/fennel, zh: 茴香, note: "普羅旺斯馬賽魚湯 2026-12-02"}
+  - {id: ing/baguette, zh: 法國麵包, note: "普羅旺斯馬賽魚湯 2026-12-02"}
+  - {id: ing/pork_caul, zh: 豬網油, note: "常熟叫化雞 2026-12-02"}
+  - {id: ing/clay, zh: 黃泥, note: "常熟叫化雞 2026-12-02"}

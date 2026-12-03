@@ -1,0 +1,124 @@
+schema_version: '1.0'
+recipe:
+  id: xi_ban_ya_suan_wei_xia.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_ban_ya_suan_wei_xia
+  name:
+    zh_hant: 西班牙蒜味蝦
+    zh_hans: 西班牙蒜味虾
+    en: "Garlic Shrimp, Spanish Home Style"
+  variant: 西班牙家常版
+  summary: 橄欖油小火煸香蒜片，再下草蝦兩面煎到熟，起鍋前用海鹽與黑胡椒拌炒調味。
+  cuisine:
+  - {id: cuisine/spanish, basis: 來源簡介寫「第一次吃的西班牙菜」, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 來源標題與簡介為西班牙菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標示 2-3 人份，取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈西班牙蒜味蝦〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2598669"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：作者分享的家常做法，材料份量與操作順序寫得完整。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 草蝦
+  role: 主料
+  qty: {value: 12, unit: piece, raw_text: 草蝦 12隻, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 去皮蒜頭
+  role: 香料
+  qty: {value: 8, unit: clove, raw_text: 去皮蒜頭 6-8顆, evidence: S1, status: sourced, note: 來源寫 6-8 顆，取 8 顆}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 香料橄欖油
+  role: 油脂
+  qty: {value: 50, unit: ml, raw_text: 香料橄欖油 50ml, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以一小匙作為家庭操作量。}
+- id: i_sea_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 海鹽 一小匙, evidence: S1, status: sourced}
+states:
+- {id: s_shrimp_prepared, label: 處理好的草蝦, role: intermediate}
+- {id: s_garlic_sliced, label: 蒜片, role: intermediate}
+- {id: s_garlic_oil, label: 蒜香橄欖油, role: intermediate}
+- {id: s_shrimp_seared, label: 煎過一面的蝦, role: intermediate}
+- {id: s_final, label: 西班牙蒜味蝦, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切掉蝦頭、剝殼、去蝦腸並開蝦背
+  inputs: [i_shrimp]
+  outputs: [s_shrimp_prepared]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蝦身, target: 蝦殼剝淨、蝦背劃開、蝦腸去除, method: 目測}
+  note: 補寫依據：剝殼與開背的時間依一般家庭處理 12 隻蝦估算；蝦頭可留下冷凍，之後熬蝦湯用。
+- id: a2
+  technique: tech/cut
+  term: 蒜頭去皮後切薄片
+  inputs: [i_garlic]
+  outputs: [s_garlic_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蒜片, target: 每片薄而均勻、厚薄一致, method: 目測}
+  note: 補寫依據：切片時間依一般家庭切 6-8 顆蒜頭估算。
+- id: a3
+  technique: tech/aromatics
+  term: 大火熱鍋倒入橄欖油，油熱後放蒜片並轉小火煸香
+  inputs: [i_olive_oil, s_garlic_sliced]
+  outputs: [s_garlic_oil]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 開大火熱鍋將橄欖油全加入等油熱後放入蒜片後轉小火, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 約一分鐘左右將蝦放入, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蒜片, target: 邊緣微微金黃、蒜香出來但沒有焦黑, method: 目測}
+  - {observe: 橄欖油, target: 油面開始冒出小泡, method: 目測}
+  note: 蒜片下鍋後轉小火（依來源）。
+- id: a4
+  technique: tech/pan_fry
+  term: 放入草蝦煎第一面
+  inputs: [s_shrimp_prepared, s_garlic_oil]
+  outputs: [s_shrimp_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 90, max_s: 90, raw: 約90秒後將蝦翻面, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦身, target: 朝下的一面整片轉紅、邊緣略帶金黃, method: 目測}
+  note: 蝦下鍋後約 90 秒翻面（依來源）。
+- id: a5
+  technique: tech/pan_fry
+  term: 翻面續煎至熟，放入海鹽與黑胡椒拌炒後起鍋
+  inputs: [s_shrimp_seared, i_sea_salt, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: 在過1-2分鐘後確認蝦肉已熟放入調味料拌炒一下即可起鍋, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦肉, target: 整隻轉紅、肉質彈實不透明, method: 目測}
+  - {observe: 味道, target: 蒜香與鹹味平衡、不死鹹, method: 試吃}
+  note: 補寫依據：火力沿用前段的火小火，避免蒜片與蝦殼燒焦。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後盡快食用, method: null, evidence: null, note: 補寫依據：蒜香蝦放涼後油脂會凝固、蝦肉轉硬，適合現做現吃。}
+  sensory_target: {color: 蝦身紅亮、蒜片金黃, taste: 蒜香濃郁、鹹味剛好, texture: 蝦肉彈牙、不乾柴}
+notes: {total_min: '14', time_basis: 補寫依據：備料約 10 分鐘（剝蝦開背、切蒜片），爆香 1 分鐘、兩面煎蝦共約 3 分鐘。}
