@@ -1,0 +1,162 @@
+schema_version: '1.0'
+recipe:
+  id: yan_jian_rou.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yan_jian_rou
+  name:
+    zh_hant: 鹽煎肉
+    zh_hans: 盐煎肉
+    en: "Salt-Fried Pork, Home Style"
+  variant: 家常版
+  summary: 五花肉切薄片抓醃後以小火煎出油，再與辣豆瓣、豆豉、蒜苗拌炒，鹹香帶辣、配白飯最對味。
+  cuisine:
+  - {id: cuisine/chuan, basis: 鹽煎肉是川菜經典家常菜，與回鍋肉並稱, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 源自四川, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料 250 公克五花肉，依肉類主菜每人 100–120 公克估為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 百度經驗〈鹽煎肉〉
+    url: "https://jingyan.baidu.com/article/ac6a9a5e0f915a2b653eacb8.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟皆依此頁，未寫的火候與時間於各步驟 note 說明補寫依據。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 去皮五花肉
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 去皮五花肉 250克, evidence: S1, status: sourced}
+- id: i_garlic_sprout
+  concept: ing/garlic_sprout
+  label: 蒜苗
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 蒜苗 100克, evidence: S1, status: sourced}
+- id: i_chili_bean_paste
+  concept: ing/pixian_doubanjiang
+  label: 辣豆瓣醬
+  role: 調料
+  optional: true
+  qty: {value: 15, unit: ml, raw_text: 郫縣豆瓣 15ml, evidence: S1, status: sourced, note: 補寫依據：郫縣豆瓣即辣豆瓣醬，台灣可買盒裝辣豆瓣醬替代，用量照來源。}
+- id: i_fermented_black_bean
+  concept: ing/douchi
+  label: 豆豉
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 干豆豉15ml, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 4, unit: g, raw_text: 糖 4g, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 白酒 15ml, evidence: S1, status: sourced, note: 補寫依據：來源用白酒，台灣家庭以米酒替代，用量不變。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 鹽 2g, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 炒鍋中倒一點點油抹勻, evidence: S1, status: inferred, note: 補寫依據：來源只寫一點點油，以 1 小匙估量。}
+states:
+- {id: s_pork_sliced, label: 五花肉薄片, role: intermediate}
+- {id: s_pork_marinated, label: 抓醃好的五花肉片, role: intermediate}
+- {id: s_garlic_sprout_cut, label: 蒜苗段, role: intermediate}
+- {id: s_aromatics_minced, label: 剁碎的辣豆瓣與豆豉, role: intermediate}
+- {id: s_pork_browned, label: 煎出油的肉片, role: intermediate}
+- {id: s_aromatics_fried, label: 炒香的辣豆瓣與豆豉, role: intermediate}
+- {id: s_final, label: 鹽煎肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 五花肉切成大薄片
+  inputs: [i_pork_belly]
+  outputs: [s_pork_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉片, target: 厚薄一致、大小相近的大薄片, method: 目測}
+  note: 補寫依據：250 公克連肥帶瘦的五花肉切薄片，依一般家庭刀工估 4–5 分鐘；肉先稍微冰硬比較好切。
+- id: a2
+  technique: tech/marinate
+  term: 用米酒與鹽抓勻，醃 15 分鐘
+  inputs: [s_pork_sliced, i_cooking_wine, i_salt]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 醃15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉片, target: 每片都均勻沾到酒與鹽, method: 目測}
+  note: 來源寫明用少許白酒和鹽抓勻醃 15 分鐘，時間與用量照來源。
+- id: a3
+  technique: tech/cut
+  term: 蒜苗洗淨後斜切成段
+  inputs: [i_garlic_sprout]
+  outputs: [s_garlic_sprout_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蒜苗, target: 斜切成長短相近的段、梗葉分開放置, method: 目測}
+  note: 補寫依據：來源寫斜著切段，未給時間，依一般家庭備料估 2–3 分鐘。
+- id: a4
+  technique: tech/mince
+  term: 辣豆瓣與豆豉剁碎
+  inputs: [i_chili_bean_paste, i_fermented_black_bean]
+  outputs: [s_aromatics_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 辣豆瓣與豆豉, target: 剁成細末、看不太到完整顆粒, method: 目測}
+  note: 補寫依據：來源寫用刀再剁碎一下，未給時間，估 1–2 分鐘。
+- id: a5
+  technique: tech/pan_fry
+  term: 擦乾肉片後下鍋，小火煎至出油微黃
+  inputs: [i_cooking_oil, s_pork_marinated]
+  outputs: [s_pork_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉片, target: 出油、邊緣微黃並微微捲曲、聞到肉香, method: 目測與聞香}
+  note: 補寫依據：來源只寫倒一點點油抹勻、小火焙出油，未給時間；依一般家庭小火慢煎估 3–5 分鐘。肉片下鍋前先擦乾水分。
+- id: a6
+  technique: tech/aromatics
+  term: 用鍋中餘油，中火炒香辣豆瓣與豆豉
+  inputs: [s_aromatics_minced]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 30, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 辣豆瓣與豆豉, target: 炒散、香氣傳出、油色轉紅, method: 目測與聞香}
+  note: 補寫依據：來源寫中火炒勻炒香，未給時間；依爆香常識估 30–90 秒。
+- id: a7
+  technique: tech/stir_fry
+  term: 肉片回鍋，加蒜苗拌炒並以糖調味
+  inputs: [s_pork_browned, s_aromatics_fried, s_garlic_sprout_cut, i_sugar]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蒜苗與肉片, target: 蒜苗轉翠綠略軟、醬料均勻裹上肉片, method: 目測與試吃}
+  note: 補寫依據：來源未寫這一步的火力，沿用前一步的中火；拌炒時間依炒菜常識估 1–2 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 5 分鐘內食用, method: null, evidence: null, note: 補寫依據：熱炒菜趁熱吃，避免油脂凝結、蒜苗變軟。}
+  sensory_target: {color: 醬色紅亮、肉片邊緣金黃, taste: 鹹香帶辣、有豆瓣與豆豉的醇味, texture: 肉片柔軟帶嚼勁、蒜苗爽脆}
+notes: {total_min: '30', time_basis: 補寫依據：備料約 8 分鐘、抓醃 15 分鐘、煎肉 3–5 分鐘、爆香與拌炒約 2–4 分鐘，合計約 30 分鐘；超過 20 分鐘，列為週末菜。}

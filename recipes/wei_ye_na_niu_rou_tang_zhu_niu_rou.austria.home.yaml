@@ -1,0 +1,223 @@
+schema_version: '1.0'
+recipe:
+  id: wei_ye_na_niu_rou_tang_zhu_niu_rou.austria.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_ye_na_niu_rou_tang_zhu_niu_rou
+  name: {zh_hant: 維也納牛肉湯煮牛肉, zh_hans: 维也纳牛肉汤煮牛肉, en: Viennese Tafelspitz with Boiled Beef}
+  variant: 家常版
+  summary: 牛骨與牛肉從冷水慢慢煮起，加根莖蔬菜熬成金黃清湯，配奶油馬鈴薯與蘋果辣根醬上桌。
+  cuisine:
+  - {id: cuisine/austrian, basis: 維也納清燉牛肉（Tafelspitz）是奧地利代表家常菜, claim: primary, evidence: S1}
+  - {id: region/austria, basis: 源自維也納, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料牛肉 500 公克，依肉類主菜每人 100–120 公克估算為 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈維也納牛肉湯煮牛肉〉
+    url: "https://rookiepan.com/zh/recipes/tafelspitz/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量、火力與時間全部取自本頁，未與其他來源混用。
+  - id: S2
+    title: Neubauschenke〈Wiener Tafelspitz〉
+    url: "https://www.neubauschenke.com/zh/shipu/weiyena-tafeiershupici/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；確認牛肉從冷水起煮、湯面不滾、肉逆紋切片與蘋果辣根醬的做法一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bone
+  concept: ing/beef_bone
+  label: 牛湯骨
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 牛湯骨 300g, evidence: S1, status: sourced}
+- id: i_beef
+  concept: ing/beef_tafelspitz
+  label: 帶脂肪層的牛臀肉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 牛臀尖肉（Tafelspitz部位，帶脂肪層的整塊） 500g, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 1800, unit: ml, raw_text: 清水 1.8L, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥（帶皮）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥（帶皮） 1個, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 黑胡椒粒 1茶匙, evidence: S1, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 月桂葉 2個, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 胡蘿蔔（根） 1個, evidence: S1, status: sourced}
+- id: i_parsnip
+  concept: ing/parsley
+  label: 歐芹根（或歐洲防風根）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 歐洲防風或歐芹根（根） 1個, evidence: S1, status: sourced}
+- id: i_celeriac
+  concept: ing/celery
+  label: 根芹菜
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 塊根芹 80g, evidence: S1, status: sourced}
+- id: i_leek
+  concept: ing/leek
+  label: 韭蔥（或蔥白）
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 韭蔥或大蔥（根） ½個, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 鹽 1½茶匙, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 蠟質馬鈴薯
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: 蠟質土豆 400g, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 15, unit: g, raw_text: 黃油 15g, evidence: S1, status: sourced}
+- id: i_chives
+  concept: ing/chives
+  label: 細香蔥（或青蔥）切蔥花
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: 細香蔥（或小蔥），切蔥花 2湯匙, evidence: S1, status: sourced}
+- id: i_apple
+  concept: ing/apple
+  label: 酸味蘋果
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 酸味蘋果（個） 1個, evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 檸檬汁 2茶匙, evidence: S1, status: sourced}
+- id: i_horseradish
+  concept: ing/horseradish
+  label: 新鮮辣根
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 新鮮辣根，磨成細泥 20g, evidence: S1, status: sourced}
+states:
+- {id: s_blanched_bones, label: 汆燙過的牛湯骨, role: intermediate}
+- {id: s_charred_onion, label: 煎黑的洋蔥, role: intermediate}
+- {id: s_beef_broth, label: 牛肉與牛骨湯, role: intermediate}
+- {id: s_cooked_beef, label: 煮好的牛肉, role: intermediate}
+- {id: s_broth, label: 煮好的牛肉湯（未過濾）, role: intermediate}
+- {id: s_boiled_potato, label: 煮熟的馬鈴薯, role: intermediate}
+- {id: s_apple_horseradish, label: 蘋果辣根醬, role: intermediate}
+- {id: s_sliced_beef, label: 切片的牛肉, role: intermediate}
+- {id: s_strained_broth, label: 濾過的牛肉清湯, role: intermediate}
+- {id: s_final, label: 維也納牛肉湯煮牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 牛骨汆燙
+  inputs: [i_bone]
+  outputs: [s_blanched_bones]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 用大火煮開, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 再煮3分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯面浮沫, target: 浮起灰褐色浮沫，骨頭表面由紅轉灰, method: 目測}
+  note: 補寫依據：汆燙用的清水另取一鍋，蓋過牛骨即可，不計入材料表的 1800 毫升；汆燙水倒掉，鍋洗淨再用。
+- id: a2
+  technique: tech/pan_fry
+  term: 乾煎洋蔥
+  inputs: [i_onion]
+  outputs: [s_charred_onion]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: 用中大火煎5分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 煎5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥切面, target: 切面幾乎發黑，鍋中飄出焦香, method: 目測}
+  note: 洋蔥帶皮對半切開，切面朝下放入不放油的平底鍋。
+- id: a3
+  technique: tech/lu
+  term: 牛肉與牛骨慢煮
+  inputs: [s_blanched_bones, i_water, i_pepper, i_bay, i_beef]
+  outputs: [s_beef_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火，保持湯面微微顫動, evidence: S1}
+    duration: {min_s: 6000, max_s: 6000, raw: 不蓋鍋蓋煮1小時40分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯面, target: 只有細小氣泡持續冒出，沒有大滾, method: 目測}
+  - {observe: 浮沫, target: 前 20 分鐘浮沫撇乾淨，湯面沒有灰褐雜質, method: 目測}
+  note: 水滾後才放牛肉，脂肪面朝上；前 20 分鐘勤撇浮沫，全程不蓋鍋蓋。
+- id: a4
+  technique: tech/lu
+  term: 加根莖蔬菜續煮
+  inputs: [s_beef_broth, i_carrot, i_parsnip, i_celeriac, i_leek, s_charred_onion, i_salt]
+  outputs: [s_cooked_beef, s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 用小火再煮1小時, evidence: S1}
+    duration: {min_s: 3600, max_s: 3600, raw: 用小火再煮1小時, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 牛肉, target: 叉子能輕鬆插入，肉的纖維開始鬆散, method: 叉子戳入}
+  note: 蔬菜切大塊、韭蔥切長段，和煎黑的洋蔥、鹽一起下鍋。
+- id: a5
+  technique: tech/lu
+  term: 煮馬鈴薯
+  inputs: [i_potato]
+  outputs: [s_boiled_potato]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 用大火煮開後轉中火煮20分鐘, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 煮20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 馬鈴薯, target: 筷子可以穿過中心，外皮微微裂開, method: 筷子戳入}
+  note: 馬鈴薯帶皮、冷水下鍋，煮好趁熱剝皮。
+- id: a6
+  technique: tech/combine
+  term: 做蘋果辣根醬
+  inputs: [i_apple, i_lemon, i_horseradish]
+  outputs: [s_apple_horseradish]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 醬料, target: 蘋果泥拌入檸檬汁後不變色，辣根拌勻成細泥, method: 目測}
+  note: 辣根很沖眼睛，在通風處磨；蘋果去皮磨成細泥後立刻拌檸檬汁。
+- id: a7
+  technique: tech/cut
+  term: 切牛肉、濾湯
+  inputs: [s_cooked_beef, s_broth]
+  outputs: [s_sliced_beef, s_strained_broth]
+  tool: tool/knife
+  completion:
+  - {observe: 牛肉片, target: 逆紋切成 5 毫米厚，邊緣保留脂肪, method: 目測}
+  note: 湯用篩網過濾後嘗味；牛肉逆紋切，切好淋少許熱湯保濕。
+- id: a8
+  technique: tech/combine
+  term: 拌薯盛盤
+  inputs: [s_sliced_beef, s_strained_broth, s_boiled_potato, i_butter, i_chives, s_apple_horseradish]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 湯碗, target: 清湯清澈見底，表面只有少量油光，撒上蔥花, method: 目測}
+  - {observe: 牛肉, target: 肉片濕潤不乾，脂肪邊呈半透明, method: 目測}
+  note: 馬鈴薯趁熱用奶油拌勻、撒上剩下的蔥花；蘋果辣根醬另盛一小碗。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯與牛肉趁熱上桌，牛肉片淋上熱湯後立即享用, method: null, evidence: null, note: 補寫依據：清湯與牛肉趁熱上桌，放涼後湯面會凝油、肉片也會變乾。}
+  sensory_target: {color: 湯色金黃清澈，牛肉外層淡褐、切面帶粉紅, taste: 湯頭清甜帶根莖蔬菜的甜味，蘋果辣根醬酸香微嗆, texture: 牛肉軟嫩多汁，馬鈴薯綿鬆}
+notes: {total_min: '190', time_basis: 補寫依據：備料約 15 分鐘＋汆燙 3 分鐘＋煮牛肉 100 分鐘＋加蔬菜續煮 60 分鐘＋切片與盛盤 12 分鐘，煮馬鈴薯與做醬可同時進行，合計約 190 分鐘，屬週末菜。}
