@@ -1,0 +1,155 @@
+schema_version: '1.0'
+recipe:
+  id: ge_li_ji_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ge_li_ji_tang
+  name:
+    zh_hant: 蛤蜊雞湯
+    zh_hans: 蛤蜊鸡汤
+    en: "Clam and Chicken Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 雞肉與文蛤放進電鍋一鍋煮成，湯色清亮，喝得到雞湯的甜與蛤蜊的鹹鮮。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 雞湯加文蛤、米酒、薑絲，以電鍋一鍋到底，是台灣家庭常見的煮法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 材料與調味（米酒、白胡椒粉、香油、電鍋）皆為台灣家庭常見配置, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：雞肉 600 公克以每人 100 公克計、湯水 1700 毫升以每人約 283 毫升計，約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蛤蜊雞湯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26419268"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：全部材料份量與三步驟作法取自本頁。
+  - id: S2
+    title: 楊桃美食網〈蛤蜊雞湯〉
+    url: "https://www.ytower.com.tw/recipe/B02-0287"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同為台式蛤蜊雞湯，確認吐沙與汆燙流程、電鍋煮法；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 土雞骨腿切塊
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 土雞骨腿切塊 600克, evidence: S1, status: sourced}
+- id: i_clam
+  concept: ing/clam
+  label: 文蛤
+  role: 主料
+  qty: {value: 320, unit: g, raw_text: 文蛤 320克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑片 20克, evidence: S1, status: sourced}
+- id: i_ginger_blanch
+  concept: ing/ginger
+  label: 薑片（汆燙用）
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 薑片(汆燙) 2片, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 青蔥 2根, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1700, unit: ml, raw_text: 水 1700cc, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 米酒 3大匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 白胡椒粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，換算成 1/4 小匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 1小匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 香油 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，以 1 小匙計。}
+states:
+- {id: s_clam_soaked, label: 吐好沙的文蛤, role: intermediate}
+- {id: s_ginger_shredded, label: 薑絲, role: intermediate}
+- {id: s_scallion_chopped, label: 蔥花, role: intermediate}
+- {id: s_chicken_blanched, label: 汆燙好的雞肉, role: intermediate}
+- {id: s_soup_cooked, label: 電鍋煮好的蛤蜊雞湯, role: intermediate}
+- {id: s_final, label: 蛤蜊雞湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 文蛤吐沙
+  inputs: [i_clam]
+  outputs: [s_clam_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 靜置約2小時, is_guide: true, status: sourced}
+  completion:
+  - {observe: 盆底與水色, target: 盆底沉砂、水不再混濁，蛤蜊殼緊閉, method: 目測}
+  note: 補寫依據：泡鹽水的鹽不列入份量（份量外），吐沙時間依來源 2 小時。
+- id: a2
+  technique: tech/cut
+  term: 薑切絲、青蔥切蔥花
+  inputs: [i_ginger, i_scallion]
+  outputs: [s_ginger_shredded, s_scallion_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑絲與蔥花, target: 薑絲粗細一致、蔥花大小相近, method: 目測}
+  note: 補寫依據：切 20 公克薑絲與 2 根蔥花，約需 2 至 4 分鐘。
+- id: a3
+  technique: tech/blanch
+  term: 雞肉汆燙去血水
+  inputs: [i_chicken_leg, i_ginger_blanch]
+  outputs: [s_chicken_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火煮至沸騰, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞肉表面與湯面, target: 肉色轉白、浮沫浮起、無血色, method: 目測}
+  note: 補寫依據：來源只寫中火煮至沸騰、未寫時間，依汆燙常識補 2 至 3 分鐘；撈起後以紙巾擦乾表面浮沫與水分，不沖洗生肉。
+- id: a4
+  technique: tech/combine
+  term: 材料入內鍋，外鍋加水煮至跳起
+  inputs: [s_chicken_blanched, s_clam_soaked, s_ginger_shredded, i_rice_wine, i_white_pepper, i_salt, i_water]
+  outputs: [s_soup_cooked]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 文蛤與雞肉, target: 文蛤開口、雞肉用筷子戳得穿、湯面清澈, method: 目測與筷子測試}
+  note: 補寫依據：來源寫外鍋加 1 杯半的水煮至跳起、未寫時間，依電鍋火力補 20 至 25 分鐘；電鍋加熱以中火計。
+- id: a5
+  technique: tech/combine
+  term: 撒蔥花悶 20 分鐘後淋香油
+  inputs: [s_soup_cooked, s_scallion_chopped, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1200, raw: 再悶20分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯面與香氣, target: 蔥花香氣散出、湯面浮一層香油, method: 目測與嗅覺}
+  note: 補寫依據：悶的階段不再加熱，以餘溫小火計；香油在悶後才淋上。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗上桌，微溫前喝完, method: null, evidence: null, note: 補寫依據：蛤蜊與雞湯涼後腥味較明顯，趁熱上桌。}
+  sensory_target: {color: 湯色清澈帶淺金, taste: 雞肉鮮甜、蛤蜊鹹鮮、尾韻微酒香, texture: 雞肉軟嫩、蛤蜊飽滿}
+notes: {total_min: '168', time_basis: 補寫依據：吐沙 120 分鐘、切料約 2 至 4 分鐘、汆燙約 2 至 3 分鐘、電鍋約 20 至 25 分鐘、悶 20 分鐘，合計約 168 分鐘，超過 20 分鐘，屬於週末菜。}

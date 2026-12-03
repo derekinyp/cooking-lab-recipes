@@ -1,0 +1,133 @@
+schema_version: '1.0'
+recipe:
+  id: zi_cai_dan_hua_tang.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zi_cai_dan_hua_tang
+  name:
+    zh_hant: 紫菜蛋花湯
+    zh_hans: 紫菜蛋花汤
+    en: "Seaweed and Egg Drop Soup, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 以高湯為底，淋蛋推成蛋花，最後放紫菜與蔥花，湯清味鮮的台式家常湯品。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以高湯加鹽與雞粉調味、蛋液淋成蛋花的家常煮法，是台灣家庭常見的湯品, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 楊桃美食網收錄的台式家常湯品，材料以高湯、雞蛋、紫菜與青蔥為主, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：高湯 500㏄，依每人份湯 250–300 毫升估算約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紫菜蛋花湯〉
+    url: "https://www.ytower.com.tw/recipe/C01-180"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，出自《轟動全台炸醬麵》；份量與步驟皆以此頁為準。
+  - id: S2
+    title: 楊桃美食網〈紫菜蛋花湯(1)〉
+    url: "https://www.ytower.com.tw/recipe/F06-0317"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，以水與雞湯塊煮成，僅作對照，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 雞蛋2個, evidence: S1, status: sourced}
+- id: i_nori
+  concept: ing/laver_sheet
+  label: 紫菜
+  role: 主料
+  qty: {value: 1, unit: slice, raw_text: 紫菜1片, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 青蔥2根, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 高湯500㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 精雞粉1茶匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，依一般家庭調味抓約 1/4 小匙。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 香油少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，約 1/4 小匙，起鍋前滴入即可。}
+states:
+- {id: s_egg, label: 蛋液, role: intermediate}
+- {id: s_scallion, label: 蔥花, role: intermediate}
+- {id: s_stock, label: 調味高湯, role: intermediate}
+- {id: s_egg_drop, label: 蛋花湯底, role: intermediate}
+- {id: s_final, label: 紫菜蛋花湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 將雞蛋打散成蛋液，青蔥切成蔥花
+  inputs: [i_egg, i_scallion]
+  outputs: [s_egg, s_scallion]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液與蔥花, target: 蛋液打勻無成塊蛋白、蔥花大小均勻, method: 目測}
+  note: 補寫依據：此為備料，來源未寫時間，依一般家庭打蛋與切蔥約 2–3 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 高湯燒開後加鹽與雞粉調味，轉小火維持小滾
+  inputs: [i_stock, i_salt, i_chicken_powder]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 關小火持續呈小滾的狀態, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 湯面持續小滾、氣泡細密不翻騰, method: 目測}
+  note: 補寫依據：來源未寫煮的時間，依煮湯常識先以中大火燒開，再轉小火維持小滾約 3–5 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 蛋液由高處慢慢淋入湯中，靜置後用鍋鏟推散成蛋花
+  inputs: [s_egg, s_stock]
+  outputs: [s_egg_drop]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 3, max_s: 20, raw: 三秒鐘後用鍋鏟推散已熟的雞蛋，使其成蛋花狀, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 蛋液凝成片狀蛋花、湯面不再有流動的生蛋液, method: 目測}
+  note: 補寫依據：來源寫「三秒鐘後」推散，實際需 3–20 秒待蛋液凝結成花，上限依家庭做法補寫。
+- id: a4
+  technique: tech/combine
+  term: 放入紫菜與蔥花，灑胡椒粉、滴香油後起鍋
+  inputs: [s_egg_drop, i_nori, s_scallion, i_white_pepper, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紫菜, target: 紫菜泡開變軟、湯色轉深, method: 目測}
+  note: 補寫依據：來源未寫時間，紫菜入湯只需泡開，約 30–60 秒即可起鍋，久煮易糊。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，放涼前食用完畢, method: null, evidence: null, note: 補寫依據：蛋花湯涼後蛋花易散、紫菜會糊，依一般家庭做法趁熱上桌。}
+  sensory_target: {color: 湯色清澈微濁，蛋花白嫩，紫菜墨綠, taste: 鹹鮮順口，尾韻帶淡淡胡椒香, texture: 蛋花滑嫩成片，紫菜軟滑，湯汁清爽不稠}
+notes: {total_min: '10', time_basis: 補寫依據：備料約 2–3 分鐘，燒湯 3–5 分鐘，淋蛋與起鍋約 1 分鐘，合計約 10 分鐘，平日可做。}
