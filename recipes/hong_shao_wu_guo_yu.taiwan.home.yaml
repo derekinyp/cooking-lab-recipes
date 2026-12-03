@@ -1,0 +1,152 @@
+schema_version: '1.0'
+recipe:
+  id: hong_shao_wu_guo_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hong_shao_wu_guo_yu
+  name:
+    zh_hant: 紅燒吳郭魚
+    zh_hans: 红烧吴郭鱼
+    en: "Braised Tilapia, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 吳郭魚抹粉煎香後，用醬油、蠔油與糖悶煮入味，起鍋前撒上蔥綠，醬香鹹甜很下飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以醬油、蠔油、糖與蔥薑蒜辣椒悶煮，是台灣家庭常見的燒魚做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 份量與調味出自台灣家常食譜, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主來源為 4 隻魚，以一隻魚一人份估算。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈紅燒吳郭魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26028418"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，份量與步驟皆依此頁。
+  - id: S2
+    title: Cookpad 台灣〈紅燒吳郭魚〉（單條魚版本）
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24916087"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同為煎後悶煮的台灣家常做法，另用米酒與薑絲、悶煮時間較長；份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/tilapia
+  label: 吳郭魚
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 吳郭魚 4隻, evidence: S1, status: sourced}
+- id: i_cornstarch
+  concept: ing/starch
+  label: 玉米粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 玉米粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以一小匙估。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥 切段 1根, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 蒜頭 切片 1-2瓣, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 4, unit: slice, raw_text: 薑 切片 4片, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: stalk, raw_text: 辣椒 切斜段 1根, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 醬油 4匙, evidence: S1, status: sourced}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蠔油 2匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖 1匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 水 1杯, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 鍋子倒入適量的油, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，煎魚與爆香各以一大匙估。}
+states:
+- {id: s_fish_dusted, label: 抹粉吳郭魚, role: intermediate}
+- {id: s_fish_fried, label: 煎香吳郭魚, role: intermediate}
+- {id: s_braise_liquid, label: 紅燒醬汁, role: intermediate}
+- {id: s_final, label: 紅燒吳郭魚, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 魚身內外擦乾後抹上薄薄一層玉米粉，辛香料切片切段備用
+  inputs: [i_fish, i_cornstarch, i_scallion, i_garlic, i_ginger, i_chili]
+  outputs: [s_fish_dusted]
+  tool: tool/knife
+  params:
+    duration: {min_s: 360, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚皮表面, target: 乾爽、按下去不滴水, method: 目測與手觸}
+  - {observe: 玉米粉, target: 薄薄一層、看不見白色粉塊, method: 目測}
+  note: 補寫依據：來源寫「洗淨後用餐巾紙稍微壓乾後兩面抹上薄薄的玉米粉」，未寫時間；四隻魚擦乾、抹粉與切辛香料以 6 分鐘估。
+- id: a2
+  technique: tech/pan_fry
+  term: 適量油下鍋，中小火把吳郭魚兩面煎到焦香
+  inputs: [s_fish_dusted, i_oil]
+  outputs: [s_fish_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚皮, target: 兩面金黃焦香、邊緣微焦, method: 目測}
+  - {observe: 鍋底, target: 魚可以用鍋鏟推動、不黏鍋, method: 目測}
+  note: 補寫依據：來源寫「開中小火煎至兩面焦香焦香後盛盤備用」，未寫時間，四隻魚分兩批以中小火煎 5–8 分鐘。
+- id: a3
+  technique: tech/aromatics
+  term: 爆香蒜頭、薑片、辣椒與蔥白，加入醬油、蠔油、糖、水拌勻煮滾
+  inputs: [i_oil, i_garlic, i_ginger, i_chili, i_scallion, i_soy_sauce, i_oyster_sauce, i_sugar, i_water]
+  outputs: [s_braise_liquid]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 香味出來、蔥白變軟, method: 目測與聞香}
+  - {observe: 醬汁, target: 煮滾冒泡、糖融化, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，爆香依常識以小火至中火 30–120 秒，取 30–60 秒；醬汁煮滾即可。
+- id: a4
+  technique: tech/braise_red
+  term: 放入吳郭魚蓋鍋悶煮，中途翻面讓魚泡在醬汁裡，起鍋前撒蔥綠
+  inputs: [s_fish_fried, s_braise_liquid, i_scallion]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 差不多五分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 略收、顏色紅亮, method: 目測}
+  - {observe: 魚肉最厚處, target: 筷子戳得穿、試吃不帶生味, method: 筷子與試吃}
+  note: 補寫依據：來源寫「蓋上蓋子悶煮一下」「差不多五分鐘」，未寫火力，以中小火悶煮；中途翻面與起鍋前撒蔥綠依來源步驟 4。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，室溫放置不超過 2 小時, method: null, evidence: null, note: 補寫依據：熟食置於室溫的時限以一般食安原則補。}
+  sensory_target: {color: 醬色紅亮、魚皮金黃, taste: 鹹甜帶醬香與蔥蒜香, texture: 魚肉細嫩、外皮微焦}
+notes: {total_min: '20', time_basis: 補寫依據：平日可做，備料 6 分鐘＋煎 8 分鐘＋爆香 1 分鐘＋悶煮 5 分鐘，共 20 分鐘。}

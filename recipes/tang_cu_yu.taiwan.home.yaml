@@ -1,0 +1,193 @@
+schema_version: '1.0'
+recipe:
+  id: tang_cu_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tang_cu_yu
+  name:
+    zh_hant: 糖醋魚
+    zh_hans: 糖醋鱼
+    en: "Sweet and Sour Fish, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 吳郭魚先煎到兩面金黃，再用黑醋、砂糖與高湯煮成的湯汁燴入味，魚肉嫩、醬汁酸甜帶醋香。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以黑醋、砂糖、醬油調味的糖醋汁燴煮全魚，是台灣家庭常見的魚料理, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的家庭版糖醋魚，作法為平底鍋煎魚後放入湯汁燴煮, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：一尾吳郭魚約 500 公克，去骨後魚肉約 250–300 公克，以每人 100 公克估算約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈糖醋魚〉
+    url: "https://www.ytower.com.tw/recipe/B01-257"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與各步驟數字皆依此頁，採其中平底鍋煎魚與另鍋煮湯汁的家庭做法，微波與電磁爐段落不採用。
+  - id: S3
+    title: 楊桃美食網〈糖醋魚（9）〉
+    url: "https://www.ytower.com.tw/recipe/B01-1306"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證；同站另一版糖醋魚，確認糖醋汁以糖、醋調味、起鍋前以太白粉水勾芡、以燴煮取代淋醬。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/tilapia
+  label: 吳郭魚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 吳郭魚1尾, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 30, unit: ml, raw_text: 沙拉油30㏄, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 高湯200㏄, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 加水500㏄, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 米酒15㏄, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜碎
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 蒜碎15g, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥1支, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑3片, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 30, unit: g, qualitative: 適量, raw_text: 青椒適量, evidence: S1, status: inferred, note: 補寫依據：原文只寫適量，依一般家常用量取約 30 公克，約半顆。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 40, unit: g, qualitative: 適量, raw_text: 洋蔥適量, evidence: S1, status: inferred, note: 補寫依據：原文只寫適量，依一般家常用量取約 40 公克。}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 30, unit: ml, raw_text: 醬油30㏄, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 35, unit: g, raw_text: 糖35g, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/black_vinegar
+  label: 黑醋
+  role: 調料
+  qty: {value: 35, unit: ml, raw_text: 黑醋35㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 鹽5g, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 5, unit: ml, raw_text: 香油5㏄, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 15, unit: ml, raw_text: 太白粉水15㏄, evidence: S1, status: sourced}
+states:
+- {id: s_fish_scored, label: 處理好的吳郭魚, role: intermediate}
+- {id: s_aromatics, label: 蔥薑青椒洋蔥絲, role: intermediate}
+- {id: s_fish_browned, label: 煎至金黃的吳郭魚, role: intermediate}
+- {id: s_sauce_base, label: 煮開的調味湯汁, role: intermediate}
+- {id: s_fish_braised, label: 燴煮入味的魚與湯汁, role: intermediate}
+- {id: s_final, label: 糖醋魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 吳郭魚去鱗去內臟後擦乾，從腹部對半切開，側面劃三刀
+  inputs: [i_fish]
+  outputs: [s_fish_scored]
+  tool: tool/knife
+  completion:
+  - {observe: 魚身, target: 腹部已對半切開，側面有三道斜刀, method: 目測}
+  note: 補寫依據：原文寫魚洗淨，依生鮮處理原則改以紙巾擦乾、不沖洗；劃刀深度約到魚骨上方，方便受熱與入味。
+- id: a2
+  technique: tech/cut
+  term: 蔥、薑、青椒、洋蔥洗淨後切絲
+  inputs: [i_scallion, i_ginger, i_green_pepper, i_onion]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 配料, target: 切成粗細相近的細絲, method: 目測}
+  note: 補寫依據：青椒去籽後切絲，避免出水與帶苦味；蔥與薑各留一小份最後撒在魚上。
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋燒熱後加入食用油，中火將魚煎 3 分鐘後翻面再煎 2 分鐘，至兩面金黃
+  inputs: [s_fish_scored, i_oil]
+  outputs: [s_fish_browned]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 將魚以中火加熱3分鐘後翻面再加熱兩分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 將魚以中火加熱3分鐘後翻面再加熱兩分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚皮, target: 兩面呈金黃色、魚皮定型不破, method: 目測}
+  note: 補寫依據：原文為電磁爐作法，家中改用瓦斯爐與平底鍋；下鍋前魚身要擦乾、鍋要夠熱，魚皮才不黏鍋。
+- id: a4
+  technique: tech/combine
+  term: 湯鍋中加入水、高湯、米酒、蒜碎與切好的蔥、薑、青椒、洋蔥絲，大火煮 5 分鐘
+  inputs: [i_water, i_stock, i_wine, i_garlic, s_aromatics]
+  outputs: [s_sauce_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 用強火加熱5分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 用強火加熱5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 湯汁滾起、聞得到蒜與蔥薑的香味, method: 目測與嗅覺}
+  note: 補寫依據：原文寫加水500㏄及調味料A，調味料A含高湯200㏄，故水與高湯分列；家中以湯鍋取代原本的微波容器。
+- id: a5
+  technique: tech/braise_red
+  term: 將煎好的魚放入湯汁，加入醬油、砂糖、黑醋與鹽拌勻，中火燴煮 8 分鐘，期間把湯汁淋在魚身上
+  inputs: [s_fish_browned, s_sauce_base, i_soy, i_sugar, i_vinegar, i_salt]
+  outputs: [s_fish_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 480, raw: 再加入魚及調味料B，再加熱8分鐘後取出, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚肉最厚處, target: 筷子戳得穿、流出清澈汁液, method: 筷子戳測}
+  note: 補寫依據：原文只寫再加熱8分鐘，未寫火力，依煮類技法常識取中火；整塊魚肉食安中心溫度為 63°C。
+- id: a6
+  technique: tech/combine
+  term: 太白粉水拌勻後淋入鍋中勾薄芡，滴上香油，將魚取出盛盤，淋上湯汁，撒上蔥絲、薑絲
+  inputs: [s_fish_braised, i_starch, i_sesame_oil, s_aromatics]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 略為濃稠、能薄薄巴在魚身上, method: 目測}
+  note: 補寫依據：原文把太白粉水列在調味料B一起下鍋，改在盛盤前勾薄芡、最後滴香油，芡汁較亮也較不易煮散；勾芡時間依一般家常做法補寫。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：糖醋芡汁冷後容易出水變稀，魚肉放涼也較易帶腥味。}
+  sensory_target: {color: 魚身金黃、醬汁呈深琥珀色且油亮, taste: 酸甜平衡，尾韻帶黑醋香與蔥薑蒜香, texture: 魚肉嫩、魚皮微彈，醬汁薄薄巴在魚身上}
+notes: {total_min: '28', time_basis: 補寫依據：備料約 8 分鐘、煎魚 5 分鐘、煮湯汁 5 分鐘、燴煮 8 分鐘、勾芡盛盤約 2 分鐘，合計約 28 分鐘，超過 20 分鐘，屬週末菜。}
