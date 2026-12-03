@@ -1,0 +1,130 @@
+schema_version: '1.0'
+recipe:
+  id: suanchao_gaolicai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/suanchao_gaolicai
+  name:
+    zh_hant: 蒜炒高麗菜
+    zh_hans: 蒜炒高麗菜
+    en: "Stir-Fried Cabbage with Garlic, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 蒜末爆香後大火快炒高麗菜，沿鍋邊淋一圈開水嗆出脆度，只用海鹽調味，起鍋時菜梗依然清脆。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭餐桌最常見的快炒青菜之一，蒜末爆香、海鹽簡單調味, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 台式家常快炒，重點在蒜香足、口感清脆, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料高麗菜 200 公克，依蔬菜每人 100–150 公克估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蒜炒高麗菜〉（橄欖油版）
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24939244"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法步驟全部採用此頁。
+  - id: S2
+    title: Cookpad 台灣〈蒜炒高麗菜〉（豬油版）
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25767799"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：同為蒜炒高麗菜的家常做法，僅作交叉參考，份量與步驟未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 高麗菜 200克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 蒜末 1大匙, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1.5, unit: tbsp, raw_text: 橄欖油 1.5大匙, evidence: S1, status: sourced}
+- id: i_sea_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 海鹽 1匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 開水
+  role: 液體
+  qty: {value: 30, unit: ml, raw_text: 淋入30cc的開水, evidence: S1, status: sourced}
+states:
+- {id: s_cabbage, label: 洗淨撕好的高麗菜, role: intermediate}
+- {id: s_cabbage_aromatic, label: 蒜末與高麗菜炒香, role: intermediate}
+- {id: s_cabbage_watered, label: 淋水翻炒後的高麗菜, role: intermediate}
+- {id: s_cabbage_seasoned, label: 調味拌勻的高麗菜, role: intermediate}
+- {id: s_final, label: 蒜炒高麗菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 高麗菜清洗乾淨後撕成適合大小
+  inputs: [i_cabbage]
+  outputs: [s_cabbage]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 高麗菜, target: 葉片洗淨無泥沙，撕成約一口大小，菜梗較厚處撕得更小, method: 目測}
+  note: 補寫依據：來源未寫洗切時間，洗淨加手撕約 2–3 分鐘；份量以雙手捧起約兩飯碗估算。
+- id: a2
+  technique: tech/stir_fry
+  term: 熱鍋冷油，放入蒜末與高麗菜快速翻炒
+  inputs: [i_garlic, i_olive_oil, s_cabbage]
+  outputs: [s_cabbage_aromatic]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 香味散出、邊緣微微金黃，沒有焦黑, method: 目測}
+  - {observe: 高麗菜, target: 葉片轉為翠綠、體積略縮，菜梗仍挺得住, method: 目測}
+  note: 補寫依據：來源只寫快速翻炒，未寫火力與秒數；炒法常識為中大火至大火 60–300 秒，蒜末易焦，取下菜後大火 60–120 秒。
+- id: a3
+  technique: tech/stir_fry
+  term: 淋入開水，翻炒均勻
+  inputs: [s_cabbage_aromatic, i_water]
+  outputs: [s_cabbage_watered]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋底湯汁, target: 湯汁滾起、菜葉均勻沾附，鍋底不積水, method: 目測}
+  note: 補寫依據：來源寫淋入 30cc 開水後翻炒均勻，未寫火力與時間；水量少、靠蒸氣嗆熟，取中大火 30–60 秒。
+- id: a4
+  technique: tech/combine
+  term: 加入海鹽調味，翻炒均勻
+  inputs: [s_cabbage_watered, i_sea_salt]
+  outputs: [s_cabbage_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 15, max_s: 30, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 味道, target: 鹹味均勻、吃得出高麗菜的甜，湯汁不死鹹, method: 試吃}
+  note: 補寫依據：來源只寫加入海鹽調味，未寫火力與時間；鹽下鍋拌勻即離火，取中火 15–30 秒。
+- id: a5
+  technique: tech/combine
+  term: 拌勻後起鍋盛盤
+  inputs: [s_cabbage_seasoned]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    duration: {min_s: 15, max_s: 30, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜梗, target: 呈半透明、夾起來仍挺立，盤底不積一灘湯水, method: 目測}
+  note: 補寫依據：來源寫香噴噴脆口的高麗菜即可完成，未寫盛盤時間；離火後 15–30 秒內盛盤，避免餘溫續軟。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，十分鐘內吃完, method: null, evidence: null, note: 補寫依據：快炒蔬菜放久會出水轉軟，蒜香也會散去，宜趁熱食用。}
+  sensory_target: {color: 葉片翠綠、菜梗微透, taste: 蒜香明顯、鹹味清爽回甘, texture: 菜梗脆口、葉片軟中帶脆}
+notes: {total_min: '7', time_basis: 補寫依據：備料洗切 2–3 分鐘，爆香快炒、淋水、調味到盛盤約 4 分鐘，合計約 7 分鐘，20 分鐘內可完成，屬平日可做。}

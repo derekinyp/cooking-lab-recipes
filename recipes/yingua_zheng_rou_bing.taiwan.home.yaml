@@ -1,0 +1,130 @@
+schema_version: '1.0'
+recipe:
+  id: yingua_zheng_rou_bing.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yingua_zheng_rou_bing
+  name:
+    zh_hant: 蔭瓜蒸肉餅
+    zh_hans: 荫瓜蒸肉饼
+    en: "Steamed Pork Patty with Pickled Melon, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 蔭瓜切碎拌進瘦肉泥，用電鍋蒸成軟嫩帶汁的肉餅，鹹香甘甜，配白飯最對味。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的電鍋蒸菜，調味以蔭瓜與米酒為主，做法簡省、配白飯食用。, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 蔭瓜與豬肉同蒸是台灣家常菜的做法，鹹香下飯。, claim: primary, evidence: S1}
+  servings: {value: 1, status: inferred, note: 補寫依據：瘦肉 80 公克加蔭瓜 20 公克，主料共 100 公克，以肉類主菜每人 100–120 公克生重估算，約 1 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣 蔭瓜蒸肉餅食譜
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23911039"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；材料份量與作法以此頁為準。
+  - id: S2
+    title: Cookpad 台灣 蔭瓜蒸肉餅食譜（絞肉比例參考）
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/7665972"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；參考絞肉肥瘦比例與蒸製流程，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_lean
+  label: 豬瘦肉
+  role: 主料
+  qty: {value: 80, unit: g, raw_text: 豬瘦肉塊....80g, evidence: S1, status: sourced}
+- id: i_pickled_melon
+  concept: ing/pickled_melon
+  label: 蔭瓜
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 蔭瓜....20g, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 澱粉....1小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: tsp, raw_text: 水....1小匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 5, unit: ml, raw_text: 酒....5cc, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 胡椒粉....1/4小匙, evidence: S1, status: sourced}
+states:
+- {id: s_pork_cubes, label: 豬瘦肉塊, role: intermediate}
+- {id: s_pickled_cubes, label: 蔭瓜小塊, role: intermediate}
+- {id: s_pork_paste, label: 瘦肉泥, role: intermediate}
+- {id: s_patty, label: 生肉餅, role: intermediate}
+- {id: s_steamed, label: 蒸熟肉餅, role: intermediate}
+- {id: s_final, label: 蔭瓜蒸肉餅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬瘦肉切小塊
+  inputs: [i_pork]
+  outputs: [s_pork_cubes]
+  tool: tool/knife
+  completion:
+  - {observe: 瘦肉, target: 切成大小相近的小塊, method: 目測}
+- id: a2
+  technique: tech/cut
+  term: 蔭瓜切小塊
+  inputs: [i_pickled_melon]
+  outputs: [s_pickled_cubes]
+  tool: tool/knife
+  completion:
+  - {observe: 蔭瓜, target: 切成與肉塊相近的小塊, method: 目測}
+- id: a3
+  technique: tech/mince
+  term: 瘦肉剁成細泥，拌入太白粉、水、米酒與胡椒粉
+  inputs: [s_pork_cubes, i_starch, i_water, i_wine, i_pepper]
+  outputs: [s_pork_paste]
+  tool: tool/knife
+  completion:
+  - {observe: 肉泥, target: 細緻無顆粒，看不見瘦肉塊, method: 目測}
+  note: 補寫依據：來源以調理機打成細膩狀，家中無調理機，改用刀剁成細泥，口感相近。
+- id: a4
+  technique: tech/combine
+  term: 拌入蔭瓜，鋪進碗裡抹平
+  inputs: [s_pork_paste, s_pickled_cubes]
+  outputs: [s_patty]
+  tool: tool/bowl
+  completion:
+  - {observe: 生肉餅, target: 表面抹平、厚度一致, method: 目測}
+- id: a5
+  technique: tech/steam
+  term: 電鍋外鍋加水，蒸到熟透
+  inputs: [s_patty]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餅, target: 中心熟透、筷子能戳穿、湯汁清澈, method: 筷子戳}
+  note: 補寫依據：來源以壓力鍋加壓隔水蒸 5 分鐘；家中改用電鍋，外鍋加半杯水，約 8–10 分鐘，肉餅薄，開關跳起後以筷子戳中心確認熟透。
+- id: a6
+  technique: tech/plate
+  term: 倒扣到盤上
+  inputs: [s_steamed]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 肉餅, target: 完整倒扣、形狀不塌, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：蒸製菜品放涼後香氣與口感變差，建議現蒸現吃。}
+  sensory_target: {color: 淡褐帶蔭瓜色, taste: 鹹香甘甜, texture: 軟嫩帶汁}
+notes: {total_min: '19', time_basis: 補寫依據：切肉與切蔭瓜約 3 分鐘、剁拌約 4 分鐘、拌鋪約 2 分鐘、蒸 8–10 分鐘、倒扣約 1 分鐘，合計約 19 分鐘，平日可做。}
