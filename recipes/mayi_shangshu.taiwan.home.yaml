@@ -1,0 +1,116 @@
+schema_version: '1.0'
+recipe:
+  id: mayi_shangshu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mayi_shangshu
+  name:
+    zh_hant: 螞蟻上樹
+    zh_hans: 蚂蚁上树
+    en: "Ants Climbing a Tree, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 冬粉吸飽甜麵醬與醬油調成的鹹甜醬汁，絞肉細碎附在粉條上，是配白飯的家常菜。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 甜麵醬、醬油、砂糖的調味組合為台灣家庭常見做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以冬粉與絞肉煮成一鍋、份量與用料為台灣家庭規模, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：冬粉 2 塊配 1 盒絞肉，約為 2 人份的一餐。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈螞蟻上樹〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25241628"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料與作法完整，份量與步驟全依此頁。
+  - id: S2
+    title: Cookpad 台灣〈螞蟻上樹〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25209892"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源：麻辣版本、調味較重，僅供比對，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_noodles
+  concept: ing/glass_noodles
+  label: 冬粉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 冬粉 2塊, evidence: S1, status: sourced}
+- id: i_minced_pork
+  concept: ing/pork_minced
+  label: 絞肉
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 絞肉 1盒, evidence: S1, status: sourced}
+- id: i_sweet_bean_sauce
+  concept: ing/sweet_bean_paste
+  label: 甜麵醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 甜麵醬 1大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油 1匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖 1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_noodles, label: 泡軟的冬粉, role: intermediate}
+- {id: s_meat, label: 炒熟的絞肉, role: intermediate}
+- {id: s_sauced_meat, label: 拌好調味料的絞肉, role: intermediate}
+- {id: s_final, label: 螞蟻上樹, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 冬粉泡水軟化
+  inputs: [i_noodles]
+  outputs: [s_noodles]
+  tool: tool/bowl
+  completion:
+  - {observe: 冬粉, target: 按下去沒有硬芯、摸起來柔軟, method: 手感}
+  note: 補寫依據：來源只寫「先泡水軟化」未寫時間，依一般家庭做法以冷水泡 10 分鐘至無硬芯。
+- id: a2
+  technique: tech/stir_fry
+  term: 炒絞肉至熟
+  inputs: [i_minced_pork]
+  outputs: [s_meat]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 絞肉, target: 炒散、顏色變白且沒有粉紅色, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，炒絞肉以中大火炒 3 分鐘至肉色變白；絞肉中心需達 71°C 才全熟。
+- id: a3
+  technique: tech/stir_fry
+  term: 下調味料拌炒
+  inputs: [s_meat, i_sweet_bean_sauce, i_soy_sauce, i_sugar]
+  outputs: [s_sauced_meat]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 醬料, target: 甜麵醬與醬油拌勻、香氣出來且醬色均勻附在絞肉上, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，調味料下鍋後以中大火拌炒 1 分鐘。
+- id: a4
+  technique: tech/braise_red
+  term: 加水悶煮至湯汁收乾
+  inputs: [s_sauced_meat, s_noodles]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 360, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 收乾到冬粉吸飽醬汁、鍋底只剩少許油亮醬汁, method: 目測}
+  - {observe: 冬粉, target: 呈均勻醬褐色、夾起不易斷, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，以中火加蓋悶 6 分鐘；來源作法寫「加水到可以沒過冬粉」，水加到淹過冬粉即可，材料表未列水分故不另列材料。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌、起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：冬粉吸汁後放久會結塊，建議趁熱上桌並在 10 分鐘內食用。}
+  sensory_target: {color: 醬色油亮均勻, taste: 鹹香帶甜麵醬的豆香, texture: 冬粉彈牙不軟爛、絞肉細碎附著}
+notes: {total_min: '20', time_basis: 補寫依據：泡冬粉 10 分鐘＋炒絞肉 3 分鐘＋拌炒 1 分鐘＋悶煮 6 分鐘，共 20 分鐘，平日可做。}
