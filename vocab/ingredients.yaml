@@ -600,3 +600,9 @@ concepts:
   - {id: ing/breadcrumbs, zh: 細麵包粉, note: "維也納炸小牛排 2026-12-02"}
   - {id: ing/beef_blood, zh: 牛血, note: "新化三合湯 2026-12-02"}
   - {id: ing/litsea_pepper_oil, zh: 山胡椒油, note: "新化三合湯 2026-12-02"}
+  - {id: ing/roast_duck, zh: 烤鴨, note: "八寶冬瓜盅 2026-12-02"}
+  - {id: ing/small_shrimp, zh: 小蝦, note: "八寶冬瓜盅 2026-12-02"}
+  - {id: ing/night_fragrant_flower, zh: 夜香花, note: "八寶冬瓜盅 2026-12-02"}
+  - {id: ing/crab_stick, zh: 蟹味棒, alt: [蟹肉棒, 仿蟹肉], note: "八寶冬瓜盅 2026-12-04"}
+  - {id: ing/mutton, zh: 帶皮羊腿肉, note: "蘇州藏書羊肉湯鍋 2026-12-02"}
+  - {id: ing/mutton_bone, zh: 羊骨, note: "蘇州藏書羊肉湯鍋 2026-12-02"}

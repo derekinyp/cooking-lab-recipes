@@ -1,0 +1,263 @@
+schema_version: '1.0'
+recipe:
+  id: ba_bao_dong_gua_zhong.hongkong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_bao_dong_gua_zhong
+  name: {zh_hant: 八寶冬瓜盅, zh_hans: 八宝冬瓜盅, en: Eight Treasures Winter Melon Soup}
+  variant: 家常版
+  summary: 迷你冬瓜挖空當湯盅，八樣鮮料連高湯隔水加熱到瓜肉軟透，湯清鮮甜，盅壁用筷子一戳就穿。
+  cuisine:
+  - {id: cuisine/yue, basis: 八寶冬瓜盅是粵菜宴席湯品，冬瓜盅本身既是器皿也是食材, claim: primary, evidence: S1}
+  - {id: region/hongkong, basis: 主來源為香港家常示範，材料組合與工序沿用港式做法, claim: primary, evidence: S1}
+  servings: {value: 6, status: sourced, note: 來源標示 6 人份；迷你冬瓜盅的湯量另足供每人再添一碗}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: The Hong Kong Cookery〈Eight Treasures Winter Melon Soup 八寶冬瓜盅〉
+    url: "https://www.thehongkongcookery.com/2024/07/eight-treasures-winter-melon-soup.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、步驟順序與時間皆取自本頁，以 3 顆迷你冬瓜、6 人份計
+  - id: S2
+    title: 希望之聲粵語台〈梁廚美食：迷你冬瓜盅〉
+    url: "https://sohcradio.com/11283.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同樣以深鍋隔水方式加熱迷你冬瓜盅，與本食譜的收尾方式一致；份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_melon
+  concept: ing/winter_melon
+  label: 迷你冬瓜
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 3 mini winter melons or one large winter melon, evidence: S1, status: sourced}
+- id: i_melon_flesh
+  concept: ing/winter_melon
+  label: 冬瓜肉（切丁）
+  role: 主料
+  qty:
+    value: 3
+    unit: cup
+    raw_text: "3 cups winter melon 冬瓜, cubed"
+    evidence: S1
+    status: sourced
+- id: i_pork
+  concept: ing/pork
+  label: 瘦豬肉
+  role: 主料
+  qty:
+    value: 150
+    unit: g
+    raw_text: "5 oz lean pork, 150g"
+    evidence: S1
+    status: sourced
+- id: i_duck
+  concept: ing/roast_duck
+  label: 燒鴨
+  role: 主料
+  qty:
+    value: 0.75
+    unit: cup
+    raw_text: "3/4 cup Cantonese roasted duck 燒鴨, cubed"
+    evidence: S1
+    status: sourced
+- id: i_mushroom
+  concept: ing/dried_shiitake
+  label: 乾冬菇
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 4 dried Chinese mushrooms 冬菇, evidence: S1, status: sourced}
+- id: i_scallop
+  concept: ing/dried_scallop
+  label: 乾干貝
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 2-3 dried scallops 幹貝, evidence: S1, status: sourced, note: 來源寫 2–3 粒，未給單一數字，取 2 粒}
+- id: i_ham
+  concept: ing/ham
+  label: 金華火腿
+  role: 輔料
+  qty:
+    value: 0.125
+    unit: cup
+    raw_text: "1/8 cup Jinhua Ham 金華火腿, cubed"
+    evidence: S1
+    status: sourced
+- id: i_lotus
+  concept: ing/lotus_seed
+  label: 乾白蓮子
+  role: 輔料
+  qty: {value: 1, unit: cup, raw_text: 1 cup dried lotus seeds 白蓮子幹, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/small_shrimp
+  label: 小蝦
+  role: 輔料
+  qty: {value: 10, unit: piece, raw_text: 10 small shrimps, evidence: S1, status: sourced}
+- id: i_crab
+  concept: ing/crab_stick
+  label: 蟹味棒或蟹肉
+  role: 輔料
+  qty:
+    value: 0.25
+    unit: cup
+    raw_text: "1/4 cup fake crab meat or real crab meat, shredded"
+    evidence: S1
+    status: sourced
+    note: 來源寫可用蟹味棒或真蟹肉，兩者擇一
+- id: i_flower
+  concept: ing/night_fragrant_flower
+  label: 夜香花
+  role: 輔料
+  qty: {value: 0.25, unit: cup, raw_text: 1/4 cup night fragrant flowers 夜香花, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: 2 cups chicken stock, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 6, unit: cup, raw_text: 6 cups water, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: salt to taste, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，未給數字，按這鍋湯量以 1 小匙起算，起鍋前試味道增減}
+states:
+- {id: s_mushroom, label: 泡軟冬菇絲, role: intermediate}
+- {id: s_scallop, label: 手撕干貝絲, role: intermediate}
+- {id: s_tureen, label: 冬瓜盅空殼, role: intermediate}
+- {id: s_pork, label: 汆燙豬肉丁, role: intermediate}
+- {id: s_duck, label: 燒鴨肉丁, role: intermediate}
+- {id: s_ham, label: 火腿丁, role: intermediate}
+- {id: s_seafood, label: 蝦與蟹肉, role: intermediate}
+- {id: s_soup, label: 八寶湯底, role: intermediate}
+- {id: s_flower, label: 夜香花, role: intermediate}
+- {id: s_final, label: 八寶冬瓜盅, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 冬菇用熱水泡軟，剪掉菇柄再切細絲
+  inputs: [i_mushroom]
+  outputs: [s_mushroom]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: Soak the mushrooms in hot water for an hour or until soft., is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 冬菇, target: 捏起來柔軟、傘褶完全展開, method: 手指輕捏}
+  note: 補寫依據：來源寫浸泡 1 小時或至軟，泡菇水留著備用；此步不開火，故未給火力
+- id: a2
+  technique: tech/combine
+  term: 干貝泡軟後用手撕成絲
+  inputs: [i_scallop]
+  outputs: [s_scallop]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: Soak the scallops in water for an hour or until soft enough to shred., is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 干貝, target: 用手一撥就能撕成絲、中心沒有硬塊, method: 手指撥開}
+  note: 補寫依據：來源寫泡 1 小時或至可撕成絲，泡貝水留著備用；此步不開火
+- id: a3
+  technique: tech/cut
+  term: 切開冬瓜頂部、修出鋸齒盅口，挖空成冬瓜盅
+  inputs: [i_melon]
+  outputs: [s_tureen]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 冬瓜盅, target: 盅口平整、盅壁留半吋厚，底部留約一吋的肉, method: 目測}
+  - {observe: 挖出的瓜肉, target: 切成一口大小的丁, method: 目測}
+  note: 補寫依據：來源只寫切頂、鋸齒修邊與挖空，未給時間，按一般家庭刀工約需 5–10 分鐘；迷你冬瓜盅壁留半吋、底部留一吋
+- id: a4
+  technique: tech/blanch
+  term: 整塊豬肉下滾水汆燙，放涼後切丁
+  inputs: [i_pork]
+  outputs: [s_pork]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: When water is boiling add in the whole piece of pork., evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: Once the water is reboiled cook for 3 mins, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬肉表面, target: 整塊轉白、沒有血水滲出, method: 目測}
+  - {observe: 放涼後的豬肉, target: 切得成整齊的小丁、中心不再滲血色汁液, method: 刀切後目測}
+  note: 補寫依據：來源寫水滾後下整塊肉、再滾煮 3 分鐘撈起，未寫火力，汆燙以大火計；豬肉不沖洗，瀝乾下鍋，放涼再切丁
+- id: a5
+  technique: tech/cut
+  term: 燒鴨去骨，鴨肉切小丁
+  inputs: [i_duck]
+  outputs: [s_duck]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鴨肉, target: 骨頭挑乾淨、切成小丁, method: 目測}
+  note: 補寫依據：來源只寫去骨切丁，未給時間，按現成燒鴨去骨約 2–4 分鐘
+- id: a6
+  technique: tech/cut
+  term: 金華火腿切小丁
+  inputs: [i_ham]
+  outputs: [s_ham]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 火腿, target: 切成與豬肉丁相近的小丁, method: 目測}
+  note: 補寫依據：來源只寫切丁，未給時間，按火腿切片再切丁約 1–3 分鐘
+- id: a7
+  technique: tech/cut
+  term: 蝦退冰去殼去腸泥，蟹肉剝成絲
+  inputs: [i_shrimp, i_crab]
+  outputs: [s_seafood]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蝦, target: 殼與腸泥清乾淨、蝦身完整, method: 目測}
+  - {observe: 蟹肉, target: 剝成絲、沒有碎殼, method: 手指撥開}
+  note: 補寫依據：來源寫冷凍蝦與蟹味棒退冰、鮮蝦去殼去腸泥，未給時間，按退冰與處理約 2–5 分鐘
+- id: a8
+  technique: tech/combine
+  term: 高湯與水煮滾，下八樣配料與冬瓜肉，轉小火加蓋煮成湯底
+  inputs: [i_stock, i_water, s_mushroom, s_scallop, s_pork, s_duck, s_ham, i_lotus, s_seafood, i_melon_flesh, i_salt]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: When the soup reboils turn the heat down to a simmer and cook for 30 mins covered, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: cook for 30 mins covered, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蓮子, target: 手指一捏就散、中間沒有硬芯, method: 手指捏}
+  - {observe: 冬瓜肉, target: 邊角轉透明、還留一點形狀, method: 目測}
+  - {observe: 湯, target: 湯色清亮、有火腿與干貝的鮮味且鹹淡剛好, method: 試喝}
+  note: 補寫依據：來源寫湯滾後轉小火加蓋煮 30 分鐘、最後加鹽調味；蓮子不泡水，直接下滾湯才不會變硬，湯滾前先備妥
+- id: a9
+  technique: tech/cut
+  term: 夜香花摘花去梗
+  inputs: [i_flower]
+  outputs: [s_flower]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 夜香花, target: 花朵完整、花梗全部摘除, method: 目測}
+  note: 補寫依據：來源只寫摘花去梗，未給時間，按揀花約 1–2 分鐘
+- id: a10
+  technique: tech/combine
+  term: 湯舀進冬瓜盅，隔水加熱到盅壁軟透，撒夜香花上桌
+  inputs: [s_tureen, s_soup, s_flower]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: Steam for 5 mins or until the walls are soft., evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: Steam for 5 mins or until the walls are soft., is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 盅壁, target: 筷子從盅口戳得進去、感覺整片軟透, method: 筷子戳}
+  - {observe: 湯面, target: 冒煙滾燙、夜香花散出清香, method: 目測與聞香}
+  note: 補寫依據：家中沒有蒸籠，把冬瓜盅連小碗放進湯鍋，鍋裡加水約一吋半、蓋上鍋蓋隔水加熱，時間照來源 5 分鐘；另一份食譜（S2）同樣以深鍋隔水加熱冬瓜盅，可佐證此法；完成以筷子能否戳穿盅壁判斷
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還冒煙時上桌、放涼前吃完, method: null, evidence: null, note: 補寫依據：冬瓜盅離火後湯溫掉得快，瓜肉泡久會散開，因此趁熱上桌並盡快食用}
+  sensory_target: {color: 湯色清亮帶淡金，冬瓜盅外皮翠綠、盅口露白, taste: 鮮甜回甘，尾韻有金華火腿與干貝的鹹香, texture: 瓜肉軟透入口即化，蓮子鬆綿，蝦身彈牙}
+notes: {total_min: '115', time_basis: 週末菜；補寫依據：來源標示浸泡 60 分鐘、備料 20 分鐘、迷你冬瓜盅烹煮 35 分鐘，合計 115 分鐘}

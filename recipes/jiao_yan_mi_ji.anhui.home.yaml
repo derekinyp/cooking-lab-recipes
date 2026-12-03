@@ -1,0 +1,281 @@
+schema_version: '1.0'
+recipe:
+  id: jiao_yan_mi_ji.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiao_yan_mi_ji
+  name: {zh_hant: 椒鹽米雞, zh_hans: 椒盐米鸡, en: Salt-and-Pepper Glutinous Rice Stuffed Chicken}
+  variant: 家常版
+  summary: 全雞去骨後灌入糯米餡，蒸透壓實再裹粉油炸，外酥內糯的台灣家常宴客菜。
+  cuisine:
+  - {id: cuisine/hui, basis: 主清單把椒鹽米雞列為徽菜（安徽）的傳統菜；主來源只提供做法。, claim: primary, evidence: null}
+  - {id: region/anhui, basis: 徽菜出自安徽。, claim: primary, evidence: null}
+  servings: {value: 4, status: inferred, note: 補寫依據：來源未寫份量；一隻約 1 公斤的去骨鑲糯米雞切塊上桌，約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 百科知識中文網〈椒鹽米雞〉
+    url: "https://www.jendow.com.tw/wiki/%E6%A4%92%E9%B9%BD%E7%B1%B3%E9%9B%9E"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量與步驟採用本頁，頁面可直接以一般 HTTP 讀取。
+  extracted_by: [doubao]
+ingredients:
+- id: i_whole_chicken
+  concept: ing/whole_chicken
+  label: 全雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 淨嫩母雞1隻（約重1000克）, evidence: S1, status: sourced}
+- id: i_glutinous_rice
+  concept: ing/glutinous_rice
+  label: 糯米
+  role: 主料
+  qty: {value: 75, unit: g, raw_text: 淨糯米75克, evidence: S1, status: sourced}
+- id: i_bamboo_shoot
+  concept: ing/bamboo_shoot
+  label: 熟竹筍
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 熟筍30克, evidence: S1, status: sourced}
+- id: i_dried_scallop
+  concept: ing/dried_scallop
+  label: 熟干貝
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 熟干貝15克, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 泡發香菇
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 水發香菇20克, evidence: S1, status: sourced}
+- id: i_ham
+  concept: ing/ham
+  label: 熟火腿
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 熟火腿20克, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋1隻, evidence: S1, status: sourced}
+- id: i_egg_yolk_cake
+  concept: ing/egg_yolk_cake
+  label: 蛋黃糕
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 蛋黃糕20克, evidence: S1, status: sourced}
+- id: i_scallion_knot
+  concept: ing/scallion
+  label: 蔥結
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 蔥結5克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 姜10克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 7.5, unit: g, raw_text: 精鹽7.5克, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 味素1克, evidence: S1, status: sourced}
+- id: i_scallion_ginger_juice
+  concept: ing/ginger_juice
+  label: 蔥薑汁
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 蔥薑汁10克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 紹酒5克, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: g, raw_text: 白鬍椒粉0.5克, evidence: S1, status: sourced}
+- id: i_pepper_salt
+  concept: ing/sichuan_pepper
+  label: 花椒鹽
+  role: 調料
+  qty: {value: 2.5, unit: g, raw_text: 花椒鹽2.5克, evidence: S1, status: sourced}
+  optional: true
+- id: i_chili_soy
+  concept: ing/worcestershire_sauce
+  label: 辣醬油
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 辣醬油15克, evidence: S1, status: sourced}
+  optional: true
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 麵粉15克, evidence: S1, status: sourced}
+- id: i_breadcrumbs
+  concept: ing/breadcrumbs
+  label: 麵包粉
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: 麵包屑60克, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 750, unit: g, raw_text: 熟豬油750克（約耗65克）, evidence: S1, status: sourced}
+states:
+- {id: s_chicken_cleaned, label: 去骨全雞, role: intermediate}
+- {id: s_giblet, label: 雞胗, role: intermediate}
+- {id: s_chicken_marinated, label: 醃好的全雞, role: intermediate}
+- {id: s_rice_cooked, label: 蒸熟糯米, role: intermediate}
+- {id: s_giblet_cooked, label: 熟雞胗, role: intermediate}
+- {id: s_stuffing, label: 糯米餡, role: intermediate}
+- {id: s_chicken_stuffed, label: 灌餡全雞, role: intermediate}
+- {id: s_chicken_scalded, label: 燙皮全雞, role: intermediate}
+- {id: s_chicken_steamed, label: 蒸熟全雞, role: intermediate}
+- {id: s_chicken_pressed, label: 壓實全雞, role: intermediate}
+- {id: s_chicken_breaded, label: 裹粉全雞, role: intermediate}
+- {id: s_chicken_fried, label: 炸好全雞, role: intermediate}
+- {id: s_final, label: 椒鹽米雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 請雞販代為去骨並取出內臟，雞胗留下；全雞內外用廚房紙巾擦乾，再以滾水淋燙外皮後擦乾，恢復全雞外形。
+  inputs: [i_whole_chicken]
+  outputs: [s_chicken_cleaned, s_giblet]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 全雞, target: 外形完整、內外乾爽, method: 目測}
+  note: 補寫依據：去骨與擦乾約 10 分鐘。
+- id: a2
+  technique: tech/marinate
+  term: 先備蔥薑汁：把蔥與薑拍碎後壓出汁，或用現成蔥薑汁。將蔥薑汁、5 克鹽、0.5 克味精與 0.2 克白胡椒粉拌勻，抹遍雞身內外，醃 10 分鐘，再把雞翻回原形。
+  inputs: [s_chicken_cleaned, i_scallion_ginger_juice, i_salt, i_msg, i_white_pepper]
+  outputs: [s_chicken_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃漬10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞身, target: 均勻沾附醃料, method: 目測}
+- id: a3
+  technique: tech/combine
+  term: 糯米洗淨，加水略淹過米面，放入電鍋內鍋，外鍋加 1 杯水，蒸 20 至 25 分鐘至米粒熟透。
+  inputs: [i_glutinous_rice]
+  outputs: [s_rice_cooked]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 糯米, target: 米粒熟透、沒有硬芯, method: 試吃}
+  note: 補寫依據：糯米洗淨後加水略淹過米面，外鍋 1 杯水蒸 20 至 25 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 雞胗放入湯鍋，加水淹過，煮滾後轉中小火煮 10 分鐘，撈出切丁。
+  inputs: [s_giblet]
+  outputs: [s_giblet_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞胗, target: 筷子能戳穿, method: 筷子戳}
+  note: 補寫依據：雞胗加水煮滾後轉中小火煮 10 分鐘，至筷子能戳穿。
+- id: a5
+  technique: tech/cut
+  term: 筍、蛋黃糕、干貝、火腿、香菇與雞胗都切成綠豆大小的丁；蒸熟的糯米加 0.3 克白胡椒粉、1 大匙豬油與所有配料，再加 2.5 克鹽、0.5 克味精拌勻。
+  inputs: [s_rice_cooked, s_giblet_cooked, i_bamboo_shoot, i_dried_scallop, i_shiitake, i_ham, i_egg_yolk_cake, i_lard, i_salt, i_msg, i_white_pepper]
+  outputs: [s_stuffing]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 餡料, target: 拌勻、糯米鬆散不結塊, method: 目測}
+  note: 補寫依據：切丁與拌餡約 10 分鐘；拌餡取 1 大匙豬油，其餘留作炸油。
+- id: a6
+  technique: tech/combine
+  term: 從雞頸刀口把餡料灌進雞肚，輕壓讓餡分布均勻，刀口用竹籤別住封好。
+  inputs: [s_chicken_marinated, s_stuffing]
+  outputs: [s_chicken_stuffed]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞肚, target: 餡料填實、刀口封住不漏, method: 目測}
+  note: 補寫依據：灌餡與封口約 10 分鐘。
+- id: a7
+  technique: tech/blanch
+  term: 煮一鍋滾水，把灌好餡的雞放入滾水中快速燙 1 至 2 分鐘，讓雞皮收緊，取出擦乾。
+  inputs: [s_chicken_stuffed]
+  outputs: [s_chicken_scalded]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞皮, target: 收緊、表面微亮, method: 目測}
+  note: 補寫依據：整雞入滾水汆燙 1 至 2 分鐘，雞皮收緊即可。
+- id: a8
+  technique: tech/combine
+  term: 雞放入電鍋內鍋，淋上紹興酒，放上蔥結與薑片，外鍋加 2 杯水，蒸 40 分鐘至筷子能戳穿雞腿最厚處。
+  inputs: [s_chicken_scalded, i_shaoxing_wine, i_scallion_knot, i_ginger]
+  outputs: [s_chicken_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 2400, max_s: 2400, raw: 蒸40分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子能穿透、關節汁液清澈, method: 筷子戳}
+  note: 補寫依據：以電鍋外鍋 2 杯水換算，蒸 40 分鐘；熟度以筷子戳雞腿最厚處能穿透、關節汁液清澈判斷。
+- id: a9
+  technique: tech/combine
+  term: 趁熱在雞身上蓋一塊乾淨的布，放上小砧板壓 20 分鐘，讓雞肉與餡料貼合扎實。
+  inputs: [s_chicken_steamed]
+  outputs: [s_chicken_pressed]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 加壓約20分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞身, target: 壓實、形狀扁平, method: 目測}
+- id: a10
+  technique: tech/combine
+  term: 雞身先撒上乾麵粉抹勻，雞蛋打散後塗一層蛋液，再均勻沾上麵包粉。
+  inputs: [s_chicken_pressed, i_flour, i_egg, i_breadcrumbs]
+  outputs: [s_chicken_breaded]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞身表面, target: 均勻沾滿麵包粉, method: 目測}
+  note: 補寫依據：裹粉約 10 分鐘。
+- id: a11
+  technique: tech/pan_fry
+  term: 炒鍋放入豬油燒熱，油面出現細紋、筷子插入邊緣冒小泡時，把雞放入炸 10 分鐘，期間翻面，炸到外層金黃酥脆，撈出瀝油。
+  inputs: [s_chicken_breaded, i_lard]
+  outputs: [s_chicken_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 540, max_s: 660, raw: 炸10分鐘左右, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 外皮, target: 金黃、敲起來酥脆, method: 目測}
+  note: 補寫依據：以油面細紋與筷子邊緣小泡判斷油溫，炸 10 分鐘期間翻面。
+- id: a12
+  technique: tech/cut
+  term: 雞肚朝上，從中間剖成兩半，再切成 2 公分寬的長條塊，按原雞形擺盤；花椒鹽與辣醬油另外附上，要吃辣的人自己沾。
+  inputs: [s_chicken_fried]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 切口, target: 餡料扎實、排回雞形, method: 目測}
+  note: 補寫依據：切塊與擺盤約 8 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，炸好後 10 分鐘內食用, method: null, evidence: null, note: 補寫依據：放久外皮會回軟，建議 10 分鐘內吃完。}
+  sensory_target: {color: 金黃, taste: 鹹香鮮美，糯米吸滿雞汁, texture: 外皮酥脆、內餡軟糯}
+notes: {total_min: '160', time_basis: 補寫依據：清潔 10 分鐘、醃 10 分鐘、蒸糯米 20 分鐘、煮雞胗 10 分鐘、拌餡 10 分鐘、灌餡 10 分鐘、燙皮 2 分鐘、蒸雞 40 分鐘、加壓 20 分鐘、裹粉 10 分鐘、油炸 10 分鐘、切擺 8 分鐘，合計約 160 分鐘，超過 20 分鐘，列為週末菜。}

@@ -1,0 +1,290 @@
+schema_version: '1.0'
+recipe:
+  id: xin_hua_san_he_tang.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xin_hua_san_he_tang
+  name: {zh_hant: 新化三合湯, zh_hans: 新化三合汤, en: Xinhua Three-in-One Beef Soup}
+  variant: 家常版
+  summary: 牛肉、牛百葉與牛血同鍋煮成的湘味湯菜，酸香帶辣，起鍋前嗆入山胡椒油。
+  cuisine:
+  - {id: cuisine/xiang, basis: 新化三合湯是湖南婁底新化的牛肉、牛肚、牛血湯，屬湘菜。, claim: primary, evidence: S2}
+  - {id: region/hunan, basis: 佐證來源寫明是婁底三合湯，婁底在湖南。, claim: primary, evidence: S2}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料合計約 700 公克，以每人約 175 公克計，取 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈三合湯〉
+    url: "https://www.dachu.co/recipe/370880"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與十二道工序依此頁原文，份量只取此頁數字。
+  - id: S2
+    title: 悅食〈婁底三合湯的做法〉
+    url: "https://www.noworr.com/recipe/1807/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同類湯菜，確認牛肉、牛肚、牛血同鍋依序下鍋的做法；份量與時間不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛肉
+  role: 主料
+  qty:
+    value: 50
+    unit: g
+    raw_text: "牛肉: 一兩"
+    evidence: S1
+    status: sourced
+    note: 換算：一兩以 50 公克計。
+- id: i_tripe
+  concept: ing/beef_tripe
+  label: 牛百葉
+  role: 主料
+  qty:
+    value: 150
+    unit: g
+    raw_text: "牛百葉: 三兩"
+    evidence: S1
+    status: sourced
+    note: 換算：三兩以 150 公克計。
+- id: i_blood
+  concept: ing/beef_blood
+  label: 牛血
+  role: 主料
+  qty:
+    value: 500
+    unit: g
+    raw_text: "牛血: 一斤到兩斤"
+    evidence: S1
+    status: sourced
+    note: 換算：一斤以 500 公克計，取一斤。
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "姜: 一塊"
+    evidence: S1
+    status: sourced
+- id: i_garlic_leaves
+  concept: ing/garlic_sprout
+  label: 蒜苗
+  role: 輔料
+  qty:
+    value: 3
+    unit: stalk
+    raw_text: "蒜葉: 三根"
+    evidence: S1
+    status: sourced
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    qualitative: 適量
+    raw_text: "味極鮮: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，取 1 大匙；味極鮮為醬油的一種，對外寫醬油。
+- id: i_chili
+  concept: ing/chili_powder
+  label: 辣椒粉
+  role: 調料
+  optional: true
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "辣椒粉: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，取 1 小匙。
+- id: i_pepper_oil
+  concept: ing/litsea_pepper_oil
+  label: 山胡椒油
+  role: 調料
+  optional: true
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "山胡椒油: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，取 1 小匙。
+- id: i_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    qualitative: 適量
+    raw_text: "白醋: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫適量，取 1 大匙。
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 放兩勺鹽，如果不夠可以後續再加, evidence: S1, status: sourced, note: 換算：勺以一般家用小匙計，兩勺為 2 小匙。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 加水, evidence: S1, status: inferred, note: 補寫依據：來源只寫加水，依主料與湯量取 1000 毫升。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 姜放入熱油爆香, evidence: S1, status: inferred, note: 補寫依據：來源只寫熱油，取 2 大匙。}
+states:
+- {id: s_ginger_oil, label: 薑香熱油, role: intermediate}
+- {id: s_chili_oil, label: 辣椒油底, role: intermediate}
+- {id: s_broth, label: 鹽味湯底, role: intermediate}
+- {id: s_garlic_broth, label: 蒜白湯底, role: intermediate}
+- {id: s_blood, label: 牛血湯, role: intermediate}
+- {id: s_tripe, label: 牛血牛百葉湯, role: intermediate}
+- {id: s_beef, label: 下牛肉的湯, role: intermediate}
+- {id: s_soy, label: 醬油調味湯, role: intermediate}
+- {id: s_vinegar, label: 醋香湯底, role: intermediate}
+- {id: s_pepper, label: 山胡椒湯底, role: intermediate}
+- {id: s_final, label: 新化三合湯, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 薑片下鍋爆香
+  inputs: [i_oil, i_ginger]
+  outputs: [s_ginger_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑片與油, target: 薑片邊緣微捲、香氣出來，油面開始起泡, method: 目測與聞香}
+  note: 補寫依據：來源只寫薑放入熱油爆香，未寫火力與時間，依爆香常識取中小火 60～90 秒。
+- id: a2
+  technique: tech/aromatics
+  term: 倒入辣椒粉爆香
+  inputs: [s_ginger_oil, i_chili]
+  outputs: [s_chili_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 油色與辣椒粉, target: 油色轉紅、辣椒香氣出來，辣椒粉沒有焦黑, method: 目測與聞香}
+  note: 補寫依據：來源未寫火力與時間，辣椒粉易焦，取小火 30～60 秒。
+- id: a3
+  technique: tech/combine
+  term: 加水與鹽煮滾
+  inputs: [s_chili_oil, i_water, i_salt]
+  outputs: [s_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面與鹽, target: 湯面大滾、鹽完全化開, method: 目測與試味}
+  note: 補寫依據：來源只寫加水、放兩勺鹽，未寫火力與時間，依煮湯常識取中大火 3～4 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 蒜苗斜切，蒜白先下鍋入味
+  inputs: [s_broth, i_garlic_leaves]
+  outputs: [s_garlic_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蒜白, target: 蒜白略軟、蒜香融入湯中, method: 目測與聞香}
+  note: 補寫依據：來源寫大蒜斜著切入味，未寫火力與時間，蒜白先下、蒜綠留到最後，取中火 60～90 秒。
+- id: a5
+  technique: tech/combine
+  term: 放入牛血煮透
+  inputs: [s_garlic_broth, i_blood]
+  outputs: [s_blood]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 牛血塊, target: 牛血邊角定型、顏色轉深，切面加熱透, method: 目測}
+  note: 補寫依據：來源只寫放入牛血，未寫火力與時間；牛血為熟血塊，中火 90～120 秒加熱透即可。
+- id: a6
+  technique: tech/combine
+  term: 下牛百葉
+  inputs: [s_blood, i_tripe]
+  outputs: [s_tripe]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 牛百葉, target: 牛百葉受熱捲起、口感爽脆, method: 目測與試吃}
+  note: 補寫依據：來源只寫牛肚子或牛百葉，未寫火力與時間；牛百葉久煮易老，取中火 60～90 秒。
+- id: a7
+  technique: tech/combine
+  term: 加牛肉
+  inputs: [s_tripe, i_beef]
+  outputs: [s_beef]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 牛肉片, target: 牛肉片由紅轉褐、看不到血色, method: 目測}
+  note: 補寫依據：來源只寫加牛肉，未寫火力與時間，取中火 60～90 秒；以肉片完全轉褐、無血色為判斷。
+- id: a8
+  technique: tech/combine
+  term: 加醬油調味
+  inputs: [s_beef, i_soy]
+  outputs: [s_soy]
+  tool: tool/wok
+  completion:
+  - {observe: 湯色與鹹味, target: 湯色轉深、鹹鮮味融入, method: 目測與試味}
+  note: 補寫依據：來源只寫加味極鮮，未寫時間，拌勻約 30～60 秒即為調味完成。
+- id: a9
+  technique: tech/combine
+  term: 加入白醋
+  inputs: [s_soy, i_vinegar]
+  outputs: [s_vinegar]
+  tool: tool/wok
+  completion:
+  - {observe: 湯的氣味, target: 酸香明顯但不刺鼻, method: 聞香與試味}
+  note: 補寫依據：來源只寫加入白醋，未寫時間；醋後下可保留香氣，拌勻約 30～60 秒。
+- id: a10
+  technique: tech/combine
+  term: 加入山胡椒油
+  inputs: [s_vinegar, i_pepper_oil]
+  outputs: [s_pepper]
+  tool: tool/wok
+  completion:
+  - {observe: 香氣, target: 帶柑橘與微麻的香氣浮出, method: 聞香}
+  note: 補寫依據：來源只寫加山胡椒油，未寫時間；起鍋前下最能留住香氣，拌勻約 30～60 秒。
+- id: a11
+  technique: tech/combine
+  term: 加入蒜綠，煮五分鐘起鍋
+  inputs: [s_pepper, i_garlic_leaves]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 煮五分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蒜綠與牛肉, target: 蒜綠轉軟、牛肉熟透，湯汁持續小滾, method: 目測與試吃}
+  note: 補寫依據：來源寫煮五分鐘，未寫火力，取中火；蒜綠最後下，煮至牛肉熟透即起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，十分鐘內吃完, method: null, evidence: null, note: 補寫依據：牛血與牛肉久放會變硬，湯涼後香氣散失。}
+  sensory_target: {color: 湯色紅亮、表面浮一層辣油, taste: 酸香先到、辣與微麻隨後、鹹鮮適中, texture: 牛血滑嫩、牛百葉爽脆、牛肉軟嫩}
+notes: {total_min: '20', time_basis: 補寫依據：備料約 2～3 分鐘，爆香、煮湯與下料約 12 分鐘，最後煮 5 分鐘，合計約 20 分鐘，平日可做。}
