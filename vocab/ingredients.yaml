@@ -425,3 +425,6 @@ concepts:
   - {id: ing/pickled_pobuzi, zh: 樹子, note: "破布子蒸魚 2026-12-02"}
   - {id: ing/baby_oyster_mushroom, zh: 袖珍菇, note: "絲瓜蛤蜊 2026-12-02"}
   - {id: ing/flavor_enhancer, zh: 風味素, note: "絲瓜蛤蜊 2026-12-02"}
+  - {id: ing/quail_egg, zh: 鷓鴣蛋, alt: [鳥蛋], note: "佛跳牆 2026-12-02"}
+  - {id: ing/chestnut, zh: 栗子, note: "佛跳牆 2026-12-02"}
+  - {id: ing/cling_film, zh: 保鮮膜, note: "佛跳牆 2026-12-02"}

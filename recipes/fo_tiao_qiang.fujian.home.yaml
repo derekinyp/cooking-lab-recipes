@@ -1,0 +1,196 @@
+schema_version: '1.0'
+recipe:
+  id: fo_tiao_qiang.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fo_tiao_qiang
+  name:
+    zh_hant: 佛跳牆
+    zh_hans: 佛跳墙
+    en: "Buddha Jumps Over the Wall, Fujian Home Style"
+  variant: 閩式家常版
+  summary: 閩式家常版佛跳牆，炸過的芋頭、排骨與鳥蛋層層鋪進湯鍋，加雞高湯用電鍋燜成一甕，湯濃料軟。
+  cuisine:
+  - {id: cuisine/min, basis: 以炸料鋪甕、高湯燜煮的家常閩菜做法，屬家常菜系。, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 佛跳牆為福建傳統宴席菜，本版採閩式家常的炸料與分層鋪料做法。, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：主料可見重量約 930 公克，另加雞高湯 2500 毫升，依每人湯 250–300 毫升估算約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈佛跳牆〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25361164"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：家常版佛跳牆，材料 13 項、作法 6 步，份量與步驟全部依此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_spare_rib
+  concept: ing/pork_spare_rib
+  label: 排骨酥
+  role: 主料
+  qty: {value: 8, unit: piece, raw_text: 排骨酥 8塊, evidence: S1, status: sourced}
+- id: i_pork_tripe
+  concept: ing/pork_tripe
+  label: 豬肚
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 豬肚 150克, evidence: S1, status: sourced}
+- id: i_sea_cucumber
+  concept: ing/sea_cucumber
+  label: 海參
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 海蔘 1條, evidence: S1, status: sourced}
+- id: i_taro
+  concept: ing/taro
+  label: 芋頭
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 芋頭 300克, evidence: S1, status: sourced}
+- id: i_pork_trotter
+  concept: ing/pork_trotter
+  label: 豬腳
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 豬腳 200克, evidence: S1, status: sourced}
+- id: i_quail_egg
+  concept: ing/quail_egg
+  label: 鷓鴣蛋
+  role: 主料
+  qty: {value: 12, unit: piece, raw_text: 鷓鴣蛋 12顆, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇
+  role: 主料
+  qty: {value: 10, unit: piece, raw_text: 香菇 10朵, evidence: S1, status: sourced}
+- id: i_chestnut
+  concept: ing/chestnut
+  label: 栗子
+  role: 主料
+  qty: {value: 8, unit: piece, raw_text: 栗子 8顆, evidence: S1, status: sourced}
+- id: i_jujube
+  concept: ing/dried_jujube
+  label: 紅棗
+  role: 輔料
+  qty: {value: 12, unit: piece, raw_text: 紅棗 12顆, evidence: S1, status: sourced}
+- id: i_napa_cabbage
+  concept: ing/napa_cabbage
+  label: 大白菜
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 大白菜 200克, evidence: S1, status: sourced}
+- id: i_bamboo_shoot
+  concept: ing/bamboo_shoot
+  label: 筍片
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 筍片 80克, evidence: S1, status: sourced}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 2500, unit: ml, raw_text: 雞高湯 2500CC, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 10, unit: clove, raw_text: 將剝除外膜的蒜頭放入油鍋中炸上色, evidence: S1, status: inferred, note: 補寫依據：來源只寫蒜頭未寫份量，依一般家庭一甕鋪底用量估 10 瓣。}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 醃漬沾好粉的排骨, evidence: S1, status: inferred, note: 補寫依據：來源只寫沾粉未寫粉的種類與份量，依一般家庭炸排骨用太白粉 2 大匙。}
+- id: i_frying_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 將剝除外膜的蒜頭放入油鍋中炸上色, evidence: S1, status: inferred, note: 補寫依據：來源只寫油鍋未寫油量，依炒鍋油炸可淹過食材估 500 毫升。}
+- id: i_cling_film
+  concept: ing/cling_film
+  label: 保鮮膜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 楓康吳羽保鮮膜22cmX20M 1張, evidence: S1, status: sourced}
+states:
+- {id: s_prepped, label: 備好的食材, role: intermediate}
+- {id: s_blanched_veg, label: 汆燙好的白菜與筍片, role: intermediate}
+- {id: s_fried_taro_garlic_egg, label: 炸好的蒜頭、芋頭與鳥蛋, role: intermediate}
+- {id: s_fried_rib, label: 炸好的排骨, role: intermediate}
+- {id: s_assembled, label: 鋪好料的佛跳牆, role: intermediate}
+- {id: s_sealed, label: 封好口的佛跳牆, role: intermediate}
+- {id: s_final, label: 佛跳牆, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 香菇泡發，蒜頭剝去外膜，芋頭切塊，豬腳、豬肚與排骨用紙巾擦乾，不要沖洗。
+  inputs: [i_spare_rib, i_pork_tripe, i_sea_cucumber, i_taro, i_pork_trotter, i_quail_egg, i_shiitake, i_chestnut, i_jujube, i_napa_cabbage, i_bamboo_shoot, i_garlic]
+  outputs: [s_prepped]
+  tool: tool/knife
+  completion:
+  - {observe: 食材, target: 芋頭、豬腳、豬肚切成大小相近的塊，海參切條，香菇泡軟。, method: 目測}
+  note: 補寫依據：備料時間依一般家庭處理 12 樣食材估約 20 分鐘，計入總時間。
+- id: a2
+  technique: tech/blanch
+  term: 白菜與筍片下滾水汆燙後撈起瀝乾。
+  inputs: [s_prepped, i_napa_cabbage, i_bamboo_shoot]
+  outputs: [s_blanched_veg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 白菜與筍片, target: 菜葉變軟、顏色轉亮，撈起後瀝乾水分。, method: 目測}
+  note: 補寫依據：來源只寫汆燙過的白菜與筍片，未寫火力與時間，依汆燙常識大火 20–120 秒。
+- id: a3
+  technique: tech/pan_fry
+  term: 蒜頭、芋頭與鳥蛋依序下油鍋炸上色。
+  inputs: [s_prepped, i_garlic, i_taro, i_quail_egg, i_frying_oil]
+  outputs: [s_fried_taro_garlic_egg]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蒜頭、芋頭與鳥蛋, target: 蒜頭金黃、芋頭邊緣微焦且筷子戳得穿、鳥蛋表面金黃。, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫炸上色，未寫火力與時間，依一般家庭油炸中火、三樣合計 5–10 分鐘。
+- id: a4
+  technique: tech/pan_fry
+  term: 排骨沾太白粉後下油鍋炸至金黃。
+  inputs: [i_spare_rib, i_potato_starch, i_frying_oil, s_prepped]
+  outputs: [s_fried_rib]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 排骨, target: 外層金黃、邊緣微焦，筷子戳得穿。, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫醃漬沾粉的排骨下油鍋，未寫火力與時間，依一般家庭炸排骨中火 4–6 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 湯鍋中依序鋪入芋頭、白菜與筍片、豬腳、排骨、豬肚、香菇、鳥蛋、栗子、蒜頭與紅棗，海參放在最上層。
+  inputs: [s_blanched_veg, s_fried_taro_garlic_egg, s_fried_rib, i_pork_trotter, i_pork_tripe, i_shiitake, i_chestnut, i_jujube, i_sea_cucumber]
+  outputs: [s_assembled]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 鍋中材料, target: 芋頭鋪底，其餘依序疊放，海參在最上層，材料不超起鍋口。, method: 目測}
+  note: 補寫依據：來源用甕，家中無甕改用深湯鍋；鋪料時間估約 8 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 倒入調好味的雞高湯，用保鮮膜封住鍋口。
+  inputs: [s_assembled, i_chicken_stock, i_cling_film]
+  outputs: [s_sealed]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯面與鍋口, target: 高湯淹過材料，保鮮膜貼緊鍋口封住。, method: 目測}
+  note: 補寫依據：來源用甕口封保鮮膜，家中改以湯鍋封膜；封口時間估約 3 分鐘。
+- id: a7
+  technique: tech/steam
+  term: 放入電鍋，外鍋倒入 3 米杯水，蓋上鍋蓋按下開關燜煮。
+  inputs: [s_sealed]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 2400, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯汁與食材, target: 開關跳起後湯色轉濃，芋頭鬆軟、豬腳用筷子戳得穿。, method: 目測與筷子測試}
+  note: 補寫依據：來源只寫外鍋 3 米杯水與按下開關，未寫時間，依電鍋 3 米杯水約 30–40 分鐘；電鍋全程加熱，火力記為大火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放涼前吃完。, method: null, evidence: null, note: 補寫依據：湯菜含炸料與肉類，溫熱時風味最佳，室溫放久易走味。}
+  sensory_target: {color: 湯色琥珀濃潤, taste: 鮮甜醇厚，帶炸蒜與香菇香, texture: 芋頭鬆軟、豬腳軟Q、海參滑糯}
+notes: {total_min: '90', time_basis: 補寫依據：備料約 20 分鐘，汆燙約 2 分鐘，兩次油炸合計約 16 分鐘，鋪料與封口約 11 分鐘，電鍋燜煮約 40 分鐘，合計約 90 分鐘，超過 20 分鐘，屬週末菜。}
