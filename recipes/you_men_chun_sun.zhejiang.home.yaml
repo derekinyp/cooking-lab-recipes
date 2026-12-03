@@ -1,0 +1,120 @@
+schema_version: '1.0'
+recipe:
+  id: you_men_chun_sun.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/you_men_chun_sun
+  name:
+    zh_hant: 油燜春筍
+    zh_hans: 油焖春笋
+    en: "Braised Spring Bamboo Shoots, Zhejiang Style"
+  variant: 浙式家常版
+  summary: 春筍汆燙去澀後上色油炸，再以醬油、砂糖與高湯小火燜至收汁，成品油亮脆嫩、鹹甜帶筍香。
+  cuisine:
+  - {id: cuisine/zhe, basis: 浙江菜以醬油與砂糖小火燒至湯汁收乾，不勾芡、不加辣, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 菜名與做法依來源頁所載的家常版本歸類, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料綠竹筍600公克，依蔬菜每人100–150公克估算，約4人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈油燜春筍〉
+    url: "https://www.ytower.com.tw/recipe/F01-1811"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與步驟依此頁，出處《快樂廚房雜誌第103期》。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bamboo
+  concept: ing/green_bamboo_shoot
+  label: 綠竹筍
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 綠竹筍600公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 薑末10公克, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油3大匙, evidence: S1, status: sourced}
+- id: i_soy_color
+  concept: ing/soy_sauce
+  label: 醬油（上色用）
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2大匙醬油（份量外）, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 細砂糖1大匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 高湯300㏄, evidence: S1, status: sourced}
+- id: i_sesame
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_blanched, label: 汆燙後的筍塊, role: intermediate}
+- {id: s_fried, label: 炸至金黃的筍塊, role: intermediate}
+- {id: s_ginger_oil, label: 爆香薑末的底油, role: intermediate}
+- {id: s_final, label: 油燜春筍, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 綠竹筍切小塊，汆燙3分鐘後瀝乾。
+  inputs: [i_bamboo]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 汆燙3分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 筍塊, target: 顏色轉淺、澀味明顯變淡, method: 目測與試吃}
+  note: 補寫依據：來源未寫汆燙火力，依常識表汆燙用大火、20–180秒；時間照來源3分鐘。
+- id: a2
+  technique: tech/pan_fry
+  term: 筍塊先用2大匙醬油拌勻上色並瀝乾，再放入燒熱的油鍋，以中火炸約2分鐘至表面金黃後撈起。
+  inputs: [s_blanched, i_soy_color]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 炸約2分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 筍塊表面, target: 呈金黃色, method: 目測}
+  note: 補寫依據：來源寫油鍋約150℃，家中沒有料理溫度計，改以竹筷插入油中、周圍冒出細小氣泡判斷；火力與時間照來源。
+- id: a3
+  technique: tech/aromatics
+  term: 鍋底留少許油，以小火爆香薑末。
+  inputs: [i_ginger]
+  outputs: [s_ginger_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 以小火, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑末, target: 香氣釋出、邊緣微微金黃但沒有焦黑, method: 嗅覺與目測}
+  note: 補寫依據：來源只寫小火爆香、未給時間，依常識表爆香30–120秒。
+- id: a4
+  technique: tech/braise_red
+  term: 放入筍塊與醬油、細砂糖、高湯，以小火煮約7分鐘至湯汁收乾，最後淋入香油拌勻。
+  inputs: [s_fried, s_ginger_oil, i_soy, i_sugar, i_stock, i_sesame]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 以小火, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: 煮約7分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁與筍塊, target: 湯汁幾乎收乾、筍塊表面油亮, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：筍塊放涼後口感會變軟、表面油脂也會凝住，建議起鍋後10分鐘內上桌。}
+  sensory_target: {color: 醬色油亮、筍塊邊角金黃, taste: 鹹甜平衡、筍香清鮮, texture: 外層微韌、筍心脆嫩}
+notes: {total_min: '22', time_basis: 補寫依據：備料約8分鐘＋汆燙3分鐘＋拌勻上色1分鐘＋油炸2分鐘＋爆香1分鐘＋燒煮7分鐘＋盛盤1分鐘，共22分鐘，超過20分鐘，屬週末菜。}

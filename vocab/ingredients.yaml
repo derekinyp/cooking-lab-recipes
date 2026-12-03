@@ -393,3 +393,8 @@ concepts:
   - {id: ing/sugar_snap_pea, zh: 甜豆莢, note: "文思豆腐 2026-12-02"}
   - {id: ing/iodized_salt, zh: 精鹽, note: "文思豆腐 2026-12-02"}
   - {id: ing/bone_stock_powder, zh: 大骨粉, note: "文思豆腐 2026-12-02"}
+  - {id: ing/yellow_croaker, zh: 黃魚, note: "雪菜筍絲大湯黃魚 2026-12-02"}
+  - {id: ing/red_chili, zh: 紅椒, note: "雪菜筍絲大湯黃魚 2026-12-02"}
+  - {id: ing/lychee, zh: 荔枝肉, note: "椰子荔枝果凍 2026-12-02"}
+  - {id: ing/coconut_water, zh: 椰子水, note: "椰子荔枝果凍 2026-12-02"}
+  - {id: ing/jelly_powder, zh: 果凍粉, note: "椰子荔枝果凍 2026-12-02"}
