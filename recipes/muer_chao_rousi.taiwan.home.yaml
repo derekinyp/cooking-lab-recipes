@@ -1,0 +1,170 @@
+schema_version: '1.0'
+recipe:
+  id: muer_chao_rousi.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/muer_chao_rousi
+  name:
+    zh_hant: 木耳炒肉絲
+    zh_hans: 木耳炒肉丝
+    en: "Stir-fried Pork with Wood Ear Mushrooms, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 黑木耳與醃過太白粉的豬肉絲用蒜末爆香快炒，醬油砂糖收成薄汁，木耳爽脆、肉絲滑嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 台式家常快炒，蒜末爆香、醬油與砂糖調味，是台灣家庭常見的下飯菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 主來源為台灣食譜網站，材料名稱與用語皆為台灣家庭習慣, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料豬肉150公克加黑木耳1朵，依肉類每人100至120公克估算，約為2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈木耳炒肉絲〉
+    url: "https://www.ytower.com.tw/recipe/A02-3503"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與三步驟作法以此頁為準，材料分為材料、辛香料、醃料、調味料四組。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_sliced
+  label: 豬肉片
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 豬肉片150公克, evidence: S1, status: sourced}
+- id: i_black_fungus
+  concept: ing/wood_ear
+  label: 新鮮黑木耳
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 新鮮黑木耳1朵, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜仁
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 蒜仁2顆, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 青蔥1支, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 紅辣椒1支, evidence: S1, status: sourced}
+  optional: true
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_soy_marinade
+  concept: ing/soy_sauce
+  label: 醬油（醃肉用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_sugar_marinade
+  concept: ing/white_sugar
+  label: 細砂糖（醃肉用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 細砂糖1小匙, evidence: S1, status: sourced}
+- id: i_water_marinade
+  concept: ing/water
+  label: 水（醃肉用）
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 0.5, unit: tsp, raw_text: 太白粉1/2小匙, evidence: S1, status: sourced}
+- id: i_soy_seasoning
+  concept: ing/soy_sauce
+  label: 醬油（調味用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_sugar_seasoning
+  concept: ing/white_sugar
+  label: 細砂糖（調味用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 細砂糖1/2小匙, evidence: S1, status: sourced}
+- id: i_water_seasoning
+  concept: ing/water
+  label: 水（調味用）
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 起鍋，倒入少許沙拉油, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許沙拉油」，取1大匙潤鍋。}
+states:
+- {id: s_pork_cut, label: 切好的豬肉絲, role: intermediate}
+- {id: s_side_prepped, label: 切好的木耳絲、蒜末、辣椒絲與蔥絲, role: intermediate}
+- {id: s_pork_marinated, label: 醃好的豬肉絲, role: intermediate}
+- {id: s_garlic_oil, label: 蒜香油脂, role: intermediate}
+- {id: s_dish, label: 炒好的木耳肉絲, role: intermediate}
+- {id: s_final, label: 木耳炒肉絲, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬肉切粗絲；黑木耳切絲；蒜仁切末；紅辣椒去籽切絲；青蔥切絲
+  inputs: [i_pork, i_black_fungus, i_garlic, i_chili, i_scallion]
+  outputs: [s_pork_cut, s_side_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 330, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切好的料, target: 肉絲與木耳絲粗細相近，辛香料大小一致，木耳絲瀝乾, method: 目測}
+  note: 補寫依據：切料約5至5.5分鐘；豬肉片逆紋切粗絲後用紙巾擦乾，木耳順紋切絲並瀝乾，蒜仁切末、辣椒去籽切絲、青蔥切絲。
+- id: a2
+  technique: tech/marinate
+  term: 豬肉絲加入米酒、醬油、細砂糖、水抓勻，再加入太白粉拌勻
+  inputs: [s_pork_cut, i_wine, i_soy_marinade, i_sugar_marinade, i_water_marinade, i_starch]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉絲表面, target: 每條肉絲都裹上一層薄粉，看不見粉粒, method: 目測}
+  note: 補寫依據：來源寫「抓勻」「拌勻，備用」未寫靜置時間；依一般家常做法抓醃後靜置約5分鐘再下鍋。
+- id: a3
+  technique: tech/aromatics
+  term: 起鍋倒入食用油，放入蒜末爆香
+  inputs: [i_oil, s_side_prepped]
+  outputs: [s_garlic_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 蒜末邊緣微金黃、香味出來就下肉，不要炒到變褐色, method: 目測與聞香}
+  note: 補寫依據：來源只寫「倒入少許沙拉油，放入蒜末爆香」，未寫火力與時間；蒜末易焦，以中火30至60秒為準。
+- id: a4
+  technique: tech/stir_fry
+  term: 下醃好的豬肉絲拌炒至肉色變白，加入黑木耳絲與所有調味料炒勻，煮至湯汁收乾
+  inputs: [s_garlic_oil, s_pork_marinated, s_side_prepped, i_soy_seasoning, i_sugar_seasoning, i_water_seasoning]
+  outputs: [s_dish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉絲顏色, target: 由粉紅轉白，看不見生肉的粉色, method: 目測, evidence: S1}
+  - {observe: 湯汁, target: 收成薄薄一層附在料上，鍋底不再流動, method: 目測, evidence: S1}
+  note: 補寫依據：來源寫「拌炒至肉色變白」「煮至湯汁收乾」但未寫火力與時間；依炒類技法以中大火3至4分鐘。
+- id: a5
+  technique: tech/combine
+  term: 起鍋前放入紅辣椒絲與青蔥絲快速拌勻
+  inputs: [s_dish, s_side_prepped]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辣椒絲與蔥絲, target: 香氣出來、蔥絲仍挺綠就起鍋, method: 目測}
+  note: 補寫依據：來源備料時已切好辣椒絲與蔥絲，作法未寫下鍋時機；依一般家常做法於起鍋前拌入，不辣的一份先盛出後再下辣椒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後10分鐘內吃完, method: null, evidence: null, note: 補寫依據：放涼後湯汁會被木耳吸乾、肉絲變硬，建議10分鐘內上桌。}
+  sensory_target: {color: 木耳烏亮、肉絲白嫩，醬色薄亮, taste: 鹹香帶醬油甘味，辣度可依份量調整, texture: 木耳爽脆、肉絲滑嫩}
+notes: {total_min: '17', time_basis: 補寫依據：切料約5.5分鐘、抓醃靜置5分鐘，爆香、拌炒與起鍋合計約6.5分鐘，共17分鐘，20分鐘內可完成，屬平日可做。}
