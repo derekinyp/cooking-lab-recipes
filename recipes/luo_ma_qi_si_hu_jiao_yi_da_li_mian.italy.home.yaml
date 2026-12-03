@@ -1,0 +1,137 @@
+schema_version: '1.0'
+recipe:
+  id: luo_ma_qi_si_hu_jiao_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/luo_ma_qi_si_hu_jiao_yi_da_li_mian
+  name:
+    zh_hant: 羅馬起司胡椒義大利麵
+    zh_hans: 罗马起司胡椒意大利面
+    en: "Cacio e Pepe, Roman Style"
+  variant: 家常版
+  summary: 只用羊奶起司、黑胡椒與煮麵水，靠麵條澱粉乳化成醬的羅馬經典麵食。
+  cuisine:
+  - {id: cuisine/italian, basis: 以羊奶起司與黑胡椒為核心的義大利麵食, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自羅馬的經典家常麵食，材料極簡、靠煮麵水乳化, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源份量欄為 2人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈羅馬起司胡椒義大利麵〉
+    url: "https://rookiepan.com/zh/recipes/cacio-e-pepe/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟數字皆取自本頁
+  extracted_by: [doubao]
+ingredients:
+- id: i_spaghetti
+  concept: ing/dried_pasta
+  label: 義大利麵（粗直麵）
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 粗意面（tonnarelli）或意大利面200g, evidence: S1, status: sourced}
+- id: i_pecorino
+  concept: ing/pecorino_romano
+  label: 佩科里諾羊奶起司（磨得極細）
+  role: 輔料
+  qty: {value: 85, unit: g, raw_text: 佩科里诺羊奶酪（Pecorino Romano，磨得极细）85g, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: 黑胡椒粒 1½茶匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 煮麵用水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 煮面用水2L, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: 煮面水用盐8g, evidence: S1, status: sourced}
+states:
+- {id: s_cheese_grated, label: 刨細的羊奶起司屑, role: intermediate}
+- {id: s_pepper_crushed, label: 粗粒黑胡椒, role: intermediate}
+- {id: s_boiling_water, label: 加鹽煮麵水, role: intermediate}
+- {id: s_pasta_cooked, label: 煮到彈牙的義大利麵, role: intermediate}
+- {id: s_pepper_base, label: 焙香胡椒鍋底, role: intermediate}
+- {id: s_cheese_paste, label: 羊奶起司糊, role: intermediate}
+- {id: s_final, label: 羅馬起司胡椒義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 刨細羊奶起司
+  inputs: [i_pecorino]
+  outputs: [s_cheese_grated]
+  tool: tool/bowl
+  completion:
+  - {observe: 起司屑, target: 蓬鬆細碎、看不到粗絲, method: 目測}
+- id: a2
+  technique: tech/smash
+  term: 壓碎黑胡椒粒
+  inputs: [i_black_pepper]
+  outputs: [s_pepper_crushed]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 胡椒粒, target: 壓成大小不一的粗粒，仍看得到顆粒, method: 目測}
+- id: a3
+  technique: tech/combine
+  term: 燒開煮麵水
+  inputs: [i_water, i_salt]
+  outputs: [s_boiling_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 10 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鍋中水, target: 大滾、鹽完全溶解, method: 目測}
+- id: a4
+  technique: tech/blanch
+  term: 下麵煮到彈牙
+  inputs: [s_boiling_water, i_spaghetti]
+  outputs: [s_pasta_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 8 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵芯, target: 咬下中心留一點白、整體仍有嚼勁, method: 試吃}
+- id: a5
+  technique: tech/pan_fry
+  term: 乾鍋焙香黑胡椒
+  inputs: [s_pepper_crushed, s_boiling_water]
+  outputs: [s_pepper_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 1 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 胡椒香氣, target: 聞到明顯胡椒香、顆粒沒焦黑, method: 目測}
+- id: a6
+  technique: tech/combine
+  term: 用溫熱煮麵水調起司糊
+  inputs: [s_cheese_grated, s_boiling_water]
+  outputs: [s_cheese_paste]
+  tool: tool/bowl
+  completion:
+  - {observe: 起司糊, target: 濃稠滑順、看不見顆粒，像軟質的瑞可塔起司, method: 目測}
+  note: 煮麵水先放涼 1 分鐘再用，滾燙的水會讓起司縮成橡皮狀一團
+- id: a7
+  technique: tech/combine
+  term: 拌麵收汁盛盤
+  inputs: [s_pasta_cooked, s_pepper_base, s_cheese_paste, s_pepper_crushed]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 2 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 綿滑有光澤、緊緊掛在麵上，鍋底不留湯水, method: 目測}
+  - {observe: 麵條, target: 彈牙不軟爛, method: 試吃}
+  note: 鍋離火後等約 30 秒、不再滋滋作響再拌入起司糊，避免過熱結塊
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好立刻盛盤，趁熱食用, method: null, evidence: null, note: 補寫依據：起司醬離火後很快就會凝固，拌好即上桌}
+  sensory_target: {color: 米白色醬汁上綴著黑胡椒粒, taste: 羊奶起司的鹹香為主，黑胡椒的辛香在後, texture: 醬汁滑順濃稠、麵條彈牙}
+notes: {total_min: '25', time_basis: 補寫依據：備料 5 分鐘＋燒水 10 分鐘＋煮麵 8 分鐘＋拌麵 2 分鐘，焙胡椒與調起司糊在煮麵時同步完成，合計約 25 分鐘，超過 20 分鐘，屬週末菜}

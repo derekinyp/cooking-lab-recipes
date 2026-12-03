@@ -1,0 +1,188 @@
+schema_version: '1.0'
+recipe:
+  id: rui_shi_qi_si_guo.switzerland.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/rui_shi_qi_si_guo
+  name:
+    zh_hant: 瑞士起司鍋
+    zh_hans: 瑞士起司锅
+    en: "Swiss Cheese Fondue, Home Style"
+  variant: 家常版
+  summary: 格呂耶爾與瓦什寒起司各半，在抹過蒜的不甜白酒裡融成濃稠沾醬，配麵包塊與帶皮馬鈴薯趁熱吃。
+  cuisine:
+  - {id: cuisine/swiss, basis: 瑞士起司鍋（Moitié-Moitié 半半）, claim: primary, evidence: S1}
+  - {id: region/switzerland, basis: 瑞士弗里堡一帶的起司鍋, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, evidence: S1, note: 來源標示 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈瑞士奶酪火锅（Moitié-Moitié 半半）〉
+    url: "https://rookiepan.com/zh/recipes/cheese-fondue/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟皆取自本頁，未與他站混拼
+  - id: S2
+    title: 愛料理〈起士鍋〉
+    url: "https://icook.tw/recipes/179149"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：起司與白酒約一比二的比例、蘸料可自由替換，份量未採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_bread
+  concept: ing/bread
+  label: 法國麵包（放一天）
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 放了一天的法棍或乡村面包300g, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 小馬鈴薯（帶皮、蠟質品種）
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: 小土豆（帶皮，蠟質型） 300g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽（煮土豆用） 1茶匙, evidence: S1, status: sourced}
+- id: i_pickle
+  concept: ing/pickled_cucumber_onion
+  label: 迷你酸小黃瓜與醃小洋蔥
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: 迷你酸黄瓜和腌小洋葱 60g, evidence: S1, status: sourced}
+- id: i_gruyere
+  concept: ing/gruyere
+  label: 格呂耶爾起司
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 格吕耶尔奶酪 200g, evidence: S1, status: sourced}
+- id: i_vacherin
+  concept: ing/vacherin
+  label: 弗里堡瓦什寒起司（沒有可用艾曼塔）
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 弗里堡瓦什寒奶酪（没有可用埃曼塔） 200g, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: 大蒜（瓣） 1个, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 不甜白酒（如莎斯拉）
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 干白葡萄酒（如莎斯拉） 150ml, evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 柠檬汁 1茶匙, evidence: S1, status: sourced}
+- id: i_cornstarch
+  concept: ing/starch
+  label: 玉米粉
+  role: 芡粉
+  qty: {value: 1.5, unit: tsp, raw_text: 玉米淀粉 1½茶匙, evidence: S1, status: sourced}
+- id: i_kirsch
+  concept: ing/brandy
+  label: 櫻桃白蘭地
+  role: 液體
+  qty: {value: 1.5, unit: tbsp, raw_text: 樱桃白兰地（Kirsch） 1½汤匙, evidence: S1, status: sourced}
+- id: i_nutmeg
+  concept: ing/nutmeg
+  label: 肉豆蔻粉
+  role: 香料
+  qty: {value: 1, unit: pinch, raw_text: 肉豆蔻粉 1撮, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 1, unit: pinch, raw_text: 现磨黑胡椒 1撮, evidence: S1, status: sourced}
+states:
+- {id: s_bread, label: 麵包塊, role: intermediate}
+- {id: s_potato, label: 帶皮熟馬鈴薯, role: intermediate}
+- {id: s_cheese, label: 起司絲, role: intermediate}
+- {id: s_wine_base, label: 蒜香酒液, role: intermediate}
+- {id: s_fondue_melted, label: 融化起司糊, role: intermediate}
+- {id: s_fondue, label: 起司鍋底, role: intermediate}
+- {id: s_dish, label: 瑞士起司鍋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 麵包連皮切塊，攤開稍微風乾
+  inputs: [i_bread]
+  outputs: [s_bread]
+  tool: tool/knife
+  completion:
+  - {observe: 麵包塊, target: 每塊約 2.5 公分見方、每一塊都帶一點皮，表面摸起來略乾, method: 目測}
+  note: 補寫依據：切塊大小與每塊帶皮依來源；攤開風乾約 5 分鐘為一般家庭做法。
+- id: a2
+  technique: tech/blanch
+  term: 帶皮馬鈴薯冷水下鍋煮二十二分鐘
+  inputs: [i_potato, i_salt]
+  outputs: [s_potato]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 先用大火燒開，再轉中火, evidence: S1}
+    duration: {min_s: 1320, max_s: 1320, raw: 從開始算一共煮 22 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 馬鈴薯, target: 刀尖能輕鬆插入, method: 試插}
+  note: 補寫依據：冷水蓋過馬鈴薯、放鹽與 22 分鐘皆依來源；撈起瀝乾後蓋鍋保溫，避免冷掉。
+- id: a3
+  technique: tech/cut
+  term: 起司去皮後刨絲或切小丁
+  inputs: [i_gruyere, i_vacherin]
+  outputs: [s_cheese]
+  tool: tool/knife
+  completion:
+  - {observe: 起司, target: 成粗絲或 1 公分以下的小丁，大小盡量一致, method: 目測}
+  note: 補寫依據：擦板粗面刨絲或切丁依來源；瓦什寒較軟，切丁比刨絲好操作，塊越小融化越均勻。
+- id: a4
+  technique: tech/aromatics
+  term: 蒜擦鍋內壁，倒入白酒與檸檬汁加熱
+  inputs: [i_garlic, i_wine, i_lemon]
+  outputs: [s_wine_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 用中火加熱 3 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 酒液, target: 冒熱氣、鍋邊冒小泡，不要大滾, method: 目測}
+  note: 補寫依據：蒜切半擦鍋、想蒜味重可切碎留鍋依來源；酒液只加熱到冒熱氣，不煮滾。
+- id: a5
+  technique: tech/combine
+  term: 起司一把一把下鍋，畫八字攪拌至完全融化
+  inputs: [s_wine_base, s_cheese]
+  outputs: [s_fondue_melted]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 轉中小火, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: 全部加完大約需要 7 分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 起司糊, target: 完全化開、滑順無顆粒，木鏟劃過鍋底會留下痕跡, method: 目測}
+  note: 補寫依據：一把一把加、前一把化開再加下一把、以木鏟畫八字攪拌皆依來源；全程不可煮沸，以免分離成油與顆粒。
+- id: a6
+  technique: tech/combine
+  term: 玉米粉用櫻桃白蘭地調開下鍋勾芡，再調味
+  inputs: [s_fondue_melted, i_cornstarch, i_kirsch, i_nutmeg, i_pepper]
+  outputs: [s_fondue]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 邊攪邊用中火加熱 2 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 起司醬, target: 濃稠滑順、能均勻掛在木鏟上，鍋面微微冒泡, method: 目測}
+  note: 補寫依據：玉米粉先用櫻桃白蘭地在小杯調勻再下鍋依來源；起司本身夠鹹，不再加鹽。
+- id: a7
+  technique: tech/combine
+  term: 整鍋上桌，配麵包、馬鈴薯與酸小黃瓜沾食
+  inputs: [s_fondue, s_bread, s_potato, i_pickle]
+  outputs: [s_dish]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 上桌狀態, target: 湯鍋端上桌放在隔熱墊上，起司仍濃稠滑順；變稠變涼就端回爐上最小火邊攪邊熱一下, method: 目測}
+  note: 補寫依據：來源用餐桌小爐小火保溫；家中沒有桌上爐，改成湯鍋端上桌、變稠時端回瓦斯爐最小火回溫；長叉插麵包到鍋底畫八字再提起來吃、鍋底鍋巴最後刮食依來源。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起司鍋趁熱上桌、麵包與馬鈴薯也趁溫熱上桌，邊沾邊吃約 20 分鐘內用完, method: null, evidence: null, note: 補寫依據：小火保溫與趁熱食用依來源；時限依一般家庭用餐經驗。}
+  sensory_target: {color: 淡金黃帶光澤, taste: 起司鹹香中帶酒香與淡淡蒜味, texture: 濃稠滑順，能厚厚掛在麵包上}
+notes: {total_min: '35', time_basis: 補寫依據：來源標示總烹飪時間 35 分鐘；煮馬鈴薯 22 分鐘時同步切麵包與刨起司，之後加熱酒液 3 分鐘、融起司 7 分鐘、勾芡 2 分鐘，最後上桌保溫；超過 20 分鐘，歸類為週末菜。}

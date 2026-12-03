@@ -1,0 +1,192 @@
+schema_version: '1.0'
+recipe:
+  id: da_liang_chao_niu_nai.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/da_liang_chao_niu_nai
+  name:
+    zh_hant: 大良炒牛奶
+    zh_hans: 大良炒牛奶
+    en: "Stir-Fried Milk, Daliang Style"
+  variant: 家常版
+  summary: 冰的全脂鮮奶與蛋白在小火鍋裡單向推拌成雪白軟嫩的奶花，拌入蝦粒與韭菜，鹹鮮清爽、奶香濃郁。
+  cuisine:
+  - {id: cuisine/yue, basis: 順德大良名菜，屬粵菜軟炒一脈，奶花凝而不瀉, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 出自廣東順德大良, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Sekai Gohan〈大良炒牛奶：順德奶花，配蝦仁與韭菜〉
+    url: "https://sekaigohan.com/zh-CN/recipes/east-asia/china/stir-fried-milk"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、步驟、火力與總時間皆取自此頁，內容最完整。
+  - id: S2
+    title: "Cherry & Dennis〈順德大良炒鮮奶〉"
+    url: "https://goldendennis.com/recipe-shunde-stir-fried-milk-prawns.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同一套家庭版份量與 33 分鐘總時間，可與主來源交叉核對。
+  extracted_by: [doubao]
+ingredients:
+- id: i_milk
+  concept: ing/milk
+  label: 全脂鮮奶
+  role: 主料
+  qty: {value: 400, unit: ml, raw_text: 全脂鮮奶，冷的 400 ml，分兩份：略少於 100 ml 和 300 ml, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 蛋白 取自 4 個雞蛋, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 去殼生蝦
+  role: 主料
+  qty: {value: 180, unit: g, raw_text: 去殼生蝦，如果是冷凍的先解凍 180 g, evidence: S1, status: sourced}
+- id: i_cornstarch
+  concept: ing/starch
+  label: 玉米粉
+  role: 芡粉
+  qty: {value: 25, unit: g, raw_text: 粟粉（玉米澱粉） 略少於 25 g, evidence: S1, status: sourced, note: 來源寫「略少於 25 g」，以 25 g 為上限計。}
+- id: i_chives
+  concept: ing/chives
+  label: 韭菜
+  role: 輔料
+  qty: {value: 35, unit: g, raw_text: 韭菜 35 g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 盐½ 小勺, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 白胡椒粉¼ 小勺, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 中性食用油2 大勺，分两次：1 大勺 + 1 大勺, evidence: S1, status: sourced}
+states:
+- {id: s_shrimp_diced, label: 擦乾切粒的生蝦, role: intermediate}
+- {id: s_chives_cut, label: 切段的韭菜, role: intermediate}
+- {id: s_starch_slurry, label: 玉米粉芡汁, role: intermediate}
+- {id: s_batter, label: 拌好的蛋奶液, role: intermediate}
+- {id: s_strained_batter, label: 濾過的蛋奶液, role: intermediate}
+- {id: s_oiled_pan, label: 鋪好薄油的熱鍋, role: intermediate}
+- {id: s_cooked_shrimp, label: 炒熟的蝦粒, role: intermediate}
+- {id: s_clotted_milk, label: 鍋邊開始凝固的奶液, role: intermediate}
+- {id: s_milk_petals, label: 折成寬薄片的奶花, role: intermediate}
+- {id: s_final, label: 大良炒牛奶, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蝦子拍乾後切成大小一致的小粒
+  inputs: [i_shrimp]
+  outputs: [s_shrimp_diced]
+  tool: tool/knife
+  completion:
+  - {observe: 蝦粒, target: 大小均勻、表面乾爽，砧板上沒有積水, method: 目測}
+- id: a2
+  technique: tech/cut
+  term: 韭菜洗淨瀝乾後切成短而均勻的段
+  inputs: [i_chives]
+  outputs: [s_chives_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 韭菜段, target: 鬆散、翠綠乾爽，裡面沒有發黃的葉子, method: 目測}
+- id: a3
+  technique: tech/combine
+  term: 玉米粉先與少量冷鮮奶調成光滑芡汁
+  inputs: [i_milk, i_cornstarch]
+  outputs: [s_starch_slurry]
+  tool: tool/bowl
+  completion:
+  - {observe: 芡汁, target: 光滑、呈不透明的白色，傾斜時碗底沒有細沙, method: 目測}
+- id: a4
+  technique: tech/combine
+  term: 拌入其餘鮮奶、蛋白、鹽與白胡椒
+  inputs: [s_starch_slurry, i_milk, i_egg_white, i_salt, i_white_pepper]
+  outputs: [s_batter]
+  tool: tool/bowl
+  note: 補寫依據：來源提醒不要打進空氣，氣泡會在奶花上留下小孔。
+  completion:
+  - {observe: 蛋奶液, target: 稀薄、靜止、奶白均勻，表面只有幾個小氣泡、沒有泡沫, method: 目測}
+- id: a5
+  technique: tech/combine
+  term: 用細篩把整份蛋奶液過濾到乾淨碗裡
+  inputs: [s_batter]
+  outputs: [s_strained_batter]
+  tool: tool/bowl
+  completion:
+  - {observe: 濾過的蛋奶液, target: 平滑，篩網上只留少量細屑與氣泡, method: 目測}
+- id: a6
+  technique: tech/pan_fry
+  term: 平底鍋以中火燒熱，下一大匙油舖滿鍋底
+  inputs: [i_oil]
+  outputs: [s_oiled_pan]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：來源只寫鍋要充分變熱、油不冒煙，未給時間；依一般家庭做法約一分鐘至兩分鐘。
+  completion:
+  - {observe: 鍋面, target: 薄油鋪滿鍋底、沒有煙升起, method: 目測}
+- id: a7
+  technique: tech/stir_fry
+  term: 蝦粒下鍋以中火翻炒至熟，盛到乾淨盤子
+  inputs: [s_shrimp_diced, s_oiled_pan]
+  outputs: [s_cooked_shrimp]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: 翻炒 2 到 3 分鐘, is_guide: false, status: sourced}
+  note: 補寫依據：來源以探針溫度計確認蝦熟；家中沒有溫度計，改以外觀判斷，中心不得留有灰色半透明部分。
+  completion:
+  - {observe: 蝦粒, target: 變得不透明、呈粉紅色，中心沒有灰色半透明部分, method: 目測}
+- id: a8
+  technique: tech/stir_fry
+  term: 擦乾鍋子、鍋邊淋油轉小火，倒入蛋奶液單向推拌
+  inputs: [s_strained_batter, i_oil]
+  outputs: [s_clotted_milk]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：來源未給時間，僅說明鍋邊變啞光、變厚、中間仍流動即為狀態；依一般家庭小火軟炒約四分鐘至五分鐘。
+  completion:
+  - {observe: 鍋邊奶液, target: 變啞光、變厚，中間還是流動的，只有溫和熱氣、沒有劇烈冒泡, method: 目測}
+- id: a9
+  technique: tech/stir_fry
+  term: 同一方向繼續推折，把奶花疊成寬薄片
+  inputs: [s_clotted_milk]
+  outputs: [s_milk_petals]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：來源未給時間，只要求折到鍋裡沒有流動的蛋白；依一般家庭小火約三分鐘至四分鐘。
+  completion:
+  - {observe: 奶花, target: 油亮、柔軟、呈一片片寬闊的樣子，傾斜鍋子時不再流動, method: 目測}
+- id: a10
+  technique: tech/stir_fry
+  term: 蝦粒與韭菜回鍋輕拌，馬上盛盤
+  inputs: [s_milk_petals, s_cooked_shrimp, s_chives_cut]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：來源未給拌合時間，只說韭菜變軟、沒有流動的白色液體即可；依一般家庭約一分鐘至兩分鐘，起鍋後奶花會收緊，需趁熱上桌。
+  completion:
+  - {observe: 整鍋, target: 韭菜翠綠、剛剛軟下來，奶花雪白、邊緣乾爽，鍋裡沒有流動的白色液體, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱馬上桌，溫熱時吃完, method: null, evidence: S1, note: 補寫依據：來源寫明一出鍋就要吃、盛在預熱過的盤子，放涼後奶花會變硬。}
+  sensory_target: {color: 奶白透亮, taste: 鹹鮮、奶香清爽, texture: 軟嫩滑口，成片不散}
+notes: {total_min: '33', time_basis: 補寫依據：來源公布總時間 33 分鐘（四人份），超過 20 分鐘，列為週末菜；洗切、調漿與過篩等前置約 17 分鐘，炒蝦與炒奶合計約 16 分鐘。}

@@ -1,0 +1,153 @@
+schema_version: '1.0'
+recipe:
+  id: la_wei_he_zheng.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/la_wei_he_zheng
+  name:
+    zh_hant: 臘味合蒸
+    zh_hans: 腊味合蒸
+    en: "Steamed Cured Meat Trio, Home Style"
+  variant: 家常版
+  summary: 三種臘味與馬鈴薯鋪碗，用電鍋蒸透，鹹香濃厚、很下飯的家常菜。
+  cuisine:
+  - {id: cuisine/xiang, basis: 臘味合蒸是湖南名菜，S2 標題即寫湖南風, claim: primary, evidence: S2}
+  - {id: region/hunan, basis: 湖南臘味蒸菜, claim: primary, evidence: S2}
+  servings: {value: 5, status: inferred, note: 補寫依據：三種臘味合計 600 克，依每人份肉類主菜 100–120 公克估算約 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈腊味合蒸〉
+    url: "https://www.dachu.co/recipe/250662"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與蒸製時間皆取自本頁，作法依此頁順序調整為電鍋版本。
+  - id: S2
+    title: HARAPEKO〈湖南風臘味合蒸〉
+    url: "https://bauai.jp/zh-hant/harapeko/recipes/CN044/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同菜色的另一份家常寫法，用於對照蒸製順序與熟度判斷，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_la_rou
+  concept: ing/cured_pork
+  label: 臘肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 臘肉200克, evidence: S1, status: sourced}
+- id: i_la_ji
+  concept: ing/chicken_leg
+  label: 臘雞腿
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 臘雞腿200克, evidence: S1, status: sourced}
+- id: i_la_yu
+  concept: ing/cured_fish
+  label: 臘魚
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 臘魚200克, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 土豆1個, evidence: S1, status: sourced}
+- id: i_douchi
+  concept: ing/douchi
+  label: 豆豉
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 豆豉15克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 4, unit: piece, raw_text: 干紅辣椒4個, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: 料酒1匙, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 姜3片, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 白糖1/2小匙, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 裝盤撒蔥花食用, evidence: S1, status: inferred, note: 補寫依據：來源只在最後寫撒蔥花，未寫份量，取青蔥 1 根。}
+states:
+- {id: s_blanched, label: 汆燙後的臘味, role: intermediate}
+- {id: s_sliced, label: 切片的臘味與馬鈴薯, role: intermediate}
+- {id: s_assembled, label: 鋪好調味的蒸碗, role: intermediate}
+- {id: s_final, label: 蒸好的臘味合蒸, role: intermediate}
+- {id: s_plated, label: 臘味合蒸（完成）, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 三種臘味先快速沖洗表面鹽霜，汆燙後撈起擦乾
+  inputs: [i_la_rou, i_la_ji, i_la_yu]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 臘味表面, target: 鹽霜與表面油脂略為溶出，肉色轉淡, method: 目測}
+  note: 補寫依據：來源只寫「放入開水中綽燙一下撈出」，未寫火力與時間，依汆燙常識取大火 60–120 秒；沖洗後先擦乾再下鍋。
+- id: a2
+  technique: tech/cut
+  term: 臘雞腿去骨後切片，臘肉、臘魚與馬鈴薯分別切片
+  inputs: [s_blanched, i_potato]
+  outputs: [s_sliced]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 切片, target: 厚薄一致、大小相近，方便一起蒸透, method: 目測}
+  note: 補寫依據：來源未寫切片厚度，只寫分別切片備用，取厚薄一致、約一口大小。
+- id: a3
+  technique: tech/combine
+  term: 臘味鋪在大碗底，馬鈴薯鋪上層，放上豆豉、薑片與砂糖並淋米酒；乾辣椒整支放在碗的一側（不吃辣可不放）
+  inputs: [s_sliced, i_douchi, i_ginger, i_sugar, i_wine, i_chili]
+  outputs: [s_assembled]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 鋪排, target: 臘味在下、馬鈴薯在上，豆豉與薑片分布均勻, method: 目測}
+  note: 補寫依據：來源將臘味鋪碗後再鋪馬鈴薯片、豆豉、薑片、乾辣椒並加料酒；砂糖只列在材料中、未寫下鍋時機，於鋪碗時一併撒上；乾辣椒改放小碟同蒸，方便不吃辣的人略過。
+- id: a4
+  technique: tech/combine
+  term: 大碗反扣在盤上，整盤移入電鍋，外鍋加水蒸 40 分鐘
+  inputs: [s_assembled]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 2400, max_s: 2400, raw: 約40分鐘左右, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 馬鈴薯, target: 筷子戳得穿，邊緣透亮, method: 筷子戳}
+  - {observe: 湯汁, target: 清澈不混濁，表面浮一層臘味油脂, method: 目測}
+  - {observe: 味道, target: 鹹香帶豆豉與米酒香，臘味軟而不硬, method: 試吃}
+  note: 補寫依據：來源以蒸鍋大火燒開後轉中小火蒸約 40 分鐘；家中改用電鍋，外鍋加水、開關跳起即可，時間照來源。
+- id: a5
+  technique: tech/combine
+  term: 取出後撒上蔥花，趁熱上桌
+  inputs: [s_final, i_scallion]
+  outputs: [s_plated]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 蔥花, target: 均勻撒在表面，香氣清新, method: 目測與聞香}
+  note: 補寫依據：來源寫盛盤撒蔥花食用，未寫蔥的份量，取青蔥 1 根。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冒著熱氣時上桌，放涼凝固前吃完, method: null, evidence: null, note: 補寫依據：臘味油脂冷卻後會凝住，蒸好趁熱上桌風味最好。}
+  sensory_target: {color: 臘肉紅褐、臘魚金黃，馬鈴薯透亮, taste: 鹹香濃厚，帶豆豉與米酒的尾韻, texture: 臘肉軟中帶嚼勁，馬鈴薯鬆軟吸汁}
+notes: {total_min: '54', time_basis: 補寫依據：備料與切料約 12 分鐘、汆燙約 2 分鐘、蒸 40 分鐘，合計約 54 分鐘；超過 20 分鐘，屬週末菜。}

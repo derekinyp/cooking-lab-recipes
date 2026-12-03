@@ -1,0 +1,158 @@
+schema_version: '1.0'
+recipe:
+  id: shao_xing_zui_ji.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shao_xing_zui_ji
+  name:
+    zh_hant: 紹興醉雞
+    zh_hans: 绍兴醉鸡
+    en: "Shao Xing Drunken Chicken, Home Style"
+  variant: 家常版
+  summary: 去骨雞腿以八角、蔥、薑、鹽水煮透，放涼後泡紹興酒冷藏入味，切片淋香油，酒香清雅、肉質軟嫩。
+  cuisine:
+  - {id: cuisine/zhe, basis: 紹興醉雞是浙江紹興的冷盤名菜, claim: primary, evidence: null}
+  - {id: region/zhejiang, basis: 以紹興酒浸泡，出自浙江紹興；來源 S1 未寫產地, claim: primary, evidence: null}
+  servings: {value: 10, status: inferred, note: 補寫依據：主料去骨雞腿 1200 公克，以每人份肉類 100–120 公克估算，約 10 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紹興醉雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-241"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，出自《用電鍋快鍋辦桌》；材料份量與三步驟順序全部照此頁，僅把快鍋改為家中湯鍋。
+  - id: S2
+    title: 楊桃美食網〈紹興醉雞(4)〉
+    url: "https://www.ytower.com.tw/recipe/A03-1329"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源，出自《家常菜變請客菜》；另加枸杞、蔘鬚、紅棗，屬不同版本，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_thigh
+  concept: ing/chicken_thigh
+  label: 去骨雞腿
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: 去骨雞大腿1200公克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: 八角3顆, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥1根, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 薑2片, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 鹽2大匙, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 液體
+  qty: {value: 1, unit: piece, raw_text: 紹興酒1瓶, evidence: S1, status: sourced, note: 補寫依據：來源寫 1 瓶，以市售 1 瓶約 600 毫升計，份量照來源不動。}
+- id: i_hot_water
+  concept: ing/water
+  label: 熱開水
+  role: 液體
+  qty: {value: 1500, unit: ml, qualitative: 適量, raw_text: 熱開水適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，水量以剛好淹過雞腿為準，1200 公克去骨雞腿約需 1500 毫升。}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 再淋上少許香油即可, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取 1 小匙供切片後淋面。}
+- id: i_cotton_string
+  concept: ing/kitchen_twine
+  label: 棉繩
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 棉繩1條, evidence: S1, status: sourced, note: 用來把雞腿綑成圓形，非食材。}
+states:
+- {id: s_tied_chicken, label: 綑好的雞腿, role: intermediate}
+- {id: s_aromatic_water, label: 八角蔥薑鹽湯水, role: intermediate}
+- {id: s_cooked_chicken, label: 煮熟的雞腿, role: intermediate}
+- {id: s_cooled_chicken, label: 放涼的雞腿與湯汁, role: intermediate}
+- {id: s_marinated_chicken, label: 浸泡入味的醉雞, role: intermediate}
+- {id: s_final, label: 紹興醉雞, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: 去骨雞腿擦乾，用刀背拍鬆後以棉繩綑成圓形
+  inputs: [i_chicken_thigh, i_cotton_string]
+  outputs: [s_tied_chicken]
+  tool: tool/knife
+  completion:
+  - {observe: 雞腿, target: 綁成直筒狀、棉繩勒緊不鬆脫, method: 目測}
+  note: 補寫依據：拍鬆與綑綁屬前置備料，不另計火力；生肉以紙巾擦乾，不沖洗。
+- id: a2
+  technique: tech/combine
+  term: 湯鍋放入熱開水與八角、蔥、薑、鹽，大火煮滾
+  inputs: [i_hot_water, i_star_anise, i_scallion, i_ginger, i_salt]
+  outputs: [s_aromatic_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 以大火煮至汽笛聲響後, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯水, target: 大滾、聞得到八角與蔥薑的香氣, method: 目測}
+  note: 補寫依據：家中沒有快鍋，改用湯鍋；水與香料先大火煮滾約 5 分鐘，來源未寫煮滾時間，依煮的常識 180–900 秒取 300 秒。
+- id: a3
+  technique: tech/lu
+  term: 放入綑好的雞腿，轉小火煮至肉熟
+  inputs: [s_tied_chicken, s_aromatic_water]
+  outputs: [s_cooked_chicken]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火續煮約5分鐘即熄火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子戳得穿、流出的湯汁清澈沒有血水, method: 筷子戳}
+  note: 補寫依據：快鍋改成湯鍋後續煮時間拉長，1200 公克去骨雞腿以小火煮 20–25 分鐘至熟，落在燉滷 900–5400 秒的常識範圍；後台食安參考禽肉 74°C。
+- id: a4
+  technique: tech/combine
+  term: 撈出雞腿，挑去蔥、薑、八角，放涼
+  inputs: [s_cooked_chicken]
+  outputs: [s_cooled_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁與雞腿, target: 摸起來不燙手、降到室溫, method: 手摸}
+  note: 補寫依據：來源只寫待稍涼，放涼時間未寫，依一般室溫放涼約 15–20 分鐘；湯汁留著一起浸泡。
+- id: a5
+  technique: tech/marinate
+  term: 倒入紹興酒拌勻，冷藏浸泡至入味
+  inputs: [s_cooled_chicken, i_shaoxing_wine]
+  outputs: [s_marinated_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 14400, max_s: 43200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿肉, target: 切開顏色均勻、聞起來有酒香, method: 目測與試吃}
+  note: 補寫依據：來源只寫冷藏至入味，時間未寫，依家常做法冷藏 4–12 小時，4 小時可切片，放隔夜更入味。
+- id: a6
+  technique: tech/cut
+  term: 取出切片，淋上香油盛盤
+  inputs: [s_marinated_chicken, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切片, target: 厚薄一致、排在盤上不散開, method: 目測}
+  note: 補寫依據：切片與盛盤約 5 分鐘；香油在盛盤後才淋，份量依來源為少許。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冰涼上桌，切好取出後 2 小時內吃完；整塊泡在汁裡蓋好冷藏，3 天內吃完, method: null, evidence: null, note: 補寫依據：冷盤離開冰箱過久容易變質，室溫不超過 2 小時；煮熟禽肉冷藏一般 3–4 天內吃完，取保守的 3 天。}
+  sensory_target: {color: 肉色白嫩、邊緣帶淡琥珀酒色, taste: 酒香清雅、鹹味溫和, texture: 肉質軟嫩多汁、切片不易散}
+notes: {total_min: '305', time_basis: 補寫依據：備料 10 分鐘＋煮滾 5 分鐘＋小火煮 25 分鐘＋放涼 20 分鐘＋冷藏 240 分鐘＋切片 5 分鐘＝305 分鐘，超過 20 分鐘，屬週末菜。}

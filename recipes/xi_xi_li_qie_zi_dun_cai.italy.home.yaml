@@ -1,0 +1,199 @@
+schema_version: '1.0'
+recipe:
+  id: xi_xi_li_qie_zi_dun_cai.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_xi_li_qie_zi_dun_cai
+  name:
+    zh_hant: 西西里茄子燉菜
+    zh_hans: 西西里茄子炖菜
+    en: "Caponata, Sicilian Style"
+  variant: 義式家常版
+  summary: 茄子先分次炸軟，關火後才拌進醋與砂糖調成的酸甜醬汁，冷著吃更對味。
+  cuisine:
+  - {id: cuisine/italian, basis: 以醋與砂糖做甜酸調味、蔬菜分別處理再合鍋的義大利家常前菜做法, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自西西里島的茄子甜酸燉菜，主來源標示菜系為義大利菜、西西里菜, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 主來源標示 4 人份；茄子 500 公克換算每人份約 125 公克}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 世界ごはん〈卡波那塔（Caponata）的做法｜用糖醋汁把炸茄子攏在一起的西西里風味〉
+    url: "https://sekaigohan.com/zh-TW/recipes/europe/italy/caponata"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源。份量與步驟數字全部取自本頁：4 人份、準備 20 分鐘、烹飪 40 分鐘、總計 2 小時；炸茄子與醬汁分開做，關火後才合。
+  - id: S2
+    title: 在橄欖油在葡萄酒在地中海旁〈食譜｜西西里茄子燉菜〉
+    url: "https://josvino.com/post/caponata"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源。同樣把炸茄子與炒料分開放涼再組合，成品鋪在烤過的麵包片上吃；份量數字不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_eggplant
+  concept: ing/eggplant
+  label: 茄子
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 茄子 500克, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: 芹菜 150克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: 洋蔥 150克, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 熟透的番茄
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 熟透的番茄 200克, evidence: S1, status: sourced}
+- id: i_olive
+  concept: ing/green_olive
+  label: 青橄欖（無核）
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 青橄欖（無核） 80克, evidence: S1, status: sourced}
+- id: i_capers
+  concept: ing/capers
+  label: 酸豆
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 酸豆 20克, evidence: S1, status: sourced}
+- id: i_basil
+  concept: ing/thai_basil
+  label: 羅勒
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 羅勒 3克, evidence: S1, status: sourced}
+- id: i_wine_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白葡萄酒醋
+  role: 調料
+  qty: {value: 30, unit: ml, raw_text: 白葡萄酒醋 30毫升, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 砂糖 20克, evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 濃縮番茄糊
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 番茄醬（濃縮） 15克, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 橄欖油 30克, evidence: S1, status: sourced}
+- id: i_fry_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 300, unit: ml, raw_text: 炸油 約300毫升, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 鹽 0–1克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 30, unit: ml, raw_text: 水 30毫升, evidence: S1, status: sourced}
+states:
+- {id: s_veg_cut, label: 切好的蔬菜, role: intermediate}
+- {id: s_eggplant_fried, label: 炸好的茄子, role: intermediate}
+- {id: s_soffritto, label: 炒香的洋蔥與芹菜, role: intermediate}
+- {id: s_sauce, label: 番茄橄欖醬汁, role: intermediate}
+- {id: s_sauce_sweet_sour, label: 糖醋醬汁, role: intermediate}
+- {id: s_caponata, label: 拌好的燉菜, role: intermediate}
+- {id: s_final, label: 西西里茄子燉菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切蔬菜，瀝掉漬汁
+  inputs: [i_eggplant, i_celery, i_onion, i_tomato, i_olive, i_capers]
+  outputs: [s_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 工作約 15 分鐘。茄子帶皮切成 2.5 公分見方，洋蔥切成 5 毫米薄片。, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 茄子與蔬菜, target: 大小一致、茄子表面乾爽沒有水氣, method: 目測}
+  note: 茄子帶皮切 2.5 公分見方、洋蔥切 5 毫米薄片、芹菜去筋切 5 毫米寬、番茄切 2 公分見方；橄欖對半切、酸豆瀝掉漬汁。切好的茄子不泡水，表面用紙擦乾。備料階段不動火。
+- id: a2
+  technique: tech/pan_fry
+  term: 少量分次炸茄子
+  inputs: [s_veg_cut, i_fry_oil]
+  outputs: [s_eggplant_fried]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火加熱，使油溫達到 170–180℃, evidence: S1}
+    duration: {min_s: 720, max_s: 900, raw: 茄子分 3 次左右炸，每次 4–5 分鐘，時不時翻面。, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 炸茄子, target: 表面呈淡淡的金黃色、稜角稍稍變圓，筷子輕壓中心能感覺柔軟, method: 目測與筷壓}
+  note: 湯鍋倒入約 300 毫升炸油、油深約 2 公分，不超過鍋深的一半。用木筷插入油中，周圍冒出細密小泡就是可以下鍋的溫度。一次不要全放，油溫掉了先回升再放下一批，炸好攤在網架或紙上瀝油。
+- id: a3
+  technique: tech/aromatics
+  term: 炒洋蔥和芹菜
+  inputs: [s_veg_cut, i_olive_oil]
+  outputs: [s_soffritto]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 另一口平底鍋裡放 30 克橄欖油，中小火炒洋蔥 5 分鐘，炒到透明發亮、邊緣淡淡上色。接著加入芹菜，中小火炒 3 分鐘, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 中小火炒洋蔥 5 分鐘…接著加入芹菜，中小火炒 3 分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥與芹菜, target: 洋蔥透明發亮、邊緣淡淡上色，芹菜開始變軟但仍有嚼勁, method: 目測與試吃}
+  note: 焦色突然變深就調小火，燒黑的部分不要用水化開拌進整鍋。這一步還不要放茄子。
+- id: a4
+  technique: tech/braise_red
+  term: 煮番茄與橄欖酸豆
+  inputs: [s_soffritto, i_water]
+  outputs: [s_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火煮到咕嘟咕嘟冒泡後轉小火，蓋上蓋子煮 12–15 分鐘, evidence: S1}
+    duration: {min_s: 720, max_s: 900, raw: 蓋上蓋子煮 12–15 分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 番茄散開、芹菜軟到能咬動，用鍋鏟在鍋底劃過能短暫看到鍋底、水不會馬上湧回來, method: 目測}
+  note: 中途拌 1–2 次。水分多就揭蓋用稍弱的中火再煮 2–3 分鐘；快焦時補 15 毫升水。
+- id: a5
+  technique: tech/combine
+  term: 煮糖醋汁
+  inputs: [s_sauce, i_wine_vinegar, i_sugar, i_tomato_paste]
+  outputs: [s_sauce_sweet_sour]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 不蓋蓋子，中火加熱 2–3 分鐘, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: 不蓋蓋子，中火加熱 2–3 分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 糖醋醬汁, target: 起泡、砂糖化開，醋刺鼻的氣味緩和但還留著酸香, method: 目測與聞味}
+  note: 白葡萄酒醋、砂糖與濃縮番茄糊先在小碗裡拌勻再下鍋。改用其他醋時，一開始先放 20 毫升。不要把酸味全部揮發掉。
+- id: a6
+  technique: tech/combine
+  term: 關火拌入炸茄子
+  inputs: [s_eggplant_fried, s_sauce_sweet_sour, i_basil, i_salt]
+  outputs: [s_caponata]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燉菜, target: 每塊茄子表面都裹上醬汁，稜角還在、沒有被壓碎, method: 目測}
+  note: 補寫依據：來源寫明茄子要在關火之後加、翻 2–3 次即可，未給時間；拌合不動火，時間依一般家庭做法估 1 分鐘。鹽在 0–1 克範圍內，試過味道再補。
+- id: a7
+  technique: tech/combine
+  term: 分裝冷藏
+  inputs: [s_caponata]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 冷藏約 60 分鐘讓味道融合, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 成品, target: 中心也冰透，酸甜與橄欖香融合, method: 目測與試吃}
+  note: 分裝薄薄一層到 2 個乾淨的淺容器，不要整鍋放室溫等涼。裝飾用的羅勒從 3 克里先留一點起來。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 從冷藏取出要吃的份量、冷著上桌，沒吃完立刻放回冷藏, method: null, evidence: null, note: 補寫依據：主來源寫明冷著吃、只取要吃的量；常溫放置累計不超過 2 小時（天氣很熱時 1 小時內）要冷藏。}
+  sensory_target: {color: 茄子深紫襯著番茄紅與橄欖綠，醬汁紅亮, taste: 酸甜平衡、醋香不刺鼻，橄欖與酸豆帶出鹹鮮, texture: 茄子軟糯卻保有稜角，芹菜還留一點嚼勁}
+notes: {total_min: '120', time_basis: 補寫依據：週末菜，備料 15 分鐘＋炸茄子 12–15 分鐘＋炒洋蔥芹菜 8 分鐘＋煮醬 12–15 分鐘＋煮糖醋汁 2–3 分鐘＋拌合 1 分鐘＋冷藏 60 分鐘，合計約 2 小時。}

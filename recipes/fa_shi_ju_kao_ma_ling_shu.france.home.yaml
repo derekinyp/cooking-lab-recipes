@@ -1,0 +1,137 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_ju_kao_ma_ling_shu.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_ju_kao_ma_ling_shu
+  name:
+    zh_hant: 法式焗烤馬鈴薯
+    zh_hans: 法式焗烤马铃薯
+    en: "Gratin Dauphinois, French Home Style"
+  variant: 法式家常版
+  summary: 馬鈴薯薄片層層疊入大蒜鮮奶油，厚底鍋加蓋慢烘，底部金黃、切面綿密。
+  cuisine:
+  - {id: cuisine/french, basis: 法國多菲內地區的傳統配菜，以馬鈴薯、鮮奶油與大蒜低溫慢烘而成, claim: primary, evidence: S1}
+  - {id: region/france, basis: 源自法國東南部的多菲內地區, claim: primary, evidence: S1}
+  servings: {value: 6, status: sourced, note: 來源標示份量為 6 人份，與主料總重每人份 100–150 公克相符}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Meowchelin〈法式焗烤馬鈴薯〉
+    url: "https://themeowchelin.com/recipe/gratin-dauphinois"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：6 人份材料、三段式作法、火力與熟度判斷完整
+  extracted_by: [doubao]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 馬鈴薯 1 kg, evidence: S1, status: sourced}
+- id: i_heavy_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 鮮奶油 400 ml, evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 牛奶 200 ml, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 大蒜 2 瓣, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 1 小匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 白胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以半小匙估算，可依口味增減}
+- id: i_nutmeg
+  concept: ing/nutmeg
+  label: 肉荳蔻
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 肉荳蔻 1/4 小匙, evidence: S1, status: sourced}
+- id: i_unsalted_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 10, unit: g, qualitative: 少許, raw_text: 無鹽奶油 少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，以 10 公克估算塗鍋壁的用量}
+states:
+- {id: s_potato_sliced, label: 馬鈴薯薄片, role: intermediate}
+- {id: s_cream_mixture, label: 大蒜鮮奶油液, role: intermediate}
+- {id: s_assembled, label: 排疊完成的生料, role: intermediate}
+- {id: s_baked, label: 慢烘完成的馬鈴薯, role: intermediate}
+- {id: s_final, label: 法式焗烤馬鈴薯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 馬鈴薯削皮切成 2–3 公釐薄片，不泡水；大蒜切半塗抹鍋壁，再抹一層薄奶油
+  inputs: [i_potato, i_garlic, i_unsalted_butter]
+  outputs: [s_potato_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 準備材料 10 min, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 馬鈴薯片厚度, target: 每片 2–3 公釐，厚薄一致, method: 目測}
+  note: 不泡水是為了保留表面澱粉，讓層層黏合；大蒜切半先抹鍋壁，剩下的切末留給奶液
+- id: a2
+  technique: tech/combine
+  term: 鮮奶油、牛奶、蒜末、鹽、白胡椒與肉荳蔻入湯鍋，中火加熱至鍋邊冒小泡後離火
+  inputs: [i_heavy_cream, i_milk, i_garlic, i_salt, i_white_pepper, i_nutmeg]
+  outputs: [s_cream_mixture]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火加熱至微滾, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 煮奶液 5 min, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鍋邊, target: 冒出小泡、微滾但未大滾, method: 目測}
+  note: 微滾就離火，大滾會讓鮮奶油油脂分離
+- id: a3
+  technique: tech/combine
+  term: 馬鈴薯片像魚鱗般一層層排入鍋中，每排一層淋少許奶液，最後淋上剩餘奶液
+  inputs: [s_potato_sliced, s_cream_mixture]
+  outputs: [s_assembled]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 組裝 5 min, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 最上層, target: 奶液略蓋過馬鈴薯片, method: 目測}
+  note: 奶液要蓋過最上層，慢烘後才不會乾
+- id: a4
+  technique: tech/lu
+  term: 蓋上鍋蓋，小火慢烘 60 分鐘，直到竹籤插入中心沒有阻力
+  inputs: [s_assembled]
+  outputs: [s_baked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 3600, max_s: 3600, raw: 烤 60 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 中心, target: 竹籤插入沒有阻力, method: 竹籤測試}
+  note: 補寫依據：家中沒有烤箱，改用厚底平底鍋加蓋慢煮；火力依燉滷常識表取小火，加熱時間沿用來源的 60 分鐘，厚底鍋可避免底部燒焦
+- id: a5
+  technique: tech/pan_fry
+  term: 開蓋轉中大火，讓湯汁收乾、底部金黃，約 3–5 分鐘
+  inputs: [s_baked]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋底, target: 金黃微焦、湯汁收乾, method: 目測}
+  note: 補寫依據：來源以最後十分鐘高溫讓表面金黃，改以中大火收汁上色，時間依炒的常識表取 3–5 分鐘
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 20 分鐘內食用, method: null, evidence: null, note: 補寫依據：奶液降溫後會凝結，溫熱時口感最佳}
+  sensory_target: {color: 底部金黃、切面奶白, taste: 奶香濃郁，帶大蒜與肉荳蔻清香, texture: 綿密濕潤，切片完整不散}
+notes: {total_min: '85', time_basis: 補寫依據：準備 10 分鐘＋煮奶液 5 分鐘＋組裝 5 分鐘＋加蓋慢烘 60 分鐘＋收汁上色 5 分鐘，共 85 分鐘，列為週末菜}

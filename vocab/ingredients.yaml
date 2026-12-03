@@ -648,3 +648,10 @@ concepts:
   - {id: ing/pickled_cucumber_onion, zh: 迷你酸小黃瓜與醃小洋蔥, note: "瑞士起司鍋 2026-12-02"}
   - {id: ing/gruyere, zh: 格呂耶爾起司, note: "瑞士起司鍋 2026-12-02"}
   - {id: ing/vacherin, zh: 弗里堡瓦什寒起司, note: "瑞士起司鍋 2026-12-02"}
+  - {id: ing/rice, zh: 在來米, note: "鼎邊糊 2026-12-02"}
+  - {id: ing/dried_shrimp_shell, zh: 蝦糠, note: "鼎邊糊 2026-12-02"}
+  - {id: ing/shrimp_paste, zh: 蝦醬, note: "鼎邊糊 2026-12-02"}
+  - {id: ing/green_olive, zh: 青橄欖, note: "西西里茄子燉菜 2026-12-02"}
+  - {id: ing/basil, zh: 新鮮羅勒葉, note: "番茄紅醬義大利麵 2026-12-02"}
+  - {id: ing/pork_front_trotter, zh: 豬前蹄, note: "隆江豬腳 2026-12-02"}
+  - {id: ing/braised_egg, zh: 滷蛋, note: "隆江豬腳 2026-12-02"}

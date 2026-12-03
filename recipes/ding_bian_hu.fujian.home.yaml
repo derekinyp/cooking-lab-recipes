@@ -1,0 +1,169 @@
+schema_version: '1.0'
+recipe:
+  id: ding_bian_hu.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ding_bian_hu
+  name:
+    zh_hant: 鼎邊糊
+    zh_hans: 鼎边糊
+    en: "Fuzhou Rice Batter Soup, Home Style"
+  variant: 家常版
+  summary: 濃米漿沿燒熱的鍋邊烙成薄粿片，鏟進蝦糠、蜆仔與蝦皮熬的清湯裡，湯鮮粿滑，是福州來的家常湯食。
+  cuisine:
+  - {id: cuisine/min, basis: 鼎邊糊是福州名小吃, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 源自福州沿海的米漿小吃，舊稱鍋邊糊, claim: primary, evidence: S1}
+  servings: {value: 10, status: inferred, note: 補寫依據：米漿 800 公克、清水 1000 與 500 毫升、蜆仔 200 公克加上配料約 2.7 公升，以每碗約 270 毫升計，約可盛 10 碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 福州新聞網〈鼎邊糊〉
+    url: "https://news.fznews.com.cn/node/10444/20150923/560221497486c.shtml"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料、份量與步驟均依此頁，頁面另附鼎邊糊的由來與抗倭故事。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice
+  concept: ing/rice_flour
+  label: 在來米粉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: null, evidence: null, status: inferred, note: 補寫依據：來源用大米泡 2 小時再磨漿；家裡沒有磨漿的器具，改用市售在來米粉直接調漿；來源一碗米漿約 800 公克，取米粉 300 公克加水 600 毫升，約 900 公克米漿。}
+- id: i_water_grind
+  concept: ing/water
+  label: 清水（調米漿用）
+  role: 液體
+  qty: {value: 600, unit: ml, raw_text: null, evidence: null, status: inferred, note: 補寫依據：在來米粉與水約 1：2，調成能掛在湯匙上、慢慢流下的濃米漿。}
+- id: i_water_1000
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 大鍋內加清水1000克, evidence: S1, status: sourced}
+- id: i_water_500
+  concept: ing/water
+  label: 清水（第二次）
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 此時鍋內再加水500克，依此法分數次將米漿繞澆完畢。, evidence: S1, status: sourced}
+- id: i_dried_shrimp_shell
+  concept: ing/dried_shrimp_shell
+  label: 蝦糠
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 將蝦糠裝進小紗布袋內、北口，放鍋內，加水用中火熬成蝦湯。, evidence: S1, status: inferred, note: 補寫依據：來源未給蝦糠份量，依熬一鍋湯的用量取 20 公克。}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 蝦皮
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 香菇、蝦皮、蔥, evidence: S1, status: inferred, note: 補寫依據：來源只列材料未給份量，依家常爆香用量取 15 公克。}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 泡发香菇，洗净，切条, evidence: S1, status: inferred, note: 補寫依據：來源未給朵數，依十碗湯的份量取 4 朵。}
+- id: i_dried_anchovy
+  concept: ing/dried_anchovy
+  label: 丁香魚乾
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 丁香魚乾除去雜質, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依爆香用量取 25 公克。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥、蒜洗淨切段, evidence: S1, status: inferred, note: 補寫依據：來源未給數量，取 2 根。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 輔料
+  qty: {value: 2, unit: clove, raw_text: 蔥、蒜洗淨切段, evidence: S1, status: inferred, note: 補寫依據：來源未給數量，取 2 瓣。}
+- id: i_peanut_oil
+  concept: ing/peanut_oil
+  label: 花生油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 在鍋的內邊抹勻一圈花生油, evidence: S1, status: inferred, note: 補寫依據：來源未給油量，爆香與抹鍋邊合計取 2 大匙。}
+- id: i_clam
+  concept: ing/clam
+  label: 蜆仔
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 蜆子汁, evidence: S1, status: inferred, note: 補寫依據：來源材料列蜆子汁與蜆貝湯，未寫做法，以 200 公克蜆仔下鍋煮開取汁。}
+- id: i_shrimp_sauce
+  concept: ing/shrimp_paste
+  label: 蝦醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 蝦醬（海南）, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，取 1 小匙；部分蝦醬帶辣，另行加在碗裡。}
+  optional: true
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 調準口味，裝碗即成。, evidence: S1, status: inferred, note: 補寫依據：來源只寫調準口味，未給鹽量，取 1 小匙邊試邊加。}
+states:
+- {id: s_rice_slurry, label: 濃米漿, role: intermediate}
+- {id: s_shrimp_broth, label: 蝦湯, role: intermediate}
+- {id: s_toppings, label: 爆香配料, role: intermediate}
+- {id: s_batter_sheets, label: 鍋邊粿片, role: intermediate}
+- {id: s_final, label: 鼎邊糊, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 在來米粉加清水攪成濃米漿，靜置一下
+  inputs: [i_rice, i_water_grind]
+  outputs: [s_rice_slurry]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米漿, target: 攪到沒有粉粒，能掛在湯匙背上、慢慢流下, method: 目測}
+  note: 補寫依據：來源大米浸泡 2 小時後磨漿；家用改在來米粉直接調漿，靜置 10 分鐘讓粉吸水。
+- id: a2
+  technique: tech/combine
+  term: 蝦糠裝紗布袋，加清水以中火熬成蝦湯
+  inputs: [i_dried_shrimp_shell, i_water_1000]
+  outputs: [s_shrimp_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯色與氣味, target: 湯色轉淡橙、聞得到蝦殼香, method: 目測}
+  note: 補寫依據：來源只寫中火熬成蝦湯，未給時間，依煮湯常識以中火 5 至 10 分鐘。
+- id: a3
+  technique: tech/aromatics
+  term: 香菇泡軟切條，丁香魚乾去雜質，蔥切段、蒜拍碎，與蝦皮一起用花生油爆香
+  inputs: [i_shiitake, i_dried_anchovy, i_scallion, i_garlic, i_dried_shrimp, i_peanut_oil]
+  outputs: [s_toppings]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香氣與顏色, target: 蔥蒜香氣冒出、丁香魚乾邊緣微焦, method: 目測與聞香}
+  note: 補寫依據：來源寫「起油鍋編熟」未給火力與時間，依爆香常識以中火 1.5 至 3 分鐘。
+- id: a4
+  technique: tech/pan_fry
+  term: 蝦湯入炒鍋大火燒熱，鍋邊抹花生油，分兩回舀米漿沿鍋邊澆一圈，加蓋悶至起卷再鏟入湯中，中間補一次清水
+  inputs: [s_shrimp_broth, s_rice_slurry, i_peanut_oil, i_water_500]
+  outputs: [s_batter_sheets]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火燒至七成熱, evidence: S1}
+    duration: {min_s: 240, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋邊米漿, target: 邊緣翹起成卷、中間凝固不流動, method: 目測}
+  note: 補寫依據：來源寫「悶片刻」未給秒數，依烙粿常識每回約 2 至 3.5 分鐘，兩回合計 4 至 7 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 放入爆香配料、蜆仔與蝦醬，與粿片一起煮至蜆仔開殼，加鹽調準口味
+  inputs: [s_batter_sheets, s_toppings, i_clam, i_shrimp_sauce, i_salt]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蜆仔與粿片, target: 蜆仔殼開、粿片滑透、湯頭鮮味融合, method: 目測與試吃}
+  note: 補寫依據：來源只寫「一起煮熟，調準口味」，未給火力與時間，依煮湯常識以中火 3 至 8 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛碗，15 分鐘內吃完, method: null, evidence: null, note: 補寫依據：粿片浸久會糊軟，離火即上桌。}
+  sensory_target: {color: 湯色清中帶白，粿片雪白, taste: 蜆仔與蝦皮的鮮、蝦醬的鹹香, texture: 粿片滑嫩帶Q，湯汁清爽}
+notes: {total_min: '53', time_basis: 補寫依據：備料 15 分鐘，調米漿靜置 10 分鐘，熬蝦湯 10 分鐘、爆香 3 分鐘、烙漿 7 分鐘、煮成 8 分鐘，合計 53 分鐘，屬週末菜。}
