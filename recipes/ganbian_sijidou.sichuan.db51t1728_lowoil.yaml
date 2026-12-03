@@ -130,7 +130,7 @@ actions:
     note: 補寫依據：四季豆 250 公克洗淨、去筋、切段並吸乾水分，依蔬菜每 300 公克備料約 3–5 分鐘估 3–5 分鐘。
   - id: g4
     technique: tech/dry_fry
-    term: 平底鍋少油，把四季豆鋪平煸到表皮皺縮（取代官方的 150°C 過油）
+    term: 平底鍋少油，把四季豆鋪平煸到表皮皺縮（取代官方過油）
     requires_state: [s_pork_crumble]
     constraint: "家庭安排（推論）：與肉臊共用同一只平底鍋，肉臊炒好盛起後才開始這一步"
     inputs: [s_beans_cut, g_oil_beans]

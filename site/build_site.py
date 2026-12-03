@@ -3,7 +3,7 @@
 用法：python3 site/build_site.py            # 產生 docs/
       python3 site/build_site.py --fonts    # 另外重做字型子集（需要設計規範原始字型）
 """
-import html, json, math, os, re, shutil, sys
+import hashlib, html, json, math, os, re, shutil, sys
 from pathlib import Path
 import yaml
 
@@ -12,6 +12,15 @@ SITE = ROOT / 'site'
 OUT = ROOT / 'docs'
 ASSET_VER = 'zd-1.2.1'
 E = lambda s: html.escape(str(s), quote=True)
+
+def asset_href(depth, name):
+    """靜態檔加上內容雜湊，避免瀏覽器沿用上一版 site.js（篩選欄位改名後舊腳本會讓勾選失效）。"""
+    p = SITE / 'static' / name
+    if not p.exists():
+        return f'{depth}assets/{name}'
+    v = hashlib.sha1(p.read_bytes()).hexdigest()[:10]
+    return f'{depth}assets/{name}?v={v}'
+
 
 try:
     import opencc
@@ -683,7 +692,7 @@ def head(title, depth='', *, description=None, page='', image=None, image_alt=No
 <link rel="stylesheet" href="{a}/fonts/fonts.css">
 <link rel="stylesheet" href="{a}/tokens.css">
 <link rel="stylesheet" href="{a}/components.css">
-<link rel="stylesheet" href="{depth}assets/site.css">
+<link rel="stylesheet" href="{asset_href(depth, 'site.css')}">
 </head>
 <body class="zd">'''
 
@@ -898,7 +907,7 @@ def recipe_page(m):
 {also_html(m)}</main>
 {FOOT}
 <script>window.ZD_CONV={json.dumps([[it.get('g_per_tbsp'), it.get('g_per_piece'), it.get('piece')] for it in CONV['items']], ensure_ascii=False)};window.ZD_KEY={json.dumps(m['slug'])};</script>
-<script src="../assets/site.js"></script>
+<script src="{asset_href('../', 'site.js')}"></script>
 </body></html>'''
     desc = share_description(m)
     og = f'assets/photos/{m["slug"]}.og.jpg' if photo else None
@@ -1120,8 +1129,8 @@ def index_page(models, plan):
 </main>
 {FOOT}
 <script src="assets/fuse.min.js"></script>
-<script src="assets/find.js"></script>
-<script src="assets/site.js"></script>
+<script src="{asset_href('', 'find.js')}"></script>
+<script src="{asset_href('', 'site.js')}"></script>
 </body></html>'''
     return head("振達廚房｜ChenTa's Kitchen", '', page='index.html') + body
 

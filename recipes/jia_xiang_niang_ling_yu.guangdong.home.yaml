@@ -17,15 +17,15 @@ recipe:
   status: cross_checked
   sources:
   - id: S1
-    title: 德國寶食譜〈家鄉釀鯪魚〉
-    url: "https://www.germanpool.com/chi/cooking/recipe_page.php?id=495"
+    title: 百度經驗〈家鄉釀鯪魚〉
+    url: "https://jingyan.baidu.com/article/eb9f7b6dd43e1bc69364e8dc.html"
     level: C
     type: web
     accessed: '2026-12-04'
     note: 主來源，材料與五個步驟皆依此頁；頁面標示 30 分鐘以下。
   - id: S2
     title: 大廚網〈煎釀鯪魚〉
-    url: "https://zh.dachu.co/recipe/387688"
+    url: "https://www.dachu.co/recipe/387686"
     level: C
     type: web
     accessed: '2026-12-04'

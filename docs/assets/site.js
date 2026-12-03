@@ -14,7 +14,7 @@
     function loadPy(){if(pyState)return;pyState=1;
       fetch('assets/pinyin.json').then(function(r){return r.json();}).then(function(j){finder=ZDFind.create(Fuse,recs,j);pyState=2;run();}).catch(function(){pyState=0;});}
     function vals(c,k){return (c.dataset[k]||'').split('|');}
-    function sel(){var s={};KEYS.forEach(function(k){s[k]=[];});boxes.forEach(function(b){if(b.checked)s[b.name].push(b.value);});return s;}
+    function sel(){var s={};KEYS.forEach(function(k){s[k]=[];});boxes.forEach(function(b){if(!s[b.name])s[b.name]=[];if(b.checked)s[b.name].push(b.value);});return s;}
     function ok(c,s,skip){for(var i=0;i<KEYS.length;i++){var k=KEYS[i];if(k===skip||!s[k].length)continue;var v=vals(c,k);
       if(!s[k].some(function(x){return v.indexOf(x)>=0;}))return false;}return true;}
     function run(){
