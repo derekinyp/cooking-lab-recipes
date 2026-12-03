@@ -1,0 +1,236 @@
+schema_version: '1.0'
+recipe:
+  id: mao_xue_wang.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mao_xue_wang
+  name:
+    zh_hant: 毛血旺
+    zh_hans: 毛血旺
+    en: "Mao Xue Wang, Sichuan Home Style"
+  variant: 川式家常版
+  summary: 鴨血、豬血與黃喉在湯底裡短煮，連湯鋪在炒軟的豆芽上；麻辣紅油另外炒好裝碗，想吃辣的自己加、血旺軟嫩。
+  cuisine:
+  - {id: cuisine/chuan, basis: 以牛油火鍋底料與郫縣豆瓣炒出紅油，再下血旺與葷料短煮，是川渝麻辣紅湯的作法, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 一般視為重慶江湖菜代表，川渝館子與家庭都常做, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源寫四人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Chinese Food Atlas〈毛血旺：重慶江湖菜裡的鴨血、毛肚、鱔魚和黃喉〉
+    url: "https://www.chinesefoodatlas.com/zh/foods/maoxuewang/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：四人份材料與五個步驟完整，材料份量與步驟時間全部取自本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck_blood
+  concept: ing/duck_blood
+  label: 鴨血
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 鴨血 500 克, evidence: S1, status: sourced}
+- id: i_pork_blood
+  concept: ing/pork_blood
+  label: 豬血
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 牛毛肚 300 到 500 克, evidence: S1, status: inferred, note: 補寫依據：毛肚在台灣不好買，依清單改用豬血，份量沿用原文毛肚的 300 克；來源也提到有的地方用豬血}
+- id: i_pork_aorta
+  concept: ing/pork_aorta
+  label: 豬黃喉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 豬黃喉兩條, evidence: S1, status: sourced}
+- id: i_eel
+  concept: ing/eel
+  label: 鱔魚
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 現殺去骨的鱔魚 300 克（可不放）, evidence: S1, status: sourced}
+  optional: true
+- id: i_ham_sausage
+  concept: ing/ham
+  label: 火腿腸
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 火腿腸一根或午餐肉少許, evidence: S1, status: sourced, qualitative: 少許}
+- id: i_soybean_sprout
+  concept: ing/bean_sprouts
+  label: 黃豆芽
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 黃豆芽一把，鳳尾兩顆, evidence: S1, status: sourced, qualitative: 一把}
+- id: i_celtuce_tip
+  concept: ing/celtuce_tip
+  label: 鳳尾（萵苣筍尖）
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 鳳尾兩顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜、姜、小米辣各20克，切碎, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜、姜、小米辣各20克，切碎, evidence: S1, status: sourced}
+- id: i_bird_chili
+  concept: ing/bird_chili
+  label: 朝天椒
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 蒜、姜、小米辣各20克，切碎, evidence: S1, status: sourced}
+  optional: true
+- id: i_beef_tallow_base
+  concept: ing/beef_tallow_hotpot_base
+  label: 牛油火鍋底料
+  role: 調料
+  qty: {value: 60, unit: g, raw_text: 牛油火鍋底料 60 克, evidence: S1, status: sourced}
+  optional: true
+- id: i_doubanjiang
+  concept: ing/pixian_doubanjiang
+  label: 郫縣豆瓣
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 郫縣豆瓣 20 克, evidence: S1, status: sourced}
+  optional: true
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 干辣椒20克，剪成小段, evidence: S1, status: sourced}
+  optional: true
+- id: i_green_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 青花椒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 青花椒、白芝麻、辣椒面、香菜, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，以 1 小匙估計。, qualitative: 少許}
+  optional: true
+- id: i_white_sesame
+  concept: ing/white_sesame
+  label: 白芝麻
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 青花椒、白芝麻、辣椒面、香菜, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，以 1 小匙估計。, qualitative: 少許}
+- id: i_chili_flakes
+  concept: ing/chili_powder
+  label: 辣椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 青花椒、白芝麻、辣椒面、香菜, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，以 1 小匙估計。, qualitative: 少許}
+  optional: true
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 青花椒、白芝麻、辣椒面、香菜, evidence: S1, status: inferred, note: 補寫依據：來源只寫香菜，未給份量，以一小把估計。, qualitative: 少許}
+- id: i_rapeseed_oil
+  concept: ing/rapeseed_oil
+  label: 菜籽油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, raw_text: 锅里下几勺菜籽油烧到冒烟, evidence: S1, status: inferred, note: 補寫依據：來源寫「幾勺」，全菜分兩次用，炒料 3 大匙、最後潑油 1 大匙。, qualitative: 適量}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 用鹽、白胡椒粉和一點白糖調味, evidence: S1, status: inferred, note: 補寫依據：來源只寫鹽，未給份量，以 1 小匙為基準，邊嘗邊補。, qualitative: 適量}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 用鹽、白胡椒粉和一點白糖調味, evidence: S1, status: inferred, note: 補寫依據：來源只寫白胡椒粉，未給份量，以 1 小匙估計。, qualitative: 適量}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 用鹽、白胡椒粉和一點白糖調味, evidence: S1, status: inferred, note: 補寫依據：來源寫「一點白糖」，以 1 小匙估計。, qualitative: 少許}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 鱔魚加一點料酒焯 30 秒, evidence: S1, status: inferred, note: 補寫依據：來源寫「一點料酒」，以 1 大匙估計；料酒在台灣寫米酒。, qualitative: 少許}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 加約500毫升清水燒開, evidence: S1, status: sourced}
+states:
+- {id: s_blanched, label: 汆燙好的血旺與葷料, role: intermediate}
+- {id: s_veg_base, label: 碗底炒配菜, role: intermediate}
+- {id: s_aromatic_oil, label: 辛香料油, role: intermediate}
+- {id: s_soup, label: 湯底, role: intermediate}
+- {id: s_assembled, label: 連湯盛盆的血旺, role: intermediate}
+- {id: s_final, label: 毛血旺, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 鴨血與豬血切厚片，與黃喉、鱔魚分別汆燙，鱔魚汆燙時加一點米酒，撈起瀝乾
+  inputs: [i_duck_blood, i_pork_blood, i_pork_aorta, i_eel, i_cooking_wine]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 鴨血切厚片，在加了鹽的開水裡汆燙 30 秒, evidence: S1}
+    duration: {min_s: 10, max_s: 30, raw: 鴨血切厚片，在加了鹽的開水裡汆燙 30 秒；毛肚和黃喉燙 10 秒；鱔魚加一點米酒汆燙 30 秒，沖洗乾淨, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨血, target: 外層定型、輕按仍軟嫩，切面沒有生血色, method: 目測與輕按}
+  - {observe: 黃喉, target: 一燙就捲起、仍帶脆度, method: 目測}
+  note: 補寫依據：來源寫鴨血 30 秒、毛肚與黃喉 10 秒、鱔魚 30 秒，豬血比照鴨血 30 秒，整步取 10 到 30 秒；汆燙後撈起瀝乾並以紙巾吸乾水分，生鮮葷料不沖洗。
+- id: a2
+  technique: tech/stir_fry
+  term: 黃豆芽與鳳尾加一撮鹽炒軟，鋪在大碗底
+  inputs: [i_soybean_sprout, i_celtuce_tip, i_salt]
+  outputs: [s_veg_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 黃豆芽和鳳尾加一撮鹽炒一分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豆芽與鳳尾, target: 變軟、邊緣略透、仍帶脆度, method: 目測與試吃}
+  note: 補寫依據：來源只寫炒一分鐘，未寫火力，依炒菜常識以中大火炒 60 秒。
+- id: a3
+  technique: tech/aromatics
+  term: 菜籽油燒到冒煙，下薑、蒜爆香
+  inputs: [i_rapeseed_oil, i_ginger, i_garlic]
+  outputs: [s_aromatic_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 鍋裡下幾勺菜籽油燒到冒煙, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 香氣衝出、蒜末不焦黑, method: 目測與聞香}
+  note: 補寫依據：來源未寫爆香時間，依爆香常識取 30 到 60 秒；油燒到冒煙後下料即轉中火，避免香料焦苦。蒜一半爆香、一半留作面上蒜末。
+- id: a5
+  technique: tech/braise_red
+  term: 加 500 毫升清水燒開，用鹽、白胡椒粉與砂糖調味
+  inputs: [s_aromatic_oil, i_water, i_salt, i_white_pepper, i_white_sugar]
+  outputs: [s_soup]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 加約500毫升清水燒開, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯, target: 大滾、鹹淡適中、尾韻帶一點回甘, method: 目測與試喝}
+  note: 補寫依據：來源未寫燒開時間，依煮湯常識以大火煮 3 到 5 分鐘；鹽、白胡椒粉與砂糖的份量來源只寫「鹽、白胡椒粉和一點白糖」，以食材表標示的 1 小匙為基準邊嘗邊調。
+- id: a6
+  technique: tech/braise_red
+  term: 下鴨血、汆燙好的葷料與火腿腸，燒一分鐘後連湯盛在配菜上
+  inputs: [s_soup, s_blanched, i_ham_sausage, s_veg_base]
+  outputs: [s_assembled]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 放鴨血、葷料和火腿腸，燒一分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨血與葷料, target: 熱透、湯面再次滾起, method: 目測}
+  - {observe: 鱔魚與黃喉, target: 全熟、切口不透明、沒有生腥味, method: 目測與試吃}
+  note: 補寫依據：來源寫燒一分鐘，未寫火力，以中火維持小滾；鱔魚段與黃喉較厚，沒熟就再多煮一會兒。
+- id: a7
+  technique: tech/aromatics
+  term: 另用平底鍋燒熱油，下青花椒、朝天椒、牛油火鍋底料與郫縣豆瓣炒到油色紅亮，關火拌入乾辣椒段與辣椒粉，裝小碗另外上桌；湯盆面上撒白芝麻與香菜
+  inputs: [s_assembled, i_rapeseed_oil, i_green_sichuan_pepper, i_bird_chili, i_beef_tallow_base, i_doubanjiang, i_dried_chili, i_chili_flakes, i_white_sesame, i_cilantro]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 另燒一勺油，燒到很熱, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅油, target: 油色紅亮、豆瓣香氣出來而不苦, method: 目測與聞香}
+  note: 補寫依據：來源是把底料炒進湯裡、最後再潑熱油；依清單「辣另裝」，改成麻辣料另外炒成紅油裝碗，湯底不辣，時間依炒醬料常識 1 到 3 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱整盆上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：這道菜油多保溫，涼了香氣與口感都走味，因此整盆端上桌、當餐吃完。}
+  sensory_target: {color: 湯色清亮、紅油另碗紅亮、面上點綴香菜, taste: 湯底鹹鮮帶一點回甘，加紅油後麻辣鮮香, texture: 鴨血軟嫩、黃喉脆口、豆芽仍帶脆度}
+notes: {total_min: '30', time_basis: 補寫依據：來源寫「半個小時左右，大半功夫在焯水和炒料」，備料約 15 分鐘加上各步驟時間合計約 27 分鐘，取整為 30 分鐘，屬週末菜。}

@@ -1,0 +1,174 @@
+schema_version: '1.0'
+recipe:
+  id: fu_ding_rou_pian.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_ding_rou_pian
+  name:
+    zh_hant: 福鼎肉片
+    zh_hans: 福鼎肉片
+    en: "Fu Ding Pork Slices, Fujian Home Style"
+  variant: 閩式家常版
+  summary: 豬後腿瘦肉打成黏稠肉泥，拌進地瓜粉後刮成薄片下鍋，浮起就熟，湯頭酸香帶紫菜與麻油。
+  cuisine:
+  - {id: cuisine/min, basis: 以肉泥拌粉、刮片入湯的閩菜家常小吃, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 福鼎為福建寧德地方小吃，閩東一帶的家常做法, claim: primary, evidence: S2}
+  servings: {value: 6, status: sourced, note: 主來源標示 5-6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈福鼎肉片 Fuding Smashed Meat Slices〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15654636"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟皆取自本頁，屬家庭可做的版本。
+  - id: S2
+    title: 福建省商務廳〈寧德風味—小吃菜譜：福鼎肉片〉
+    url: "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/fwyfzc/mcpx/202209/t20220912_5990869.htm"
+    level: B
+    type: official
+    accessed: '2026-12-04'
+    note: 佐證：福鼎肉片為福建寧德地方小吃，做法為瘦肉捶打成泥、拌粉後下沸水煮至浮起；份量與步驟仍以主來源為準。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_leg
+  label: 豬後腿瘦肉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 豬後腿肉 500 克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 薑 5 克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 鹽 1.5 茶匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 雞粉 1.5 茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 糖 1.5 茶匙, evidence: S1, status: sourced}
+- id: i_baking_soda
+  concept: ing/baking_soda
+  label: 食用小蘇打
+  role: 調料
+  qty: {value: 4, unit: g, raw_text: 食用小蘇打 4 克, evidence: S1, status: sourced}
+- id: i_ice_water
+  concept: ing/ice_water
+  label: 冰水
+  role: 液體
+  qty: {value: 250, unit: g, raw_text: 冰水 250 克, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty: {value: 250, unit: g, raw_text: 紅薯粉 250 克, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 胡椒粉 適量, evidence: S1, status: sourced}
+- id: i_seaweed
+  concept: ing/laver_sheet
+  label: 紫菜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 紫菜 一小塊, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 醋 適量, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 麻油 適量, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 香菜 1 棵, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 蔥 1 棵, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili
+  label: 辣椒
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: 能吃辣的可以加點辣椒進去, evidence: S1, status: sourced}
+states:
+- {id: s_pork_paste, label: 豬肉泥, role: intermediate}
+- {id: s_seasoned_paste, label: 調味肉泥, role: intermediate}
+- {id: s_dough, label: 拌粉肉泥, role: intermediate}
+- {id: s_slices, label: 熟肉片, role: intermediate}
+- {id: s_final, label: 福鼎肉片, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: 豬後腿瘦肉切小塊，與薑末、50 公克冰水一起剁打成肉泥。
+  inputs: [i_pork, i_ginger, i_ice_water]
+  outputs: [s_pork_paste]
+  tool: tool/knife
+  completion:
+  - {observe: 肉泥, target: 看不見明顯肉塊、質地細緻, method: 目測}
+  note: 補寫依據：家中沒有調理機時，先切小塊再用菜刀反覆剁成泥；豬肉表面用紙巾擦乾，不沖洗。
+- id: a2
+  technique: tech/combine
+  term: 肉泥放進大盆，加鹽、雞粉、砂糖與小蘇打拌勻，順時針攪拌 5 分鐘；再分 3 次加冰水，每次拌到水分吸收再加下一次。
+  inputs: [s_pork_paste, i_salt, i_chicken_powder, i_sugar, i_baking_soda, i_ice_water]
+  outputs: [s_seasoned_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 480, raw: 順時針攪拌5分鐘左右, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉泥, target: 摸起來黏手、看不見殘留水分, method: 手觸}
+  note: 補寫依據：來源寫攪拌 5 分鐘左右，分三次加水另有時間，取 5 至 8 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 分 3 次加入地瓜粉，每次拌到看不見粉粒再加下一次，約拌 10 分鐘。
+  inputs: [s_seasoned_paste, i_starch]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 900, raw: 大概拌10分鐘左右, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉泥, target: 呈粉色、非常黏手, method: 目測與手觸}
+  note: 補寫依據：來源寫拌約 10 分鐘，地瓜粉量較多，拌到看不見粉粒為止，取 10 至 15 分鐘。
+- id: a4
+  technique: tech/blanch
+  term: 煮開一小鍋水，肉泥放菜刀或平盤上，筷子沾熱水後一條一條刮進鍋裡，煮到浮起。
+  inputs: [s_dough]
+  outputs: [s_slices]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片, target: 全部浮在水面、中心不帶粉紅, method: 目測}
+  note: 補寫依據：來源只寫浮起就熟、未寫火力與時間；先大火把水煮滾，下肉片後轉中大火，約 3 至 10 分鐘浮起。
+- id: a5
+  technique: tech/combine
+  term: 碗裡放撕碎的紫菜、雞粉、胡椒粉、醋、蔥花、香菜與麻油，沖入肉片和一點煮肉片的水，攪到調味化開；想吃辣的最後加辣椒。
+  inputs: [s_slices, i_seaweed, i_chicken_powder, i_white_pepper, i_vinegar, i_scallion, i_cilantro, i_sesame_oil, i_chili]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 湯與調味, target: 調味化開、酸香均勻, method: 試吃}
+  note: 補寫依據：辣椒依來源「能吃辣的可以加點辣椒進去」列為可選，另放桌上由個人添加。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：肉片泡在湯裡放久會變軟，煮好就上桌。}
+  sensory_target: {color: 湯色清亮、肉片粉白, taste: 酸香帶紫菜與麻油香, texture: 滑嫩帶彈性}
+notes: {total_min: '35', time_basis: 補寫依據：備料約 5 分鐘，打肉泥 4 分鐘、拌料與分次加水 5 分鐘、拌粉 11 分鐘、煮肉片 8 分鐘、調碗 2 分鐘，合計約 35 分鐘，超過 20 分鐘，屬週末菜。}

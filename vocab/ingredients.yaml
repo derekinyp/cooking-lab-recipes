@@ -577,3 +577,11 @@ concepts:
   - {id: ing/toast, zh: 吐司, note: "凱薩沙拉 2026-12-02"}
   - {id: ing/grated_cheese, zh: 起司粉, note: "凱薩沙拉 2026-12-02"}
   - {id: ing/caesar_dressing, zh: 凱薩醬, note: "凱薩沙拉 2026-12-02"}
+  - {id: ing/ice_water, zh: 冰水, note: "福鼎肉片 2026-12-02"}
+  - {id: ing/beef_tripe, zh: 牛毛肚, note: "毛血旺 2026-12-02"}
+  - {id: ing/pork_aorta, zh: 豬黃喉, note: "毛血旺 2026-12-02"}
+  - {id: ing/celtuce_tip, zh: 鳳尾, note: "毛血旺 2026-12-02"}
+  - {id: ing/bird_chili, zh: 朝天椒, note: "毛血旺 2026-12-02"}
+  - {id: ing/beef_tallow_hotpot_base, zh: 牛油火鍋底料, note: "毛血旺 2026-12-02"}
+  - {id: ing/rapeseed_oil, zh: 菜籽油, note: "毛血旺 2026-12-02"}
+  - {id: ing/pineapple_sauce, zh: 鳳梨罐頭醬汁, note: "杭州油爆蝦 2026-12-02"}

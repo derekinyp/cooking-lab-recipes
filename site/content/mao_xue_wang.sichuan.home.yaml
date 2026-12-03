@@ -1,0 +1,98 @@
+intro: 鴨血和豬血切厚片汆燙，和黃喉、鱔魚一起放進湯底短煮，連湯倒在炒軟的豆芽與鳳尾上。麻辣的牛油底料、豆瓣、辣椒和花椒另外炒成一碗紅油，想吃辣的自己加，不吃辣的直接吃。鴨血軟嫩、黃喉脆口。整盆端上桌配白飯，天冷時一家人分著吃正好。
+card: 鴨血、豬血與豆芽同煮，麻辣紅油另碗上桌，辣度自己加。
+variant: 川式家常版
+burners: 先用湯鍋汆燙，再用炒鍋炒料與短煮，另一口爐用平底鍋炒紅油；兩口爐剛好一口顧鍋、一口炒紅油。
+spice:
+  mode: separate
+  text: 湯底本身不辣；牛油火鍋底料、郫縣豆瓣、朝天椒、乾辣椒、青花椒和辣椒粉另外炒成一碗紅油，要吃辣的自己舀，不吃辣的直接吃。
+notes:
+- 鴨血切厚片就好，別切太小，也不要讓湯大滾，否則容易碎、口感變老。
+- 毛肚在台灣不好買，這裡照清單改用豬血；黃喉只燙 10 秒，久煮會變韌，鱔魚和黃喉下鍋後要確認全熟才上桌。
+- 生鮮葷料下鍋前用紙巾擦乾，不要沖洗；買來的鴨血照包裝上的說明處理。
+steps:
+  a1:
+    title: 汆燙血旺與葷料
+    heat: 大火
+    time: 鴨血與豬血 30 秒、黃喉 10 秒、鱔魚 30 秒
+    done:
+    - 鴨血外層定型，輕按仍軟嫩。
+    - 黃喉一燙就捲起，還帶脆度。
+  a2:
+    title: 炒配菜鋪底
+    heat: 中大火
+    time: 炒 1 分鐘
+    done:
+    - 豆芽與鳳尾變軟、邊緣略透，仍帶脆度。
+  a3:
+    title: 爆香薑蒜
+    heat: 大火
+    time: 30 秒到 1 分鐘
+    done:
+    - 薑、蒜的香氣衝出，蒜末不焦黑。
+  a5:
+    title: 加湯調味
+    heat: 大火
+    time: 3 到 5 分鐘
+    done:
+    - 湯大滾，嘗起來鹹淡剛好、尾韻帶一點回甘。
+  a6:
+    title: 下料短煮後盛盆
+    heat: 中火
+    time: 燒 1 分鐘
+    done:
+    - 鴨血熱透，湯面再次滾起。
+    - 鱔魚與黃喉切口不透明、沒有生腥味。
+  a7:
+    title: 另炒紅油、分碗上桌
+    heat: 中大火
+    time: 1 到 3 分鐘
+    done:
+    - 紅油油色紅亮、豆瓣香氣出來而不苦，裝小碗另外上桌。
+    - 湯盆面上撒白芝麻和香菜。
+ing:
+  i_duck_blood:
+    note: 切厚片，厚度盡量一致，別切太小。
+  i_pork_blood:
+    note: 切厚片，和鴨血一起汆燙 30 秒。
+  i_pork_aorta:
+    note: 兩條斜切小段，燙 10 秒就撈起。
+  i_eel:
+    note: 請攤商現殺去骨，切小段；不吃鱔魚可以省略。
+  i_ham_sausage:
+    note: 一根切片；改用午餐肉也可以。
+  i_soybean_sprout:
+    note: 一把，掐掉根鬚，洗淨瀝乾。
+  i_celtuce_tip:
+    note: 兩顆洗淨，對切或切長段。
+  i_garlic:
+    note: 20 克切末，下鍋爆香。
+  i_ginger:
+    note: 20 克切末。
+  i_bird_chili:
+    note: 20 克切碎；怕辣可以減量或省略。
+  i_beef_tallow_base:
+    note: 60 克，切小塊比較好化開。
+  i_doubanjiang:
+    note: 20 克剁細，炒的時候不容易焦。
+  i_dried_chili:
+    note: 20 克剪成小段，籽可以先抖掉。
+  i_green_sichuan_pepper:
+    note: 少許，爆香前略拍一下更出味。
+  i_white_sesame:
+    note: 少許，最後撒面。
+  i_chili_flakes:
+    note: 少許，和蒜末一起撒面。
+  i_cilantro:
+    note: 少許，最後放。
+  i_rapeseed_oil:
+    note: 爆香薑蒜與另炒紅油分兩次用。
+  i_salt:
+    note: 適量，炒配菜時先下一撮，調湯時再補。
+  i_white_pepper:
+    note: 適量，調湯時撒入。
+  i_white_sugar:
+    note: 少許，只要一點點提味。
+  i_cooking_wine:
+    note: 少許，汆燙鱔魚時加入。
+  i_water:
+    note: 500 毫升，約兩碗半。

@@ -1,0 +1,117 @@
+schema_version: '1.0'
+recipe:
+  id: kai_sa_sha_la.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/kai_sa_sha_la
+  name:
+    zh_hant: 凱薩沙拉
+    zh_hans: 凯萨沙拉
+    en: "Caesar Salad, American Home Style"
+  variant: 美式家常版
+  summary: 蘿蔓生菜手撕後拌上凱薩醬，鋪上煎得焦脆的培根丁與奶油吐司丁，最後撒起司粉，清脆鹹香。
+  cuisine:
+  - {id: cuisine/american, basis: 以蘿蔓生菜、培根、吐司丁與凱薩醬組成的美式經典沙拉, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 源自美國餐館的沙拉做法，家常版本以現成凱薩醬簡化調理, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：羅蔓生菜 1 顆約 300 公克，蔬菜每人份 100–150 公克，估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈凱薩沙拉〉
+    url: "https://www.ytower.com.tw/recipe/F02-063"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與四道作法皆依此頁，為本食譜的計量基準。
+  - id: S2
+    title: 楊桃美食網〈凱薩沙拉(1)〉
+    url: "https://www.ytower.com.tw/recipe/F02-0405"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：另一版本以自製醬汁搭配麵包棒、份量較小，作為做法比對，不採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_romaine
+  concept: ing/lettuce
+  label: 羅蔓生菜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 羅蔓生菜 1顆, evidence: S1, status: sourced}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根
+  role: 輔料
+  qty: {value: 2, unit: slice, raw_text: 培根 2片, evidence: S1, status: sourced}
+- id: i_toast
+  concept: ing/toast
+  label: 吐司
+  role: 輔料
+  qty: {value: 2, unit: slice, raw_text: 吐司 2片, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 10, unit: g, raw_text: 奶油 適量, evidence: S1, status: inferred, note: 補寫依據：煎 2 片吐司的丁約需 10 公克奶油，薄薄一層即可。, qualitative: 適量}
+- id: i_cheese
+  concept: ing/grated_cheese
+  label: 起司粉
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 起司粉 適量, evidence: S1, status: inferred, note: 補寫依據：2 人份沙拉撒滿表面約需 2 大匙起司粉。, qualitative: 適量}
+- id: i_caesar_dressing
+  concept: ing/caesar_dressing
+  label: 凱薩醬
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 凱薩醬 適量, evidence: S1, status: inferred, note: 補寫依據：1 顆羅蔓生菜約需 4 大匙現成凱薩醬，可先拌 3 大匙再試味道。, qualitative: 適量}
+states:
+- {id: s_romaine, label: 洗淨手撕的羅蔓生菜, role: intermediate}
+- {id: s_bacon, label: 煎香培根丁, role: intermediate}
+- {id: s_croutons, label: 金黃吐司丁, role: intermediate}
+- {id: s_final, label: 凱薩沙拉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洗淨生菜並手撕成片
+  inputs: [i_romaine]
+  outputs: [s_romaine]
+  tool: tool/bowl
+  completion:
+  - {observe: 生菜葉片, target: 大小好入口、表面沒有水氣, method: 目測與手觸}
+  note: 補寫依據：洗淨後逐片用餐巾紙擦乾再撕，葉片帶水會讓醬汁變稀。
+- id: a2
+  technique: tech/pan_fry
+  term: 煎培根至焦脆後切丁
+  inputs: [i_bacon]
+  outputs: [s_bacon]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 培根, target: 邊緣焦脆、油脂逼出, method: 目測}
+  note: 補寫依據：家中沒有烤箱，改以平底鍋中火煎 3–5 分鐘至焦乾，取出瀝油後切丁。
+- id: a3
+  technique: tech/pan_fry
+  term: 吐司切丁以奶油煎至金黃
+  inputs: [i_toast, i_butter]
+  outputs: [s_croutons]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 吐司丁, target: 表面金黃、輕壓有脆聲, method: 目測與聽聲}
+  note: 補寫依據：以平底鍋小火煎 2–3 分鐘取代烤箱烘烤，中途翻動一次，起鍋後放涼。
+- id: a4
+  technique: tech/combine
+  term: 拌醬盛盤並撒上配料
+  inputs: [s_romaine, i_caesar_dressing, s_bacon, s_croutons, i_cheese]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 沙拉表面, target: 醬汁均勻附著、配料平均鋪滿, method: 目測}
+  note: 補寫依據：生菜先與醬拌勻再盛盤，配料最後撒上才能保持脆度。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 現拌現上桌，趁生菜還脆時吃完, method: null, evidence: null, note: 補寫依據：拌好後久放會出水變軟，建議上桌後盡快食用。}
+  sensory_target: {color: 生菜翠綠、培根紅褐、吐司丁金黃, taste: 鹹香帶起司與蒜味, texture: 生菜爽脆、吐司丁酥、培根脆}
+notes: {total_min: '15', time_basis: 補寫依據：洗切備料約 5 分鐘、煎培根與吐司丁約 8 分鐘、拌合盛盤約 2 分鐘，合計 15 分鐘，未超過 20 分鐘，屬平日可做。}
