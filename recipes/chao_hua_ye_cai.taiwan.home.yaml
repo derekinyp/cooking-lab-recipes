@@ -1,0 +1,141 @@
+schema_version: '1.0'
+recipe:
+  id: chao_hua_ye_cai.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chao_hua_ye_cai
+  name:
+    zh_hant: 炒花椰菜
+    zh_hans: 炒花椰菜
+    en: "Stir-Fried Cauliflower, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 花椰菜先汆燙再下鍋，與金鉤蝦、香菇一起快炒，只用鹽調味，鹹香脆口又下飯。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以金鉤蝦與香菇爆香後快炒花椰菜，只用鹽調味，屬台灣家庭常見的熱炒做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 材料取得與調味方式貼近台灣家庭日常熱炒，配白飯上桌, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料花椰菜 200g，依每人份蔬菜 100–150 公克推算為 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈炒花椰菜〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25599143"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：材料份量與五個作法步驟全部採用此頁，花椰菜先汆燙再與金鉤蝦、香菇快炒
+  - id: S2
+    title: 楊桃美食網〈蒜炒花椰菜〉
+    url: "https://www.ytower.com.tw/recipe/F03-0087"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證：同樣採花椰菜先分小支、汆燙後瀝乾再爆香拌炒的順序；份量與調味未採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_cauliflower
+  concept: ing/cauliflower
+  label: 花椰菜
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 花椰菜 200g, evidence: S1, status: sourced}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 金鉤蝦
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 金鉤蝦 20g, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 香菇 2朵, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽 1/2小匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水（川燙用）
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 水（川燙用） 500ml, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 食用油 1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_cauliflower_cut, label: 花椰菜小朵, role: intermediate}
+- {id: s_cauliflower_blanched, label: 汆燙好的花椰菜, role: intermediate}
+- {id: s_aromatics_prepped, label: 香菇片與金鉤蝦, role: intermediate}
+- {id: s_aromatics_fried, label: 爆香好的金鉤蝦與香菇, role: intermediate}
+- {id: s_cauliflower_stirred, label: 拌炒均勻的花椰菜, role: intermediate}
+- {id: s_final, label: 炒花椰菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 花椰菜切成小朵，洗淨
+  inputs: [i_cauliflower]
+  outputs: [s_cauliflower_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 花椰菜, target: 切成大小相近的小朵，沖洗乾淨, method: 目測}
+  note: 依來源作法第 1 步拆出前置處理，切成小朵後再洗淨
+- id: a2
+  technique: tech/blanch
+  term: 用滾水川燙，撈起瀝乾
+  inputs: [s_cauliflower_cut, i_water]
+  outputs: [s_cauliflower_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾水, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 川燙1分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 花椰菜, target: 顏色轉為鮮綠、梗部略軟，撈起後水能瀝乾, method: 目測}
+- id: a3
+  technique: tech/cut
+  term: 香菇切片，金鉤蝦稍微沖洗
+  inputs: [i_shiitake, i_dried_shrimp]
+  outputs: [s_aromatics_prepped]
+  tool: tool/knife
+  completion:
+  - {observe: 香菇與金鉤蝦, target: 香菇切成薄片，金鉤蝦沖洗後瀝乾, method: 目測}
+- id: a4
+  technique: tech/aromatics
+  term: 熱鍋加油，中小火爆香金鉤蝦與香菇
+  inputs: [i_oil, s_aromatics_prepped]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 香菇片與金鉤蝦, target: 香菇片邊緣微焦、香味明顯, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫中小火爆香未給秒數，依常識表爆香小火至中火 30–120 秒，取 1–2 分鐘
+- id: a5
+  technique: tech/stir_fry
+  term: 下花椰菜快速翻炒均勻
+  inputs: [s_cauliflower_blanched, s_aromatics_fried]
+  outputs: [s_cauliflower_stirred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 花椰菜, target: 均勻沾上油香，鍋底沒有積水, method: 目測}
+  note: 補寫依據：來源只寫快速翻炒未寫火力與秒數，依常識表炒中大火至大火 60–300 秒，取中大火 1–2 分鐘
+- id: a6
+  technique: tech/stir_fry
+  term: 加鹽調味，炒勻起鍋
+  inputs: [s_cauliflower_stirred, i_salt]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鹽與鍋中材料, target: 鹽拌勻、味道平均，即可起鍋, method: 試吃}
+  note: 補寫依據：來源只寫加鹽炒勻即可起鍋，未寫火力與秒數，依常識表炒中大火 60–300 秒，取 1 分鐘左右
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：熱炒青菜放涼會出水軟化，依一般家庭上桌習慣補寫時限}
+  sensory_target: {color: 花椰菜翠綠、香菇片金黃, taste: 鹹香帶金鉤蝦的鮮味, texture: 梗部脆口、花球軟嫩}
+notes: {total_min: '12', time_basis: 補寫依據：備料約 6 分鐘（切花椰菜、洗淨、切香菇）＋汆燙 1 分鐘＋爆香 2 分鐘＋拌炒 3 分鐘，合計約 12 分鐘，平日可做}

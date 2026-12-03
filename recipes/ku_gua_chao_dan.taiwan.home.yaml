@@ -1,0 +1,153 @@
+schema_version: '1.0'
+recipe:
+  id: ku_gua_chao_dan.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ku_gua_chao_dan
+  name:
+    zh_hant: 苦瓜炒蛋
+    zh_hans: 苦瓜炒蛋
+    en: "Bitter Melon Stir-fried with Eggs, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 苦瓜先抓鹽去苦，再與炒至八分熟的蛋一起拌炒，清苦回甘、蛋香軟嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以苦瓜、雞蛋與蒜末家常拌炒，調味只用雞粉，屬台灣家庭日常菜, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 主來源為台灣食譜網站的家庭版本, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：苦瓜 1 條約 300 公克，依蔬菜每人份 100–150 公克估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈苦瓜炒蛋〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16956783"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源；份量與步驟均依此份，材料為苦瓜 1 條、雞蛋 3 顆、蒜頭 3 顆、雞粉少許。
+  - id: S2
+    title: Cookpad 台灣〈苦瓜炒蛋〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23857202"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源；同樣先抓鹽去苦再下鍋拌炒，僅作交叉參照，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bitter_melon
+  concept: ing/bitter_melon
+  label: 翠綠苦瓜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 翠綠苦瓜 1 條, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 3, unit: piece, raw_text: 雞蛋 3 顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜頭 3 顆, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，換算約 1/4 小匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽巴
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 將苦瓜切薄片後天加入鹽巴，醃製翻拌20分鐘，再用水清洗，備用。, evidence: S1, status: inferred, note: 補寫依據：材料表未列鹽巴，作法以鹽巴抓醃，取約 1 小匙。}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 熱鍋後直接將雞蛋打入鍋中翻炒至8分熟後取出，備用。, evidence: S1, status: inferred, note: 補寫依據：來源未記油量，家常炒蛋以 1 大匙食用油起鍋。}
+states:
+- {id: s_melon_clean, label: 去籽去膜的苦瓜, role: intermediate}
+- {id: s_melon_sliced, label: 苦瓜薄片, role: intermediate}
+- {id: s_melon_salted, label: 抓鹽醃好的苦瓜, role: intermediate}
+- {id: s_egg_soft, label: 八分熟的蛋, role: intermediate}
+- {id: s_garlic_fragrant, label: 爆香的蒜末, role: intermediate}
+- {id: s_melon_stirred, label: 炒過的苦瓜, role: intermediate}
+- {id: s_final, label: 苦瓜炒蛋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 苦瓜對切，去除種籽並刮淨內膜
+  inputs: [i_bitter_melon]
+  outputs: [s_melon_clean]
+  tool: tool/knife
+  completion:
+  - {observe: 苦瓜內膜, target: 白色內膜刮除乾淨, method: 目測}
+  note: 來源作法說明內膜刮除乾淨，苦味較少且能保有清脆口感。
+- id: a2
+  technique: tech/cut
+  term: 苦瓜切薄片
+  inputs: [s_melon_clean]
+  outputs: [s_melon_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 苦瓜片, target: 厚薄一致、約一口大小, method: 目測}
+- id: a3
+  technique: tech/marinate
+  term: 加鹽抓醃後沖洗瀝乾
+  inputs: [s_melon_sliced, i_salt]
+  outputs: [s_melon_salted]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 醃製翻拌20分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 苦瓜, target: 出水變軟，沖洗後瀝乾水分, method: 目測與手觸}
+- id: a4
+  technique: tech/stir_fry
+  term: 熱鍋下油，雞蛋炒至八分熟後取出
+  inputs: [i_egg, i_cooking_oil]
+  outputs: [s_egg_soft]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋, target: 蛋液大致凝固、中心仍略濕軟, method: 目測}
+  note: 補寫依據：來源只寫熱鍋後將蛋炒至八分熟，未記火力與時間；炒蛋以中火 60–120 秒為一般家庭做法。
+- id: a5
+  technique: tech/aromatics
+  term: 原鍋下蒜末爆香
+  inputs: [i_garlic]
+  outputs: [s_garlic_fragrant]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 香氣出來、顏色仍白未焦, method: 目測與嗅覺}
+  note: 補寫依據：來源未記爆香火力與時間；爆香依常識以小火 30–60 秒，蒜末不焦為準。
+- id: a6
+  technique: tech/stir_fry
+  term: 下苦瓜片翻炒
+  inputs: [s_melon_salted, s_garlic_fragrant]
+  outputs: [s_melon_stirred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 苦瓜片, target: 顏色轉翠綠、邊緣略透, method: 目測}
+  note: 補寫依據：來源未記炒苦瓜的火力與時間；炒青菜依常識以中大火 120–180 秒。
+- id: a7
+  technique: tech/combine
+  term: 倒回蛋拌炒，以雞粉調味
+  inputs: [s_melon_stirred, s_egg_soft, i_chicken_powder]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋與苦瓜, target: 拌勻、蛋全熟且苦瓜翠綠, method: 目測與試吃}
+  note: 補寫依據：來源只寫拌勻並以雞粉調味即可，未記火力與時間；拌炒依常識以中火 60–90 秒，蛋熟為準。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 現炒趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：家常熱炒現做現吃，放久苦瓜會出水變軟。}
+  sensory_target: {color: 苦瓜翠綠、蛋金黃, taste: 清苦回甘、蛋香明顯, texture: 苦瓜清脆、蛋軟嫩}
+notes: {total_min: '30', time_basis: 補寫依據：備料約 5 分鐘，加上抓鹽醃 20 分鐘與炒蛋、爆香、拌炒約 5 分鐘，合計約 30 分鐘，超過 20 分鐘，歸為週末菜。}
