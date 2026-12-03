@@ -1,0 +1,135 @@
+schema_version: '1.0'
+recipe:
+  id: han_shi_pao_cai_jian_bing.kr.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/han_shi_pao_cai_jian_bing
+  name:
+    zh_hant: 韓式泡菜煎餅
+    zh_hans: 韩式泡菜煎饼
+    en: "Kimchi Pancake, Korean Home Style"
+  variant: 韓式家常版
+  summary: 泡菜拌進麵糊，連同炒過的肉片、蔥段與韭菜段一起煎成金黃酥香的厚餅。
+  cuisine:
+  - {id: cuisine/korean, basis: 以泡菜拌入麵糊煎製的韓國家庭小菜，屬韓式料理, claim: primary, evidence: S1}
+  - {id: region/korea, basis: 泡菜是韓國代表性發酵食品，這款煎餅是韓國常見的家常做法, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：泡菜段、蔥段與韭菜段合計 285 公克，依蔬菜每人 100–150 公克估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈韓式泡菜煎餅〉
+    url: "https://www.ytower.com.tw/recipe/F02-0632"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：份量與作法皆依此頁，頁面載明出自《爆紅人氣煎餅》。
+  extracted_by: [doubao]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 中筋麵粉100公克, evidence: S1, status: sourced}
+- id: i_cornstarch
+  concept: ing/starch
+  label: 玉米粉
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 玉米粉30公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 170, unit: ml, raw_text: 水170㏄, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_slice
+  label: 肉片
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: 肉片50公克, evidence: S1, status: sourced}
+- id: i_kimchi
+  concept: ing/kimchi
+  label: 泡菜段
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 泡菜段250公克, evidence: S1, status: sourced}
+  optional: true
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 蔥段10公克, evidence: S1, status: sourced}
+- id: i_chive
+  concept: ing/chives
+  label: 韭菜段
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 韭菜段25公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 蒜末5公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 糖1/2小匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, qualitative: 適量, raw_text: 少許沙拉油, evidence: S1, status: inferred, note: 補寫依據：來源爆香與煎餅兩處只寫少許與適量，合計抓 3 大匙，分兩段使用。}
+states:
+- {id: s_pork, label: 炒香的蒜末與肉片, role: intermediate}
+- {id: s_batter, label: 韓式泡菜麵糊, role: intermediate}
+- {id: s_final, label: 韓式泡菜煎餅, role: final}
+actions:
+- id: a1
+  technique: tech/stir_fry
+  term: 蒜末爆香後下肉片拌炒至變白
+  inputs: [i_oil, i_garlic, i_pork]
+  outputs: [s_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 香味出來、邊緣微微金黃，沒有焦黑, method: 目測}
+  - {observe: 肉片顏色, target: 由紅轉白，表面不再有生肉血色, method: 目測}
+  note: 補寫依據：來源只寫熱鍋，未寫火力與時間；爆香蒜末用中小火約 1 分鐘，再炒肉片至變白約 2 分鐘，合計抓 2–4 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 粉類過篩加水拌成糊，靜置後拌入配料與調味料
+  inputs: [i_flour, i_cornstarch, i_water, i_salt, i_chicken_powder, i_sugar, i_scallion, i_chive, i_kimchi, s_pork]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 靜置約30分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵糊狀態, target: 沒有粉粒，配料均勻分布且能沾裹材料, method: 目測}
+  note: 補寫依據：來源未寫攪拌時間，只寫靜置約 30 分鐘，故時間僅列靜置；拌勻時間短，不另列。
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋小火煎至兩面金黃熟透
+  inputs: [s_batter, i_oil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 用小火煎至兩面皆金黃熟透, evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 煎餅表面, target: 兩面金黃，邊緣帶一點焦, method: 目測}
+  - {observe: 煎餅中心, target: 按下去有彈性，筷子戳入不沾生麵糊, method: 目測與筷子戳}
+  note: 補寫依據：來源只寫小火與兩面金黃熟透，未寫時間；依一般家庭做法，這款厚度的煎餅小火每面約 5–6 分鐘，兩面合計 10–12 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放到微溫前吃完, method: null, evidence: null, note: 補寫依據：煎餅放涼後外皮會變軟，依一般家庭做法建議趁熱上桌。}
+  sensory_target: {color: 兩面金黃，邊緣帶一點焦, taste: 泡菜酸香、鹹鮮, texture: 外層酥脆、裡面軟嫩有咬感}
+notes: {total_min: '56', time_basis: 補寫依據：備料 10 分鐘、炒肉片 4 分鐘、靜置 30 分鐘、煎 12 分鐘，共 56 分鐘，超過 20 分鐘，列為週末菜。}

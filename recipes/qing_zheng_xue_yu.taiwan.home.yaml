@@ -1,0 +1,180 @@
+schema_version: '1.0'
+recipe:
+  id: qing_zheng_xue_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qing_zheng_xue_yu
+  name:
+    zh_hant: 清蒸鱈魚
+    zh_hans: 清蒸鳕鱼
+    en: "Steamed Cod, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 鱈魚用電鍋蒸熟，另一鍋把香菇、紅蘿蔔與薑絲炒香煮成鹹甜淋汁，澆在魚上即可上桌，魚肉細嫩、醬汁清爽。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以電鍋蒸魚、再以醬油與香油調成的淋汁澆淋，是台灣家庭常見的魚料理作法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站的示範菜，調味與工具皆為台灣家庭常用, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料鱈魚 12 兩約 450 公克，以每人份約 110 公克估算，約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈清蒸鱈魚〉
+    url: "https://www.ytower.com.tw/recipe/B01-101"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，材料份量與七個作法的數字全部照此頁；頁面另註明調味料可與魚同蒸。
+  - id: S2
+    title: 楊桃美食網〈清蒸鱈魚(4)〉
+    url: "https://www.ytower.com.tw/recipe/B01-1154"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 佐證來源，確認鱈魚以電鍋蒸至開關跳起、起鍋後淋香油的作法；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cod
+  concept: ing/cod
+  label: 鱈魚
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: 鱈魚1片(12兩), evidence: S1, status: sourced}
+- id: i_shitake
+  concept: ing/shiitake_fresh
+  label: 新鮮香菇
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 新鮮香菇2朵, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔絲
+  role: 輔料
+  qty: {value: 0.25, unit: cup, raw_text: 紅蘿蔔絲1/4杯, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑絲
+  role: 香料
+  qty: {value: 0.25, unit: cup, raw_text: 薑絲1/4杯, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥絲
+  role: 輔料
+  qty: {value: 0.25, unit: cup, raw_text: 蔥絲1/4杯, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 醬油1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 0.33, unit: tbsp, raw_text: 香油1/3大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.33, unit: tbsp, raw_text: 糖1/3大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 水2大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, status: inferred, raw_text: 另起油鍋將薑絲略爆香, evidence: S1, note: 補寫依據：原文只寫另起油鍋，未列油量，依一般爆香用量補 1 大匙。}
+states:
+- {id: s_prep, label: 切好的配料, role: intermediate}
+- {id: s_cod_steamed, label: 蒸熟的鱈魚, role: intermediate}
+- {id: s_ginger_oil, label: 爆香的薑絲與油, role: intermediate}
+- {id: s_veg_mix, label: 炒香的香菇與紅蘿蔔絲, role: intermediate}
+- {id: s_boiled, label: 煮沸的淋汁, role: intermediate}
+- {id: s_sauce, label: 完成的淋汁, role: intermediate}
+- {id: s_final, label: 清蒸鱈魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 香菇切薄片，紅蘿蔔、蔥、薑切絲
+  inputs: [i_shitake, i_carrot, i_ginger, i_scallion]
+  outputs: [s_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 配料, target: 香菇成薄片，紅蘿蔔、蔥、薑成細絲且長短一致, method: 目測}
+  note: 補寫依據：原文只寫洗淨、切絲、切薄片，未給時間，依一般備料約 5 分鐘估算。
+- id: a2
+  technique: tech/combine
+  term: 鱈魚盛盤放電鍋，外鍋加水蒸至熟
+  inputs: [i_cod]
+  outputs: [s_cod_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: heat/high, raw: 外鍋加1/2杯水, evidence: S1}
+    duration: {min_s: 720, max_s: 900, raw: 蒸12～15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚肉, target: 魚肉轉為雪白、筷子能輕鬆戳穿最厚處, method: 目測與筷子測試}
+  note: 補寫依據：火力以電鍋外鍋沸騰的蒸氣為準，時間照原文 12～15 分鐘；魚片厚薄不同，以筷子戳得穿為準。
+- id: a3
+  technique: tech/aromatics
+  term: 另起油鍋，把薑絲爆香
+  inputs: [i_oil, i_ginger]
+  outputs: [s_ginger_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑絲, target: 薑絲邊緣微捲、香氣散出但未焦, method: 目測與聞香}
+  note: 補寫依據：原文只寫略爆香，火力與時間依爆香常識補為中火 30～60 秒。
+- id: a4
+  technique: tech/stir_fry
+  term: 下紅蘿蔔絲與香菇片拌炒
+  inputs: [s_ginger_oil, s_prep]
+  outputs: [s_veg_mix]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香菇與紅蘿蔔絲, target: 香菇片變軟、紅蘿蔔絲顏色轉深並散出香氣, method: 目測}
+  note: 補寫依據：原文未寫火力與時間，依拌炒常識補為中大火 2～3 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 加入醬油、香油、砂糖、水煮滾
+  inputs: [s_veg_mix, i_soy_sauce, i_sesame_oil, i_sugar, i_water]
+  outputs: [s_boiled]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 淋汁, target: 汁液大滾、砂糖完全化開, method: 目測}
+  note: 補寫依據：原文只寫煮沸後，火力與時間依煮汁常識補為中火 3～4 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 放入蔥絲略拌後熄火
+  inputs: [s_boiled, s_prep]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 放入蔥絲略拌後熄火, evidence: S1}
+    duration: {min_s: 15, max_s: 30, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥絲, target: 蔥絲略軟但仍保翠綠, method: 目測}
+  note: 補寫依據：原文寫熄火前略拌，時間以餘溫拌勻 15～30 秒估算。
+- id: a7
+  technique: tech/combine
+  term: 把淋汁連料澆在蒸好的鱈魚上
+  inputs: [s_cod_steamed, s_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    duration: {min_s: 30, max_s: 30, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品, target: 淋汁平均覆蓋魚身，蔥絲與香菇片留在魚上, method: 目測}
+  note: 補寫依據：原文寫淋在鱈魚上即可，時間以淋汁動作約 30 秒計。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 淋汁後趁熱上桌，常溫放置不超過 20 分鐘, method: null, evidence: null, note: 補寫依據：清蒸魚放涼會出水、魚肉轉硬，以 20 分鐘內吃完為宜。}
+  sensory_target: {color: 魚肉雪白、淋汁呈琥珀色, taste: 醬油鹹香帶砂糖的清甜與香油香, texture: 魚肉細嫩、筷子一夾即散開}
+notes: {total_min: '21', time_basis: 補寫依據：備料約 5 分鐘、電鍋蒸 12～15 分鐘，淋汁約 9 分鐘在蒸魚的同時完成，最後淋汁上桌約 1 分鐘，合計約 21 分鐘，超過 20 分鐘，屬週末菜。}

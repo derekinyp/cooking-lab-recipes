@@ -1,0 +1,92 @@
+schema_version: '1.0'
+recipe:
+  id: jian_gui_yu.taiwan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jian_gui_yu
+  name:
+    zh_hant: 煎鮭魚
+    zh_hans: 煎鲑鱼
+    en: "Pan-fried Salmon, Taiwanese Home Style"
+  variant: 台式家常版
+  summary: 鮭魚擦乾撒鹽，小火慢煎至兩面金黃，起鍋淋檸檬汁，外酥內嫩。
+  cuisine:
+  - {id: cuisine/taiwanese.home, basis: 以平底鍋小火慢煎、起鍋淋檸檬汁的台灣家庭日常做法, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣家常食譜平台，調味只用海鹽與橄欖油，屬台灣家庭餐桌常見主菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：市售鮭魚片一片約 200 公克，依每人 100 公克估為 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈煎鮭魚〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25021247"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源，材料份量、火力與作法皆依此頁
+  extracted_by: [doubao]
+ingredients:
+- id: i_salmon
+  concept: ing/salmon
+  label: 鮭魚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 鮭魚 1片, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 海鹽 1匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 橄欖油 1匙, evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 食用時淋入檸檬汁, evidence: S1, status: inferred, note: 補寫依據：來源作法提到食用時淋入檸檬汁，未列份量，以一小匙估}
+states:
+- {id: s_salted, label: 擦乾撒鹽的鮭魚, role: intermediate}
+- {id: s_one_side, label: 煎至單面金黃的鮭魚, role: intermediate}
+- {id: s_final, label: 煎鮭魚, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 鮭魚用廚房紙巾把兩面水分吸乾，撒上海鹽靜置 5 分鐘
+  inputs: [i_salmon, i_salt]
+  outputs: [s_salted]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 靜置5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚肉表面, target: 兩面水分吸乾、表面均勻附著一層薄鹽, method: 目測與手觸}
+  note: 補寫依據：生鮮魚肉以廚房紙巾吸乾取代沖洗，可避免下鍋油爆，也比較容易煎上色
+- id: a2
+  technique: tech/pan_fry
+  term: 平底鍋放橄欖油開小火，鮭魚下鍋慢煎，底面變白、呈金黃色再翻面
+  inputs: [s_salted, i_oil]
+  outputs: [s_one_side]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 底面, target: 由粉紅轉白並呈金黃色、邊緣微酥, method: 目測}
+  note: 補寫依據：一片約 200 公克的鮭魚以小火慢煎，單面約需 4 至 5 分鐘，依一般家庭平底鍋做法補寫
+- id: a3
+  technique: tech/pan_fry
+  term: 翻面後續煎至兩面金黃，起鍋盛盤，食用前淋上檸檬汁
+  inputs: [s_one_side, i_lemon]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 兩面, target: 兩面金黃、輕壓魚肉有彈性且中心不再透紅, method: 目測與輕壓}
+  note: 補寫依據：續煎單面約 3 至 4 分鐘；後台依食安常識以整塊魚肉中心 63°C 為準，對外僅以目測與輕壓判斷
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，魚皮還酥的時候吃完, method: null, evidence: null, note: 補寫依據：煎魚放涼後魚皮會回軟，依一般家庭做法趁熱上桌}
+  sensory_target: {color: 兩面金黃、魚肉白皙, taste: 海鹽鹹香、檸檬酸香提味, texture: 外層微酥、魚肉嫩而多汁}
+notes: {total_min: '15', time_basis: 補寫依據：備料約 1 分鐘＋靜置 5 分鐘＋單面煎 5 分鐘＋續煎 4 分鐘}
