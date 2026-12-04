@@ -1,0 +1,142 @@
+schema_version: '1.0'
+recipe:
+  id: de_zhou_ba_ji.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/de_zhou_ba_ji
+  name:
+    zh_hant: 德州扒雞
+    zh_hans: 德州扒鸡
+    en: "Dezhou Braised Chicken, Home Style"
+  variant: 家常版
+  summary: 整隻肉雞先以醬油、米酒、蒜頭與八角醃漬入味，再用湯鍋小火滷到骨鬆肉嫩，手撕上桌。
+  cuisine:
+  - {id: cuisine/lu, basis: 依清單歸為山東菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 依清單歸類的地區：山東, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：一隻肉雞撕開後約可供 6 人分享，每人約 100–120 公克，符合肉類主菜份量。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈手扒雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-1266"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、醃漬時間與熟成時間皆取自本頁；原頁為烤箱版全雞，家常版改以湯鍋滷煮。
+  - id: S2
+    title: 楊桃美食網〈烤手扒雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-1628"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：整隻雞先擦乾、再醃漬熟成的家庭做法與翻面處理，與主來源一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 肉雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 肉雞1隻, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/chili_pepper
+  label: 辣椒
+  role: 香料
+  optional: true
+  qty: {value: 3, unit: stalk, raw_text: 辣椒3支, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 10, unit: clove, raw_text: 蒜頭10粒, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 白胡椒粉1大匙, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油3大匙, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖1大匙, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 4, unit: piece, raw_text: 八角4顆, evidence: S1, status: sourced}
+- id: i_lu_pack
+  concept: ing/braising_spice_pouch
+  label: 滷包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 滷包1包, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 開水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 開水1000㏄, evidence: S1, status: sourced}
+states:
+- {id: s_marinade, label: 醃料, role: intermediate}
+- {id: s_marinated, label: 醃好的肉雞, role: intermediate}
+- {id: s_braised, label: 滷好的全雞, role: intermediate}
+- {id: s_final, label: 德州扒雞, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蔥、蒜頭拍碎，與白胡椒粉、醬油、米酒、糖、八角拌勻成醃料，辣椒先切段備著。
+  inputs: [i_scallion, i_garlic, i_white_pepper, i_soy_sauce, i_cooking_wine, i_sugar, i_star_anise]
+  outputs: [s_marinade]
+  tool: tool/bowl
+  completion:
+  - {observe: 醃料, target: 香料與調味料拌勻、聞起來有醬香與八角香, method: 目測}
+  note: 補寫依據：來源把滷包與開水同列在醃料B，家常湯鍋做法改為滷煮時才下鍋；辣椒依家中要有一份不辣的需求，改成最後另外加。
+- id: a2
+  technique: tech/marinate
+  term: 肉雞清除內臟後用紙巾擦乾，放入醃料中浸泡約2小時，中間翻面一次。
+  inputs: [i_chicken, s_marinade]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 浸泡約2小時, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞肉表面, target: 內外都沾附醃料、肉質摸起來略緊實, method: 目測與手觸}
+  note: 補寫依據：生禽肉以紙巾擦乾、不沖洗，避免水份稀釋醃料；翻面是家用醃漬的一般做法。
+- id: a3
+  technique: tech/lu
+  term: 把醃好的雞連同醃料、滷包與開水放入湯鍋，中大火煮滾後轉小火，蓋鍋滷約40分鐘，途中翻面並淋汁。
+  inputs: [s_marinated, i_lu_pack, i_water]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 2400, max_s: 2400, raw: 烤約40分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞腿最厚處與雞皮, target: 筷子戳得進去、流出汁液清澈，雞皮呈醬色紅亮, method: 目測與筷子測試}
+  note: 補寫依據：來源為烤箱170℃烤約40分鐘；家中沒有烤箱，改以湯鍋滷煮，時間沿用來源的40分鐘。火力依燉滷常識採小火先煮滾；1000㏄水量約只到雞身一半，途中翻面並把滷汁淋上雞身，熟度以筷子戳得穿、汁液清澈判斷（禽肉中心達74℃）。
+- id: a4
+  technique: tech/cut
+  term: 戴上手套把雞肉順著紋理撕開盛盤；要吃辣的另取辣椒切段，拌一點滷汁淋上。
+  inputs: [s_braised, i_chili]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 雞肉與骨頭, target: 順著紋理撕成一塊塊、骨邊一撕就開, method: 手撕}
+  note: 補寫依據：來源第4步為戴手套手撕取肉；辣椒改成上桌前另外拌入，讓不吃辣的一份可以先盛起來。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 撕好趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：滷雞放涼後雞皮會收縮、肉質轉乾，起鍋後盡快上桌。}
+  sensory_target: {color: 醬色紅亮均勻, taste: 鹹香帶醬油與八角香, texture: 肉質軟嫩、骨邊一撕就開}
+notes: {total_min: '180', time_basis: 補寫依據：備料約15分鐘＋醃漬120分鐘＋滷煮40分鐘＋撕盤5分鐘，共約180分鐘，超過20分鐘，屬週末菜。}

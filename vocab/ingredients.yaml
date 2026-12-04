@@ -833,3 +833,7 @@ concepts:
   - {id: ing/orange, zh: 柳橙, note: "法式香煎鴨胸 2026-12-02"}
   - {id: ing/rose_salt, zh: 玫瑰鹽, note: "法式香煎鴨胸 2026-12-02"}
   - {id: ing/herb, zh: 香草, note: "法式香煎鴨胸 2026-12-02"}
+  - {id: ing/spice_pack, zh: 燉肉料包, note: "濰坊朝天鍋 2026-12-02"}
+  - {id: ing/hot_pot_noodle, zh: 火鍋麵, note: "濰坊朝天鍋 2026-12-02"}
+  - {id: ing/flatbread, zh: 水烙饃, note: "濰坊朝天鍋 2026-12-02"}
+  - {id: ing/fried_fish_maw, zh: 油爆魚肚, note: "胡適一品鍋 2026-12-02"}

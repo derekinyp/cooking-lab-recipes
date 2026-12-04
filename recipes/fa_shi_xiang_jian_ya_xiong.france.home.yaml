@@ -1,0 +1,166 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_xiang_jian_ya_xiong.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_xiang_jian_ya_xiong
+  name:
+    zh_hant: 法式香煎鴨胸
+    zh_hans: 法式香煎鸭胸
+    en: "Pan-Seared Duck Breast, French Home Style"
+  variant: 法式家常版
+  summary: 鴨皮小火慢煎至酥脆，鴨肉靜置回汁後切厚片，佐現煮柳橙醬上桌。
+  cuisine:
+  - {id: cuisine/french, basis: 依清單歸為法國菜, claim: primary, evidence: S1}
+  - {id: region/france, basis: 依清單歸類的地區：法國, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源未寫份數，一份鴨胸約 250–300 公克，依肉類主菜每人 100–120 公克生重估算為 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈完美簡單櫻桃鴨〉
+    url: "https://icook.tw/recipes/244735"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量與作法步驟皆依此頁，橙汁醬的水與砂糖比例亦出自此頁作法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck
+  concept: ing/duck_breast
+  label: 鴨胸肉
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 花蓮無毒鴨胸肉 1份, evidence: S1, status: sourced}
+- id: i_orange
+  concept: ing/orange
+  label: 柳橙
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 柳橙 1顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜球
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 蒜球 1顆, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 黑胡椒 少許, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+- id: i_rose_salt
+  concept: ing/rose_salt
+  label: 玫瑰鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 玫瑰鹽 少許, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+- id: i_garlic_paste
+  concept: ing/garlic_paste
+  label: 蒜醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 蒜醬 適量, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+- id: i_herb
+  concept: ing/herb
+  label: 香草
+  role: 香料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 香草 少許, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 一杯水，五大湯匙砂糖, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 5, unit: tbsp, raw_text: 一杯水，五大湯匙砂糖, evidence: S1, status: sourced}
+states:
+- {id: s_marinated, label: 醃好的鴨胸, role: intermediate}
+- {id: s_seared, label: 煎上色的鴨胸, role: intermediate}
+- {id: s_cooked, label: 燜煎完成的鴨胸, role: intermediate}
+- {id: s_rested, label: 靜置回汁的鴨胸, role: intermediate}
+- {id: s_crisped, label: 鴨皮酥脆的鴨胸, role: intermediate}
+- {id: s_orange_sauce, label: 柳橙醬, role: intermediate}
+- {id: s_final, label: 法式香煎鴨胸, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 鴨胸表面畫菱格紋，抹上黑胡椒、玫瑰鹽、香草與蒜醬，靜置入味
+  inputs: [i_duck, i_black_pepper, i_rose_salt, i_herb, i_garlic_paste]
+  outputs: [s_marinated]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 靜放30分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨胸表面, target: 醃料附著均勻、肉面略帶光澤, method: 目測}
+  note: 補寫依據：來源寫將鴨胸肉畫出菱格紋路，灑上黑胡椒、玫瑰鹽、香草、蒜醬後靜放 30 分鐘，時間照來源。
+- id: a2
+  technique: tech/pan_fry
+  term: 鴨皮朝下小火慢煎逼出鴨油，翻面續煎鎖住肉汁
+  inputs: [s_marinated]
+  outputs: [s_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 420, max_s: 480, raw: 約7-8分後，鴨肉反面煎至4-5分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨皮與肉面, target: 鴨皮金黃且鍋中明顯出油、肉面轉白, method: 目測}
+  note: 補寫依據：來源寫小火慢慢把鴨油逼出，約 7-8 分後翻面煎 4-5 分鐘，火候與時間照來源。
+- id: a3
+  technique: tech/pan_fry
+  term: 蓋上鍋蓋以小火燜煎，讓鴨肉中心均勻受熱
+  inputs: [s_seared]
+  outputs: [s_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 360, raw: 烤個6分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨肉中心, target: 按壓有彈性、切面呈粉紅色且流出汁液清澈, method: 目測}
+  note: 補寫依據：來源以烤箱 180 度烤 6 分鐘，家中沒有烤箱，改用平底鍋蓋鍋蓋小火燜煎，時間照來源的 6 分鐘；燜煎的火力依一般家庭煎鴨胸做法補為小火。
+- id: a4
+  technique: tech/combine
+  term: 離火後用鋁箔紙包住鴨胸靜置，讓肉汁回流
+  inputs: [s_cooked]
+  outputs: [s_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 10分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 靜置後的鴨胸與盤底, target: 切開時肉汁不再大量流失、盤底留有少許肉汁, method: 目測}
+  note: 補寫依據：來源把鴨胸放在烤箱 10 分鐘並用鋁箔紙包裝、利用餘溫讓肉汁回流；家中改用鋁箔紙包住離火靜置，時間照來源的 10 分鐘。
+- id: a5
+  technique: tech/pan_fry
+  term: 回到煎盤，鴨皮朝下小火煎到酥脆
+  inputs: [s_rested]
+  outputs: [s_crisped]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 小火3分鐘左右, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鴨皮, target: 表面金黃、輕壓有細微酥脆聲, method: 目測與聽聲}
+  note: 補寫依據：來源寫回到煎盤鴨皮朝下小火 3 分鐘左右，是鴨皮酥脆的關鍵，火候與時間照來源。
+- id: a6
+  technique: tech/combine
+  term: 柳橙一半榨汁、一半切果肉，加水與砂糖邊煮邊攪拌，收汁到濃稠如醬
+  inputs: [i_orange, i_water, i_sugar]
+  outputs: [s_orange_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 柳橙醬, target: 舀起會緩慢流下、鍋底呈現果醬般的濃稠感, method: 目測}
+  note: 補寫依據：來源只寫收汁收到果醬感、要不斷攪拌才不會燒焦，未寫火力與時間；依常識表煮類 180–900 秒與一般家庭做法，取中火 5–8 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 鴨胸切厚片盛盤，淋上柳橙醬
+  inputs: [s_crisped, s_orange_sauce]
+  outputs: [s_final]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 整道菜, target: 鴨皮酥、切面帶粉紅、醬汁油亮附著, method: 目測}
+  note: 補寫依據：來源只寫櫻桃鴨登場，未寫切法與盛盤方式；依一般家庭做法切厚片盛盤、醬汁另外淋上。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 鴨胸切厚片後趁熱上桌，柳橙醬現淋，上桌前不要長時間保溫, method: null, evidence: null, note: 補寫依據：鴨皮放久會回軟，依一般做法趁熱上桌。}
+  sensory_target: {color: 鴨皮金黃、切面帶粉紅, taste: 鴨肉鮮甜、柳橙醬酸甜解膩, texture: 皮酥脆、肉軟嫩多汁}
+notes: {total_min: '74', time_basis: 補寫依據：備料約 5 分鐘＋醃 30 分鐘＋煎 12 分鐘＋燜煎 6 分鐘＋靜置 10 分鐘＋回煎 3 分鐘＋煮醬 6 分鐘＋盛盤 2 分鐘，約 74 分鐘；超過 20 分鐘，屬於週末菜。}
