@@ -1,0 +1,271 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_dou_tang.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_dou_tang
+  name:
+    zh_hant: 希臘豆湯
+    zh_hans: 希腊豆汤
+    en: "Greek Bean Soup, Home-style"
+  variant: 家常版
+  summary: 白豆泡軟汆燙後，與洋蔥、西洋芹、紅蘿蔔慢煮，最後拌入切丁番茄與番茄糊收成濃稠湯底，起鍋淋上生橄欖油。
+  cuisine:
+  - {id: cuisine/greek, basis: 依清單歸為希臘菜, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 依清單歸類的地區：希臘, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：豆子 500 公克加上蔬菜約 1.2 公斤、湯水 2 公升，以每人份湯 250～300 毫升估算約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Kalliopi's Kitchen〈Fasolada〉"
+    url: "https://www.kalliopiskitchen.com/recipes/fasolada/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量、火候與時間全部取自本頁，未混用其他來源。
+  - id: S2
+    title: Real Greek Recipes〈Fasolatha〉
+    url: "https://realgreekrecipes.com/fasolatha/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；僅用來核對豆子類別與蔬菜組合，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_white_beans
+  concept: ing/dried_white_beans
+  label: 白豆
+  role: 主料
+  qty:
+    value: 500
+    unit: g
+    raw_text: "500 g (2 1/2 cups) dried white beans, soaked overnight"
+    evidence: S1
+    status: sourced
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty:
+    value: 120
+    unit: ml
+    raw_text: "120 ml (1/2 cup) extra virgin olive oil, plus more to finish"
+    evidence: S1
+    status: sourced
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: "2 onions, finely chopped"
+    evidence: S1
+    status: sourced
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty:
+    value: 3
+    unit: stalk
+    raw_text: "3 sticks celery, sliced, leaves included"
+    evidence: S1
+    status: sourced
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty:
+    value: 3
+    unit: piece
+    raw_text: "3 carrots, sliced into thick rounds"
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty:
+    value: 3
+    unit: clove
+    raw_text: "3 cloves garlic, chopped"
+    evidence: S1
+    status: sourced
+- id: i_canned_tomato
+  concept: ing/canned_chopped_tomato
+  label: 罐裝切丁番茄
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: 400 g (14 oz) tin chopped tomatoes, evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 2 tbsp tomato puree, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 2 bay leaves, evidence: S1, status: sourced}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾燥奧勒岡
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp dried Greek oregano, evidence: S1, status: sourced}
+- id: i_chilli_flakes
+  concept: ing/chili_flakes
+  label: 辣椒碎
+  role: 香料
+  optional: true
+  qty:
+    value: 1
+    unit: pinch
+    raw_text: "1 pinch chilli flakes, optional"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源寫一小撮且可省略，這裡保留一份不辣的空間。
+    qualitative: 少許
+- id: i_parsley
+  concept: ing/parsley
+  label: 平葉巴西里
+  role: 香料
+  qty:
+    value: 1
+    unit: handful
+    raw_text: "1 small bunch flat-leaf parsley, chopped"
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: salt and black pepper, evidence: S1, status: inferred, note: 補寫依據：來源只寫鹽與黑胡椒，未給份量，依一般家庭調味先抓一小匙，起鍋前再試味道調整。, qualitative: 適量}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: salt and black pepper, evidence: S1, status: inferred, note: 補寫依據：來源未給黑胡椒份量，依一般家庭調味抓一小匙，現磨香氣較足。, qualitative: 適量}
+states:
+- {id: s_beans_blanched, label: 汆燙過的豆子, role: intermediate}
+- {id: s_beans_simmered, label: 煮軟的豆子, role: intermediate}
+- {id: s_veggies_softened, label: 炒軟的蔬菜, role: intermediate}
+- {id: s_veggies_garlic, label: 炒香的蔬菜與蒜, role: intermediate}
+- {id: s_bean_soup, label: 蔬菜豆子湯底, role: intermediate}
+- {id: s_seasoned_soup, label: 加番茄的豆湯, role: intermediate}
+- {id: s_thickened_soup, label: 收濃的豆湯, role: intermediate}
+- {id: s_soup_mashed, label: 壓碎豆子後的濃湯, role: intermediate}
+- {id: s_final, label: 希臘豆湯, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 泡好的白豆瀝乾，放進湯鍋加冷水蓋過豆面約 5 公分，大火煮滾 5 分鐘，撈去浮沫後瀝乾沖洗。
+  inputs: [i_white_beans]
+  outputs: [s_beans_blanched]
+  tool: tool/stock_pot
+  params:
+    heat:
+      level: heat/high
+      raw: "Boil hard for 5 minutes, skimming off the foam, then drain and rinse"
+      evidence: S1
+    duration: {min_s: 300, max_s: 300, raw: Boil hard for 5 minutes, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 水面與豆子, target: 浮沫浮起、豆子外皮略起皺, method: 目測}
+  note: 補寫依據：蓋過豆面 5 公分、大火 5 分鐘與撈浮沫皆為來源所述；家庭湯鍋依豆量加水即可，不必量測。
+- id: a2
+  technique: tech/combine
+  term: 豆子放回湯鍋，加 2 公升冷水煮滾後轉小火，先不加鹽煮 30 分鐘。
+  inputs: [s_beans_blanched]
+  outputs: [s_beans_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: cook gently, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: cook gently for 30 minutes. Do not salt yet, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豆子, target: 筷子戳得穿、外皮不破, method: 筷子戳}
+  note: 補寫依據：2 公升冷水、小火續煮 30 分鐘、此時不加鹽皆依來源；火力寫 gentle，家庭爐口以小火到中小火維持微滾。
+- id: a3
+  technique: tech/stir_fry
+  term: 炒鍋放一半橄欖油，小火炒洋蔥、西洋芹與紅蘿蔔 12 分鐘至軟。
+  inputs: [i_olive_oil, i_onion, i_celery, i_carrot]
+  outputs: [s_veggies_softened]
+  tool: tool/wok
+  params:
+    heat:
+      level: heat/low
+      raw: "cook the onions, celery and carrots gently"
+      evidence: S1
+    duration: {min_s: 720, max_s: 720, raw: for 12 minutes until softened, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蔬菜, target: 洋蔥呈半透明、紅蘿蔔略軟, method: 目測}
+  note: 補寫依據：一半橄欖油、小火炒 12 分鐘至軟為來源所述；炒的同時豆鍋仍在煮，兩口爐一起用。
+- id: a4
+  technique: tech/aromatics
+  term: 放入蒜末再炒 1 分鐘至香。
+  inputs: [s_veggies_softened, i_garlic]
+  outputs: [s_veggies_garlic]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: Add the garlic for a further minute, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: for a further minute, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蒜末, target: 聞到蒜香、邊緣微微金黃, method: 目測與聞}
+  note: 補寫依據：來源只寫蒜末再炒 1 分鐘，未寫火力，沿用前一鍋的小火，避免蒜末焦黑。
+- id: a5
+  technique: tech/combine
+  term: 把炒好的蔬菜連同月桂葉、奧勒岡加入豆鍋，續煮 30 分鐘。
+  inputs: [s_beans_simmered, s_veggies_garlic, i_bay_leaf, i_dried_oregano]
+  outputs: [s_bean_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: Simmer for another 30 minutes, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: Simmer for another 30 minutes, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豆子與蔬菜, target: 豆子更軟、蔬菜甜味融進湯裡, method: 試吃}
+  note: 補寫依據：續煮 30 分鐘為來源所述；蔬菜入鍋後維持微滾，湯面不要大滾以免豆子碎散。
+- id: a6
+  technique: tech/combine
+  term: 豆子軟了以後，拌入切丁番茄、番茄糊與辣椒碎，用鹽、黑胡椒調味。
+  inputs: [s_bean_soup, i_canned_tomato, i_tomato_paste, i_chilli_flakes, i_salt, i_black_pepper]
+  outputs: [s_seasoned_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 湯色與味道, target: 番茄融入湯中、湯色轉橙紅，鹹淡順口, method: 目測與試吃}
+  note: 補寫依據：來源只寫拌入番茄、番茄糊與辣椒碎並下鹽胡椒，未寫火力與時間；依常識表補中火 1～2 分鐘讓番茄滾起。辣椒碎可整份省略，不辣的那份先盛起。
+- id: a7
+  technique: tech/combine
+  term: 轉小火再煮 25 至 30 分鐘，直到湯汁收濃、味道融合。
+  inputs: [s_seasoned_soup]
+  outputs: [s_thickened_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: Simmer for a further 25 to 30 minutes, evidence: S1}
+    duration: {min_s: 1500, max_s: 1800, raw: 25 to 30 minutes, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 湯面略稠、舀起流速變慢, method: 目測}
+  note: 補寫依據：25～30 分鐘為來源給的範圍，取後段時間較濃；期間偶爾攪動避免底部黏鍋。
+- id: a8
+  technique: tech/smash
+  term: 舀一勺豆子壓在鍋邊壓碎，再拌回湯裡增稠，並試味道。
+  inputs: [s_thickened_soup]
+  outputs: [s_soup_mashed]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯汁與味道, target: 湯明顯變濃稠、鹹淡剛好, method: 目測與試吃}
+  note: 補寫依據：壓碎一勺豆子回鍋增稠為來源所述；豆子量依湯的濃稠度自行加減，覺得太稀可再多壓一勺。
+- id: a9
+  technique: tech/combine
+  term: 離火拌入巴西里與剩下的橄欖油，靜置 10 分鐘再上桌。
+  inputs: [s_soup_mashed, i_parsley, i_olive_oil]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯面與香氣, target: 巴西里拌勻、湯面浮一層橄欖油光, method: 目測}
+  note: 補寫依據：離火拌入巴西里與生橄欖油、靜置 10 分鐘為來源所述；靜置這 10 分鐘不開火，湯會更稠、味道更合。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 靜置 10 分鐘後溫熱上桌，擺放不超過 1 小時, method: null, evidence: null, note: 補寫依據：來源寫靜置 10 分鐘再上桌；湯品放涼易稠，建議 1 小時內吃完。}
+  sensory_target: {color: 湯色橙紅帶豆沙感, taste: 豆香厚實、番茄微酸、鹹淡適中, texture: 湯汁濃稠、豆子鬆軟但不爛}
+notes: {total_min: '137', time_basis: 補寫依據：備料約 15 分鐘，汆燙 5 分鐘、煮豆 30 分鐘、炒蔬菜 12 分鐘、炒蒜 1 分鐘、續煮 30 分鐘、拌入番茄 2 分鐘、收汁 30 分鐘、壓豆 2 分鐘、靜置 10 分鐘，合計約 137 分鐘（豆子須前一晚泡水，不計入），超過 30 分鐘，屬週末菜。}

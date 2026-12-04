@@ -1,0 +1,157 @@
+schema_version: '1.0'
+recipe:
+  id: fen_zheng_rou.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fen_zheng_rou
+  name:
+    zh_hant: 粉蒸肉
+    zh_hans: 粉蒸肉
+    en: "Steamed Pork with Rice Coating, Home Style"
+  variant: 家常版
+  summary: 梅花肉用辣椒醬、酒釀與香油醃出鹹香，裹上蒸肉粉後用電鍋蒸成粉糊微黏、肉片軟嫩的台灣家常主菜。
+  cuisine:
+  - {id: cuisine/chuan, basis: 依清單歸為四川菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 依清單歸類的地區：四川, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料梅花肉 200 公克，按肉類主菜每人 100 公克計，得 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈粉蒸肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-620"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，出自《20種經典辣椒醬》；本食譜的份量與醃漬、蒸製數字全部照本頁。
+  - id: S2
+    title: 楊桃美食網〈粉蒸肉(3)〉
+    url: "https://www.ytower.com.tw/recipe/A02-2686"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源，出自《一台烤箱搞定250種料理》；同樣以梅花肉配蒸肉粉，僅作交叉參考，份量與烤箱作法均未採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_shoulder
+  label: 梅花肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 梅花肉200公克, evidence: S1, status: sourced}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 香釀辣椒醬
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: 香釀辣椒醬2大匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 輔料
+  qty: {value: 2, unit: clove, raw_text: 蒜頭2粒, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 薑10公克, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油1茶匙, evidence: S1, status: sourced}
+- id: i_fermented_rice
+  concept: ing/fermented_rice
+  label: 酒釀
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酒釀1大匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 細砂糖1茶匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 15, unit: ml, raw_text: 水15cc, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}
+- id: i_rice_powder
+  concept: ing/steamed_rice_powder
+  label: 蒸肉粉
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: 蒸肉粉2大匙, evidence: S1, status: sourced}
+states:
+- {id: s_pork_sliced, label: 切片梅花肉, role: intermediate}
+- {id: s_aromatic_mince, label: 薑蒜末, role: intermediate}
+- {id: s_marinade, label: 辣椒醬醃汁, role: intermediate}
+- {id: s_marinated_pork, label: 醃好的肉片, role: intermediate}
+- {id: s_coated_pork, label: 裹粉肉片, role: intermediate}
+- {id: s_final, label: 粉蒸肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 切肉片與切末
+  inputs: [i_pork, i_ginger, i_garlic]
+  outputs: [s_pork_sliced, s_aromatic_mince]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片厚度, target: 每片約 0.5 公分，厚薄一致, method: 目測}
+  - {observe: 薑與蒜頭, target: 切成細末、看不出大塊, method: 目測}
+  note: 補寫依據：來源未寫切料時間，按一般家庭兩三口人的備料速度估 5–8 分鐘；肉片切得厚薄一致，蒸的時候才會同時熟。
+- id: a2
+  technique: tech/combine
+  term: 拌勻醃汁
+  inputs: [i_chili_sauce, i_soy_sauce, i_fermented_rice, i_sugar, i_water, i_sesame_oil]
+  outputs: [s_marinade]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醃汁, target: 砂糖攪到看不見、醬色均勻, method: 目測}
+  note: 補寫依據：來源只寫一起攪拌均勻，未給時間；依一般拌醬速度估 1–1.5 分鐘。酒釀帶米粒，拌開就好，不必壓碎。
+- id: a3
+  technique: tech/marinate
+  term: 肉片拌入醃汁與薑蒜末
+  inputs: [s_pork_sliced, s_aromatic_mince, s_marinade]
+  outputs: [s_marinated_pork]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 攪拌均勻醃漬約20分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉片表面, target: 每片都沾上醬色、盆底沒有沒拌到的肉, method: 目測}
+  note: 補寫依據：醃漬時間照來源 20 分鐘；室溫高時把醃盆移到陰涼處，不必加長時間。
+- id: a4
+  technique: tech/combine
+  term: 肉片裹上蒸肉粉
+  inputs: [s_marinated_pork, i_rice_powder]
+  outputs: [s_coated_pork]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片表面, target: 兩面都沾到粉、沒有濕亮沒沾粉的地方, method: 目測}
+  note: 補寫依據：來源未寫裹粉時間，依一般家庭操作估 1–2 分鐘；沾粉後輕壓一下，蒸好才不會整片掉粉。
+- id: a5
+  technique: tech/lu
+  term: 用電鍋蒸熟
+  inputs: [s_coated_pork]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 1080, max_s: 1080, raw: 以大火蒸約18分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉片, target: 筷子戳得穿、中心沒有粉色, method: 目測}
+  - {observe: 盤底湯汁, target: 汁液清澈不帶血色, method: 目測}
+  - {observe: 表層粉糊, target: 微黏不濕爛, method: 目測}
+  note: 補寫依據：來源用蒸籠大火蒸 18 分鐘，家中沒有蒸籠，改放電鍋、外鍋加水，時間照來源 18 分鐘；技法代號沿用濕熱加熱的 tech/lu。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌、當餐吃完, method: null, evidence: null, note: 補寫依據：粉蒸肉放涼後粉糊會變硬、香氣走失，依一般家常上桌習慣補寫。}
+  sensory_target: {color: 外層粉糊帶淡褐與辣椒醬的紅亮, taste: 鹹香帶微辣、尾韻有酒釀的甜, texture: 肉片軟嫩、外層粉糊微黏，盤底汁液不多}
+notes: {total_min: '46', time_basis: 補寫依據：備料約 8 分鐘＋醃 20 分鐘＋蒸 18 分鐘＝46 分鐘；超過 30 分鐘，屬週末菜。}
