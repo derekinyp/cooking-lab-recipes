@@ -739,3 +739,11 @@ concepts:
   - {id: ing/mexican_chocolate, zh: 墨西哥巧克力, note: "墨西哥雞肉莫雷醬 2026-12-02"}
   - {id: ing/cardamom, zh: 豆蔻, note: "香酥雞 2026-12-02"}
   - {id: ing/soybean_paste_huangjiang, zh: 黃醬, note: "香酥雞 2026-12-02"}
+  - {id: ing/chicken_feet, zh: 雞爪, note: "樂山缽缽雞 2026-12-02"}
+  - {id: ing/mixed_vegetables, zh: 綜合蔬菜, note: "樂山缽缽雞 2026-12-02"}
+  - {id: ing/bamboo_skewer, zh: 竹籤, note: "樂山缽缽雞 2026-12-02"}
+  - {id: ing/veal_shank, zh: 帶骨小牛膝, note: "義式燉牛膝 2026-12-02"}
+  - {id: ing/chili_flakes, zh: 辣椒碎, note: "葡式海鮮燉飯 2026-12-02"}
+  - {id: ing/egg_noodle, zh: 廣式雞蛋麵, note: "鮮蝦雲吞麵 2026-12-02"}
+  - {id: ing/dried_flatfish, zh: 扁魚乾, note: "鮮蝦雲吞麵 2026-12-02"}
+  - {id: ing/yellow_chive, zh: 韭黃末, note: "鮮蝦雲吞麵 2026-12-02"}

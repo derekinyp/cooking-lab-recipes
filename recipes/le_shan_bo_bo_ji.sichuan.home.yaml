@@ -1,0 +1,270 @@
+schema_version: '1.0'
+recipe:
+  id: le_shan_bo_bo_ji.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/le_shan_bo_bo_ji
+  name:
+    zh_hant: 樂山缽缽雞
+    zh_hans: 乐山钵钵鸡
+    en: "Leshan Bobo Chicken, Home Style"
+  variant: 家常版
+  summary: 雞肉、雞胗與蔬菜燙熟冰鎮後串起，泡進紅油高湯冷藏入味，做出樂山冷串串的四人家常版。
+  cuisine:
+  - {id: cuisine/chuan, basis: 依清單歸為四川菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 依清單歸類的地區：四川, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: null}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 麻辣博士〈缽缽雞是什麼？樂山冷串串的紅油與藤椒做法——一個孩子數竹籤的夏天〉
+    url: "https://blog.212.com.tw/posts/bobo-ji"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：4人份紅油版配方、材料比例與做法
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_thigh
+  label: 去骨雞腿肉
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 去骨雞腿肉 400公克、雞胗 100公克、雞爪 200公克（自選）, evidence: S1, status: sourced}
+- id: i_gizzard
+  concept: ing/chicken_gizzard
+  label: 雞胗
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 雞胗 100公克, evidence: S1, status: sourced}
+- id: i_chicken_feet
+  concept: ing/chicken_feet
+  label: 雞爪
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 雞爪 200公克（自選）, evidence: S1, status: sourced}
+  optional: true
+- id: i_mixed_vegetables
+  concept: ing/mixed_vegetables
+  label: 綜合蔬菜（蓮藕片、豆皮、木耳、金針菇、綠花椰菜、玉米筍）
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: 蓮藕片、豆皮、木耳、金針菇、青花菜、玉米筍等（總量約400公克）, evidence: S1, status: sourced}
+- id: i_skewer
+  concept: ing/bamboo_skewer
+  label: 竹籤
+  role: 輔料
+  qty: {value: 24, unit: piece, raw_text: 竹籤, evidence: S1, status: inferred, note: 補寫依據：依主料與蔬菜總量估算，約可串24串}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥 2根, evidence: S1, status: sourced}
+- id: i_ginger_boil
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑片 20公克, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 20, unit: ml, raw_text: 米酒 20ml, evidence: S1, status: sourced}
+- id: i_peppercorn
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 花椒 5公克, evidence: S1, status: sourced}
+  optional: true
+- id: i_rapeseed_oil
+  concept: ing/rapeseed_oil
+  label: 菜籽油
+  role: 油脂
+  qty: {value: 200, unit: ml, raw_text: 菜籽油 200ml, evidence: S1, status: sourced}
+- id: i_ginger_oil
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑片 20公克、蔥段 20公克、蒜片 20公克, evidence: S1, status: sourced}
+- id: i_scallion_segments
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蔥段 20公克, evidence: S1, status: sourced}
+- id: i_garlic_slices
+  concept: ing/garlic
+  label: 蒜片
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜片 20公克, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 4, unit: g, raw_text: 八角 4公克, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 香葉 2片, evidence: S1, status: sourced}
+- id: i_coarse_chili_powder
+  concept: ing/chili_powder
+  label: 粗辣椒粉
+  role: 調料
+  qty: {value: 60, unit: g, raw_text: 粗辣椒粉 60公克, evidence: S1, status: sourced}
+  optional: true
+- id: i_white_sesame
+  concept: ing/white_sesame
+  label: 熟白芝麻
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 熟白芝麻 20公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: 鹽 8公克, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 糖 10公克, evidence: S1, status: sourced}
+- id: i_ground_peppercorn
+  concept: ing/sichuan_pepper_powder
+  label: 花椒粉
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 花椒粉 5公克, evidence: S1, status: sourced}
+  optional: true
+- id: i_garlic_paste
+  concept: ing/garlic
+  label: 蒜泥
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 蒜泥 20公克, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 10, unit: ml, raw_text: 香油 10ml, evidence: S1, status: sourced}
+- id: i_ice_water
+  concept: ing/ice_water
+  label: 冰水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 撈起泡冰水, evidence: S1, status: inferred, note: 補寫依據：雞料與蔬菜分兩次冰鎮，每次冰水需蓋過食材}
+states:
+- {id: s_cooked_chicken, label: 熟雞料, role: intermediate}
+- {id: s_broth, label: 煮雞高湯, role: intermediate}
+- {id: s_chilled_chicken, label: 冰鎮雞料, role: intermediate}
+- {id: s_vegetables, label: 燙熟蔬菜, role: intermediate}
+- {id: s_chilled_vegetables, label: 冰鎮蔬菜, role: intermediate}
+- {id: s_skewers, label: 串料, role: intermediate}
+- {id: s_red_oil, label: 紅油, role: intermediate}
+- {id: s_seasoned_broth, label: 調味高湯, role: intermediate}
+- {id: s_spicy_broth, label: 紅油湯料, role: intermediate}
+- {id: s_plain_broth, label: 不辣湯料, role: intermediate}
+- {id: s_final, label: 樂山缽缽雞, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 鍋中加水蓋過雞肉、雞胗與雞爪，放青蔥、薑片、米酒與花椒煮滾；雞腿約煮15分鐘先撈起，雞爪續煮到約25分鐘，雞胗煮到筷子戳得穿。撈出備用，高湯留著。
+  inputs: [i_chicken_leg, i_gizzard, i_chicken_feet, i_scallion, i_ginger_boil, i_rice_wine, i_peppercorn]
+  outputs: [s_cooked_chicken, s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1500, raw: 雞腿約15分鐘、雞爪約25分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿, target: 筷子戳得穿、切開無血色, method: 筷子與目測}
+  - {observe: 雞爪, target: 皮軟、關節可輕鬆彎曲, method: 目測}
+  - {observe: 雞胗, target: 切開呈灰褐、無血色, method: 目測}
+  note: 補寫依據：來源未寫火力，以大火煮滾後轉中火保持微滾；雞胗以筷子戳得穿為熟。
+- id: a2
+  technique: tech/combine
+  term: 把煮好的雞料撈進冰水，泡到摸起來涼透，瀝乾。
+  inputs: [s_cooked_chicken, i_ice_water]
+  outputs: [s_chilled_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 雞料, target: 摸起來冰涼、表面不冒熱氣, method: 手觸}
+  note: 補寫依據：冰鎮5–10分鐘至完全涼透，肉質更緊實。
+- id: a3
+  technique: tech/blanch
+  term: 湯鍋水滾後，蔬菜分批下鍋燙熟，撈起。
+  inputs: [i_mixed_vegetables]
+  outputs: [s_vegetables]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔬菜, target: 顏色轉亮、梗用筷子戳得穿但仍有脆度, method: 目測與筷子}
+  note: 補寫依據：葉菜類約20–30秒，根莖與豆皮約1–3分鐘，分批燙熟避免過軟。
+- id: a4
+  technique: tech/combine
+  term: 燙好的蔬菜撈進冰水，降溫後瀝乾。
+  inputs: [s_vegetables, i_ice_water]
+  outputs: [s_chilled_vegetables]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔬菜, target: 摸起來冰涼、入口脆, method: 手觸與試吃}
+  note: 補寫依據：冰鎮2–5分鐘，蔬菜口感較脆。
+- id: a5
+  technique: tech/cut
+  term: 雞料與蔬菜切成入口大小，用竹籤串起來。
+  inputs: [s_chilled_chicken, s_chilled_vegetables, i_skewer]
+  outputs: [s_skewers]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 每串, target: 食材約3–4塊、籤尾留2公分, method: 目測}
+  note: 補寫依據：切成一口大小，約10分鐘可串完24串。
+- id: a6
+  technique: tech/aromatics
+  term: 菜籽油燒到表面冒煙，下薑片、蔥段、蒜片炸到乾香撈掉；油降溫後下八角、月桂葉炒香撈掉；把油沖進粗辣椒粉拌勻，撒熟白芝麻。
+  inputs: [i_rapeseed_oil, i_ginger_oil, i_scallion_segments, i_garlic_slices, i_star_anise, i_bay_leaf, i_coarse_chili_powder, i_white_sesame]
+  outputs: [s_red_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 油, target: 開始冒煙但未冒黑煙, method: 目測}
+  - {observe: 辣椒粉, target: 被熱油沖後呈紅亮、香氣嗆而不焦, method: 目測與聞香}
+  note: 補寫依據：來源以油溫判斷，家庭改以油面冒煙與手掌靠近的溫熱感判斷；油太熱辣椒粉會焦，太涼香氣出不來。
+- id: a7
+  technique: tech/combine
+  term: 大碗放800毫升高湯，加鹽、砂糖、蒜泥與香油調勻。
+  inputs: [s_broth, i_salt, i_sugar, i_garlic_paste, i_sesame_oil]
+  outputs: [s_seasoned_broth]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯, target: 鹽與糖溶解、嘗起來比平常湯略鹹, method: 試吃}
+  note: 補寫依據：湯料要略鹹，泡料後味道才夠；花椒粉留到分湯時只加辣盆。
+- id: a8
+  technique: tech/combine
+  term: 把調味高湯分兩盆；紅油那盆加花椒粉與紅油攪勻，另一盆不加花椒粉與紅油，做成不辣湯料。
+  inputs: [s_seasoned_broth, s_red_oil, i_ground_peppercorn]
+  outputs: [s_spicy_broth, s_plain_broth]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 紅油湯料, target: 表面浮一層紅油、芝麻均勻, method: 目測}
+  - {observe: 不辣湯料, target: 湯色清澈、沒有辣油, method: 目測}
+  note: 補寫依據：家中一份不辣，紅油與花椒粉只加辣盆；不辣盆不接觸辣椒與花椒。
+- id: a9
+  technique: tech/marinate
+  term: 串好的食材分放兩盆，冷藏浸泡2小時以上，過夜最入味。
+  inputs: [s_skewers, s_spicy_broth, s_plain_broth]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 43200, raw: 冷藏浸泡2小時以上（過夜最入味）, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 食材, target: 入味、湯汁附著、吃來冰涼, method: 試吃}
+  note: 補寫依據：至少2小時，過夜約8–12小時更入味；泡完的湯汁冷藏可再泡新串。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冷藏取出後10分鐘內上桌，保持冰涼, method: null, evidence: null, note: 補寫依據：冷食，離開冷藏後10分鐘內上桌，避免回溫。}
+  sensory_target: {color: 紅油艷紅、芝麻浮面、食材顏色分明, taste: 辣麻醇厚、鹹鮮帶回甜, texture: 雞肉嫩、雞爪軟嫩帶彈性、蔬菜脆}
+notes: {total_min: '201', time_basis: 補寫依據：週末菜；以最短浸泡2小時計，備料15分鐘＋煮雞25分鐘＋冰鎮10分鐘＋燙菜3分鐘＋冰鎮5分鐘＋串籤10分鐘＋煉紅油8分鐘＋調湯3分鐘＋分湯2分鐘＋浸泡120分鐘，共201分鐘；浸泡過夜更入味。}
