@@ -1,0 +1,226 @@
+schema_version: '1.0'
+recipe:
+  id: chun_he_lou_xiang_su_ji.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/chun_he_lou_xiang_su_ji
+  name:
+    zh_hant: 春和樓香酥雞
+    zh_hans: 春和楼香酥鸡
+    en: "Chun He Lou Crispy Chicken, Taiwanese Home Style"
+  variant: 家常版
+  summary: 全雞抹上香料醃料久醃，用電鍋蒸到肉軟，整隻下鍋炸至外皮金黃，拍鬆切塊後刷一層香油。
+  cuisine:
+  - {id: cuisine/lu, basis: 依清單歸為山東菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 依清單歸類的地區：山東, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：全雞一隻一斤多（約 600 公克生重），依肉類主菜每人 100–120 公克估算，約 5 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈香酥雞〉
+    url: "https://www.dachu.co/recipe/140498"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源。三黃雞一隻（一斤多）、蔥、薑、香葉幾片、丁香十根、豆蔻兩個、花椒一小撮、陳皮一塊、白芷三片、料酒、糖、醬油兩湯勺、黃酒一湯勺、鹽適量、黃醬一湯勺、白胡椒粉半茶勺、香油一勺；醃 3 小時以上，蒸 2 小時，炸至表皮金黃，拍鬆切塊刷香油。份量與步驟只用這一頁的數字
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/whole_chicken
+  label: 三黃雞（全雞）
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 三黃雞 一隻（一斤多）, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥, evidence: S1, status: inferred, note: 補寫依據：來源只寫蔥、沒給份量，以醃一隻雞約 2 根估}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 姜, evidence: S1, status: inferred, note: 補寫依據：來源只寫薑、沒給份量，以拇指大一塊估}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 香葉 幾片, evidence: S1, status: inferred, note: 補寫依據：來源寫幾片，取 3 片}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty: {value: 10, unit: piece, raw_text: 丁香 十根, evidence: S1, status: sourced}
+- id: i_cardamom
+  concept: ing/cardamom
+  label: 豆蔻
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 豆蔻 兩個, evidence: S1, status: sourced}
+- id: i_pepper_corn
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 一小撮, raw_text: 花椒 一小撮, evidence: S1, status: inferred, note: 補寫依據：來源寫一小撮，以一撮約 1/4 小匙估}
+- id: i_tangerine
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 陳皮 一塊, evidence: S1, status: sourced}
+- id: i_baizhi
+  concept: ing/bai_zhi
+  label: 白芷
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 白芷 三片, evidence: S1, status: sourced}
+- id: i_michiu
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 料酒, evidence: S1, status: inferred, note: 補寫依據：來源寫料酒、沒給份量，以 1 大匙估}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖, evidence: S1, status: inferred, note: 補寫依據：來源寫糖、沒給份量，以 1 大匙估}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 醬油 兩湯勺, evidence: S1, status: sourced}
+- id: i_shaoxing
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 黃酒 一湯勺, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以 1 小匙為起點、邊抹邊試}
+- id: i_huangjiang
+  concept: ing/soybean_paste_huangjiang
+  label: 黃醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 黃醬 一湯勺, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper_powder
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 白鬍椒粉 半茶勺, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1000, unit: ml, qualitative: 足量, raw_text: 入足量油，七八成熱時下入雞, evidence: S1, status: inferred, note: 補寫依據：來源只寫足量油，以炒鍋炸整隻雞約 1000 毫升估}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 香油 一勺, evidence: S1, status: sourced}
+states:
+- {id: s_clean, label: 擦乾的全雞, role: intermediate}
+- {id: s_aromats, label: 蔥絲與薑絲, role: intermediate}
+- {id: s_marinade, label: 香料醃料, role: intermediate}
+- {id: s_marinated, label: 醃好的全雞, role: intermediate}
+- {id: s_steamed, label: 蒸透的全雞, role: intermediate}
+- {id: s_fried, label: 炸至金黃的全雞, role: intermediate}
+- {id: s_loosened, label: 拍鬆的全雞, role: intermediate}
+- {id: s_final, label: 香酥雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 去掉頭、爪、翅尖，清乾淨內膛，擦乾水分
+  inputs: [i_chicken]
+  outputs: [s_clean]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 全雞表面與腹腔, target: 沒有血塊殘留、裡外乾爽不滴水, method: 目測與紙巾按壓}
+  note: 補寫依據：來源只寫洗淨、控乾或擦乾，沒給時間；生禽不用水沖，改以紙巾擦乾，處理時間按一般家庭約 10 分鐘估
+- id: a2
+  technique: tech/cut
+  term: 蔥、薑切絲
+  inputs: [i_scallion, i_ginger]
+  outputs: [s_aromats]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥與薑, target: 切成細絲、長短一致, method: 目測}
+  note: 補寫依據：來源寫「將、蔥切絲」缺一個字，依材料表的薑補齊為蔥與薑切絲；時間沒寫，按 3 分鐘估
+- id: a3
+  technique: tech/combine
+  term: 所有調料拌勻成醃料
+  inputs: [s_aromats, i_bay, i_clove, i_cardamom, i_pepper_corn, i_tangerine, i_baizhi, i_michiu, i_sugar, i_soy, i_shaoxing, i_salt, i_huangjiang, i_white_pepper]
+  outputs: [s_marinade]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 420, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醃料, target: 看不見乾粉、醬色均勻、香料分布平均, method: 目測}
+  note: 補寫依據：來源只寫拌勻，沒給時間；按 7 分鐘估
+- id: a4
+  technique: tech/marinate
+  term: 醃料內外反覆揉勻，料渣塞進腹腔，包好放冰箱 3 小時以上
+  inputs: [s_clean, s_marinade]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 10800, max_s: 43200, raw: 醃製3小時以上（我是晚上醃製的）, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞身, target: 裡外都沾滿醃料、腹腔塞滿料渣, method: 目測與手感}
+  - {observe: 醃好的雞, target: 表面不再出水、摸起來稍緊實, method: 手感}
+  note: 補寫依據：來源只寫包好，沒寫冷藏；生禽醃製放冰箱較安全。上限按來源說的晚上醃、約隔夜 12 小時估
+- id: a5
+  technique: tech/lu
+  term: 電鍋外鍋加水，把醃好的雞蒸 2 小時
+  inputs: [s_marinated]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 7200, max_s: 7200, raw: 中火蒸2小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿最厚處, target: 筷子一戳就穿、流出的汁清澈不帶血水, method: 筷子戳與目測}
+  note: 補寫依據：來源用容器大火燒開後中火蒸，家裡改用電鍋，外鍋加水蒸；外鍋水乾了就補熱水續蒸到足 2 小時
+- id: a6
+  technique: tech/pan_fry
+  term: 油熱到七八成，整隻雞下鍋炸到表皮金黃
+  inputs: [s_steamed, i_oil]
+  outputs: [s_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: 七八成熱時下入雞, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞皮, target: 金黃帶琥珀色、沒有白斑, method: 目測}
+  - {observe: 油鍋聲音, target: 從大聲的啪啦轉為細脆的滋滋聲, method: 聽覺}
+  note: 補寫依據：來源只寫炸成表皮金黃，沒給火力與時間；以中大火維持油溫，整隻雞約 3–5 分鐘，邊炸邊翻身
+- id: a7
+  technique: tech/smash
+  term: 用乾淨的布包好，刀背拍鬆
+  inputs: [s_fried]
+  outputs: [s_loosened]
+  tool: tool/knife
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞身, target: 骨架略鬆、外皮完整沒有掉皮, method: 目測與手感}
+  note: 補寫依據：來源提醒小心拍、別把皮弄掉；時間沒寫，按 1 分鐘估
+- id: a8
+  technique: tech/cut
+  term: 切塊盛盤，刷一層香油
+  inputs: [s_loosened, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 每一塊, target: 帶皮、切口整齊、皮沒有脫落, method: 目測}
+  - {observe: 表面, target: 香油薄薄一層、有光澤不滴油, method: 目測}
+  note: 補寫依據：來源沒寫切塊與刷油的時間，合計約 4 分鐘
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 20 分鐘內吃完, method: null, evidence: null, note: 補寫依據：炸物放涼皮會回軟，按家常上菜時限 20 分鐘}
+  sensory_target: {color: 金黃偏琥珀, taste: 鹹香帶醬香與淡淡香料味, texture: 外皮酥、肉質軟嫩含汁}
+notes: {total_min: '328', time_basis: 補寫依據：備料 20 分鐘（處理全雞 10 分鐘＋切蔥薑 3 分鐘＋拌醃料 7 分鐘）＋醃 180 分鐘＋蒸 120 分鐘＋炸 3 分鐘＋拍鬆 1 分鐘＋切塊刷油 4 分鐘＝328 分鐘，超過 20 分鐘，屬週末菜}
