@@ -1,0 +1,230 @@
+schema_version: '1.0'
+recipe:
+  id: xiong_ya_li_la_jiao_dun_ji.hungary.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiong_ya_li_la_jiao_dun_ji
+  name:
+    zh_hant: 匈牙利辣椒燉雞
+    zh_hans: 匈牙利辣椒炖鸡
+    en: "Chicken Paprikash, Home Style"
+  variant: 家常版
+  summary: 洋蔥與甜紅椒粉慢燉帶骨雞腿，起鍋前拌入酸奶油，配麵疙瘩一起吃的匈牙利家常菜。
+  cuisine:
+  - {id: cuisine/hungarian, basis: 依清單歸為匈牙利菜, claim: primary, evidence: S1}
+  - {id: region/hungary, basis: 依清單歸類的地區：匈牙利, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: S1 標示 2 人份，份量照此不另調整}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈匈牙利紅椒燉雞〉
+    url: "https://rookiepan.com/zh/recipes/chicken-paprikash/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、火候與時間皆取自本頁，不與其他食譜混用
+  - id: S2
+    title: Kitchen AG〈Hungarian Paprika Chicken in Creamy Tomato Sauce〉
+    url: "https://kitchenag.com/hungarian-paprika-chicken-in-creamy-tomato-sauce/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣採離火拌紅椒粉、酸奶油加麵粉先回溫再小火收稠的手法；份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_thigh
+  concept: ing/chicken_leg
+  label: 帶骨雞腿（大腿與小腿）
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 帶骨雞腿（大腿和小腿）500g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.75, unit: tsp, raw_text: 鹽¾茶匙, evidence: S1, status: sourced}
+  note: 分兩次下：炒雞肉一半，燉煮時下另一半
+- id: i_lard
+  concept: ing/lard
+  label: 豬油（或植物油）
+  role: 油脂
+  qty: {value: 1.5, unit: tbsp, raw_text: 豬油（或植物油）1½湯匙, evidence: S1, status: sourced}
+  note: 沒有豬油可用植物油代替
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥（中等大小）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥（中等大小）1個, evidence: S1, status: sourced}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 甜紅椒粉（匈牙利產）
+  role: 香料
+  qty: {value: 1.5, unit: tbsp, raw_text: 甜紅椒粉（最好是匈牙利產）1½湯匙, evidence: S1, status: sourced}
+  note: 選顏色鮮紅、香氣足的，放久褪色的不要用
+- id: i_water_stew
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 清水200ml, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒（或淺綠色匈牙利甜椒）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 淺綠色匈牙利辣椒或青椒1個, evidence: S1, status: sourced}
+  note: 去籽，切約 1 公分寬的條
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 番茄1個, evidence: S1, status: sourced}
+- id: i_sour_cream
+  concept: ing/sour_cream
+  label: 酸奶油
+  role: 調料
+  qty: {value: 120, unit: g, raw_text: 酸奶油120g, evidence: S1, status: sourced}
+  note: 從冰箱取出先放一下回溫，比較不容易結塊
+- id: i_flour_sauce
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉（調醬汁用）
+  role: 芡粉
+  qty: {value: 2, unit: tsp, raw_text: 中筋面粉（调汁用）2茶匙, evidence: S1, status: sourced}
+- id: i_flour_noodle
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉（麵疙瘩用）
+  role: 主料
+  qty: {value: 140, unit: g, raw_text: 中筋面粉（面疙瘩用）140g, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋（麵疙瘩用）
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 鸡蛋（面疙瘩用）1个, evidence: S1, status: sourced}
+- id: i_water_noodle
+  concept: ing/water
+  label: 清水（麵疙瘩麵糊用）
+  role: 液體
+  qty: {value: 75, unit: ml, raw_text: 清水（面疙瘩面糊用）75ml, evidence: S1, status: sourced}
+- id: i_salt_noodle
+  concept: ing/salt
+  label: 鹽（麵疙瘩與煮麵水用）
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 盐（面疙瘩用）1½茶匙, evidence: S1, status: sourced}
+  note: 約五分之一放進麵糊，其餘放進煮麵水
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 10, unit: g, raw_text: 黃油10g, evidence: S1, status: sourced}
+  note: 台灣所稱奶油，即頁面上的黃油
+- id: i_water_boil
+  concept: ing/water
+  label: 清水（煮麵疙瘩用）
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 2 L清水, evidence: S1, status: sourced}
+  note: 煮麵疙瘩的水，要大火滾到大滾再下麵糊
+states:
+- {id: s_prepped, label: 切好的蔬菜與擦乾的雞肉, role: intermediate}
+- {id: s_onion_base, label: 炒軟的洋蔥, role: intermediate}
+- {id: s_browned_chicken, label: 上色的雞肉與洋蔥, role: intermediate}
+- {id: s_paprika_base, label: 紅椒粉與清水拌成的湯底, role: intermediate}
+- {id: s_stewed_chicken, label: 燉好的雞肉與蔬菜醬汁, role: intermediate}
+- {id: s_nokedli, label: 麵疙瘩, role: intermediate}
+- {id: s_stew_with_cream, label: 拌入酸奶油的燉雞, role: intermediate}
+- {id: s_final, label: 匈牙利辣椒燉雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥切碎、青椒切條、番茄切丁，雞肉擦乾
+  inputs: [i_onion, i_green_pepper, i_tomato, i_chicken_thigh]
+  outputs: [s_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 540, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜與雞肉, target: 洋蔥成碎末，青椒切約 1 公分寬的條，番茄切約 1 公分小丁，雞肉表面沒有水分, method: 目測}
+  note: 補寫依據：備料時間依一般家庭處理三樣蔬菜與擦乾雞肉估 9–12 分鐘；切法照來源的 1 公分寬條與 1 公分小丁；生肉只用廚房紙擦乾，不沖洗
+- id: a2
+  technique: tech/aromatics
+  term: 中小火炒軟洋蔥
+  inputs: [s_prepped, i_lard]
+  outputs: [s_onion_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 8分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 軟而透明、只帶一點金黃，沒有變成褐色, method: 目測}
+  note: 補寫依據：家中沒有 24 公分厚底鍋，改用湯鍋小火炒，時間與火力照來源；洋蔥一旦炒成褐色，醬汁的甜味與濃稠度就不足
+- id: a3
+  technique: tech/stir_fry
+  term: 中火翻炒雞肉
+  inputs: [s_onion_base, i_chicken_thigh, i_salt]
+  outputs: [s_browned_chicken]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: 6分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞肉表面, target: 變白且微微上色, method: 目測}
+  note: 補寫依據：這一步只下調味料的一半，另一半留到燉煮時再下
+- id: a4
+  technique: tech/combine
+  term: 關火拌入甜紅椒粉，再倒清水刮起鍋底
+  inputs: [s_browned_chicken, i_sweet_paprika, i_water_stew]
+  outputs: [s_paprika_base]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: 等約30秒, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯汁, target: 紅椒粉完全化開，湯汁呈均勻橘紅色，鍋底焦香被刮起, method: 目測}
+  note: 補寫依據：此步不開火，先離火等約 30 秒再拌紅椒粉，避免高溫燒焦變苦；拌好立刻加水刮鍋底
+- id: a5
+  technique: tech/braise_red
+  term: 下青椒番茄與剩下的鹽，煮開後轉小火燉
+  inputs: [s_paprika_base, i_green_pepper, i_tomato, i_salt]
+  outputs: [s_stewed_chicken]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 中大火→小火, evidence: S1}
+    duration: {min_s: 2100, max_s: 2100, raw: 燉35分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞肉與醬汁, target: 雞肉能輕鬆離骨，最厚處戳開流出清澈肉汁、沒有粉紅色, method: 目測與筷子戳}
+  note: 補寫依據：禽肉中心應達 74°C 的安全標準（USDA 禽肉建議值），對外只以離骨、肉汁清澈判斷；燉煮期間翻動雞肉一到兩次
+- id: a6
+  technique: tech/blanch
+  term: 攪麵糊並在大滾水中煮麵疙瘩
+  inputs: [i_flour_noodle, i_egg, i_water_noodle, i_salt_noodle, i_butter, i_water_boil]
+  outputs: [s_nokedli]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 浮起后再煮2分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 麵疙瘩, target: 全部浮起，咬開中心沒有太白粉味, method: 目測與試吃}
+  note: 補寫依據：麵糊用木匙攪到順滑黏稠、能從匙上慢慢滑落；麵疙瘩浮起後再煮 2 分鐘撈起拌奶油保溫，量多時分批煮
+- id: a7
+  technique: tech/combine
+  term: 酸奶油拌麵粉回溫後倒回鍋中收稠
+  inputs: [s_stewed_chicken, i_sour_cream, i_flour_sauce]
+  outputs: [s_stew_with_cream]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 加熱3分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 變稠、只微微冒泡，沒有結塊, method: 目測}
+  note: 補寫依據：先舀一勺鍋裡熱湯拌進酸奶油回溫，再倒回鍋中；全程小火，大滾會讓酸奶油分離
+- id: a8
+  technique: tech/combine
+  term: 麵疙瘩鋪底，淋上雞肉與醬汁
+  inputs: [s_stew_with_cream, s_nokedli]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盛盤, target: 麵疙瘩鋪底，雞肉與大量醬汁淋上去，趁熱上桌, method: 目測}
+  note: 補寫依據：盛盤約 2–3 分鐘；依來源吃法先放麵疙瘩再澆醬汁，配一碟黃瓜沙拉
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，室溫放置不超過 2 小時, method: null, evidence: null, note: 補寫依據：含酸奶油的醬汁放涼容易油水分離，建議 2 小時內吃完；隔餐以小火加熱，不要大滾}
+  sensory_target: {color: 醬汁橘紅濃稠，雞肉表面帶紅椒粉的深紅色, taste: 洋蔥與甜紅椒粉的甜味明顯，酸奶油帶來微酸濃郁，鹹度溫和, texture: 雞肉軟到能離骨，麵疙瘩軟中帶咬勁，醬汁滑順不結塊}
+notes: {total_min: '65', time_basis: 週末菜：總時間 65 分鐘，含備料、炒洋蔥、炒雞肉、燉 35 分鐘與煮麵疙瘩（可與燉煮同時進行），不適合平日晚間趕時間做}

@@ -813,3 +813,6 @@ concepts:
   - {id: ing/juniper_berry, zh: 杜松子, note: "波蘭酸菜燉肉 2026-12-04（原誤對到松子）"}
   - {id: ing/fat_choy, zh: 髮菜, note: "湯泡肚尖 2026-12-02"}
   - {id: ing/sour_cream, zh: 酸奶油, note: "匈牙利辣椒燉雞 2026-12-04（原誤對到奶油）"}
+  - {id: ing/canned_clam, zh: 切碎蛤蜊罐頭, note: "新英格蘭蛤蜊巧達濃湯 2026-12-02"}
+  - {id: ing/seafood_seasoning, zh: 美式海鮮香料, note: "新英格蘭蛤蜊巧達濃湯 2026-12-02"}
+  - {id: ing/clam_juice, zh: 蛤蜊汁, note: "新英格蘭蛤蜊巧達濃湯 2026-12-02"}
