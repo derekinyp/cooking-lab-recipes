@@ -1,0 +1,136 @@
+schema_version: '1.0'
+recipe:
+  id: lei_la_jiao_pi_dan.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lei_la_jiao_pi_dan
+  name: {zh_hant: 擂辣椒皮蛋, zh_hans: 擂辣椒皮蛋, en: Smashed Green Pepper with Century Egg}
+  variant: 家常版
+  summary: 青椒直火燒到外皮焦黑，撕皮後加鹽搗爛，拌入蒜末與醬醋，淋在皮蛋上，鹹香酸甘、辣度可調。
+  cuisine:
+  - {id: cuisine/xiang, basis: 依清單歸為湖南菜, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 依清單歸類的地區：湖南, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：皮蛋 2 顆配青椒 1 顆為常見涼拌小菜份量，約 2 人分食。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈擂辣椒皮蛋〉
+    url: "https://icook.tw/recipes/418788"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：家庭版擂辣椒皮蛋，材料 9 項、作法 6 步，份量與步驟皆依此份。
+  extracted_by: [doubao]
+ingredients:
+- id: i_century_egg
+  concept: ing/century_egg
+  label: 皮蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 皮蛋 2顆, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 青椒/青辣椒 1顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 輔料
+  qty: {value: 2, unit: clove, raw_text: 蒜頭 2瓣, evidence: S1, status: sourced}
+- id: i_red_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 2, unit: stalk, raw_text: 紅辣椒 2支, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油 1茶匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 鹽 少許, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 香醋
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 香醋 ½茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 0.25, unit: tsp, raw_text: 香油 ¼茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 砂糖 ¼茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_green_pepper_prepped, label: 青椒備料, role: intermediate}
+- {id: s_red_chili_minced, label: 紅辣椒末, role: intermediate}
+- {id: s_peppers_charred, label: 燒焦青椒, role: intermediate}
+- {id: s_peppers_strips, label: 青椒條, role: intermediate}
+- {id: s_pepper_paste, label: 青椒泥, role: intermediate}
+- {id: s_dressing, label: 擂辣椒醬料, role: intermediate}
+- {id: s_final, label: 擂辣椒皮蛋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 青椒洗淨擦乾；紅辣椒洗淨擦乾後切末備用。
+  inputs: [i_green_pepper, i_red_chili]
+  outputs: [s_green_pepper_prepped, s_red_chili_minced]
+  tool: tool/knife
+  completion:
+  - {observe: 青椒與紅辣椒, target: 表面乾燥無水分，紅辣椒切成細末, method: 目測}
+- id: a2
+  technique: tech/pan_fry
+  term: 青椒直接放在瓦斯爐明火上燒烤，翻面燒到外皮焦黑。
+  inputs: [s_green_pepper_prepped]
+  outputs: [s_peppers_charred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 直接放在明火上, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 燒烤10分鐘至外皮焦黑, is_guide: false, status: sourced}
+  completion:
+  - {observe: 青椒外皮, target: 全面焦黑、按下去變軟, method: 目測}
+  note: 補寫依據：來源只寫明火直燒 10 分鐘、未寫火力，依直火燒烤以大火處理；時間照來源 10 分鐘。
+- id: a3
+  technique: tech/cut
+  term: 燒好的青椒泡冷水，戴上手套撕掉焦皮，再撕成粗條。
+  inputs: [s_peppers_charred]
+  outputs: [s_peppers_strips]
+  tool: tool/bowl
+  completion:
+  - {observe: 青椒, target: 焦皮整片撕除、椒肉撕成粗條, method: 目測}
+- id: a4
+  technique: tech/smash
+  term: 青椒條加鹽，用湯匙或搗杵搗爛成帶顆粒的泥。
+  inputs: [s_peppers_strips, i_salt]
+  outputs: [s_pepper_paste]
+  tool: tool/bowl
+  completion:
+  - {observe: 青椒泥, target: 搗成粗泥、仍保有顆粒口感, method: 目測}
+- id: a5
+  technique: tech/combine
+  term: 蒜頭切末，與醬油、香醋、香油、砂糖一起拌入青椒泥調勻；紅辣椒末最後加入。
+  inputs: [s_pepper_paste, i_garlic, i_soy_sauce, i_vinegar, i_sesame_oil, i_sugar, s_red_chili_minced]
+  outputs: [s_dressing]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬料, target: 味道融合、鹹酸平衡，辣度可自行調整, method: 試吃}
+- id: a6
+  technique: tech/combine
+  term: 皮蛋剝殼切塊盛盤，淋上拌好的擂辣椒醬料即可。
+  inputs: [s_dressing, i_century_egg]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品, target: 皮蛋鋪底、醬料均勻淋上, method: 目測}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 常溫上桌，拌好後當餐吃完, method: null, evidence: null, note: 補寫依據：涼拌菜現拌現吃，久放會出水。}
+  sensory_target: {color: 皮蛋墨黑透亮、青椒泥焦褐帶綠, taste: 鹹香酸甘、辣度可自行調整, texture: 皮蛋綿滑、青椒泥帶細顆粒}
+notes: {total_min: '20', time_basis: 補寫依據：備料約 5 分鐘、明火燒烤 10 分鐘、撕皮與搗拌約 5 分鐘，合計約 20 分鐘，平日可做。}

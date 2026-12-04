@@ -1,0 +1,211 @@
+schema_version: '1.0'
+recipe:
+  id: bi_li_shi_dan_cai_shu_tiao.belgium.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bi_li_shi_dan_cai_shu_tiao
+  name:
+    zh_hant: 比利時淡菜薯條
+    zh_hans: 比利时淡菜薯条
+    en: "Moules Frites, Home Style"
+  variant: 家常版
+  summary: 淡菜用奶油、白酒與洋蔥蒸開，配兩次油炸的酥脆薯條，湯汁鹹鮮帶奶香。
+  cuisine:
+  - {id: cuisine/belgian, basis: 依清單歸為比利時菜, claim: primary, evidence: S1}
+  - {id: region/belgium, basis: 依清單歸類的地區：比利時, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標示 2 人份，份量依此。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈比利時白酒青口配薯條（Moules-frites）〉
+    url: "https://rookiepan.com/zh/recipes/moules-frites/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；2 人份、材料 12 項、作法 8 步，份量與火力時間皆取自本頁。
+  - id: S2
+    title: 安東尼廚房〈法國淡菜怎麼吃（上）？薯條＋淡菜就對了！〉
+    url: "https://anthony0520.pixnet.net/blog/posts/5061220731"
+    level: C
+    type: personal
+    accessed: '2026-12-04'
+    note: 佐證來源；確認白酒蒸淡菜 5 至 10 分鐘開殼、薯條分兩段油溫的說法，份量不採用本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mussels
+  concept: ing/live_mussels
+  label: 帶殼活淡菜
+  role: 主料
+  qty:
+    value: 1000
+    unit: g
+    raw_text: "带壳活青口（贻贝） 1,000g"
+    evidence: S1
+    status: sourced
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯（粉質）
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 粉质土豆 600g, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 25, unit: g, raw_text: 黄油 25g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋葱 1个, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 西芹茎 1个, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 大蒜（瓣） 2个, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/dry_white_wine
+  label: 不甜的白葡萄酒
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 干白葡萄酒 150ml, evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 荷蘭芹（切碎）
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 意大利欧芹（切碎） 2汤匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty:
+    value: 0.25
+    unit: tsp
+    qualitative: 適量
+    raw_text: 黑胡椒 适量
+    evidence: S1
+    status: inferred
+    note: "補寫依據：來源寫「適量」，依 1,000 公克帶殼淡菜的量抓約 1/4 小匙，現磨現用。"
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty:
+    value: 1500
+    unit: ml
+    raw_text: 炸油（葵花籽油或牛油） 1½L
+    evidence: S1
+    status: sourced
+    note: "補寫依據：來源以 1½ 公升標示，換算為 1,500 毫升；實際倒入以不超過鍋的一半為準。"
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 盐 ½茶匙, evidence: S1, status: sourced}
+- id: i_mayo
+  concept: ing/mayonnaise
+  label: 美乃滋
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 蛋黄酱 4汤匙, evidence: S1, status: sourced}
+states:
+- {id: s_mussels_clean, label: 洗淨的帶殼淡菜, role: intermediate}
+- {id: s_potato_strips, label: 馬鈴薯條, role: intermediate}
+- {id: s_potato_parfried, label: 半熟馬鈴薯條, role: intermediate}
+- {id: s_aromatics_prepped, label: 洋蔥西芹與蒜末, role: intermediate}
+- {id: s_aromatics_fried, label: 奶油洋蔥西芹, role: intermediate}
+- {id: s_fries, label: 酥脆薯條, role: intermediate}
+- {id: s_mussels_cooked, label: 白酒淡菜, role: intermediate}
+- {id: s_final, label: 比利時淡菜薯條, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 清洗淡菜
+  inputs: [i_mussels]
+  outputs: [s_mussels_clean]
+  tool: tool/knife
+  completion:
+  - {observe: 淡菜外殼, target: 殼完整、緊閉，足絲與外殼附著物已清除, method: 目測}
+  note: 用流動冷水沖洗，足絲朝貝殼鉸合處拉掉，刀背刮掉附著的藤壺；殼破裂的、輕敲 1 分鐘仍不閉口的都要丟掉。洗好放碗裡蓋濕布冷藏，不要泡在水裡。
+- id: a2
+  technique: tech/cut
+  term: 切薯條並泡水擦乾
+  inputs: [i_potato]
+  outputs: [s_potato_strips]
+  tool: tool/knife
+  completion:
+  - {observe: 馬鈴薯條, target: 粗細約 1 公分，表面無澱粉殘留且摸起來完全乾爽, method: 目測與手觸}
+  note: 泡冷水 15 分鐘後瀝乾，再用乾毛巾徹底擦乾；帶水下鍋會讓熱油飛濺。
+- id: a3
+  technique: tech/pan_fry
+  term: 第一次油炸
+  inputs: [s_potato_strips, i_oil]
+  outputs: [s_potato_parfried]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 用中大火加熱到160°C, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 馬鈴薯每批炸5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 薯條, target: 變軟但仍是白色, method: 目測與試吃}
+  note: 起鍋後放在架子或紙巾上至少靜置 10 分鐘再回炸。熱油旁邊不能離人，冒煙就關火，起火時蓋鍋蓋、不要澆水。
+- id: a4
+  technique: tech/cut
+  term: 切配料
+  inputs: [i_onion, i_celery, i_garlic, i_parsley]
+  outputs: [s_aromatics_prepped]
+  tool: tool/knife
+  completion:
+  - {observe: 配料, target: 洋蔥成碎末、西芹成薄片、蒜與荷蘭芹成碎末, method: 目測}
+  note: 趁薯條靜置的空檔處理；洋蔥切碎、西芹切薄片、蒜與荷蘭芹切碎。
+- id: a5
+  technique: tech/pan_fry
+  term: 第二次油炸
+  inputs: [s_potato_parfried, i_oil, i_salt]
+  outputs: [s_fries]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 把油重新用中大火加熱到180°C, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 馬鈴薯每批覆炸2分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 薯條, target: 深金黃色、外層酥脆並有清脆聲, method: 目測與聽覺}
+  note: 起鍋瀝油後立刻撒鹽；炸好關火，薯條放在爐邊溫熱的盤上備用，不要疊太厚以免回軟。
+- id: a6
+  technique: tech/aromatics
+  term: 炒香洋蔥西芹蒜
+  inputs: [i_butter, s_aromatics_prepped]
+  outputs: [s_aromatics_fried]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 用中火化開奶油, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: 翻炒4分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 洋蔥與西芹, target: 透明變軟但沒有上色, method: 目測}
+  note: 鍋子要夠大、不怕被殼刮，而且要有鍋蓋；炒到透明就好，出現焦色代表火太大或翻炒不夠快。
+- id: a7
+  technique: tech/combine
+  term: 下淡菜煮開
+  inputs: [s_aromatics_fried, s_mussels_clean, i_wine, i_pepper]
+  outputs: [s_mussels_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 轉大火，倒入白葡萄酒煮開, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 蓋緊鍋蓋燜5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 淡菜殼, target: 全部張開、肉質飽滿, method: 目測}
+  note: 淡菜瀝乾後整批下鍋拌勻，倒白酒立刻加蓋；中途按住鍋蓋晃鍋一兩次。始終不開口的要丟掉，煮過頭會變乾扁。湯很鹹不要當湯喝，留著可做其他菜。
+- id: a8
+  technique: tech/combine
+  term: 盛盤上桌
+  inputs: [s_mussels_cooked, s_fries, i_mayo]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 盛盤, target: 淡菜連湯裝深碗、薯條另一盤、美乃滋另附, method: 目測}
+  note: 另備一個空碗裝殼；用空殼當夾子夾出淡菜肉，薯條或麵包可以蘸湯吃。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，淡菜連湯、薯條分盤，現炸現吃, method: null, evidence: null, note: 補寫依據：貝類與油炸物放涼後口感走味，以現做現吃為準。}
+  sensory_target: {color: 薯條深金黃、淡菜殼面帶海水光澤、湯汁乳白, taste: 白酒香、海味鹹鮮與奶油奶香, texture: 薯條外層酥脆、裡頭鬆軟，淡菜肉質飽滿多汁}
+notes: {total_min: '55', time_basis: 補寫依據：採來源標示的總烹調時間 55 分鐘，超過 30 分鐘，歸為週末菜。}
