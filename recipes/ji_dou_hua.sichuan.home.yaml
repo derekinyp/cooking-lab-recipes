@@ -1,0 +1,166 @@
+schema_version: '1.0'
+recipe:
+  id: ji_dou_hua.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ji_dou_hua
+  name:
+    zh_hant: 雞豆花
+    zh_hans: 鸡豆花
+    en: "Chicken Puree Soup (Ji Dou Hua), Home Style"
+  variant: 家常版
+  summary: 雞胸肉拍成細泥，加蛋白與太白粉打成糊，沖入滾水凝成豆花狀，配空心菜與枸杞子的清湯。
+  cuisine:
+  - {id: cuisine/chuan, basis: 依清單歸為四川菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 依清單歸類的地區：四川, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：雞胸肉 300 公克，依肉類主菜每份 100 公克估約 3 人份，湯量約 7 杯。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈雞豆花〉
+    url: "https://www.dachu.co/recipe/78883"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與作法步驟皆依此頁，火力與時間另依常識補寫。
+  - id: S2
+    title: 楊桃美食網〈雪花雞鬆湯〉
+    url: "https://www.ytower.com.tw/recipe/A03-2392"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣以雞胸肉拌蛋白、太白粉沖入湯中凝成豆花狀，火力與濃稠度可互相參照。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_breast
+  label: 雞胸肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 雞胸肉1塊約300g, evidence: S1, status: sourced}
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 蛋清6個, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 澱粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，取 1 大匙。}
+- id: i_water
+  concept: ing/water
+  label: 水（拌雞蓉用）
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 水1碗, evidence: S1, status: sourced}
+- id: i_broth_water
+  concept: ing/water
+  label: 水（煮湯用）
+  role: 液體
+  qty: {value: 7, unit: cup, raw_text: 鍋里加水（約7杯）, evidence: S1, status: sourced}
+- id: i_watercress
+  concept: ing/water_spinach
+  label: 空心菜
+  role: 輔料
+  qty: {value: 3, unit: stalk, raw_text: 空心菜3根, evidence: S1, status: sourced}
+- id: i_goji
+  concept: ing/goji
+  label: 枸杞子
+  role: 輔料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 枸杞子少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，取 1 小匙。}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 味精, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，依一般調味取半小匙。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，先取 1 小匙，起鍋前試味再增減。}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 胡椒粉, evidence: S1, status: inferred, note: 補寫依據：來源未標份量，取半小匙。}
+states:
+- {id: s_chicken_paste, label: 雞蓉, role: intermediate}
+- {id: s_batter, label: 雞蓉糊, role: intermediate}
+- {id: s_broth, label: 滾水, role: intermediate}
+- {id: s_chicken_tofu, label: 豆花狀雞蓉, role: intermediate}
+- {id: s_soup, label: 雞豆花湯, role: intermediate}
+- {id: s_final, label: 雞豆花, role: final}
+actions:
+- id: a1
+  technique: tech/smash
+  term: 雞胸肉用紙巾擦乾，切小塊後以刀背拍成細蓉。
+  inputs: [i_chicken]
+  outputs: [s_chicken_paste]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞肉, target: 呈細蓉狀、看不見明顯顆粒, method: 目測}
+  note: 補寫依據：來源只寫「用刀背拍成雞蓉（這個有點費工）」未給時間，依一般家庭拍蓉約 5 至 10 分鐘；此步不經加熱，不補火力。
+- id: a2
+  technique: tech/combine
+  term: 加入蛋白、太白粉、味精、鹽、白胡椒粉拌勻，再倒入 1 碗水拌成稀糊。
+  inputs: [s_chicken_paste, i_egg_white, i_starch, i_msg, i_salt, i_white_pepper, i_water]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞蓉糊, target: 沒有粉粒、濃稠但仍會流動, method: 目測}
+  note: 補寫依據：來源只寫「拌勻」，未給時間，依一般拌糊約 2 至 3 分鐘。
+- id: a3
+  technique: tech/blanch
+  term: 湯鍋加入 7 杯水，中大火煮滾。
+  inputs: [i_broth_water]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 水, target: 大滾、鍋底氣泡不斷上升, method: 目測}
+  note: 補寫依據：來源只寫「水開後」，未給火力與時間，依常識以中大火煮滾 7 杯水約 5 至 7 分鐘。
+- id: a4
+  technique: tech/blanch
+  term: 轉中火，一手倒雞蓉糊、一手攪拌，煮至凝成豆花狀並再度沸騰。
+  inputs: [s_batter, s_broth]
+  outputs: [s_chicken_tofu]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 雞蓉凝成雪白豆花狀浮起、湯面再次沸騰, method: 目測}
+  note: 補寫依據：來源只寫「煮沸」未給時間，依常識以中火續煮 2 至 3 分鐘；維持小滾，滾得太猛豆花容易打散。
+- id: a5
+  technique: tech/blanch
+  term: 放入空心菜，煮約 1 分鐘至葉片轉翠綠。
+  inputs: [s_chicken_tofu, i_watercress]
+  outputs: [s_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 約1分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 空心菜, target: 葉片轉翠綠、梗稍軟, method: 目測}
+  note: 補寫依據：來源寫「放入空心菜約1分鐘」，時間照原文；火力未寫，依常識維持中火。
+- id: a6
+  technique: tech/combine
+  term: 起鍋盛入湯盆，撒上枸杞子。
+  inputs: [s_soup, i_goji]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 成品, target: 枸杞子均勻浮在湯面, method: 目測}
+  note: 補寫依據：來源未給盛盤時間，依一般盛盤約 30 至 60 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還冒煙時上桌，半小時內吃完, method: null, evidence: null, note: 補寫依據：湯品趁熱食用，久放豆花會沉底、空心菜會軟爛。}
+  sensory_target: {color: 湯色清澈、雞蓉雪白如豆花, taste: 清鮮帶淡淡雞味與白胡椒香, texture: 雞蓉滑嫩入口即化、空心菜脆口}
+notes: {total_min: '18', time_basis: 補寫依據：備料約 8 分鐘（拍雞蓉 5 分鐘、拌糊 2 分鐘、洗切與泡枸杞 1 分鐘），煮水 6 分鐘、下雞蓉 3 分鐘、放空心菜 1 分鐘，合計約 18 分鐘，平日可做。}

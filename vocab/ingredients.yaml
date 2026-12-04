@@ -765,3 +765,6 @@ concepts:
   - {id: ing/erythritol, zh: 赤藻糖醇, note: "羅馬式燉牛尾 2026-12-02"}
   - {id: ing/dried_white_beans, zh: 白豆, note: "希臘豆湯 2026-12-02"}
   - {id: ing/canned_chopped_tomato, zh: 罐裝切丁番茄, note: "希臘豆湯 2026-12-02"}
+  - {id: ing/egg_noodles, zh: 蛋麵, note: "俄式奶油牛肉絲 2026-12-02"}
+  - {id: ing/ribeye_steak, zh: 肋眼牛排, note: "俄式奶油牛肉絲 2026-12-02"}
+  - {id: ing/crab_roe_meat, zh: 蟹黃蟹肉, note: "靖江蟹黃湯包 2026-12-02"}

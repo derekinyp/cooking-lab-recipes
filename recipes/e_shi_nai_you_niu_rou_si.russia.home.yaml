@@ -1,0 +1,205 @@
+schema_version: '1.0'
+recipe:
+  id: e_shi_nai_you_niu_rou_si.russia.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/e_shi_nai_you_niu_rou_si
+  name:
+    zh_hant: 俄式奶油牛肉絲
+    zh_hans: 俄式奶油牛肉丝
+    en: "Beef Stroganoff, Home Style"
+  variant: 家常版
+  summary: 肋眼牛排切條煎香，與洋蔥、洋菇煮成奶香濃醬，最後拌入希臘式優格，澆在蛋麵上。
+  cuisine:
+  - {id: cuisine/russian, basis: 依清單歸為俄羅斯菜, claim: primary, evidence: S1}
+  - {id: region/russia, basis: 依清單歸類的地區：俄羅斯, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料為肋眼牛排 2 塊（以每塊約 200–250 公克計）與蛋麵 400 公克，肉類主菜每人 100–120 公克、乾麵每人約 100 公克，估 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈俄式奶油牛肉絲〉
+    url: "https://icook.tw/recipes/274091"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、作法順序與調味比例依此頁。
+  - id: S2
+    title: tasty-note〈酸奶燉牛肉〉
+    url: "https://tasty-note.com/beef-stroganoff/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：奶油炒香洋蔥蒜頭、麵粉增稠、最後加奶類收尾的作法與此頁一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_noodles
+  concept: ing/egg_noodles
+  label: 蛋麵
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 蛋麵egg noodles 400公克, evidence: S1, status: sourced}
+- id: i_beef
+  concept: ing/ribeye_steak
+  label: 肋眼牛排
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 肋眼牛排/或沙朗 兩塊, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 黑胡椒 1/2茶匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽 1/2茶匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 大蒜 2瓣, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1顆, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 輔料
+  qty: {value: 250, unit: g, raw_text: 蘑菇 250公克, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 芡粉
+  qty: {value: 3, unit: tbsp, raw_text: 麵粉 3大匙, evidence: S1, status: sourced}
+- id: i_beef_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 牛高湯 1杯, evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 1.33, unit: cup, raw_text: 牛奶 1又1/3杯, evidence: S1, status: sourced}
+- id: i_greek_yogurt
+  concept: ing/greek_yogurt
+  label: 原味無糖希臘式優格
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: 原味無糖希臘式優格 1杯, evidence: S1, status: sourced}
+- id: i_worcestershire
+  concept: ing/worcestershire_sauce
+  label: 伍斯特醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: Worcestershire 伍斯特醬 1茶匙, evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 蕃茄糊
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 或蕃茄糊 1大匙, evidence: S1, status: sourced, note: 補寫依據：原作以「或」標示，與伍斯特醬擇一使用。}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 橄欖油 3大匙, evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西利葉
+  role: 香料
+  qty: {value: 0.5, unit: cup, raw_text: 巴西利葉 1/2杯, evidence: S1, status: sourced}
+states:
+- {id: s_marinated_beef, label: 醃好的牛肉條, role: intermediate}
+- {id: s_beef_cooked, label: 煎熟的牛肉條, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥與洋菇, role: intermediate}
+- {id: s_sauce, label: 麵粉牛奶醬底, role: intermediate}
+- {id: s_sauce_finished, label: 拌入優格的奶油醬汁, role: intermediate}
+- {id: s_noodles_cooked, label: 煮好的蛋麵, role: intermediate}
+- {id: s_final, label: 俄式奶油牛肉絲, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛排切成長條，與蒜末、鹽拌勻，放著醃 20 分鐘。
+  inputs: [i_beef, i_garlic, i_salt]
+  outputs: [s_marinated_beef]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 醃20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 牛肉條, target: 每條均勻沾上鹽與蒜末，靜置後表面略為出水, method: 目測}
+  note: 補寫依據：醃製時間依原作「醃20分鐘」；以拌盆拌勻後靜置，不加熱。
+- id: a2
+  technique: tech/pan_fry
+  term: 平底鍋熱 2 大匙橄欖油，將牛肉煎熟後盛盤備用。
+  inputs: [s_marinated_beef, i_olive_oil]
+  outputs: [s_beef_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 牛肉條, target: 表面金黃，切面沒有生紅, method: 目測}
+  note: 補寫依據：原作僅寫「熱2大匙橄欖油，將牛肉煎熟」，未給火力與時間；牛肉條以中大火煎 3–5 分鐘至表面上色為一般家庭做法。
+- id: a3
+  technique: tech/aromatics
+  term: 洋蔥切絲、洋菇切片；原鍋熱 1 大匙橄欖油炒香洋蔥，再下洋菇。
+  inputs: [i_onion, i_mushroom, i_olive_oil]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 洋蔥與洋菇, target: 洋蔥轉透明，洋菇軟化並釋出湯汁, method: 目測}
+  note: 補寫依據：原作未給火力與時間；炒洋蔥至透明再下蘑菇，約 2–4 分鐘，以中火進行。
+- id: a4
+  technique: tech/combine
+  term: 加入麵粉同炒，邊加牛高湯邊攪拌溶解麵糊，再加入牛奶拌至滑順。
+  inputs: [s_aromatics, i_flour, i_beef_stock, i_milk]
+  outputs: [s_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁, target: 滑順沒有粉粒，能沾附在湯匙上, method: 目測}
+  note: 補寫依據：原作未給火力與時間；麵粉下鍋後分次加湯、邊加邊攪，煮至無粉粒約 5–8 分鐘，以中火進行。
+- id: a5
+  technique: tech/combine
+  term: 放入伍斯特醬（或蕃茄糊）與炒好的牛肉同煮 1-2 分鐘，拌入希臘優格，嚐味道後酌加鹽與黑胡椒。
+  inputs: [s_sauce, i_worcestershire, i_tomato_paste, s_beef_cooked, i_greek_yogurt, i_salt, i_black_pepper]
+  outputs: [s_sauce_finished]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: 同煮1-2分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 優格拌勻沒有結塊，味道鹹淡合宜, method: 試吃}
+  note: 補寫依據：同煮時間依原作「1-2分鐘」；拌入優格後轉中小火避免結塊。原作材料表列有黑胡椒與蕃茄糊，作法段落只提伍斯特醬與鹽，此處將蕃茄糊作伍斯特醬的替代、黑胡椒於最後調味時加入。
+- id: a6
+  technique: tech/combine
+  term: 湯鍋燒水，將蛋麵放入煮熟。
+  inputs: [i_noodles]
+  outputs: [s_noodles_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵條, target: 筷子夾得斷，中心沒有白粉, method: 試吃}
+  note: 補寫依據：原作僅寫「將麵條放入熱水中煮熟」；乾蛋麵 400 公克以大火煮 5–8 分鐘至筷子可夾斷。原作另述自製蛋麵配方，家中無製麵設備，改用市售蛋麵。
+- id: a7
+  technique: tech/combine
+  term: 將煮好的蛋麵盛盤，醬汁拌入巴西利葉後澆在麵上。
+  inputs: [s_noodles_cooked, s_sauce_finished, i_parsley]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 成品, target: 醬汁均勻覆蓋麵條，盤底不留湯水, method: 目測}
+  note: 補寫依據：原作步驟 5 為盛盤澆醬，未給時間；以一般盛盤操作估 30–60 秒，不加熱。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 醬汁與麵條都還冒著熱氣時上桌，盛盤後儘快吃完, method: null, evidence: null, note: 補寫依據：含優格的醬汁久放會離水，趁熱上桌風味最佳。}
+  sensory_target: {color: 醬汁乳白帶淺褐、均勻裹住金黃蛋麵, taste: 奶香濃厚、牛肉鹹鮮、尾韻微酸, texture: 醬汁滑順、牛肉軟嫩、麵條彈牙}
+notes: {total_min: '40', time_basis: 補寫依據：備料約 12 分鐘＋牛肉醃 20 分鐘＋煎炒與煮醬約 15 分鐘＋煮麵 5–8 分鐘（與煮醬並行）＋盛盤，合計約 40 分鐘；超過 30 分鐘，列為週末菜。}

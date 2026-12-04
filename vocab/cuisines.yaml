@@ -49,6 +49,7 @@ tradition:
     - {id: cuisine/korean, zh: 韓國料理, alt: [韓式], en: Korean cuisine, group: 其他, source: SELF}
     - {id: cuisine/american, zh: 美國菜, alt: [美式], en: American cuisine, group: 西菜, source: SELF, note: "P1 新增：班尼迪克蛋（GISSLEN 早餐章）"}
     - {id: cuisine/peruvian, zh: 秘魯菜, alt: [秘魯式], en: Peruvian cuisine, group: 西菜, source: SELF, note: "秘魯炒牛肉 2026-12-04 06:42 振達核准上架"}
+    - {id: cuisine/russian, zh: 俄羅斯菜, alt: [俄式], en: Russian cuisine, group: 西菜, source: SELF, note: "第 8 批 2026-12-04"}
 region:
   scheme: region
   ccas2018_note: "34 個省級地域（含港澳台），對齊 CCAS18；各地入選名菜清單見 catalogs/ccas2018（待 K4 補齊）"
@@ -109,6 +110,7 @@ region:
     - {id: region/portugal, zh: 葡萄牙}
     - {id: region/netherlands, zh: 荷蘭}
     - {id: region/sweden, zh: 瑞典}
+    - {id: region/russia, zh: 俄羅斯}
     - {id: region/mexico, zh: 墨西哥}
     - {id: region/belgium, zh: 比利時}
     - {id: region/japan, zh: 日本}
