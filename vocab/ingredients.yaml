@@ -816,3 +816,6 @@ concepts:
   - {id: ing/canned_clam, zh: 切碎蛤蜊罐頭, note: "新英格蘭蛤蜊巧達濃湯 2026-12-02"}
   - {id: ing/seafood_seasoning, zh: 美式海鮮香料, note: "新英格蘭蛤蜊巧達濃湯 2026-12-02"}
   - {id: ing/clam_juice, zh: 蛤蜊汁, note: "新英格蘭蛤蜊巧達濃湯 2026-12-02"}
+  - {id: ing/water_shield, zh: 蓴菜, note: "西湖蓴菜湯 2026-12-02"}
+  - {id: ing/yellow_croaker_fish, zh: 去骨黃魚肉, note: "苔菜拖黃魚 2026-12-02"}
+  - {id: ing/dried_seaweed, zh: 苔菜末, note: "苔菜拖黃魚 2026-12-02"}

@@ -1,0 +1,200 @@
+schema_version: '1.0'
+recipe:
+  id: pian_er_chuan.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pian_er_chuan
+  name:
+    zh_hant: 片兒川
+    zh_hans: 片儿川
+    en: "Pian Er Chuan Noodles, Home Style"
+  variant: 家常版
+  summary: 雪菜、筍片與醃過的肉片炒香後沖入高湯，澆在彈牙的麵條上，湯鮮料香的杭州家常湯麵。
+  cuisine:
+  - {id: cuisine/zhe, basis: 依清單歸為浙江菜, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 依清單歸類的地區：浙江, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：新鮮麵條 180 公克與高湯 400 毫升約為兩人份，肉量 100 公克作澆頭分給兩人。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: CITaste〈Pian Er Chuan〉
+    url: "https://citaste.com/zh/hangzhou/pian-er-chuan/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料 11 項與作法 6 步全部照此頁，份量不與其他來源混用。
+  - id: S2
+    title: 家常菜譜〈片兒川〉
+    url: "https://m.jxcaipu.com/zh-hant/recipe/101c656f7.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣以雪菜、筍片、豬里肌為料，先炒肉再下筍與雪菜、最後加湯的顺序一致，另多列木耳。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_loin
+  label: 豬小里肌
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 100 g pork loin, evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/bamboo_shoot_spring
+  label: 春筍
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 80 g spring bamboo shoot, evidence: S1, status: sourced}
+- id: i_xuecai
+  concept: ing/xuecai
+  label: 雪菜（雪裡紅）
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: 60 g xuecai (snow pickled greens), evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 10, unit: ml, raw_text: 10 ml Shaoxing wine, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 5, unit: ml, raw_text: 5 ml soy sauce, evidence: S1, status: sourced}
+- id: i_cornstarch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 5, unit: g, raw_text: 5 g cornstarch, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 20, unit: ml, raw_text: 20 ml lard, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯（雞高湯或豬高湯）
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 400 ml chicken or pork stock, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 3 g salt, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 2 g sugar, evidence: S1, status: sourced}
+- id: i_noodles
+  concept: ing/wheat_noodles
+  label: 新鮮小麥麵條
+  role: 主料
+  qty: {value: 180, unit: g, raw_text: 180 g fresh wheat noodles, evidence: S1, status: sourced}
+- id: i_chili_oil
+  concept: ing/chili_oil
+  label: 辣油
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: serve immediately with chili oil on the side., evidence: S1, status: inferred, note: 補寫依據：來源只寫辣油另附，未給份量，取一小匙供想加辣的人自行取用。}
+states:
+- {id: s_pork_sliced, label: 豬肉片, role: intermediate}
+- {id: s_bamboo_sliced, label: 筍片, role: intermediate}
+- {id: s_xuecai_chopped, label: 雪菜段, role: intermediate}
+- {id: s_marinated_pork, label: 醃好的肉片, role: intermediate}
+- {id: s_pork_seared, label: 炒香的肉片, role: intermediate}
+- {id: s_topping, label: 炒好的澆頭, role: intermediate}
+- {id: s_broth, label: 高湯湯底, role: intermediate}
+- {id: s_noodles, label: 煮好的麵條, role: intermediate}
+- {id: s_final, label: 片兒川, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬小里肌切薄片，春筍切片，雪菜沖洗後切段
+  inputs: [i_pork, i_bamboo, i_xuecai]
+  outputs: [s_pork_sliced, s_bamboo_sliced, s_xuecai_chopped]
+  tool: tool/knife
+  completion:
+  - {observe: 肉片與筍片厚度, target: 肉片是約 2 公分寬的薄片，筍片厚薄一致, method: 目測}
+  note: 補寫依據：來源未給切料時間，依一般家庭備料抓 8 分鐘，計入總時間的備料段。
+- id: a2
+  technique: tech/marinate
+  term: 肉片以紹興酒、醬油、太白粉抓醃 10 分鐘
+  inputs: [s_pork_sliced, i_wine, i_soy, i_cornstarch]
+  outputs: [s_marinated_pork]
+  tool: tool/bowl
+  params:
+    duration:
+      min_s: 600
+      max_s: 600
+      raw: "Marinate the pork with 10 ml Shaoxing wine, 5 ml soy sauce and 5 g cornstarch for 10 minutes."
+      is_guide: false
+      status: sourced
+  completion:
+  - {observe: 肉片表面, target: 均勻裹上薄薄一層粉漿、沒有乾粉, method: 目測}
+  note: 補寫依據：來源寫明醃 10 分鐘，時間照原文，不需要另外補火力。
+- id: a3
+  technique: tech/stir_fry
+  term: 豬油熱鍋，下肉片炒至變色
+  inputs: [s_marinated_pork, i_lard]
+  outputs: [s_pork_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片顏色, target: 由粉紅轉白、邊緣略帶金黃, method: 目測}
+  note: 補寫依據：來源只寫炒到變色，未寫火力與時間；依炒法常識取中大火 1–2 分鐘，肉片薄、變色即可。
+- id: a4
+  technique: tech/stir_fry
+  term: 下筍片與雪菜，和肉片一同拌炒 1 分鐘
+  inputs: [s_pork_seared, s_bamboo_sliced, s_xuecai_chopped]
+  outputs: [s_topping]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: then add the bamboo shoot and xuecai and toss for 1 minute., is_guide: false, status: sourced}
+  completion:
+  - {observe: 雪菜與筍片, target: 雪菜油亮散開、筍片略透仍帶脆, method: 目測}
+  note: 補寫依據：來源寫明拌炒 1 分鐘，時間照原文；火力來源未寫，依炒法常識用中大火。
+- id: a5
+  technique: tech/combine
+  term: 倒入高湯煮滾，以鹽與砂糖調味
+  inputs: [s_topping, i_stock, i_salt, i_sugar]
+  outputs: [s_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾翻騰、筍片用筷子戳得穿, method: 目測}
+  note: 補寫依據：來源只寫煮至大滾，未給時間；大滾需大火，時間依煮法常識抓 3–5 分鐘讓筍片熟透。
+- id: a6
+  technique: tech/blanch
+  term: 另鍋煮麵 3–4 分鐘至彈牙，撈起瀝乾
+  inputs: [i_noodles]
+  outputs: [s_noodles]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration:
+      min_s: 180
+      max_s: 240
+      raw: "Boil 180 g fresh wheat noodles in a separate pot for 3-4 minutes until just chewy, then drain."
+      is_guide: true
+      status: sourced
+  completion:
+  - {observe: 麵芯, target: 咬下中心無白粉、仍帶彈性, method: 試吃}
+  note: 補寫依據：來源寫明煮 3–4 分鐘；火力來源未寫，滾水煮麵用大火。
+- id: a7
+  technique: tech/combine
+  term: 麵條盛碗，澆上湯與配料，辣油另附
+  inputs: [s_noodles, s_broth, i_chili_oil]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯與料, target: 麵在碗底、湯與澆頭覆上、辣油另放小碟, method: 目測}
+  note: 補寫依據：來源寫立即上桌、辣油另附，未給時間，盛碗抓 1 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯麵冒煙、麵條還沒吸湯膨脹，起鍋後 5 分鐘內上桌, method: null, evidence: null, note: 補寫依據：湯麵放久會吸湯變軟，抓 5 分鐘內上桌。}
+  sensory_target: {color: 湯色清亮帶淺醬色，雪菜翠綠、筍片米白, taste: 湯鮮帶雪菜鹹香與筍的清甜，鹹度順口不死鹹, texture: 麵條彈牙，筍片爽脆、肉片滑嫩}
+notes: {total_min: '29', time_basis: 補寫依據：備料 8 分鐘＋醃 10 分鐘＋炒 1.5 分鐘＋拌炒 1 分鐘＋煮湯 4 分鐘＋煮麵 3.5 分鐘＋盛碗 1 分鐘，共約 29 分鐘；超過 30 分鐘；30 分鐘內，屬平日可做。}
