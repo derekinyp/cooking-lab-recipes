@@ -1,0 +1,205 @@
+schema_version: '1.0'
+recipe:
+  id: zhang_sha_kou_wei_xia.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhang_sha_kou_wei_xia
+  name:
+    zh_hant: 長沙口味蝦
+    zh_hans: 长沙口味虾
+    en: "Changsha-Style Spicy Crayfish, Home Style"
+  variant: 家常版
+  summary: 小龍蝦先用乾辣椒、花椒、八角與肉桂爆香的油炒到蝦殼轉紅，再以啤酒、醬油與冰糖燜煮，大火收成濃稠醬汁，鹹香帶辣麻。
+  cuisine:
+  - {id: cuisine/xiang, basis: 依清單歸為湖南菜, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 依清單歸類的地區：湖南, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料 1 公斤帶殼小龍蝦，按每人約 250 公克帶殼估算，約 4 人份；帶殼可食量較少，通常再配其他菜一起上桌。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: citaste〈Changsha Kouwei Xia〉
+    url: "https://citaste.com/zh/changsha/kouwei-xia/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與六步作法均取自此頁
+  - id: S2
+    title: 大廚網〈口味蝦〉
+    url: "https://cn.dachu.co/zh-hk/recipe/9428"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：確認辣椒、花椒、八角、桂皮等香料與處理順序
+  extracted_by: [doubao]
+ingredients:
+- id: i_crawfish
+  concept: ing/crayfish
+  label: 小龍蝦
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 1 kg live crawfish, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 50, unit: ml, raw_text: 50 ml vegetable oil, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty:
+    value: 40
+    unit: g
+    raw_text: "40 g garlic, minced"
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty:
+    value: 30
+    unit: g
+    raw_text: "30 g ginger, sliced"
+    evidence: S1
+    status: sourced
+- id: i_scallion_white
+  concept: ing/scallion
+  label: 蔥白
+  role: 香料
+  qty:
+    value: 20
+    unit: g
+    raw_text: "20 g scallion whites, chopped"
+    evidence: S1
+    status: sourced
+- id: i_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 30, unit: g, raw_text: 30 g dried chilies, evidence: S1, status: sourced}
+- id: i_peppercorn
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 20, unit: g, raw_text: 20 g Sichuan peppercorns, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 15 g star anise, evidence: S1, status: sourced}
+- id: i_cinnamon
+  concept: ing/cassia_bark
+  label: 肉桂
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 10 g cinnamon, evidence: S1, status: sourced}
+- id: i_beer
+  concept: ing/beer
+  label: 啤酒
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 250 ml beer, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 20, unit: ml, raw_text: 20 ml soy sauce, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 15 g rock sugar, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 5 g salt, evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 10 g chopped cilantro, evidence: S1, status: sourced}
+states:
+- {id: s_crawfish, label: 洗淨瀝乾的小龍蝦, role: intermediate}
+- {id: s_spice_oil, label: 爆香香料後的香料油, role: intermediate}
+- {id: s_aromatic_base, label: 炒香蒜薑蔥的底料, role: intermediate}
+- {id: s_seared_crawfish, label: 炒到殼紅的小龍蝦, role: intermediate}
+- {id: s_braised, label: 啤酒燜煮後的小龍蝦, role: intermediate}
+- {id: s_final, label: 長沙口味蝦, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 刷洗小龍蝦並去除蝦腸
+  inputs: [i_crawfish]
+  outputs: [s_crawfish]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦殼與腹部, target: 泥沙刷淨、蝦身潔淨瀝乾, method: 目測}
+  note: 補寫依據：來源只寫刷洗、去腸泥與沖淨，未給時間；依一般家庭洗蝦約 8–12 分鐘估算，刷洗時順手把腹部泥沙與鰓邊雜物清掉。
+- id: a2
+  technique: tech/aromatics
+  term: 爆香乾辣椒、花椒、八角與肉桂
+  inputs: [i_oil, i_chili, i_peppercorn, i_star_anise, i_cinnamon]
+  outputs: [s_spice_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: until smoking, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 30 seconds, is_guide: false, status: sourced}
+  completion:
+  - {observe: 香料與油, target: 香味明顯散出、辣椒與花椒未焦黑, method: 聞香與目測}
+  note: 補寫依據：火力依來源「until smoking」定為大火；香料只炒 30 秒，油溫過高或久炒會使乾辣椒與花椒焦苦。
+- id: a3
+  technique: tech/stir_fry
+  term: 下蒜末、薑片與蔥白炒香
+  inputs: [s_spice_oil, i_garlic, i_ginger, i_scallion_white]
+  outputs: [s_aromatic_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 1 minute, is_guide: false, status: sourced}
+  completion:
+  - {observe: 蒜末與薑片, target: 香味散出、蒜末邊緣微金黃而未焦, method: 目測與聞香}
+  note: 補寫依據：來源只給 1 分鐘、未寫火力，依爆香常識以中火操作，避免蒜末一下鍋就焦黑。
+- id: a4
+  technique: tech/stir_fry
+  term: 下小龍蝦大火翻炒至蝦殼轉紅
+  inputs: [s_crawfish, s_aromatic_base]
+  outputs: [s_seared_crawfish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: volcanic heat, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: 3-4 minutes, is_guide: true, status: sourced}
+  completion:
+  - {observe: 蝦殼, target: 整隻轉為鮮紅色, method: 目測}
+  note: 補寫依據：來源寫「volcanic heat」即大火；蝦殼整隻轉紅就是下啤酒前的判斷點，翻炒時讓香料油均勻沾到每隻蝦。
+- id: a5
+  technique: tech/braise_red
+  term: 加啤酒、醬油、冰糖與鹽蓋鍋燜煮
+  inputs: [s_seared_crawfish, i_beer, i_soy, i_sugar, i_salt]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: simmer, evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: 10-12 minutes, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯汁與蝦肉, target: 湯汁維持小滾、蝦肉熟透且剝殼時不沾殼, method: 目測與試吃}
+  note: 補寫依據：來源寫 simmer，對應中火維持小滾；食安上蝦類中心達 63°C（USDA）即熟，實際以殼紅、肉質彈實為準，湯汁收到約一半即可。
+- id: a6
+  technique: tech/stir_fry
+  term: 大火收汁並拌入香菜
+  inputs: [s_braised, i_cilantro]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: over high heat, evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 濃稠油亮、會掛在蝦殼上, method: 目測}
+  note: 補寫依據：來源只寫收至濃稠油亮、未給時間；依 250 毫升啤酒湯汁以大火收約 2–4 分鐘估算。收汁時要不斷翻動，避免鍋底焦黏。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，室溫下置放不超過 2 小時, method: null, evidence: null, note: 補寫依據：海鮮熟品在室溫放置超過 2 小時（USDA）即不建議食用，天熱時應更早吃完。}
+  sensory_target: {color: 紅亮, taste: 鹹香帶辣麻與啤酒麥香, texture: 蝦肉彈嫩、醬汁濃稠掛殼}
+notes: {total_min: '34', time_basis: 補寫依據：備料（切蒜末、薑片、蔥白、香菜）6 分鐘＋洗蝦 10 分鐘＋爆香 0.5 分鐘＋炒香料 1 分鐘＋炒蝦 3–4 分鐘＋燜煮 10–12 分鐘＋收汁 2–4 分鐘，合計約 34 分鐘，超過 20 分鐘，屬週末菜。}

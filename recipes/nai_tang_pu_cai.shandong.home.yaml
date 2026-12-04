@@ -1,0 +1,168 @@
+schema_version: '1.0'
+recipe:
+  id: nai_tang_pu_cai.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/nai_tang_pu_cai
+  name:
+    zh_hant: 奶湯蒲菜
+    zh_hans: 奶汤蒲菜
+    en: "Milk-White Broth with Cattail Shoots, Home Style"
+  variant: 家常版
+  summary: 以乳白高湯煮蒲菜、菜心與冬菇，起鍋前滴上蔥椒紹酒、撒火腿片，湯色乳白、菜質脆嫩。
+  cuisine:
+  - {id: cuisine/lu, basis: 山東濟南的名湯，奶湯與蒲菜清鮮，屬魯菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 源自山東濟南，以奶湯煮蒲菜, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：奶湯 750 毫升，依湯品每人 250–300 毫升計約 3 人份；固形料合計約 375 公克，亦約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 壹讀〈奶湯蒲菜〉
+    url: "https://read01.com/KDdRA5.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：含原料份量、流程、工藝關鍵與食譜特色；份量與步驟數字全依此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pu_cai
+  concept: ing/cattail_shoot
+  label: 蒲菜
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 蒲菜....250克, evidence: S1, status: sourced}
+- id: i_tai_cai
+  concept: ing/vegetable_heart
+  label: 菜心（薹菜花）
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 苔菜菜....50克, evidence: S1, status: sourced}
+- id: i_donggu
+  concept: ing/shiitake
+  label: 水發冬菇
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 水發冬菇...50克, evidence: S1, status: sourced}
+- id: i_huotui
+  concept: ing/ham
+  label: 熟火腿
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 熟火腿....25克, evidence: S1, status: sourced}
+- id: i_jiangzhi
+  concept: ing/ginger_juice
+  label: 薑汁
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 薑汁.....2克, evidence: S1, status: sourced}
+- id: i_jingyan
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 精鹽.....3克, evidence: S1, status: sourced}
+- id: i_weijing
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 味精.....2克, evidence: S1, status: sourced}
+  note: 補寫依據：味精 2 克為來源份量，家庭可先放一半，試味後再補。
+- id: i_congyou
+  concept: ing/scallion_oil
+  label: 蔥油
+  role: 油脂
+  qty: {value: 50, unit: g, raw_text: 蔥油.....50克, evidence: S1, status: sourced}
+  note: 補寫依據：來源未寫蔥油做法；可買現成的蔥油，或把青蔥段放進食用油以小火炸到金黃後濾掉蔥段。
+- id: i_naitang
+  concept: ing/milk_broth
+  label: 奶湯
+  role: 液體
+  qty: {value: 750, unit: ml, raw_text: 奶湯....750克, evidence: S1, status: sourced}
+  note: 補寫依據：奶湯即熬至乳白色的高湯，來源寫「奶湯色要白，湯計要濃」；家中可用市售雞白湯代替，份量取 750 毫升。
+- id: i_huajiao
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 將淨花椒拍碎, evidence: S1, status: inferred, note: 補寫依據：來源只寫「淨花椒拍碎」未給份量，依少許補寫；此味可用來做不麻版本的加减，最後才加入。}
+- id: i_congbai
+  concept: ing/scallion_white
+  label: 蔥白
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥白切成細末, evidence: S1, status: inferred, note: 補寫依據：來源未給蔥白份量，取 1 支蔥白切末，足夠做一批蔥椒紹酒。}
+- id: i_shaoxing
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 3, unit: tbsp, qualitative: 少許, raw_text: 加少量紹酒拌濕, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少量紹酒」，取 3 大匙（約 45 毫升），足以拌濕蔥泥並蓋過材料浸泡。}
+states:
+- {id: s_congjiao, label: 蔥椒紹酒, role: intermediate}
+- {id: s_pu_cai_soaked, label: 泡好的蒲菜, role: intermediate}
+- {id: s_veg_cut, label: 切好的蒲菜、菜心與冬菇, role: intermediate}
+- {id: s_ham, label: 火腿片, role: intermediate}
+- {id: s_blanched, label: 汆燙好的配料, role: intermediate}
+- {id: s_final, label: 奶湯蒲菜, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 花椒拍碎、蔥白切末，加紹興酒拌濕後剁成細泥，用紗布包起泡在紹興酒裡一至二小時，取出布包就是蔥椒紹酒。
+  inputs: [i_huajiao, i_congbai, i_shaoxing]
+  outputs: [s_congjiao]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 7200, raw: 一至二小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 泡好的酒液, target: 聞起來有明顯蔥香與花椒香, method: 聞味}
+  note: 補寫依據：來源的蔥椒紹酒成品為 25 克，泡好後取 25 克滴入湯中；花椒與蔥白份量來源未寫，依少許補寫。
+- id: a2
+  technique: tech/combine
+  term: 蒲菜先用清水浸泡三至四小時。
+  inputs: [i_pu_cai]
+  outputs: [s_pu_cai_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 10800, max_s: 14400, raw: 3～4小時, is_guide: false, status: sourced, evidence: S1}
+  note: 補寫依據：來源寫「蒲菜在使用前應用清水浸泡 3～4小時」；浸泡期間可同時做蔥椒紹酒，兩件事並行。
+- id: a3
+  technique: tech/cut
+  term: 蒲菜剝去皮、削去後梢，菜心去皮去筋洗淨，都切成長 3 公分、寬 1 公分、厚 0.2 公分的片；冬菇片成 0.2 公分厚的片。
+  inputs: [s_pu_cai_soaked, i_tai_cai, i_donggu]
+  outputs: [s_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：來源只給切片尺寸未給時間，依家庭切菜速度補 5–8 分鐘。
+- id: a4
+  technique: tech/cut
+  term: 火腿切成長 2.5 公分、寬 0.8 公分、厚 0.3 公分的片。
+  inputs: [i_huotui]
+  outputs: [s_ham]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  note: 補寫依據：熟火腿只需切片，來源未給時間，補 2–3 分鐘；火腿片不汆燙，留到最後撒在湯上。
+- id: a5
+  technique: tech/blanch
+  term: 鍋裡清水燒開，蒲菜、菜心、冬菇分別下鍋汆燙一下，撈出瀝乾水分。
+  inputs: [s_veg_cut]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 鍋內加入清水燒開, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒲菜與菜心的顏色, target: 轉翠綠、摸起來略軟但仍挺, method: 目測與手觸}
+  note: 補寫依據：來源只寫「分別放人焯一下」，未給時間，依汆燙常識每樣 20–60 秒，三樣合計 1–3 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 炒鍋放蔥油，中火燒到四成熱，倒入奶湯燒開，下蒲菜、菜心、冬菇、精鹽、薑汁，滴入蔥椒紹酒與味精，再滾就盛進湯碗，撒上火腿片。
+  inputs: [s_blanched, s_congjiao, s_ham, i_naitang, i_congyou, i_jingyan, i_jiangzhi, i_weijing]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火燒至四成熱, evidence: S1}
+    duration: {min_s: 240, max_s: 420, raw: null, is_guide: true, status: inferred}
+    thickening: {type: none}
+  completion:
+  - {observe: 湯面與配料, target: 湯滾沸、配料浮起、湯色乳白, method: 目測}
+  - {observe: 味道, target: 鹹淡適中、尾韻帶蔥椒香, method: 試吃}
+  note: 補寫依據：來源未給煮湯時間，依煮湯常識補 4–7 分鐘；湯一滾就起鍋，久煮蒲菜會失脆。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，離火後 10 分鐘內喝完, method: null, evidence: null, note: 補寫依據：湯菜要趁熱，放涼後湯色轉濁、蔥椒香氣會散掉。}
+  sensory_target: {color: 湯色乳白清雅, taste: 鮮香醇厚、尾韻帶淡淡蔥椒香, texture: 蒲菜脆嫩、冬菇滑口、火腿片鹹香}
+notes: {total_min: '260', time_basis: 補寫依據：蒲菜浸泡 3～4 小時與蔥椒紹酒浸泡 1～2 小時可同時進行，取較長的 4 小時，加上切料 5–8 分鐘、火腿 2–3 分鐘、汆燙 1–3 分鐘、煮湯 4–7 分鐘，約 4 小時 20 分鐘。}
