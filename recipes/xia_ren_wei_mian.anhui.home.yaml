@@ -1,0 +1,199 @@
+schema_version: '1.0'
+recipe:
+  id: xia_ren_wei_mian.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xia_ren_wei_mian
+  name:
+    zh_hant: 蝦仁煨麵
+    zh_hans: 虾仁煨面
+    en: "Shrimp Braised Noodles, Home Style"
+  variant: 家常版
+  summary: 蔥花與蝦仁爆香成湯，掛麵小火燜進湯汁，鮮香軟滑的一碗家常麵。
+  cuisine:
+  - {id: cuisine/hui, basis: 清單歸徽菜，替換蕪湖蝦籽麵的徽式煨麵, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 徽式麵食，源自安徽, claim: primary, evidence: S1}
+  servings: {value: 1, status: inferred, note: 補寫依據：主料掛麵 50 公克、蝦仁 10 隻，換算約一人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈蝦仁煨麵〉
+    url: "https://www.dachu.co/zh/recipe/327227"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量、材料與步驟數字全依此頁，未與其他來源混用。
+  - id: S2
+    title: GoodSome 陳桑灶咖〈鮮蝦關廟麵〉
+    url: "https://www.goodsome.com.tw/blogs/goodsomecooking/193702"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣先炒蝦、再煮麵的家常做法，僅作參考，未採用其份量與材料。
+  extracted_by: [doubao]
+ingredients:
+- id: i_noodles
+  concept: ing/dry_noodles
+  label: 掛麵
+  role: 主料
+  qty:
+    value: 50
+    unit: g
+    raw_text: "挂面: 50克"
+    evidence: S1
+    status: sourced
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty:
+    value: 10
+    unit: piece
+    raw_text: "虾仁: 10个"
+    evidence: S1
+    status: sourced
+- id: i_greens
+  concept: ing/yu_choy
+  label: 小油菜
+  role: 輔料
+  qty:
+    value: 2
+    unit: stalk
+    raw_text: "小油菜: 2棵"
+    evidence: S1
+    status: sourced
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 輔料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "葱花: 1汤匙"
+    evidence: S1
+    status: sourced
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "油: 1汤匙"
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "盐: 一茶匙"
+    evidence: S1
+    status: sourced
+- id: i_chicken_powder
+  concept: ing/chicken_bouillon
+  label: 雞粉
+  role: 調料
+  qty:
+    value: 0.5
+    unit: tsp
+    raw_text: "鸡精: 1/2茶匙"
+    evidence: S1
+    status: sourced
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 香料
+  optional: true
+  qty:
+    value: 0.25
+    unit: tsp
+    qualitative: 少許
+    raw_text: "胡椒粉: 少许"
+    evidence: S1
+    status: sourced
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 500
+    unit: ml
+    qualitative: 適量
+    raw_text: "水: 适量"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：湯水取 500 毫升；另鍋煮麵的水以大鍋八分滿為準，不另計。
+- id: i_tofu_sauce
+  concept: ing/fermented_tofu_sauce
+  label: 腐乳汁
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 喜欢的话，可以配点腐乳汁, evidence: S1, status: sourced, note: 補寫依據：來源列為喜歡再配的沾醬，份量抓一大匙。}
+states:
+- {id: s_prep_shrimp, label: 蔥花與擦乾的蝦仁, role: intermediate}
+- {id: s_prep_greens, label: 洗好切段的小油菜, role: intermediate}
+- {id: s_shrimp_broth, label: 蝦仁蔥花湯水, role: intermediate}
+- {id: s_noodles, label: 煮到剛熟的掛麵, role: intermediate}
+- {id: s_simmered, label: 燜好的麵與湯, role: intermediate}
+- {id: s_final, label: 蝦仁煨麵, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洗菜、切蔥花、蝦仁擦乾
+  inputs: [i_greens, i_scallion, i_shrimp]
+  outputs: [s_prep_shrimp, s_prep_greens]
+  tool: tool/knife
+  note: 補寫依據：備料約 5 分鐘；蝦仁用紙巾擦乾、不沖洗，小油菜洗淨瀝乾，較長的對切。
+- id: a2
+  technique: tech/stir_fry
+  term: 爆香蔥花、炒蝦仁並加水成湯
+  inputs: [i_oil, s_prep_shrimp, i_salt, i_water]
+  outputs: [s_shrimp_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 150, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔥花與蝦仁, target: 蔥花香氣出來、蝦仁轉紅熟透，加水煮滾後關火, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，炒蝦仁與爆香以中火操作，時間取炒的常識範圍 90–150 秒。
+- id: a3
+  technique: tech/blanch
+  term: 另鍋把掛麵煮到剛熟
+  inputs: [i_noodles, i_water]
+  outputs: [s_noodles]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵條, target: 剛熟、中心還留一點硬度就撈起, method: 試吃}
+  note: 補寫依據：來源只寫煮熟但不要太熟，未寫時間；掛麵細，以中大火煮 3–4 分鐘即可。
+- id: a4
+  technique: tech/braise_red
+  term: 麵與小油菜入湯，小火燜
+  inputs: [s_noodles, s_shrimp_broth, s_prep_greens]
+  outputs: [s_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: 小火燜5，6分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯與麵, target: 湯汁略收、麵條吸湯變軟，小油菜熟軟, method: 目測}
+  note: 補寫依據：時間與火力依來源；燜的時候保持小火，湯面只冒小泡。
+- id: a5
+  technique: tech/combine
+  term: 調入胡椒粉與雞粉，盛碗
+  inputs: [s_simmered, i_pepper, i_chicken_powder, i_tofu_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 湯麵, target: 調味拌勻、盛碗上桌, method: 目測}
+  note: 補寫依據：來源寫調入胡椒粉和雞精即可，屬拌勻調味、不再加熱；腐乳汁依來源列為喜歡再配。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，湯與麵一起盛碗, method: null, evidence: null, note: 補寫依據：湯麵放久會吸乾湯汁，起鍋後盡快上桌。}
+  sensory_target: {color: 湯色清澈中帶蝦紅, taste: 鮮鹹帶蔥香與胡椒香, texture: 麵條軟中帶彈、湯汁略稠}
+notes: {total_min: '17', time_basis: 補寫依據：備料 5 分鐘＋炒 2 分鐘＋煮麵 4 分鐘＋燜 5.5 分鐘＋調味 0.5 分鐘，約 17 分鐘，平日可做。}

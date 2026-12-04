@@ -1,0 +1,138 @@
+schema_version: '1.0'
+recipe:
+  id: xi_ban_ya_suan_tang.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_ban_ya_suan_tang
+  name:
+    zh_hant: 西班牙蒜湯
+    zh_hans: 西班牙蒜汤
+    en: "Spanish Garlic Soup, Home Style"
+  variant: 西班牙家常版
+  summary: 蒜末用食用油慢慢煸香，放進切片麵包與胡椒粉，加水煮到麵包軟而不爛，起鍋前淋蛋液凝成蛋花，是馬德里人家常喝的湯。
+  cuisine:
+  - {id: cuisine/spanish, basis: 西班牙馬德里一帶的家常湯品，以蒜末、切片麵包與紅甜椒粉為底, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 來源標明最地道的產地為馬德里大區, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源原句為「4人份的配料」，份量照此不變}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 西班牙旅遊官方網站〈蒜湯〉
+    url: "https://www.visitspain.com.cn/experience/food-wine/sopa_de_ajo.html"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，四人份配料與煮法皆依此頁原文
+  extracted_by: [doubao]
+ingredients:
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 3瓣蒜末, evidence: S1, status: sourced}
+- id: i_bread
+  concept: ing/bread
+  label: 切片麵包
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 100克切片面包, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 一湯匙紅甜椒粉, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 50, unit: ml, raw_text: 50毫升油, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 2個雞蛋, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 大蒜变色前加入面包并撒入胡椒粉, evidence: S1, status: inferred, note: 補寫依據：來源只寫撒入胡椒粉，未給份量，以一小匙為家庭常用的少許量}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 然後倒入水，撒鹽。煮十五分鐘。, evidence: S1, status: inferred, note: 補寫依據：來源只寫撒鹽，未給份量，先以一小匙調味，起鍋前試味道再補}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 然後倒入水，撒鹽。煮十五分鐘。, evidence: S1, status: inferred, note: 補寫依據：來源未給水量，四人份湯量以每人約 250 毫升估算，扣除麵包吸湯取 1000 毫升}
+states:
+- {id: s_garlic_minced, label: 蒜末, role: intermediate}
+- {id: s_garlic_oil, label: 蒜香油, role: intermediate}
+- {id: s_bread_in_oil, label: 蒜香麵包, role: intermediate}
+- {id: s_soup_base, label: 蒜湯底, role: intermediate}
+- {id: s_final, label: 西班牙蒜湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 大蒜去皮，切成細末
+  inputs: [i_garlic]
+  outputs: [s_garlic_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 大小均勻的細末，沒有整顆的蒜粒, method: 目測}
+  note: 補寫依據：三瓣蒜去皮切末，家庭刀工約需二到三分鐘
+- id: a2
+  technique: tech/aromatics
+  term: 湯鍋裡放食用油，用中小火把蒜末煸到邊緣淡金色
+  inputs: [s_garlic_minced, i_oil]
+  outputs: [s_garlic_oil]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 邊緣呈淡金色、油面氣泡變細、香氣由辛辣轉為甜香, method: 目測與聞香}
+  note: 補寫依據：來源只寫將大蒜煸香，未寫火力與時間；蒜末量少，以中小火煸一到二分鐘即可，淡金色就要下麵包，佐證來源同判此色為下麵包的時機
+- id: a3
+  technique: tech/pan_fry
+  term: 蒜末變色前放入切片麵包，撒上胡椒粉拌炒
+  inputs: [s_garlic_oil, i_bread, i_pepper]
+  outputs: [s_bread_in_oil]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包, target: 兩面均勻沾上蒜油，邊緣微酥、中心仍軟, method: 目測}
+  note: 補寫依據：來源未寫拌炒時間，以中火拌炒一到二分鐘，讓麵包片吸附蒜油而不焦
+- id: a4
+  technique: tech/combine
+  term: 倒入水與鹽，煮十五分鐘讓麵包吸湯
+  inputs: [s_bread_in_oil, i_water, i_salt]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 煮十五分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵包與湯, target: 麵包稜角仍在、湯略帶濃稠，湯匙壓麵包中心已經變軟, method: 目測與試吃}
+  note: 補寫依據：煮的時間依來源為十五分鐘（15 分鐘）；火力來源未寫，以中火維持小滾，讓麵包鬆開而不散
+- id: a5
+  technique: tech/combine
+  term: 雞蛋打散，慢慢淋進湯裡煮到蛋花凝固
+  inputs: [s_soup_base, i_egg]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋液, target: 看不見流動的白色蛋液，蛋花成片凝固定型, method: 目測}
+  note: 補寫依據：來源只寫淋入蛋液待其凝固，未寫時間；小火邊淋邊輕攪，三到五分鐘即可凝固
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛進溫過的碗，起鍋後十分鐘內上桌, method: null, evidence: null, note: 補寫依據：麵包吸湯後久放會糊成粥，湯涼了蒜香也散掉}
+  sensory_target: {color: 橘紅色湯底，麵包片浮在湯面, taste: 蒜香濃而不苦、帶紅甜椒粉的甜香、鹹淡適中, texture: 麵包軟中帶嚼勁、蛋花細嫩}
+notes: {total_min: '22', time_basis: 補寫依據：備料約二到三分鐘、煸蒜一到二分鐘、拌炒麵包一到二分鐘、煮十五分鐘、淋蛋三到五分鐘，合計約二十二分鐘；超過二十分鐘，屬於週末菜}

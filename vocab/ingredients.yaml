@@ -680,3 +680,19 @@ concepts:
   - {id: ing/mint, zh: 新鮮薄荷葉, note: "英式豌豆濃湯 2026-12-02"}
   - {id: ing/dried_tofu_skin, zh: 豆皮, note: "乾炸響鈴 2026-12-02"}
   - {id: ing/sweet_paprika, zh: 紅甜椒粉, note: "西班牙蒜湯 2026-12-02"}
+  - {id: ing/dry_noodles, zh: 掛麵, note: "蝦仁煨麵 2026-12-02"}
+  - {id: ing/yu_choy, zh: 小油菜, note: "蝦仁煨麵 2026-12-02"}
+  - {id: ing/fermented_tofu_sauce, zh: 腐乳汁, note: "蝦仁煨麵 2026-12-02"}
+  - {id: ing/beef_tallow, zh: 牛油, note: "重慶麻辣火鍋 2026-12-02"}
+  - {id: ing/dried_chili_erjingtiao, zh: 二荊條乾辣椒, note: "重慶麻辣火鍋 2026-12-02"}
+  - {id: ing/dried_chili_bullet, zh: 子彈頭乾辣椒, note: "重慶麻辣火鍋 2026-12-02"}
+  - {id: ing/dried_chili_lantern, zh: 燈籠椒乾辣椒, note: "重慶麻辣火鍋 2026-12-02"}
+  - {id: ing/dried_oyster, zh: 蚵乾, note: "客家盆菜 2026-12-02"}
+  - {id: ing/meatball, zh: 肉丸子, note: "客家盆菜 2026-12-02"}
+  - {id: ing/pork_leg_diced, zh: 後腿肉丁, note: "荷葉糯米雞 2026-12-02"}
+  - {id: ing/boiling_water, zh: 沸水, note: "荷葉糯米雞 2026-12-02"}
+  - {id: ing/pork_hard_rib, zh: 豬硬肋肉, note: "蘇州楓鎮大麵 2026-12-02"}
+  - {id: ing/noodles, zh: 生麵條, note: "蘇州楓鎮大麵 2026-12-02"}
+  - {id: ing/alum, zh: 明礬, note: "蘇州楓鎮大麵 2026-12-02"}
+  - {id: ing/scallion_ginger, zh: 蔥薑, note: "蘇州楓鎮大麵 2026-12-02"}
+  - {id: ing/spice_mix, zh: 花椒、茴香, note: "蘇州楓鎮大麵 2026-12-02"}
