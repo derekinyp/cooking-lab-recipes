@@ -1,0 +1,192 @@
+schema_version: '1.0'
+recipe:
+  id: de_shi_suan_cai_dun_zhu_rou.germany.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/de_shi_suan_cai_dun_zhu_rou
+  name:
+    zh_hant: 德式酸菜燉豬肉
+    zh_hans: 德式酸菜炖猪肉
+    en: "German Pork and Sauerkraut Stew, Home Style"
+  variant: 家常版
+  summary: 豬肩肉與煙燻五花肉煎香後，和德國酸菜、蘋果以雞高湯小火慢燉，葛縷子籽與甜紅椒粉提香，湯汁酸香醇厚、豬肉軟嫩。
+  cuisine:
+  - {id: cuisine/german, basis: 酸菜燉豬肉（Sauerkrauteintopf）是德國家常燉菜, claim: primary, evidence: S1}
+  - {id: region/germany, basis: 源自德國, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, evidence: S1, note: 來源標示 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: LOGI〈酸菜燉豬肉（Sauerkrauteintopf）〉
+    url: "https://logifoodcoach.com/zh-CN/recipes/sauerkrauteintopf-pork-and-sauerkraut-stew-694344/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量、火候與時間均取自本頁；一隻湯鍋完成，無需烤箱。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_shoulder
+  concept: ing/pork_shoulder
+  label: 豬肩肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 300 g 豬肩肉, evidence: S1, status: sourced}
+- id: i_smoked_pork_belly
+  concept: ing/pork_belly
+  label: 煙燻五花肉
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 50 g 煙燻五花肉, evidence: S1, status: sourced}
+- id: i_sauerkraut
+  concept: ing/suancai
+  label: 德國酸菜
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 300 g 德國酸菜, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1 pcs 洋蔥, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 2 pcs 大蒜, evidence: S1, status: sourced}
+- id: i_apple
+  concept: ing/apple
+  label: 蘋果
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1 pcs 蘋果, evidence: S1, status: sourced}
+- id: i_caraway
+  concept: ing/caraway_seed
+  label: 葛縷子籽
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp 葛縷子籽, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/sweet_paprika
+  label: 甜紅椒粉
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 1 tbsp 甜紅椒粉, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 1 pcs 月桂葉, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: 250 ml 雞高湯, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 0.5 tsp 鹽, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 0.25 tsp 黑胡椒, evidence: S1, status: sourced}
+states:
+- {id: s_pork_seasoned, label: 拌好調味的豬肉塊, role: intermediate}
+- {id: s_speck_rendered, label: 煸出油脂的煙燻五花肉丁, role: intermediate}
+- {id: s_pork_browned, label: 煎香的豬肉與五花肉丁, role: intermediate}
+- {id: s_aromatics, label: 洋蔥與香料底, role: intermediate}
+- {id: s_stew_assembled, label: 入鍋組合的酸菜燉肉, role: intermediate}
+- {id: s_stew_braised, label: 慢燉完成的酸菜燉豬肉, role: intermediate}
+- {id: s_stew_seasoned, label: 調味收汁後的酸菜燉豬肉, role: intermediate}
+- {id: s_final, label: 德式酸菜燉豬肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 豬肉塊加鹽、黑胡椒與一半的甜紅椒粉拌勻，放著備用
+  inputs: [i_pork_shoulder, i_salt, i_black_pepper, i_paprika]
+  outputs: [s_pork_seasoned]
+  tool: tool/bowl
+  completion:
+  - {observe: 豬肉塊, target: 每塊表面都均勻沾到調味, method: 目測}
+  note: 補寫依據：拌醃屬備料，所花時間已含在來源標示的準備 15 分鐘內，故不另計火候與時間。
+- id: a2
+  technique: tech/pan_fry
+  term: 冷鍋下煙燻五花肉丁，中火慢慢煸出油脂
+  inputs: [i_smoked_pork_belly]
+  outputs: [s_speck_rendered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: medium heat, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: about 4 minutes, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 五花肉丁, target: 金黃酥脆、鍋底有一層透明油脂, method: 目測}
+  note: 來源使用厚底鍋或鑄鐵鍋；家中改用湯鍋，冷鍋下料、小火慢慢逼油的效果相同。
+- id: a3
+  technique: tech/pan_fry
+  term: 轉中大火，豬肉塊鋪平單層煎到每面深褐
+  inputs: [s_pork_seasoned, s_speck_rendered]
+  outputs: [s_pork_browned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: medium-high, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: roughly 5 minutes total, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉塊表面, target: 每面深褐、邊緣帶焦香，鍋中沒有出水, method: 目測}
+  note: 鍋子太擠就分兩批煎，一次下太多會出水變成蒸煮；煎好連同五花肉丁一起盛到盤中。
+- id: a4
+  technique: tech/aromatics
+  term: 中火炒洋蔥至軟透，下蒜片、葛縷子籽與剩餘甜紅椒粉炒香
+  inputs: [i_onion, i_garlic, i_caraway, i_paprika]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: medium, evidence: S1}
+    duration: {min_s: 180, max_s: 210, raw: about 3 minutes, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥與香料, target: 洋蔥透明柔軟、香料香氣明顯但不焦黑, method: 目測與嗅覺}
+  note: 來源另載香料下鍋後炒 30 秒，故整步時間取 3 分鐘至 3 分 30 秒。
+- id: a5
+  technique: tech/combine
+  term: 加入瀝乾酸菜、磨碎蘋果與月桂葉拌勻，倒入雞高湯並放回煎好的肉
+  inputs: [s_aromatics, i_sauerkraut, i_apple, i_bay_leaf, i_stock, s_pork_browned]
+  outputs: [s_stew_assembled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中材料, target: 酸菜與洋蔥拌勻、湯汁蓋過材料, method: 目測}
+  note: 補寫依據：此步為組合拌勻，火候依常識表取中火、時間取 1 至 2 分鐘，拌勻即進入燉煮。
+- id: a6
+  technique: tech/braise_red
+  term: 煮到微微冒泡後加蓋，轉小火慢燉
+  inputs: [s_stew_assembled]
+  outputs: [s_stew_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: low, evidence: S1}
+    duration: {min_s: 2100, max_s: 2100, raw: 35 minutes, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉與酸菜, target: 豬肉用叉子一碰即散、酸菜轉為柔和甘甜, method: 試吃與叉子測試}
+  note: 補寫依據：以叉子能輕鬆穿透、切開中心沒有粉紅色判斷熟度。
+- id: a7
+  technique: tech/combine
+  term: 撈掉月桂葉，試味道補鹽或黑胡椒，湯汁過稀則開蓋收汁
+  inputs: [s_stew_braised, i_salt, i_black_pepper]
+  outputs: [s_stew_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: 3–4 minutes, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁與鹹淡, target: 湯汁略收、酸香平衡、鹹淡順口, method: 試吃}
+  note: 補寫依據：火候依常識表取中小火；收汁時間為來源所載的 3 至 4 分鐘，僅在湯汁過稀時才開蓋收。
+- id: a8
+  technique: tech/combine
+  term: 盛入溫熱的碗中，趁熱上桌
+  inputs: [s_stew_seasoned]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 盛好的燉菜, target: 湯與料均勻舀入碗中、碗身溫熱, method: 目測}
+  note: 補寫依據：盛碗不經加熱，不計火候與時間。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，離火後盡快食用, method: null, evidence: null, note: 補寫依據：燉菜放涼後酸香與油脂香氣會走味，故以趁熱上桌為準。}
+  sensory_target: {color: 湯汁呈淡金帶紅、酸菜呈淡金色, taste: 酸香柔和，帶煙燻與甜紅椒的甘味, texture: 豬肉軟嫩易散、酸菜柔軟仍帶一點脆度}
+notes: {total_min: '55', time_basis: 補寫依據：來源標示準備 15 分鐘、烹調 40 分鐘，合計 55 分鐘；超過 20 分鐘，屬週末菜。}

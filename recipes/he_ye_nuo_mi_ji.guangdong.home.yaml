@@ -1,0 +1,240 @@
+schema_version: '1.0'
+recipe:
+  id: he_ye_nuo_mi_ji.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/he_ye_nuo_mi_ji
+  name:
+    zh_hant: 荷葉糯米雞
+    zh_hans: 荷叶糯米鸡
+    en: "Steamed Glutinous Rice in Lotus Leaf, Home Style"
+  variant: 家常版
+  summary: 乾荷葉包入拌過豬油的長糯米與炒香的後腿肉丁餡，中間夾一顆鹹蛋黃，蒸出荷香與鹹鮮的一口份量。
+  cuisine:
+  - {id: cuisine/yue, basis: 荷葉糯米雞是粵式點心, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 源自廣東, claim: primary, evidence: S1}
+  servings: {value: 12, status: sourced, note: 來源作法寫明依序完成 12 份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈荷葉糯米雞〉
+    url: "https://www.ytower.com.tw/recipe/H01-278"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料、調味料分組與 5 個作法步驟完整，份量與步驟全數照此頁。
+  - id: S2
+    title: Cookpad 台灣〈荷葉糯米雞捲（影音食谱）〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2852875"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同樣以荷葉包糯米蒸製，但為雞腿捲形式、份量僅 4 份，故份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_lotus_leaf
+  concept: ing/lotus_leaf
+  label: 乾荷葉
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 乾燥荷葉 6張, evidence: S1, status: sourced}
+- id: i_glutinous_rice
+  concept: ing/glutinous_rice
+  label: 長糯米
+  role: 主料
+  qty: {value: 960, unit: g, raw_text: 長糯米 960公克, evidence: S1, status: sourced}
+- id: i_salted_egg_yolk
+  concept: ing/salted_egg_yolk
+  label: 熟鹹蛋黃
+  role: 輔料
+  qty: {value: 12, unit: piece, raw_text: 熟鹹蛋黃 12顆, evidence: S1, status: sourced}
+- id: i_pork_leg
+  concept: ing/pork_leg_diced
+  label: 後腿肉丁
+  role: 主料
+  qty: {value: 240, unit: g, raw_text: 後腿肉丁 240公克, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 240, unit: g, raw_text: 蝦仁 240公克, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇丁
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: 香菇丁 60公克, evidence: S1, status: sourced}
+- id: i_button_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇丁
+  role: 輔料
+  qty: {value: 120, unit: g, raw_text: 蘑菇丁 120公克, evidence: S1, status: sourced}
+- id: i_water_150
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 水 150㏄, evidence: S1, status: sourced}
+- id: i_salt_1
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder_1
+  concept: ing/chicken_powder
+  label: 鮮雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+- id: i_sugar_1
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 糖 1又1/2小匙, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: 胡椒粉 1又1/2小匙, evidence: S1, status: sourced}
+- id: i_sesame_oil_1
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 麻油 1大匙, evidence: S1, status: sourced}
+- id: i_water_360
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 360, unit: ml, raw_text: 水 360㏄, evidence: S1, status: sourced}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 45, unit: g, raw_text: 太白粉 45公克, evidence: S1, status: sourced}
+- id: i_water_6tbsp
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 6, unit: tbsp, raw_text: 水 6大匙, evidence: S1, status: sourced}
+- id: i_salt_2
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+- id: i_chicken_powder_2
+  concept: ing/chicken_powder
+  label: 鮮雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+- id: i_sugar_2
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 糖、麻油 各1大匙, evidence: S1, status: sourced}
+- id: i_sesame_oil_2
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 糖、麻油 各1大匙, evidence: S1, status: sourced}
+- id: i_boiling_water
+  concept: ing/boiling_water
+  label: 沸水
+  role: 液體
+  qty: {value: 6, unit: tbsp, raw_text: 沸水 6大匙, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 豬油 1大匙, evidence: S1, status: sourced}
+states:
+- {id: s_lotus_leaf_soaked, label: 泡軟的荷葉, role: intermediate}
+- {id: s_rice_soaked, label: 泡過的長糯米, role: intermediate}
+- {id: s_filling_blanched, label: 汆燙過的餡料, role: intermediate}
+- {id: s_filling, label: 炒好的餡料, role: intermediate}
+- {id: s_rice_steamed, label: 蒸熟的長糯米, role: intermediate}
+- {id: s_rice_seasoned, label: 拌好調味的長糯米, role: intermediate}
+- {id: s_wrapped, label: 包好的荷葉糯米包, role: intermediate}
+- {id: s_final, label: 荷葉糯米雞, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 荷葉與長糯米分別泡水
+  inputs: [i_lotus_leaf, i_glutinous_rice]
+  outputs: [s_lotus_leaf_soaked, s_rice_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: 荷葉浸泡2小時，長糯米浸泡1小時後，瀝乾水份備用。, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 荷葉與長糯米, target: 荷葉完全軟化、長糯米吸飽水後瀝乾, method: 目測}
+- id: a2
+  technique: tech/blanch
+  term: 汆燙餡料
+  inputs: [i_shrimp, i_pork_leg, i_shiitake, i_button_mushroom]
+  outputs: [s_filling_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦仁與後腿肉丁, target: 蝦仁轉紅、肉丁表面變白，撈起後水份瀝乾, method: 目測}
+  note: 補寫依據：來源只寫用沸水汆燙、未寫火力與時間；依常識表汆燙大火 20–180 秒，取蝦仁燙熟又不老化的 2–3 分鐘。
+- id: a3
+  technique: tech/stir_fry
+  term: 起油鍋炒香餡料後勾芡
+  inputs: [s_filling_blanched, i_water_150, i_salt_1, i_chicken_powder_1, i_sugar_1, i_white_pepper, i_sesame_oil_1, i_water_360, i_potato_starch, i_water_6tbsp]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 炒到香氣出來，加調味料後湯汁滾起、勾芡後呈稠狀, method: 目測}
+  - {observe: 餡料, target: 放涼到摸起來不燙手再包, method: 觸摸}
+  note: 補寫依據：來源寫起油鍋炒香、加調味料拌炒均勻、水滾後勾芡，未寫火力與時間；依常識表炒法採中大火 60–300 秒、煮汁 180–900 秒，合計抓 5–8 分鐘。材料表中的水 150㏄ 歸在餡料材料，隨餡料同炒；起油鍋的油量來源未列，家中用少許食用油熱鍋即可。
+- id: a4
+  technique: tech/steam
+  term: 以電鍋蒸長糯米
+  inputs: [s_rice_soaked]
+  outputs: [s_rice_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 3600, max_s: 3600, raw: 大火蒸1小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 長糯米, target: 米粒透明熟透、口感軟糯不夾生，筷子戳得穿, method: 試吃}
+  note: 補寫依據：來源寫以大火蒸 1 小時，家中改用電鍋，外鍋先加 3 杯水，跳起後再加 1 杯水，共約 1 小時，蒸到米心透。
+- id: a5
+  technique: tech/combine
+  term: 拌入調味料與豬油
+  inputs: [s_rice_steamed, i_salt_2, i_chicken_powder_2, i_sugar_2, i_sesame_oil_2, i_boiling_water, i_lard]
+  outputs: [s_rice_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 長糯米, target: 每粒米都均勻裹上調味料與豬油，嚐起來鹹香, method: 試吃}
+  note: 補寫依據：來源只寫拌勻備用、未寫時間；依一般拌飯操作抓 3–5 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 荷葉包入糯米與餡料
+  inputs: [s_lotus_leaf_soaked, s_rice_seasoned, s_filling, i_salted_egg_yolk]
+  outputs: [s_wrapped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 荷葉包, target: 包成四方形、封口壓緊不散開，共 12 份, method: 目測}
+  note: 補寫依據：來源寫每份先鋪 40 公克糯米、放 80 公克餡料與 1 顆鹹蛋黃再鋪 40 公克糯米，包成四方形共 12 份，未寫時間；依包 12 份的作業量抓 15–20 分鐘。
+- id: a7
+  technique: tech/steam
+  term: 蒸荷葉糯米雞
+  inputs: [s_wrapped]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: 大火蒸10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 荷葉包, target: 荷葉香氣出來、糯米與餡料熱透, method: 目測與試吃}
+  note: 補寫依據：來源寫再用大火蒸 10 分鐘，家中以電鍋操作，外鍋加半杯水蒸至開關跳起，約 10 分鐘；放不下就分兩批。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拆開荷葉後趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：糯米包放涼後米粒會變硬，依一般家庭做法建議趁熱上桌。}
+  sensory_target: {color: 米粒白皙透亮、裹著一層油光, taste: 鹹香鮮甜，吃得到鹹蛋黃與香菇的味道, texture: 糯米軟糯帶黏性，餡料濕潤不乾}
+notes: {total_min: '226', time_basis: 補寫依據：浸泡 120 分鐘（荷葉 2 小時與長糯米 1 小時同時進行）＋汆燙 3 分鐘＋炒餡 8 分鐘＋蒸糯米 60 分鐘＋拌料 5 分鐘＋包葉 20 分鐘＋蒸製 10 分鐘，合計約 226 分鐘，超過 20 分鐘，屬週末菜。}

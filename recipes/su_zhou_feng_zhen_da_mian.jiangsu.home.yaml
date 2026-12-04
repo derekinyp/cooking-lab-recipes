@@ -1,0 +1,211 @@
+schema_version: '1.0'
+recipe:
+  id: su_zhou_feng_zhen_da_mian.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/su_zhou_feng_zhen_da_mian
+  name:
+    zh_hant: 蘇州楓鎮大麵
+    zh_hans: 苏州枫镇大面
+    en: "Fengzhen White Broth Noodle Soup, Home Style"
+  variant: 家常版
+  summary: 用鱔魚骨與燜肉滷吊出清透白湯，沖入酒釀汁，配燜足四小時的硬肋肉厚片，湯清味鮮、肉入口即化。
+  cuisine:
+  - {id: cuisine/su, basis: 楓鎮大麵是蘇州傳統白湯麵, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 源自江蘇蘇州楓橋鎮, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：豬硬肋 1000 公克燜好約 700 公克，每碗 3–4 片約 100 公克；生麵條 500 公克約可盛 6 碗，故取 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 香哈網〈楓鎮大麵〉
+    url: "https://www.xiangha.cn/techan/89428.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 補寫依據：主來源，材料份量與燜肉、吊湯、組合順序均取自本頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_rib
+  concept: ing/pork_hard_rib
+  label: 豬硬肋肉
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 豬硬肋1000克, evidence: S1, status: sourced}
+- id: i_eel
+  concept: ing/eel
+  label: 鱔魚
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 鱔魚500克, evidence: S1, status: sourced}
+- id: i_noodle
+  concept: ing/noodles
+  label: 生麵條
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 生面条500克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 細鹽
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 細鹽20克, evidence: S1, status: sourced}
+- id: i_jiuniang
+  concept: ing/fermented_rice
+  label: 酒釀
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 酒釀10克, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 料酒20克, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 味精2克, evidence: S1, status: sourced}
+- id: i_alum
+  concept: ing/alum
+  label: 明礬
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 明礬5克, evidence: S1, status: sourced}
+- id: i_scallion_ginger
+  concept: ing/scallion_ginger
+  label: 蔥薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 葱姜20克, evidence: S1, status: sourced}
+- id: i_spice
+  concept: ing/spice_mix
+  label: 花椒、茴香
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, raw_text: 花椒、茴香5克, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 熟豬油
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: 熟豬油20克, evidence: S1, status: sourced}
+- id: i_scallion_minced
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 蔥末2克, evidence: S1, status: sourced}
+states:
+- {id: s_eel_cooked, label: 熟鱔魚, role: intermediate}
+- {id: s_eel_broth, label: 鱔魚原湯, role: intermediate}
+- {id: s_eel_bone, label: 鱔魚骨, role: intermediate}
+- {id: s_pork_block, label: 豬硬肋肉塊, role: intermediate}
+- {id: s_pork_braised, label: 燜好的肉, role: intermediate}
+- {id: s_pork_lu, label: 肉滷, role: intermediate}
+- {id: s_pork_slice, label: 肉澆厚片, role: intermediate}
+- {id: s_pork_lu_clear, label: 濾清滷汁, role: intermediate}
+- {id: s_white_broth, label: 白湯, role: intermediate}
+- {id: s_jiuniang_water, label: 酒釀汁, role: intermediate}
+- {id: s_noodle_cooked, label: 熟麵條, role: intermediate}
+- {id: s_final, label: 蘇州楓鎮大麵, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 湯鍋加清水 2000 毫升與細鹽 20 公克燒滾，放入鱔魚後馬上蓋好鍋蓋，煮到魚身張嘴就撈出，泡進冷水。
+  inputs: [i_eel, i_salt]
+  outputs: [s_eel_cooked, s_eel_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 燒沸後倒入鱔魚，立即蓋好鍋蓋, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 鱔魚, target: 魚身張嘴、魚肉由透明轉白, method: 目測}
+  note: 補寫依據：來源寫「煮至鱔魚張嘴」未給秒數，依煮類常識取 3–5 分鐘；撈出泡冷水可定住肉質。
+- id: a2
+  technique: tech/cut
+  term: 熟鱔魚放砧板上，用刀沿魚身劃開取出魚骨，魚骨留著吊湯，魚肉另外收起。
+  inputs: [s_eel_cooked]
+  outputs: [s_eel_bone]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 魚身, target: 骨肉分離乾淨、魚肉完整不碎, method: 目測}
+  note: 補寫依據：來源寫「鱔魚劃開取骨」，未給時間，取 8–12 分鐘。
+- id: a3
+  technique: tech/blanch
+  term: 豬硬肋肉洗淨切成長方塊，泡清水 3 小時去血水，取出擦乾；再放進清水鍋煮滾，撈出後擦掉表面浮沫。
+  inputs: [i_pork_rib]
+  outputs: [s_pork_block]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入清水鍋內煮沸, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 肉塊表面, target: 表面轉白、浮沫浮起, method: 目測}
+  note: 補寫依據：來源寫泡清水 3 小時再入清水鍋煮沸，未給煮沸秒數，依汆燙常識取 1–2 分鐘。
+- id: a4
+  technique: tech/lu
+  term: 湯鍋加清水、少許鹽與少許明礬燒滾，撇掉浮沫吊清，放入肉塊和裝了花椒、茴香與蔥薑的滷包，再滾後加米酒，轉小火蓋鍋燜 4 小時。
+  inputs: [s_pork_block, i_salt, i_alum, i_spice, i_scallion_ginger, i_rice_wine]
+  outputs: [s_pork_braised, s_pork_lu]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 用小火燜4小時左右, evidence: S1}
+    duration: {min_s: 14400, max_s: 16200, raw: 用小火燜4小時左右, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉塊, target: 筷子一戳就穿、輕壓會陷下去, method: 筷子戳}
+  note: 補寫依據：來源寫小火燜 4 小時左右，取 4–4.5 小時；水量要蓋過肉塊，中途補水請加熱水。
+- id: a5
+  technique: tech/cut
+  term: 肉塊撈出放盤中晾涼，切成每碗 3–4 片的厚片，即為肉澆；鍋中肉湯撈掉滷包與蔥薑，濾清成滷汁。
+  inputs: [s_pork_braised, s_pork_lu]
+  outputs: [s_pork_slice, s_pork_lu_clear]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 肉片, target: 切面平整、肥瘦相連不散, method: 目測}
+  note: 補寫依據：來源寫晾涼後切塊、清除香料袋及蔥薑，未給時間，取 10–15 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 鱔魚原湯鍋裡加入約兩成的滷汁，把鱔魚骨與滷包裝進布袋綁緊放進去，大火燒滾，加少許明礬把湯吊清，放味精後轉小火保溫，就是白湯。
+  inputs: [s_eel_broth, s_pork_lu_clear, s_eel_bone, i_spice, i_alum, i_msg]
+  outputs: [s_white_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火燒沸，加明礬將湯吊清，放入味精後改小火保溫, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 湯, target: 湯色由濁轉清、渣沫不再浮上來, method: 目測}
+  note: 補寫依據：來源寫大火燒沸吊清後改小火保溫，未給秒數，取 5–10 分鐘；保溫時不要大滾。
+- id: a7
+  technique: tech/combine
+  term: 酒釀放碗中，倒入冷水 1000 毫升拌開，擺在灶邊溫熱處讓它發酵到米粒浮起，再拌入蔥末。
+  inputs: [i_jiuniang, i_scallion_minced]
+  outputs: [s_jiuniang_water]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 3600, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 酒釀汁, target: 米粒浮起、聞起來有淡淡酒香, method: 目測}
+  note: 補寫依據：來源寫置灶上熱處促其發酵至米粒浮起，未給時間，取 30–60 分鐘。
+- id: a8
+  technique: tech/blanch
+  term: 另起湯鍋把水燒滾，放入生麵條用筷子撥開，煮到咬開沒有白芯就撈起瀝乾。
+  inputs: [i_noodle]
+  outputs: [s_noodle_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: 煮熟的麵條, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 麵條, target: 咬開沒有白芯、還帶一點彈性, method: 試吃}
+  note: 補寫依據：來源只寫煮熟麵條，未給火力與秒數，依煮麵常識用大火 3–5 分鐘。
+- id: a9
+  technique: tech/combine
+  term: 麵碗裡舀入酒釀汁，加熟豬油與滷汁，沖入滾熱白湯，放入麵條，再擺上肉澆厚片。
+  inputs: [s_white_broth, s_jiuniang_water, i_lard, s_pork_lu_clear, s_noodle_cooked, s_pork_slice]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 麵碗, target: 湯面清澈、肉片浮在麵上, method: 目測}
+  note: 補寫依據：來源寫舀入麵碗、沖入白湯、盛入麵條，未給時間，取 2–3 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯要燙口、上桌後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：白湯麵講究熱吃，湯涼了香氣與口感都會掉。}
+  sensory_target: {color: 湯色清透微白, taste: 湯鮮帶酒釀微甜、鹹味淡雅, texture: 肉片入口即化、麵條滑順帶彈}
+notes: {total_min: '540', time_basis: 補寫依據：備料約 30 分鐘＋浸泡 3 小時（約 185 分鐘）＋燜肉約 245 分鐘＋其餘步驟約 80 分鐘，合計約 540 分鐘，屬週末菜。}
