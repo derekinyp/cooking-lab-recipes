@@ -1,0 +1,160 @@
+schema_version: '1.0'
+recipe:
+  id: rui_dian_rou_wan.sweden.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/rui_dian_rou_wan
+  name:
+    zh_hant: 瑞典肉丸
+    zh_hans: 瑞典肉丸
+    en: "Swedish Meatballs, Home Style"
+  variant: 家常版
+  summary: 牛絞肉拌入洋蔥末、麵包粉與蛋液，小火煎香後淋上麵粉炒香的濃稠淋醬，是台灣家庭廚房做得出的瑞典肉丸。
+  cuisine:
+  - {id: cuisine/swedish, basis: 依清單歸為瑞典菜, claim: primary, evidence: S1}
+  - {id: region/sweden, basis: 依清單歸類的地區：瑞典, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：牛絞肉 300 公克，每人份肉類主菜約 100 公克，約 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈瑞典肉丸子〉
+    url: "https://www.ytower.com.tw/recipe/A01-0745"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：牛絞肉 300 公克、洋蔥末 50 公克，四道作法完整，份量與步驟全部採用此頁
+  - id: S2
+    title: Cookpad 台灣〈瑞典肉丸蔬菜拼盤〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/15061452"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：以現成肉丸搭配蔬菜與優格醬的吃法，份量與數字不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/ground_beef
+  label: 牛絞肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 牛絞肉300公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥末
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 洋蔥末50公克, evidence: S1, status: sourced}
+- id: i_breadcrumbs
+  concept: ing/breadcrumbs
+  label: 麵包粉
+  role: 輔料
+  qty: {value: 3, unit: tbsp, qualitative: 適量, raw_text: 麵包粉適量, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，取約 3 大匙，份量剛好能吸收牛奶並讓肉餡成形}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 30, unit: g, raw_text: 牛奶30公克, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 全蛋液
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 全蛋液30公克, evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里碎末
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 巴西里碎末少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，取約 1 小匙，起鍋前撒上}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 芡粉
+  qty: {value: 10, unit: g, raw_text: 麵粉10公克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: 高湯60㏄, evidence: S1, status: sourced}
+- id: i_salt_gravy
+  concept: ing/salt
+  label: 鹽（淋醬用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源淋醬列「鹽少許」，取約 1/4 小匙}
+- id: i_pepper_gravy
+  concept: ing/black_pepper
+  label: 黑胡椒粉（淋醬用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 黑胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源淋醬列「黑胡椒粉少許」，取約 1/4 小匙}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽（醃料用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
+- id: i_pepper_marinade
+  concept: ing/black_pepper
+  label: 黑胡椒粉（醃料用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 黑胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源醃料列「黑胡椒粉少許」，取約 1/4 小匙}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 紅椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源醃料列「紅椒粉少許」，取約 1/4 小匙}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 加入少量油燒熱, evidence: S1, status: inferred, note: 補寫依據：作法寫「加入少量油」，取約 1 大匙鋪滿鍋底}
+states:
+- {id: s_meat_seasoned, label: 調味牛絞肉, role: intermediate}
+- {id: s_meatball_mix, label: 肉丸餡, role: intermediate}
+- {id: s_meatballs_pan_fried, label: 煎香肉丸, role: intermediate}
+- {id: s_final, label: 瑞典肉丸, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛絞肉加醃料與蛋液拌勻後靜置
+  inputs: [i_beef, i_salt_marinade, i_pepper_marinade, i_paprika, i_egg]
+  outputs: [s_meat_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 醃5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉餡顏色, target: 蛋液與調味料拌到顏色均勻、看不出蛋液, method: 目測, evidence: S1}
+- id: a2
+  technique: tech/combine
+  term: 麵包粉加牛奶拌濕後拌入肉餡並摔打
+  inputs: [i_breadcrumbs, i_milk, s_meat_seasoned]
+  outputs: [s_meatball_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉餡黏性, target: 同方向攪拌到整團有黏性、能抱在一起不掉散, method: 目測, evidence: S1}
+  note: 補寫依據：來源只寫「摔打至有黏性」未寫時間，依一般拌肉餡做法取 3–5 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 肉丸以小火煎熟上色
+  inputs: [s_meatball_mix, i_oil]
+  outputs: [s_meatballs_pan_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉丸表面與中心, target: 表面金黃上色、筷子戳得穿、戳出的肉汁清澈, method: 目測與筷子測試, evidence: S1}
+  note: 補寫依據：來源寫「小火煎熟至上色」未寫時間，300 公克絞肉做成一口大小肉丸，小火約 10 分鐘；絞肉中心須達 71°C，全程小火避免外焦內生。
+- id: a4
+  technique: tech/combine
+  term: 麵粉小火炒香後加高湯煮濃，淋上肉丸並撒巴西里
+  inputs: [i_flour, i_stock, i_salt_gravy, i_pepper_gravy, i_parsley, s_meatballs_pan_fried]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁濃稠度, target: 醬汁由稀轉濃、能附著在肉丸表面不會立刻流掉, method: 目測與鍋鏟測試, evidence: S1}
+  note: 補寫依據：來源寫「小火炒香」「煮至濃稠」未寫時間，依一般麵粉炒香與煮醬汁做法取 3–5 分鐘；淋醬的鹽、黑胡椒粉、紅椒粉於此步驟調味。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱淋醬上桌，淋醬後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：淋醬放涼會變稠、肉丸降溫後口感變硬，依一般家常做法訂定。}
+  sensory_target: {color: 肉丸表面金黃、淋醬乳白微透, taste: 牛肉鮮甜帶洋蔥與黑胡椒香, texture: 外層微脆、裡面柔軟多汁}
+notes: {total_min: '33', time_basis: 補寫依據：備料約 10 分鐘，加醃 5 分鐘、拌餡 4 分鐘、煎 10 分鐘、淋醬 4 分鐘，共約 33 分鐘；超過 20 分鐘，屬週末菜。}
