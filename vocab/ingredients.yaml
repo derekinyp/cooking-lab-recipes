@@ -757,3 +757,6 @@ concepts:
   - {id: ing/mayonnaise, zh: 美乃滋, note: "比利時淡菜薯條 2026-12-02"}
   - {id: ing/vegetable_topping, zh: 青頭, note: "鎮江鍋蓋麵 2026-12-02"}
   - {id: ing/pork_liver, zh: 豬肝, note: "南煎肝 2026-12-02"}
+  - {id: ing/tomato_pasta_sauce, zh: 番茄義大利麵醬, note: "那不勒斯番茄肉丸 2026-12-02"}
+  - {id: ing/italian_herb, zh: 義大利香草, note: "那不勒斯番茄肉丸 2026-12-02"}
+  - {id: ing/shredded_cheese, zh: 起司絲, note: "那不勒斯番茄肉丸 2026-12-02"}

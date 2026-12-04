@@ -1,0 +1,168 @@
+schema_version: '1.0'
+recipe:
+  id: na_bu_le_si_fan_qie_rou_wan.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/na_bu_le_si_fan_qie_rou_wan
+  name: {zh_hant: 那不勒斯番茄肉丸, zh_hans: 那不勒斯番茄肉丸, en: Neapolitan-Style Meatballs in Tomato Sauce}
+  variant: 義式家常版
+  summary: 奶油炒香的番茄醬汁燉煮歐式肉丸，拌入義大利麵後撒上起司絲，酸甜鹹香的家常版本。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料義大利麵 150 公克約為兩人份，肉丸與醬汁份量也以兩人計。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈番茄肉丸義大利麵〉
+    url: "https://icook.tw/recipes/448563"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：番茄肉丸義大利麵，材料份量與五個圖示步驟。
+  - id: S2
+    title: 愛料理〈自製肉丸番茄義大利麵〉
+    url: "https://icook.tw/recipes/426744"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 輔助來源：手捏牛絞肉丸與番茄醬汁拌麵的做法，僅供流程參照。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pasta
+  concept: ing/spaghetti
+  label: 義大利麵
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 義大利麵 150克, evidence: S1, status: sourced}
+- id: i_sauce
+  concept: ing/tomato_pasta_sauce
+  label: 番茄義大利麵醬
+  role: 調料
+  qty: {value: 200, unit: g, raw_text: classico義大利麵醬 200克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥絲
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 洋蔥絲 40克, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/shimeji
+  label: 鴻禧菇
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 鴻禧菇 40克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜片
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蒜片 10克, evidence: S1, status: sourced}
+- id: i_herb
+  concept: ing/italian_herb
+  label: 義大利香草
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 義大利香草 10克, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 15, unit: g, raw_text: 奶油 15克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 鹽 3克, evidence: S1, status: sourced}
+- id: i_meatball
+  concept: ing/meatball
+  label: 歐式肉丸
+  role: 主料
+  qty: {value: 8, unit: piece, qualitative: 數顆, raw_text: 歐式肉丸 數顆, evidence: S1, status: inferred, note: 補寫依據：來源只寫「數顆」，依兩人份抓 8 顆，每顆約 3 公分。}
+- id: i_cheese
+  concept: ing/shredded_cheese
+  label: 起司絲
+  role: 輔料
+  qty: {value: 20, unit: g, qualitative: 少許, raw_text: 起司絲 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以鋪滿麵條表面的量約 20 公克估算。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 水 400毫升, evidence: S1, status: sourced}
+states:
+- {id: s_pasta, label: 煮好的義大利麵, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥、蒜片與鴻禧菇, role: intermediate}
+- {id: s_sauce, label: 番茄醬汁, role: intermediate}
+- {id: s_meatball_sauce, label: 肉丸番茄醬汁, role: intermediate}
+- {id: s_noodles, label: 裹上醬汁的義大利麵, role: intermediate}
+- {id: s_final, label: 那不勒斯番茄肉丸, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 煮義大利麵
+  inputs: [i_pasta]
+  outputs: [s_pasta]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 420, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條, target: 整體變軟，中心還留一點點硬度, method: 試吃}
+  note: 補寫依據：來源步驟只標示「如圖」，未寫火力與時間；煮麵用大火，150 公克麵條約煮 7–8 分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 奶油炒香洋蔥、蒜片與鴻禧菇
+  inputs: [i_butter, i_onion, i_garlic, i_mushroom]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與蒜片, target: 洋蔥變透明、蒜香出來但沒有焦, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；奶油熔點低，用小火至中火炒 1–2 分鐘，避免蒜片焦苦。
+- id: a3
+  technique: tech/combine
+  term: 加入番茄醬、水與香草煮成醬汁
+  inputs: [s_aromatics, i_sauce, i_water, i_herb]
+  outputs: [s_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 滾起來、香草香氣散出、醬色均勻, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；加水後以中火煮滾 3–5 分鐘，讓醬汁與香草融合。
+- id: a4
+  technique: tech/braise_red
+  term: 放入肉丸燉煮入味
+  inputs: [s_sauce, i_meatball]
+  outputs: [s_meatball_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉丸中心, target: 整顆熱透、筷子戳得穿，醬汁略為收稠, method: 筷子戳}
+  note: 補寫依據：來源未寫火力與時間；小火燉 15–20 分鐘讓肉丸中心熱透，絞肉製品中心須達 71°C 以上。
+- id: a5
+  technique: tech/stir_fry
+  term: 拌入麵條並以鹽調味
+  inputs: [s_pasta, s_meatball_sauce, i_salt]
+  outputs: [s_noodles]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條與鍋底, target: 麵條均勻裹上醬汁、鍋底沒有流動的湯汁, method: 目測}
+  note: 補寫依據：來源未寫火力與時間；同鍋以中大火拌炒 1–2 分鐘，讓醬汁巴附麵條。
+- id: a6
+  technique: tech/combine
+  term: 盛盤撒上起司絲
+  inputs: [s_noodles, i_cheese]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 起司絲, target: 鋪滿表面、趁熱微微融化, method: 目測}
+  note: 補寫依據：起司絲在盛盤後才撒，利用餘溫融化，不需再加熱。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 煮好後趁熱上桌，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：含起司與燉肉丸的麵食放涼後口感變差，建議趁熱食用。}
+  sensory_target: {color: 醬汁紅亮、起司絲融化, taste: 番茄酸甜、肉丸鹹香, texture: 麵條彈牙、肉丸紮實多汁}
+notes: {total_min: '45', time_basis: 補寫依據：備料約 8 分鐘，加上煮麵 7–8 分鐘、炒香 1–2 分鐘、煮醬 3–5 分鐘、燉肉丸 15–20 分鐘、拌麵 1–2 分鐘，合計約 45 分鐘，超過 20 分鐘，屬週末菜。}
