@@ -23,8 +23,8 @@ const cases = [
   ['干煸四季豆', 'ganbian_sijidou', 1, '別名（簡體寫法）'],
   ['sanbeiji', 'sanbei_ji', 1, '拼音'],
   ['mapo', 'mapo_doufu', 1, '拼音一部分'],
-  ['五花肉', 'gaolicai_fan', 5, '主食材'],
-  ['五花肉', 'lurou_fan', 5, '主食材'],
+  // 「五花肉」不再檢查固定名次（站內五花肉菜越來越多，名次必然後移；振達 2026-12-04 18:01 裁決），改看下方「出現」與「主料排在配料前面」兩項。
+  ['五花肉', 'gaolicai_fan', Infinity, '主食材（只要出現在結果裡，名次不限）'],
   ['豆腐', 'mapo_doufu', 6, '主食材'],  // 菜名也有「豆腐」的菜會排前面（家常豆腐、皮蛋豆腐、番茄豆腐湯…），兩道以豆腐為主料的菜只要在前 6 即可
   ['豆腐', 'jiachang_doufu', 6, '主食材'],
   ['高麗菜', 'gaolicai_fan', 1, '主食材'],
@@ -55,6 +55,18 @@ for (const [q, first, later, why] of rankCases) {
   const ok = a >= 0 && (b < 0 || a < b);
   if (!ok) fail++;
   console.log(`${ok ? '通過' : '失敗'}　排序：「${q}」${name(first)} 排第 ${a + 1 || '—'}、${name(later)} 排第 ${b + 1 || '（沒出現）'}　${why}`);
+}
+{ // 五花肉：資料裡以五花肉為主料（搜尋資料 mi＝主料欄）的菜，每一道都要出現、且排在「五花肉只是配料」的每一道前面（振達 2026-12-04 18:01 裁決）
+  const q = '五花肉', hits = f.search(q) || [];
+  const mainSlugs = recs.filter(r => (r.mi || []).some(x => x.indexOf(q) >= 0) || r.n.indexOf(q) >= 0).map(r => r.s);
+  const pos = s => hits.findIndex(h => h.slug === s);
+  const missing = mainSlugs.filter(s => pos(s) < 0);
+  const lastMain = Math.max(...mainSlugs.map(pos));
+  const minorPos = hits.map((h, i) => [h.slug, i]).filter(([s]) => !mainSlugs.includes(s)).map(([, i]) => i);
+  const firstMinor = minorPos.length ? Math.min(...minorPos) : Infinity;
+  const ok = mainSlugs.length > 0 && missing.length === 0 && lastMain < firstMinor;
+  if (!ok) fail++;
+  console.log(`${ok ? '通過' : '失敗'}　排序：「五花肉」主料菜 ${mainSlugs.length} 道全部出現（缺 ${missing.length} 道），最後一道排第 ${lastMain + 1}，配料菜最前排第 ${firstMinor === Infinity ? '（沒出現）' : firstMinor + 1}`);
 }
 { // 分層必須從小到大，不能後面的層冒到前面
   const hits = f.search('蘿蔔乾') || [];

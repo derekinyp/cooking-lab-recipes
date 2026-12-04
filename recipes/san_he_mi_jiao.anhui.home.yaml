@@ -1,0 +1,229 @@
+schema_version: '1.0'
+recipe:
+  id: san_he_mi_jiao.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/san_he_mi_jiao
+  name:
+    zh_hant: 三河米餃
+    zh_hans: 三河米饺
+    en: "Sanhe Rice Dumplings, Homestyle"
+  variant: 家常版
+  summary: 在來米粉燙成軟糯米皮，包入五花肉與豆乾炒成的餡料，油炸至金黃，外皮微酥、內裡軟糯鹹香。
+  cuisine:
+  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：成品約30個米餃，每人約4個，依主料總重與一般家庭食量估算。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛查詢〈三河米餃怎麼做-三河米餃家常菜做法大全〉
+    url: "https://caipu.aichaxun.com/shmj.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量與步驟數字全部取自本頁，未與其他來源混用。
+  - id: S2
+    title: 新傳媒網〈三河米餃的做法 合肥三河古鎮特色〉
+    url: "https://news.xwcm.net/jxzs/202611/1447897.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；僅核對燙麵、餡料放涼與油溫要點，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rice_flour
+  concept: ing/rice_flour
+  label: 在來米粉
+  role: 主料
+  qty: {value: 1500, unit: g, raw_text: 秈米粉1500克, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_belly
+  label: 豬五花肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 豬五花肉200克, evidence: S1, status: sourced}
+- id: i_tofu
+  concept: ing/dougan
+  label: 豆乾
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 豆腐乾500克, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 100, unit: g, raw_text: 醬油100克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 精鹽15克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 輔料
+  qty: {value: 65, unit: g, raw_text: 蔥末65克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 薑末10克, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 75, unit: g, raw_text: 干淀粉75克, evidence: S1, status: sourced, note: 補寫依據：來源的乾澱粉用來加水調成太白粉水勾芡。}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 35, unit: g, raw_text: 熟豬油35克, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1500, unit: g, raw_text: 菜籽油1500克（耗油約210克）, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 味精適量, evidence: S1, status: sourced, qualitative: 適量}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2400, unit: ml, raw_text: 清水2400克, evidence: S1, status: sourced}
+states:
+- {id: s_pork_diced, label: 五花肉丁, role: intermediate}
+- {id: s_tofu_diced, label: 豆乾丁, role: intermediate}
+- {id: s_pork_browned, label: 炒至變色的五花肉丁, role: intermediate}
+- {id: s_filling_mixed, label: 拌炒好的餡料, role: intermediate}
+- {id: s_filling, label: 放涼餡料, role: intermediate}
+- {id: s_batter, label: 米漿, role: intermediate}
+- {id: s_dough, label: 粉團, role: intermediate}
+- {id: s_portions, label: 劑子, role: intermediate}
+- {id: s_wrapper, label: 米皮, role: intermediate}
+- {id: s_raw, label: 米餃生坯, role: intermediate}
+- {id: s_floated, label: 浮起的米餃, role: intermediate}
+- {id: s_final, label: 三河米餃, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬五花肉與豆乾分別切成黃豆大小的小丁
+  inputs: [i_pork, i_tofu]
+  outputs: [s_pork_diced, s_tofu_diced]
+  tool: tool/knife
+  completion:
+  - {observe: 肉丁與豆乾丁, target: 大小如黃豆、切口平整, method: 目測}
+  note: 補寫依據：來源只寫切成黃豆大小的小丁，未寫時間，切丁約需10分鐘。
+- id: a2
+  technique: tech/stir_fry
+  term: 豬油下鍋燒熱後放五花肉丁，炒至變色並基本熟透
+  inputs: [i_lard, s_pork_diced]
+  outputs: [s_pork_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 五花肉丁, target: 表面全部變色、邊緣略帶焦香, method: 目測}
+  note: 補寫依據：來源寫旺火但未寫炒肉時間，依炒的常識以中大火至大火60至120秒計。
+- id: a3
+  technique: tech/stir_fry
+  term: 加入豆乾丁繼續翻炒，再下蔥末、薑末、醬油、鹽與味精調味
+  inputs: [s_pork_browned, s_tofu_diced, i_scallion, i_ginger, i_soy_sauce, i_salt, i_msg]
+  outputs: [s_filling_mixed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 旺火, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 豆乾丁受熱均勻、蔥薑與醬油香氣釋出, method: 目測與嗅覺}
+  note: 補寫依據：來源寫翻炒幾下，未寫時間，依炒餡常識補為120至180秒。
+- id: a4
+  technique: tech/combine
+  term: 太白粉水邊攪邊淋入鍋中，拌炒至湯汁濃稠後關火放涼
+  inputs: [s_filling_mixed, i_starch]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料湯汁, target: 濃稠、均勻裹住餡料、不見流動湯汁, method: 目測}
+  - {observe: 餡料, target: 放涼至摸起來不燙手, method: 手觸}
+  note: 補寫依據：來源未寫勾芡的火力，以中火拌60至120秒，放涼時間依來源「放置一旁冷卻待用」。
+- id: a5
+  technique: tech/combine
+  term: 在來米粉加鹽拌勻後慢慢加水調成米漿，邊煮邊攪至濃稠透明
+  inputs: [i_rice_flour, i_salt, i_water]
+  outputs: [s_batter]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 用中小火加熱, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米漿, target: 濃稠、透明、攪拌時有明顯黏性, method: 目測}
+  note: 補寫依據：來源只寫中小火未寫時間，依煮的常識補300至600秒；材料表的鹽15公克中取10公克用於此步。
+- id: a6
+  technique: tech/combine
+  term: 煮好的米漿移至案板稍涼，反覆揉搓成光滑有彈性的粉團
+  inputs: [s_batter]
+  outputs: [s_dough]
+  tool: tool/bowl
+  completion:
+  - {observe: 粉團, target: 表面光滑、按壓有彈性、不黏手, method: 手觸}
+  note: 補寫依據：來源未寫揉製時間，依一般家庭做法約揉6分鐘。
+- id: a7
+  technique: tech/cut
+  term: 粉團分成30個劑子，每個約65公克，分別揉成圓球
+  inputs: [s_dough]
+  outputs: [s_portions]
+  tool: tool/knife
+  completion:
+  - {observe: 劑子, target: 大小一致、呈圓球狀, method: 目測}
+- id: a8
+  technique: tech/combine
+  term: 案板抹少量油，劑子壓扁後擀成直徑約10公分、厚約1.6毫米的圓薄皮
+  inputs: [s_portions, i_oil]
+  outputs: [s_wrapper]
+  tool: tool/bowl
+  completion:
+  - {observe: 米皮, target: 厚薄均勻、邊緣完整不破裂, method: 目測}
+- id: a9
+  technique: tech/combine
+  term: 米皮中央放上放涼餡料，對折捏緊邊緣，再把兩側向中間折捏出褶紋
+  inputs: [s_wrapper, s_filling]
+  outputs: [s_raw]
+  tool: tool/bowl
+  completion:
+  - {observe: 封口, target: 邊緣捏緊無縫、餡料不外露, method: 目測}
+- id: a10
+  technique: tech/pan_fry
+  term: 食用油燒至表面微微起煙，米餃生坯逐個下鍋，以大火炸至浮起
+  inputs: [i_oil, s_raw]
+  outputs: [s_floated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 初期保持大火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米餃, target: 浮出油面、表面開始轉金黃, method: 目測}
+  note: 補寫依據：來源寫油燒至七成熱並保持大火，未寫浮起所需時間，依炸的常識補60至120秒。
+- id: a11
+  technique: tech/pan_fry
+  term: 轉中小火續炸約5分鐘至外皮酥脆，撈起瀝油
+  inputs: [s_floated]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 轉為中小火繼續炸制約5分鐘, evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: 炸制約5分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 米餃外皮, target: 整顆金黃酥脆、輕敲有清脆聲, method: 目測與聽聲}
+  - {observe: 瀝油後的米餃, target: 表面不泛油光、盤底不積油, method: 目測}
+  note: 補寫依據：來源寫約5分鐘，取240至360秒為合理範圍。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 瀝油後趁熱盛盤上桌，現炸現吃, method: null, evidence: null, note: 補寫依據：油炸米餃放涼後外皮會回軟，趁熱食用口感最好。}
+  sensory_target: {color: 金黃, taste: 鹹香鮮美, texture: 外皮微酥、內裡軟糯}
+notes: {total_min: '65', time_basis: 補寫依據：備料與切餡約20分鐘，炒餡、勾芡、煮漿、揉團、分劑、擀皮與包製約40分鐘，油炸約5分鐘，合計約65分鐘，屬週末菜。}
