@@ -782,3 +782,7 @@ concepts:
   - {id: ing/flounder, zh: 比目魚, note: "法式奶油煎比目魚 2026-12-02"}
   - {id: ing/grapeseed_oil, zh: 葡萄籽油, note: "法式奶油煎比目魚 2026-12-02"}
   - {id: ing/three_spot_crab, zh: 三點蟹, note: "避風塘炒蟹 2026-12-02"}
+  - {id: ing/bucatini, zh: 粗管麵, note: "阿瑪翠斯番茄豬頰肉義大利麵 2026-12-02"}
+  - {id: ing/guanciale, zh: 豬頰肉, note: "阿瑪翠斯番茄豬頰肉義大利麵 2026-12-02"}
+  - {id: ing/canned_whole_peeled_tomato, zh: 整顆去皮番茄, note: "阿瑪翠斯番茄豬頰肉義大利麵 2026-12-02"}
+  - {id: ing/dried_chili_flakes, zh: 乾辣椒碎, note: "阿瑪翠斯番茄豬頰肉義大利麵 2026-12-02"}

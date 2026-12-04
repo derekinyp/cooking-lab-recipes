@@ -1,0 +1,139 @@
+schema_version: '1.0'
+recipe:
+  id: jia_li_xi_ya_zhang_yu.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jia_li_xi_ya_zhang_yu
+  name:
+    zh_hant: 加利西亞章魚
+    zh_hans: 加利西亚章鱼
+    en: "Galician Octopus, Home Style"
+  variant: 西班牙家常版
+  summary: 小章魚汆燙後與馬鈴薯、酸豆拌上煙燻紅椒粉和橄欖油，是加利西亞最家常的吃法。
+  cuisine:
+  - {id: cuisine/spanish, basis: 依清單歸為西班牙菜, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 依清單歸類的地區：西班牙, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料小章魚 200 公克，依每人份肉類主菜 100–120 公克估算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈加利西亞章魚冷盤 Pulpo a la Gallega〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23852795"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量與作法依此頁的數字。
+  - id: S2
+    title: DishNomad〈Pulpo a la Gallega〉
+    url: "https://dishnomad.com/recipe/pulpo-a-la-gallega"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證；確認加利西亞章魚的傳統組合與完成判斷方式。
+  extracted_by: [doubao]
+ingredients:
+- id: i_octopus
+  concept: ing/octopus
+  label: 小章魚
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 小章魚 200克, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 馬鈴薯 1個, evidence: S1, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 月桂葉 2片, evidence: S1, status: sourced}
+- id: i_caper
+  concept: ing/capers
+  label: 酸豆
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酸豆 1大匙, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 橄欖油 2大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 1小匙, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/paprika
+  label: 煙燻紅椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 煙燻紅椒粉 1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_bay_water, label: 月桂葉煮水, role: intermediate}
+- {id: s_octopus_blanched, label: 汆燙小章魚, role: intermediate}
+- {id: s_octopus_cooled, label: 涼透小章魚, role: intermediate}
+- {id: s_potato_cooked, label: 熟馬鈴薯塊, role: intermediate}
+- {id: s_final, label: 加利西亞章魚, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 煮滾一鍋水並放入月桂葉
+  inputs: [i_bay]
+  outputs: [s_bay_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 煮滾一鍋水, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中水, target: 大滾並飄出月桂葉香氣, method: 目測}
+  note: 補寫依據：一般家庭以大火煮滾一鍋水約 5–10 分鐘，取 300–600 秒。
+- id: a2
+  technique: tech/blanch
+  term: 放入小章魚汆燙後撈起
+  inputs: [i_octopus, s_bay_water]
+  outputs: [s_octopus_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入小章魚汆燙40秒後撈起, evidence: S1}
+    duration: {min_s: 40, max_s: 40, raw: 汆燙40秒, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 小章魚, target: 表面轉紅、觸感緊實, method: 目測}
+  note: 維持大滾狀態下短時間汆燙，時間到立刻撈起。
+- id: a3
+  technique: tech/combine
+  term: 小章魚用冷水沖涼後瀝乾
+  inputs: [s_octopus_blanched]
+  outputs: [s_octopus_cooled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 小章魚, target: 完全涼透、表面乾爽不滴水, method: 觸摸}
+  note: 補寫依據：沖涼至完全降溫並瀝乾，約 1–2 分鐘，可避免餘熱繼續加熱。
+- id: a4
+  technique: tech/blanch
+  term: 同一鍋水放入去皮馬鈴薯塊煮至熟
+  inputs: [i_potato, s_bay_water]
+  outputs: [s_potato_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 煮10分鐘至熟, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 煮10分鐘至熟, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 馬鈴薯塊, target: 筷子戳得穿、邊角不散開, method: 筷子測試}
+  note: 馬鈴薯切塊後放入原先煮章魚的同一鍋水，煮好撈起瀝乾放涼。
+- id: a5
+  technique: tech/combine
+  term: 所有材料與調味料拌勻
+  inputs: [s_octopus_cooled, s_potato_cooked, i_caper, i_olive_oil, i_salt, i_paprika]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 整體, target: 材料均勻混合，每塊都沾到紅橘色粉末與油光, method: 目測}
+  note: 補寫依據：輕拌至調味均勻約 1–2 分鐘；拌好即可上桌。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 溫熱上桌，現拌現吃, method: null, evidence: null, note: 補寫依據：章魚放涼會變硬，紅椒粉香氣也會散掉，拌好立刻上桌。}
+  sensory_target: {color: 紅橘色粉末均勻附著、表面油亮, taste: 鹹香帶煙燻味、章魚鮮甜, texture: 章魚軟嫩、馬鈴薯鬆軟}
+notes: {total_min: '23', time_basis: 補寫依據：備料 5 分鐘＋煮水 5 分鐘＋汆燙 40 秒＋沖涼 1 分鐘＋煮馬鈴薯 10 分鐘＋拌勻 1 分鐘，合計約 23 分鐘，超過 30 分鐘；30 分鐘內，屬平日可做。}

@@ -1,0 +1,130 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_nai_you_jian_bi_mu_yu.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_nai_you_jian_bi_mu_yu
+  name:
+    zh_hant: 法式奶油煎比目魚
+    zh_hans: 法式奶油煎比目魚
+    en: "Sole Meunière, French Home Style"
+  variant: 法式家常版
+  summary: 比目魚裹薄粉煎至金黃，淋上褐色奶油與檸檬汁，外酥內嫩、帶核果香的法式家常菜。
+  cuisine:
+  - {id: cuisine/french, basis: 依清單歸為法國菜, claim: primary, evidence: S1}
+  - {id: region/france, basis: 依清單歸類的地區：法國, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料 450 公克，依肉類主菜每人 100–120 公克生重估算，去骨後約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 痞客邦部落格〈法式奶油煎比目魚〉
+    url: "https://sashababie.pixnet.net/blog/posts/26121501"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：部落客實作記錄，材料份量、煎魚火候與褐色奶油醬汁步驟完整
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/flounder
+  label: 比目魚（牛舌魚）
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: 比目魚（這裡用牛舌魚 450g 一隻代替）, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, raw_text: 無鹽奶油　4 Tbsp, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/grapeseed_oil
+  label: 葡萄籽油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 葡萄籽油　2 Tbsp, evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/italian_parsley
+  label: 義大利芹
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 義大利芹　2 Tbsp（切碎）, evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: 檸檬汁　一顆（取汁和檸檬皮屑）, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽, evidence: S1, status: inferred, note: 補寫依據：來源只寫鹽、未給份量，依 450 公克魚身兩面薄灑抓 1 小匙。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 黑胡椒, evidence: S1, status: inferred, note: 補寫依據：來源只寫黑胡椒、未給份量，依 450 公克魚身薄灑抓 0.5 小匙。}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 輔料
+  qty: {value: 3, unit: tbsp, qualitative: 適量, raw_text: 麵粉, evidence: S1, status: inferred, note: 補寫依據：來源只寫撲上薄薄一層麵粉、未給份量，依 450 公克魚身抓 3 大匙。}
+states:
+- {id: s_seasoned, label: 灑鹽、胡椒並撲粉的比目魚, role: intermediate}
+- {id: s_fish_seared, label: 煎至兩面金黃的比目魚, role: intermediate}
+- {id: s_plated, label: 盛盤並灑上義大利芹的比目魚, role: intermediate}
+- {id: s_brown_butter, label: 褐色奶油檸檬醬汁, role: intermediate}
+- {id: s_final, label: 法式奶油煎比目魚, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 擦乾、調味與撲粉
+  inputs: [i_fish, i_salt, i_pepper, i_flour]
+  outputs: [s_seasoned]
+  tool: tool/bowl
+  completion:
+  - {observe: 魚身表面, target: 均勻覆著一層看不到濕面的薄粉, method: 目測}
+  note: 補寫依據：來源寫魚身擦乾後灑鹽與胡椒、再撲薄粉，未給靜置時間，拌好即可下鍋。
+- id: a2
+  technique: tech/pan_fry
+  term: 熱油下奶油，煎魚至兩面金黃
+  inputs: [s_seasoned, i_oil, i_butter]
+  outputs: [s_fish_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火熱葡萄籽油，起泡泡紋路時放入 2 Tbsp 奶油, evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: 三～四分鐘後將魚翻面，此時正面應該已經金黃酥脆，反面再煎至多三分鐘就可以起鍋了, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚皮與魚肉, target: 兩面金黃酥脆、筷子能輕易戳穿魚肉最厚處, method: 目測與筷子測試}
+  note: 補寫依據：來源正面煎 3～4 分鐘、反面至多 3 分鐘，反面最短時間以 2 分鐘抓，合計 5～7 分鐘；無鹽奶油 4 大匙中只用 2 大匙，其餘留給醬汁。
+- id: a3
+  technique: tech/combine
+  term: 魚起鍋盛盤，灑上義大利芹
+  inputs: [s_fish_seared, i_parsley]
+  outputs: [s_plated]
+  tool: tool/bowl
+  completion:
+  - {observe: 魚身, target: 切碎的義大利芹均勻灑在魚上, method: 目測}
+  note: 補寫依據：來源寫魚取出放在盤子上、灑上義大利芹備用，盛盤約 1 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 原鍋煮褐色奶油，熄火加檸檬汁
+  inputs: [i_butter, i_lemon]
+  outputs: [s_brown_butter]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 鍋中油倒掉、擦乾淨，小火熱鍋後放入剩餘的 2 Tbsp 奶油，熄火加入預先擠好的檸檬汁, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中奶油, target: 融成淺褐色、大泡泡轉成細小泡泡並散出核果香, method: 目測與聞香}
+  note: 補寫依據：來源只寫小火熱鍋、奶油轉褐色後熄火，未給秒數，依一般家庭小火加熱奶油約 30～60 秒抓。
+- id: a5
+  technique: tech/combine
+  term: 淋上醬汁上桌
+  inputs: [s_plated, s_brown_butter]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  completion:
+  - {observe: 盤中醬汁, target: 醬汁均勻淋在魚身與香芹上、盤底留一層淺褐色醬汁, method: 目測}
+  note: 補寫依據：來源寫倒在灑上香芹的魚上就完成，淋醬約 1 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌、現做現吃, method: null, evidence: null, note: 補寫依據：褐色奶油降溫後香氣與魚皮酥度都會減弱，做好立刻上桌。}
+  sensory_target: {color: 魚身金黃、醬汁淺褐透亮, taste: 奶油核果香與檸檬酸香、鹹度適中, texture: 外層薄酥、魚肉細嫩}
+notes: {total_min: '15', time_basis: 補寫依據：備料約 5 分鐘，煎魚 5～7 分鐘，盛盤、煮醬汁、淋醬各約 1 分鐘，合計約 15 分鐘，20 分鐘內可完成，屬平日可做。}
