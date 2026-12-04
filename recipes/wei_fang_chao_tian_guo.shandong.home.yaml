@@ -1,0 +1,316 @@
+schema_version: '1.0'
+recipe:
+  id: wei_fang_chao_tian_guo.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_fang_chao_tian_guo
+  name:
+    zh_hant: 濰坊朝天鍋
+    zh_hans: 潍坊朝天锅
+    en: "Weifang Chaotian Guo, Home Style"
+  variant: 家常版
+  summary: 以高湯、燉肉料包與陳皮滾出湯底，豬肚與豬腸先燉軟，再下豬肉片，配著蔬菜、豆皮捲與薄餅邊煮邊捲著吃。
+  cuisine:
+  - {id: cuisine/lu, basis: 依清單歸為山東菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 依清單歸類的地區：山東, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：肉類主料合計約 1 公斤，以每人約 120 公克估算，約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 做菜網〈朝天鍋〉
+    url: "https://zuofan.xueyaer.com/caixi/370.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量與作法順序皆依此頁
+  extracted_by: [doubao]
+ingredients:
+- id: i_intestine
+  concept: ing/pork_intestine
+  label: 豬腸
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 豬腸1盤, evidence: S1, status: sourced}
+- id: i_tripe
+  concept: ing/pork_tripe
+  label: 豬肚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 豬肚1盤, evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork
+  label: 豬肉片
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 豬肉500g, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 大蔥適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 香菜適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 高湯適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」與「一盒」，以 1000 毫升計。}
+- id: i_chenpi
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 陳皮適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取數片。}
+- id: i_spice_pack
+  concept: ing/spice_pack
+  label: 燉肉料包
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 燉肉料包1包, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 香菇適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_fishball
+  concept: ing/fish_ball
+  label: 魚丸
+  role: 輔料
+  qty: {value: 8, unit: piece, raw_text: 魚丸適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦
+  role: 輔料
+  qty: {value: 8, unit: piece, raw_text: 蝦適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_dry_tofu
+  concept: ing/tofu_skin
+  label: 千張豆皮
+  role: 輔料
+  qty: {value: 6, unit: slice, raw_text: 干豆腐适量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_spinach
+  concept: ing/spinach
+  label: 菠菜
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: 菠菜適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_lettuce
+  concept: ing/lettuce
+  label: 生菜
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 生菜適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_kelp
+  concept: ing/kelp
+  label: 海帶根
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 海帶根適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_noodle
+  concept: ing/hot_pot_noodle
+  label: 火鍋麵
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 火锅面1包, evidence: S1, status: sourced}
+- id: i_vermicelli
+  concept: ing/glass_noodles
+  label: 冬粉
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 粉絲100g, evidence: S1, status: sourced}
+- id: i_pancake
+  concept: ing/flatbread
+  label: 水烙饃
+  role: 輔料
+  qty: {value: 12, unit: piece, raw_text: 水烙饃適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，以每人約 1 至 2 張估算。}
+- id: i_enoki
+  concept: ing/enoki
+  label: 金針菇
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 金針菇適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取家用份量。}
+- id: i_woodear
+  concept: ing/wood_ear
+  label: 黑木耳
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 黑木耳適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取乾貨泡發前份量。}
+- id: i_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 花椒適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取一小匙。}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 大料適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取兩顆。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 精鹽適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取兩小匙。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 料酒適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「少量」，取兩大匙。}
+- id: i_chicken_bouillon
+  concept: ing/chicken_bouillon
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 雞精適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取一小匙。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 放入锅中，加入葱，姜，花椒大料，煮一会儿，去除异味, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只在步驟寫到薑，未列份量，取三片。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 在火鍋中放入適量水，燒開, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量水」，以 1500 毫升計。}
+states:
+- {id: s_intestine_clean, label: 洗淨的豬腸, role: intermediate}
+- {id: s_intestine_blanched, label: 汆燙過的豬腸, role: intermediate}
+- {id: s_intestine_segments, label: 豬腸段, role: intermediate}
+- {id: s_tripe_clean, label: 洗淨的豬肚, role: intermediate}
+- {id: s_tripe_strips, label: 豬肚條, role: intermediate}
+- {id: s_broth, label: 湯底, role: intermediate}
+- {id: s_meat_base, label: 燉軟的豬肚與豬腸, role: intermediate}
+- {id: s_meat_pot, label: 鍋中的肉與湯, role: intermediate}
+- {id: s_veggie_platter, label: 蔬菜盤, role: intermediate}
+- {id: s_tofu_rolls, label: 豆皮捲, role: intermediate}
+- {id: s_shrimp_cooked, label: 熟蝦, role: intermediate}
+- {id: s_staples_platter, label: 主食與魚丸盤, role: intermediate}
+- {id: s_final, label: 濰坊朝天鍋, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 豬腸放進鹽水裡反覆搓洗，洗掉表面的黏液
+  inputs: [i_intestine, i_salt, i_water]
+  outputs: [s_intestine_clean]
+  tool: tool/bowl
+  completion:
+  - {observe: 豬腸表面, target: 摸起來不滑、沒有黏液, method: 手感}
+  note: 補寫依據：來源寫「放入鹽水中反覆搓洗」，未寫時間，約搓洗 5 分鐘。
+- id: a2
+  technique: tech/blanch
+  term: 豬腸冷水下鍋，加蔥、薑、花椒與八角煮滾去腥
+  inputs: [s_intestine_clean, i_scallion, i_ginger, i_pepper, i_star_anise, i_water]
+  outputs: [s_intestine_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水面與氣味, target: 浮沫浮起、腥味明顯變淡, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫「煮一會兒」，未寫火力與時間；去腥以大火煮 3–5 分鐘，燙完的水倒掉。
+- id: a3
+  technique: tech/cut
+  term: 豬腸撈起瀝乾，切成小段
+  inputs: [s_intestine_blanched]
+  outputs: [s_intestine_segments]
+  tool: tool/knife
+  completion:
+  - {observe: 豬腸段, target: 每段約 3 公分、大小相近, method: 目測}
+  note: 補寫依據：來源寫「切段」，未寫長度，以入口大小約 3 公分為準。
+- id: a4
+  technique: tech/combine
+  term: 豬肚放進鹽水裡反覆搓洗
+  inputs: [i_tripe, i_salt, i_water]
+  outputs: [s_tripe_clean]
+  tool: tool/bowl
+  completion:
+  - {observe: 豬肚表面, target: 摸起來不滑、沒有黏液, method: 手感}
+  note: 補寫依據：來源寫「放入鹽水中反覆搓洗」，未寫時間，約搓洗 5 分鐘。
+- id: a5
+  technique: tech/cut
+  term: 豬肚切成條狀
+  inputs: [s_tripe_clean]
+  outputs: [s_tripe_strips]
+  tool: tool/knife
+  completion:
+  - {observe: 豬肚條, target: 寬約 1 公分、長短一致, method: 目測}
+  note: 補寫依據：來源寫「切成條」，未寫寬度，取約 1 公分。
+- id: a6
+  technique: tech/lu
+  term: 水煮滾後放入高湯、燉肉料包與陳皮，加鹽、米酒、雞粉煮成湯底
+  inputs: [i_water, i_stock, i_spice_pack, i_chenpi, i_salt, i_wine, i_chicken_bouillon]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 聞得到陳皮與滷料的香氣, method: 嗅覺}
+  - {observe: 湯色, target: 略呈琥珀色, method: 目測}
+  note: 補寫依據：來源寫「燒開」「煮一會」，未寫火力與時間；以中大火煮 8–12 分鐘讓香料出味。
+- id: a7
+  technique: tech/lu
+  term: 豬肚條與豬腸段下湯鍋，小火燉到軟
+  inputs: [s_broth, s_tripe_strips, s_intestine_segments]
+  outputs: [s_meat_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肚與豬腸, target: 筷子戳得穿、湯面油亮, method: 筷子測試}
+  note: 補寫依據：來源未寫火力與時間；依燉滷常識以中小火燉 20–30 分鐘。
+- id: a8
+  technique: tech/blanch
+  term: 豬肉片下鍋涮到變色後關火
+  inputs: [s_meat_base, i_pork]
+  outputs: [s_meat_pot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肉片, target: 由粉紅轉白、邊緣微捲, method: 目測與試吃}
+  note: 補寫依據：來源把肉片與豬肚、豬腸一起下鍋，未寫時間；薄肉片久煮會柴，改到最後才下。
+- id: a9
+  technique: tech/cut
+  term: 菠菜與生菜去根洗淨，金針菇去根洗淨，香菇去根後表面劃十字，黑木耳泡開去根，海帶根洗淨切菱形片
+  inputs: [i_spinach, i_lettuce, i_enoki, i_mushroom, i_woodear, i_kelp]
+  outputs: [s_veggie_platter]
+  tool: tool/knife
+  completion:
+  - {observe: 蔬菜, target: 瀝乾、沒有泥沙, method: 目測}
+  note: 補寫依據：乾黑木耳先用冷水泡 30 分鐘再洗淨去根，來源未寫泡發時間。
+- id: a10
+  technique: tech/combine
+  term: 千張豆皮切寬片，捲成卷後用牙籤固定
+  inputs: [i_dry_tofu]
+  outputs: [s_tofu_rolls]
+  tool: tool/knife
+  completion:
+  - {observe: 豆皮捲, target: 捲得緊、牙籤固定不散開, method: 目測}
+  note: 補寫依據：來源寫「切寬片，捲成卷，用牙籤固定」，未寫寬度，取約 8 公分寬。
+- id: a11
+  technique: tech/blanch
+  term: 蝦放進加了薑片的鹽水煮熟當配菜
+  inputs: [i_shrimp, i_water, i_salt, i_ginger]
+  outputs: [s_shrimp_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦, target: 蝦殼轉紅、蝦身捲曲, method: 目測}
+  note: 補寫依據：來源寫「放入鹽水中，放入薑片，煮熟」，未寫火力與時間；以中大火煮 2–3 分鐘。
+- id: a12
+  technique: tech/combine
+  term: 冬粉、火鍋麵與魚丸分別盛盤
+  inputs: [i_vermicelli, i_noodle, i_fishball]
+  outputs: [s_staples_platter]
+  tool: tool/bowl
+  completion:
+  - {observe: 主食盤, target: 三樣分開放置、不混在一起, method: 目測}
+  note: 補寫依據：來源寫粉絲、火鍋麵與魚丸分別裝盤，未寫容器。
+- id: a13
+  technique: tech/combine
+  term: 湯鍋連肉帶湯上桌，撒上蔥花與香菜，蔬菜盤、豆皮捲、熟蝦、主食與水烙饃一起擺上
+  inputs: [s_meat_pot, s_veggie_platter, s_tofu_rolls, s_shrimp_cooked, s_staples_platter, i_scallion, i_cilantro, i_pancake]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯面, target: 蔥花與香菜鋪滿表面、湯還冒著煙, method: 目測}
+  note: 補寫依據：來源寫「將蔥和香菜切碎，灑在火鍋表面」，未寫上桌順序，先上鍋再擺配菜。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯滾時上桌、趁熱吃完, method: null, evidence: null, note: 補寫依據：鍋物降溫後肉質與湯味都變差，上桌後儘快吃完。}
+  sensory_target: {color: 湯色琥珀微亮, taste: 湯鮮帶陳皮與滷料香、鹹淡適口, texture: 豬肚與豬腸軟中帶咬勁、肉片滑嫩}
+notes: {total_min: '80', time_basis: 補寫依據：洗腸與汆燙約 10 分鐘、豬肚處理約 7 分鐘、湯底 8–12 分鐘、燉煮 20–30 分鐘，配菜與主食約 25 分鐘，合計約 80 分鐘；超過 30 分鐘，屬週末菜。}
