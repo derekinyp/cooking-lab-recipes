@@ -1,0 +1,162 @@
+schema_version: '1.0'
+recipe:
+  id: luo_ma_shi_nai_you_pei_gen_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/luo_ma_shi_nai_you_pei_gen_yi_da_li_mian
+  name:
+    zh_hant: 羅馬式奶油培根義大利麵
+    zh_hans: 罗马式奶油培根意大利面
+    en: "Carbonara, Roman Style"
+  variant: 義式家常版
+  summary: 羅馬經典卡波納拉：不加奶油，靠蛋液、起司與黑胡椒，利用麵條的餘溫拌成濃稠滑順的醬汁，配上煎到金黃的培根。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源份量欄為 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 王則倫 Jaron〈卡波納拉義大利麵 Carbonara〉
+    url: "https://jaron.tw/docs/recipe/carbonara"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、材料與六個步驟皆取自本頁
+  - id: S2
+    title: La Lupa〈羅馬卡邦尼食譜〉
+    url: "https://www.laluparistoranteromano.it/zh/roman-carbonara-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：傳統做法不加奶油，只用豬頰肉、蛋黃、佩科里諾羊奶起司與黑胡椒；本站只採其不加奶油的做法觀念，不用其數字
+  extracted_by: [grokbot]
+ingredients:
+- id: i_pasta
+  concept: ing/dried_pasta
+  label: 義大利麵
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 義大利麵  200g, evidence: S1, status: sourced}
+- id: i_bacon
+  concept: ing/bacon
+  label: 厚培根
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 培根 100g, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 全蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 2 顆全蛋 + 額外 1 顆蛋黃, evidence: S1, status: sourced}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 蛋黃（額外加）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 2 顆全蛋 + 額外 1 顆蛋黃, evidence: S1, status: sourced}
+- id: i_cheese
+  concept: ing/parmesan
+  label: 帕瑪森起司（或羊奶起司，整塊現磨）
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 起司 80g, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 大量, raw_text: 撒上大量的黑胡椒, evidence: S1, status: inferred, note: 補寫依據：來源寫大量黑胡椒，未給份量，取約 1 小匙現磨粗粒。}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 用少許橄欖油中火煎, evidence: S1, status: inferred, note: 補寫依據：來源寫少許橄欖油，取約 1 小匙，培根會自己出油。}
+- id: i_salt
+  concept: ing/salt
+  label: 煮麵用鹽
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 比例為 10g 鹽 / 1 公升的水, evidence: S1, status: inferred, note: 補寫依據：來源比例為每公升水 10 克鹽，鍋裡取 2 公升水，共 20 克。}
+- id: i_water
+  concept: ing/water
+  label: 煮麵用水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 一大鍋滾水, evidence: S1, status: inferred, note: 補寫依據：來源寫一大鍋滾水，取 2 公升，足夠煮 200 克麵。}
+states:
+- {id: s_salted_water, label: 加鹽滾水, role: intermediate}
+- {id: s_pasta_cooked, label: 煮到偏彈牙的義大利麵, role: intermediate}
+- {id: s_egg_sauce, label: 蛋起司黑胡椒醬, role: intermediate}
+- {id: s_bacon_fried, label: 煎到金黃的培根, role: intermediate}
+- {id: s_pasta_bacon, label: 拌了培根的麵, role: intermediate}
+- {id: s_final, label: 羅馬式奶油培根義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 煮滾鹽水
+  inputs: [i_water, i_salt]
+  outputs: [s_salted_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中水, target: 大滾冒泡、鹽完全溶解, method: 目測}
+  note: 補寫依據：來源寫一大鍋滾水加鹽，燒開約 8–10 分鐘；調醬與煎培根可以在等水時同步做。
+- id: a2
+  technique: tech/combine
+  term: 調蛋起司黑胡椒醬
+  inputs: [i_egg, i_egg_yolk, i_cheese, i_black_pepper]
+  outputs: [s_egg_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 起司屑與蛋液拌成濃稠的糊、看不到結塊, method: 目測}
+  note: 補寫依據：來源寫蛋入碗、加磨細起司與大量黑胡椒拌勻，未寫時間，約 2–3 分鐘。
+- id: a3
+  technique: tech/blanch
+  term: 下麵煮到偏彈牙
+  inputs: [s_salted_water, i_pasta]
+  outputs: [s_pasta_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 420, max_s: 540, raw: 包裝上建議的時間減一分鐘, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵芯, target: 咬下中心還留一點硬、仍有嚼勁, method: 試吃}
+  note: 補寫依據：來源寫煮麵時間為包裝建議時間減一分鐘，一般義大利麵包裝約 8–10 分鐘，故約 7–9 分鐘；下麵時要旋轉攪散。
+- id: a4
+  technique: tech/pan_fry
+  term: 煎培根
+  inputs: [i_bacon, i_olive_oil]
+  outputs: [s_bacon_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 培根, target: 表面金黃、油脂釋出, method: 目測}
+  note: 補寫依據：來源寫培根切塊、少許橄欖油中火煎到金黃出油，未寫時間，約 5–7 分鐘；油太多就用廚房紙巾吸掉一些。
+- id: a5
+  technique: tech/combine
+  term: 麵與培根拌勻降溫
+  inputs: [s_pasta_cooked, s_bacon_fried]
+  outputs: [s_pasta_bacon]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條, target: 每根都裹上培根油、鍋子不再冒煙, method: 目測}
+  note: 補寫依據：來源寫麵放進培根鍋拌勻並稍微降溫，未寫時間，約 0.5–1 分鐘；這一步先離火。
+- id: a6
+  technique: tech/combine
+  term: 離火淋醬拌勻
+  inputs: [s_pasta_bacon, s_egg_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 濃稠滑順、裹住麵條、沒有炒蛋碎塊, method: 目測}
+  - {observe: 麵條, target: 油亮不乾、不結塊, method: 試吃}
+  note: 補寫依據：來源寫離火後倒入醬汁快速拌勻，用餘溫讓醬汁變濃稠；太乾可加少量煮麵水，未寫時間，約 0.5–1 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好立刻盛盤，趁熱吃, method: null, evidence: null, note: 補寫依據：蛋醬靠餘溫成醬，放涼會變稠結塊，拌好即上桌。}
+  sensory_target: {color: 淡黃醬汁裹住麵條，黑胡椒粒點綴, taste: 起司與培根的鹹香為主，黑胡椒辛香在後, texture: 醬汁濃稠滑順、麵條彈牙}
+notes: {total_min: '20', time_basis: 補寫依據：來源備料 5 分鐘＋烹煮 15 分鐘，共 20 分鐘；等水燒開時同步調醬與煎培根}
