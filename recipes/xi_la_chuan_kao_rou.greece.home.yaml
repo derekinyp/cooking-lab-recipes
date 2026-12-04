@@ -1,0 +1,127 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_chuan_kao_rou.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_chuan_kao_rou
+  name:
+    zh_hant: 希臘串烤肉
+    zh_hans: 希腊串烤肉
+    en: "Greek Chicken Souvlaki, Home Style"
+  variant: 家常版
+  summary: 雞胸肉用希臘優格、大蒜泥與檸檬醃過，和紅黃甜椒、洋蔥交錯串起，平底鍋煎到金黃微焦，在家就能吃到希臘街頭那股酸香多汁的烤肉味。
+  cuisine:
+  - {id: cuisine/greek, basis: 依清單歸為希臘菜, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 依清單歸類的地區：希臘, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料雞胸肉 250 公克，以每人份肉類主菜 100–120 公克生重計算，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 在橄欖油在葡萄酒在地中海旁〈食譜｜希臘烤肉串（Souvlaki）〉
+    url: "https://josvino.com/post/souvlaki"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：食材份量、醃料比例與四個步驟均照此頁原文，份量不與他處混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_breast
+  concept: ing/chicken_breast
+  label: 雞胸肉
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 雞胸肉 250 克, evidence: S1, status: sourced}
+- id: i_red_bell_pepper
+  concept: ing/bell_pepper
+  label: 紅甜椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 紅黃椒各一顆, evidence: S1, status: sourced}
+- id: i_yellow_bell_pepper
+  concept: ing/yellow_bell_pepper
+  label: 黃甜椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 紅黃椒各一顆, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥一顆, evidence: S1, status: sourced}
+- id: i_greek_yogurt
+  concept: ing/greek_yogurt
+  label: 原味希臘優格
+  role: 調料
+  qty: {value: 400, unit: g, raw_text: 原味希臘優格約 400 克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜泥
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: 大蒜泥一顆, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 鹽少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 公克抓家庭用量。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 黑胡椒少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 公克抓家庭用量。}
+- id: i_lemon
+  concept: ing/lemon
+  label: 新鮮檸檬汁
+  role: 調料
+  qty: {value: 0.5, unit: piece, raw_text: 新鮮檸檬汁半顆, evidence: S1, status: sourced}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 5, unit: ml, qualitative: 少許, raw_text: 白醋少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以 1 小匙（5 毫升）抓家庭用量。}
+- id: i_olive_oil
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 梅爾雷赫特級初榨橄欖油適量。, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量」，煎烤用 2 大匙，上桌前再依喜好淋。}
+states:
+- {id: s_marinated_chicken, label: 優格醃雞肉, role: intermediate}
+- {id: s_raw_skewers, label: 生肉串, role: intermediate}
+- {id: s_final, label: 希臘串烤肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 醃肉
+  inputs: [i_chicken_breast, i_greek_yogurt, i_garlic, i_salt, i_black_pepper, i_lemon, i_white_vinegar]
+  outputs: [s_marinated_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 冷藏至少 30 分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞肉表面, target: 每一塊肉都均勻裹上優格醃醬、看不見乾的肉面, method: 目測}
+  note: 補寫依據：來源寫冷藏至少 30 分鐘，時間充裕冷藏一晚更入味；雞肉以廚房紙巾擦乾、不沖洗，避免水分稀釋醃醬。
+- id: a2
+  technique: tech/combine
+  term: 串肉
+  inputs: [s_marinated_chicken, i_red_bell_pepper, i_yellow_bell_pepper, i_onion]
+  outputs: [s_raw_skewers]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉串, target: 肉塊與甜椒、洋蔥交錯串滿，大小相近、排列緊密不鬆散, method: 目測}
+  note: 補寫依據：來源未寫切料與串籤時間，切甜椒、洋蔥並串成四串約需 5 分鐘；一串約串四至五組肉與蔬菜。
+- id: a3
+  technique: tech/pan_fry
+  term: 煎烤
+  inputs: [s_raw_skewers, i_olive_oil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 540, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉串表面, target: 四面金黃微焦、甜椒與洋蔥邊緣略帶焦痕, method: 目測}
+  - {observe: 雞肉中心, target: 筷子戳最厚處可輕鬆穿透、流出汁液清澈不帶血水, method: 筷子戳試}
+  note: 補寫依據：來源只寫以平底鍋加熱、四面煎至金黃微焦，未寫火力與時間，取中火、四面輪流各煎約 2 分鐘；禽肉中心需達 74°C（USDA），家中以筷子戳穿與汁液清澈判斷，不用溫度計。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 煎好趁熱上桌，現煎現吃最香, method: null, evidence: null, note: 補寫依據：串烤肉放涼後肉汁流失、口感變乾，起鍋後盡快上桌。}
+  sensory_target: {color: 表面金黃微焦，甜椒紅黃對比明顯、邊緣略帶焦痕, taste: 優格與檸檬的酸香先行，尾韻是大蒜與橄欖油的清香，肉汁鹹鮮, texture: 雞肉軟嫩帶汁、不乾柴，甜椒脆口、洋蔥微軟帶甜}
+notes: {total_min: '45', time_basis: 補寫依據：冷藏醃肉 30 分鐘＋串肉 5 分鐘＋煎烤 6–9 分鐘＋備料與收拾約 10 分鐘，合計約 45 分鐘；超過 20 分鐘，寫成週末菜。}

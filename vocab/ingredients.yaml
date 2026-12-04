@@ -829,3 +829,7 @@ concepts:
   - {id: ing/canned_chili_meat_sauce, zh: 罐頭辣肉醬, note: "美式辣肉醬薯條 2026-12-02"}
   - {id: ing/cheese_slice, zh: 起士片, note: "美式辣肉醬薯條 2026-12-02"}
   - {id: ing/italian_seasoning, zh: 義大利綜合香料, note: "美式辣肉醬薯條 2026-12-02"}
+  - {id: ing/duck_breast, zh: 鴨胸肉, note: "法式香煎鴨胸 2026-12-02"}
+  - {id: ing/orange, zh: 柳橙, note: "法式香煎鴨胸 2026-12-02"}
+  - {id: ing/rose_salt, zh: 玫瑰鹽, note: "法式香煎鴨胸 2026-12-02"}
+  - {id: ing/herb, zh: 香草, note: "法式香煎鴨胸 2026-12-02"}
