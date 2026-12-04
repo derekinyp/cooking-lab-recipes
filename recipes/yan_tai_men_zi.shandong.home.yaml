@@ -1,0 +1,169 @@
+schema_version: '1.0'
+recipe:
+  id: yan_tai_men_zi.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yan_tai_men_zi
+  name:
+    zh_hant: 煙台燜子
+    zh_hans: 烟台焖子
+    en: "Yantai Menzi, Home-Style"
+  variant: 家常版
+  summary: 地瓜澱粉加水熬成透明糊，放涼凝固後切塊煎香，淋上芝麻醬、蒜末汁與蝦油，外脆內軟的家常小吃。
+  cuisine:
+  - {id: cuisine/lu, basis: 依清單歸為山東菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 依清單歸類的地區：山東, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料地瓜澱粉 100 公克做成小吃約 2 人份，每份約 50 公克澱粉。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 家常菜譜網〈煙台燜子〉
+    url: "https://m.jxcaipu.com/zh-hant/recipe/172bgbg2f.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：粗顆粒地瓜澱粉與水 1：4.5 熬成透明糊，冷藏切塊煎香，淋蒜末汁、芝麻醬與蝦油。
+  - id: S2
+    title: 大廚網〈煙台燜子〉
+    url: "https://www.dachu.co/recipe/264932"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：粗地瓜粉與水 1：4 熬稠冷卻切塊油煎，麻醬加水和稀後拌蒜泥。
+  extracted_by: [doubao]
+ingredients:
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜澱粉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 地瓜澱粉 100g, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 450, unit: g, raw_text: 水 450g, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: 蒜泥 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依 2 人份抓 2 小匙蒜末。, qualitative: 適量}
+- id: i_sesame_paste
+  concept: ing/white_sesame_paste
+  label: 芝麻醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 芝麻醬 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依 2 人份抓 2 大匙。, qualitative: 適量}
+- id: i_shrimp_oil
+  concept: ing/shrimp_oil
+  label: 蝦油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 蝦油 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，蝦油味重，抓 1 小匙。, qualitative: 適量}
+- id: i_hot_water
+  concept: ing/water
+  label: 熱水
+  role: 液體
+  qty: {value: 3, unit: tbsp, raw_text: 芝麻醬，也可以加花生醬，用熱水化開。, evidence: S1, status: inferred, note: 補寫依據：來源寫用熱水化開芝麻醬，未寫水量，抓 3 大匙分次調開。}
+- id: i_cold_water
+  concept: ing/water
+  label: 冷開水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 蒜蓉倒進少許涼開水。, evidence: S1, status: inferred, note: 補寫依據：來源寫蒜末加少許涼開水，抓 2 大匙。, qualitative: 少許}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 平底鍋，或者電餅鐺抹油，燒熱。, evidence: S1, status: inferred, note: 補寫依據：來源寫鍋子抹油，未寫油量，抓 1 大匙薄薄一層。}
+states:
+- {id: s_slurry, label: 地瓜澱粉水, role: intermediate}
+- {id: s_batter, label: 過濾後的澱粉糊, role: intermediate}
+- {id: s_cooked_paste, label: 熬好的透明澱粉糊, role: intermediate}
+- {id: s_block, label: 冷藏凝固的燜子, role: intermediate}
+- {id: s_cubes, label: 切塊的燜子, role: intermediate}
+- {id: s_fried, label: 煎好的燜子, role: intermediate}
+- {id: s_sauce, label: 蒜末芝麻醬汁, role: intermediate}
+- {id: s_final, label: 煙台燜子, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 粗顆粒地瓜澱粉與水照 1：4.5 拌成粉水
+  inputs: [i_starch, i_water]
+  outputs: [s_slurry]
+  tool: tool/bowl
+  completion:
+  - {observe: 粉水, target: 沒有乾粉顆粒、濃度均勻, method: 目測}
+  note: 補寫依據：粉與水先量準再拌，比例照主來源 1：4.5。
+- id: a2
+  technique: tech/combine
+  term: 粉水過濾，濾掉雜質與結塊
+  inputs: [s_slurry]
+  outputs: [s_batter]
+  tool: tool/bowl
+  completion:
+  - {observe: 澱粉糊, target: 滑順無結塊、沒有雜質, method: 目測}
+  note: 補寫依據：用細篩網過濾一次，口感較細緻。
+- id: a3
+  technique: tech/combine
+  term: 倒進湯鍋開中小火熬，從一進鍋就不停攪拌
+  inputs: [s_batter]
+  outputs: [s_cooked_paste]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 開中小火開始熬, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 澱粉糊, target: 整鍋變得透明、攪拌時濃稠有黏滯感, method: 目測}
+  note: 補寫依據：來源只寫熬到透明，未寫時間；依煮類 3–8 分鐘抓 5–8 分鐘，火大易焦底，需全程攪拌。
+- id: a4
+  technique: tech/combine
+  term: 倒進碗裡自然放涼，再冷藏到凝固
+  inputs: [s_cooked_paste]
+  outputs: [s_block]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 7200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燜子, target: 摸起來硬實、按下去不會流動, method: 觸摸}
+  note: 補寫依據：來源只寫自然冷卻或放冰箱冷藏，未寫時間；一般冷藏 1–2 小時可凝固。
+- id: a5
+  technique: tech/cut
+  term: 凝固的燜子切成一口大小的小塊
+  inputs: [s_block]
+  outputs: [s_cubes]
+  tool: tool/knife
+  completion:
+  - {observe: 燜子塊, target: 大小相近、約一口大小, method: 目測}
+  note: 補寫依據：切小塊較易煎出焦面，大小盡量一致。
+- id: a6
+  technique: tech/pan_fry
+  term: 平底鍋抹油燒熱，把燜子煎到外層焦香透明
+  inputs: [s_cubes, i_oil]
+  outputs: [s_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燜子外層, target: 邊面成焦色、顏色由白轉透明, method: 目測}
+  note: 補寫依據：來源只寫抹油燒熱後煎到外邊焦狀，未寫火力與時間；依煎類中火 3–5 分鐘，兩面輪流翻。
+- id: a7
+  technique: tech/combine
+  term: 芝麻醬用熱水化開，蒜末加冷開水，備好蝦油
+  inputs: [i_sesame_paste, i_hot_water, i_garlic, i_cold_water, i_shrimp_oil]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬汁, target: 芝麻醬調到能緩慢流動、蒜末泡開散出香氣, method: 目測}
+  note: 補寫依據：芝麻醬分次加熱水才化得開，蒜末泡冷開水可減嗆味。
+- id: a8
+  technique: tech/combine
+  term: 趁熱淋上蒜末汁、芝麻醬與蝦油
+  inputs: [s_fried, s_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 燜子, target: 醬汁均勻淋上、燜子還冒著熱氣, method: 目測}
+  note: 補寫依據：三種醬分開放，上桌前再淋，外層才不會先軟掉。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌, method: null, evidence: S1, note: 補寫依據：來源寫燜子要趁熱吃、涼了外面就不脆，抓起鍋後 5 分鐘內上桌。}
+  sensory_target: {color: 外層金黃帶焦、內裡半透明, taste: 芝麻醬香與蝦油鮮味、蒜味明顯, texture: 外脆內軟Q}
+notes: {total_min: '80', time_basis: 補寫依據：備料約 10 分鐘、熬煮約 6 分鐘、冷藏約 60 分鐘、煎約 4 分鐘，共約 80 分鐘；超過 30 分鐘，列為週末菜。}

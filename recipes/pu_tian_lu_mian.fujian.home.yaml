@@ -1,0 +1,243 @@
+schema_version: '1.0'
+recipe:
+  id: pu_tian_lu_mian.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pu_tian_lu_mian
+  name:
+    zh_hant: 莆田滷麵
+    zh_hans: 莆田滷面
+    en: "Putian Braised Noodles, Home Style"
+  variant: 家常版
+  summary: 香菇、乾干貝與五花肉炒香後加高湯，和白麵、蚵仔同鍋滷到湯濃麵軟，海味厚實的福建家常麵食。
+  cuisine:
+  - {id: cuisine/min, basis: 依清單歸為福建菜, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 菜名即標明源自福建莆田一帶的滷麵做法, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：白麵 4 球以每人 1 球計，五花肉、蚵仔、白菜與青菜的份量合計約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈莆田滷麵〉
+    url: "https://icook.tw/recipes/295898"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與四步作法皆取自本頁，份量只用本頁數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_scallion_white
+  concept: ing/scallion_white
+  label: 蔥白
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥白 2支，切蔥花, evidence: S1, status: sourced}
+- id: i_scallion_green
+  concept: ing/scallion_green
+  label: 蔥綠
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 蔥綠 2支，切小段, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "[調味料] 鹽 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「適量」，以 1 小匙為家庭基準，湯滾後再試味道增減。
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1顆，切絲, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: "[調味料] 醬油 兩湯匙"
+    evidence: S1
+    status: sourced
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 蒜頭 5顆，切碎, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 香料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "[調味料] 白胡椒粉（可免） 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「可免」與「適量」，以 1 小匙為提香基準。
+  optional: true
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[調味料] 米酒 一小瓶蓋"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「一小瓶蓋」，約合 1 小匙。
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 薑 一小塊切片, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 白菜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 白菜 1顆, evidence: S1, status: sourced}
+- id: i_green_vegetable
+  concept: ing/greens
+  label: 綠色青菜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 綠色青菜 一把, evidence: S1, status: sourced}
+- id: i_dried_shiitake
+  concept: ing/dried_shiitake
+  label: 乾香菇
+  role: 輔料
+  qty: {value: 5, unit: piece, raw_text: 乾香菇 5朵，泡水切片, evidence: S1, status: sourced}
+- id: i_dried_scallop
+  concept: ing/dried_scallop
+  label: 乾干貝
+  role: 輔料
+  qty: {value: 10, unit: piece, raw_text: 乾干貝 10顆，泡水, evidence: S1, status: sourced}
+- id: i_oyster
+  concept: ing/oyster
+  label: 蚵仔
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 蚵仔 一包（超市）, evidence: S1, status: inferred, note: 補寫依據：來源寫「一包（超市）」，以超市一包約 150 公克計。}
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 五花肉 一條，切片, evidence: S1, status: inferred, note: 補寫依據：來源寫「一條」，以家庭常用長條五花肉約 300 公克計。}
+- id: i_white_noodle
+  concept: ing/wheat_noodles
+  label: 白麵
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 白麵 4球, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯塊
+  role: 液體
+  qty: {value: 1, unit: piece, raw_text: 高湯或高湯塊 一顆, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 起油鍋，先下乾香菇和五花肉, evidence: S1, status: inferred, note: 補寫依據：來源作法寫「起油鍋」，材料表未列油量，以 2 大匙為炒香基準。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 加入高湯及適量的水還有調味料, evidence: S1, status: inferred, note: 補寫依據：來源寫「適量的水」，以一顆高湯塊搭 1000 毫升水（4 球麵與一顆白菜吸湯後仍有濃稠湯汁）為家庭基準。, qualitative: 適量}
+states:
+- {id: s_oyster_cleaned, label: 洗淨瀝乾的蚵仔, role: intermediate}
+- {id: s_meat_aroma, label: 炒香的香菇與五花肉, role: intermediate}
+- {id: s_onion_translucent, label: 洋蔥炒至透明, role: intermediate}
+- {id: s_veg_soft, label: 白菜與干貝拌軟, role: intermediate}
+- {id: s_broth, label: 滾沸的高湯底, role: intermediate}
+- {id: s_noodle_soup, label: 麵條與湯汁, role: intermediate}
+- {id: s_final, label: 莆田滷麵, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蚵仔加鹽輕搓洗淨，瀝乾備用。
+  inputs: [i_oyster, i_salt]
+  outputs: [s_oyster_cleaned]
+  tool: tool/bowl
+  completion:
+  - {observe: 蚵仔, target: 表面無黏液、瀝乾不出水, method: 目測}
+  note: 補寫依據：來源寫「用鹽洗淨（備用）」，未寫洗法與時間，以鹽輕搓後快速沖淨、約 1 分鐘完成。
+- id: a2
+  technique: tech/aromatics
+  term: 鍋中放油，下乾香菇與五花肉片，炒到香味出來。
+  inputs: [i_cooking_oil, i_dried_shiitake, i_pork_belly]
+  outputs: [s_meat_aroma]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 香菇與五花肉, target: 香菇出香、五花肉邊緣變色並釋出油脂, method: 目測}
+  note: 補寫依據：來源只寫「起油鍋…炒出香味」，未寫火力與時間，依爆香常識以中火 1–2 分鐘（60–120 秒）補寫。
+- id: a3
+  technique: tech/stir_fry
+  term: 下蔥白、蒜末、薑片與洋蔥絲，大火拌炒至洋蔥透明。
+  inputs: [s_meat_aroma, i_scallion_white, i_garlic, i_ginger, i_onion]
+  outputs: [s_onion_translucent]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火拌炒, evidence: S1}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 洋蔥, target: 洋蔥由白轉透明、邊緣略軟, method: 目測}
+  note: 補寫依據：來源寫「大火拌炒至洋蔥透明」，未寫時間，以 2–4 分鐘（120–240 秒）補寫。
+- id: a4
+  technique: tech/stir_fry
+  term: 放入白菜與泡開的干貝，拌炒到白菜略軟。
+  inputs: [s_onion_translucent, i_cabbage, i_dried_scallop]
+  outputs: [s_veg_soft]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 白菜, target: 葉片變軟、體積明顯縮小, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依炒蔬菜常識以中大火 2–4 分鐘（120–240 秒）補寫。
+- id: a5
+  technique: tech/lu
+  term: 加高湯塊、水與醬油、米酒、鹽、白胡椒粉，煮到湯面大滾。
+  inputs: [s_veg_soft, i_stock, i_water, i_soy_sauce, i_cooking_wine, i_salt, i_white_pepper]
+  outputs: [s_broth]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾、香菇與干貝浮起, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依煮湯常識以中大火煮滾 5–8 分鐘（300–480 秒）補寫。
+- id: a6
+  technique: tech/lu
+  term: 湯滾後放蚵仔與白麵，用筷子輕輕撥散。
+  inputs: [s_broth, s_oyster_cleaned, i_white_noodle]
+  outputs: [s_noodle_soup]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 麵條, target: 麵條散開、夾起能彎，湯汁轉濃並掛在麵上, method: 試吃}
+  note: 補寫依據：來源寫「水滾放蚵仔及白麵」，未寫火力與時間，以中火 3–5 分鐘（180–300 秒）補寫，麵條軟硬度以試吃判斷。
+- id: a7
+  technique: tech/combine
+  term: 起鍋前放入青菜與蔥綠，拌一下即起鍋。
+  inputs: [s_noodle_soup, i_green_vegetable, i_scallion_green]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 青菜與蔥綠, target: 青菜轉翠綠、蔥綠仍挺, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，以中火 1–2 分鐘（60–120 秒）補寫，避免青菜過軟。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱盛碗，10 分鐘內上桌，湯汁仍能掛在麵上, method: null, evidence: null, note: 補寫依據：滷麵湯汁易被麵條吸乾，依一般家庭做法於起鍋後 10 分鐘內上桌。}
+  sensory_target: {color: 湯汁呈淺琥珀色，麵條與配料分明, taste: 海味與豬肉香濃、鹹鮮帶甘, texture: 麵條軟中帶彈、湯汁濃稠能掛麵}
+notes: {total_min: '35', time_basis: 補寫依據：備料約 15 分鐘，加各步驟約 20 分鐘，合計 35 分鐘，屬週末菜。}
