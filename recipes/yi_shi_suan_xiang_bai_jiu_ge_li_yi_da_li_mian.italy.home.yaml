@@ -1,0 +1,181 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian
+  name:
+    zh_hant: 義式蒜香白酒蛤蜊義大利麵
+    zh_hans: 義式蒜香白酒蛤蜊義大利麵
+    en: "Spaghetti with Garlic, White Wine and Clams, Home Style"
+  variant: 義式家常版
+  summary: 蒜末與洋蔥以小火爆香，蛤蜊用白酒嗆開，和煮到彈牙的直麵拌炒收汁，起鍋前拌入九層塔。
+  cuisine:
+  - {id: cuisine/italian, basis: 以橄欖油、蒜末與白酒拌炒直麵的義式做法, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自義大利沿海的蛤蜊白酒麵，屬南歐家常麵食, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料直麵100公克與蛤蜊300公克合計400公克，依每人份主料約200公克估算為兩人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈白酒蛤蜊義大利麵〉
+    url: "https://www.ytower.com.tw/recipe/iframe-recipe.asp?seq=B02-0496"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量、火力與作法順序全部依此頁，頁面標註出自〈快樂廚房雜誌第101期〉。
+  - id: S2
+    title: Gustofolio〈Spaghetti alle Vongole〉
+    url: "https://www.gustofolio.com/en/lexikon/rezepte/spaghetti-alle-vongole"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；僅用來核對蛤蜊吐沙、白酒燜煮至開口、起鍋前拌香草這些共通做法，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pasta
+  concept: ing/spaghetti
+  label: 直麵
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 義大利麵(直麵)100公克, evidence: S1, status: sourced}
+- id: i_clams
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 蛤蜊300公克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥丁
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 洋蔥丁30公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蒜末10公克, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/red_chili
+  label: 紅辣椒片
+  role: 輔料
+  optional: true
+  qty: {value: 5, unit: g, raw_text: 紅辣椒片5公克, evidence: S1, status: sourced}
+- id: i_basil
+  concept: ing/thai_basil
+  label: 九層塔葉
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 九層塔葉3公克, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 白酒
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 白酒100㏄, evidence: S1, status: sourced}
+- id: i_pasta_water
+  concept: ing/pasta_water
+  label: 煮麵水
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: 煮麵水100㏄, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 燒一鍋水(約500㏄), evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（煮麵用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 加入1/2茶匙鹽(材料外), evidence: S1, status: sourced}
+- id: i_salt_season
+  concept: ing/salt
+  label: 鹽（調味用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, status: inferred, note: 補寫依據：來源寫「少許」，換算為半茶匙現磨黑胡椒粒。}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 熱鍋後倒入1大匙橄欖油, evidence: S1, status: sourced}
+states:
+- {id: s_prep, label: 備妥的辛香料與蛤蜊, role: intermediate}
+- {id: s_pasta, label: 煮好的直麵, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥蒜辣椒, role: intermediate}
+- {id: s_clams_wine, label: 白酒嗆香的蛤蜊, role: intermediate}
+- {id: s_seasoned, label: 拌炒調味完成的麵, role: intermediate}
+- {id: s_final, label: 義式蒜香白酒蛤蜊義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 洋蔥切丁、蒜切末、紅辣椒切片，蛤蜊泡鹽水吐沙後洗淨外殼
+  inputs: [i_onion, i_garlic, i_chili, i_clams]
+  outputs: [s_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 辛香料與蛤蜊, target: 洋蔥成小丁、蒜成細末、辣椒成薄片，蛤蜊外殼洗淨, method: 目測}
+  note: 補寫依據：蛤蜊先泡鹽水吐沙並洗淨外殼可避免咬到砂粒；切末與洗蛤蜊的前置處理約8分鐘。
+- id: a2
+  technique: tech/blanch
+  term: 燒一鍋水，加入鹽，水滾沸後將直麵分散入鍋煮熟
+  inputs: [i_water, i_salt, i_pasta]
+  outputs: [s_pasta]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 以小火煮約7分鐘後撈起瀝乾, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: 約7分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 直麵, target: 麵芯略帶硬度、咬得斷, method: 試吃}
+- id: a3
+  technique: tech/aromatics
+  term: 熱鍋後倒入橄欖油，小火炒香洋蔥丁、蒜末與紅辣椒片
+  inputs: [s_prep, i_olive_oil]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 熱鍋後倒入1大匙橄欖油，以小火炒香洋蔥、蒜末及紅辣椒片, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末與洋蔥, target: 聞到蒜香、洋蔥轉透明, method: 目測與嗅聞}
+  note: 補寫依據：來源未寫爆香時間，依常識表以小火至中火爆香30–120秒，蒜末上色前就要下蛤蜊。
+- id: a4
+  technique: tech/combine
+  term: 加入蛤蜊與白酒拌勻，讓酒氣散出
+  inputs: [s_aromatics, s_prep, i_wine]
+  outputs: [s_clams_wine]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊與白酒, target: 白酒酒氣散出、蛤蜊與辛香料拌勻, method: 目測與嗅聞}
+  note: 補寫依據：來源僅寫「加入蛤蜊及白酒拌勻」，未寫火力與時間，延續前一步小火拌30–60秒。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入煮麵水與直麵炒勻，加入鹽與黑胡椒粒，轉中火炒至蛤蜊開口
+  inputs: [s_clams_wine, s_pasta, i_pasta_water, i_salt_season, i_pepper]
+  outputs: [s_seasoned]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 轉中火炒至蛤蜊開口, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊殼與湯汁, target: 蛤蜊殼張開、湯汁略收並附著麵條, method: 目測}
+  note: 補寫依據：來源未寫炒的時間，依常識表中火拌炒2–3分鐘；沒開殼的蛤蜊挑出不用。
+- id: a6
+  technique: tech/combine
+  term: 最後加入九層塔炒勻後起鍋
+  inputs: [s_seasoned, i_basil]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 最後加入九層塔炒勻即可, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 九層塔葉, target: 葉片塌軟、香氣散出, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫炒勻、未寫時間，以小火拌30–60秒，葉片變黑前起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蛤蜊與麵條仍溫熱時上桌，起鍋後盡快吃完, method: null, evidence: null, note: 補寫依據：海鮮與麵食放涼後鮮味流失、麵條也會變軟。}
+  sensory_target: {color: 麵條淺金黃、湯汁清亮帶蛤蜊汁的淡乳白, taste: 鮮鹹帶蒜香與白酒清香, texture: 麵條彈牙、蛤蜊肉飽滿}
+notes: {total_min: '20', time_basis: 補寫依據：前置處理約8分鐘，煮麵7分鐘的同時完成爆香與下蛤蜊約3分鐘，最後拌炒收汁與拌九層塔、盛盤約4分鐘，合計約20分鐘，平日可做。}

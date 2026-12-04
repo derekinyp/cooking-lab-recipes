@@ -700,3 +700,5 @@ concepts:
   - {id: ing/beef_broth, zh: 牛清湯, note: "髮絲牛百葉 2026-12-02"}
   - {id: ing/no_boil_lasagna_sheet, zh: 免煮千層麵皮, note: "義式千層麵 2026-12-02"}
   - {id: ing/pizza_cheese_shred, zh: 披薩起士絲, note: "義式千層麵 2026-12-02"}
+  - {id: ing/spaghetti, zh: 直麵, note: "義式蒜香白酒蛤蜊義大利麵 2026-12-02"}
+  - {id: ing/pasta_water, zh: 煮麵水, note: "義式蒜香白酒蛤蜊義大利麵 2026-12-02"}

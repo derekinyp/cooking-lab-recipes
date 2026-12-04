@@ -1,0 +1,309 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_qian_ceng_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_qian_ceng_mian
+  name:
+    zh_hant: 義式千層麵
+    zh_hans: 意式千层面
+    en: "Lasagna, Home-Style Italian"
+  variant: 義式家常版
+  summary: 洋蔥與豬絞肉用蕃茄糊、紅酒慢燉成肉醬，另煮一鍋奶油白醬，與免煮麵皮、起士在平底鍋裡層層相疊，蓋鍋小火燜到麵皮透軟。
+  cuisine:
+  - {id: cuisine/italian, basis: 以蕃茄糊、絞肉、奶油白醬與千層麵皮層層相疊，屬義大利家常麵食做法, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 紅醬加紅酒燉煮、白醬以奶油麵粉牛奶調成，為義大利北部家常千層麵的標準組合, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料豬絞肉 350 公克，以每人 100 公克計約 3.5 人，取 4 人份；千層麵另有麵皮與白醬，實際飽足感較高。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈義式千層麵（進階版）〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24948364"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與作法數字全部取自本頁，含免煮麵皮 12 片、豬絞肉 350 公克、紅酒 200 毫升、白醬奶油與麵粉各 30 公克、牛奶 300 毫升。
+  - id: S2
+    title: Cookpad 台灣〈屢試不爽的義式千層麵！〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/24712154"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：確認疊層順序為肉醬、麵皮、白醬反覆堆疊、最上層鋪起士，以及離火靜置後再切塊上桌。
+  extracted_by: [doubao]
+ingredients:
+- id: i_lasagna_sheet
+  concept: ing/no_boil_lasagna_sheet
+  label: 免煮千層麵皮
+  role: 主料
+  qty: {value: 12, unit: slice, raw_text: 免煮麵皮 12片, evidence: S1, status: sourced}
+- id: i_pork_mince
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 350, unit: g, raw_text: 豬絞肉 350克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1個, evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 蕃茄糊
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: 蕃茄糊 1罐 (約400~440克), evidence: S1, status: sourced, note: 補寫依據：來源標示一罐約 400～440 公克，取 400 公克。}
+- id: i_pizza_cheese
+  concept: ing/pizza_cheese_shred
+  label: 披薩起士絲
+  role: 輔料
+  qty: {value: 250, unit: g, raw_text: 披薩起士絲 200-250克, evidence: S1, status: sourced, note: 補寫依據：來源標示 200～250 公克，取 250 公克，分層使用並留一小把最後撒面。}
+- id: i_garlic
+  concept: ing/garlic_minced
+  label: 蒜末
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 蒜蓉 1大匙, evidence: S1, status: sourced}
+- id: i_red_wine
+  concept: ing/red_wine
+  label: 紅酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 紅酒 200毫升, evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 牛奶 300克, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 無鹽奶油 30克, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 加一大匙橄欖油, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 芡粉
+  qty: {value: 30, unit: g, raw_text: 麵粉 30克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以 1 小匙為起點，燉煮後試味再調整。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒粉 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以 1 小匙為起點，依口味增減。}
+states:
+- {id: s_onion_diced, label: 洋蔥丁, role: intermediate}
+- {id: s_onion_soft, label: 炒軟洋蔥, role: intermediate}
+- {id: s_pork_browned, label: 炒香絞肉, role: intermediate}
+- {id: s_garlic_pork, label: 蒜香絞肉, role: intermediate}
+- {id: s_tomato_mix, label: 蕃茄肉醬料, role: intermediate}
+- {id: s_wine_mix, label: 紅酒肉醬料, role: intermediate}
+- {id: s_red_sauce, label: 蕃茄紅酒肉醬, role: intermediate}
+- {id: s_butter_melted, label: 融化奶油, role: intermediate}
+- {id: s_roux, label: 奶油麵糊, role: intermediate}
+- {id: s_white_sauce, label: 白醬, role: intermediate}
+- {id: s_pan_base, label: 抹好白醬的鍋底, role: intermediate}
+- {id: s_sheet_layer, label: 鋪好麵皮的底層, role: intermediate}
+- {id: s_red_layer, label: 鋪好紅醬的底層, role: intermediate}
+- {id: s_cheese_layer, label: 撒好起士的底層, role: intermediate}
+- {id: s_assembled, label: 疊好的千層麵, role: intermediate}
+- {id: s_simmered, label: 燜熟的千層麵, role: intermediate}
+- {id: s_final, label: 義式千層麵, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥去皮切小丁
+  inputs: [i_onion]
+  outputs: [s_onion_diced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥丁, target: 大小約 0.5 公分、顆粒均勻, method: 目測}
+  note: 補寫依據：來源只寫切小丁未給大小與時間，大小依一般家庭炒醬用洋蔥丁取 0.5 公分，時間取 3～5 分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 小火炒洋蔥至透明
+  inputs: [i_olive_oil, s_onion_diced]
+  outputs: [s_onion_soft]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 開小火，拌炒至洋蔥丁變透明, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥丁, target: 邊緣轉透明、散出甜味、沒有焦褐, method: 目測}
+  note: 補寫依據：來源寫開小火拌炒至洋蔥丁變透明但未給時間，依爆香常識表小火 30～120 秒取 60～120 秒。
+- id: a3
+  technique: tech/stir_fry
+  term: 下豬絞肉拌炒至變白
+  inputs: [s_onion_soft, i_pork_mince]
+  outputs: [s_pork_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絞肉, target: 由紅轉白、表面看不見生肉血色, method: 目測}
+  note: 補寫依據：來源只寫拌炒至白色未寫火力與時間，依炒的常識表中大火 60～300 秒，取中火 120～240 秒。
+- id: a4
+  technique: tech/stir_fry
+  term: 加入蒜末拌炒
+  inputs: [s_pork_browned, i_garlic]
+  outputs: [s_garlic_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 散出蒜香、顏色未變深, method: 聞氣味與目測}
+  note: 補寫依據：來源只寫加入蒜蓉拌炒未寫火力與時間，蒜末易焦，依爆香常識表小火 30～120 秒取 30～60 秒。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入蕃茄糊與材料拌勻
+  inputs: [s_garlic_pork, i_tomato_paste]
+  outputs: [s_tomato_mix]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬料, target: 蕃茄糊與絞肉拌成均勻紅褐色、無乾粉塊, method: 目測}
+  note: 補寫依據：來源只寫拌炒均勻未寫火力與時間，依炒的常識表 60～300 秒取中火 60～120 秒。
+- id: a6
+  technique: tech/combine
+  term: 加入紅酒拌勻
+  inputs: [s_tomato_mix, i_red_wine]
+  outputs: [s_wine_mix]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬料, target: 紅酒完全拌入、醬面均勻沒有分離的酒液, method: 目測}
+  note: 補寫依據：來源只寫加入 200 毫升紅酒拌勻未寫火力與時間，依炒的常識表取中小火 30～60 秒。
+- id: a7
+  technique: tech/braise_red
+  term: 不加蓋小火燉煮並調味
+  inputs: [s_wine_mix, i_salt, i_black_pepper]
+  outputs: [s_red_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 不加蓋，小火燉煮15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 小火燉煮15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉醬, target: 醬汁略收、表面冒小泡、試吃有酒香而無酒味, method: 目測與試吃}
+  note: 補寫依據：來源在燉煮最後才下鹽與黑胡椒調味，故鹽與黑胡椒粉列在本步驟。
+- id: a8
+  technique: tech/combine
+  term: 小火融化無鹽奶油
+  inputs: [i_butter]
+  outputs: [s_butter_melted]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小鍋中放入30克的無鹽奶油，開小火，待奶油融化後, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 奶油, target: 完全融化成液狀、沒有褐變焦味, method: 目測}
+  note: 補寫依據：來源寫開小火待奶油融化未給時間，依一般家庭做法取 1～2 分鐘。
+- id: a9
+  technique: tech/stir_fry
+  term: 加入麵粉炒成麵糊
+  inputs: [s_butter_melted, i_flour]
+  outputs: [s_roux]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 全程爐心火，以免燒焦, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊, target: 麵粉與奶油結合均勻、看不見乾粉、顏色淺黃, method: 目測}
+  note: 補寫依據：來源只寫拌炒均勻成麵糊未給時間，依炒的常識表取 60～120 秒，火力依來源維持爐心火。
+- id: a10
+  technique: tech/combine
+  term: 分次加牛奶煮成白醬
+  inputs: [s_roux, i_milk]
+  outputs: [s_white_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 將鍋子放回瓦斯爐，開小火，一邊煮一邊攪拌, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白醬, target: 濃稠如濃湯、舀起會緩慢流下、沒有麵糊塊, method: 目測}
+  note: 補寫依據：來源寫煮至濃湯的濃稠度就熄火但未給時間，依煮的常識表 180～900 秒取 180～300 秒。
+- id: a11
+  technique: tech/combine
+  term: 平底鍋底層抹一層白醬
+  inputs: [s_white_sauce]
+  outputs: [s_pan_base]
+  tool: tool/frying_pan
+  completion:
+  - {observe: 鍋底, target: 均勻覆蓋薄薄一層白醬、看不見鍋底, method: 目測}
+  note: 補寫依據：來源用烤皿鋪底，家中沒有烤箱，改用厚底深平底鍋直接在爐上疊層燜煮。
+- id: a12
+  technique: tech/combine
+  term: 鋪上免煮麵皮
+  inputs: [s_pan_base, i_lasagna_sheet]
+  outputs: [s_sheet_layer]
+  completion:
+  - {observe: 麵皮, target: 鋪滿鍋底、片與片略為交疊、不露出白醬, method: 目測}
+  note: 補寫依據：免煮麵皮不先水煮，直接鋪在白醬上；比鍋面大就剪小塊補滿空隙。
+- id: a13
+  technique: tech/combine
+  term: 鋪上蕃茄肉醬
+  inputs: [s_sheet_layer, s_red_sauce]
+  outputs: [s_red_layer]
+  completion:
+  - {observe: 肉醬, target: 均勻蓋住整片麵皮、每處都吃得到醬, method: 目測}
+- id: a14
+  technique: tech/combine
+  term: 撒上披薩起士絲
+  inputs: [s_red_layer, i_pizza_cheese]
+  outputs: [s_cheese_layer]
+  completion:
+  - {observe: 起士絲, target: 撒滿一層、看不見底下的紅醬, method: 目測}
+  note: 補寫依據：起士分層使用，份量中留一小把到最後撒面。
+- id: a15
+  technique: tech/combine
+  term: 重複白醬、麵皮、紅醬、起士的順序疊到麵皮用完
+  inputs: [s_cheese_layer, s_white_sauce, i_lasagna_sheet, s_red_sauce, i_pizza_cheese]
+  outputs: [s_assembled]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 疊層高度, target: 約四層、最上層是麵皮、離鍋緣約 2 公分, method: 目測}
+  note: 補寫依據：來源寫重複白醬、麵皮、紅醬、起士的順序層層疊起，疊到麵皮用完為止；時間取 2～3 分鐘。
+- id: a16
+  technique: tech/braise_red
+  term: 蓋上鍋蓋小火燜煮
+  inputs: [s_assembled]
+  outputs: [s_simmered]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵皮, target: 筷子可輕鬆戳穿、鍋邊冒出蒸氣、醬汁在鍋緣冒小泡, method: 目測與筷子測試}
+  note: 補寫依據：家中沒有烤箱，改以加蓋小火燜煮，讓免煮麵皮在醬汁中熟透；時間依燉滷常識表小火 900～5400 秒取 25～30 分鐘，中途可轉動鍋子使受熱均勻。
+- id: a17
+  technique: tech/combine
+  term: 表面撒起士蓋鍋融化
+  inputs: [s_simmered, i_pizza_cheese]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表面起士, target: 完全融化、舀起有牽絲, method: 目測}
+  note: 補寫依據：最後一小把起士留到麵皮燜透後才撒，蓋鍋以蒸氣融化，時間依一般家庭做法取 3～5 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 離火靜置 5 分鐘再切塊、溫熱上桌, method: null, evidence: null, note: 補寫依據：靜置讓分層定型、切面不塌，時間依一般家庭做法取 5 分鐘。}
+  sensory_target: {color: 表面起士融化發亮、切面可見紅醬與白醬交替的層次, taste: 蕃茄酸香帶淡淡酒香、奶香柔和、鹹度適中, texture: 麵皮軟透、肉醬濕潤、起士牽絲}
+notes: {total_min: '91', time_basis: 補寫依據：備料 5 分鐘＋切洋蔥 5＋炒洋蔥 2＋炒絞肉 4＋下蒜末 1＋下蕃茄糊 2＋下紅酒 1＋燉煮 15＋融化奶油 2＋炒麵糊 2＋煮白醬 5＋疊層 7＋燜煮 30＋融化起士 5＋靜置 5，合計 91 分鐘；超過 20 分鐘，屬週末菜。}
