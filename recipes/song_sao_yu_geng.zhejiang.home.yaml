@@ -1,0 +1,234 @@
+schema_version: '1.0'
+recipe:
+  id: song_sao_yu_geng.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/song_sao_yu_geng
+  name:
+    zh_hant: 宋嫂魚羹
+    zh_hans: 宋嫂鱼羹
+    en: "Song Sao Fish Thick Soup, Home Style"
+  variant: 家常版
+  summary: 鱸魚骨熬成湯底，魚片上漿後下鍋，加筍丁、香菇丁與蛋液勾成滑順羹湯，起鍋前淋香油、撒蔥花。
+  cuisine:
+  - {id: cuisine/zhe, basis: 依清單歸為浙江菜, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 依清單歸類的地區：浙江, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：以鱸魚一尾片出的魚肉量估算，約可供三人喝湯。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈宋嫂魚羹〉
+    url: "https://icook.tw/recipes/334135"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料與作法皆取自本頁，份量不與其他來源混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/seabass
+  label: 鱸魚
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 鱸魚 1尾, evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 筍
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 筍 1個, evidence: S1, status: sourced}
+- id: i_shiitake
+  concept: ing/shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 5, unit: piece, raw_text: 香菇 5-6朵, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 雞蛋 1個, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 500, unit: ml, qualitative: 適量, raw_text: 高湯 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依三人份羹湯的液量取五百毫升。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[調味料] 米酒 1小匙"
+    evidence: S1
+    status: sourced
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 0.5
+    unit: tsp
+    raw_text: "[調味料] 鹽 1/2小匙"
+    evidence: S1
+    status: sourced
+- id: i_pepper
+  concept: ing/white_pepper_powder
+  label: 胡椒粉
+  role: 調料
+  qty:
+    value: 0.5
+    unit: tsp
+    raw_text: "[調味料] 胡椒粉 1/2小匙"
+    evidence: S1
+    status: sourced
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥花
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 蔥切花 1支, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉 1小匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 少許
+    raw_text: "再淋上蛋液, 香油"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫淋上香油，未寫份量，取一小匙。
+- id: i_vinegar
+  concept: ing/black_vinegar
+  label: 烏醋
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 淋上少許黑醋和糖也很搭味, evidence: S1, status: inferred, note: 補寫依據：來源寫享用前淋少許黑醋，取一小匙。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 淋上少許黑醋和糖也很搭味, evidence: S1, status: inferred, note: 補寫依據：來源只寫加糖，未寫份量，取半小匙。}
+states:
+- {id: s_fish_fillet, label: 魚肉片, role: intermediate}
+- {id: s_fish_frame, label: 魚骨與魚頭, role: intermediate}
+- {id: s_marinated_fish, label: 上漿魚片, role: intermediate}
+- {id: s_blanched_frame, label: 汆燙過的魚骨, role: intermediate}
+- {id: s_broth, label: 魚骨高湯, role: intermediate}
+- {id: s_diced_veg, label: 筍丁與香菇丁, role: intermediate}
+- {id: s_soup_base, label: 筍菇湯底, role: intermediate}
+- {id: s_fish_cooked, label: 魚片羹, role: intermediate}
+- {id: s_thickened, label: 勾芡完成的羹湯, role: intermediate}
+- {id: s_final, label: 宋嫂魚羹, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 鱸魚片下魚肉，魚頭對切，魚骨與魚鰭留著熬湯
+  inputs: [i_fish]
+  outputs: [s_fish_fillet, s_fish_frame]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 魚肉, target: 片成約半公分厚的薄片，魚骨保持完整, method: 目測}
+  note: 補寫依據：魚片厚度依家庭片魚習慣；魚身先用紙巾擦乾再片，不沖洗。
+- id: a2
+  technique: tech/marinate
+  term: 魚片拌入少許鹽、蛋白與太白粉上漿
+  inputs: [s_fish_fillet, i_salt, i_egg, i_starch]
+  outputs: [s_marinated_fish]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 魚片表面, target: 均勻裹上一層薄漿，摸起來滑手, method: 手觸}
+  note: 補寫依據：上漿材料與順序依來源作法；鹽、蛋白、太白粉各取少許，主要調味量留給湯底，拌好靜置片刻。
+- id: a3
+  technique: tech/blanch
+  term: 魚骨與魚鰭汆燙去腥
+  inputs: [s_fish_frame]
+  outputs: [s_blanched_frame]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚骨表面, target: 變色、血水浮沫浮起, method: 目測}
+  note: 補寫依據：汆燙火力與時間依常識表「汆燙 大火 20–180 秒」，取家庭去腥常用的一至兩分鐘。
+- id: a4
+  technique: tech/combine
+  term: 汆燙過的魚骨加水熬成高湯
+  inputs: [s_blanched_frame]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 湯色轉白、嚐得出魚鮮味, method: 目測與試喝}
+  note: 補寫依據：火力與時間依常識表「煮 中火至中大火 180–900 秒」，取十分鐘以上讓魚骨出味。
+- id: a5
+  technique: tech/cut
+  term: 筍與香菇切丁
+  inputs: [i_bamboo, i_shiitake]
+  outputs: [s_diced_veg]
+  tool: tool/knife
+  params: {}
+  completion:
+  - {observe: 筍丁與香菇丁, target: 大小約一公分見方的小丁, method: 目測}
+  note: 補寫依據：切丁大小以入口一匙為準；香菇去蒂後再切，乾香菇需先泡軟。
+- id: a6
+  technique: tech/combine
+  term: 魚骨湯濾掉魚骨，加清水與筍丁、香菇丁煮滾，下米酒、鹽與胡椒粉拌勻
+  inputs: [s_broth, s_diced_veg, i_stock, i_wine, i_salt, i_pepper]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾、筍丁與香菇丁浮起, method: 目測}
+  - {observe: 味道, target: 鹹淡適中、嚐得出筍與香菇的甜, method: 試喝}
+  note: 補寫依據：火力與時間依常識表「煮 中火 180–900 秒」；來源寫先試好味道，故煮滾調味後先試鹹淡再下魚片。
+- id: a7
+  technique: tech/blanch
+  term: 湯滾後快速加入上漿魚片
+  inputs: [s_soup_base, s_marinated_fish]
+  outputs: [s_fish_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚片, target: 由半透明轉成白色、邊緣微捲, method: 目測}
+  note: 補寫依據：魚片薄，下鍋後以中大火泡熟一至兩分鐘，時間依常識表「汆燙 20–180 秒」取中段。
+- id: a8
+  technique: tech/combine
+  term: 以太白粉水勾芡拌勻後關火，淋上蛋液與香油，撒上蔥花
+  inputs: [s_fish_cooked, i_starch, i_egg, i_sesame_oil, i_scallion]
+  outputs: [s_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 羹芡, starch_ref: i_starch}
+  completion:
+  - {observe: 湯汁, target: 舀起時掛在匙上、緩緩流下, method: 目測}
+  - {observe: 蛋液, target: 凝成細絲狀蛋花, method: 目測}
+  note: 補寫依據：太白粉先用少許冷水調開成太白粉水再下鍋；勾芡後轉小火，蛋液邊淋邊拌，蛋花才細。
+- id: a9
+  technique: tech/combine
+  term: 盛碗後依個人口味淋上少許烏醋、撒上少許砂糖
+  inputs: [s_thickened, i_vinegar, i_sugar]
+  outputs: [s_final]
+  tool: tool/bowl
+  params: {}
+  completion:
+  - {observe: 味道, target: 酸香提出魚鮮、甜味淡淡的, method: 試喝}
+  note: 補寫依據：來源提到享用前淋黑醋和糖很搭味，故列為上桌前的調味，各取少許，不加也可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛入湯碗趁熱上桌，煮好後兩小時內吃完, method: null, evidence: null, note: 補寫依據：羹湯放涼後會更稠，趁熱吃口感最好。}
+  sensory_target: {color: 湯色乳白微透，浮著筍丁、香菇丁與細蛋花, taste: 魚鮮與筍甜為主，尾韻帶一點酸, texture: 羹湯滑順濃稠，魚片細嫩}
+notes: {total_min: '45', time_basis: 補寫依據：備料約五分鐘，片魚五分鐘、上漿兩分鐘、汆燙一至兩分鐘、熬湯十五分鐘、切丁三分鐘、煮湯底八分鐘、下魚片兩分鐘、勾芡兩分鐘、盛碗一分鐘，合計約四十五分鐘，超過二十分鐘，屬週末菜。}
