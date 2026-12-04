@@ -729,3 +729,13 @@ concepts:
   - {id: ing/xiangteng_root, zh: 香藤根, note: "涮九門頭 2026-12-02"}
   - {id: ing/beef_leaf_tripe, zh: 牛百葉肚, note: "涮九門頭 2026-12-04"}
   - {id: ing/pork_back_fat, zh: 豬肥膘肉, note: "玉麟香腰 2026-12-02"}
+  - {id: ing/sea_clam, zh: 鮮海蚌, note: "雞湯汆海蚌 2026-12-02"}
+  - {id: ing/canned_diced_tomato, zh: 罐裝番茄丁, note: "路易斯安那什錦飯 2026-12-02"}
+  - {id: ing/guajillo_chili, zh: 瓜希約辣椒, note: "墨西哥雞肉莫雷醬 2026-12-02"}
+  - {id: ing/pasilla_chili, zh: 帕西亞辣椒, note: "墨西哥雞肉莫雷醬 2026-12-02"}
+  - {id: ing/almond, zh: 杏仁, note: "墨西哥雞肉莫雷醬 2026-12-02"}
+  - {id: ing/raisin, zh: 葡萄乾, note: "墨西哥雞肉莫雷醬 2026-12-02"}
+  - {id: ing/corn_tortilla, zh: 玉米餅, note: "墨西哥雞肉莫雷醬 2026-12-02"}
+  - {id: ing/mexican_chocolate, zh: 墨西哥巧克力, note: "墨西哥雞肉莫雷醬 2026-12-02"}
+  - {id: ing/cardamom, zh: 豆蔻, note: "香酥雞 2026-12-02"}
+  - {id: ing/soybean_paste_huangjiang, zh: 黃醬, note: "香酥雞 2026-12-02"}

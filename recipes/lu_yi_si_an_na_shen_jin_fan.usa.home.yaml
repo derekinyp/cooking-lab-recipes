@@ -1,0 +1,257 @@
+schema_version: '1.0'
+recipe:
+  id: lu_yi_si_an_na_shen_jin_fan.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_yi_si_an_na_shen_jin_fan
+  name:
+    zh_hant: 路易斯安那什錦飯
+    zh_hans: 路易斯安那什锦饭
+    en: "Jambalaya, American Home Style"
+  variant: 美式家常版
+  summary: 雞腿、煙燻香腸與蝦仁依序下鍋，和蔬菜、番茄與長粒米用高湯一鍋燜成，鹹香帶辣、米粒分明。
+  cuisine:
+  - {id: cuisine/american, basis: 依清單歸為美國菜, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 依清單歸類的地區：美國, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標示 2 人份；主料合計 510 公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Rookie Pan〈什錦飯（Jambalaya）〉
+    url: "https://rookiepan.com/zh/recipes/jambalaya/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：基礎什錦飯，2 人份、總烹調時間 55 分鐘，材料與步驟完整，份量與步驟全依此份。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_thigh
+  concept: ing/chicken_thigh
+  label: 去骨雞腿肉
+  role: 主料
+  qty: {value: 240, unit: g, raw_text: 去骨雞腿肉 240g, evidence: S1, status: sourced}
+- id: i_smoked_sausage
+  concept: ing/sausage
+  label: 煙燻香腸
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 煙燻香腸（安杜耶香腸或煙燻肉腸） 150g, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 蝦仁（去殼去蝦線） 120g, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 植物油 1湯匙, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1個, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西芹
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 西芹（莖） 1個, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 青椒 ½個, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 大蒜（瓣） 2個, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 紅椒粉 1茶匙, evidence: S1, status: sourced}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: piece, raw_text: 卡宴辣椒粉 2撮, evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/dried_thyme
+  label: 乾百里香
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 干百里香½茶匙, evidence: S1, status: sourced}
+- id: i_oregano
+  concept: ing/dried_oregano
+  label: 乾牛至
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 干牛至½茶匙, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 月桂葉（香葉） 1個, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 黑胡椒 ¼茶匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.75, unit: tsp, raw_text: 鹽 ¾茶匙, evidence: S1, status: sourced}
+- id: i_canned_tomato
+  concept: ing/canned_diced_tomato
+  label: 罐裝番茄丁
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 罐裝番茄丁 200g, evidence: S1, status: sourced}
+- id: i_rice
+  concept: ing/long_grain_rice
+  label: 長粒米
+  role: 主料
+  qty: {value: 160, unit: g, raw_text: 長粒米（泰國香米等） 160g, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 380, unit: ml, raw_text: 雞高湯 380ml, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 小蔥 2個, evidence: S1, status: sourced}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 辣椒汁
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 辣椒汁（按口味） 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以 1 小匙為起始份量，上桌後依口味增減。}
+states:
+- {id: s_prepped, label: 切好的備料, role: intermediate}
+- {id: s_sausage_browned, label: 炒香的香腸, role: intermediate}
+- {id: s_meat_browned, label: 炒至微黃的雞肉與香腸, role: intermediate}
+- {id: s_vegetables_soft, label: 炒軟的蔬菜, role: intermediate}
+- {id: s_spiced, label: 炒香的香料蔬菜, role: intermediate}
+- {id: s_boiling, label: 煮滾的飯料, role: intermediate}
+- {id: s_simmered, label: 燜好的米飯, role: intermediate}
+- {id: s_shrimp_set, label: 鋪上蝦仁燜熟的飯, role: intermediate}
+- {id: s_rested, label: 靜置完成的飯, role: intermediate}
+- {id: s_final, label: 路易斯安那什錦飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞腿肉切 2–3 公分塊，香腸切 1 公分厚片；洋蔥、西芹、青椒切 1 公分丁，蒜頭切末，長粒米不淘洗。
+  inputs: [i_chicken_thigh, i_smoked_sausage, i_onion, i_celery, i_green_pepper, i_garlic, i_rice]
+  outputs: [s_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 420, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 材料大小, target: 雞肉塊約 2–3 公分、香腸片約 1 公分、蔬菜丁約 1 公分，大小一致, method: 目測}
+  note: 補寫依據：切肉、切香腸與切蔬菜丁合計約 7 分鐘；來源未寫備料時間。
+- id: a2
+  technique: tech/stir_fry
+  term: 厚底湯鍋倒油，中大火把香腸炒 3 分鐘，炒出油、邊緣上色。
+  inputs: [s_prepped, i_oil, i_smoked_sausage]
+  outputs: [s_sausage_browned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 中大火, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 炒 3 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 香腸, target: 邊緣上色、鍋底有炒出的油, method: 目測}
+- id: a3
+  technique: tech/stir_fry
+  term: 加入雞腿肉與四分之一小匙鹽，續炒 5 分鐘至表面微黃。
+  inputs: [s_sausage_browned, i_chicken_thigh, i_salt]
+  outputs: [s_meat_browned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 中大火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 再炒 5 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞肉, target: 表面微黃，中心留待與米一起燜熟, method: 目測}
+- id: a4
+  technique: tech/aromatics
+  term: 轉中火，下洋蔥、西芹、青椒與蒜末炒 6 分鐘，利用蔬菜出水鏟起鍋底焦香，炒到洋蔥透明。
+  inputs: [s_meat_browned, i_onion, i_celery, i_green_pepper, i_garlic]
+  outputs: [s_vegetables_soft]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: 炒 6 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 變透明、鍋底焦香已被鏟起, method: 目測}
+- id: a5
+  technique: tech/aromatics
+  term: 加入紅椒粉、卡宴辣椒粉、乾百里香、乾牛至、月桂葉與黑胡椒，炒 30 秒至香味出來。
+  inputs: [s_vegetables_soft, i_paprika, i_cayenne, i_thyme, i_oregano, i_bay_leaf, i_black_pepper]
+  outputs: [s_spiced]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 炒 30 秒出香味, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 香料, target: 香味明顯、粉末均勻沾上蔬菜, method: 嗅覺}
+- id: a6
+  technique: tech/combine
+  term: 倒入罐裝番茄丁、長粒米、雞高湯與剩下的半小匙鹽拌勻，開大火煮 4 分鐘至大滾。
+  inputs: [s_spiced, i_canned_tomato, i_rice, i_stock, i_salt]
+  outputs: [s_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: 煮 4 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 整鍋大滾、米粒在湯汁中翻動, method: 目測}
+- id: a7
+  technique: tech/braise_red
+  term: 從鍋底徹底翻拌一次，轉小火加蓋燜 18 分鐘，期間不開蓋、不攪拌。
+  inputs: [s_boiling]
+  outputs: [s_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1080, max_s: 1080, raw: 燜 18 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 米飯, target: 掀蓋時湯汁幾乎收乾、表面出現小孔洞, method: 目測}
+- id: a8
+  technique: tech/combine
+  term: 開蓋把蝦仁平鋪在飯面，加蓋小火燜 5 分鐘，至蝦仁轉粉紅、不再透明、米粒變軟。
+  inputs: [s_simmered, i_shrimp]
+  outputs: [s_shrimp_set]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 燜 5 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蝦仁, target: 轉粉紅、不再透明；米粒軟透, method: 目測}
+- id: a9
+  technique: tech/combine
+  term: 關火，蓋著鍋蓋再燜 5 分鐘。
+  inputs: [s_shrimp_set]
+  outputs: [s_rested]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 關火, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 再燜 5 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 米飯, target: 米粒飽滿、鍋邊不再冒氣泡, method: 目測}
+  note: 補寫依據：來源寫關火後加蓋再燜，無火力，以餘溫燜熟，火力記為小火。
+- id: a10
+  technique: tech/combine
+  term: 挑出月桂葉，用叉子輕輕撥鬆米飯，撒上蔥花，辣椒汁依個人口味添加。
+  inputs: [s_rested, i_scallion, i_chili_sauce]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 90, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米飯, target: 粒粒分明、撥鬆後不結成團, method: 目測}
+  note: 補寫依據：挑葉、撥鬆、撒蔥與分裝約 1.5 分鐘；來源未寫時間。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：燜飯起鍋後趁熱吃口感最好，放涼後米粒會結塊，建議當餐吃完。}
+  sensory_target: {color: 米飯呈番茄紅褐色，蝦仁粉紅、蔥花翠綠, taste: 鹹香帶辣，有煙燻香腸與蝦仁的鮮味, texture: 米粒分明略帶嚼勁，蝦仁彈牙}
+notes: {total_min: '55', time_basis: 補寫依據：備料 7 分鐘＋各步驟 48 分鐘＝55 分鐘，超過平日 20 分鐘，列為週末菜。}

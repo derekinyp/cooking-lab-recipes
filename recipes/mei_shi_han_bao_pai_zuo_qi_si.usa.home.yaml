@@ -1,0 +1,183 @@
+schema_version: '1.0'
+recipe:
+  id: mei_shi_han_bao_pai_zuo_qi_si.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mei_shi_han_bao_pai_zuo_qi_si
+  name:
+    zh_hant: 美式漢堡排佐起司
+    zh_hans: 美式汉堡排佐起司
+    en: "Hamburger Steak with Caramelized Onions and Cheese, American Home Style"
+  variant: 美式家常版
+  summary: 牛絞肉拌入洋蔥末煎成厚肉排，用番茄醬與伍斯特醬在原鍋收成醬汁，鋪上焦糖洋蔥與起司片加蓋融化，鹹香甜潤、切開仍有肉汁。
+  cuisine:
+  - {id: cuisine/american, basis: 依清單歸為美國菜, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 依清單歸類的地區：美國, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 來源標示 2 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈10分鐘料理必學：快閃美式靈感「焦糖洋蔥起司牛肉漢堡排」〉
+    url: "https://ourshotel.com/10%e5%88%86%e9%90%98%e6%96%99%e7%90%86%e5%bf%85%e5%ad%b8%ef%bc%9a%e5%bf%ab%e9%96%83%e7%be%8e%e5%bc%8f%e9%9d%88%e6%84%9f%e3%80%8c%e7%84%a6%e7%b3%96%e6%b4%8b%e8%94%a5%e8%b5%b7%e5%8f%b8%e7%89%9b%e8%82%89/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、材料數字與各段操作時間全部取自本頁。補寫依據：本頁未標示的火候與少數時間依常識表補，並在對應步驟註明。
+  - id: S2
+    title: Cookpad 台灣〈美式漢堡〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/10867896"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：絞肉分次吸水打出黏性、煎上色後鋪起司的做法與主來源一致，份量與數字不採用。補寫依據：僅作交叉核對。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/ground_beef
+  label: 牛絞肉
+  role: 主料
+  qty:
+    value: 300
+    unit: g
+    raw_text: "牛絞肉（建議肥瘦 8:2 或 7:3）300g"
+    evidence: S1
+    status: sourced
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1 顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 蒜末 1 小匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.33, unit: tsp, raw_text: 鹽 1/3 小匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 醬油 1 小匙, evidence: S1, status: sourced}
+- id: i_ketchup
+  concept: ing/ketchup
+  label: 番茄醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 番茄醬 1 大匙, evidence: S1, status: sourced}
+- id: i_worcestershire
+  concept: ing/worcestershire_sauce
+  label: 伍斯特醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 伍斯特醬（或蠔油） 1 大匙, evidence: S1, status: sourced}
+- id: i_cheese
+  concept: ing/cheddar
+  label: 起司片
+  role: 輔料
+  qty: {value: 2, unit: slice, raw_text: 起司片 2 片, evidence: S1, status: sourced, note: 補寫依據：來源建議切達或美式起司，兩種皆容易融化。}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 10, unit: g, raw_text: 奶油 10g, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 食用油 1 大匙, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/stock_light
+  label: 水或高湯
+  role: 液體
+  qty: {value: 4, unit: tbsp, raw_text: 水或高湯 3～4 大匙, evidence: S1, status: sourced, note: 補寫依據：蒸煎先用 3 大匙、收醬再補 1 大匙，合計取來源上限 4 大匙。}
+states:
+- {id: s_onion_caramel, label: 焦糖洋蔥, role: intermediate}
+- {id: s_patty_raw, label: 生漢堡排, role: intermediate}
+- {id: s_patty_seared, label: 煎上色的漢堡排, role: intermediate}
+- {id: s_patty_cooked, label: 蒸煎熟透的漢堡排, role: intermediate}
+- {id: s_patty_sauced, label: 裹上醬汁的漢堡排, role: intermediate}
+- {id: s_final, label: 美式漢堡排佐起司, role: final}
+actions:
+- id: a1
+  technique: tech/stir_fry
+  term: 炒焦糖洋蔥
+  inputs: [i_onion, i_butter]
+  outputs: [s_onion_caramel]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: 6～8 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 洋蔥絲, target: 軟透、邊緣微褐、甜味出來, method: 目測}
+  note: 補寫依據：來源寫取約半顆切絲、其餘半顆留作肉餡；絲寬未標示，以一般家常粗絲為準。
+- id: a2
+  technique: tech/combine
+  term: 拌肉餡並整形
+  inputs: [i_beef, i_onion, i_garlic, i_salt, i_black_pepper, i_soy_sauce]
+  outputs: [s_patty_raw]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: 約 1～2 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉餡, target: 略帶黏性、可整形成厚圓餅且中央壓出小凹洞, method: 手觸}
+  note: 補寫依據：來源寫用手抓拌、未指定容器，以鋼盆操作；洋蔥末取剩下半顆。
+- id: a3
+  technique: tech/pan_fry
+  term: 煎漢堡排至兩面上色
+  inputs: [s_patty_raw, i_cooking_oil]
+  outputs: [s_patty_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: 每面煎 2～3 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉排表面, target: 兩面金黃上色, method: 目測}
+  note: 補寫依據：步驟時間取兩面各 2～3 分鐘合計；同一鍋不必洗鍋，補少量油即可。
+- id: a4
+  technique: tech/pan_fry
+  term: 加蓋蒸煎至熟透
+  inputs: [s_patty_seared, i_water]
+  outputs: [s_patty_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: 3～4 分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肉排中心, target: 不帶粉色、肉汁清澈，筷子戳得穿, method: 筷子戳}
+  note: 補寫依據：來源寫倒入 3 大匙水或高湯後加蓋，水量取材料標示的下限。
+- id: a5
+  technique: tech/combine
+  term: 原鍋煮醬汁
+  inputs: [s_patty_cooked, i_ketchup, i_worcestershire, i_water]
+  outputs: [s_patty_sauced]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 微稠、能附著在肉排上, method: 目測}
+  note: 補寫依據：來源只寫煮到微稠，未寫火力與時間；以中小火煮 3～4 分鐘收稠，時間落在煮製技法下限，避免醬汁燒焦。
+- id: a6
+  technique: tech/combine
+  term: 鋪焦糖洋蔥與起司片
+  inputs: [s_patty_sauced, s_onion_caramel, i_cheese]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: 30～60 秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 起司片, target: 融化包覆肉排、邊緣微微流下, method: 目測}
+  note: 補寫依據：來源只寫加蓋 30～60 秒，未寫火力，以小火避免起司油水分離。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁起司還融化時上桌，5 分鐘內食用, method: null, evidence: null, note: 補寫依據：起司降溫後會定型，依一般家常上菜時限補寫。}
+  sensory_target: {color: 表面金黃帶醬色、起司乳白微融, taste: 鹹香帶洋蔥甜與牛肉濃味, texture: 外層微焦、中心柔嫩多汁}
+notes: {total_min: '25', time_basis: 補寫依據：備料約 5 分鐘，加上炒洋蔥 6～8 分鐘、拌餡 1～2 分鐘、煎排 4～6 分鐘、蒸煎 3～4 分鐘、收醬 3～4 分鐘與融起司 30～60 秒，合計約 25 分鐘，超過 20 分鐘，屬週末菜。}

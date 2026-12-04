@@ -1,0 +1,149 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_shu_cai_qing_tang.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_shu_cai_qing_tang
+  name: {zh_hant: 法式蔬菜清湯, zh_hans: 法式蔬菜清汤, en: French Vegetable Clear Soup}
+  variant: 法式家常版
+  summary: 洋蔥先煎出焦香，和多種蔬菜一起熬成清澈湯底，最後放入切絲蔬菜與番茄，湯清而味甜。
+  cuisine:
+  - {id: cuisine/french, basis: 依清單歸為法國菜, claim: primary, evidence: S1}
+  - {id: region/france, basis: 依清單歸類的地區：法國, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：蔬菜主料合計 480 公克，每人約 100–150 公克；水量 1000 毫升，每人約 250–300 毫升，換算約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: mychef〈法式蔬菜清湯〉
+    url: "https://mychef.pixnet.net/blog/posts/13085221533"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：西餐丙級證照食譜，材料份量、製作程序與成品標準完整；份量與步驟皆依此份。
+  - id: S2
+    title: "Aoi's Japanese School Lunch〈高麗菜洋蔥法式清湯〉"
+    url: "https://japanese-school-lunch.com/zh-tw/recipes/consomme-soup-with-cabbage-and-onion/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：學校營養午餐的家常清湯做法，用來核對法式清湯的調味順序與湯清標準；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 洋蔥 200 公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 胡蘿蔔 100 公克, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西芹
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 西芹 100 公克, evidence: S1, status: sourced}
+- id: i_green_garlic
+  concept: ing/garlic_sprout
+  label: 青蒜
+  role: 主料
+  qty: {value: 80, unit: g, raw_text: 青蒜 80 公克, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 番茄 1 顆, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 月桂葉 2 片, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水 1 公升, evidence: S1, status: sourced, note: 補寫依據：原文以公升標示，換算為 1000 毫升以符合單位欄位。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依一鍋 1 公升湯的常用比例估 1 小匙，起鍋前邊試邊加。}
+- id: i_black_pepper
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 黑胡椒粒 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以 1/4 小匙估算整粒胡椒的用量，最後跟著菜渣濾掉。}
+states:
+- {id: s_caramel_onion, label: 焦糖化洋蔥, role: intermediate}
+- {id: s_tomato_cubes, label: 番茄塊, role: intermediate}
+- {id: s_tomato_strips, label: 番茄絲, role: intermediate}
+- {id: s_stock, label: 蔬菜高湯, role: intermediate}
+- {id: s_blanched_veg, label: 汆燙蔬菜絲, role: intermediate}
+- {id: s_final, label: 法式蔬菜清湯, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 洋蔥切圈，煎到金黃焦香
+  inputs: [i_onion]
+  outputs: [s_caramel_onion]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 洋蔥圈, target: 金黃上色、邊緣微焦，聞到明顯甜香味, method: 目測與聞香}
+  note: 補寫依據：來源未寫火力與時間；焦糖化洋蔥用不沾平底鍋以中小火慢煎 5–10 分鐘，靠洋蔥自身水分與糖分上色，不需另外加油。
+- id: a2
+  technique: tech/blanch
+  term: 番茄汆燙去皮去籽，一半切塊、一半切絲
+  inputs: [i_tomato]
+  outputs: [s_tomato_cubes, s_tomato_strips]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 番茄, target: 表皮捲起好剝、籽去除乾淨，塊與絲大小一致, method: 目測}
+  note: 補寫依據：來源只寫去皮、去籽與切塊切絲，未寫火力與時間；番茄底部劃十字，以大火汆燙 30–60 秒，表皮捲起後泡冷水較好剝皮。
+- id: a3
+  technique: tech/combine
+  term: 蔬菜塊與番茄塊加水熬煮，濾出高湯
+  inputs: [i_carrot, i_celery, i_green_garlic, i_onion, s_caramel_onion, s_tomato_cubes, i_bay_leaf, i_black_pepper, i_water]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 1800, raw: 約 30 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯液, target: 淡金色、清澈，蔬菜用筷子戳得透, method: 目測與筷子測試}
+  note: 補寫依據：來源寫熬煮約 30 分鐘，未寫火力；湯保持微滾，以中小火熬煮，避免滾得太猛讓湯濁，熬好把菜渣濾掉。
+- id: a4
+  technique: tech/blanch
+  term: 其餘蔬菜切絲，汆燙備用
+  inputs: [i_carrot, i_celery, i_green_garlic, i_onion]
+  outputs: [s_blanched_veg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蔬菜絲, target: 顏色轉鮮亮、撈起仍挺脆, method: 目測}
+  note: 補寫依據：來源未寫汆燙火力與時間；蔬菜絲以大火汆燙 30–60 秒，撈起瀝乾，保持脆度。
+- id: a5
+  technique: tech/combine
+  term: 蔬菜絲與番茄絲加入高湯續煮，以鹽調味
+  inputs: [s_stock, s_blanched_veg, s_tomato_strips, i_salt]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 整鍋湯, target: 湯清無浮油，蔬菜絲熱透，鹹淡合口, method: 目測與試喝}
+  note: 補寫依據：來源未寫續煮火力與時間；以中火煮滾後續煮 1–2 分鐘，讓蔬菜絲熱透、味道融合，再以鹽調味。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，盛碗後儘快喝完, method: null, evidence: null, note: 補寫依據：清湯放涼後香氣與口感會變差，家庭做法以趁熱上桌為準。}
+  sensory_target: {color: 淡金清澈，能看到湯底, taste: 蔬菜甜味明顯、鹹淡適中, texture: 蔬菜絲軟中帶脆，湯液清爽無浮油}
+notes: {total_min: '55', time_basis: 補寫依據：備料約 10 分鐘、煎洋蔥 5–10 分鐘、番茄處理約 2 分鐘、熬高湯 30 分鐘、汆燙與續煮約 5 分鐘，合計約 55 分鐘；超過 20 分鐘，屬週末菜。}

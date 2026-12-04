@@ -1,0 +1,267 @@
+schema_version: '1.0'
+recipe:
+  id: mo_xi_ge_ji_rou_mo_lei_jiang.mexico.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mo_xi_ge_ji_rou_mo_lei_jiang
+  name:
+    zh_hant: 墨西哥雞肉莫雷醬
+    zh_hans: 墨西哥鸡肉莫雷酱
+    en: "Chicken Mole Poblano, Home Style"
+  variant: 家常版
+  summary: 乾辣椒、堅果與巧克力熬成的深色醬汁裹住軟嫩雞腿，濃稠微辣，配白飯或玉米餅都對味。
+  cuisine:
+  - {id: cuisine/mexican, basis: 依清單歸為墨西哥菜, claim: primary, evidence: S1}
+  - {id: region/mexico, basis: 依清單歸類的地區：墨西哥, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：帶骨雞腿 1.2 公斤去骨後可食肉約 800 公克，每人約 120 公克，估算約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈墨西哥雞肉莫雷醬〉
+    url: "https://bauai.jp/zh-hant/harapeko/recipes/MX015/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量、材料與步驟數字皆依此份食譜，辣椒、堅果、果乾與巧克力的組合為其特色。
+  - id: S2
+    title: 網站〈莫萊醬雞〉
+    url: "https://recetasmexas.com/zh/shipu/pollo-con-mole"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證；雞肉先煮後泡醬、巧克力最後下鍋的做法一致。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 帶骨雞腿
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: 帶骨雞腿 1.2公斤, evidence: S1, status: sourced}
+- id: i_guajillo
+  concept: ing/guajillo_chili
+  label: 瓜希約辣椒
+  role: 香料
+  optional: true
+  qty: {value: 3, unit: piece, raw_text: 瓜希約辣椒 3根, evidence: S1, status: sourced}
+- id: i_ancho
+  concept: ing/chili_fresh
+  label: 安喬辣椒
+  role: 香料
+  optional: true
+  qty: {value: 3, unit: piece, raw_text: 安喬辣椒 3根, evidence: S1, status: sourced}
+- id: i_pasilla
+  concept: ing/pasilla_chili
+  label: 帕西亞辣椒
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: piece, raw_text: 帕西亞辣椒 2根, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 350, unit: g, raw_text: 番茄 350克, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥 1/2個, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: 蒜 3瓣, evidence: S1, status: sourced}
+- id: i_almond
+  concept: ing/almond
+  label: 杏仁
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 杏仁 50克, evidence: S1, status: sourced}
+- id: i_raisin
+  concept: ing/raisin
+  label: 葡萄乾
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 葡萄乾 40克, evidence: S1, status: sourced}
+- id: i_sesame
+  concept: ing/white_sesame
+  label: 白芝麻
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 白芝麻 2大匙, evidence: S1, status: sourced}
+- id: i_tortilla
+  concept: ing/corn_tortilla
+  label: 玉米餅
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 玉米餅 1張, evidence: S1, status: sourced}
+- id: i_cinnamon
+  concept: ing/cinnamon_stick
+  label: 肉桂
+  role: 香料
+  qty: {value: 1, unit: slice, raw_text: 肉桂 1片, evidence: S1, status: sourced}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 丁香 2粒, evidence: S1, status: sourced}
+- id: i_fennel
+  concept: ing/fennel_seed
+  label: 茴香
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 茴香少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，暫定 1 小匙，炒香時聞到香氣即可。}
+- id: i_chocolate
+  concept: ing/mexican_chocolate
+  label: 墨西哥巧克力
+  role: 調料
+  qty: {value: 40, unit: g, raw_text: 墨西哥巧克力 40克, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: 雞高湯 1.2公升, evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, raw_text: 豬油或植物油 4大匙, evidence: S1, status: sourced, note: 可用等量的食用油代替。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 用少許油每一面煎幾秒, evidence: S1, status: inferred, note: 補寫依據：來源寫用少許油，以 1 大匙為起點。, qualitative: 少許}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：來源寫鹽適量，暫以 1 小匙為起點，起鍋前再試味道調整。}
+states:
+- {id: s_chicken, label: 煮好的雞腿, role: intermediate}
+- {id: s_stock, label: 煮雞留下的高湯, role: byproduct}
+- {id: s_chilies_fried, label: 煎香的辣椒, role: intermediate}
+- {id: s_chilies_soaked, label: 泡軟的辣椒, role: intermediate}
+- {id: s_veg, label: 煎香的番茄洋蔥蒜, role: intermediate}
+- {id: s_toasted, label: 炒香的堅果與香料, role: intermediate}
+- {id: s_puree, label: 壓篩後的醬底, role: intermediate}
+- {id: s_mole_fried, label: 炒過的莫雷醬, role: intermediate}
+- {id: s_mole_sauce, label: 加巧克力煮成的醬汁, role: intermediate}
+- {id: s_braised, label: 裹上醬汁的雞肉, role: intermediate}
+- {id: s_final, label: 墨西哥雞肉莫雷醬, role: final}
+actions:
+- id: a1
+  technique: tech/braise_red
+  term: 煮雞腿
+  inputs: [i_chicken_leg, i_salt, i_stock]
+  outputs: [s_chicken, s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1500, raw: 20～25分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞肉, target: 筷子戳得穿最厚處，流出的汁液清澈不帶血水, method: 目測}
+  note: 補寫依據：來源寫中心溫度達 74°C，家中沒有溫度計，改用筷子戳最厚處、看汁液是否清澈判斷。
+- id: a2
+  technique: tech/pan_fry
+  term: 去籽煎香辣椒
+  inputs: [i_guajillo, i_ancho, i_pasilla, i_oil]
+  outputs: [s_chilies_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 40, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辣椒, target: 表面顏色轉深、聞到乾辣椒香氣，沒有焦黑, method: 目測}
+  note: 補寫依據：來源只寫用少許油每一面煎幾秒，未寫火力，以中小火每面煎十幾秒，合計約 20～40 秒。
+- id: a3
+  technique: tech/combine
+  term: 熱水泡軟辣椒
+  inputs: [s_chilies_fried]
+  outputs: [s_chilies_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: 15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 辣椒, target: 按下去軟化，能輕易壓成泥, method: 手觸}
+  note: 補寫依據：浸泡不開火，因此只記時間；來源寫泡 15 分鐘。
+- id: a4
+  technique: tech/pan_fry
+  term: 煎香番茄、洋蔥與蒜
+  inputs: [i_tomato, i_onion, i_garlic]
+  outputs: [s_veg]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜, target: 表面帶焦痕、洋蔥邊緣轉透明，香氣出來, method: 目測}
+  note: 補寫依據：來源只寫烤香，家中沒有烤箱，改用平底鍋中火煎到帶焦痕，約 5～8 分鐘。
+- id: a5
+  technique: tech/stir_fry
+  term: 依序炒香堅果、果乾、玉米餅與香料
+  inputs: [i_almond, i_raisin, i_sesame, i_tortilla, i_cinnamon, i_clove, i_fennel]
+  outputs: [s_toasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 堅果與芝麻, target: 芝麻跳動、杏仁與玉米餅呈淺金黃，聞到堅果香, method: 目測}
+  note: 補寫依據：來源只寫依序炒香，未寫火力與時間，以中小火約 3～5 分鐘，先下杏仁與玉米餅，再下果乾、芝麻與香料。
+- id: a6
+  technique: tech/combine
+  term: 剁細壓篩成醬底
+  inputs: [s_chilies_soaked, s_veg, s_toasted, s_stock]
+  outputs: [s_puree]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬底, target: 用大匙壓過細篩後沒有粗顆粒，質地滑順, method: 目測}
+  note: 補寫依據：來源寫攪打到細滑並用細篩過濾，家中沒有調理機，改用刀剁細、分次加高湯用大匙壓拌再過篩，約 8～12 分鐘。
+- id: a7
+  technique: tech/stir_fry
+  term: 厚鍋炒醬
+  inputs: [s_puree, i_lard]
+  outputs: [s_mole_fried]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 20分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 醬, target: 顏色轉深、表面油亮，鍋底沒有黏焦, method: 目測}
+  note: 補寫依據：來源寫厚鍋熱油、以中小火把醬炒 20 分鐘；家中沒有砂鍋，改用厚底湯鍋。
+- id: a8
+  technique: tech/braise_red
+  term: 加高湯與巧克力小火慢煮
+  inputs: [s_mole_fried, s_stock, i_chocolate]
+  outputs: [s_mole_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 醬汁, target: 巧克力完全融化，醬汁濃稠到能沾附大匙背面, method: 目測}
+  note: 補寫依據：來源寫用高湯調到想要的濃稠度，加入巧克力融化，小火煮 30 分鐘。
+- id: a9
+  technique: tech/braise_red
+  term: 雞肉回鍋吸附醬汁
+  inputs: [s_chicken, s_mole_sauce]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: 10分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞肉, target: 表面裹上深色醬汁，中心熱透, method: 目測}
+  note: 補寫依據：來源寫雞肉放回去再熱 10 分鐘，未寫火力，沿用前一段的小火。
+- id: a10
+  technique: tech/combine
+  term: 調味盛盤
+  inputs: [s_braised, i_salt, i_sesame]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 鹹淡剛好，醬汁能巴住雞肉, method: 品嘗}
+  note: 補寫依據：來源寫用鹽調味、撒上芝麻，配熱米飯或玉米餅；調味與盛盤以 2～3 分鐘估算。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後 30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：醬汁含巧克力與油脂，冷了會變稠，以起鍋後 30 分鐘內上桌為宜。}
+  sensory_target: {color: 深紅褐色帶油光, taste: 鹹香濃厚，先有可可與堅果的甜香，尾韻是乾辣椒的微辣, texture: 醬汁濃稠能巴住雞肉，雞肉軟嫩}
+notes: {total_min: '150', time_basis: 補寫依據：備料約 20 分鐘，加上煮雞 25 分鐘、煎辣椒與泡辣椒約 16 分鐘、煎蔬菜 8 分鐘、炒香料 5 分鐘、壓篩 12 分鐘、炒醬 20 分鐘、慢煮 30 分鐘、回鍋 10 分鐘與盛盤 3 分鐘，合計約 150 分鐘，屬週末菜。}
