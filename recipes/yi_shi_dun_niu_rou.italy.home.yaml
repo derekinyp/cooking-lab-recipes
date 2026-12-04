@@ -1,0 +1,236 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_dun_niu_rou.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_dun_niu_rou
+  name:
+    zh_hant: 義式燉牛肉
+    zh_hans: 义式炖牛肉
+    en: "Italian Braised Beef, Home Style"
+  variant: 義式家常版
+  summary: 牛腩用紅酒與香草醃一晚，煎香後和番茄、洋蔥、西洋芹一起用電鍋燉到軟嫩，湯汁深紅濃稠、帶著酒香，配白飯或麵包都合適。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：牛腩 600 公克，依每人 100–120 公克估算，約 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈紅酒燉牛肉〉
+    url: "https://icook.tw/recipes/71724"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟皆依此頁，牛腩 1 斤、紅酒與高湯各 1 罐等數字照原頁。
+  - id: S2
+    title: 楊桃美食網〈地中海燉牛肉〉
+    url: "https://www.ytower.com.tw/recipe/A01-1268"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣用電鍋外鍋加水燉煮，番茄與洋蔥先處理再下鍋；份量不採用此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_brisket
+  label: 牛腩
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 牛楠 1斤, evidence: S1, status: sourced, note: 補寫依據：來源寫 1 斤，換算為 600 公克。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "紅蘿蔔,西洋芹,洋蔥切塊。"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：材料表未列洋蔥，作法寫洋蔥切塊與其他蔬菜同炒，以 1 顆估算。
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 紅蘿蔔 1根, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 0.5, unit: stalk, raw_text: 西洋芹 1/2束, evidence: S1, status: sourced, note: 補寫依據：來源寫 1/2 束，以半束計。}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 番茄 3顆, evidence: S1, status: sourced}
+- id: i_red_wine
+  concept: ing/red_wine
+  label: 紅酒
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 紅酒 1罐, evidence: S1, status: inferred, note: 補寫依據：來源以 1 罐計，以一般罐裝約 400 毫升估，實際倒入量以蓋過牛肉為準。}
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛高湯（雞高湯亦可）
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: 牛高湯（雞高湯） 1罐, evidence: S1, status: inferred, note: 補寫依據：來源以 1 罐計，以一般罐裝約 400 毫升估。}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 倒入番茄醬拌炒。, evidence: S1, status: inferred, note: 補寫依據：作法寫倒入番茄醬拌炒，材料表未列，以 2 大匙估算。}
+- id: i_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉
+  role: 芡粉
+  qty: {value: 3, unit: tbsp, qualitative: 適量, raw_text: 低筋麵粉 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，約 3 大匙可讓 600 公克牛腩沾滿薄薄一層。}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 20, unit: g, qualitative: 適量, raw_text: 奶油 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，約 20 公克供煎香使用。}
+- id: i_rosemary
+  concept: ing/rosemary
+  label: 迷迭香
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 迷迭香 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，約 1 小匙。}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 4, unit: piece, raw_text: 月桂葉 4片, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，約 1 小匙，起鍋後依口味增減。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽巴
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽巴 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，約 1 小匙，分次加入並試味。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 糖 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，約 1 小匙，用來平衡番茄的酸味。}
+states:
+- {id: s_tomato_peeled, label: 去皮番茄, role: intermediate}
+- {id: s_veg_cut, label: 切塊蔬菜, role: intermediate}
+- {id: s_beef_cubes, label: 牛腩塊, role: intermediate}
+- {id: s_beef_marinated, label: 醃好的牛腩, role: intermediate}
+- {id: s_beef_floured, label: 沾粉牛腩, role: intermediate}
+- {id: s_marinade, label: 紅酒醃汁, role: intermediate}
+- {id: s_beef_browned, label: 煎香牛腩, role: intermediate}
+- {id: s_veg_sauteed, label: 炒香蔬菜, role: intermediate}
+- {id: s_stew_ready, label: 待燉燉料, role: intermediate}
+- {id: s_stew_cooked, label: 燉軟牛腩, role: intermediate}
+- {id: s_final, label: 義式燉牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 番茄用滾水燙過去皮，切塊備用
+  inputs: [i_tomato]
+  outputs: [s_tomato_peeled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾水, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 番茄表皮, target: 皮捲起、出現裂痕即可撈起, method: 目測}
+  note: 補寫依據：來源寫取一鍋滾水將番茄去皮，未寫秒數，依汆燙常識抓 1–2 分鐘。
+- id: a2
+  technique: tech/cut
+  term: 牛腩切大塊，紅蘿蔔、西洋芹、洋蔥切塊，番茄切塊
+  inputs: [i_beef, i_carrot, i_celery, i_onion, s_tomato_peeled]
+  outputs: [s_veg_cut, s_beef_cubes]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 食材大小, target: 牛腩每塊約一口大，蔬菜切成相近大小, method: 目測}
+  note: 補寫依據：來源未寫切料時間，依一般家庭備料速度抓 10–15 分鐘。
+- id: a3
+  technique: tech/marinate
+  term: 牛腩放保鮮盒，加迷迭香與月桂葉，倒紅酒蓋過肉，冷藏一晚
+  inputs: [s_beef_cubes, i_red_wine, i_rosemary, i_bay_leaf]
+  outputs: [s_beef_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 43200, raw: 醃一晚, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 牛肉與醃汁, target: 紅酒蓋過牛肉，香料均勻附著, method: 目測}
+  note: 補寫依據：來源寫放冰箱醃一晚，換算為 8–12 小時，保鮮盒要加蓋。
+- id: a4
+  technique: tech/combine
+  term: 牛腩瀝乾，均勻沾上低筋麵粉，瀝出的紅酒留著備用
+  inputs: [s_beef_marinated, i_flour]
+  outputs: [s_beef_floured, s_marinade]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 牛肉表面, target: 均勻沾上薄薄一層麵粉，沒有濕黏處, method: 目測}
+  note: 補寫依據：來源未寫時間，瀝乾與沾粉約 4–5 分鐘。
+- id: a5
+  technique: tech/pan_fry
+  term: 炒鍋放奶油，大火把牛腩表面煎到金黃後取出
+  inputs: [s_beef_floured, i_butter]
+  outputs: [s_beef_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 牛肉表面, target: 金黃色、邊緣微焦, method: 目測}
+  note: 補寫依據：來源只寫大火煎至金黃，未寫時間，依炒鍋煎肉常識抓 3–5 分鐘，肉不要擠在鍋裡，分批煎。
+- id: a6
+  technique: tech/stir_fry
+  term: 原鍋炒香蔬菜，倒入番茄醬拌炒
+  inputs: [s_veg_cut, i_tomato_paste]
+  outputs: [s_veg_sauteed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蔬菜與醬汁, target: 洋蔥變透明、番茄出汁，番茄醬炒出紅亮色, method: 目測}
+  note: 補寫依據：來源寫炒香蔬菜但未寫火力，依炒蔬菜常識以中大火炒 3–5 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 換湯鍋，放入牛肉、蔬菜、香料與瀝出的紅酒，再倒剩下的紅酒與高湯，不夠補水
+  inputs: [s_beef_browned, s_veg_sauteed, s_marinade, i_red_wine, i_stock, i_rosemary, i_bay_leaf]
+  outputs: [s_stew_ready]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯量, target: 湯汁大約蓋過食材, method: 目測}
+  note: 補寫依據：來源未寫組合時間，約 3–5 分鐘；高湯不夠時補水到蓋過食材。
+- id: a8
+  technique: tech/braise_red
+  term: 整鍋放電鍋，外鍋二杯水，跳起後再加一杯水燉第二次
+  inputs: [s_stew_ready]
+  outputs: [s_stew_cooked]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 2400, max_s: 3600, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 牛腩, target: 筷子戳得穿、肉纖維鬆開, method: 試戳}
+  note: 補寫依據：來源未寫時間，外鍋二杯水約 30 分鐘跳起，再加一杯水約 20–30 分鐘，合計 40–60 分鐘。
+- id: a9
+  technique: tech/combine
+  term: 起鍋後加黑胡椒、鹽與糖調味
+  inputs: [s_stew_cooked, i_black_pepper, i_salt, i_sugar]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 湯汁味道, target: 鹹甜順口、黑胡椒香氣明顯, method: 試吃}
+  note: 補寫依據：來源寫起鍋後調味，未寫時間，拌勻試味約 30–60 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯汁仍冒煙時上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：燉菜趁熱上桌風味最好，湯面凝結前食用。}
+  sensory_target: {color: 深紅褐色、湯汁濃稠, taste: 紅酒香明顯、鹹甜平衡, texture: 牛腩軟嫩、筷子一戳就穿}
+notes: {total_min: '600', time_basis: 補寫依據：備料約 15 分鐘，醃肉冷藏 8 小時，煎炒約 15 分鐘，電鍋燉約 50 分鐘，總計約 600 分鐘，超過 30 分鐘，屬週末菜。}

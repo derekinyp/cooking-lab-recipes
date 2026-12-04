@@ -1,0 +1,195 @@
+schema_version: '1.0'
+recipe:
+  id: mei_shi_ma_ling_shu_sha_la.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mei_shi_ma_ling_shu_sha_la
+  name:
+    zh_hant: 美式馬鈴薯沙拉
+    zh_hans: 美式马铃薯沙拉
+    en: "American Potato Salad, Home Style"
+  variant: 美式家常版
+  summary: 馬鈴薯煮軟後拌入美乃滋與黃芥末醬料，加上水煮蛋與酥脆培根，冰涼上桌的經典美式配菜。
+  cuisine:
+  - {id: cuisine/american, basis: 依清單歸為美國菜, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 依清單歸類的地區：美國, claim: primary, evidence: S1}
+  servings:
+    value: 8
+    status: inferred
+    note: "補寫依據：八顆中型馬鈴薯約 1,200 公克，以每人份蔬菜約 150 公克估算約 8 人份。"
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈美式馬鈴薯沙拉〉
+    url: "https://icook.tw/recipes/465585"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與七個作法步驟均取自本頁。
+  - id: S2
+    title: Cookpad 台灣〈【美式】簡易紅馬鈴薯沙拉〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/16320619"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源，用於核對醬汁比例與冷藏作法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 8, unit: piece, raw_text: 馬鈴薯 8顆, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 水煮蛋
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 水煮蛋 4顆, evidence: S1, status: sourced}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根
+  role: 輔料
+  qty: {value: 4, unit: slice, raw_text: 培根 4條, evidence: S1, status: sourced}
+- id: i_mayo
+  concept: ing/mayonnaise
+  label: 美式美乃滋
+  role: 調料
+  qty: {value: 1.5, unit: cup, raw_text: 美式美乃滋 1 1/2 cup, evidence: S1, status: sourced}
+- id: i_mustard
+  concept: ing/karashi_mustard
+  label: 黃芥末
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 黃芥末 4tbsp, evidence: S1, status: sourced}
+- id: i_kosher_salt
+  concept: ing/kosher_salt
+  label: 猶太鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 猶太鹽kosher salt 1tsp, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 黑胡椒粉 1/2tsp, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅甜椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 紅甜椒粉paprika 1/2tsp, evidence: S1, status: sourced}
+states:
+- {id: s_boiled_egg, label: 水煮蛋, role: intermediate}
+- {id: s_bacon_crisp, label: 煎香的培根, role: intermediate}
+- {id: s_potato_diced, label: 馬鈴薯丁, role: intermediate}
+- {id: s_potato_cooked, label: 煮軟的馬鈴薯, role: intermediate}
+- {id: s_dressing, label: 沙拉醬料, role: intermediate}
+- {id: s_egg_chopped, label: 切碎的水煮蛋, role: intermediate}
+- {id: s_salad_mixed, label: 拌好的馬鈴薯沙拉, role: intermediate}
+- {id: s_chilled_salad, label: 冷藏入味的沙拉, role: intermediate}
+- {id: s_bacon_diced, label: 培根小丁, role: intermediate}
+- {id: s_final, label: 美式馬鈴薯沙拉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 煮水煮蛋
+  inputs: [i_egg]
+  outputs: [s_boiled_egg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 蛋黃, target: 完全凝固，剝殼後蛋黃成粉狀不會流動, method: 目測}
+  note: 補寫依據：來源作法第 1 步只寫先煮水煮蛋，未寫火力與時間；冷水下鍋煮至沸騰後轉中火續煮約 8 至 10 分鐘。
+- id: a2
+  technique: tech/pan_fry
+  term: 煎培根至酥脆
+  inputs: [i_bacon]
+  outputs: [s_bacon_crisp]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 培根, target: 兩面金黃、邊緣微微捲起，油脂逼出，起鍋後會變脆, method: 目測}
+  note: 補寫依據：來源作法第 1 步寫煮培根，家中改用平底鍋以中小火煎到酥脆，約 5 至 8 分鐘。
+- id: a3
+  technique: tech/cut
+  term: 馬鈴薯去皮切小丁
+  inputs: [i_potato]
+  outputs: [s_potato_diced]
+  tool: tool/knife
+  completion:
+  - {observe: 馬鈴薯丁, target: 大小一致的小丁，每塊約兩公分見方, method: 目測}
+  note: 補寫依據：來源作法第 1 步寫煮的時候馬鈴薯去皮切小丁，未寫大小；切成約兩公分小丁較易煮透。
+- id: a4
+  technique: tech/blanch
+  term: 煮馬鈴薯至叉子可穿透
+  inputs: [s_potato_diced]
+  outputs: [s_potato_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 馬鈴薯丁, target: 叉子可以輕易插進去，邊緣略鬆但不會整塊散開, method: 試戳}
+  note: 補寫依據：來源作法第 2 步只寫煮到叉子可輕易插進去，未寫火力與時間；熱水下鍋後維持中大火，約 10 至 15 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 拌醬料
+  inputs: [i_mayo, i_mustard, i_kosher_salt, i_black_pepper, i_paprika]
+  outputs: [s_dressing]
+  tool: tool/bowl
+  completion:
+  - {observe: 醬料, target: 顏色均勻、看不見乾粉，舀起來會緩慢流下, method: 目測}
+  note: 補寫依據：來源作法第 3 步寫把醬料材料全部混在一起攪拌均勻；黑胡椒粉留一小部分到最後撒在成品上。
+- id: a6
+  technique: tech/cut
+  term: 水煮蛋切碎
+  inputs: [s_boiled_egg]
+  outputs: [s_egg_chopped]
+  tool: tool/knife
+  completion:
+  - {observe: 水煮蛋, target: 切成小塊，蛋白與蛋黃都保留, method: 目測}
+  note: 補寫依據：來源作法第 4 步寫水煮蛋切碎後加進馬鈴薯，未寫大小；切成小塊較好拌開。
+- id: a7
+  technique: tech/combine
+  term: 拌入醬料與蛋
+  inputs: [s_potato_cooked, s_egg_chopped, s_dressing]
+  outputs: [s_salad_mixed]
+  tool: tool/bowl
+  completion:
+  - {observe: 沙拉, target: 每塊馬鈴薯都裹上醬料，仍看得到馬鈴薯塊狀而不是整鍋糊掉, method: 目測}
+  note: 補寫依據：來源作法第 6 步寫用翻拌的方式避免壓到馬鈴薯，壓爛就變成馬鈴薯泥。
+- id: a8
+  technique: tech/combine
+  term: 冷藏入味
+  inputs: [s_salad_mixed]
+  outputs: [s_chilled_salad]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 放冰箱一小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 沙拉, target: 整鍋冰透，取出時中心也是冷的, method: 觸摸}
+  note: 補寫依據：來源作法第 7 步寫放冰箱一小時就可以拿出來吃。
+- id: a9
+  technique: tech/cut
+  term: 培根切小丁
+  inputs: [s_bacon_crisp]
+  outputs: [s_bacon_diced]
+  tool: tool/knife
+  completion:
+  - {observe: 培根, target: 切成比黃豆略大的小丁，大小均勻, method: 目測}
+  note: 補寫依據：來源作法第 7 步寫吃之前培根切小小丁後當配料。
+- id: a10
+  technique: tech/combine
+  term: 撒料盛盤
+  inputs: [s_chilled_salad, s_bacon_diced, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品表面, target: 培根小丁均勻散在表面，再撒上黑胡椒粉即完成, method: 目測}
+  note: 補寫依據：來源作法第 7 步寫培根切小丁後當配料，也可再灑上胡椒粉。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 冰涼狀態上桌，離開冷藏不超過兩小時, method: null, evidence: null, note: 補寫依據：含美乃滋的冷盤，室溫放置以兩小時為限，未吃完立刻冷藏。}
+  sensory_target: {color: 乳白帶淡黃，表面有培根的金黃與黑胡椒細點, taste: 奶香濃郁、微酸微鹹，尾韻帶黃芥末的嗆香, texture: 綿密中吃得到馬鈴薯塊，培根與蛋白帶嚼感}
+notes: {total_min: '105', time_basis: 補寫依據：備料約 20 分鐘、煮蛋 10 分鐘、煎培根 8 分鐘、煮馬鈴薯 15 分鐘、拌合 2 分鐘、冷藏 60 分鐘，合計約 105 分鐘，屬週末菜。}

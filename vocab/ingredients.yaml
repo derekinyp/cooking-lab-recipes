@@ -797,3 +797,6 @@ concepts:
   - {id: ing/red_pepper_paste, zh: 紅甜椒醬, note: "葡式蛤蜊炒豬肉 2026-12-02"}
   - {id: ing/pickled_vegetable, zh: 醃漬蔬菜, alt: [醃菜], note: "葡式蛤蜊炒豬肉 2026-12-02"}
   - {id: ing/sweet_sour_sauce, zh: 糖醋汁, note: "咕咾肉 2026-12-02"}
+  - {id: ing/tea_seed_oil, zh: 苦茶油, note: "湘西土匪豬肝 2026-12-02"}
+  - {id: ing/kosher_salt, zh: 猶太鹽, note: "美式馬鈴薯沙拉 2026-12-02"}
+  - {id: ing/chicken_mince, zh: 雞茸, note: "開水白菜 2026-12-02"}

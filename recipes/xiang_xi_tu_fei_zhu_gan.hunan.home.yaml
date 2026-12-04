@@ -1,0 +1,180 @@
+schema_version: '1.0'
+recipe:
+  id: xiang_xi_tu_fei_zhu_gan.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiang_xi_tu_fei_zhu_gan
+  name: {zh_hant: 湘西土匪豬肝, zh_hans: 湘西土匪猪肝, en: Xiangxi Bandit-Style Stir-Fried Pork Liver}
+  variant: 湘西家常版
+  summary: 豬肝切薄片抓醃，與蒜、薑、乾辣椒、豆豉大火快炒，外層微彈、內裡滑嫩，是一道鹹香帶辣的湘西家常菜。
+  cuisine:
+  - {id: cuisine/xiang, basis: 依清單歸為湖南菜, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 依清單歸類的地區：湖南, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬肝 300 公克，按每人 100 公克生重計，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 聚餐網〈湘西土匪豬肝的做法〉
+    url: "https://m.jucanw.com/jccp/11958.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與六個步驟皆取自本頁
+  - id: S2
+    title: 精美美食網〈湘西土匪豬肝〉
+    url: "https://www.jmms.cn/allfood/6335.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：材料與步驟與主來源一致，用於交叉核對
+  extracted_by: [doubao]
+ingredients:
+- id: i_liver
+  concept: ing/pork_liver
+  label: 豬肝
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 豬肝300g, evidence: S1, status: sourced}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 10, unit: piece, raw_text: 干辣椒10个, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 醬油10g, evidence: S1, status: sourced}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒粉
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 白胡椒粉 2g, evidence: S1, status: sourced}
+- id: i_baijiu
+  concept: ing/baijiu
+  label: 白酒
+  role: 液體
+  qty: {value: 3, unit: g, raw_text: 白酒 3g, evidence: S1, status: sourced}
+- id: i_green_garlic
+  concept: ing/garlic_sprout
+  label: 青蒜
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 青蒜25g, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 25, unit: g, raw_text: 大蒜25g, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 姜20g, evidence: S1, status: sourced}
+- id: i_tea_oil
+  concept: ing/tea_seed_oil
+  label: 苦茶油
+  role: 油脂
+  qty: {value: 75, unit: g, raw_text: 茶籽油 75g, evidence: S1, status: sourced, note: 補寫依據：茶籽油在台灣稱苦茶油，份量照來源 75 公克。}
+- id: i_black_bean
+  concept: ing/douchi
+  label: 豆豉
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 瀏陽豆豉 5g, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 香油 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，抓醃與起鍋各點幾滴，合計約 1 小匙。}
+- id: i_chicken_powder
+  concept: ing/chicken_bouillon
+  label: 雞精
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 雞精 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，抓醃與起鍋前各用少許，合計約 1 小匙。}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 5, unit: g, raw_text: 生粉 5g, evidence: S1, status: sourced, note: 補寫依據：生粉即台灣所稱太白粉。}
+states:
+- {id: s_sliced_liver, label: 豬肝片, role: intermediate}
+- {id: s_marinated_liver, label: 醃好的豬肝, role: intermediate}
+- {id: s_aromatics_prep, label: 薑蒜丁與乾辣椒段, role: intermediate}
+- {id: s_green_garlic_sections, label: 青蒜段, role: intermediate}
+- {id: s_aromatics_fried, label: 爆香的蒜薑辣椒豆豉, role: intermediate}
+- {id: s_liver_seared, label: 炒至變色的豬肝, role: intermediate}
+- {id: s_final, label: 湘西土匪豬肝, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬肝擦乾後縱切長條，再切成 0.5 公分厚片
+  inputs: [i_liver]
+  outputs: [s_sliced_liver]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肝片, target: 每片約 0.5 公分厚，大小相近, method: 目測}
+  note: 補寫依據：生豬肝以紙巾擦乾代替沖洗，避免水氣影響醃料附著與下鍋油爆；切片時間依一般家庭刀工估 5 分鐘。
+- id: a2
+  technique: tech/marinate
+  term: 豬肝片加白酒、醬油、白胡椒粉、雞精、太白粉與香油抓勻
+  inputs: [s_sliced_liver, i_baijiu, i_soy_sauce, i_white_pepper, i_chicken_powder, i_starch, i_sesame_oil]
+  outputs: [s_marinated_liver]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醃好的豬肝, target: 表面均勻裹上醬色、摸起來滑順不黏手, method: 目測}
+  note: 補寫依據：來源只寫反覆抓勻備用，未給醃製時間；依一般家庭做法抓醃 10–15 分鐘入味。
+- id: a3
+  technique: tech/cut
+  term: 薑蒜拍扁切丁，青蒜切段，乾辣椒剪段
+  inputs: [i_ginger, i_garlic, i_green_garlic, i_dried_chili]
+  outputs: [s_aromatics_prep, s_green_garlic_sections]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 薑蒜成約 1 公分見方的丁、青蒜成 3.3 公分段、乾辣椒成小段, method: 目測}
+  note: 補寫依據：切辛香料時間依一般家庭備料估 4 分鐘。
+- id: a4
+  technique: tech/aromatics
+  term: 熱鍋下苦茶油，爆香蒜丁、薑丁、乾辣椒與豆豉
+  inputs: [i_tea_oil, s_aromatics_prep, i_black_bean]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 待油溫生6、7成熱後，下入蒜丁、薑丁、乾辣椒段，煸出香氣後，放入豆豉再一同煸炒, evidence: S1}
+    duration: {min_s: 90, max_s: 180, raw: null, is_guide: true, evidence: S1, status: inferred}
+  completion:
+  - {observe: 爆香料, target: 乾辣椒轉深紅、蒜薑邊緣微金黃，香氣明顯, method: 目測與嗅聞}
+  note: 補寫依據：來源寫油盡量多、油溫六七成熱後下料煸香，未給時間；依爆香常識以中火 90–180 秒補寫。
+- id: a5
+  technique: tech/stir_fry
+  term: 豬肝下鍋大火翻炒至變色
+  inputs: [s_aromatics_fried, s_marinated_liver]
+  outputs: [s_liver_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 滑入豬肝，反覆翻炒，大約10秒後，豬肝變色, evidence: S1}
+    duration: {min_s: 10, max_s: 10, raw: 大約10秒後，豬肝變色, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肝, target: 表面由紅轉褐、邊緣略收，中心仍帶嫩感, method: 目測}
+  note: 補寫依據：來源營養解析提到大火快速滑炒是豬肝炒得嫩的關鍵，火力取大火；10 秒為來源原數字。
+- id: a6
+  technique: tech/stir_fry
+  term: 下青蒜與雞精續炒，點香油起鍋
+  inputs: [s_liver_seared, s_green_garlic_sections, i_chicken_powder, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 再次翻炒30秒，待豬肝表面炒出彈性，略略變硬，快速點入香油，起鍋即可, evidence: S1}
+    duration: {min_s: 30, max_s: 30, raw: 再次翻炒30秒, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肝, target: 表面炒出彈性、略略變硬，切開不見血水；青蒜轉翠綠, method: 目測與試吃}
+  note: 補寫依據：來源寫翻炒 30 秒後豬肝表面炒出彈性、略略變硬；食安上豬肝（內臟）須煮到中心 74°C 以上，對外以切開不見血水、中心不見粉紅判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後盡快食用, method: null, evidence: null, note: 補寫依據：豬肝放涼後口感會變硬，起鍋後 10 分鐘內上桌較佳。}
+  sensory_target: {color: 醬色油亮，乾辣椒與青蒜點出紅綠, taste: 鹹香帶辣，豆豉回甘, texture: 豬肝外層微彈、內裡滑嫩}
+notes: {total_min: '21', time_basis: 補寫依據：備料與切工約 9 分鐘、醃 10 分鐘、爆香與快炒約 2 分鐘，全流程約 21 分鐘；30 分鐘內，屬平日可做。}
