@@ -776,3 +776,6 @@ concepts:
   - {id: ing/onion_powder, zh: 洋蔥粉, note: "美式乳酪通心粉 2026-12-02"}
   - {id: ing/mustard_powder, zh: 芥末粉, note: "美式乳酪通心粉 2026-12-02"}
   - {id: ing/mushroom_pasta_sauce, zh: 洋菇義大利麵醬, note: "義式海鮮燉飯 2026-12-02"}
+  - {id: ing/squab, zh: 乳鴿, note: "黃山燉鴿 2026-12-02"}
+  - {id: ing/steak_sauce, zh: 牛排醬, note: "美式烤肋排 2026-12-02"}
+  - {id: ing/octopus, zh: 小章魚, note: "加利西亞章魚 2026-12-02"}

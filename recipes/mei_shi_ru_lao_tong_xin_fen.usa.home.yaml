@@ -1,0 +1,186 @@
+schema_version: '1.0'
+recipe:
+  id: mei_shi_ru_lao_tong_xin_fen.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mei_shi_ru_lao_tong_xin_fen
+  name: {zh_hant: 美式乳酪通心粉, zh_hans: 美式奶酪通心粉, en: American-Style Mac and Cheese}
+  variant: 美式家常版
+  summary: 以雞高湯煮通心粉，拌入切達、科比傑克、莫札瑞拉、美式加工起司與奶油乳酪調成的濃醬，起鍋前鋪上留著的起司絲燜融。奶香厚實、醬汁滑順的美式家常主食。
+  cuisine:
+  - {id: cuisine/american, basis: 依清單歸為美國菜, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 依清單歸類的地區：美國, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：來源標 16 份（宴客配菜量）；家庭以主食計，通心粉 450 公克每人約 55 公克乾麵，估約 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈美式起司通心粉〉
+    url: "https://marcwiner.com/zh-hant/mei-shi-qi-shi-tong-xin-fen/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料比例與份量取自此頁。
+  - id: S2
+    title: 網站〈通心粉起司〉
+    url: "https://themeowchelin.com/recipe/mac-and-cheese"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；另一版本以奶油炒麵糊做起司醬、麵包粉鋪面，僅作比對。
+  extracted_by: [doubao]
+ingredients:
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（抹鍋用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 1 湯匙 奶油, evidence: S1, status: sourced}
+- id: i_pasta
+  concept: ing/penne
+  label: 彎管通心粉
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: 450 g 彎管馬卡羅尼, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 2400, unit: ml, raw_text: 2.4 公升 雞高湯, evidence: S1, status: sourced}
+- id: i_cheddar
+  concept: ing/cheddar
+  label: 熟成切達起司
+  role: 輔料
+  qty: {value: 225, unit: g, raw_text: 225 g 熟成切達起司, evidence: S1, status: sourced}
+- id: i_colby
+  concept: ing/colby_jack
+  label: 科比傑克起司
+  role: 輔料
+  qty: {value: 225, unit: g, raw_text: 225 g 科比傑克起司, evidence: S1, status: sourced}
+- id: i_mozzarella
+  concept: ing/mozzarella
+  label: 莫札瑞拉起司
+  role: 輔料
+  qty: {value: 225, unit: g, raw_text: 225 g 莫札瑞拉起司, evidence: S1, status: sourced}
+- id: i_american
+  concept: ing/american_cheese
+  label: 美式加工起司
+  role: 輔料
+  qty: {value: 225, unit: g, raw_text: 225 g 美式加工起司, evidence: S1, status: sourced}
+- id: i_cream_cheese
+  concept: ing/cream_cheese
+  label: 費城奶油乳酪
+  role: 輔料
+  qty: {value: 115, unit: g, raw_text: 115 g 費城奶油乳酪, evidence: S1, status: sourced}
+- id: i_half_half
+  concept: ing/half_and_half
+  label: 半奶半鮮奶油
+  role: 液體
+  qty: {value: 240, unit: ml, raw_text: 240 ml 半奶半鮮奶油, evidence: S1, status: sourced}
+- id: i_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 液體
+  qty: {value: 240, unit: ml, raw_text: 240 ml 鮮奶油, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/paprika
+  label: 煙燻紅椒粉
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: 0.5 茶匙 煙燻紅椒粉, evidence: S1, status: sourced, qualitative: 少許}
+- id: i_garlic
+  concept: ing/garlic_powder
+  label: 蒜粉
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: 1-2 茶匙 蒜粉, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion_powder
+  label: 洋蔥粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 1 茶匙 洋蔥粉, evidence: S1, status: sourced}
+- id: i_mustard
+  concept: ing/mustard_powder
+  label: 芥末粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: 0.5 茶匙 芥末粉, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 2 雞蛋, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽, evidence: S1, status: inferred, note: 補寫依據：來源只寫鹽、未給份量，依家常調味抓約 1 小匙。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 胡椒, evidence: S1, status: inferred, note: 補寫依據：來源只寫胡椒、未給份量，依家常調味抓約 1 小匙。}
+states:
+- {id: s_pasta, label: 煮好的彎管通心粉, role: intermediate}
+- {id: s_dairy, label: 蛋奶液, role: intermediate}
+- {id: s_cheese_sauce, label: 起司醬, role: intermediate}
+- {id: s_coated, label: 拌好起司醬的通心粉, role: intermediate}
+- {id: s_final, label: 美式乳酪通心粉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 雞高湯煮滾後下通心粉，煮 8–10 分鐘至中心不硬，撈起瀝乾。
+  inputs: [i_pasta, i_stock]
+  outputs: [s_pasta]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 通心粉, target: 中心不硬、咬起來有彈性, method: 試吃}
+  note: 補寫依據：來源未寫火力與時間，依煮麵常識以大火、8 至 10 分鐘補寫。
+- id: a2
+  technique: tech/combine
+  term: 雞蛋打散，拌入半奶半鮮奶油、鮮奶油、蒜粉、洋蔥粉、芥末粉、鹽與胡椒，調成蛋奶液。
+  inputs: [i_egg, i_half_half, i_cream, i_garlic, i_onion, i_mustard, i_salt, i_pepper]
+  outputs: [s_dairy]
+  tool: tool/bowl
+  completion:
+  - {observe: 蛋奶液, target: 蛋液與奶類完全融合、看不見蛋塊, method: 目測}
+  note: 補寫依據：此為下鍋前的拌合，不需火力與時間。
+- id: a3
+  technique: tech/combine
+  term: 厚底鍋抹一層奶油，放奶油乳酪與美式加工起司，倒入蛋奶液，小火加熱 3–4 分鐘並持續攪拌，再分次加入莫札瑞拉與一半的切達、科比傑克，拌到滑順。
+  inputs: [s_dairy, i_butter, i_cream_cheese, i_american, i_mozzarella, i_cheddar, i_colby]
+  outputs: [s_cheese_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司醬, target: 起司完全融化、醬汁滑順能裹住湯匙背面, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依煮醬常識以小火 3 至 4 分鐘補寫，火太大起司容易油水分離。
+- id: a4
+  technique: tech/combine
+  term: 把瀝乾的通心粉倒入起司醬拌勻，小火加熱 2–3 分鐘至每根都裹上醬。
+  inputs: [s_pasta, s_cheese_sauce]
+  outputs: [s_coated]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 通心粉與醬汁, target: 每根通心粉都裹上醬、鍋底冒出小泡, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，依拌麵常識以小火 2 至 3 分鐘補寫。
+- id: a5
+  technique: tech/combine
+  term: 剩下的一半切達與科比傑克鋪在表面，撒上煙燻紅椒粉，蓋鍋蓋小火燜 1 分鐘至起司融化。
+  inputs: [s_coated, i_cheddar, i_colby, i_paprika]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表面起司, target: 起司融化、邊緣微微冒泡, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，表面起司只要融化即可，以小火 1 分鐘補寫。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱盛盤上桌, method: null, evidence: null, note: 補寫依據：起司冷卻後會變稠、結塊，起鍋就上桌。}
+  sensory_target: {color: 乳白偏金黃, taste: 奶香與起司鹹香濃厚, texture: 通心粉外軟內有嚼勁、醬汁濃稠能裹住麵條}
+notes: {total_min: '28', time_basis: 補寫依據：備料 12 分鐘＋煮麵 8 至 10 分鐘＋起司醬 3 至 4 分鐘＋拌合 2 至 3 分鐘＋表面 1 分鐘，約 28 分鐘；超過 30 分鐘，列為週末菜。}

@@ -1,0 +1,220 @@
+schema_version: '1.0'
+recipe:
+  id: jing_jiang_xie_huang_tang_bao.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jing_jiang_xie_huang_tang_bao
+  name:
+    zh_hant: 靖江蟹黃湯包
+    zh_hans: 靖江蟹黄汤包
+    en: "Jingjiang Crab Roe Soup Dumplings, Home Style"
+  variant: 家常版
+  summary: 雞骨與豬皮熬出膠質凝成皮凍，拌入蟹黃蟹肉包進薄皮，用電鍋蒸成一咬滿湯的大湯包。
+  cuisine:
+  - {id: cuisine/su, basis: 依清單歸為江蘇菜, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 依清單歸類的地區：江蘇, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：來源為一籠 6 只，每人 2 只，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 食物地圖〈靖江蟹黃湯包〉
+    url: "https://www.chinesefoodatlas.com/zh/foods/crab-roe-soup-dumplings/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：江蘇靖江蟹黃湯包的家用份量（一籠 6 只）與皮凍、和麵、包褶、蒸製完整流程。
+  extracted_by: [doubao]
+ingredients:
+- id: i_flour
+  concept: ing/high_gluten_flour
+  label: 高筋麵粉
+  role: 主料
+  qty: {value: 110, unit: g, raw_text: 面皮用高筋面粉110克, evidence: S1, status: sourced}
+- id: i_water_dough
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 50, unit: ml, raw_text: 水約 50 毫升, evidence: S1, status: sourced}
+- id: i_baking_soda
+  concept: ing/baking_soda
+  label: 食用純鹼
+  role: 調料
+  qty: {value: 0.3, unit: g, raw_text: 食用純鹼一小撮（約 0.3 克）, evidence: S1, status: sourced}
+- id: i_salt_dough
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 鹽約 2 克, evidence: S1, status: sourced}
+- id: i_chicken
+  concept: ing/chicken
+  label: 雞肉（老母雞）
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 皮凍用雞肉（最好是老母雞）100 克, evidence: S1, status: sourced}
+- id: i_pork_bone
+  concept: ing/pork_bone
+  label: 豬筒骨
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 豬筒骨 50 克, evidence: S1, status: sourced}
+- id: i_pork_skin
+  concept: ing/pork_skin
+  label: 豬皮
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 豬皮 150 克, evidence: S1, status: sourced}
+- id: i_water_stock
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水 1 升, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 11, unit: g, raw_text: 蔥 11 克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 2.5, unit: g, raw_text: 姜2.5克, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 料酒 15 克, evidence: S1, status: sourced}
+- id: i_salt_stock
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 4, unit: g, raw_text: 鹽 4～5 克, evidence: S1, status: sourced, note: 補寫依據：來源寫 4～5 公克，取 4 公克計入。}
+- id: i_crab_meat
+  concept: ing/crab_roe_meat
+  label: 蟹黃蟹肉
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 蒸熟拆好的大閘蟹蟹黃蟹肉 150 克, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 蘸食用薑絲和醋, evidence: S1, status: inferred, note: 補寫依據：來源蘸料未給份量，依一般家庭小碟沾食量估 3 大匙。}
+- id: i_ginger_shred
+  concept: ing/ginger_shred
+  label: 薑絲
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 蘸食用薑絲和醋, evidence: S1, status: inferred, note: 補寫依據：來源蘸料未給份量，依一般家庭小碟沾食量估 10 公克。}
+states:
+- {id: s_stock, label: 湯底, role: intermediate}
+- {id: s_stock_collagen, label: 濃湯, role: intermediate}
+- {id: s_stock_seasoned, label: 調味湯, role: intermediate}
+- {id: s_aspic, label: 皮凍, role: intermediate}
+- {id: s_filling, label: 蟹黃皮凍餡, role: intermediate}
+- {id: s_dough, label: 麵糰, role: intermediate}
+- {id: s_wrappers, label: 湯包皮, role: intermediate}
+- {id: s_assembled, label: 生湯包, role: intermediate}
+- {id: s_final, label: 靖江蟹黃湯包, role: final}
+actions:
+- id: a1
+  technique: tech/lu
+  term: 雞肉與豬筒骨加水、蔥、薑、米酒，小火熬 5 小時
+  inputs: [i_chicken, i_pork_bone, i_water_stock, i_scallion, i_ginger, i_cooking_wine]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 18000, max_s: 21600, raw: 小火熬 5 小時左右, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯面與雞肉, target: 浮沫撇淨、湯色轉濃，筷子能戳穿雞肉, method: 目測}
+  note: 補寫依據：水量一次加足，鍋蓋留小縫小火慢熬，中途補熱水避免乾鍋；以湯鍋取代砂鍋。
+- id: a2
+  technique: tech/lu
+  term: 撈出雞肉與豬筒骨，放入刮淨的豬皮再熬 1 小時，熬到湯發黏
+  inputs: [s_stock, i_pork_skin]
+  outputs: [s_stock_collagen]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 3600, max_s: 4200, raw: 再熬 1 小時, is_guide: true, status: sourced}
+  completion:
+  - {observe: 湯汁, target: 舀起掛在匙上一層、摸起來黏手, method: 目測}
+  note: 補寫依據：豬皮先刮掉肥油與殘毛、切小塊再下鍋；上限定為 70 分鐘，湯更稠就提前關火。
+- id: a3
+  technique: tech/combine
+  term: 撇去浮油，加鹽調味，濾掉渣料
+  inputs: [s_stock_collagen, i_salt_stock]
+  outputs: [s_stock_seasoned]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 不見大片浮油、湯汁清澈, method: 目測}
+  note: 補寫依據：來源未給撇油時間，趁熱撇油並以濾網濾渣約 5 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 放涼後冷藏 4 小時至凝固，約得 600 公克皮凍
+  inputs: [s_stock_seasoned]
+  outputs: [s_aspic]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 14400, max_s: 21600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯凍, target: 凝成可切塊的凍、按下有彈性, method: 目測}
+  note: 補寫依據：來源只寫冷藏到凝固未給時間，依一般家庭冰箱約 4 小時以上可凝固，冷藏隔夜更穩。
+- id: a5
+  technique: tech/combine
+  term: 皮凍切碎，拌入蟹黃蟹肉
+  inputs: [s_aspic, i_crab_meat]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 皮凍與蟹黃蟹肉拌勻、顆粒大小一致, method: 目測}
+  note: 補寫依據：來源未給拌餡時間，切丁後拌勻約 5 分鐘；皮凍切黃豆大小較不易戳破麵皮。
+- id: a6
+  technique: tech/combine
+  term: 麵粉、水、食用純鹼與鹽和成麵糰，揉勻後醒 45 分鐘
+  inputs: [i_flour, i_water_dough, i_baking_soda, i_salt_dough]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 2700, max_s: 2700, raw: 45 分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 麵糰, target: 表面光滑、按下會慢慢回彈, method: 目測}
+  note: 補寫依據：醒麵 45 分鐘依來源，蓋上濕布避免表面乾硬。
+- id: a7
+  technique: tech/cut
+  term: 分成 6 個約 26 公克的劑子，擀成直徑 13.5 公分、四周薄中間略厚的圓皮
+  inputs: [s_dough]
+  outputs: [s_wrappers]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 圓皮, target: 中央略厚、邊緣薄到透光, method: 目測}
+  note: 補寫依據：來源未給擀皮時間，切成 6 個劑子逐一擀開約 15 分鐘，桌面撒少許乾粉防沾。
+- id: a8
+  technique: tech/combine
+  term: 每張皮包約 125 公克餡，捏出 30 道細褶，收口小而緊
+  inputs: [s_wrappers, s_filling]
+  outputs: [s_assembled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 收口與包身, target: 收口捏緊、提起不漏湯, method: 目測}
+  note: 補寫依據：來源未給包餡時間，6 只約 15 分鐘；捏褶時一手托住底部避免破皮。
+- id: a9
+  technique: tech/lu
+  term: 電鍋外鍋加水，水開後蒸 6 分鐘，中途不掀蓋；起鍋後輕輕提到碟裡，配薑絲醋吃
+  inputs: [s_assembled]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 360, max_s: 360, raw: 蒸 6 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯包外觀, target: 皮透出餡色、湯汁在皮裡晃動，提起有墜手感, method: 目測}
+  note: 補寫依據：以電鍋外鍋一杯水取代蒸籠，水開後計時 6 分鐘；開關若先跳起，再加半杯水續蒸至時間到，全程不掀蓋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 3 分鐘內趁熱吃，先咬小口吸湯再吃皮, method: null, evidence: S1, note: 補寫依據：來源提到湯包出籠 3 分鐘內最好，放久皮會軟、湯轉溫。}
+  sensory_target: {color: 皮薄透亮、湯色金黃帶蟹黃, taste: 湯鮮醇厚、帶蟹香而不膩, texture: 皮薄滑韌、湯汁飽滿}
+notes: {total_min: '691', time_basis: 補寫依據：熬湯 300 分鐘、續熬 60 分鐘、撇油調味 5 分鐘、冷藏 240 分鐘、拌餡 5 分鐘、醒麵 45 分鐘、擀皮 15 分鐘、包餡 15 分鐘、蒸 6 分鐘，合計約 691 分鐘；超過 30 分鐘，屬週末菜，皮凍建議提前一天做好。}

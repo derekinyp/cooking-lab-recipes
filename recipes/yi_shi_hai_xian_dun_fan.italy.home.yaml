@@ -1,0 +1,158 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_hai_xian_dun_fan.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_hai_xian_dun_fan
+  name:
+    zh_hant: 義式海鮮燉飯
+    zh_hans: 義式海鮮燉飯
+    en: "Italian Seafood Rice, Home Style"
+  variant: 義式家常版
+  summary: 用橄欖油把洋蔥與鴻喜菇炒軟，加洋菇義大利麵醬煮成醬底，再把海鮮悶到鮮味釋放，最後拌進白飯，在家就能端出濕潤鮮甜的義式海鮮燉飯。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 菜名與做法源自義大利米食料理, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：海鮮主料約1050公克（花枝約300公克、蝦仁約150公克、蛤蜊約600公克），每人份100–120公克約4人份；白飯2.5杯約4碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈義式海鮮燉飯〉
+    url: "https://icook.tw/recipes/418010"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟只用此頁；材料為洋蔥、鴻喜菇、花枝、白蝦仁、蛤蜊、白飯與蘑菇口味義大利麵醬。
+  extracted_by: [doubao]
+ingredients:
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 1顆, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/shimeji
+  label: 鴻喜菇
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 鴻喜菇 1包, evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, status: inferred, note: 補寫依據：來源只寫適量，抓約1大匙，去腥與煮醬汁各用一半。}
+- id: i_squid
+  concept: ing/squid
+  label: 花枝
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 花枝 2尾, evidence: S1, status: sourced}
+- id: i_pasta_sauce
+  concept: ing/mushroom_pasta_sauce
+  label: 洋菇義大利麵醬
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: progo義大利麵醬（蘑菇） 1瓶, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 白蝦仁
+  role: 主料
+  qty: {value: 15, unit: piece, raw_text: 白蝦仁 15尾, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, status: inferred, note: 補寫依據：來源只寫適量，抓約2大匙，足以鋪滿平底鍋底。}
+- id: i_clam
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 蛤蜊 1斤, evidence: S1, status: sourced, note: 補寫依據：來源以1斤標示，依1台斤約600公克換算成公克。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 200, unit: ml, qualitative: 適量, status: inferred, note: 補寫依據：來源只寫適量，抓約200毫升，把醬汁稀釋到能淹過海鮮。}
+- id: i_rice
+  concept: ing/steamed_rice
+  label: 白飯
+  role: 主料
+  qty: {value: 2.5, unit: cup, raw_text: 白飯 2.5杯米, evidence: S1, status: sourced}
+states:
+- {id: s_veg_prep, label: 洋蔥丁與鴻喜菇丁, role: intermediate}
+- {id: s_seafood_prep, label: 處理好的海鮮, role: intermediate}
+- {id: s_aromatics, label: 炒軟的洋蔥與鴻喜菇, role: intermediate}
+- {id: s_sauce_base, label: 洋菇醬汁底, role: intermediate}
+- {id: s_seafood_cooked, label: 醬汁悶煮海鮮, role: intermediate}
+- {id: s_final, label: 義式海鮮燉飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥與鴻喜菇洗淨後切丁
+  inputs: [i_onion, i_mushroom]
+  outputs: [s_veg_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 洋蔥與鴻喜菇, target: 切成大小相近的小丁, method: 目測}
+  note: 補寫依據：來源只寫洗淨切丁，切法依一般家庭習慣切成約1公分見方的小丁。
+- id: a2
+  technique: tech/marinate
+  term: 蝦仁淋米酒去腥，花枝切圈，蛤蜊沖洗乾淨
+  inputs: [i_shrimp, i_squid, i_clam, i_cooking_wine]
+  outputs: [s_seafood_prep]
+  tool: tool/bowl
+  completion:
+  - {observe: 蝦仁, target: 表面均勻沾到米酒、不再有腥味, method: 目測}
+  - {observe: 蛤蜊, target: 外殼沒有殘沙與雜質, method: 目測}
+  note: 補寫依據：來源寫蝦仁洗淨倒米酒去腥（也可省略）、花枝切圈、蛤蜊買吐過沙的洗淨即可，未給時間。
+- id: a3
+  technique: tech/stir_fry
+  term: 平底鍋倒橄欖油開中火，下洋蔥與鴻喜菇炒至半透明
+  inputs: [i_olive_oil, s_veg_prep]
+  outputs: [s_aromatics]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 平底鍋倒入橄欖油開中火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與鴻喜菇, target: 洋蔥呈半透明、鴻喜菇出水變軟, method: 目測}
+  note: 補寫依據：來源只寫炒至半透明，未給時間；依炒菜常識以中火炒3–5分鐘。
+- id: a4
+  technique: tech/combine
+  term: 加入洋菇義大利麵醬、水與米酒煮成醬底
+  inputs: [s_aromatics, i_pasta_sauce, i_water, i_cooking_wine]
+  outputs: [s_sauce_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 醬汁滾起、拌勻沒有結塊, method: 目測}
+  note: 補寫依據：來源只寫加入醬、水與米酒，未給時間與火力，沿用前一步的中火，煮至滾起約1–2分鐘。
+- id: a5
+  technique: tech/stir_fry
+  term: 倒入海鮮拌炒一下，蓋鍋蓋悶煮至蛤蜊全開
+  inputs: [s_sauce_base, s_seafood_prep]
+  outputs: [s_seafood_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊, target: 外殼全部打開, method: 目測}
+  - {observe: 蝦仁與花枝, target: 蝦仁轉紅、花枝由透明變白, method: 目測}
+  note: 補寫依據：來源只寫悶煮至蛤蜊全開，未給時間；以中火悶5–8分鐘，蛤蜊開殼即表示熟，悶久肉會變硬。
+- id: a6
+  technique: tech/combine
+  term: 加入白飯攪拌均勻後起鍋
+  inputs: [s_seafood_cooked, i_rice]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 飯粒與醬汁, target: 飯粒均勻裹上醬汁、還保持粒粒分明就起鍋, method: 目測}
+  note: 補寫依據：來源寫白飯易吸汁，不要煮太久以免過於軟爛，因此拌飯時轉小火，約拌半分鐘到1分鐘即起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱盛盤，溫熱時吃完, method: null, evidence: null, note: 補寫依據：白飯放涼後會繼續吸汁變糊，趁熱上桌最好吃。}
+  sensory_target: {color: 醬汁呈橘紅色、飯粒均勻沾上醬色, taste: 蛤蜊與蝦的鮮甜加上洋菇醬的濃郁菇香, texture: 飯粒吸汁但不爛、海鮮彈牙}
+notes: {total_min: '22', time_basis: 補寫依據：備料約8分鐘，炒料4分鐘、下醬汁2分鐘、悶煮7分鐘、拌飯1分鐘，合計約22分鐘，30 分鐘內，屬平日可做。}

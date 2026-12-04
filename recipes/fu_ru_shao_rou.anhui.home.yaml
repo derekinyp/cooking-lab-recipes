@@ -1,0 +1,153 @@
+schema_version: '1.0'
+recipe:
+  id: fu_ru_shao_rou.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_ru_shao_rou
+  name:
+    zh_hant: 腐乳燒肉
+    zh_hans: 腐乳烧肉
+    en: "Braised Pork Belly with Red Fermented Tofu, Home Style"
+  variant: 家常版
+  summary: 整塊五花肉汆燙後與紅腐乳、醬油、紹興酒小火慢燉，肉軟醬香，鋪在汆燙青江菜上淋芡汁上桌。
+  cuisine:
+  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料五花肉400公克，依肉類主菜每人100–120公克生重估算約3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈腐乳燒肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-2433"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，出自《40道必學燒肉料理》，材料分調味料A、B兩組，作法四步完整，份量與時間均照此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 五花肉400公克, evidence: S1, status: sourced}
+- id: i_bok_choy
+  concept: ing/bok_choy
+  label: 青江菜
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 青江菜200公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 蔥30公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑20公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 水1000CC, evidence: S1, status: sourced}
+- id: i_red_fermented_tofu
+  concept: ing/red_fermented_tofu
+  label: 紅腐乳
+  role: 調料
+  qty: {value: 40, unit: g, raw_text: 紅腐乳40公克, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 100, unit: ml, raw_text: 醬油100CC, evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 細糖
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 細糖3大匙, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 紹興酒2大匙, evidence: S1, status: sourced}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉水1茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 香油1茶匙, evidence: S1, status: sourced}
+states:
+- {id: s_blanched_pork, label: 汆燙好的五花肉, role: intermediate}
+- {id: s_braised_pork, label: 燉軟的五花肉, role: intermediate}
+- {id: s_braise_sauce, label: 燉肉醬汁, role: intermediate}
+- {id: s_blanched_bokchoy, label: 燙熟青江菜, role: intermediate}
+- {id: s_plated, label: 肉與菜鋪盤, role: intermediate}
+- {id: s_final, label: 腐乳燒肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 煮一鍋水至滾，整塊五花肉下鍋汆燙去血水；青江菜洗淨切去尾部再對切，蔥切小段，薑拍鬆
+  inputs: [i_pork_belly]
+  outputs: [s_blanched_pork]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 煮一鍋水至滾, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 汆燙約2分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 五花肉表面, target: 血水浮沫浮出、肉色轉白, method: 目測}
+  note: 補寫依據：來源以煮至滾描述，水量大火加熱；汆燙時間依來源為2分鐘；青江菜、蔥、薑的切法依來源同句處理。
+- id: a2
+  technique: tech/braise_red
+  term: 蔥段與薑鋪在鍋底，擺入汆燙好的五花肉，倒入拌勻的紅腐乳、醬油、細糖、紹興酒與水，大火煮開後蓋鍋轉小火燉至湯汁略收，挑去蔥、薑
+  inputs: [s_blanched_pork, i_scallion, i_ginger, i_water, i_red_fermented_tofu, i_soy_sauce, i_white_sugar, i_shaoxing_wine]
+  outputs: [s_braised_pork, s_braise_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 以大火煮開後，蓋上鍋蓋，再關小火煮約1個半小時, evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: 約1個半小時, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁, target: 略收乾、醬色轉紅亮, method: 目測}
+  - {observe: 五花肉, target: 筷子一戳就穿, method: 試戳}
+  note: 補寫依據：家中無砂鍋，改用湯鍋；火力與時間照來源，大火煮開後轉小火。
+- id: a3
+  technique: tech/blanch
+  term: 青江菜放入滾水燙熟，撈起鋪在盤底
+  inputs: [i_bok_choy]
+  outputs: [s_blanched_bokchoy]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水中燙熟, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青江菜, target: 葉片轉翠綠、菜梗稍軟, method: 目測}
+  note: 補寫依據：來源未寫燙菜時間，依汆燙綠葉蔬菜大火30–60秒。
+- id: a4
+  technique: tech/combine
+  term: 將燉好的五花肉排放到鋪了青江菜的盤上
+  inputs: [s_blanched_bokchoy, s_braised_pork]
+  outputs: [s_plated]
+  tool: tool/bowl
+  completion:
+  - {observe: 盤面, target: 青江菜鋪底、五花肉整塊置中, method: 目測}
+  note: 補寫依據：來源為排放至盤上，盛盤容器以家中現有深盤操作。
+- id: a5
+  technique: tech/combine
+  term: 燉肉湯汁煮滾，加入太白粉水勾芡，灑上香油，淋在五花肉上
+  inputs: [s_braise_sauce, i_starch_slurry, i_sesame_oil, s_plated]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 將作法2的湯汁煮至滾, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 略為濃稠、能附著在肉上, method: 目測}
+  note: "補寫依據：來源未寫勾芡加熱時間，依醬汁煮滾後中火1–2分鐘；太白粉水為太白粉與水1:1調勻。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 淋汁後趁熱上桌，30分鐘內食用完畢, method: null, evidence: null, note: 補寫依據：含芡汁的醬汁放涼會結凍，起鍋後即時上桌。}
+  sensory_target: {color: 醬汁紅亮、青江菜翠綠, taste: 鹹香中帶腐乳的發酵甘味, texture: 五花肉軟嫩、肥而不膩}
+notes: {total_min: '110', time_basis: 補寫依據：備料約15分鐘、汆燙2分鐘、燉煮90分鐘、燙菜與勾芡約3分鐘，合計約110分鐘；超過 30 分鐘，屬週末菜。}
