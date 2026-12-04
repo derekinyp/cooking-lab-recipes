@@ -1,0 +1,207 @@
+schema_version: '1.0'
+recipe:
+  id: ying_shi_zha_yu_shu_tiao.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_shi_zha_yu_shu_tiao
+  name:
+    zh_hant: 英式炸魚薯條
+    zh_hans: 英式炸鱼薯条
+    en: "Fish and Chips, Home Style"
+  variant: 家常版
+  summary: 用啤酒調成的麵糊裹住比目魚下鍋油炸，搭配先煮後兩段式酥炸的馬鈴薯條，沾塔塔醬一起吃。
+  cuisine:
+  - {id: cuisine/british, basis: 依清單歸為英國菜, claim: primary, evidence: S1}
+  - {id: region/uk, basis: 依清單歸類的地區：英國, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料魚肉 400 公克，依肉類主菜每人 100–120 公克生重估算，取 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Cookpad 台灣〈\U0001F1EC\U0001F1E7英式炸魚薯條Fish&Chips〉"
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/14781628"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：提供材料份量、啤酒麵糊比例、比目魚醃製、馬鈴薯兩段式油炸與塔塔醬做法
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/flounder
+  label: 比目魚
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 比目魚 400 克, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 馬鈴薯 2 顆, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 鹽 1 大匙, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/paprika
+  label: 匈牙利紅椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 匈牙利紅椒粉 1 茶匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 香料
+  qty: {value: 0.5, unit: tbsp, raw_text: 黑胡椒粉 1/2 大匙, evidence: S1, status: sourced}
+- id: i_garlic_powder
+  concept: ing/garlic_powder
+  label: 大蒜粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 大蒜粉 1 茶匙, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 中筋麵粉 100 克, evidence: S1, status: sourced}
+- id: i_corn_starch
+  concept: ing/starch
+  label: 玉米粉
+  role: 芡粉
+  qty: {value: 100, unit: g, raw_text: 玉米粉 100 克, evidence: S1, status: sourced}
+- id: i_baking_soda
+  concept: ing/baking_soda
+  label: 小蘇打粉
+  role: 輔料
+  qty: {value: 1, unit: tsp, raw_text: 小蘇打粉 1 茶匙, evidence: S1, status: sourced}
+- id: i_beer
+  concept: ing/beer
+  label: 德國啤酒
+  role: 液體
+  qty: {value: 220, unit: ml, raw_text: 德國啤酒 220 cc, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.25, unit: piece, raw_text: 洋蔥 1/4 顆, evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 輔料
+  qty: {value: 4, unit: clove, raw_text: 紅蔥頭 4 瓣, evidence: S1, status: sourced}
+- id: i_pickled_cucumber
+  concept: ing/pickled_cucumber
+  label: 酸小黃瓜
+  role: 輔料
+  qty: {value: 5, unit: piece, raw_text: 酸黃瓜 5 條, evidence: S1, status: sourced}
+- id: i_mayonnaise
+  concept: ing/mayonnaise
+  label: 美乃滋
+  role: 調料
+  qty: {value: 100, unit: g, raw_text: 美乃滋 100 克, evidence: S1, status: sourced}
+states:
+- {id: s_batter, label: 啤酒麵糊, role: intermediate}
+- {id: s_marinated_fish, label: 醃好的比目魚, role: intermediate}
+- {id: s_potato_sticks, label: 煮過的馬鈴薯條, role: intermediate}
+- {id: s_potato_first_fry, label: 初炸薯條, role: intermediate}
+- {id: s_fries, label: 酥炸馬鈴薯條, role: intermediate}
+- {id: s_fried_fish, label: 炸比目魚, role: intermediate}
+- {id: s_tartar_sauce, label: 塔塔醬, role: intermediate}
+- {id: s_final, label: 英式炸魚薯條, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 量好麵糊材料，慢慢倒入啤酒拌勻，靜置30分鐘
+  inputs: [i_flour, i_corn_starch, i_baking_soda, i_paprika, i_black_pepper, i_garlic_powder, i_beer]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 靜置30分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 麵糊, target: 粉料完全拌開、沒有乾粉顆粒，質地濃稠可掛在攪拌棒上, method: 目測}
+  note: 補寫依據：靜置時間依來源為 30 分鐘，讓小蘇打與啤酒作用、麵糊更均勻
+- id: a2
+  technique: tech/marinate
+  term: 比目魚洗淨去骨，雙面抹鹽，加醃料靜置20分鐘
+  inputs: [i_fish, i_salt]
+  outputs: [s_marinated_fish]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 靜置20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 魚肉, target: 表面均勻沾上鹽與醃料，肉質摸起來扎實, method: 目測與觸摸}
+  note: 補寫依據：魚肉以紙巾擦乾再抹鹽，不沖水；醃 20 分鐘依來源標示
+- id: a3
+  technique: tech/blanch
+  term: 馬鈴薯洗淨切條，滾水煮2分鐘
+  inputs: [i_potato]
+  outputs: [s_potato_sticks]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: 滾水煮2分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 馬鈴薯條, target: 外層略軟、筷子戳得進去但中心還帶硬, method: 筷子戳與目測}
+  note: 補寫依據：來源只寫滾水，火力依常識表汆燙用大火至大火 20–180 秒；煮 2 分鐘依來源
+- id: a4
+  technique: tech/combine
+  term: 水份瀝乾後，先以180度炸熟
+  inputs: [s_potato_sticks]
+  outputs: [s_potato_first_fry]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    temperature: {target: oil, min_c: null, max_c: null, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 馬鈴薯條, target: 邊緣轉金黃、筷子戳得穿，撈起時聲音轉小, method: 目測與筷子戳}
+  note: 補寫依據：來源寫 180 度炸熟但沒寫時間，依常識表中大火炸至熟成約 3–4 分鐘；火力以中大火對應 180 度油溫
+- id: a5
+  technique: tech/combine
+  term: 再以210度炸至酥脆
+  inputs: [s_potato_first_fry]
+  outputs: [s_fries]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    temperature: {target: oil, min_c: null, max_c: null, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 馬鈴薯條, target: 表面金黃酥脆、敲起來有清脆聲音, method: 目測與聽聲音}
+  note: 補寫依據：來源只寫 210 度炸至酥脆，時間依常識表以大火短時間搶酥約 1–2 分鐘
+- id: a6
+  technique: tech/combine
+  term: 魚片裹上麵糊，180度炸熟瀝油備用
+  inputs: [s_marinated_fish, s_batter]
+  outputs: [s_fried_fish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    temperature: {target: oil, min_c: null, max_c: null, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 炸魚, target: 外殼金黃、魚肉變白不透明，筷子戳得穿且流出清澈汁液, method: 目測與筷子戳}
+  note: 補寫依據：來源寫 180 度炸熟，時間依常識表以中大火炸 3–5 分鐘；魚肉中心須達 63°C 以上（後台食安值，不以溫度計量，改用筷子戳穿與汁液清澈判斷）
+- id: a7
+  technique: tech/combine
+  term: 塔塔醬材料切碎拌勻
+  inputs: [i_onion, i_shallot, i_pickled_cucumber, i_mayonnaise]
+  outputs: [s_tartar_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 塔塔醬, target: 材料分布均勻、舀起時帶濃稠感不會流散, method: 目測}
+  note: 補寫依據：來源沒寫拌醬時間，依一般家庭切碎拌勻約 3–5 分鐘；洋蔥、紅蔥頭、酸黃瓜先切細再拌
+- id: a8
+  technique: tech/combine
+  term: 擺盤即完成
+  inputs: [s_fries, s_fried_fish, s_tartar_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 成品, target: 薯條與炸魚表面仍酥、塔塔醬另放一旁, method: 目測}
+  note: 補寫依據：來源寫擺盤即完成，盛盤時間依一般家庭約 1–2 分鐘；炸物起鍋後盡快上桌
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，塔塔醬冰涼另放一旁，10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：炸物放涼會回軟，依一般家庭上桌習慣抓 10 分鐘內}
+  sensory_target: {color: 炸魚外殼金黃、薯條金黃帶深邊, taste: 啤酒麵糊帶麥香與紅椒粉香氣，塔塔醬酸香解膩, texture: 外殼酥脆、魚肉軟嫩、薯條外酥內鬆}
+notes: {total_min: '60', time_basis: 補寫依據：備料約 10 分鐘，麵糊靜置 30 分鐘與魚肉醃 20 分鐘可同時進行，加上煮薯條 2 分鐘、兩段油炸 5 分鐘、炸魚 5 分鐘、拌醬 5 分鐘與盛盤 2 分鐘，合計約 60 分鐘，屬週末菜}

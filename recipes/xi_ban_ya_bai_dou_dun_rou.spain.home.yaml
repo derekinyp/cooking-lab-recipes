@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: xi_ban_ya_bai_dou_dun_rou.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_ban_ya_bai_dou_dun_rou
+  name:
+    zh_hant: 西班牙白豆燉肉
+    zh_hans: 西班牙白豆炖肉
+    en: "Spanish White Bean Pork Stew, Home Style"
+  variant: 西班牙家常版
+  summary: 奶油炒香洋蔥與紅蘿蔔，豬肉加番茄泥燉出濃湯，最後拌入罐頭白豆。
+  cuisine:
+  - {id: cuisine/spanish, basis: 依清單歸為西班牙菜, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 依清單歸類的地區：西班牙, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料豬肉 270 公克，依每人 100–120 公克生重估算約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈西班牙白豆燉肉〉
+    url: "https://icook.tw/recipes/180314"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與作法步驟全部取自本頁，未與其他來源混拼。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork
+  label: 豬肉
+  role: 主料
+  qty: {value: 270, unit: g, raw_text: 豬肉 270g, evidence: S1, status: sourced}
+- id: i_beans
+  concept: ing/dried_white_beans
+  label: 白豆（罐頭）
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 白豆(罐頭) 200g, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥 半顆, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 紅蘿蔔 半顆, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 10, unit: g, qualitative: 適量, raw_text: 奶油 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取炒鍋爆香常用量約 10 公克。}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄泥
+  role: 調料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 番茄泥 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取 2 大匙作為燉汁的番茄底。}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 500, unit: ml, qualitative: 適量, raw_text: 加入適量清水, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量清水，取約 500 毫升可淹過材料。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 塩 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，先下 1 小匙，起鍋前再試味補足。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取 1 小匙。}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 月桂葉 3片, evidence: S1, status: sourced}
+- id: i_italian_spice
+  concept: ing/italian_seasoning
+  label: 義式香料
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 義式香料 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，取 1 小匙。}
+states:
+- {id: s_pork_boiled, label: 預煮過的豬肉塊, role: intermediate}
+- {id: s_aromatics, label: 炒香的洋蔥與紅蘿蔔, role: intermediate}
+- {id: s_pork_tomato, label: 沾裹番茄泥的豬肉, role: intermediate}
+- {id: s_stew, label: 燉入味的豬肉湯汁, role: intermediate}
+- {id: s_final, label: 西班牙白豆燉肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 豬肉用紙巾擦乾後切小塊，放入湯鍋加水淹過，小火煮 20 分鐘，撈出備用。
+  inputs: [i_pork, i_water]
+  outputs: [s_pork_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火煮20分鐘, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 小火煮20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉塊, target: 表面完全變色、切面不再生紅, method: 目測}
+  note: 補寫依據：來源用高壓鍋，家中沒有高壓鍋，改用湯鍋加水小火煮，時間照來源 20 分鐘；生肉以擦乾取代沖洗。
+- id: a2
+  technique: tech/aromatics
+  term: 炒鍋放入奶油加熱至融化，下洋蔥丁與紅蘿蔔炒出香味。
+  inputs: [i_butter, i_onion, i_carrot]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥丁, target: 呈半透明、邊緣微軟且香氣明顯, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫炒出香味，未寫火力與時間，依爆香常識以中小火 30–120 秒。
+- id: a3
+  technique: tech/stir_fry
+  term: 加入預煮豬肉翻炒至表面變色，再下番茄泥拌炒均勻。
+  inputs: [s_pork_boiled, s_aromatics, i_tomato_paste]
+  outputs: [s_pork_tomato]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肉與番茄泥, target: 豬肉全面變色、番茄泥均勻裹上呈紅色, method: 目測}
+  note: 補寫依據：來源只寫翻炒至變色、加入番茄泥，未寫火力與時間，依炒的常識以中大火 60–300 秒。
+- id: a4
+  technique: tech/combine
+  term: 加入清水、月桂葉、義式香料、鹽與黑胡椒，加蓋大火燒開後轉小火燜煮 20 分鐘。
+  inputs: [s_pork_tomato, i_water, i_bay_leaf, i_italian_spice, i_salt, i_black_pepper]
+  outputs: [s_stew]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 加蓋大火燒開，小火燜煮20分鐘, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 小火燜煮20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉與湯汁, target: 筷子戳得穿豬肉、湯汁微滾略收, method: 目測與試吃}
+  note: 補寫依據：燒開後轉小火燜煮，時間照來源 20 分鐘；以炒鍋加蓋燜煮，不另換湯鍋。
+- id: a5
+  technique: tech/combine
+  term: 放入瀝乾的罐頭白豆拌勻，加熱至湯汁微滾即可起鍋。
+  inputs: [s_stew, i_beans]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白豆與湯汁, target: 白豆熱透、湯汁微滾即關火, method: 目測與試吃}
+  note: 補寫依據：來源只寫放入白豆加熱，未寫火力與時間，依煮的常識以中小火 180–300 秒；白豆最後下鍋以免煮散。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌, method: null, evidence: null, note: 補寫依據：燉菜降溫後油脂凝結、白豆口感變硬，宜趁熱食用。}
+  sensory_target: {color: 湯汁呈紅褐醬色，白豆與紅蘿蔔分明, taste: 番茄微酸、奶油與肉香濃，鹹淡適中, texture: 豬肉軟嫩、白豆綿鬆}
+notes: {total_min: '60', time_basis: 補寫依據：備料約 10 分鐘，煮肉 20 分鐘、爆香與拌炒約 5 分鐘、燜煮 20 分鐘、加白豆加熱約 5 分鐘，合計約 60 分鐘；超過 20 分鐘，屬週末菜。}

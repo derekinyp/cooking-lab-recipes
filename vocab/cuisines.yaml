@@ -51,6 +51,7 @@ tradition:
     - {id: cuisine/peruvian, zh: 秘魯菜, alt: [秘魯式], en: Peruvian cuisine, group: 西菜, source: SELF, note: "秘魯炒牛肉 2026-12-04 06:42 振達核准上架"}
     - {id: cuisine/polish, zh: 波蘭菜, alt: [波蘭式], en: Polish cuisine, group: 西菜, source: SELF, note: "第 10 批 2026-12-04"}
     - {id: cuisine/hungarian, zh: 匈牙利菜, alt: [匈牙利式], en: Hungarian cuisine, group: 西菜, source: SELF, note: "第 10 批 2026-12-04"}
+    - {id: cuisine/norwegian, zh: 挪威菜, alt: [挪威式], en: Norwegian cuisine, group: 西菜, source: SELF, note: "第 11 批 2026-12-04"}
     - {id: cuisine/russian, zh: 俄羅斯菜, alt: [俄式], en: Russian cuisine, group: 西菜, source: SELF, note: "第 8 批 2026-12-04"}
 region:
   scheme: region
@@ -116,6 +117,7 @@ region:
     - {id: region/hungary, zh: 匈牙利}
     - {id: region/russia, zh: 俄羅斯}
     - {id: region/mexico, zh: 墨西哥}
+    - {id: region/norway, zh: 挪威}
     - {id: region/belgium, zh: 比利時}
     - {id: region/japan, zh: 日本}
     - {id: region/korea, zh: 韓國}
