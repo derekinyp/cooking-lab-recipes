@@ -747,3 +747,6 @@ concepts:
   - {id: ing/egg_noodle, zh: 廣式雞蛋麵, note: "鮮蝦雲吞麵 2026-12-02"}
   - {id: ing/dried_flatfish, zh: 扁魚乾, note: "鮮蝦雲吞麵 2026-12-02"}
   - {id: ing/yellow_chive, zh: 韭黃末, note: "鮮蝦雲吞麵 2026-12-02"}
+  - {id: ing/abalone, zh: 南日鮑, note: "竹香南日鮑 2026-12-02"}
+  - {id: ing/lamb_fat, zh: 羊油, note: "太和羊肉板麵 2026-12-02"}
+  - {id: ing/greens, zh: 青菜, note: "太和羊肉板麵 2026-12-02"}

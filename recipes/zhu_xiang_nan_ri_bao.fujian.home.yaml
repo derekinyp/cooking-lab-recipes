@@ -1,0 +1,215 @@
+schema_version: '1.0'
+recipe:
+  id: zhu_xiang_nan_ri_bao.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhu_xiang_nan_ri_bao
+  name:
+    zh_hant: 竹香南日鮑
+    zh_hans: 竹香南日鲍
+    en: "Bamboo-Scented Nanri Abalone, Home Style"
+  variant: 家常版
+  summary: 鮑魚以米酒與薑片去腥，鋪在新鮮竹葉上進電鍋蒸，淋上用醬油與蠔油收成的鮑汁，最後澆一匙熱油，海味鮮甜帶竹香。
+  cuisine:
+  - {id: region/fujian, basis: 主料南日鮑為福建外海特產, claim: origin_claim, evidence: S1}
+  - {id: cuisine/min, basis: 依清單歸為福建菜, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源寫 2–3 人份，本檔取 2 人份（4 隻鮑魚，每人 2 隻）。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 古橋之約網〈今日分享一份竹香南日鮑的家常簡化做法〉
+    url: "http://www.wlchinasjz.com/article/x36797.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、材料與六個步驟僅依此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_abalone
+  concept: ing/abalone
+  label: 南日鮑（去殼淨肉）
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 中等大小南日鮑, evidence: S1, status: sourced, note: 來源寫「4 隻」，選已去殼的淨肉可省去處理內臟的工夫。}
+- id: i_bamboo
+  concept: ing/bamboo_leaf
+  label: 新鮮竹段（或鮮粽葉、乾竹蓀）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 新鮮毛竹段1節, evidence: S1, status: sourced}
+  note: 取竹段上的葉片鋪盤；買不到毛竹段可用新鮮粽葉或泡軟的乾竹蓀替代。
+- id: i_ginger
+  concept: ing/ginger_slice
+  label: 薑片
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 薑片3片, evidence: S1, status: sourced}
+  note: 1 片用於抓醃，其餘 2 片塞在鮑魚縫隙。
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: 蔥段2段, evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 生抽1勺, evidence: S1, status: sourced}
+  note: 來源的「勺」以 1 大匙計。
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 0.5, unit: tbsp, raw_text: 蠔油半勺, evidence: S1, status: sourced}
+  note: 來源的「半勺」以半大匙計。
+- id: i_dark_soy
+  concept: ing/soy_sauce_dark
+  label: 蔭油
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 少許老抽調色, evidence: S1, status: inferred, note: 補寫依據：來源寫少許老抽調色，取 1 小匙。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 白砂糖小半勺, evidence: S1, status: sourced}
+  note: 來源的「小半勺」以半小匙計。
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 清水2勺, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty: {value: 0.5, unit: tsp, raw_text: 澱粉小半勺, evidence: S1, status: sourced}
+  note: 來源寫干澱粉小半勺，直接拌進鮑汁，不另調太白粉水。
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 加1勺料酒、1片姜抓匀, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 熱油淋一下, evidence: S1, status: inferred, note: 補寫依據：來源寫熱油淋一下未給量，取 1 大匙。}
+- id: i_cup_water
+  concept: ing/water
+  label: 電鍋外鍋水
+  role: 液體
+  qty: {value: 0.25, unit: cup, raw_text: 水燒開之後, evidence: S1, status: inferred, note: 補寫依據：來源為鍋中水滾後蒸 3 分鐘，改用電鍋時外鍋加 1/4 杯水。}
+states:
+- {id: s_abalone_scored, label: 刮淨切花的鮑肉, role: intermediate}
+- {id: s_abalone_marinated, label: 米酒薑片醃過的鮑肉, role: intermediate}
+- {id: s_sauce, label: 家常鮑汁, role: intermediate}
+- {id: s_assembled, label: 鋪好竹葉與鮑魚的深盤, role: intermediate}
+- {id: s_steamed, label: 蒸好的竹香鮑魚, role: intermediate}
+- {id: s_sauce_thickened, label: 收濃的鮑汁, role: intermediate}
+- {id: s_sauced, label: 淋好鮑汁的鮑魚, role: intermediate}
+- {id: s_hot_oil, label: 熱食用油, role: intermediate}
+- {id: s_final, label: 竹香南日鮑, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 刮淨鮑肉表面黑膜、切十字花刀
+  inputs: [i_abalone]
+  outputs: [s_abalone_scored]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鮑肉表面, target: 黑膜刮淨、表面切出十字花刀，深度到三分之二且不切斷, method: 目視}
+  note: 補寫依據：來源只寫刮洗黑膜與切花刀、深度到三分之二，未給時間；四隻鮑魚約 2–3 分鐘。刮淨後用紙巾擦乾再醃，較容易沾附。
+- id: a2
+  technique: tech/marinate
+  term: 加米酒與薑片抓勻、醃 10 分鐘
+  inputs: [s_abalone_scored, i_wine, i_ginger]
+  outputs: [s_abalone_marinated]
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 醃10分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鮑肉, target: 表面均勻沾上米酒、聞起來沒有腥味, method: 目視與嗅覺}
+  note: 來源寫加 1 勺料酒與 1 片薑抓勻、醃 10 分鐘；米酒與薑片用量照來源，未另加調味。
+- id: a3
+  technique: tech/combine
+  term: 調家常鮑汁
+  inputs: [i_soy, i_oyster_sauce, i_dark_soy, i_sugar, i_water, i_starch]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鮑汁, target: 太白粉完全化開、碗底沒有粉粒沉澱, method: 目視}
+  note: 補寫依據：來源只寫全部倒進碗裡攪勻，未給時間，取 1–2 分鐘。
+- id: a4
+  technique: tech/combine
+  term: 深盤鋪竹葉、擺上鮑魚
+  inputs: [s_abalone_marinated, i_bamboo, i_ginger, i_scallion]
+  outputs: [s_assembled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 盤面, target: 竹葉鋪滿盤底、鮑魚不重疊，薑片與蔥段塞在鮑魚之間, method: 目視}
+  note: 補寫依據：來源寫深盤底部鋪竹葉、鮑魚擺上面、薑片與蔥段放縫隙，未給時間，取 2–3 分鐘。
+- id: a5
+  technique: tech/steam
+  term: 電鍋外鍋加水、蒸 3 分鐘
+  inputs: [s_assembled, i_cup_water]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 大火蒸3分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 鮑肉, target: 表面轉白、花刀處微微綻開，筷子輕戳有彈性, method: 目視與筷子輕戳}
+  note: 補寫依據：來源以鍋中水滾後大火蒸 3 分鐘、立刻關火；本版改用電鍋，外鍋加 1/4 杯水，開關跳起就取出，時間以 3 分鐘為準。
+- id: a6
+  technique: tech/thicken
+  term: 蒸汁倒回鮑汁、小火收濃
+  inputs: [s_steamed, s_sauce]
+  outputs: [s_sauce_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火加熱到微微濃稠, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+    thickening: {type: 薄芡, starch_ref: i_starch}
+  completion:
+  - {observe: 鮑汁, target: 湯勺劃過會留下一道痕，汁液能薄薄附在鮑魚上, method: 目視}
+  note: 補寫依據：來源只寫小火加熱到微微濃稠，未給時間；小火邊攪 1–2 分鐘即可。
+- id: a7
+  technique: tech/plate
+  term: 鮑汁淋上鮑魚
+  inputs: [s_steamed, s_sauce_thickened]
+  outputs: [s_sauced]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鮑魚表面, target: 每隻鮑魚都淋到鮑汁、盤底留一層薄汁, method: 目視}
+  note: 補寫依據：來源寫把鮑汁直接淋在蒸好的鮑魚上，未給時間，取半分鐘到 1 分鐘。
+- id: a8
+  technique: tech/heat_oil
+  term: 燒熱食用油
+  inputs: [i_oil]
+  outputs: [s_hot_oil]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 油面, target: 油面出現細微波紋、邊緣微微起煙, method: 目視}
+  note: 補寫依據：來源只寫熱油淋一下，未給火力與時間；中火 1–1.5 分鐘，油面起波紋即可，不要燒到大量冒煙。
+- id: a9
+  technique: tech/drizzle_hot_oil
+  term: 盤邊擺竹葉碎、淋上熱油
+  inputs: [s_sauced, s_hot_oil, i_bamboo]
+  outputs: [s_final]
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 香氣, target: 熱油淋下後竹香與油香同時冒出, method: 嗅覺}
+  note: 補寫依據：來源寫最後在盤子邊緣擺一小撮新鮮竹葉碎、熱油淋一下，未給時間；竹葉碎取竹段上較嫩的葉片剪碎。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，淋油後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：鮑魚放涼後肉質轉硬，宜趁熱上桌。}
+  sensory_target: {color: 鮑肉白潤、鮑汁呈琥珀色亮澤, taste: 海味鮮甜、醬香與竹香清爽不膩, texture: 鮑肉彈嫩帶汁，吸了湯汁的竹蓀或粽葉軟嫩}
+notes: {total_min: '25', time_basis: 補寫依據：切洗 2–3 分鐘、抓醃 10 分鐘、調汁 1–2 分鐘、擺盤 2–3 分鐘、電鍋蒸 3 分鐘、收汁 1–2 分鐘、淋汁 0.5–1 分鐘、熱油 1–1.5 分鐘、擺竹葉淋油 0.5–1 分鐘，合計約 21–27 分鐘，取 25 分鐘；超過 20 分鐘，屬週末菜。}
