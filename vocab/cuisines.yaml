@@ -50,6 +50,7 @@ tradition:
     - {id: cuisine/american, zh: 美國菜, alt: [美式], en: American cuisine, group: 西菜, source: SELF, note: "P1 新增：班尼迪克蛋（GISSLEN 早餐章）"}
     - {id: cuisine/peruvian, zh: 秘魯菜, alt: [秘魯式], en: Peruvian cuisine, group: 西菜, source: SELF, note: "秘魯炒牛肉 2026-12-04 06:42 振達核准上架"}
     - {id: cuisine/polish, zh: 波蘭菜, alt: [波蘭式], en: Polish cuisine, group: 西菜, source: SELF, note: "第 10 批 2026-12-04"}
+    - {id: cuisine/hungarian, zh: 匈牙利菜, alt: [匈牙利式], en: Hungarian cuisine, group: 西菜, source: SELF, note: "第 10 批 2026-12-04"}
     - {id: cuisine/russian, zh: 俄羅斯菜, alt: [俄式], en: Russian cuisine, group: 西菜, source: SELF, note: "第 8 批 2026-12-04"}
 region:
   scheme: region
@@ -112,6 +113,7 @@ region:
     - {id: region/netherlands, zh: 荷蘭}
     - {id: region/sweden, zh: 瑞典}
     - {id: region/poland, zh: 波蘭}
+    - {id: region/hungary, zh: 匈牙利}
     - {id: region/russia, zh: 俄羅斯}
     - {id: region/mexico, zh: 墨西哥}
     - {id: region/belgium, zh: 比利時}

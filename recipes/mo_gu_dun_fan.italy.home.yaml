@@ -1,0 +1,146 @@
+schema_version: '1.0'
+recipe:
+  id: mo_gu_dun_fan.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mo_gu_dun_fan
+  name:
+    zh_hant: 洋菇燉飯
+    zh_hans: 蘑菇炖饭
+    en: "Mushroom Risotto, Italian Home Style"
+  variant: 義式家常版
+  summary: 用高湯把生米分次燉到米心熟透，再拌入乾炒過的洋菇、奶油與帕瑪森起司，吃來濃稠滑順。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料蘑菇 250 公克，依蔬菜每人份 100–150 公克抓 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈蘑菇燉飯〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23845814"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟全部照此頁，蘑菇 250g、生米 250g、高湯 1000g。
+  - id: S2
+    title: Cookpad 台灣〈｜西餐｜南瓜蘑菇燉飯（簡單版）〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25396138"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：用隔夜飯與南瓜的版本，做法與份量和主來源不同，僅作菜式對照，未採用其數字。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 蘑菇 250g, evidence: S1, status: sourced}
+- id: i_rice
+  concept: ing/rice_raw
+  label: 生米
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 生米 250g, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 1000, unit: g, raw_text: 高湯 1000g, evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 香料
+  qty: {value: 3, unit: piece, qualitative: 適量, raw_text: 紅蔥頭蒜頭 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，未給數量，抓小型紅蔥頭 3 顆。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, qualitative: 適量, raw_text: 紅蔥頭蒜頭 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，未給數量，抓蒜頭 3 瓣。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 加油 炒紅蔥頭蒜頭到出香味 加入生米, evidence: S1, status: inferred, note: 補寫依據：來源只寫加油、未給份量，依一般炒料抓 1 大匙。}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 20, unit: g, qualitative: 適量, raw_text: 奶油/帕瑪森起司 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，起鍋拌合用抓 20 公克。}
+- id: i_parmesan
+  concept: ing/parmesan_cheese
+  label: 帕瑪森起司
+  role: 調料
+  qty: {value: 20, unit: g, qualitative: 適量, raw_text: 奶油/帕瑪森起司 適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，起鍋拌入抓 20 公克。}
+states:
+- {id: s_stock, label: 熱高湯, role: intermediate}
+- {id: s_mushroom, label: 乾炒洋菇, role: intermediate}
+- {id: s_rice_base, label: 沾油生米, role: intermediate}
+- {id: s_risotto, label: 燉好的燉飯, role: intermediate}
+- {id: s_final, label: 洋菇燉飯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 煮高湯備用
+  inputs: [i_stock]
+  outputs: [s_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 高湯, target: 冒蒸氣、小滾但沒有大滾, method: 目測}
+  note: 補寫依據：來源只寫煮好高湯備用，未寫火力與時間；依煮的常識（中火 180–900 秒）抓 5 分鐘把高湯煮開，之後轉小火保溫。
+- id: a2
+  technique: tech/pan_fry
+  term: 乾鍋炒洋菇至出水收乾
+  inputs: [i_mushroom]
+  outputs: [s_mushroom]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 洋菇, target: 先出水再收乾、表面微上色、鍋底沒有明顯湯水, method: 目測}
+  note: 補寫依據：來源只寫乾鍋炒蘑菇出水收乾，未寫火力與時間；依炒的常識（中大火 60–300 秒）取上限 4–5 分鐘，蘑菇含水量高，要炒到出水收乾才香。
+- id: a3
+  technique: tech/aromatics
+  term: 爆香紅蔥頭與蒜頭後下生米
+  inputs: [i_oil, i_shallot, i_garlic, i_rice]
+  outputs: [s_rice_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 紅蔥頭與蒜頭, target: 香味出來、呈淡金黃，米粒均勻沾到油, method: 目測與聞香}
+  note: 補寫依據：來源只寫炒到出香味，未寫火力與時間；依爆香常識（小火至中火 30–120 秒）取中火 90–120 秒，避免蒜末焦苦。
+- id: a4
+  technique: tech/combine
+  term: 分次加高湯、邊加邊攪拌至收乾
+  inputs: [s_rice_base, s_stock]
+  outputs: [s_risotto]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 780, max_s: 900, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 米粒, target: 米心熟透、外層柔軟仍帶一點咬勁，湯汁幾乎收乾, method: 試吃與目測}
+  note: 補寫依據：來源只寫反覆加高湯至燉飯收乾，未寫火力與時間；依煮的常識（中火至中大火 180–900 秒）取上限 13–15 分鐘，每次加一勺高湯、收乾再加。
+- id: a5
+  technique: tech/combine
+  term: 拌入洋菇、奶油與帕瑪森起司後起鍋
+  inputs: [s_risotto, s_mushroom, i_butter, i_parmesan]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 燉飯, target: 奶油融化、起司拌開會牽絲，飯粒滑順會緩慢流動, method: 目測}
+  note: 補寫依據：來源只寫加入蘑菇奶油拌炒起鍋、加帕瑪森起司，未寫火力與時間；拌合以中小火 60–90 秒，火太大起司會油水分離。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤，起鍋後 5 分鐘內上桌, method: null, evidence: null, note: 補寫依據：燉飯離火後會繼續收稠，起司冷掉會結塊，抓 5 分鐘內上桌。}
+  sensory_target: {color: 米白帶淺褐的洋菇色，表面有起司的光澤, taste: 洋菇與起司的鮮香、奶油圓潤，鹹度來自高湯, texture: 米粒外軟內帶咬勁，整體濃稠會緩慢流動}
+notes: {total_min: '37', time_basis: 補寫依據：備料 10 分鐘＋煮高湯 5 分鐘＋乾炒蘑菇 5 分鐘＋爆香 1.5 分鐘＋燉煮 14 分鐘＋拌合 1.5 分鐘，合計約 37 分鐘；超過 30 分鐘，屬週末菜。}

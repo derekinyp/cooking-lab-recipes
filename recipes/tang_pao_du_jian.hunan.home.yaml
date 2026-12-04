@@ -1,0 +1,174 @@
+schema_version: '1.0'
+recipe:
+  id: tang_pao_du_jian.hunan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tang_pao_du_jian
+  name:
+    zh_hant: 湯泡肚尖
+    zh_hans: 汤泡肚尖
+    en: "Pork Stomach Tip in Hot Broth, Home Style"
+  variant: 家常版
+  summary: 肚尖汆燙後以紹興酒略醃，與髮菜分置湯碗兩側，沖入以白醬油調味的滾熱雞高湯，淋上香油，湯清味鮮。
+  cuisine:
+  - {id: cuisine/xiang, basis: 依清單歸為湖南菜, claim: primary, evidence: S1}
+  - {id: region/hunan, basis: 依清單歸類的地區：湖南, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬肚尖 350 公克，依肉類主菜每人 100–120 公克推算約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈湯泡肚尖〉
+    url: "https://www.dachu.co/zh-hk/recipe/19758"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；材料份量與四道作法僅取此頁，共 7 項材料。
+  - id: S2
+    title: 楊桃美食網〈筍片豬肚湯〉
+    url: "https://www.ytower.com.tw/recipe/A02-2812"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；同為豬肚先汆燙再入湯的做法，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork_stomach_tip
+  concept: ing/pork_tripe
+  label: 豬肚尖
+  role: 主料
+  qty: {value: 350, unit: g, raw_text: 豬肚尖350克, evidence: S1, status: sourced}
+- id: i_fat_choy
+  concept: ing/fat_choy
+  label: 髮菜
+  role: 輔料
+  qty: {value: 15, unit: g, raw_text: 髮菜15克, evidence: S1, status: sourced}
+- id: i_white_soy_sauce
+  concept: ing/soy_sauce
+  label: 白醬油
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 白醬油20克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 紹酒15克, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 味精3克, evidence: S1, status: sourced}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 500, unit: g, raw_text: 雞湯500克, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 10, unit: g, raw_text: 芝麻油10克, evidence: S1, status: sourced}
+states:
+- {id: s_stomach_sliced, label: 泡水切片後的肚尖, role: intermediate}
+- {id: s_stomach_blanched, label: 汆燙後的肚片, role: intermediate}
+- {id: s_stomach_marinated, label: 拌過紹興酒的肚片, role: intermediate}
+- {id: s_fat_choy_soaked, label: 泡開擠乾的髮菜, role: intermediate}
+- {id: s_fat_choy_blanched, label: 汆燙後的髮菜, role: intermediate}
+- {id: s_fat_choy_seasoned, label: 拌入紹興酒與味精的髮菜, role: intermediate}
+- {id: s_assembled, label: 分置湯碗兩側的肚片與髮菜, role: intermediate}
+- {id: s_final, label: 湯泡肚尖, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 剔油膜、泡水後切片
+  inputs: [i_pork_stomach_tip]
+  outputs: [s_stomach_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 用清水泡30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肚尖, target: 油膜剔除乾淨，摸起來不滑膩，切面平整, method: 目測與手觸}
+  note: 補寫依據：切片厚度約 0.3 公分，薄片才容易在大火短時間內汆燙熟透。
+- id: a2
+  technique: tech/blanch
+  term: 肚片下沸水汆燙
+  inputs: [s_stomach_sliced]
+  outputs: [s_stomach_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 下入沸水鍋中汆熱撈出, evidence: S1}
+    duration: {min_s: 20, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肚片, target: 由粉紅轉白、邊緣微微捲起, method: 目測}
+  note: 補寫依據：汆燙時間依常識表大火 20–180 秒，薄片見變色即撈起瀝乾。
+- id: a3
+  technique: tech/marinate
+  term: 肚片以紹興酒拌勻略醃
+  inputs: [s_stomach_blanched, i_shaoxing_wine]
+  outputs: [s_stomach_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: 拌勻略醃, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肚片, target: 聞得到酒香，表面均勻沾附、不見湯汁堆在碗底, method: 目測與嗅聞}
+  note: 補寫依據：來源只寫略醃未給時間，家庭做法取 5–10 分鐘；此步用掉紹興酒 10 公克，餘 5 公克留給髮菜。
+- id: a4
+  technique: tech/combine
+  term: 髮菜泡水後擠乾
+  inputs: [i_fat_choy]
+  outputs: [s_fat_choy_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: 用清水泡5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 髮菜, target: 泡開成蓬鬆狀，擠乾後不再滴水, method: 目測與手觸}
+  note: 補寫依據：泡開後要徹底擠乾，沖湯時湯色才不會混濁。
+- id: a5
+  technique: tech/blanch
+  term: 髮菜下沸水汆一下
+  inputs: [s_fat_choy_soaked]
+  outputs: [s_fat_choy_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 下入沸水鍋內汆一下撈出, evidence: S1}
+    duration: {min_s: 20, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 髮菜, target: 質地變軟、在鍋中散開, method: 目測}
+  note: 補寫依據：髮菜細薄，汆燙時間比肚片短，約 20–60 秒即撈出瀝乾。
+- id: a6
+  technique: tech/marinate
+  term: 髮菜拌入紹興酒與味精入味
+  inputs: [s_fat_choy_blanched, i_shaoxing_wine, i_msg]
+  outputs: [s_fat_choy_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: 醃潰入味, is_guide: true, status: inferred}
+  completion:
+  - {observe: 髮菜, target: 調味均勻附著，碗底不再出水, method: 目測}
+  note: 補寫依據：來源寫醃漬入味未給時間，取 5–10 分鐘；此步用掉紹興酒 5 公克、味精 1.5 公克，其餘味精留給高湯。
+- id: a7
+  technique: tech/combine
+  term: 肚片與髮菜分置湯碗兩側
+  inputs: [s_stomach_marinated, s_fat_choy_seasoned]
+  outputs: [s_assembled]
+  tool: tool/bowl
+  completion:
+  - {observe: 湯碗, target: 肚片鋪在一側、髮菜放在另一側，兩者不混在一起, method: 目測}
+  note: 補寫依據：分置兩側是為了沖湯後仍能分別夾取，肚片盡量攤平不要疊厚。
+- id: a8
+  technique: tech/combine
+  term: 雞高湯燒開調味，沖入碗中並淋香油
+  inputs: [i_chicken_stock, i_white_soy_sauce, i_msg, s_assembled, i_sesame_oil]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 將雞湯燒開, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 高湯, target: 表面滾起大泡、蒸氣明顯, method: 目測}
+  - {observe: 成品, target: 湯色清澈，肚片與髮菜分明，表面浮一層薄香油, method: 目測}
+  note: 補寫依據：煮湯時間依常識表大火煮 180–900 秒，取湯滾後 3–5 分鐘；此步用掉剩下的味精 1.5 公克，沖湯要一次沖到底。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 沖湯後立刻趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：湯泡菜靠熱湯把肚片燙熱，放涼後肚片會變硬、髮菜會出水。}
+  sensory_target: {color: 湯色清澈淡金，肚片白皙、髮菜烏黑, taste: 湯鮮帶淡醬香與酒香，鹹度清爽, texture: 肚片脆嫩有嚼勁，髮菜滑順不爛}
+notes: {total_min: '55', time_basis: 補寫依據：泡肚尖 30 分鐘，加上汆燙、醃製與煮湯約 25 分鐘，合計約 55 分鐘；超過 30 分鐘，屬週末菜。}

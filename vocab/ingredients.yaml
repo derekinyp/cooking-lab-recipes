@@ -811,3 +811,5 @@ concepts:
   - {id: ing/shrimp_roe, zh: 蝦籽, note: "揚州三丁包 2026-12-02"}
   - {id: ing/ginger_scallion_mince, zh: 薑末與蔥末, note: "揚州三丁包 2026-12-02"}
   - {id: ing/juniper_berry, zh: 杜松子, note: "波蘭酸菜燉肉 2026-12-04（原誤對到松子）"}
+  - {id: ing/fat_choy, zh: 髮菜, note: "湯泡肚尖 2026-12-02"}
+  - {id: ing/sour_cream, zh: 酸奶油, note: "匈牙利辣椒燉雞 2026-12-04（原誤對到奶油）"}
