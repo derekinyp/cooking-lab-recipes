@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: fu_zhou_hong_zao_ji.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_zhou_hong_zao_ji
+  name:
+    zh_hant: 福州紅糟雞
+    zh_hans: 福州红糟鸡
+    en: "Fuzhou Red Fermented Rice Chicken, Home Style"
+  variant: 家常版
+  summary: 麻油爆香薑片，雞塊裹上紅糟大火炒香，再以高湯小火煮到湯色紅亮、酒香溫潤。
+  cuisine:
+  - {id: cuisine/min, basis: 依清單歸為福建菜, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 依清單歸類的地區：福建, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料烏骨雞600公克，依肉類主菜每人100–120公克生重推算，約5人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紅糟雞湯〉
+    url: "https://www.ytower.com.tw/recipe/A03-503"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量與步驟數字全部依此頁，逐字引用。
+  - id: S2
+    title: 楊桃美食網〈新竹紅糟媽紅糟雞肉飯〉
+    url: "https://www.ytower.com.tw/recipe/A03-185"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證紅糟與雞肉的家常搭配、紅糟鹹度差異；份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/black_boned_chicken
+  label: 烏骨雞
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 烏骨雞600公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑30公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 蔥1支, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 麻油3大匙, evidence: S1, status: sourced}
+- id: i_red_zao
+  concept: ing/fermented_rice_wine_lees
+  label: 紅糟
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 紅糟2大匙, evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 0.25, unit: tbsp, raw_text: 冰糖1/4大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tbsp, raw_text: 鹽1/2大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒2大匙, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 高湯1000㏄, evidence: S1, status: sourced}
+states:
+- {id: s_ginger_slices, label: 薑片, role: intermediate}
+- {id: s_scallion_segments, label: 蔥段, role: intermediate}
+- {id: s_chicken_blanched, label: 汆燙後的烏骨雞塊, role: intermediate}
+- {id: s_chicken_in_zao, label: 炒香的紅糟雞塊, role: intermediate}
+- {id: s_braised, label: 高湯煮過的紅糟雞湯, role: intermediate}
+- {id: s_final, label: 福州紅糟雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 薑去皮後切薄片，蔥切成長段，分開放好。
+  inputs: [i_ginger, i_scallion]
+  outputs: [s_ginger_slices, s_scallion_segments]
+  tool: tool/knife
+  completion:
+  - {observe: 薑片與蔥段, target: 薑片厚薄一致、蔥段長短相近，下鍋時間才好抓, method: 目測}
+  note: 補寫依據：原文寫「薑洗淨、去皮、切片；蔥洗淨、切段」，切法照原文，此步不涉火力。
+- id: a2
+  technique: tech/blanch
+  term: 烏骨雞切小塊，用紙巾擦乾，放入滾水汆燙後撈起沖涼、瀝乾。
+  inputs: [i_chicken]
+  outputs: [s_chicken_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放入滾水川燙後取出沖涼, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞塊表面, target: 表面轉白、血水浮沫浮出，肉質略微收縮, method: 目測}
+  note: 補寫依據：原文只寫「放入滾水川燙後取出沖涼」，未寫秒數，依汆燙常識取大火60–120秒；生肉以紙巾擦乾取代沖洗，避免水花污染。
+- id: a3
+  technique: tech/stir_fry
+  term: 炒鍋中倒入麻油燒熱，下薑片爆香，再加雞塊與紅糟大火炒出香氣。
+  inputs: [i_sesame_oil, s_ginger_slices, s_chicken_blanched, i_red_zao]
+  outputs: [s_chicken_in_zao]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 大火炒出香味, evidence: S1}
+    duration: {min_s: 90, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞塊與紅糟, target: 每塊雞肉都裹上紅色，鍋中飄出酒香與麻油香, method: 目測與嗅聞}
+  note: 補寫依據：原文只寫爆香與大火炒香，未寫時間，依爆香30–120秒、炒60–300秒常識合併取90–240秒。
+- id: a4
+  technique: tech/braise_red
+  term: 倒入高湯大火煮開，改小火續煮15分鐘。
+  inputs: [s_chicken_in_zao, i_stock]
+  outputs: [s_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 大火煮開，改小火續煮15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 續煮15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞肉與湯面, target: 筷子戳得穿雞肉，湯面維持小滾不翻騰, method: 目測與筷子測試}
+  note: 火力依原文大火煮開後轉小火；15分鐘為原文數字，未改。
+- id: a5
+  technique: tech/combine
+  term: 加入雞粉、冰糖、鹽與米酒，撈除湯面浮沫，下蔥段再煮2分鐘，盛碗。
+  inputs: [s_braised, i_chicken_powder, i_sugar, i_salt, i_wine, s_scallion_segments]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 改小火續煮15分鐘, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 再煮2分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯色與蔥段, target: 湯色紅亮、浮沫撈淨，蔥段略軟，試喝鹹淡順口, method: 目測與試吃}
+  note: 火力沿用原文的小火；2分鐘為原文數字。調味料依原文於此步加入。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯面還在冒煙時端上桌，趁熱配白飯吃，放涼前吃完, method: null, evidence: null, note: 補寫依據：湯菜趁熱上桌香氣最好，離火後不宜久放。}
+  sensory_target: {color: 湯色紅亮帶棗紅，雞塊染成均勻的紅色, taste: 紅糟酒香溫潤、鹹中帶微甜，麻油香在後段浮出, texture: 雞肉軟嫩帶彈、湯汁滑順不渾濁}
+notes: {total_min: '30', time_basis: 補寫依據：備料8分鐘＋汆燙2分鐘＋爆香拌炒3分鐘＋煮15分鐘＋收尾2分鐘，合計約30分鐘；30 分鐘內，屬平日可做。}

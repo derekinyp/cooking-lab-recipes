@@ -1,0 +1,201 @@
+schema_version: '1.0'
+recipe:
+  id: kai_shui_bai_cai.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/kai_shui_bai_cai
+  name:
+    zh_hant: 開水白菜
+    zh_hans: 开水白菜
+    en: "Kai Shui Bai Cai, Clear Broth Napa Cabbage"
+  variant: 家常版
+  summary: 雞與排骨小火慢熬、再用雞茸吊清的湯，配只取嫩心的白菜同蒸，湯清見底、菜心嫩綠。
+  cuisine:
+  - {id: cuisine/chuan, basis: 依清單歸為四川菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 依清單歸類的地區：四川, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：依主來源清湯 1750 公克、白菜 500 公克的比例，以清湯每人約 275 毫升計為 6 人份；這道湯菜以湯為主體、白菜為載體。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 百味松如〈開水白菜〉
+    url: "https://chensongru.com/craft-lessons/%E5%BC%80%E6%B0%B4%E7%99%BD%E8%8F%9C-zh-tw.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：並列陳松如 1988 年手稿與《中國川菜大師技藝詮真》書稿，含大白菜 500 克、特級清湯 1750 克與標準化做法要點。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cabbage
+  concept: ing/napa_cabbage
+  label: 大白菜
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 大白菜 500克（取黃白色嫩心）, evidence: S1, status: sourced}
+- id: i_chicken
+  concept: ing/chicken
+  label: 雞
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 用雞為主料熬清湯, evidence: S1, status: inferred, note: 補寫依據：來源只寫以雞為主料，未給重量；家庭版取一隻約兩斤半的雞。}
+- id: i_duck
+  concept: ing/duck
+  label: 鴨
+  role: 輔料
+  qty: {value: 0.5, unit: whole_bird, raw_text: 添加鴨、乾貝、豬排骨、雲腿等配料提鮮。, evidence: S1, status: inferred, note: 補寫依據：來源未給鴨的用量，家庭版取半隻增加湯的厚度。}
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 豬排骨
+  role: 輔料
+  qty: {value: 500, unit: g, raw_text: 添加鴨、乾貝、豬排骨、雲腿等配料提鮮。, evidence: S1, status: inferred, note: 補寫依據：來源未給排骨用量，依家庭湯鍋容量取 500 公克。}
+- id: i_scallop
+  concept: ing/dried_scallop
+  label: 乾貝
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: 添加鴨、乾貝、豬排骨、雲腿等配料提鮮。, evidence: S1, status: inferred, note: 補寫依據：來源未給乾貝用量，取 6 粒提海味鮮。}
+- id: i_ham
+  concept: ing/ham
+  label: 雲腿
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: 添加鴨、乾貝、豬排骨、雲腿等配料提鮮。, evidence: S1, status: inferred, note: 補寫依據：雲腿鹹香重，來源未給用量，家庭版少量提味。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 3000
+    unit: ml
+    raw_text: "將選好的雞鴨等材料一起下鍋熬煮,文火慢燉。"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源未列水量，依熬成約 1750 公克清湯、四小時小火收水估算。
+- id: i_chicken_mince
+  concept: ing/chicken_mince
+  label: 雞茸
+  role: 輔料
+  qty: {value: 120, unit: g, raw_text: 手法(雞茸吸附雜質)進一步澄清, evidence: S1, status: inferred, note: 補寫依據：來源只說以雞茸吸附雜質，未給用量；取一副雞胸剁成的茸。}
+- id: i_salt
+  concept: ing/salt
+  label: 精鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, qualitative: 適量, raw_text: 精鹽、味精 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量、未給克數；1750 公克清湯先下 2 小匙，試味後再增減。}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 精鹽、味精 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量、未給克數；家庭版取 1 小匙，不習慣者可省略。}
+states:
+- {id: s_stock_boiling, label: 煮滾的湯料, role: intermediate}
+- {id: s_stock_raw, label: 雞鴨排骨湯, role: intermediate}
+- {id: s_stock_strained, label: 去渣清湯, role: intermediate}
+- {id: s_stock_clear, label: 吊清清湯, role: intermediate}
+- {id: s_cabbage_trimmed, label: 修整好的白菜心, role: intermediate}
+- {id: s_cabbage_blanched, label: 汆燙過的白菜心, role: intermediate}
+- {id: s_cabbage_soaked, label: 冷湯浸泡後的白菜心, role: intermediate}
+- {id: s_soup_seasoned, label: 調好味的清湯, role: intermediate}
+- {id: s_final, label: 開水白菜, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 雞、鴨、排骨、乾貝與雲腿冷水下鍋，煮滾後撈除浮沫
+  inputs: [i_chicken, i_duck, i_ribs, i_scallop, i_ham, i_water]
+  outputs: [s_stock_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾並浮起灰白色沫, method: 目測}
+  note: 補寫依據：冷水下料，大火煮滾約 5–7 分鐘後撈除浮沫；肉類先用紙巾擦乾血水、不沖洗，依一般熬湯做法。
+- id: a2
+  technique: tech/lu
+  term: 轉小火慢燉，熬到湯味濃、湯量剩約七分
+  inputs: [s_stock_boiling]
+  outputs: [s_stock_raw]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 文火慢燉, evidence: S1}
+    duration: {min_s: 10800, max_s: 14400, raw: 通常需3-4小時, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面與湯量, target: 湯面只剩微微冒泡、湯量約剩七分, method: 目測}
+  note: 補寫依據：主來源記「文火慢燉」並標明「通常需3-4小時」為推斷補充；全程小火維持微滾，熬至約 1750 公克。
+- id: a3
+  technique: tech/combine
+  term: 用細篩加紗布過濾，去掉湯渣與碎骨
+  inputs: [s_stock_raw]
+  outputs: [s_stock_strained]
+  tool: tool/bowl
+  completion:
+  - {observe: 湯渣, target: 湯裡沒有骨渣與碎料, method: 目測}
+  note: 補寫依據：來源寫熬好的湯需過濾去渣、未指定器具；家中以細篩加紗布濾入湯鍋。
+- id: a4
+  technique: tech/combine
+  term: 雞茸加少許冷水調散，倒入微滾的湯中同方向輕攪，雜質凝結浮起後撈除
+  inputs: [s_stock_strained, i_chicken_mince]
+  outputs: [s_stock_clear]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯色, target: 湯面浮起灰白絮狀物、撈除後湯清澈見底且沒有油花, method: 目測}
+  note: 補寫依據：來源只寫以雞茸吸附雜質的吊清手法、未展開；維持微滾分兩次倒入雞茸，絮狀物浮起即撈除，全程約 15–20 分鐘。
+- id: a5
+  technique: tech/cut
+  term: 白菜剝開洗淨瀝乾，只取黃白色嫩心，削掉根部粗筋，縱切四瓣
+  inputs: [i_cabbage]
+  outputs: [s_cabbage_trimmed]
+  tool: tool/knife
+  completion:
+  - {observe: 菜心外形, target: 四瓣長約 6.6 公分、粗筋削淨、大小一致, method: 目測}
+  note: 補寫依據：來源寫嫩白菜心抽筋修齊、根部切四瓣約 6.6 公分長；外層綠葉與老葉不用。
+- id: a6
+  technique: tech/blanch
+  term: 燒一鍋滾水，白菜心快速汆燙後立刻撈起
+  inputs: [s_cabbage_trimmed]
+  outputs: [s_cabbage_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 開水稍泹, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜心邊緣, target: 邊緣轉半透明、菜心仍挺立, method: 目測}
+  note: 補寫依據：來源只寫「開水稍泹」，時間依常識表大火汆燙 20–180 秒，取 1–2 分鐘。
+- id: a7
+  technique: tech/marinate
+  term: 汆燙後的白菜心先泡冷水降溫，再放進冷清湯浸泡 20 分鐘後撈起
+  inputs: [s_cabbage_blanched, s_stock_clear]
+  outputs: [s_cabbage_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: 冷清湯浸泡20分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 菜心溫度與手感, target: 菜心冰涼、吸飽湯汁而仍挺立, method: 目測}
+  note: 補寫依據：來源寫冷水泡涼、裝盅內用冷清湯浸泡 20 分鐘後將清湯倒出；此步不開火，泡過的清湯倒回湯鍋一起燒開。
+- id: a8
+  technique: tech/combine
+  term: 清湯燒開，加鹽與味精調味
+  inputs: [s_stock_clear, i_salt, i_msg]
+  outputs: [s_soup_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 制好的清湯燒開調好味, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面與味道, target: 湯面大滾、鹹淡適口且尾韻清鮮, method: 試吃}
+  note: 補寫依據：來源寫清湯燒開調好味後倒入盅內；鹽分兩次加，先下一半再試味。
+- id: a9
+  technique: tech/combine
+  term: 白菜心排進大湯碗，注入滾熱清湯，移入電鍋蒸 15 分鐘
+  inputs: [s_cabbage_soaked, s_soup_seasoned]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 上籠蒸15分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 菜心, target: 呈嫩綠半透明、筷子可輕鬆戳穿, method: 目測與筷子測試}
+  - {observe: 湯, target: 清澈不濁、沒有油花, method: 目測}
+  note: 補寫依據：來源寫上籠蒸 15 分鐘；家中沒有蒸籠，改用電鍋、外鍋加一杯水約 15 分鐘，以耐熱大湯碗代替盅。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 離鍋即上桌，趁熱吃完, method: null, evidence: null, note: 補寫依據：湯菜降溫後清亮度與鮮味都會變差，蒸好立刻上桌。}
+  sensory_target: {color: 湯清澈見底、菜心嫩綠透亮, taste: 清鮮甘醇、鹹味輕而不寡, texture: 菜心軟嫩帶脆、湯不油不濁}
+notes: {total_min: '340', time_basis: 週末菜。補寫依據：備料 20 分鐘＋煮滾 7 分鐘＋慢燉 240 分鐘＋過濾 5 分鐘＋吊清 20 分鐘＋修菜 8 分鐘＋汆燙 2 分鐘＋浸泡 20 分鐘＋燒開 3 分鐘＋蒸 15 分鐘。}
