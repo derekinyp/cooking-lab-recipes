@@ -713,3 +713,9 @@ concepts:
   - {id: ing/feta_cheese, zh: 菲達起司, note: "希臘沙拉 2026-12-02"}
   - {id: ing/kalamata_olives, zh: 帶核橄欖, note: "希臘沙拉 2026-12-02"}
   - {id: ing/english_mustard, zh: 英式芥末, note: "威爾斯起司土司 2026-12-02"}
+  - {id: ing/red_wine_vinegar, zh: 紅酒醋, note: "希臘沙拉 2026-12-04"}
+  - {id: ing/red_onion, zh: 紫洋蔥, note: "希臘沙拉 2026-12-04"}
+  - {id: ing/split_peas, zh: 乾綠豌豆瓣, note: "荷蘭豌豆濃湯 2026-12-02"}
+  - {id: ing/pork_belly_or_spare_rib, zh: 整塊五花肉或豬肋排, note: "荷蘭豌豆濃湯 2026-12-02"}
+  - {id: ing/bouillon_cube, zh: 濃湯塊, note: "荷蘭豌豆濃湯 2026-12-02"}
+  - {id: ing/celeriac, zh: 根芹, note: "荷蘭豌豆濃湯 2026-12-02"}

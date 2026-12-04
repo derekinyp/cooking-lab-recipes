@@ -1,0 +1,169 @@
+schema_version: '1.0'
+recipe:
+  id: wei_er_si_qi_si_tu_si.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_er_si_qi_si_tu_si
+  name:
+    zh_hant: 威爾斯起司土司
+    zh_hans: 威爾斯起司土司
+    en: "Welsh Rarebit, Home Style"
+  variant: 家常版
+  summary: 啤酒起司醬淋在單面烙脆的厚片吐司上，加蓋焗到表面起泡焦香，兩口爐就能完成的家常版起司土司。
+  cuisine:
+  - {id: cuisine/british, basis: 依清單歸為英國菜, claim: primary, evidence: S1}
+  - {id: region/uk, basis: 依清單歸類的地區：英國, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源標示 4 人份，每人 1 片厚片吐司。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Meowchelin〈英式威爾斯兔子〉
+    url: "https://themeowchelin.com/recipe/british-welsh-rarebit"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與步驟數字皆取自本頁，總時間 20 分鐘含備料、實際操作 15 分鐘。
+  - id: S2
+    title: eatmundo〈Authentic Welsh Rarebit〉
+    url: "https://www.eatmundo.com/en/recipe/welsh-rarebit"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：確認拌煮順序與表面焗烤的完成判斷，份量不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cheddar
+  concept: ing/cheddar
+  label: 熟成切達起司
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 熟成切達起司 200 g, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: 無鹽牛油 20 g, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: 中筋麵粉 1 大匙, evidence: S1, status: sourced}
+- id: i_beer
+  concept: ing/beer
+  label: 啤酒
+  role: 液體
+  qty: {value: 80, unit: ml, raw_text: 啤酒（Ale 為佳） 80 ml, evidence: S1, status: sourced}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 蛋黃
+  role: 液體
+  qty: {value: 1, unit: piece, raw_text: 蛋黃 1 顆, evidence: S1, status: sourced}
+- id: i_toast
+  concept: ing/toast
+  label: 厚片吐司
+  role: 主料
+  qty: {value: 4, unit: slice, raw_text: 厚片吐司 4 片, evidence: S1, status: sourced}
+- id: i_mustard
+  concept: ing/english_mustard
+  label: 英式芥末
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 英式芥末 1 小匙, evidence: S1, status: sourced}
+- id: i_wors
+  concept: ing/worcestershire_sauce
+  label: 伍斯特醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 伍斯特醬 1 小匙, evidence: S1, status: sourced}
+- id: i_cayenne
+  concept: ing/chili_powder
+  label: 辣椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 辣椒粉（Cayenne） 1, evidence: S1, status: sourced, qualitative: 少許}
+  optional: true
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 黑胡椒 適量, evidence: S1, status: sourced, qualitative: 適量}
+states:
+- {id: s_toast, label: 單面烙脆的厚片吐司, role: intermediate}
+- {id: s_roux, label: 奶油麵糊, role: intermediate}
+- {id: s_beer_sauce, label: 加了啤酒的麵糊醬, role: intermediate}
+- {id: s_cheese_sauce, label: 融化的起司醬, role: intermediate}
+- {id: s_cheese_sauce_finished, label: 完成的起司醬, role: intermediate}
+- {id: s_final, label: 威爾斯起司土司, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 厚片吐司放進平底鍋，單面烙至金黃，只烙一面就取出備用
+  inputs: [i_toast]
+  outputs: [s_toast]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 3 min, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 吐司面, target: 表面金黃、摸起來酥脆，另一面仍保持柔軟, method: 目測}
+  note: 補寫依據：家中沒有烤箱，改用平底鍋中小火乾烙單面；時間沿用來源標示的 3 分鐘。
+- id: a2
+  technique: tech/stir_fry
+  term: 湯鍋中火融化牛油，加入麵粉炒 1 分鐘成麵糊
+  inputs: [i_butter, i_flour]
+  outputs: [s_roux]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 小鍋中火融化牛油, evidence: S1}
+    duration: {min_s: 60, max_s: 60, raw: 加入麵粉 炒 1 分鐘（做成 roux）, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糊, target: 牛油和麵粉結成滑順糊狀，看不見乾粉, method: 目測}
+  note: 補寫依據：火力沿用來源的中火；家中沒有厚底小鍋，改用湯鍋。
+- id: a3
+  technique: tech/combine
+  term: 分次倒入啤酒，一邊倒一邊攪拌至滑順
+  inputs: [s_roux, i_beer]
+  outputs: [s_beer_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 看不見麵粉顆粒，醬面滑順略稠, method: 目測}
+  note: 補寫依據：來源只寫慢慢加入啤酒不停攪拌，未給火力與時間，續用中火、分次倒入約 1-2 分鐘拌至滑順。
+- id: a4
+  technique: tech/combine
+  term: 轉小火，切達起司一把一把加入，攪拌至完全融化
+  inputs: [s_beer_sauce, i_cheddar]
+  outputs: [s_cheese_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火，加入切達起司, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司醬, target: 起司完全融化，醬面滑順沒有顆粒, method: 目測}
+  note: 補寫依據：來源只寫轉小火分次加起司，未給時間，依一般家庭做法約 2-3 分鐘融至滑順。
+- id: a5
+  technique: tech/combine
+  term: 離火拌入蛋黃、英式芥末與伍斯特醬，先盛出一份不辣的，再撒辣椒粉並以黑胡椒調味
+  inputs: [s_cheese_sauce, i_egg_yolk, i_mustard, i_wors, i_cayenne, i_pepper]
+  outputs: [s_cheese_sauce_finished]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司醬, target: 顏色轉亮、質地濃稠會牽絲, method: 目測}
+  note: 補寫依據：來源寫離火後拌入，未給時間，依一般做法攪拌約 1-2 分鐘拌勻；辣椒粉照家中需求最後加。
+- id: a6
+  technique: tech/pan_fry
+  term: 吐司未烙面朝上，淋上厚厚一層起司醬，加蓋小火焗至起泡焦香
+  inputs: [s_toast, s_cheese_sauce_finished]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 開烤箱上火（Broil）至最高溫, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: 焗 3-4 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 表面, target: 起司醬起泡、邊緣出現焦香斑點, method: 目測}
+  note: 補寫依據：家中沒有烤箱，改以平底鍋加蓋小火焗，時間沿用來源的 3-4 分鐘，表面起泡、邊緣上色即可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起司醬還流動時吃完，放涼會變硬, method: null, evidence: null, note: 補寫依據：來源標示現做現吃、不建議保存。}
+  sensory_target: {color: 表面金黃帶焦斑, taste: 奶香與麥香濃郁，帶芥末微嗆與鹹鮮, texture: 吐司底酥、中間柔軟，起司醬濃稠牽絲}
+notes: {total_min: '20', time_basis: 來源標示總時間 20 分鐘（含備料）、實際操作 15 分鐘；備料 5 分鐘＋烙吐司 3 分鐘＋煮醬 8 分鐘＋焗 3-4 分鐘共 20 分鐘，屬平日可做。}

@@ -1,0 +1,115 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_sha_la.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_sha_la
+  name:
+    zh_hant: 希臘沙拉
+    zh_hans: 希腊沙拉
+    en: "Greek Salad, Home Style"
+  variant: 家常版
+  summary: 小番茄、小黃瓜、青椒與紫洋蔥拌上帶核橄欖，整塊菲達起司擺上去，淋初榨橄欖油與紅酒醋，清爽鹹香。
+  cuisine:
+  - {id: cuisine/greek, basis: 依清單歸為希臘菜, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 依清單歸類的地區：希臘, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：蔬菜主料合計 395 公克，依每人份蔬菜 100–150 公克估算，約 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad 台灣〈正宗希臘沙拉 χωριάτικη σαλάτα〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/25379209"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與兩段作法全部取自本頁，未與其他來源混用
+  - id: S3
+    title: Cooking with Brielle〈Fresh Greek Salad with Kalamata Olives and Feta Cheese〉
+    url: "https://cookingwithbrielle.com/recipes/greek-salad-feta-olives"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證起司整塊放上與現拌現吃的做法；份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_tomato
+  concept: ing/tomato
+  label: 小番茄
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 紅熟小蕃茄250公克，對半切, evidence: S1, status: sourced}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: 小黃瓜120公克，切滾刀小塊, evidence: S1, status: sourced}
+- id: i_feta
+  concept: ing/feta_cheese
+  label: 菲達起司
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 菲達起司150公克, evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 薄皮青椒
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 薄皮青椒20公克，橫切約半公分細環, evidence: S1, status: sourced}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 紫色洋蔥25公克，切細絲, evidence: S1, status: sourced}
+- id: i_olives
+  concept: ing/kalamata_olives
+  label: 帶核橄欖
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 帶核橄欖（Kalamata品種為佳）50公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：來源只標「適量」，依一般拌沙拉用量抓約一小撮、約 1 公克}
+- id: i_oregano
+  concept: ing/dried_oregano
+  label: 乾燥奧勒岡葉
+  role: 香料
+  qty: {value: 0.1, unit: g, raw_text: 乾燥奧勒岡葉約0.1公克, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 初榨橄欖油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 初榨橄欖油30公克, evidence: S1, status: sourced}
+- id: i_red_wine_vinegar
+  concept: ing/red_wine_vinegar
+  label: 紅酒醋
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 紅酒醋10公克, evidence: S1, status: sourced}
+states:
+- {id: s_vegetables, label: 拌好的蔬菜與橄欖, role: intermediate}
+- {id: s_final, label: 希臘沙拉, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蔬菜與橄欖拌盆
+  inputs: [i_tomato, i_cucumber, i_green_pepper, i_red_onion, i_olives, i_salt]
+  outputs: [s_vegetables]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 90, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蔬菜與橄欖, target: 全部拌勻、表面均勻沾到鹽, method: 目測}
+  note: 補寫依據：來源只寫「放入大盆中」並撒鹽，未寫時間與火力；依一般家庭拌沙拉做法，以大盆手拌約 90–120 秒，全程不開火
+- id: a2
+  technique: tech/combine
+  term: 擺上起司、淋油醋
+  inputs: [s_vegetables, i_feta, i_oregano, i_olive_oil, i_red_wine_vinegar]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 起司與油醋, target: 起司整塊留在最上層、沒有被拌碎，油醋均勻淋過蔬菜, method: 目測}
+  note: 補寫依據：來源寫「放上菲達起司、撒奧勒岡葉、淋橄欖油與紅酒醋」，未寫時間與火力；依一般做法淋完不再攪拌，約 30–60 秒完成，全程不開火
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好後 10 分鐘內、常溫上桌, method: null, evidence: null, note: 補寫依據：沙拉現拌現吃，久放會出水軟化；依一般家庭做法於拌好後 10 分鐘內上桌}
+  sensory_target: {color: 紅、綠、紫、白相間, taste: 番茄酸甜、橄欖與起司鹹香、紅酒醋微酸, texture: 蔬菜清脆、起司綿密}
+notes: {total_min: '10', time_basis: 補寫依據：洗切備料約 7 分鐘，拌合 90–120 秒、淋醬 30–60 秒，合計約 10 分鐘，屬平日可做（20 分鐘內）}

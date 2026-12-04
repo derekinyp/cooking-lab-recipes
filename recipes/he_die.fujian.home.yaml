@@ -1,0 +1,147 @@
+schema_version: '1.0'
+recipe:
+  id: he_die.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/he_die
+  name:
+    zh_hant: 蚵嗲
+    zh_hans: 蚵嗲
+    en: "Oyster Fritter, Taiwanese Home Style"
+  variant: 家常版
+  summary: 韭菜與鮮蚵裹上低筋麵粉、地瓜粉調成的薄粉漿，用煎杓整成圓弧狀下鍋油炸，外皮金黃酥脆、內裡蚵香飽滿，沾甜辣醬或醬油膏都對味。
+  cuisine:
+  - {id: cuisine/min, basis: 依清單歸為福建菜, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 依清單歸類的地區：福建, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：蚵仔 150 公克加韭菜 225 公克，做成約 6 顆，約 2 人份；油炸點心一人吃 2–3 顆。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蚵嗲〉
+    url: "https://www.ytower.com.tw/recipe/B02-010"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與作法全依本頁。
+  - id: S2
+    title: 楊桃美食網〈蚵嗲(5)〉
+    url: "https://www.ytower.com.tw/recipe/B02-0170"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源，配方多了絞肉與高麗菜，僅作比對，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_oyster
+  concept: ing/oyster
+  label: 蚵仔
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 蚵仔4兩, evidence: S1, status: sourced, note: 補寫依據：4 兩換算約 150 公克。}
+- id: i_chive
+  concept: ing/chives
+  label: 韭菜
+  role: 主料
+  qty: {value: 225, unit: g, raw_text: 韭菜6兩, evidence: S1, status: sourced, note: 補寫依據：6 兩換算約 225 公克。}
+- id: i_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉
+  role: 主料
+  qty: {value: 1, unit: cup, raw_text: 低筋麵粉1杯, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 細地瓜粉
+  role: 芡粉
+  qty: {value: 0.5, unit: cup, raw_text: 細地瓜粉1/2杯, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 胡椒粉1/2小匙, evidence: S1, status: sourced}
+- id: i_sweet_chili
+  concept: ing/sweet_chili_sauce
+  label: 甜辣醬
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 甜辣醬適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量」，以每人約 1 大匙估 2 大匙。}
+- id: i_soy_paste
+  concept: ing/soy_paste
+  label: 醬油膏
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 醬油膏3大匙, evidence: S1, status: sourced}
+- id: i_sugar_sauce
+  concept: ing/white_sugar
+  label: 糖（沾醬用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 香油少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，估 1 小匙。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 放入七分熱油鍋中, evidence: S1, status: inferred, note: 補寫依據：來源僅寫下油鍋，未列油量；以炒鍋油炸需蓋過蚵嗲，估 500 毫升。}
+states:
+- {id: s_filling, label: 韭菜蚵餡, role: intermediate}
+- {id: s_batter, label: 粉漿, role: intermediate}
+- {id: s_sauce, label: 醬油膏沾醬, role: intermediate}
+- {id: s_final, label: 蚵嗲, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蚵仔快速沖一下、瀝乾拭乾，韭菜洗淨瀝乾後切段
+  inputs: [i_oyster, i_chive]
+  outputs: [s_filling]
+  tool: tool/knife
+  completion:
+  - {observe: 蚵仔表面, target: 沖洗後沒有泥沙、用紙巾按過不再滴水, method: 目測}
+  - {observe: 韭菜段, target: 長度約半公分、鬆散不結團, method: 目測}
+  note: 補寫依據：來源寫「洗淨，拭乾水份」「切成約0.5公分長段」，未給時間；洗蚵、切韭菜約 5 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 把粉漿材料拌勻
+  inputs: [i_flour, i_starch, i_salt, i_sugar, i_pepper]
+  outputs: [s_batter]
+  tool: tool/bowl
+  completion:
+  - {observe: 粉漿狀態, target: 看不到粉粒、濃稠但會緩慢流動, method: 目測}
+  note: 補寫依據：來源只寫「把粉漿材料拌勻」，未給時間與手法；以拌勻約 2 分鐘計。
+- id: a3
+  technique: tech/combine
+  term: 醬油膏加糖與香油拌成沾醬
+  inputs: [i_soy_paste, i_sugar_sauce, i_sesame_oil]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  completion:
+  - {observe: 沾醬, target: 糖化開、醬色均勻沒有顆粒, method: 目測}
+  note: 補寫依據：來源只列沾醬Ｂ材料，未寫做法；糖先拌到化開約 1 分鐘。
+- id: a4
+  technique: tech/pan_fry
+  term: 煎杓抹油與粉漿，鋪韭菜、放蚵仔，再抹粉漿包住，下油鍋炸至金黃
+  inputs: [s_batter, s_filling, s_sauce]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: 七分熱油鍋, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 外皮顏色, target: 金黃、邊緣微微鼓起, method: 目測}
+  - {observe: 蚵仔熟度, target: 蚵仔由半透明轉白、咬開沒有生腥味, method: 試吃}
+  note: 補寫依據：來源只寫「七分熱油鍋」「炸至金黃」，未給時間；以中大火、油面起小泡時下鍋，每批 3–5 分鐘，一次下 2–3 顆、分兩批，全程約 6–10 分鐘。熱度以筷子插入周圍冒小泡判斷。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 現炸趁熱上桌，十分鐘內吃完, method: null, evidence: null, note: 補寫依據：油炸物放涼後外皮回軟，來源未寫上桌時限，依一般家庭做法補寫。}
+  sensory_target: {color: 金黃帶一點焦邊, taste: 蚵仔鮮甜、韭菜清香，沾醬鹹甜回甘, texture: 外皮酥脆、裡頭軟嫩多汁}
+notes: {total_min: '20', time_basis: 補寫依據：備料約 10 分鐘（洗蚵、切韭菜、調粉漿、調沾醬），油炸分兩批約 6–10 分鐘，合計約 20 分鐘，平日可做。}
