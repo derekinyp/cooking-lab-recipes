@@ -1,0 +1,131 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_kao_yang_pai.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_kao_yang_pai
+  name: {zh_hant: 希臘烤羊排, zh_hans: 希腊烤羊排, en: Greek Roasted Lamb Chops}
+  variant: 家常版
+  summary: 羊排先用檸檬、蒜與奧勒岡醃透，再以平底鍋大火煎出焦香、小火加蓋續煎到粉嫩，切排上桌。
+  cuisine:
+  - {id: cuisine/greek, basis: 依清單歸為希臘菜, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 依清單歸類的地區：希臘, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料約 500-600 公克，依肉類主菜每人 100-120 公克生重估算為 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Meowchelin〈希臘烤羊排〉
+    url: "https://themeowchelin.com/recipe/greek-roasted-lamb-chops"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：材料、醃製、煎封、熟度與靜置時間完整，份量與作法數字均取自本頁；原頁為烤箱版本，本食譜改用平底鍋續煎。
+  extracted_by: [doubao]
+ingredients:
+- id: i_lamb
+  concept: ing/french_rack_lamb
+  label: 法式羊排
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 法式羊排（French Rack）1（約 500-600g，8 根）, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽 1 小匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 黑胡椒 1/2 小匙 現磨, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 橄欖油 3 大匙 特級初榨, evidence: S1, status: sourced}
+- id: i_lemon_juice
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: 檸檬汁 2 大匙 約半顆檸檬, evidence: S1, status: sourced}
+- id: i_lemon_zest
+  concept: ing/lemon_zest
+  label: 檸檬皮屑
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 檸檬皮屑 1 小匙, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: 蒜 4 瓣 磨泥, evidence: S1, status: sourced}
+- id: i_oregano
+  concept: ing/dried_oregano
+  label: 乾燥奧勒岡
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 乾燥奧勒岡 1 大匙 希臘料理的靈魂香草, evidence: S1, status: sourced}
+- id: i_rosemary
+  concept: ing/fresh_rosemary
+  label: 新鮮迷迭香
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 新鮮迷迭香 2 枝 取葉切碎, evidence: S1, status: sourced}
+- id: i_red_wine_vinegar
+  concept: ing/red_wine_vinegar
+  label: 紅酒醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 紅酒醋 1 大匙 增加酸度層次, evidence: S1, status: sourced}
+states:
+- {id: s_marinated, label: 醃好的羊排, role: intermediate}
+- {id: s_seared, label: 煎封上色的羊排, role: intermediate}
+- {id: s_cooked, label: 煎熟的羊排, role: intermediate}
+- {id: s_final, label: 希臘烤羊排, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 拌醃料並醃羊排
+  inputs: [i_lamb, i_olive_oil, i_lemon_juice, i_lemon_zest, i_garlic, i_oregano, i_rosemary, i_red_wine_vinegar]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 14400, raw: 冷藏至少 30 分鐘（最佳 2-4 小時）, is_guide: true, status: sourced}
+  completion:
+  - {observe: 羊排表面, target: 兩面都均勻裹上一層醃料, method: 目測}
+  note: 補寫依據：醃製與回溫時間照來源；冷藏至少 30 分鐘、最佳 2-4 小時，下鍋前 30 分鐘取出回溫。
+- id: a2
+  technique: tech/pan_fry
+  term: 大火煎封羊排
+  inputs: [s_marinated, i_salt, i_black_pepper]
+  outputs: [s_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: 鑄鐵鍋 大火 燒至微冒煙, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: 煎 2 分鐘至深金黃色／再煎 1 分鐘／側煎 1 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 羊排表面與脂肪面, target: 肉面呈深金黃色、脂肪面微酥, method: 目測}
+  note: 補寫依據：家中沒有鑄鐵鍋，改用平底鍋燒至微冒煙再下鍋；下鍋前先擦去多餘醃料並灑鹽與黑胡椒。
+- id: a3
+  technique: tech/pan_fry
+  term: 小火加蓋續煎至喜歡的熟度
+  inputs: [s_seared]
+  outputs: [s_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊排中心, target: 筷子能戳穿、切面粉紅不帶血水, method: 筷子戳與目測}
+  note: 補寫依據：家中沒有烤箱，改以平底鍋加蓋小火續煎；時間依一般家庭煎排做法抓 5-8 分鐘，以筷子戳得穿與肉汁清澈判斷熟度。
+- id: a4
+  technique: tech/cut
+  term: 靜置後沿骨切排
+  inputs: [s_cooked]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: 靜置 5-8 分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 切開的斷面, target: 肉汁少量流出、斷面粉嫩, method: 目測}
+  note: 補寫依據：靜置時間照來源 5-8 分鐘，取出後鬆鬆覆蓋保溫，再沿骨頭之間切開分排，擠上新鮮檸檬汁並撒海鹽片與奧勒岡。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 切排後趁熱上桌，盡快吃完, method: null, evidence: null, note: 補寫依據：羊排靜置切排後溫度會下降，宜趁熱食用。}
+  sensory_target: {color: 表面深金黃、斷面粉嫩帶汁, taste: 檸檬酸香與蒜香、奧勒岡的草本香氣, texture: 外層微焦、肉質軟嫩多汁}
+notes: {total_min: '60', time_basis: 補寫依據：備料約 10 分鐘，加上醃製至少 30 分鐘、煎封 4 分鐘、續煎 5-8 分鐘、靜置 5-8 分鐘，合計約 60 分鐘；超過 20 分鐘，列為週末菜。}

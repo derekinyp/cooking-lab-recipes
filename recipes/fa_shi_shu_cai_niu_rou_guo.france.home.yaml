@@ -1,0 +1,162 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_shu_cai_niu_rou_guo.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_shu_cai_niu_rou_guo
+  name:
+    zh_hant: 法式蔬菜牛肉鍋
+    zh_hans: 法式蔬菜牛肉锅
+    en: "French Vegetable Beef Pot, Home-Style"
+  variant: 法式家常版
+  summary: 牛肋條與玉米、高麗菜、牛蒡等蔬菜小火慢燉，湯清味甜，牛肉軟嫩的清湯鍋物。
+  cuisine:
+  - {id: cuisine/french, basis: 依清單歸為法國菜, claim: primary, evidence: S1}
+  - {id: region/france, basis: 依清單歸類的地區：法國, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：牛肋條 500 公克為主料，依每人約 120 公克計約 4 人份；水 800 毫升加上蔬菜，約可盛 4 碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈蔬菜牛肉鍋〉
+    url: "https://www.ytower.com.tw/recipe/A01-0977"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，收錄於《冬天最受歡迎的家常菜》；材料份量與四道作法均依此頁，出自「中式料理／主菜／牛肉」分類。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef_rib_finger
+  label: 牛肋條
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 牛肋條500公克, evidence: S1, status: sourced}
+- id: i_corn
+  concept: ing/corn
+  label: 玉米
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 玉米1條, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 洋蔥50公克, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 芹菜50公克, evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 高麗菜100公克, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 胡蘿蔔50公克, evidence: S1, status: sourced}
+- id: i_burdock
+  concept: ing/burdock
+  label: 牛蒡
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 牛蒡50公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑片
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 薑片20公克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 800, unit: ml, raw_text: 水800㏄, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽1茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 細砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 細砂糖1茶匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 30, unit: ml, raw_text: 米酒30㏄, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 熱鍋下油, evidence: S1, status: inferred, note: 補寫依據：來源只在作法寫「熱鍋下油」，未標油量與種類，依一般炒香用量給 1 大匙。}
+states:
+- {id: s_beef_blanched, label: 汆燙後的牛肋塊, role: intermediate}
+- {id: s_veggies_cut, label: 切好的蔬菜, role: intermediate}
+- {id: s_aromatics, label: 炒香的牛肋、洋蔥與薑片, role: intermediate}
+- {id: s_boiled, label: 煮滾的蔬菜牛肉湯, role: intermediate}
+- {id: s_final, label: 法式蔬菜牛肉鍋, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 牛肋條切小塊，汆燙後洗淨瀝乾
+  inputs: [i_beef]
+  outputs: [s_beef_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 汆燙1分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛肋塊表面, target: 由紅轉灰白，水面浮起血沫, method: 目測}
+  note: 補寫依據：來源未寫汆燙火力，依常識表以大火執行；汆燙後洗去表面浮沫並瀝乾。
+- id: a2
+  technique: tech/cut
+  term: 蔬菜切塊，芹菜與牛蒡切段
+  inputs: [i_corn, i_onion, i_cabbage, i_carrot, i_celery, i_burdock]
+  outputs: [s_veggies_cut]
+  tool: tool/knife
+  completion:
+  - {observe: 蔬菜, target: 大小相近，方便入口, method: 目測}
+  note: 補寫依據：來源只寫切小塊與切小段，未給尺寸，依一般家庭做法切成好入口的小塊，牛蒡與芹菜切短段。
+- id: a3
+  technique: tech/aromatics
+  term: 熱鍋下油，小火炒香牛肋塊、洋蔥與薑片
+  inputs: [i_oil, s_beef_blanched, i_onion, i_ginger]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 以小火炒香, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與牛肋塊, target: 洋蔥呈半透明、邊緣微金黃，香氣明顯, method: 目測與嗅覺}
+  note: 補寫依據：來源寫小火炒香但未給時間，依常識表爆香小火 30–120 秒，取 60–120 秒。
+- id: a4
+  technique: tech/combine
+  term: 炒香的材料移入湯鍋，加蔬菜、水與米酒，大火煮開
+  inputs: [s_aromatics, s_veggies_cut, i_water, i_wine]
+  outputs: [s_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 以大火煮開, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面, target: 大滾，蔬菜與牛肉都浸在湯中, method: 目測}
+  note: 補寫依據：來源只寫大火煮開、未給時間，依常識表煮 180–900 秒，取煮滾所需 180–300 秒；炒香的料改放湯鍋，鍋深保水，適合接下來長時間小火。
+- id: a5
+  technique: tech/braise_red
+  term: 轉小火續煮至牛肉軟，再以鹽與細砂糖調味
+  inputs: [s_boiled, i_salt, i_sugar]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火續煮約80分鐘, evidence: S1}
+    duration: {min_s: 4800, max_s: 4800, raw: 約80分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 牛肉, target: 筷子戳得穿、纖維輕易分開, method: 筷子戳}
+  - {observe: 湯與蔬菜, target: 湯色清澈不濁，蔬菜軟而不爛，試吃鹹甜平衡, method: 目測與試吃}
+  note: 補寫依據：來源寫轉小火續煮約80分鐘，換算為 4800 秒；鹽與細砂糖在牛肉軟後才加入，於同一步完成調味。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 離火後趁熱上桌，2 小時內吃完, method: null, evidence: null, note: 補寫依據：湯鍋離火後保溫有限，依一般家庭做法趁熱上桌，並於 2 小時內食用完畢。}
+  sensory_target: {color: 湯色清澈、呈淡金黃, taste: 牛肉與蔬菜的甘甜明顯，鹹甜平衡, texture: 牛肉軟嫩、蔬菜軟而不爛}
+notes: {total_min: '98', time_basis: 補寫依據：備料約 10 分鐘＋汆燙 1 分鐘＋炒香 2 分鐘＋煮滾 5 分鐘＋續煮 80 分鐘，合計約 98 分鐘；超過 20 分鐘，列為週末菜。}

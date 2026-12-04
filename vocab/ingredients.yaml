@@ -825,3 +825,7 @@ concepts:
   - {id: ing/gorgonzola, zh: 戈貢佐拉起司, note: "義式馬鈴薯麵疙瘩 2026-12-02"}
   - {id: ing/tuna_in_oil, zh: 油漬鮪魚罐頭, note: "維託小牛肉 2026-12-02"}
   - {id: ing/french_rack_lamb, zh: 法式羊排, note: "希臘烤羊排 2026-12-02"}
+  - {id: ing/burdock, zh: 牛蒡, note: "法式蔬菜牛肉鍋 2026-12-02"}
+  - {id: ing/canned_chili_meat_sauce, zh: 罐頭辣肉醬, note: "美式辣肉醬薯條 2026-12-02"}
+  - {id: ing/cheese_slice, zh: 起士片, note: "美式辣肉醬薯條 2026-12-02"}
+  - {id: ing/italian_seasoning, zh: 義大利綜合香料, note: "美式辣肉醬薯條 2026-12-02"}

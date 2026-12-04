@@ -1,0 +1,174 @@
+schema_version: '1.0'
+recipe:
+  id: de_shi_dun_niu_rou.germany.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/de_shi_dun_niu_rou
+  name:
+    zh_hant: 德式燉牛肉
+    zh_hans: 德式炖牛肉
+    en: "German Braised Beef, Home Style"
+  variant: 家常版
+  summary: 牛肉煎香後與洋蔥、蒜末、紅椒粉以牛高湯慢燉，起鍋前拌入法式酸奶油，湯汁濃滑、牛肉軟嫩。
+  cuisine:
+  - {id: cuisine/german, basis: 依清單歸為德國菜, claim: primary, evidence: S1}
+  - {id: region/germany, basis: 依清單歸類的地區：德國, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：主料牛肉 1000 公克，連湯汁配飯或麵包，依每人約 160–170 公克生重估算 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈德式燉牛肉〉
+    url: "https://icook.tw/recipes/222809"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與作法均取自本頁，未與其他來源混用。
+  - id: S2
+    title: Cookpad〈在德國學到的正統燉牛肉〉
+    url: "https://cookpad.com/recipe/848580"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：德國家庭常做的版本，另加番茄、紅酒與馬鈴薯，僅供風味與技法參照，未採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛肉
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 牛肉 1KG, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 洋蔥 2顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 輔料
+  qty: {value: 5, unit: clove, raw_text: 大蒜 5-6瓣, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 牛高湯 300ml, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以 1 小匙為起點，邊煮邊試味道增減。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，以 1 小匙為起點，現磨後下鍋。}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 調料
+  qty: {value: 1.5, unit: tbsp, raw_text: 紅椒粉(Paprika) 1又1/2大匙, evidence: S1, status: sourced}
+- id: i_sourcream
+  concept: ing/sour_cream
+  label: 法式酸奶油
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 法式酸奶油 2大匙, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 熱鍋下油後，牛肉塊下鍋，每面都煎到微焦不會滲出血水後夾起待用，接著再加點油, evidence: S1, status: inferred, note: 補寫依據：來源只寫下油、再加點油，未給份量；煎牛肉與炒洋蔥各約 1 大匙。}
+states:
+- {id: s_beef_cut, label: 切好的牛肉塊, role: intermediate}
+- {id: s_arom_prep, label: 洋蔥丁與蒜末, role: intermediate}
+- {id: s_beef_seared, label: 煎香的牛肉塊, role: intermediate}
+- {id: s_arom_base, label: 炒香的洋蔥與蒜末, role: intermediate}
+- {id: s_stew_before_braise, label: 加了高湯與調味的燉鍋, role: intermediate}
+- {id: s_braised, label: 燉軟的牛肉與湯汁, role: intermediate}
+- {id: s_final, label: 德式燉牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛肉切塊
+  inputs: [i_beef]
+  outputs: [s_beef_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉, target: 切成大小相近的塊狀, method: 目測}
+  note: 補寫依據：牛肉先以紙巾擦乾表面再切塊，不沖洗；切塊約需 5–7 分鐘。
+- id: a2
+  technique: tech/cut
+  term: 洋蔥切丁、蒜頭切末
+  inputs: [i_onion, i_garlic]
+  outputs: [s_arom_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與大蒜, target: 洋蔥成小丁、蒜成細末, method: 目測}
+  note: 補寫依據：洋蔥切丁、蒜頭切末約需 4–5 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 牛肉塊下鍋煎至微焦
+  inputs: [s_beef_cut, i_oil]
+  outputs: [s_beef_seared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉表面, target: 每面呈微焦褐色、不會滲出血水, method: 目測}
+  note: 補寫依據：來源只寫熱鍋下油、煎到微焦，未寫火力與時間；以中大火煎約 5–8 分鐘，每面都煎到上色再夾起。
+- id: a4
+  technique: tech/aromatics
+  term: 洋蔥炒至金黃，蒜末爆香
+  inputs: [s_arom_prep, i_oil]
+  outputs: [s_arom_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥, target: 呈接近金黃色、蒜末香氣出來, method: 目測}
+  note: 補寫依據：來源只寫炒到接近金黃色、加蒜末爆香，未寫火力與時間；以中火炒 4–6 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 牛肉回鍋，下鹽、黑胡椒、紅椒粉與牛高湯
+  inputs: [s_beef_seared, s_arom_base, i_salt, i_pepper, i_paprika, i_stock]
+  outputs: [s_stew_before_braise]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 紅椒粉與高湯拌勻、湯面小滾, method: 目測}
+  note: 補寫依據：來源未寫回鍋後加熱時間；以中火煮到小滾約 2–3 分鐘。
+- id: a6
+  technique: tech/braise_red
+  term: 轉中小火，加蓋燉煮
+  inputs: [s_stew_before_braise]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 轉中小火, evidence: S1}
+    duration: {min_s: 6000, max_s: 7200, raw: 100-120分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛肉, target: 筷子可輕鬆戳透、肉塊軟爛, method: 筷子戳}
+- id: a7
+  technique: tech/combine
+  term: 關火拌入法式酸奶油
+  inputs: [s_braised, i_sourcream]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 關火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 酸奶油拌勻、湯色轉淡乳白, method: 目測}
+  note: 補寫依據：來源寫關火後加入酸奶油拌勻，未寫時間；拌約 30–60 秒至完全融合。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤上桌，室溫放超過 2 小時不再食用, method: null, evidence: null, note: 補寫依據：燉菜降溫後較易滋生細菌，建議 2 小時內吃完，隔餐再加熱至小滾。}
+  sensory_target: {color: 深紅褐色湯汁帶乳白光澤, taste: 牛肉與紅椒粉的溫潤香氣，酸奶油帶出微酸滑順, texture: 牛肉軟嫩、湯汁濃稠}
+notes: {total_min: '150', time_basis: 補寫依據：備料約 12 分鐘、煎牛肉 8 分鐘、炒洋蔥與蒜 6 分鐘、調味煮滾 3 分鐘、燉煮 120 分鐘、拌酸奶油 1 分鐘，合計約 150 分鐘；超過 20 分鐘，屬週末菜。}
