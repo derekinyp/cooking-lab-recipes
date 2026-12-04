@@ -1,0 +1,148 @@
+schema_version: '1.0'
+recipe:
+  id: pei_gen_dan_zhi_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pei_gen_dan_zhi_yi_da_li_mian
+  name:
+    zh_hant: 培根蛋汁義大利麵
+    zh_hans: 培根蛋汁义大利面
+    en: "Bacon and Egg Sauce Pasta, Home Style"
+  variant: 義式家常版
+  summary: 熟蛋黃與動物性鮮奶油先拌成濃稠蛋汁，關火後靠鍋子餘溫裹住半熟直麵與煎香培根，起鍋前撒上粗粒黑胡椒。
+  cuisine:
+  - {id: cuisine/italian, basis: 以直麵、培根與蛋汁組成的義式麵食, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 材料組合與作法出自義大利家常麵食, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：乾直麵每人約 75 公克，150 公克約 2 人份，配培根 2 片一人一盤。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈培根蛋汁義大利麵〉
+    url: "https://www.ytower.com.tw/recipe/G02-1341"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，出自《快樂廚房雜誌第75期》；份量、材料與五個作法步驟全部依此頁，未與其他食譜混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_spaghetti
+  concept: ing/spaghetti
+  label: 義大利直麵
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 義大利直麵150公克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 蒜頭15公克, evidence: S1, status: sourced}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根
+  role: 主料
+  qty: {value: 2, unit: slice, raw_text: 培根2片, evidence: S1, status: sourced}
+- id: i_pasta_water
+  concept: ing/pasta_water
+  label: 煮麵水
+  role: 液體
+  qty: {value: 75, unit: ml, raw_text: 煮麵水75㏄, evidence: S1, status: sourced}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 熟蛋黃
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 熟蛋黃2顆, evidence: S1, status: sourced}
+- id: i_cream
+  concept: ing/fresh_cream
+  label: 動物性鮮奶油
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 動物性鮮奶油30公克, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 橄欖油適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依一般家用平底鍋與拌麵用量給 2 大匙，分次使用。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 鹽適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依煮麵水與收汁各一小撮的習慣給 1 小匙，分兩次下。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 粗黑胡椒粒
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 粗黑糊椒粒適量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依起鍋前撒一輪的習慣給 1 小匙。}
+states:
+- {id: s_pasta_half, label: 半熟義大利直麵, role: intermediate}
+- {id: s_egg_cream, label: 蛋黃鮮奶油醬, role: intermediate}
+- {id: s_prep, label: 蒜末與培根片, role: intermediate}
+- {id: s_garlic_bacon, label: 蒜香培根, role: intermediate}
+- {id: s_pasta_bacon, label: 收汁後的培根直麵, role: intermediate}
+- {id: s_final, label: 培根蛋汁義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 煮直麵至半熟，撈出瀝乾後拌橄欖油
+  inputs: [i_spaghetti, i_salt, i_olive_oil]
+  outputs: [s_pasta_half]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: 煮約4～5分鐘至半熟狀態, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵條熟度, target: 外層已軟、麵心仍留一點硬，咬得到彈性, method: 試吃}
+  note: 補寫依據：來源只說煮一鍋水，未寫火力；煮麵需維持大滾，故以大火煮 4～5 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 拌蛋黃鮮奶油、切蒜末、汆燙培根後切片
+  inputs: [i_egg_yolk, i_cream, i_garlic, i_bacon]
+  outputs: [s_egg_cream, s_prep]
+  tool: tool/bowl
+  params:
+    heat: {level: heat/high, raw: 放入滾水中汆燙一下, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛋黃鮮奶油, target: 拌到看不到蛋黃碎塊、質地滑順, method: 目測}
+  - {observe: 培根, target: 表面轉白、油脂略釋出，撈起時不帶血水, method: 目測}
+  note: 補寫依據：來源寫汆燙一下未給秒數，依常識表汆燙 20～180 秒取 30～60 秒，水要大滾。
+- id: a3
+  technique: tech/aromatics
+  term: 中火爆香蒜末，下培根片炒香
+  inputs: [i_olive_oil, s_prep]
+  outputs: [s_garlic_bacon]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 以中火爆香, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 轉淺金黃、香味出來但沒有焦黑, method: 目測}
+  - {observe: 培根片, target: 邊緣微焦、鍋底有一層透明油脂, method: 目測}
+  note: 補寫依據：來源寫中火爆香與炒香但未給時間，依常識表爆香 30～120 秒，含下培根炒香取 1～2 分鐘。
+- id: a4
+  technique: tech/stir_fry
+  term: 下直麵拌炒，加煮麵水與鹽收汁後關火
+  inputs: [s_pasta_half, s_garlic_bacon, i_pasta_water, i_salt]
+  outputs: [s_pasta_bacon]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 收到底部只剩薄薄一層濕潤湯汁、不再流動, method: 目測}
+  - {observe: 麵條, target: 每根都沾上蒜香與培根油、沒有白麵心, method: 試吃}
+  note: 補寫依據：來源未寫此段火力，依炒的常識表中火 60～300 秒，取 2～5 分鐘收汁；湯汁收乾即關火。
+- id: a5
+  technique: tech/combine
+  term: 關火後利用餘溫拌入蛋黃鮮奶油，撒黑胡椒起鍋
+  inputs: [s_pasta_bacon, s_egg_cream, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 即可關火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 奶黃色醬汁均勻裹住麵條、盤底不見湯水, method: 目測}
+  note: 補寫依據：來源寫利用餘溫拌勻，未寫秒數；依拌合常識給 30～60 秒，全程不開火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好立即盛盤趁熱吃，室溫放超過 1 小時不再食用, method: null, evidence: null, note: 補寫依據：蛋汁靠餘溫凝成醬汁，冷卻後會結塊出水，故須趁熱上桌。}
+  sensory_target: {color: 奶黃色醬汁裹住麵條，夾得到粉紅色培根片, taste: 蛋香濃厚、培根鹹香，尾韻是黑胡椒的辛香, texture: 醬汁滑順帶稠度，麵條保有彈性不軟爛}
+notes: {total_min: '20', time_basis: 補寫依據：煮水 5 分鐘＋煮麵 5 分鐘＋備料 3 分鐘＋爆香 2 分鐘＋拌炒 4 分鐘＋拌蛋汁 1 分鐘，合計約 20 分鐘，平日可做。}

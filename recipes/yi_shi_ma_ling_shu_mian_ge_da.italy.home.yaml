@@ -1,0 +1,162 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_ma_ling_shu_mian_ge_da.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_ma_ling_shu_mian_ge_da
+  name:
+    zh_hant: 義式馬鈴薯麵疙瘩
+    zh_hans: 义式马铃薯面疙瘩
+    en: "Potato Gnocchi, Italian Home Style"
+  variant: 義式家常版
+  summary: 馬鈴薯與低筋麵粉揉成的家常麵疙瘩，拌上戈貢佐拉起司與鮮奶油煮成的濃滑醬汁。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：來源為馬鈴薯兩個、低筋麵粉 200 公克，換算約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookpad〈馬鈴薯麵疙瘩〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2053512"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量與步驟皆以此頁為準。補寫依據：來源未寫火力與時間的部分，依技法常識表補。
+  extracted_by: [doubao]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 馬鈴薯 兩個, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/low_gluten_flour
+  label: 低筋麵粉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 低筋麵粉 200克, evidence: S1, status: sourced}
+- id: i_beetroot
+  concept: ing/beetroot
+  label: 甜菜根
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: 甜菜根(染色用) 一個, evidence: S1, status: sourced, note: 僅作染色用，不加也可做成原味。}
+- id: i_gorgonzola
+  concept: ing/gorgonzola
+  label: 戈貢佐拉起司
+  role: 調料
+  qty: {value: 150, unit: g, raw_text: 戈貢佐拉起司 150克, evidence: S1, status: sourced}
+- id: i_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 液體
+  qty: {value: 150, unit: g, raw_text: 鮮奶油 150克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "燒一鍋滾水,加一把鹽"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源寫「一把鹽」未給數字，以 1 大匙估量。
+states:
+- {id: s_potato_cooked, label: 煮熟的馬鈴薯, role: intermediate}
+- {id: s_mashed, label: 馬鈴薯泥, role: intermediate}
+- {id: s_dough, label: 馬鈴薯麵團, role: intermediate}
+- {id: s_gnocchi_raw, label: 生麵疙瘩, role: intermediate}
+- {id: s_gnocchi_cooked, label: 煮好的麵疙瘩, role: intermediate}
+- {id: s_cheese_sauce, label: 起司鮮奶油醬, role: intermediate}
+- {id: s_final, label: 義式馬鈴薯麵疙瘩, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 馬鈴薯去皮切成大小相近的塊，放進湯鍋加水，水滾後煮到筷子能輕鬆戳穿。
+  inputs: [i_potato]
+  outputs: [s_potato_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 馬鈴薯, target: 筷子一戳就穿過，中心鬆軟不硬, method: 筷子戳}
+  note: 補寫依據：來源僅寫用水煮熟，未給火力與時間；依常識表煮法中火 3–15 分鐘，取 10–15 分鐘，水滾後轉中火。
+- id: a2
+  technique: tech/smash
+  term: 趁熱把馬鈴薯壓成泥；想做成粉紅色時，在此時加入甜菜根的汁拌勻。
+  inputs: [s_potato_cooked, i_beetroot]
+  outputs: [s_mashed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 馬鈴薯泥, target: 沒有明顯顆粒，質地鬆軟, method: 目測}
+  note: 補寫依據：來源寫壓成泥但未給時間，依一般家庭做法估 1–2 分鐘。
+- id: a3
+  technique: tech/combine
+  term: 在馬鈴薯泥中分次加入低筋麵粉，揉到成為一個不黏手的麵團；麵粉用量看手感調整。
+  inputs: [s_mashed, i_flour]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵團, target: 成團、表面不黏手，按下去有彈性, method: 手觸}
+  note: 補寫依據：來源寫分次加入麵粉至不黏手，未給時間，依揉麵常識估 3–5 分鐘。
+- id: a4
+  technique: tech/cut
+  term: 把麵團揉成長條，切成小塊，再用一支叉子在小塊上壓出紋路。
+  inputs: [s_dough]
+  outputs: [s_gnocchi_raw]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵疙瘩, target: 每塊大小相近，表面都有叉子壓出的紋路, method: 目測}
+  note: 補寫依據：來源寫切塊與壓紋但未給時間，依一般家庭做法估 2–3 分鐘。
+- id: a5
+  technique: tech/blanch
+  term: 燒一鍋滾水，加一把鹽，水滾後下麵疙瘩，煮到全部浮起就撈起。
+  inputs: [s_gnocchi_raw, i_salt]
+  outputs: [s_gnocchi_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵疙瘩, target: 全部浮到水面，邊緣略透明, method: 目測}
+  note: 補寫依據：來源寫水滾後下鍋煮至浮起，未給火力與時間；依常識表汆燙大火 20–180 秒，取 2–3 分鐘。
+- id: a6
+  technique: tech/combine
+  term: 把起司切小塊，和鮮奶油一起放進平底鍋，小火加熱並持續攪拌。
+  inputs: [i_gorgonzola, i_cream]
+  outputs: [s_cheese_sauce]
+  tool: tool/frying_pan
+  params:
+    heat:
+      level: heat/low
+      raw: "小火!!!千萬不要大火不然容易燒焦"
+      evidence: S1
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 醬汁, target: 起司完全融化，醬汁滑順無顆粒、沒有焦痕, method: 目測}
+  note: 補寫依據：來源明寫小火並需持續攪拌，未給時間；依融化起司的經驗估 3–5 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 起司融化均勻後，放入煮好的麵疙瘩，小火輕輕拌到每塊都裹上醬汁就起鍋。
+  inputs: [s_gnocchi_cooked, s_cheese_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 麵疙瘩, target: 每塊都均勻裹上醬汁，醬汁沒有分離出水, method: 目測}
+  note: 補寫依據：來源寫拌勻即可，未寫火力與時間；承接前一步小火，估 1–2 分鐘拌勻。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛盤，起鍋後 5 分鐘內上桌, method: null, evidence: null, note: 補寫依據：起司醬冷掉會結塊，依一般家庭做法建議趁熱上桌。}
+  sensory_target: {color: 乳白帶淡淡起司藍紋，麵疙瘩表面有叉子壓出的紋路, taste: 鹹香濃郁，起司味明顯而不嗆, texture: 麵疙瘩綿軟帶點彈性，醬汁滑順包覆}
+notes: {total_min: '45', time_basis: 補寫依據：備料約 10 分鐘，加上各步驟時間約 35 分鐘，共約 45 分鐘；超過 20 分鐘，屬週末菜。}
