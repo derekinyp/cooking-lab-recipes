@@ -1,0 +1,192 @@
+schema_version: '1.0'
+recipe:
+  id: pu_shi_lv_tang.portugal.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pu_shi_lv_tang
+  name:
+    zh_hant: 葡式綠湯
+    zh_hans: 葡式绿汤
+    en: "Portuguese Green Soup, Home Style"
+  variant: 家常版
+  summary: 馬鈴薯與洋蔥燉軟壓成泥當湯底，起鍋前加入細切的羽衣甘藍，最後鋪上煎香的葡式辣腸，是葡萄牙家家戶戶都做的家常湯品。
+  cuisine:
+  - {id: cuisine/portuguese, basis: 依清單歸為葡萄牙菜, claim: primary, evidence: S1}
+  - {id: region/portugal, basis: 依清單歸類的地區：葡萄牙, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：湯量約 6 1/3 杯（約 1500 毫升），以每碗 300 毫升計約 5 碗。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: BerryFit〈葡式綠湯〉
+    url: "https://berryfit.ai/zh/recipes/caldo-verde"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與作法步驟皆照此頁；頁面材料表列 1 湯匙橄欖油，作法第 1 步寫下鍋 2 小匙、其餘留到最後淋上，兩處數字均照原文保留。
+  - id: S2
+    title: Meal Planner〈葡式綠湯〉
+    url: "https://meal-planner.ro/zh/shipu/caldo-verde/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源，僅用於確認順序與完成狀態，份量與時間不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 1湯匙 橄欖油, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1個（中等大小） 洋蔥，切碎, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭（切片）
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 2瓣 大蒜，切片, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: 4個（中等大小） 土豆，去皮切塊, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 6.33, unit: cup, raw_text: 6 1/3杯 水, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.75, unit: tsp, raw_text: 3/4茶匙 鹽, evidence: S1, status: sourced}
+- id: i_kale
+  concept: ing/kale
+  label: 羽衣甘藍或芥藍葉
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 1大把 羽衣甘藍或芥藍葉，去梗, evidence: S1, status: sourced, note: 補寫依據：來源以「1大把」計量，這裡記為 1 份。}
+- id: i_chourizo
+  concept: ing/chourico
+  label: 葡式辣腸
+  role: 輔料
+  qty: {value: 56.7, unit: g, raw_text: 2盎司 葡式辣腸（chouriço），切薄片, evidence: S1, status: sourced, note: 補寫依據：來源以盎司計量，換算約 56.7 公克。}
+  optional: true
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 1/2茶匙 黑胡椒粉, evidence: S1, status: sourced}
+states:
+- {id: s_onion, label: 炒軟的洋蔥, role: intermediate}
+- {id: s_aromatics, label: 洋蔥蒜片底, role: intermediate}
+- {id: s_potato_soup, label: 馬鈴薯湯, role: intermediate}
+- {id: s_kale_shredded, label: 羽衣甘藍細絲, role: intermediate}
+- {id: s_chourizo_fried, label: 煎香的辣腸片, role: intermediate}
+- {id: s_puree, label: 打勻的馬鈴薯湯底, role: intermediate}
+- {id: s_soup_kale, label: 加菜後的綠湯, role: intermediate}
+- {id: s_seasoned, label: 調味完成的湯, role: intermediate}
+- {id: s_final, label: 葡式綠湯, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 湯鍋下油，中火炒洋蔥
+  inputs: [i_olive_oil, i_onion]
+  outputs: [s_onion]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火加熱, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 炒約5分鐘至變軟但未上色, is_guide: true, status: sourced}
+  completion:
+  - {observe: 洋蔥, target: 變軟、呈半透明，鍋底沒有褐色的焦色, method: 目測}
+  note: 補寫依據：來源寫大鍋下油後中火，洋蔥炒約 5 分鐘至軟但不上色。
+- id: a2
+  technique: tech/aromatics
+  term: 加入蒜片炒香
+  inputs: [s_onion, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: 翻炒1分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 蒜片, target: 聞到蒜香，邊緣微微金黃、沒有焦黑, method: 目測與嗅覺}
+  note: 補寫依據：來源只寫加入蒜片翻炒 1 分鐘，未寫火力，沿用前一步的中火。
+- id: a3
+  technique: tech/combine
+  term: 下馬鈴薯、水與鹽，煮滾後轉小火燉
+  inputs: [s_aromatics, i_potato, i_water, i_salt]
+  outputs: [s_potato_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 煮沸後轉小火燉, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 燉約20分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 馬鈴薯, target: 筷子一戳就穿、一夾就散，湯面只剩微微冒泡, method: 筷子戳穿}
+  note: 補寫依據：來源寫馬鈴薯、水與鹽下鍋煮滾後轉小火燉約 20 分鐘至非常軟爛；煮滾前的時間未寫，以中火煮到滾再轉小火。
+- id: a4
+  technique: tech/cut
+  term: 羽衣甘藍去梗捲緊切細絲
+  inputs: [i_kale]
+  outputs: [s_kale_shredded]
+  tool: tool/knife
+  completion:
+  - {observe: 菜葉, target: 葉片捲緊後切成極細的絲，粗細一致, method: 目測}
+  note: 補寫依據：來源寫在燉湯的同時把葉片捲緊切成極細的絲，切絲約 2–3 分鐘。
+- id: a5
+  technique: tech/pan_fry
+  term: 乾鍋煎辣腸片
+  inputs: [i_chourizo]
+  outputs: [s_chourizo_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: 煎3-4分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 辣腸片, target: 邊緣微脆、表面出油且整片熱透, method: 目測}
+  note: 補寫依據：來源寫不放油的不沾鍋煎 3–4 分鐘至微脆熱透，之後放廚房紙巾吸油；未寫火力，以中火煎。
+- id: a6
+  technique: tech/smash
+  term: 用湯勺或叉子背把馬鈴薯在鍋裡壓成泥，湯變濃稠
+  inputs: [s_potato_soup]
+  outputs: [s_puree]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯體, target: 湯體濃稠，馬鈴薯幾乎沒有整塊，只剩細碎顆粒, method: 目測}
+  note: 補寫依據：來源直接以手持料理棒在鍋中打至順滑，約 1–2 分鐘。
+- id: a7
+  technique: tech/combine
+  term: 湯重新煮到微滾，下菜絲煮綠
+  inputs: [s_puree, s_kale_shredded]
+  outputs: [s_soup_kale]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: 重新煮至微沸, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 煮約5分鐘至變軟且呈鮮綠色, is_guide: true, status: sourced}
+  completion:
+  - {observe: 菜絲, target: 變軟、顏色轉為亮綠，湯維持微滾不狂滾, method: 目測}
+  note: 補寫依據：來源寫湯重新煮至微沸後放菜絲煮約 5 分鐘至軟且呈鮮綠色。
+- id: a8
+  technique: tech/combine
+  term: 撒黑胡椒拌勻並試味道
+  inputs: [s_soup_kale, i_black_pepper, i_salt]
+  outputs: [s_seasoned]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 味道, target: 喝得到馬鈴薯甜與辣腸鹹香，辣腸夠鹹就不再補鹽, method: 試吃}
+  note: 補寫依據：來源寫撒黑胡椒並嘗味，辣腸帶鹹味，僅在需要時再加鹽；此步約 1 分鐘，不需再加熱。
+- id: a9
+  technique: tech/combine
+  term: 盛碗、鋪辣腸片、淋橄欖油
+  inputs: [s_seasoned, s_chourizo_fried, i_olive_oil]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 每碗, target: 湯面鋪上辣腸片，淋上一點橄欖油, method: 目測}
+  note: 補寫依據：來源寫盛入碗中鋪辣腸片並淋上剩餘橄欖油，盛碗約 1–2 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還冒著熱氣時上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：湯品趁熱上桌，久放風味與色澤都會走掉。}
+  sensory_target: {color: 乳白湯底透著亮綠菜絲與紅褐辣腸片, taste: 馬鈴薯的甜、辣腸的鹹香帶煙燻味, texture: 湯體綿滑，菜絲柔軟仍有一點咬感}
+notes: {total_min: '55', time_basis: 補寫依據：備料約 15 分鐘，炒香 6 分鐘、煮滾與燉煮約 25 分鐘、打泥 2 分鐘、煮菜 5 分鐘、調味與盛碗 3 分鐘，合計約 55 分鐘，超過 30 分鐘，屬週末菜。}

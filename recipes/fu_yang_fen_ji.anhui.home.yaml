@@ -1,0 +1,221 @@
+schema_version: '1.0'
+recipe:
+  id: fu_yang_fen_ji.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_yang_fen_ji
+  name:
+    zh_hant: 阜陽粉雞
+    zh_hans: 阜阳粉鸡
+    en: "Fuyang Fen Ji, Home Style"
+  variant: 家常版
+  summary: 雞肉切粗絲裹上地瓜粉水煮，再放回雞高湯裡與小白菜同煮的一鍋滑嫩雞湯。
+  cuisine:
+  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：整隻雞（約 1.5 公斤）去骨取肉約 700 公克，連雞湯與小白菜煮成一鍋，以每人一碗湯配粉雞計約 5 人份；吃不完的粉雞可冷凍保存。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈阜陽粉雞〉
+    url: "https://www.dachu.co/recipe/228614"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：整隻雞去骨取肉、以蛋清與地瓜粉裹粉後水煮，再用雞湯與小白菜合煮的家庭做法；份量與步驟數字全部照此頁，不與其他版本混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_hen
+  concept: ing/old_chicken
+  label: 老母雞
+  role: 主料
+  qty:
+    value: 1
+    unit: whole_bird
+    raw_text: "老母雞: 1隻"
+    evidence: S1
+    status: sourced
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: 骨架加水，加蔥姜煮雞湯, evidence: S1, status: inferred, note: 補寫依據：來源只寫「加水」，以雞骨架 1 副（整隻約 1.5 公斤）煮 5 碗湯估 2000 毫升。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 3
+    unit: slice
+    raw_text: "姜和蔥: 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源只寫少許，以三片拍裂的薑供熬湯用。
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty:
+    value: 2
+    unit: stalk
+    raw_text: "姜和蔥: 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源只寫少許，以兩支切段的蔥供熬湯用。
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 2
+    unit: tsp
+    raw_text: "鹽和胡椒粉: 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源只寫少許，抓醃與最後調味各用一小匙。
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "鹽和胡椒粉: 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源只寫少許，抓醃與起鍋前各撒少許，合計約一小匙。
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: "雞蛋: 2隻"
+    evidence: S1
+    status: sourced
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 地瓜粉
+  role: 芡粉
+  qty:
+    value: 120
+    unit: g
+    raw_text: "紅薯粉: 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源只寫少許，以能薄薄裹住全部雞肉粗絲的量估算。
+- id: i_bok_choy
+  concept: ing/bok_choy
+  label: 小白菜
+  role: 輔料
+  qty:
+    value: 200
+    unit: g
+    raw_text: "小白菜: 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源只寫少許，以一鍋湯配一把菜的份量估算。
+- id: i_agaricus
+  concept: ing/agaricus_mushroom
+  label: 姬松茸
+  role: 輔料
+  qty:
+    value: 8
+    unit: piece
+    raw_text: "姬松茸: 七八朵"
+    evidence: S1
+    status: sourced
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 香油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: 加鹽、胡椒粉，加香油、香菜少許出鍋, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源只寫少許，以起鍋前一小匙提香。}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 加鹽、胡椒粉，加香油、香菜少許出鍋, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源只寫少許，以兩支切末撒在湯面。}
+states:
+- {id: s_meat, label: 雞肉粗絲, role: intermediate}
+- {id: s_frame, label: 雞骨架, role: intermediate}
+- {id: s_broth, label: 雞高湯, role: intermediate}
+- {id: s_coated, label: 裹粉雞條, role: intermediate}
+- {id: s_cooked, label: 熟粉雞, role: intermediate}
+- {id: s_agaricus, label: 泡發姬松茸, role: intermediate}
+- {id: s_final, label: 阜陽粉雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 整隻雞剔下雞肉切粗絲，雞骨架留著熬湯
+  inputs: [i_hen]
+  outputs: [s_meat, s_frame]
+  tool: tool/knife
+  completion:
+  - {observe: 雞肉, target: 剔成粗絲、粗細一致, method: 目測}
+  note: 補寫依據：來源寫剔肉，未寫粗細，切成約一指粗的長條較好入口。
+- id: a2
+  technique: tech/combine
+  term: 雞骨架加水與蔥、薑煮成雞高湯
+  inputs: [s_frame, i_water, i_ginger, i_scallion]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 2700, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯色, target: 由清轉濁白、骨架上的肉屑脫落, method: 目測}
+  note: 補寫依據：來源只寫骨架加水、加蔥薑煮雞湯，火力與時間未寫；依燉湯常識以小火煮 45–60 分鐘，湯面只冒小泡不滾翻。
+- id: a3
+  technique: tech/marinate
+  term: 雞肉加鹽與胡椒粉抓勻，再加蛋清與地瓜粉抓勻摔打出黏性
+  inputs: [s_meat, i_salt, i_pepper, i_egg, i_starch]
+  outputs: [s_coated]
+  tool: tool/bowl
+  completion:
+  - {observe: 雞肉表面, target: 每條都裹上薄薄一層濕粉、抓起會牽絲, method: 目測}
+  note: 補寫依據：來源寫抓勻摔打入味，未寫靜置時間；拌好後靜置一下讓粉回潮，下鍋時才不易脫粉。
+- id: a4
+  technique: tech/blanch
+  term: 水滾後把裹粉雞肉逐塊下鍋，中火煮 5 分鐘後撈起泡冷水
+  inputs: [s_coated]
+  outputs: [s_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 水開後中火煮5分鐘, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: 水開後中火煮5分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 粉雞, target: 浮起、外層由粉白轉半透明, method: 目測}
+  note: 補寫依據：來源寫煮熟撈起過涼水，未寫過涼時間，沖到不燙手、表面不黏即可；一次吃不完可分袋冷凍保存。
+- id: a5
+  technique: tech/combine
+  term: 姬松茸泡軟後擠乾備用
+  inputs: [i_agaricus]
+  outputs: [s_agaricus]
+  tool: tool/bowl
+  completion:
+  - {observe: 菇體, target: 完全軟化、按下去有彈性, method: 觸摸}
+  note: 補寫依據：來源寫泡發過的姬松茸，未寫泡法；以冷水泡到軟透再擠乾，泡菇水沉澱後可留著添進湯裡。
+- id: a6
+  technique: tech/combine
+  term: 湯鍋倒入雞高湯煮開，下粉雞與姬松茸，再放小白菜、蛋黃並調味起鍋
+  inputs: [s_broth, s_cooked, s_agaricus, i_bok_choy, i_egg, i_salt, i_pepper, i_sesame_oil, i_coriander]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯與菜, target: 湯面滾動、小白菜轉翠綠、粉雞條浮在湯面, method: 目測}
+  note: 補寫依據：來源只寫煮開後下小白菜、蛋黃與調味，火力與時間未寫；依煮湯常識以中火煮 3–10 分鐘，起鍋前才撒香菜與淋香油。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯還冒煙時上桌，起鍋後 30 分鐘內吃完, method: null, evidence: null, note: 補寫依據：粉雞泡在湯裡放久會糊化，湯涼了口感變濁，趁熱吃最好。}
+  sensory_target: {color: 湯色清澈帶乳白、小白菜翠綠, taste: 雞湯鮮甜、胡椒與香油提香, texture: 粉雞外層滑口、裡面仍是嫩雞肉}
+notes: {total_min: '80', time_basis: 補寫依據：備料 20 分鐘＋熬湯 45 分鐘＋水煮 5 分鐘＋合鍋 10 分鐘，共 80 分鐘，超過 30 分鐘，屬週末菜。}

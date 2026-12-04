@@ -1,0 +1,142 @@
+schema_version: '1.0'
+recipe:
+  id: xi_ban_ya_zha_you_yu_quan.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_ban_ya_zha_you_yu_quan
+  name:
+    zh_hant: 西班牙炸魷魚圈
+    zh_hans: 西班牙炸鱿鱼圈
+    en: "Calamares a la Romana, Spanish Home Style"
+  variant: 西班牙家常版
+  summary: 魷魚圈薄裹冰涼麵糊現炸，外殼酥脆、裡頭柔嫩，擠上檸檬趁熱吃。
+  cuisine:
+  - {id: cuisine/spanish, basis: 依清單歸為西班牙菜, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 依清單歸類的地區：西班牙, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 補寫依據：來源頁標示份量 4 人，直接沿用，未另行換算。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Recipe Nest Vault〈西班牙酥炸魷魚圈〉
+    url: "https://recipenestvault.com/zh-hant/recipes/calamares-a-la-romana/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與五道作法全部取自本頁；頁面標示備料 25 分鐘、烹調 25 分鐘、總時間 50 分鐘、份量 4 人。
+  extracted_by: [doubao]
+ingredients:
+- id: i_squid
+  concept: ing/squid
+  label: 已清理的魷魚筒與觸手
+  role: 主料
+  qty: {value: 700, unit: g, raw_text: 700 g 清理好的魷魚筒與觸手, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 輔料
+  qty: {value: 170, unit: g, raw_text: 170 g 中筋麵粉，另加 30 公克裹粉用麵粉, evidence: S1, status: sourced}
+- id: i_coating_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉（裹粉用）
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 另加 30 公克裹粉用麵粉, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋（冰的）
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 2 大顆雞蛋，冰冷, evidence: S1, status: sourced}
+- id: i_soda_water
+  concept: ing/sparkling_water
+  label: 冰氣泡水
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 200 ml 冰冷氣泡水, evidence: S1, status: sourced}
+- id: i_baking_powder
+  concept: ing/baking_powder
+  label: 泡打粉
+  role: 輔料
+  qty: {value: 8, unit: g, raw_text: 8 g 泡打粉, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 細鹽
+  role: 調料
+  qty: {value: 6, unit: g, raw_text: 6 g 細鹽，分次使用, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1200, unit: ml, raw_text: 1.2 L 淡味橄欖油或中性耐高溫炸油, evidence: S1, status: sourced, note: 補寫依據：來源以公升標示，為配合單位寫法換算為 1200 毫升，數字等值未變。}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1 檸檬，切楔形, evidence: S1, status: sourced}
+states:
+- {id: s_squid, label: 切好擦乾、拌鹽冷藏的魷魚, role: intermediate}
+- {id: s_batter, label: 冰涼麵糊, role: intermediate}
+- {id: s_hot_oil, label: 燒熱的炸油, role: intermediate}
+- {id: s_fried, label: 炸至金黃的魷魚圈, role: intermediate}
+- {id: s_final, label: 西班牙炸魷魚圈, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 魷魚切圈、擦乾後拌鹽冷藏
+  inputs: [i_squid, i_salt]
+  outputs: [s_squid]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: 冷藏 10 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 魷魚表面, target: 完全乾爽、按壓不出水, method: 目測與觸摸}
+  note: 補寫依據：來源只給冷藏 10 分鐘，切圈與擦乾的時間併入這段，沒有另計。
+- id: a2
+  technique: tech/combine
+  term: 調冰涼輕薄的麵糊
+  inputs: [i_egg, i_soda_water, i_flour, i_baking_powder, i_salt]
+  outputs: [s_batter]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 20, max_s: 30, raw: 只攪 20–30 秒, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糊, target: 還帶小顆粒、能薄薄掛在魷魚上, method: 目測}
+  note: 補寫依據：來源要求拌好放冰上、15 分鐘內用完，所以排在油溫快到位時才拌。
+- id: a3
+  technique: tech/pan_fry
+  term: 把炸油燒到可以下鍋的溫度
+  inputs: [i_oil]
+  outputs: [s_hot_oil]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 油面, target: 滴一滴麵糊立刻浮起、周圍冒出細泡, method: 目測}
+  note: 補寫依據：來源只寫把 1.2 公升炸油加熱到 180°C，沒寫火力與時間；依一般家用深鍋補為中大火約 5–8 分鐘，並以麵糊試油判斷。
+- id: a4
+  technique: tech/pan_fry
+  term: 分四批裹粉、沾糊下鍋油炸
+  inputs: [s_squid, s_batter, i_coating_flour, s_hot_oil]
+  outputs: [s_fried]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 油炸全程維持 175–185°C，每批之間讓油溫回升。, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: 炸 2–3 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 外衣, target: 均勻金黃、沒有白粉斑, method: 目測}
+  - {observe: 魷魚中心, target: 剪開呈不透明白色、口感柔軟不緊縮, method: 試吃}
+  note: 補寫依據：2–3 分鐘是單批時間，來源把魷魚分成四批、每批生重 175 公克，四批合計約 8–12 分鐘；外衣未達金黃可每次續炸 30 秒。
+- id: a5
+  technique: tech/combine
+  term: 瀝油、撒鹽，配檸檬上桌
+  inputs: [s_fried, i_salt, i_lemon]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: 單層瀝油 2 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 外殼, target: 按下去酥脆、盤底不積油, method: 目測與觸摸}
+  note: 補寫依據：來源要求單層瀝油、不要堆疊，因此每批炸好就平鋪，最後一起上桌。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，瀝油後 2 分鐘內開動，吃完一輪再炸下一批, method: null, evidence: null, note: 補寫依據：來源強調現炸現吃，外殼放涼就會回軟。}
+  sensory_target: {color: 金黃, taste: 鹹香，擠上檸檬後帶清爽酸味, texture: 外殼薄脆、魷魚柔嫩不韌}
+notes: {total_min: '50', time_basis: 補寫依據：來源標示備料 25 分鐘、烹調 25 分鐘，合計 50 分鐘；超過 30 分鐘，屬於週末菜。}
