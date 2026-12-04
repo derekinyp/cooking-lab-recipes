@@ -760,3 +760,8 @@ concepts:
   - {id: ing/tomato_pasta_sauce, zh: 番茄義大利麵醬, note: "那不勒斯番茄肉丸 2026-12-02"}
   - {id: ing/italian_herb, zh: 義大利香草, note: "那不勒斯番茄肉丸 2026-12-02"}
   - {id: ing/shredded_cheese, zh: 起司絲, note: "那不勒斯番茄肉丸 2026-12-02"}
+  - {id: ing/oxtail, zh: 牛尾, note: "羅馬式燉牛尾 2026-12-02"}
+  - {id: ing/beef_meatball, zh: 牛肉丸, note: "羅馬式燉牛尾 2026-12-02"}
+  - {id: ing/erythritol, zh: 赤藻糖醇, note: "羅馬式燉牛尾 2026-12-02"}
+  - {id: ing/dried_white_beans, zh: 白豆, note: "希臘豆湯 2026-12-02"}
+  - {id: ing/canned_chopped_tomato, zh: 罐裝切丁番茄, note: "希臘豆湯 2026-12-02"}
