@@ -710,3 +710,6 @@ concepts:
   - {id: ing/scallion_oil, zh: 蔥油, note: "奶湯蒲菜 2026-12-02"}
   - {id: ing/milk_broth, zh: 奶湯, note: "奶湯蒲菜 2026-12-02"}
   - {id: ing/pork_shoulder_butt, zh: 梅花肉, note: "家常叉燒 2026-12-02"}
+  - {id: ing/feta_cheese, zh: 菲達起司, note: "希臘沙拉 2026-12-02"}
+  - {id: ing/kalamata_olives, zh: 帶核橄欖, note: "希臘沙拉 2026-12-02"}
+  - {id: ing/english_mustard, zh: 英式芥末, note: "威爾斯起司土司 2026-12-02"}

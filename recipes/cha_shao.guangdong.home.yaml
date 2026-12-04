@@ -1,0 +1,135 @@
+schema_version: '1.0'
+recipe:
+  id: cha_shao.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/cha_shao
+  name:
+    zh_hant: 叉燒
+    zh_hans: 叉烧
+    en: "Home-Style Char Siu, Cantonese Style"
+  variant: 家常版
+  summary: 用蜜汁烤肉醬把整塊梅花肉醃透，連醬汁用平底鍋加蓋半蒸半煮，最後收成濃稠蜜汁，切片就是鹹甜軟嫩的家常叉燒。
+  cuisine:
+  - {id: cuisine/yue, basis: 依清單歸為廣東菜, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 依清單歸類的地區：廣東, claim: primary, evidence: S1}
+  servings: {value: 5, status: inferred, note: 補寫依據：主料 600 公克，依肉類主菜每人 100–120 公克估算約 5–6 人份，取 5 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 夢幻廚房在我家〈港式叉燒肉〉
+    url: "https://dreamchefhome.com/%e6%b8%af%e5%bc%8f%e5%8f%89%e7%87%92%e8%82%89/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：部落客家庭實作食譜，材料份量與平底鍋、壓力式電子鍋兩種作法齊全；本食譜份量與步驟只採用此頁數字。
+  - id: S2
+    title: 大廚網〈叉燒〉
+    url: "https://www.dachu.co/recipe/371096"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同樣以梅頭肉先醃後煎再燜收汁，方向一致；份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_shoulder_butt
+  label: 梅花肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 豬梅花肉或去皮五花肉600-700克, evidence: S1, status: sourced, note: 來源給 600–700 克，取 600 克；也可用去皮五花肉。}
+- id: i_sauce
+  concept: ing/bbq_sauce
+  label: 蜜汁烤肉醬
+  role: 調料
+  qty: {value: 60, unit: g, raw_text: 李錦記蜜汁烤肉醬60-70克, evidence: S1, status: sourced, note: 來源給 60–70 克，取 60 克。}
+- id: i_oyster
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 蠔油15克, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 米酒或紹興酒2大匙, evidence: S1, status: sourced, note: 來源可換用紹興酒，兩者擇一。}
+- id: i_honey
+  concept: ing/honey
+  label: 蜂蜜
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 蜂蜜或楓糖漿2大匙, evidence: S1, status: sourced, note: 來源可換用楓糖漿，兩者擇一。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 4, unit: slice, raw_text: 薑4片, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 青蔥1-2根切大段（或洋蔥1小塊切絲）, evidence: S1, status: sourced, note: 來源給 1–2 根，取 1 根；也可用洋蔥 1 小塊切絲代替。}
+states:
+- {id: s_marinated, label: 醃漬好的肉塊, role: intermediate}
+- {id: s_simmered, label: 加蓋燜煮一次的肉塊, role: intermediate}
+- {id: s_cooked, label: 兩面燜煮完成的肉塊, role: intermediate}
+- {id: s_glazed, label: 收汁裹蜜的叉燒, role: intermediate}
+- {id: s_final, label: 家常叉燒, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 全部材料連同肉塊抓勻，冷藏醃漬入味
+  inputs: [i_pork, i_sauce, i_oyster, i_wine, i_honey, i_ginger, i_scallion]
+  outputs: [s_marinated]
+  tool: tool/bowl
+  completion:
+  - {observe: 肉塊表面, target: 整塊均勻沾附醬色、按壓有彈性, method: 目測}
+  note: 補寫依據：來源寫「醃漬隔夜入味，想更入味可以冰箱醃漬兩天」，故以前一晚冷藏醃漬為準；生肉以紙巾擦乾、不沖洗。
+- id: a2
+  technique: tech/braise_red
+  term: 連醬汁入鍋，滾沸後轉小火加蓋燜煮
+  inputs: [s_marinated]
+  outputs: [s_simmered]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 開中大火加熱至滾沸後轉小火蓋鍋蓋煮15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 小火蓋鍋蓋煮15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鍋中醬汁與肉塊, target: 醬汁滾沸、肉表面由生轉色, method: 目測}
+  note: 補寫依據：火力先中大火煮滾再降為小火；全程加蓋，靠醬汁與肉本身的水氣把肉悶熟，中途若水分收乾可加少量水。
+- id: a3
+  technique: tech/braise_red
+  term: 開蓋翻面，續煮至肉熟透
+  inputs: [s_simmered]
+  outputs: [s_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 翻面小火續煮15分鐘, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 翻面小火續煮15分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉塊中心, target: 筷子可輕鬆戳穿、流出汁液清澈不帶血水, method: 筷子戳刺}
+  note: 補寫依據：豬肉整塊熟度以筷子戳穿與汁液清澈判斷，不以溫度計量測。
+- id: a4
+  technique: tech/combine
+  term: 開蓋轉中大火收汁，收至醬汁濃稠
+  inputs: [s_cooked]
+  outputs: [s_glazed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: 開蓋轉中大火，濃縮醬汁，收至醬汁濃稠即可起鍋, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中醬汁, target: 收至濃稠、能薄薄裹住肉塊且表面發亮, method: 目測}
+  note: 補寫依據：來源只寫「收至醬汁濃稠即可起鍋」未給時間，依煮的常識表 180–900 秒取下限 3–5 分鐘；若用去皮五花肉，先舀出多餘油脂再收汁。
+- id: a5
+  technique: tech/cut
+  term: 起鍋切片擺盤
+  inputs: [s_glazed]
+  outputs: [s_final]
+  tool: tool/knife
+  completion:
+  - {observe: 切片斷面, target: 外層醬色油亮、中心熟透不帶血水, method: 目測}
+  note: 補寫依據：起鍋後稍放一下再切一口大小的厚片，並淋上鍋中剩下的蜜汁。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 10 分鐘內切片上桌，趁熱配白飯, method: null, evidence: null, note: 補寫依據：蜜汁冷掉會黏結，切片後盡快上桌。}
+  sensory_target: {color: 棗紅帶蜜亮, taste: 鹹甜交織、尾韻帶蜜香, texture: 外層微黏、內部軟嫩多汁}
+notes: {total_min: '50', time_basis: 補寫依據：備料約 10 分鐘、鍋煮 30 分鐘、收汁 3–5 分鐘、切片擺盤約 5 分鐘，合計約 50 分鐘，不含隔夜醃漬；超過 20 分鐘，屬週末菜。}
