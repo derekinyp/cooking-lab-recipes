@@ -1,0 +1,189 @@
+schema_version: '1.0'
+recipe:
+  id: ying_shi_jiu_cong_ji_rou_dun_guo.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_shi_jiu_cong_ji_rou_dun_guo
+  name: {zh_hant: 英式韭蔥雞肉燉鍋, zh_hans: 英式韭葱鸡肉炖锅, en: English Chicken and Leek Stew}
+  variant: 家常版
+  summary: 雞胸肉與韭蔥、紅蘿蔔在香料雞高湯裡煮軟，拌入奶油白醬、芥末與白酒收成濃稠湯汁，一只湯鍋加一只平底鍋就能端上桌。
+  cuisine:
+  - {id: cuisine/british, basis: 依清單歸為英國菜, claim: primary, evidence: S1}
+  - {id: region/uk, basis: 依清單歸類的地區：英國, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源標示 4 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Cookidoo〈Chicken and Leek Pie〉
+    url: "https://cookidoo.tw/recipes/recipe/zh-Hant/r94691"
+    level: B
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源（Thermomix 官方食譜平台）：材料份量、份數與準備時間依此頁原文；派皮與蛋黃為派皮用材料，家中無烤箱不採用
+  - id: S2
+    title: Cookpad 台灣〈Chicken and mushroom pie Receta de Amaya Marquina〉
+    url: "https://cookpad.com/es/recetas/14807045-chicken-and-mushroom-pie"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：核對韭蔥炒香後加雞高湯與月桂葉同煮、最後拌入鮮奶油收濃的順序，份量不混用
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_breast
+  label: 雞胸肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: 600 g chicken breasts, evidence: S1, status: sourced}
+- id: i_leek
+  concept: ing/leek
+  label: 韭蔥
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 200 g leeks, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 200 g carrots, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 80 g onions, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 450, unit: g, raw_text: 450 g liquid chicken stock, evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 250, unit: g, raw_text: 250 g milk, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 30 g unsalted butter, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 30, unit: g, raw_text: 30 g plain flour, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 白葡萄酒
+  role: 液體
+  qty: {value: 50, unit: g, raw_text: 50 g white wine, evidence: S1, status: sourced}
+- id: i_mustard
+  concept: ing/dijon_mustard
+  label: 第戎芥末醬
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 1 tsp Dijon mustard, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 輔料
+  qty: {value: 1, unit: clove, raw_text: 1 garlic clove, evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme
+  label: 百里香
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 2 sprigs fresh thyme, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 1 bay leaf, evidence: S1, status: sourced}
+- id: i_peppercorns
+  concept: ing/black_pepper
+  label: 黑胡椒粒
+  role: 調料
+  qty: {value: 3, unit: piece, raw_text: 3 black peppercorns, evidence: S1, status: sourced}
+- id: i_salt_filling
+  concept: ing/salt
+  label: 鹽（燉料用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: ½ tsp fine sea salt, evidence: S1, status: sourced}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（白醬用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: ¼ tsp fine sea salt, evidence: S1, status: sourced}
+- id: i_pepper_powder
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 兩撮, raw_text: 2 pinches ground black pepper, evidence: S1, status: inferred, note: 補寫依據：來源寫兩撮，換算約四分之一小匙，沒有量匙時用拇指與食指捏兩下抓份量}
+states:
+- {id: s_onion, label: 洋蔥塊, role: intermediate}
+- {id: s_garlic, label: 去皮蒜, role: intermediate}
+- {id: s_leek, label: 韭蔥段, role: intermediate}
+- {id: s_carrot, label: 紅蘿蔔片, role: intermediate}
+- {id: s_chicken, label: 雞胸肉片, role: intermediate}
+- {id: s_aromatic_stock, label: 香料雞高湯, role: intermediate}
+- {id: s_filling, label: 燉煮入味的雞肉與蔬菜, role: intermediate}
+- {id: s_white_sauce, label: 奶油白醬, role: intermediate}
+- {id: s_final, label: 英式韭蔥雞肉燉鍋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞胸肉切 1 公分片、韭蔥與紅蘿蔔切 1 公分、洋蔥切四瓣、蒜去皮
+  inputs: [i_chicken, i_leek, i_carrot, i_onion, i_garlic]
+  outputs: [s_chicken, s_leek, s_carrot, s_onion, s_garlic]
+  tool: tool/knife
+  completion:
+  - {observe: 切好的雞肉與蔬菜, target: 片與段大小相近，雞肉與蔬菜分開放好, method: 目測}
+  note: 補寫依據：來源標示韭蔥、紅蘿蔔與雞胸肉皆切 1 公分，洋蔥切四瓣、蒜去皮等處理依一般家常做法補寫
+- id: a2
+  technique: tech/aromatics
+  term: 雞高湯加洋蔥、蒜、鹽、黑胡椒粒、百里香與月桂葉煮滾，轉小火煮 10 分鐘
+  inputs: [i_stock, s_onion, s_garlic, i_salt_filling, i_peppercorns, i_thyme, i_bay_leaf]
+  outputs: [s_aromatic_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香料高湯, target: 湯汁滾起、洋蔥邊緣變透明、聞得到香料與胡椒香, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，以中火煮滾再轉小火維持微滾煮 10 分鐘，時間取常識表煮 3–15 分鐘的中段
+- id: a3
+  technique: tech/combine
+  term: 下雞胸肉、韭蔥與紅蘿蔔，中小火煮 15 分鐘
+  inputs: [s_aromatic_stock, s_chicken, s_leek, s_carrot]
+  outputs: [s_filling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞肉與蔬菜, target: 雞肉整片變白、切面沒有粉色，韭蔥與紅蘿蔔用筷子戳得穿, method: 目測}
+  note: 補寫依據：來源未寫火力與時間，以中小火煮 15 分鐘至雞肉熟軟；食安參考禽肉中心 74°C，家中以切面顏色與筷子戳穿判斷
+- id: a4
+  technique: tech/stir_fry
+  term: 奶油融化後炒麵粉，分次加牛奶煮成白醬，再拌入鹽、胡椒粉、芥末醬與白酒
+  inputs: [i_butter, i_flour, i_milk, i_salt_sauce, i_pepper_powder, i_mustard, i_wine]
+  outputs: [s_white_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白醬, target: 醬汁滑順沒有粉粒，舀起來能薄薄附在湯匙上, method: 目測}
+  note: 補寫依據：來源只列白醬材料，未寫作法與時間，依一般白醬做法以中小火炒麵粉、分次加牛奶煮 4–6 分鐘補寫
+- id: a5
+  technique: tech/combine
+  term: 把白醬倒回湯鍋拌勻，中小火拌煮 4 分鐘收濃
+  inputs: [s_filling, s_white_sauce]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁, target: 湯汁濃稠、舀起來會緩緩流下，試吃鹹淡剛好且沒有粉味, method: 試吃}
+  note: 補寫依據：來源未寫拌合時間，以中小火拌煮 3–4 分鐘收濃，兩鍋合併後不再大火滾，避免奶醬油水分離
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛進碗裡上桌，20 分鐘內吃完，放涼後湯汁會再變稠, method: null, evidence: null, note: 補寫依據：奶醬燉鍋放涼後會結膜、變稠，依一般家常做法趁熱上桌}
+  sensory_target: {color: 乳白微黃，夾著紅蘿蔔的橘色與韭蔥的淡綠, taste: 雞肉鮮甜、蔬菜與高湯的甜味明顯，尾韻有奶香、芥末微嗆與白酒香, texture: 雞肉軟嫩、韭蔥與紅蘿蔔柔軟、湯汁濃稠滑口}
+notes: {total_min: '50', time_basis: 補寫依據：備料 15 分鐘（來源準備時間）＋香料湯底 10 分鐘＋下料煮 15 分鐘＋白醬 6 分鐘＋拌合收濃 4 分鐘＝50 分鐘；來源總時間 1 小時 20 分含派皮製作與烘烤，本版不含派皮，超過 30 分鐘列為週末菜}

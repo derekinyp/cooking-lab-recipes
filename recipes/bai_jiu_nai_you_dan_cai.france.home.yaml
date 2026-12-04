@@ -1,0 +1,176 @@
+schema_version: '1.0'
+recipe:
+  id: bai_jiu_nai_you_dan_cai.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bai_jiu_nai_you_dan_cai
+  name:
+    zh_hant: 白酒奶油淡菜
+    zh_hans: 白酒奶油淡菜
+    en: "Mussels with White Wine and Butter, French Home Style"
+  variant: 法式家常版
+  summary: 淡菜用洋蔥、番茄與白酒悶煮，起鍋前拌入奶油、巴西里與羅勒，湯汁鮮甜帶酒香。
+  cuisine:
+  - {id: cuisine/french, basis: 依清單歸為法國菜, claim: primary, evidence: S1}
+  - {id: region/france, basis: 依清單歸類的地區：法國, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：來源標示 4 人份（recipeYield 4），一包約二點五公斤。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈白酒奶油淡菜〉
+    url: "https://icook.tw/recipes/384725"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：提供材料份量與八個作法步驟，本食譜的份量與步驟數字均以此頁為準。
+  extracted_by: [doubao]
+ingredients:
+- id: i_mussel
+  concept: ing/mussel
+  label: 淡菜
+  role: 主料
+  qty: {value: 2500, unit: g, raw_text: 淡菜 一包, evidence: S1, status: sourced, note: 補寫依據：來源寫一包約二點五公斤，換算為兩千五百公克。}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋蔥 一顆(切丁), evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 6, unit: clove, raw_text: 大蒜 六七瓣(切蒜末), evidence: S1, status: sourced, note: 補寫依據：來源寫六七瓣，取六瓣計，可依蒜頭大小增減。}
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛番茄
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 牛番茄 一顆 (切小塊), evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 白酒 200 ml, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 鹽 一小撮, evidence: S1, status: sourced, note: 補寫依據：來源寫一小撮，以一小匙估，炒番茄時分次少量下。}
+- id: i_salt_brine
+  concept: ing/salt
+  label: 鹽（泡洗用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 水裡加入一大匙鹽，沁泡十分鐘, evidence: S1, status: sourced, note: 補寫依據：來源在作法第一步寫一大匙鹽加入泡淡菜的水裡，另立一項以免與調味鹽混用。}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 巴西里 一小把(切碎), evidence: S1, status: inferred, note: 補寫依據：來源寫一小把，以約十公克估。}
+- id: i_basil
+  concept: ing/basil
+  label: 羅勒
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: 新鮮羅勒 一小把(切碎), evidence: S1, status: inferred, note: 補寫依據：來源寫一小把，以約十公克估。}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 15, unit: g, raw_text: 奶油 約拇指大小一塊, evidence: S1, status: inferred, note: 補寫依據：來源寫約拇指大小一塊，以約十五公克估。}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 兩大匙橄欖油，加入洋蔥丁炒軟炒出香氣, evidence: S1, status: sourced}
+states:
+- {id: s_mussel_washed, label: 洗淨瀝乾的淡菜, role: intermediate}
+- {id: s_aromatics, label: 炒軟的洋蔥與蒜末, role: intermediate}
+- {id: s_tomato_base, label: 番茄洋蔥底, role: intermediate}
+- {id: s_mussels_in_pot, label: 淡菜與白酒入鍋, role: intermediate}
+- {id: s_mussels_cooked, label: 悶煮至開口的淡菜, role: intermediate}
+- {id: s_butter_glazed, label: 拌入奶油與香草的淡菜, role: intermediate}
+- {id: s_final, label: 白酒奶油淡菜, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 刷洗外殼並泡鹽水
+  inputs: [i_mussel, i_salt_brine]
+  outputs: [s_mussel_washed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 780, max_s: 900, raw: 冷水沖洗三五分鐘，然後水裡加入一大匙鹽，沁泡十分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 外殼, target: 殼面沒有泥沙、摸起來不滑手, method: 目測與手觸}
+  note: 補寫依據：來源寫沖洗三五分鐘再泡鹽水十分鐘，合計約十三到十五分鐘；技法歸為浸泡處理，此步驟不烹煮，只列時間。
+- id: a2
+  technique: tech/stir_fry
+  term: 以橄欖油炒軟洋蔥，再下蒜末與一半巴西里炒香
+  inputs: [i_olive_oil, i_onion, i_garlic, i_parsley]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 洋蔥丁, target: 呈透明微軟、香氣明顯, method: 目測與聞香}
+  note: 補寫依據：來源只寫炒軟炒出香氣，未寫火力與時間，依炒法常識以中大火炒三到五分鐘，蒜末與巴西里後下以免焦苦。
+- id: a3
+  technique: tech/stir_fry
+  term: 下番茄丁與鹽，翻炒到水分變少
+  inputs: [s_aromatics, i_tomato, i_salt]
+  outputs: [s_tomato_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 番茄丁, target: 軟化出水後水分明顯收少、鍋底不積水, method: 目測}
+  note: 補寫依據：來源未寫時間，依炒法常識以中大火翻炒三到五分鐘；鹽一小撮分次下，淡菜本身帶海水鹹味。
+- id: a4
+  technique: tech/stir_fry
+  term: 下淡菜與白酒，和鍋中辛香料一起翻炒
+  inputs: [s_tomato_base, s_mussel_washed, i_white_wine]
+  outputs: [s_mussels_in_pot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中淡菜, target: 白酒香氣衝出、每顆淡菜都沾到湯汁, method: 目測與聞香}
+  note: 補寫依據：來源寫翻炒一下未給時間，依炒法常識以中大火翻炒約一到一分半；鍋子要選大一點比較好翻。
+- id: a5
+  technique: tech/braise_red
+  term: 蓋上鍋蓋，中火悶煮到淡菜開口
+  inputs: [s_mussels_in_pot]
+  outputs: [s_mussels_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 中火悶煮, evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: 悶煮約五到七分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 淡菜殼, target: 殼張開、貝肉不透明, method: 目測}
+  note: 補寫依據：技法歸為加液體加蓋的紅燒式悶煮；一開口就掀蓋，煮過頭貝肉會縮、口感變硬。
+- id: a6
+  technique: tech/combine
+  term: 加入剩下的巴西里、羅勒與奶油，拌到奶油融化
+  inputs: [s_mussels_cooked, i_parsley, i_basil, i_butter]
+  outputs: [s_butter_glazed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: 融化約莫一兩分鐘, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁與奶油, target: 奶油完全融化、湯汁略稠並帶奶香, method: 目測與聞香}
+  note: 補寫依據：來源只寫融化一兩分鐘，火力以小火補寫，避免奶油分離焦化。
+- id: a7
+  technique: tech/combine
+  term: 把淡菜夾到碗裡，淋上鍋底湯汁
+  inputs: [s_butter_glazed]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 湯汁, target: 每顆淡菜都沾到湯汁、碗底留一層湯, method: 目測}
+  note: 補寫依據：來源寫先夾淡菜再淋湯汁，鍋底湯汁是精華，別留在鍋裡。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，起鍋後十分鐘內吃完, method: null, evidence: null, note: 補寫依據：貝類冷掉後肉質轉韌、奶油湯汁易凝結，依一般海鮮上菜習慣建議十分鐘內享用。}
+  sensory_target: {color: 湯汁淡橘紅、淡菜殼張開, taste: 鮮甜帶白酒香與奶油香, texture: 貝肉軟嫩多汁}
+notes: {total_min: '36', time_basis: 補寫依據：備料約十分鐘加上各步驟約二十六分鐘，合計約三十六分鐘，超過二十分鐘，適合週末從容製作。}
