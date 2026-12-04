@@ -1,0 +1,266 @@
+schema_version: '1.0'
+recipe:
+  id: yang_zhou_san_ding_bao.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yang_zhou_san_ding_bao
+  name:
+    zh_hant: 揚州三丁包
+    zh_hans: 扬州三丁包
+    en: "Yangzhou Three-Diced Bun, Home Style"
+  variant: 家常版
+  summary: 雞丁、肉丁與筍丁炒成醬香帶鮮的餡心，包進發酵麵團，用電鍋蒸出皮鬆軟、餡濕潤的揚州名點。
+  cuisine:
+  - {id: cuisine/su, basis: 依清單歸為江蘇菜, claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: 依清單歸類的地區：江蘇, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：三丁主料共 700 公克，每人份約 117 公克，約 6 人份、每人 2 個。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 藍雅美食網〈三丁包子〉
+    url: "https://lanyaa.com/zuofa/354824"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、切丁尺寸、包捏與蒸製時間均依此頁原文。
+  - id: S2
+    title: 海韋力食品〈三丁包子〉
+    url: "https://www.haiweili.com/mac4147/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：僅核對切丁尺寸、32 個皺褶與三丁比例，不採用其份量。
+  extracted_by: [doubao]
+ingredients:
+- id: i_dough
+  concept: ing/fermented_dough
+  label: 發酵麵團
+  role: 主料
+  qty: {value: 650, unit: g, raw_text: 发酵面团(650克), evidence: S1, status: sourced}
+- id: i_pork
+  concept: ing/pork_belly
+  label: 豬肋條肉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 豬肋條肉(500克), evidence: S1, status: sourced}
+- id: i_chicken
+  concept: ing/chicken
+  label: 熟雞肉
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 熟雞肉(100克), evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 鮮筍
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: 鮮筍(100克), evidence: S1, status: sourced}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 醬油(5克), evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 50, unit: g, raw_text: 白糖(50克), evidence: S1, status: sourced}
+- id: i_shrimp_roe
+  concept: ing/shrimp_roe
+  label: 蝦籽
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 蝦籽(5克), evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 20, unit: g, raw_text: 澱粉(20克), evidence: S1, status: sourced, note: 補寫依據：材料表寫「澱粉 20 克」、步驟寫「濕澱粉」，以 20 公克太白粉加 20 毫升水調成太白粉水。}
+- id: i_ginger_scallion
+  concept: ing/ginger_scallion_mince
+  label: 薑末與蔥末
+  role: 香料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 姜葱米(适量), evidence: S1, status: inferred, note: 補寫依據：原文寫「薑蔥米（適量）」，即薑末與蔥末各半，取 2 大匙。}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: 放入底油, evidence: S1, status: inferred, note: 補寫依據：原文寫「放入底油」，未寫份量，取 2 大匙。}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 高湯
+  role: 液體
+  qty: {value: 300, unit: ml, qualitative: 適量, raw_text: 加進雞湯適量, evidence: S1, status: inferred, note: 補寫依據：原文寫「加進雞湯適量」，取 300 毫升，可直接用煮豬肋條肉的湯。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 投入蔥、生薑、酒, evidence: S1, status: inferred, note: 補寫依據：原文只寫「酒」，未寫份量，取 1 大匙米酒。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: 投入蔥、生薑、酒, evidence: S1, status: inferred, note: 補寫依據：原文只寫「蔥」，取 2 枝青蔥綁成蔥結。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 投入蔥、生薑、酒, evidence: S1, status: inferred, note: 補寫依據：原文只寫「生薑」，取 3 片。}
+states:
+- {id: s_pork_blanched, label: 汆燙過的豬肋條肉, role: intermediate}
+- {id: s_pork_rare, label: 煮至七成熟的豬肋條肉, role: intermediate}
+- {id: s_bamboo_cooked, label: 汆燙過的鮮筍, role: intermediate}
+- {id: s_pork_diced, label: 豬肉丁, role: intermediate}
+- {id: s_chicken_diced, label: 雞肉丁, role: intermediate}
+- {id: s_bamboo_diced, label: 筍丁, role: intermediate}
+- {id: s_aromatics, label: 爆香的薑蔥末, role: intermediate}
+- {id: s_three_dings_seasoned, label: 拌過調味的三丁, role: intermediate}
+- {id: s_filling_braised, label: 煮入味的三丁餡, role: intermediate}
+- {id: s_filling, label: 放涼的三丁餡, role: intermediate}
+- {id: s_dough_pieces, label: 麵劑與圓皮, role: intermediate}
+- {id: s_buns_raw, label: 包好的生包子, role: intermediate}
+- {id: s_buns_proofed, label: 醒發好的包子, role: intermediate}
+- {id: s_buns, label: 揚州三丁包, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 豬肋條肉擦乾，冷水下湯鍋汆燙到表面轉白
+  inputs: [i_pork]
+  outputs: [s_pork_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肋條肉表面, target: 由粉紅轉白、水面浮沫不再增加, method: 目測}
+  note: 補寫依據：原文只寫「焯水」，未寫火力與時間；依常識表汆燙大火 20–180 秒，取 1–3 分鐘至表面轉白。
+- id: a2
+  technique: tech/lu
+  term: 湯鍋加水蓋過豬肉，放青蔥、薑片與米酒，煮至七成熟後撈出放涼
+  inputs: [s_pork_blanched, i_scallion, i_ginger, i_wine]
+  outputs: [s_pork_rare]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肋條肉, target: 筷子戳得進中心但還有阻力、切面中心略帶粉紅, method: 筷子戳}
+  note: 補寫依據：原文寫「煮至七成熟」，未寫火力與時間；依燉滷常識小火至中小火 900–5400 秒，五花肉約 15–20 分鐘達七成熟。煮肉的湯留著當後續高湯。
+- id: a3
+  technique: tech/blanch
+  term: 鮮筍汆燙到熟，去掉生澀味
+  inputs: [i_bamboo]
+  outputs: [s_bamboo_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 筍塊, target: 筷子戳得穿、嚐起來沒有生澀味, method: 筷子戳與試吃}
+  note: 補寫依據：材料表寫「鮮筍」、步驟寫「熟筍」，未寫煮筍方式與時間；依常識表汆燙大火 20–180 秒，取 2–3 分鐘至熟。
+- id: a4
+  technique: tech/cut
+  term: 豬肉切 0.7 公分丁、雞肉切 0.8 公分丁、筍切 0.5 公分丁
+  inputs: [s_pork_rare, i_chicken, s_bamboo_cooked]
+  outputs: [s_pork_diced, s_chicken_diced, s_bamboo_diced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 三種丁, target: 大小一致，雞丁最大、肉丁次之、筍丁最小, method: 目測}
+  note: 補寫依據：尺寸依原文「0.7cm 見方的肉丁」「0.8cm 的雞丁」「0.5cm 的筍丁」；原文未寫工具與時間，取菜刀切丁 5–8 分鐘。
+- id: a5
+  technique: tech/aromatics
+  term: 炒鍋放食用油，小火把薑末與蔥末煸香
+  inputs: [i_cooking_oil, i_ginger_scallion]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑末與蔥末, target: 香味出來、顏色轉金黃但沒焦黑, method: 目測與聞香}
+  note: 補寫依據：原文只寫「蔥薑米煸香」，未寫火力與時間；依常識表爆香小火至中火 30–120 秒，取小火避免焦黑。
+- id: a6
+  technique: tech/stir_fry
+  term: 下三丁與醬油、砂糖、蝦籽一起拌炒均勻
+  inputs: [s_aromatics, s_pork_diced, s_chicken_diced, s_bamboo_diced, i_soy, i_sugar, i_shrimp_roe]
+  outputs: [s_three_dings_seasoned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 三丁, target: 每塊都沾上醬色、香氣明顯, method: 目測}
+  note: 補寫依據：原文寫「倒入三丁加入醬油、白糖、蝦籽」，未寫炒的時間；依常識表炒 中大火至大火 60–300 秒。
+- id: a7
+  technique: tech/lu
+  term: 加高湯大火煮沸，轉中火煮到上色入味
+  inputs: [s_three_dings_seasoned, i_stock]
+  outputs: [s_filling_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 大火煮沸，中火煮至上色入味, evidence: S1}
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料與湯汁, target: 湯汁收掉約一半、三丁顏色轉深且入味, method: 目測與試吃}
+  note: 補寫依據：原文只寫「大火煮沸，中火煮至上色入味」，未寫時間；依常識表煮 中火至中大火 180–900 秒，取 5–10 分鐘。
+- id: a8
+  technique: tech/combine
+  term: 改大火淋太白粉水勾琉璃芡，翻動到三丁吸飽滷汁，盛出放涼
+  inputs: [s_filling_braised, i_starch]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 改用大火, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 琉璃芡, starch_ref: i_starch}
+  completion:
+  - {observe: 餡心, target: 滷汁光亮包住三丁、不流湯，放涼到摸起來不燙手, method: 目測與手觸}
+  note: 補寫依據：原文寫「加入濕澱粉勾琉璃芡，上下翻動使三丁充分吸收滷汁，盛起晾涼備用」，未寫勾芡時間；依常識大火 30–60 秒。
+- id: a9
+  technique: tech/cut
+  term: 發酵麵團搓成長條，摘成 12 只麵劑，手掌拍成 10 公分直徑的圓皮
+  inputs: [i_dough]
+  outputs: [s_dough_pieces]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 圓皮, target: 直徑約 10 公分、中間略厚周邊薄, method: 目測}
+  note: 補寫依據：原文寫「將麵團搓條，摘成 12 只面劑，用手掌拍成 10 厘米直徑的圓皮」；原文未寫工具與時間，取菜刀切劑、整形約 5 分鐘。
+- id: a10
+  technique: tech/combine
+  term: 圓皮放上涼透的餡心，右手拇指與食指自右往左捏出 32 個皺褶收口
+  inputs: [s_dough_pieces, s_filling]
+  outputs: [s_buns_raw]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 包子, target: 收口成小嘴、皺褶均勻、餡心沒有外露, method: 目測}
+  note: 補寫依據：原文寫「刮上涼透的餡心…捏出 32 個皺褶」；原文未寫盛器與時間，取大碗盛生坯、包餡約 8 分鐘。
+- id: a11
+  technique: tech/combine
+  term: 電鍋內鍋抹一層薄油，包子排好蓋上鍋蓋，醒發到體積略脹
+  inputs: [s_buns_raw]
+  outputs: [s_buns_proofed]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 包子, target: 體積略脹、手指輕按會慢慢回彈, method: 手指輕按}
+  note: 補寫依據：原文只寫「醒一會兒」，未寫時間；依一般包子常溫醒發 10–15 分鐘。醒發不加熱，故不寫火力。
+- id: a12
+  technique: tech/combine
+  term: 電鍋外鍋加 1 杯水，按下開關蒸 12 分鐘，跳起後燜 2 分鐘再開蓋
+  inputs: [s_buns_proofed]
+  outputs: [s_buns]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 720, max_s: 720, raw: 蒸約12分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 包子皮, target: 不黏手、表面有光澤、輕按會彈回, method: 目測與手觸}
+  note: 補寫依據：原文寫「置於籠鍋，蒸約 12 分鐘」；家中無蒸籠，改用電鍋外鍋 1 杯水，開關跳起後燜 2 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，蒸好後 20 分鐘內吃完，皮才不會回軟, method: null, evidence: null, note: 補寫依據：包子放涼後皮會回軟，依一般家庭做法建議 20 分鐘內上桌。}
+  sensory_target: {color: 麵皮白淨有光澤、餡心醬色紅亮, taste: 鹹中帶甜，筍香與蝦籽的鮮味明顯, texture: 皮鬆軟帶韌、餡料濕潤有汁，筍丁還保有一點脆度}
+notes: {total_min: '95', time_basis: 補寫依據：備料 3 分鐘＋汆燙 3＋煮肉 20＋汆燙筍 3＋切丁 8＋爆香 2＋炒 5＋煮餡 10＋勾芡 1＋整形 5＋包餡 8＋醒發 15＋蒸 12，約 95 分鐘；超過 30 分鐘，屬週末菜。}

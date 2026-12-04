@@ -807,3 +807,7 @@ concepts:
   - {id: ing/prune, zh: 去核西梅乾, note: "波蘭酸菜燉肉 2026-12-02"}
   - {id: ing/allspice, zh: 整粒多香果, note: "波蘭酸菜燉肉 2026-12-02"}
   - {id: ing/marjoram, zh: 乾馬鬱蘭, note: "波蘭酸菜燉肉 2026-12-02"}
+  - {id: ing/fermented_dough, zh: 發酵麵團, note: "揚州三丁包 2026-12-02"}
+  - {id: ing/shrimp_roe, zh: 蝦籽, note: "揚州三丁包 2026-12-02"}
+  - {id: ing/ginger_scallion_mince, zh: 薑末與蔥末, note: "揚州三丁包 2026-12-02"}
+  - {id: ing/juniper_berry, zh: 杜松子, note: "波蘭酸菜燉肉 2026-12-04（原誤對到松子）"}
