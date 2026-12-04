@@ -698,3 +698,5 @@ concepts:
   - {id: ing/spice_mix, zh: 花椒、茴香, note: "蘇州楓鎮大麵 2026-12-02"}
   - {id: ing/caraway_seed, zh: 葛縷子籽, note: "德式酸菜燉豬肉 2026-12-02"}
   - {id: ing/beef_broth, zh: 牛清湯, note: "髮絲牛百葉 2026-12-02"}
+  - {id: ing/no_boil_lasagna_sheet, zh: 免煮千層麵皮, note: "義式千層麵 2026-12-02"}
+  - {id: ing/pizza_cheese_shred, zh: 披薩起士絲, note: "義式千層麵 2026-12-02"}
