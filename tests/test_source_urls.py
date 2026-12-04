@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""來源網址檢查（2026-12-04 19:11 振達新規定後改為「逐字相符」）：
+"""來源網址檢查（2026-12-04 19:11 改為「逐字相符」；19:40 去掉例外檔）：
 - 清單上的來源（catalog.yaml 的 sources；沒有就用各批菜單 runs-b*/menu-batch-*.yaml 的 sources）是唯一來源。
   已上架的食譜檔（recipes/*.yaml）與頁面（docs/recipes/*.html）列的來源網址集合，必須與清單**完全相同**：
-  不可多、不可少、不可換（舊版只擋「多出清單外」）。
-- 清單沒有列網址的菜（早期批次，目前 295 道）無從比對，只擋假短網址。
-- tests/source_exceptions.yaml：2026-12-04 19:11 查出的、已上線但來源與清單不符的菜（待振達決定）。
-  例外只在「該菜目前網址集合＝檔內凍結的集合」時有效；一動就失敗，也不可新增（新增＝改關卡，要記進 CHANGELOG）。
+  不可多、不可少、不可換。
 - 一律拒絕 shturl.cc 這類假短網址。
 結束代碼：0 通過、1 失敗。"""
 import glob, os, re, sys, yaml
@@ -49,19 +46,11 @@ else:
 for slug, v in menu_lists.items():
     allow[slug] = v
 allow.update(cat_lists)   # catalog 有列的以 catalog 為準
-EXC = {}
-_exc = ROOT / 'tests' / 'source_exceptions.yaml'
-if _exc.exists():
-    for k, v in (yaml.safe_load(_exc.read_text(encoding='utf-8')) or {}).items():
-        EXC[k] = frozenset(norm(u) for u in v)
-
 def check(slug, urls, kind):
     got = frozenset(norm(u) for u in urls)
     if not got or slug not in allow:
         return
     if any(got == l for l in allow[slug]):
-        return
-    if slug in EXC and got == EXC[slug]:
         return
     want = ' ｜ '.join('、'.join(sorted(l)) for l in allow[slug])
     fails.append(f'{slug}: {kind}來源與清單不相符：{"、".join(sorted(got))}（清單：{want}）')
@@ -107,4 +96,4 @@ if fails:
     for x in fails[:80]:
         print('  ' + x)
     sys.exit(1)
-print(f'來源網址檢查：通過（清單列了網址的菜 {len(allow)} 道，逐字相符；待決定例外 {len(EXC)} 道；已擋 shturl.cc）')
+print(f'來源網址檢查：通過（清單列了網址的菜 {len(allow)} 道，逐字相符；已擋 shturl.cc）')
