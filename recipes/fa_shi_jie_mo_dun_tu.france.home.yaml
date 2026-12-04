@@ -1,0 +1,178 @@
+schema_version: '1.0'
+recipe:
+  id: fa_shi_jie_mo_dun_tu.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_shi_jie_mo_dun_tu
+  name:
+    zh_hant: 法式芥末燉兔
+    zh_hans: 法式芥末炖兔
+    en: "Rabbit Braised in Mustard, Home Style"
+  variant: 法式家常版
+  summary: 兔肉煎至金黃後以白酒、第戎芥末與鮮奶油小火燉煮，醬汁酸香濃稠，肉質軟嫩。
+  cuisine:
+  - {id: cuisine/french, basis: 依清單歸為法國菜, claim: primary, evidence: S1}
+  - {id: region/france, basis: 依清單歸類的地區：法國, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Meowchelin〈法式兔肉〉
+    url: "https://themeowchelin.com/recipe/lapin-la-moutarde"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：四人份，材料與步驟數字全依此頁。
+  - id: S2
+    title: No Recipes〈Poulet a la Moutarde〉
+    url: "https://norecipes.com/poulet-a-la-moutarde/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：同為芥末白酒燉煮技法，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_rabbit
+  concept: ing/rabbit
+  label: 兔肉
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 兔肉 1（約 1.2kg）, evidence: S1, status: sourced}
+- id: i_mustard
+  concept: ing/dijon_mustard
+  label: 第戎芥末醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 第戎芥末醬 3 大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 白酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 白酒（干）200 ml, evidence: S1, status: sourced}
+- id: i_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: 鮮奶油 150 ml, evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: 紅蔥頭 3 顆, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 輔料
+  qty: {value: 2, unit: clove, raw_text: 大蒜 2 瓣, evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme
+  label: 新鮮百里香
+  role: 香料
+  qty: {value: 3, unit: stalk, raw_text: 新鮮百里香 3, evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: 無鹽奶油 20 g, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 植物油 1 大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, status: inferred, note: 補寫依據：來源寫「適量」，依一般家庭調味給 1 小匙。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, status: inferred, note: 補寫依據：來源寫「適量」，依一般家庭調味給 1 小匙。}
+states:
+- {id: s_browned, label: 煎至金黃的兔肉塊, role: intermediate}
+- {id: s_aromatics, label: 炒至半透明的紅蔥頭, role: intermediate}
+- {id: s_aromatics_garlic, label: 炒香的紅蔥頭與大蒜, role: intermediate}
+- {id: s_wine_reduction, label: 收濃的白酒汁, role: intermediate}
+- {id: s_sauce, label: 芥末鮮奶油醬汁, role: intermediate}
+- {id: s_braised, label: 燉好的兔肉與醬汁, role: intermediate}
+- {id: s_final, label: 法式芥末燉兔, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 兔肉塊擦乾後撒上鹽與黑胡椒，厚底湯鍋以中火加熱放入奶油與食用油，兔肉分批下鍋煎至金黃後取出。
+  inputs: [i_rabbit, i_salt, i_pepper, i_butter, i_oil]
+  outputs: [s_browned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 鑄鐵鍋中火加熱, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: 每面煎 3-4 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 兔肉表面, target: 金黃色並帶深褐焦痕, method: 目測}
+- id: a2
+  technique: tech/aromatics
+  term: 同一鍋下紅蔥頭，炒至半透明。
+  inputs: [i_shallot]
+  outputs: [s_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 120, raw: 炒 2 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 紅蔥頭, target: 半透明、邊緣微軟, method: 目測}
+  note: 補寫依據：原步驟只寫同一鍋續炒，未寫火力，依煎肉後的中火續炒補寫。
+- id: a3
+  technique: tech/aromatics
+  term: 加入大蒜略炒出香氣。
+  inputs: [s_aromatics, i_garlic]
+  outputs: [s_aromatics_garlic]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 30, max_s: 30, raw: 炒 30 秒, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蒜末, target: 香氣出來、顏色還沒變深, method: 目測}
+  note: 補寫依據：來源未寫火力，沿用前一步的中火。
+- id: a4
+  technique: tech/combine
+  term: 倒入白酒，用木匙刮起鍋底焦渣，大火收汁至剩一半。
+  inputs: [s_aromatics_garlic, i_wine]
+  outputs: [s_wine_reduction]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 大火收至剩一半, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 鍋中白酒, target: 湯汁收到剩一半, method: 目測}
+  note: 補寫依據：來源只寫收至剩一半、未給時間，依煮的常識補為 3–5 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 先拌入 2 大匙芥末醬，再倒入鮮奶油與百里香，攪拌成均勻醬汁。
+  inputs: [s_wine_reduction, i_mustard, i_cream, i_thyme]
+  outputs: [s_sauce]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 醬汁, target: 顏色均勻、芥末完全拌開, method: 目測}
+- id: a6
+  technique: tech/braise_red
+  term: 兔肉放回鍋中，醬汁淹到肉的三分之二，蓋上鍋蓋以小火燉 45–50 分鐘，中途翻面一次。
+  inputs: [s_sauce, s_browned]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 放入 160°C (320°F) 烤箱, evidence: S1}
+    duration: {min_s: 2700, max_s: 3000, raw: 燉 45-50 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 兔肉, target: 筷子戳得穿、肉能輕鬆離骨, method: 筷子戳}
+  note: 補寫依據：家中沒有烤箱，改以厚底湯鍋在爐上燉，火力依燉滷常識補為小火。
+- id: a7
+  technique: tech/combine
+  term: 拌入剩餘 1 大匙芥末醬，試味道後調整鹹淡，盛盤上桌。
+  inputs: [s_braised, i_mustard]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 醬汁味道, target: 芥末香氣明顯、鹹淡適中, method: 試吃}
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 盛盤後趁熱上桌，15 分鐘內吃完, method: null, evidence: null, note: 補寫依據：家常做法起鍋後趁熱上桌，避免醬汁降溫後油脂結皮。}
+  sensory_target: {color: 醬汁金黃帶深褐, taste: 酸香濃郁、芥末微嗆後轉溫潤, texture: 兔肉軟嫩、用筷子即可撥開}
+notes: {total_min: '90', time_basis: 補寫依據：備料約 10 分鐘，加上煎兔肉 15 分鐘、炒料與收酒 10 分鐘、燉煮 50 分鐘、最後調味 5 分鐘，合計約 90 分鐘，超過 20 分鐘，屬週末菜。}

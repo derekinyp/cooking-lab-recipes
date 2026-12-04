@@ -1,0 +1,218 @@
+schema_version: '1.0'
+recipe:
+  id: yong_ding_yu_zi_bao.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yong_ding_yu_zi_bao
+  name:
+    zh_hant: 永定芋子包
+    zh_hans: 永定芋子包
+    en: "Yongding Taro Dumplings, Home Style"
+  variant: 家常版
+  summary: 芋頭連皮煮軟搗成泥，拌入番薯粉做成滑嫩外皮，包進炒香的豬肉、香菇、冬筍與蝦仁餡，用電鍋蒸熟，起鍋再淋麻油與豬油。
+  cuisine:
+  - {id: cuisine/min, basis: 依清單歸為福建菜, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 源自福建龍岩永定，逢年過節的家常點心, claim: origin_claim, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：芋頭 500 公克加豬肉 200 公克約可包 16 顆，依每人 5 至 6 顆估為 3 人份}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 挑挑禮〈永定芋子包〉
+    url: "https://www.tiaotiaoli.com/techan/36888.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：芋頭連皮煮、加番薯粉與精鹽做皮、餡料清單、猛火蒸 15 分鐘、起鍋淋麻油與豬油皆出自此頁
+  - id: S2
+    title: 永定新聞網〈滑滑嫩嫩的芋子包〉
+    url: "https://www.fjydnews.com/wap/2017-10/23/content_830524.htm"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：確認此小吃屬客家菜，餡料不加糖
+  extracted_by: [doubao]
+ingredients:
+- id: i_taro
+  concept: ing/taro
+  label: 芋頭
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 一般將個大、易爛的芋子洗淨，連皮置鍋內煮熟, evidence: S2, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源只寫「個大、易爛的芋子」，未給重量；依 3 人份點心抓 500 公克小顆芋頭
+- id: i_starch
+  concept: ing/sweet_potato_starch
+  label: 番薯粉（地瓜粉）
+  role: 輔料
+  qty: {value: 160, unit: g, raw_text: 加入适量番薯粉和精盐，用擀面杖擀成包子皮, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。, qualitative: 適量}
+  note: 補寫依據：來源寫「適量」，依芋泥與粉約 3 比 1 抓 160 公克，分次加入揉到不黏手
+- id: i_salt_wrapper
+  concept: ing/salt
+  label: 精鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 加入适量番薯粉和精盐，用擀面杖擀成包子皮, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。, qualitative: 適量}
+  note: 補寫依據：來源寫「適量精鹽」，揉皮抓 1 小匙
+- id: i_pork
+  concept: ing/pork_lean
+  label: 瘦豬肉
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: 而内馅是瘦猪肉、香菇、冬笋(或笋干)丝、虾仁、箩卜丝、葱白等料, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源未給重量，依 16 顆的餡量抓 200 公克；生肉以紙巾擦乾再切，不沖洗
+- id: i_shiitake
+  concept: ing/dried_shiitake
+  label: 香菇
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 而内馅是瘦猪肉、香菇、冬笋(或笋干)丝、虾仁、箩卜丝、葱白等料, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源只列香菇未給數量，依餡量抓 4 朵，先泡軟再切絲
+- id: i_bamboo_shoot
+  concept: ing/winter_bamboo_shoot
+  label: 冬筍
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 而内馅是瘦猪肉、香菇、冬笋(或笋干)丝、虾仁、箩卜丝、葱白等料, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源未給重量，抓 100 公克；來源另註可用筍乾替代
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: 而内馅是瘦猪肉、香菇、冬笋(或笋干)丝、虾仁、箩卜丝、葱白等料, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源未給重量，抓 80 公克
+- id: i_daikon
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 而内馅是瘦猪肉、香菇、冬笋(或笋干)丝、虾仁、箩卜丝、葱白等料, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫「蘿蔔絲」未給重量，抓 100 公克切絲
+- id: i_scallion_white
+  concept: ing/scallion
+  label: 蔥白
+  role: 香料
+  qty: {value: 3, unit: stalk, raw_text: 而内馅是瘦猪肉、香菇、冬笋(或笋干)丝、虾仁、箩卜丝、葱白等料, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源只寫蔥白，依餡量抓 3 支取蔥白
+- id: i_salt_filling
+  concept: ing/salt
+  label: 精鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 並將其剁碎，放入精鹽、味精下鍋翻炒，濾去湯汁即成餡心, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。, qualitative: 適量}
+  note: 補寫依據：來源寫「精鹽」未給份量，餡料抓半小匙
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 並將其剁碎，放入精鹽、味精下鍋翻炒，濾去湯汁即成餡心, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源未給份量，抓半小匙
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 此時出鍋擺盤，放入麻油、豬油等調料, evidence: S2, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源寫「麻油、豬油等調料」未給份量，各抓 1 大匙
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 此時出鍋擺盤，放入麻油、豬油等調料, evidence: S2, status: inferred, note: 補寫依據：來源未給份量，依一般家庭用量估計。}
+  note: 補寫依據：來源未給份量，抓 1 大匙
+states:
+- {id: s_taro_cooked, label: 熟芋頭, role: intermediate}
+- {id: s_taro_mash, label: 芋泥, role: intermediate}
+- {id: s_dough, label: 芋泥皮, role: intermediate}
+- {id: s_filling_prep, label: 切好的餡料, role: intermediate}
+- {id: s_filling, label: 餡心, role: intermediate}
+- {id: s_bao, label: 包好的芋子包, role: intermediate}
+- {id: s_steamed, label: 蒸好的芋子包, role: intermediate}
+- {id: s_final, label: 永定芋子包, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 芋頭連皮煮到熟軟
+  inputs: [i_taro]
+  outputs: [s_taro_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 780, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋頭, target: 筷子能輕鬆戳穿，表皮微微裂開, method: 目測}
+  note: 補寫依據：來源只寫「連皮置鍋內煮熟」，未給火力與時間；小芋頭以中火煮 13–15 分鐘，筷子戳得穿就撈起
+- id: a2
+  technique: tech/smash
+  term: 趁熱去皮搗成芋泥
+  inputs: [s_taro_cooked]
+  outputs: [s_taro_mash]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋泥, target: 沒有顆粒、壓起來鬆軟, method: 目測}
+  note: 補寫依據：來源只寫「置簸箕內搗（爛）成芋泥」；趁熱搗 3–5 分鐘，冷了就難壓開
+- id: a3
+  technique: tech/combine
+  term: 拌入番薯粉與精鹽揉成芋泥皮
+  inputs: [s_taro_mash, i_starch, i_salt_wrapper]
+  outputs: [s_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋泥皮, target: 不黏手、能捏成團且表面光滑, method: 手觸}
+  note: 補寫依據：來源只寫「加入適量番薯粉和精鹽」；粉分次下，揉 5–10 分鐘到不黏手
+- id: a4
+  technique: tech/cut
+  term: 香菇泡軟，餡料全部切絲剁碎
+  inputs: [i_pork, i_shiitake, i_bamboo_shoot, i_shrimp, i_daikon, i_scallion_white]
+  outputs: [s_filling_prep]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 豬肉、筍、蘿蔔成細絲，香菇與蝦仁成小丁, method: 目測}
+  note: 補寫依據：來源只寫「剁碎」；備料 10–15 分鐘，香菇先泡軟，豬肉擦乾後再切
+- id: a5
+  technique: tech/stir_fry
+  term: 下鍋炒香餡料並濾掉湯汁
+  inputs: [s_filling_prep, i_salt_filling, i_msg]
+  outputs: [s_filling]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 豬肉變色、筍絲透亮，鍋裡沒有流動的湯汁, method: 目測}
+  note: 補寫依據：來源只寫「放入精鹽、味精下鍋翻炒」；中大火炒 2–3 分鐘，炒到湯汁收乾再濾掉
+- id: a6
+  technique: tech/combine
+  term: 把餡包進芋泥皮，捏成芋子包
+  inputs: [s_dough, s_filling]
+  outputs: [s_bao]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋子包, target: 收口捏緊、皮沒有破洞、大小一致, method: 目測}
+  note: 補寫依據：來源只寫「芋子包包好後」；包 10–15 分鐘，皮太黏可沾一點番薯粉
+- id: a7
+  technique: tech/blanch
+  term: 電鍋蒸熟
+  inputs: [s_bao]
+  outputs: [s_steamed]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: 蒸15分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 芋子包, target: 外皮呈半透明、按下去會回彈、聞到芋頭香, method: 目測}
+  note: 補寫依據：來源寫「猛火蒸 15 分鐘」，家用改以電鍋，外鍋加水按下開關，火力以大火對應；內鍋墊紗布防沾
+- id: a8
+  technique: tech/combine
+  term: 起鍋盛盤，淋上麻油與豬油
+  inputs: [s_steamed, i_sesame_oil, i_lard]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 芋子包, target: 每顆表面都沾到油、油亮不積油, method: 目測}
+  note: 補寫依據：來源只寫「出鍋擺盤，放入麻油、豬油等調料」；淋 1–2 分鐘拌勻即可
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋淋油後趁熱上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：來源寫「趁熱食之」與「冷熱均宜」，台灣家庭習慣蒸好立刻上桌}
+  sensory_target: {color: 外皮灰白帶芋頭淡紫、微微透出餡色, taste: 鹹香鮮美，吃得到筍與香菇的甜, texture: 皮滑嫩有彈性、餡料爽脆帶汁}
+notes: {total_min: '72', time_basis: 補寫依據：煮芋頭 15 分鐘、搗泥揉皮 13 分鐘、備料 15 分鐘、炒餡 3 分鐘、包 15 分鐘、蒸 15 分鐘合計約 72 分鐘，超過 30 分鐘，屬週末菜}

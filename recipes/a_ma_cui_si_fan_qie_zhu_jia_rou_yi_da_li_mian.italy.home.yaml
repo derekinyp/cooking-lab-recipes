@@ -1,0 +1,158 @@
+schema_version: '1.0'
+recipe:
+  id: a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian
+  name:
+    zh_hant: 阿瑪翠斯番茄豬頰肉義大利麵
+    zh_hans: 阿玛翠斯番茄猪颊肉意大利面
+    en: "Amatriciana Bucatini with Guanciale, Home Style"
+  variant: 義式家常版
+  summary: 豬頰肉在寬鍋裡煸出油脂，炒香乾辣椒與壓碎的去皮番茄成醬，粗管麵在醬汁中煮到彈牙，離火拌入佩科里諾起司。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 依來源標示份量 4 人份；以主料粗管麵 360 公克換算，每人份約 90 公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Recipe Nest Vault〈阿瑪特里恰納番茄豬頰肉粗管麵〉
+    url: "https://recipenestvault.com/zh-hant/recipes/bucatini-amatriciana/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量、火力、時間與熟度判斷均取自此頁，頁面另標示備料 15 分鐘、烹調 25 分鐘、總時間 40 分鐘。
+  - id: S2
+    title: 好歐食庫〈醃豬頰肉辣味番茄義大利麵〉
+    url: "https://www.goodfoodyou.tw/collections/amatriciana"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證菜名與常見材料組合；其份量與步驟數字不採用，僅作對照。
+  extracted_by: [doubao]
+ingredients:
+- id: i_bucatini
+  concept: ing/bucatini
+  label: 粗管麵
+  role: 主料
+  qty: {value: 360, unit: g, raw_text: 360 g Bucatini 粗管麵, evidence: S1, status: sourced}
+- id: i_guanciale
+  concept: ing/guanciale
+  label: 豬頰肉
+  role: 主料
+  qty: {value: 140, unit: g, raw_text: 140 g 豬頰肉，切粗條, evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/canned_whole_peeled_tomato
+  label: 整顆去皮番茄
+  role: 輔料
+  qty: {value: 500, unit: g, raw_text: 500 g 整顆去皮番茄，壓碎, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/dried_chili_flakes
+  label: 乾辣椒碎
+  role: 香料
+  qty: {value: 1, unit: g, raw_text: 1 g 乾辣椒碎, evidence: S1, status: sourced}
+  optional: true
+- id: i_pecorino
+  concept: ing/pecorino_romano
+  label: 佩科里諾羅馬諾起司
+  role: 調料
+  qty: {value: 90, unit: g, raw_text: 90 g 佩科里諾羅馬諾，細刨, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: 3 L 煮麵用水, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 24, unit: g, raw_text: 24 g 煮麵水用細鹽, evidence: S1, status: sourced}
+states:
+- {id: s_guanciale_in_pan, label: 煸好的豬頰肉與析出油脂, role: intermediate}
+- {id: s_reserved_guanciale, label: 預留的酥脆豬頰肉片, role: intermediate}
+- {id: s_chili_fat, label: 炒過乾辣椒的豬頰肉油脂, role: intermediate}
+- {id: s_tomato_sauce, label: 番茄醬汁, role: intermediate}
+- {id: s_bucatini, label: 煮到彈牙的粗管麵, role: intermediate}
+- {id: s_pasta_water, label: 預留的煮麵水, role: intermediate}
+- {id: s_dressed_pasta, label: 拌上醬汁的粗管麵, role: intermediate}
+- {id: s_final, label: 阿瑪翠斯番茄豬頰肉義大利麵, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 豬頰肉切粗條，寬鍋中小火煸到邊緣金黃酥脆、脂肪析出，先盛出一半肉片
+  inputs: [i_guanciale]
+  outputs: [s_guanciale_in_pan, s_reserved_guanciale]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火, evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: 8–10 分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 豬頰肉邊緣, target: 金黃酥脆、鍋中留有析出的油脂, method: 目測}
+  note: 補寫依據：來源以邊緣顏色與油脂是否析出判斷，時間本身標明為估算；若邊緣先變深而脂肪還沒出來，轉小火慢煸。
+- id: a2
+  technique: tech/aromatics
+  term: 乾辣椒碎下鍋，用煸出的油脂炒香
+  inputs: [s_guanciale_in_pan, i_chili]
+  outputs: [s_chili_fat]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 20, raw: 20 秒, is_guide: true, status: sourced}
+  completion:
+  - {observe: 乾辣椒碎, target: 香氣出來、顏色變深但沒有焦黑, method: 目測與聞香}
+  note: 補寫依據：來源未寫這一段的火力，沿用前一步的中小火；只炒 20 秒就下番茄，避免辣椒焦苦。
+- id: a3
+  technique: tech/combine
+  term: 加入壓碎的去皮番茄，中小火不加蓋煮成醬汁
+  inputs: [s_chili_fat, i_tomato]
+  outputs: [s_tomato_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: 中小火不加蓋, evidence: S1}
+    duration: {min_s: 720, max_s: 900, raw: 12–15 分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 醬汁, target: 能薄薄裹住湯匙、但仍會流動, method: 目測}
+  note: 補寫依據：來源寫太稀就多煮 3 分鐘，太稠就加 15 毫升水調開；豬頰肉與起司都偏鹹，先試味再決定要不要加鹽。
+- id: a4
+  technique: tech/combine
+  term: 三公升水加鹽煮滾，粗管麵煮到比包裝時間少約兩分鐘，瀝麵前留下煮麵水
+  inputs: [i_bucatini, i_water, i_salt]
+  outputs: [s_bucatini, s_pasta_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 粗管麵, target: 咬下去可以彎折、中心仍堅實但沒有硬粉芯, method: 試吃}
+  note: 補寫依據：來源只寫比包裝時間少煮約 2 分鐘，未寫火力與實際分鐘數；依煮麵常識以大火煮滾後維持滾沸，粗管麵約煮 8–10 分鐘，並在瀝麵前留 250 毫升煮麵水。
+- id: a5
+  technique: tech/stir_fry
+  term: 粗管麵瀝乾後放入醬鍋，加煮麵水以中火翻拌到彈牙
+  inputs: [s_tomato_sauce, s_bucatini, s_pasta_water]
+  outputs: [s_dressed_pasta]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 約 2 分鐘, is_guide: true, status: sourced}
+  completion:
+  - {observe: 麵與醬汁, target: 醬汁附著在管麵內外、鍋底沒有積水, method: 目測}
+  note: 補寫依據：先加 100 毫升煮麵水；麵還沒好而醬汁已收乾，每次補 15 毫升煮麵水；鍋底仍有一灘液體就再翻拌 30 秒，過程持續翻動避免黏底。
+- id: a6
+  technique: tech/combine
+  term: 離火拌入佩科里諾起司，盛盤後撒上剩餘起司與酥脆豬頰肉
+  inputs: [s_dressed_pasta, i_pecorino, s_reserved_guanciale]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 離火, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司, target: 融化並緊緊裹住麵條, method: 目測}
+  - {observe: 盛盤, target: 每碗都有酥脆豬頰肉與起司, method: 目測}
+  note: 補寫依據：來源只寫離火拌入 60 公克起司、盛盤撒剩餘 30 公克，未寫時間；拌到看不見乾粉、醬汁附著即完成。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好趁熱上桌、現拌現吃, method: null, evidence: null, note: 起司離火後拌入，放涼會結塊，拌好就分碗上桌。}
+  sensory_target: {color: 番茄紅亮、醬汁薄裹管麵, taste: 豬頰肉鹹香、起司濃郁、尾韻微辣, texture: 管麵彈牙、肉片邊緣酥脆}
+notes: {total_min: '40', time_basis: 補寫依據：來源標示備料 15 分鐘、烹調 25 分鐘，合計 40 分鐘；超過 30 分鐘，列為週末菜。}
