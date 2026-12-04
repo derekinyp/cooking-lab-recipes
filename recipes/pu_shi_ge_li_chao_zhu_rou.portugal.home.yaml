@@ -1,0 +1,186 @@
+schema_version: '1.0'
+recipe:
+  id: pu_shi_ge_li_chao_zhu_rou.portugal.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pu_shi_ge_li_chao_zhu_rou
+  name:
+    zh_hant: 葡式蛤蜊炒豬肉
+    zh_hans: 葡式蛤蜊炒猪肉
+    en: "Portuguese-Style Pork with Clams, Home Style"
+  variant: 家常版
+  summary: 豬肉先用紅椒粉、蒜與白酒醃入味，煎香後和蛤蜊、炸馬鈴薯同煮，醬汁紅濃，海味與肉香交融。
+  cuisine:
+  - {id: cuisine/portuguese, basis: 依清單歸為葡萄牙菜, claim: primary, evidence: S1}
+  - {id: region/portugal, basis: 依清單歸類的地區：葡萄牙, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：主料豬肉 700 公克，依肉類主菜每人 100 到 120 公克生重估算約 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: sekaigohan〈葡式蛤蜊炒豬肉 Carne de Porco à Alentejana〉
+    url: "https://sekaigohan.com/zh-TW/recipes/europe/portugal/carne-de-porco-a-alentejana"
+    level: C
+    type: web
+    accessed: 2026-12-04
+    note: 主來源，份量與步驟數字全部依此頁。
+  - id: S2
+    title: JJ5色廚〈葡式蛤蜊燉豬肉〉
+    url: "https://jj5colorkitchen.pixnet.net/blog/posts/10329184015"
+    level: C
+    type: web
+    accessed: 2026-12-04
+    note: 佐證來源，確認家常做法與蛤蜊、馬鈴薯的搭配。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_shoulder
+  label: 豬肩肉
+  role: 主料
+  qty: {value: 700, unit: g, raw_text: 豬肩肉（整塊） 700g, evidence: S1, status: sourced}
+- id: i_clam
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 蛤蜊（帶殼） 250g, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 馬鈴薯 1kg, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: 大蒜 4瓣, evidence: S1, status: sourced}
+- id: i_red_paste
+  concept: ing/red_pepper_paste
+  label: 紅甜椒醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: 紅甜椒醬（massa de pimentão） 3大匙, evidence: S1, status: sourced}
+- id: i_wine
+  concept: ing/dry_white_wine
+  label: 不甜白酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 乾白葡萄酒 200ml, evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: 紅椒粉 2大匙, evidence: S1, status: sourced}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鹽、胡椒 各少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取半小匙。}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 鹽、胡椒 各少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取四分之一小匙。}
+- id: i_salt_season
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽 1/2小匙, evidence: S1, status: sourced}
+- id: i_olive_oil_50
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 50, unit: ml, raw_text: 橄欖油 50ml, evidence: S1, status: sourced}
+- id: i_olive_oil_1
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 橄欖油 1大匙, evidence: S1, status: sourced}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1000, unit: ml, raw_text: 炸油 鍋裡深3 cm 以上, evidence: S1, status: inferred, note: 補寫依據：來源只寫鍋中油深 3 公分以上，以直徑約 28 公分的炒鍋估算約需 1000 毫升。}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜
+  role: 香料
+  qty: {value: 20, unit: g, raw_text: 香菜（新鮮） 1把（約20g）, evidence: S1, status: sourced}
+- id: i_olive
+  concept: ing/black_olive
+  label: 黑橄欖
+  role: 輔料
+  qty: {value: 12, unit: piece, raw_text: 橄欖 12顆左右, evidence: S1, status: sourced}
+- id: i_pickle
+  concept: ing/pickled_vegetable
+  label: 醃菜
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: 醃菜 60g, evidence: S1, status: sourced}
+states:
+- {id: s_pork_marinated, label: 醃好的豬肉, role: intermediate}
+- {id: s_potato_fried, label: 炸馬鈴薯, role: intermediate}
+- {id: s_pork_seared, label: 煎香的豬肉, role: intermediate}
+- {id: s_pork_braised, label: 燉軟的豬肉與醬汁, role: intermediate}
+- {id: s_final, label: 葡式蛤蜊炒豬肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 豬肉切塊後以蒜、紅甜椒醬、白酒、鹽與胡椒醃入味
+  inputs: [i_pork, i_garlic, i_red_paste, i_wine, i_salt_marinade, i_pepper]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 7200, raw: 放在冰箱裡1小時以上。想讓肉軟嫩的話，最好放2小時以上。, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉表面, target: 整片染成紅色且白酒滲入, method: 目測}
+  note: 補寫依據：切塊大小依來源為 2.5 到 3 公分見方；醃漬時間取來源下限與建議值，放冷藏。
+- id: a2
+  technique: tech/pan_fry
+  term: 馬鈴薯切塊泡水擦乾後油炸至淺金黃
+  inputs: [i_potato, i_oil_fry]
+  outputs: [s_potato_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 放進170℃的油裡炸7到8分鐘, evidence: S1}
+    duration: {min_s: 420, max_s: 480, raw: 炸7到8分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 馬鈴薯表面, target: 淺金黃色且竹籤能順利扎透, method: 目測與竹籤穿刺}
+  note: 補寫依據：家中沒有溫度計，油溫以中火判斷，竹筷插入油中周圍起小泡即可；一次下太多會降溫，分 2 到 3 次炸。
+- id: a3
+  technique: tech/pan_fry
+  term: 瀝去醃汁後把豬肉攤開煎至表面上色
+  inputs: [s_pork_marinated, i_olive_oil_50, i_olive_oil_1]
+  outputs: [s_pork_seared]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 厚底鍋裡用中火加熱橄欖油50 ml，轉大火，把豬肉攤開放進去, evidence: S1}
+    duration: {min_s: 60, max_s: 90, raw: 靜置煎1分鐘左右, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉表面, target: 整體金黃上色, method: 目測}
+  note: 補寫依據：下鍋後不要翻動，待底部金黃再翻面；若出水而煎不上色，分兩批煎。材料表的 1 大匙橄欖油與 50 ml 同用於煎肉。
+- id: a4
+  technique: tech/braise_red
+  term: 倒回醃汁煮開後加蓋小火燉至肉軟
+  inputs: [s_pork_seared, s_pork_marinated]
+  outputs: [s_pork_braised]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 蓋上鍋蓋轉小火，燉20分鐘左右, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 燉20分鐘左右, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 豬肉與醬汁, target: 竹籤能順利扎透且醬汁紅濃裹在肉上, method: 竹籤穿刺與目測}
+  note: 補寫依據：湯汁變少、看得到鍋底時加一點水維持醬汁量；家中沒有厚底鍋，以炒鍋小火加蓋代替。
+- id: a5
+  technique: tech/combine
+  term: 加鹽調味後下蛤蜊加蓋煮至開口，再拌入炸馬鈴薯與香菜，盛盤撒黑橄欖和醃菜
+  inputs: [s_pork_braised, s_potato_fried, i_clam, i_salt_season, i_coriander, i_olive, i_pickle]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 蓋上鍋蓋用偏弱的中火煮3到5分鐘，蛤蜊全部開口後關火, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: 煮3到5分鐘, is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 蛤蜊, target: 全部開口, method: 目測}
+  - {observe: 馬鈴薯與香菜, target: 拌勻且裹上醬汁, method: 目測}
+  note: 補寫依據：不開口的蛤蜊揀出丟棄；蛤蜊下鍋前先吐沙洗淨。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，醬汁仍冒煙時最好吃, method: null, evidence: null, note: 補寫依據：蛤蜊與豬肉冷掉後海味會變重，起鍋後盡快上桌。}
+  sensory_target: {color: 醬汁紅褐、馬鈴薯淺金黃, taste: 豬肉鹹香帶紅椒與白酒香，蛤蜊鮮味明顯, texture: 豬肉軟嫩、馬鈴薯鬆軟、蛤蜊飽滿}
+notes: {total_min: '135', time_basis: 補寫依據：備料約 25 分鐘＋醃肉 60 分鐘＋炸馬鈴薯 20 分鐘＋煎肉 5 分鐘＋燉煮 20 分鐘＋煮蛤蜊 5 分鐘，合計約 135 分鐘，超過 30 分鐘，屬週末菜。}

@@ -1,0 +1,219 @@
+schema_version: '1.0'
+recipe:
+  id: gu_lao_rou.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/gu_lao_rou
+  name:
+    zh_hant: 咕咾肉
+    zh_hans: 咕咾肉
+    en: "Sweet and Sour Pork, Home Style"
+  variant: 家常版
+  summary: 里肌肉切塊醃入味、裹太白粉搓成小圓柱炸到外層微酥，再與蘋果塊一起拌上糖醋汁，酸甜開胃。
+  cuisine:
+  - {id: cuisine/yue, basis: 依清單歸為廣東菜, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 依清單歸類的地區：廣東, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：里肌肉 150 公克，依肉類主菜每人 100–120 公克估算約 1.3 人份，連同蘋果與其他菜色共食，取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈咕咾肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-695"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料份量與八道作法全部照此頁，未與其他來源混用。
+  - id: S2
+    title: 楊桃美食網〈鳳梨咕咾肉〉
+    url: "https://www.ytower.com.tw/recipe/A02-1419"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：確認糖醋汁拌炸肉塊的結構與先炸後拌的順序，份量與數字不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork_loin
+  label: 里肌肉
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 里肌肉150公克, evidence: S1, status: sourced}
+- id: i_apple
+  concept: ing/apple
+  label: 蘋果
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 蘋果1粒, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: 青蔥1支, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: 大蒜1粒, evidence: S1, status: sourced}
+- id: i_chili
+  concept: ing/red_chili
+  label: 紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: piece, raw_text: 紅辣椒1/2條, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 6, unit: g, raw_text: 薑6公克, evidence: S1, status: sourced}
+- id: i_potato_starch_coat
+  concept: ing/potato_starch
+  label: 太白粉（裹粉用）
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 太白粉2大匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, raw_text: 鹽1公克, evidence: S1, status: sourced}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 料酒1/4小匙, evidence: S1, status: sourced}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 胡椒粉1/4小匙, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 味精1/4小匙, evidence: S1, status: sourced}
+- id: i_potato_starch_marinade
+  concept: ing/potato_starch
+  label: 太白粉（醃料用）
+  role: 芡粉
+  qty: {value: 1, unit: tsp, raw_text: 太白粉1小匙, evidence: S1, status: sourced}
+- id: i_sweet_sour_sauce
+  concept: ing/sweet_sour_sauce
+  label: 糖醋汁
+  role: 調料
+  qty: {value: 0.75, unit: cup, raw_text: 糖醋汁3/4杯, evidence: S1, status: sourced}
+- id: i_oil_stir
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 放入2大匙油燒熱後, evidence: S1, status: sourced}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 4, unit: cup, qualitative: 適量, status: inferred, note: 補寫依據：來源只寫「起一油鍋」未給油量，依能蓋過肉塊的油量估約 4 杯，可視鍋子大小增減。}
+states:
+- {id: s_pork_cubes, label: 里肌肉塊, role: intermediate}
+- {id: s_marinated_pork, label: 醃好的里肌肉塊, role: intermediate}
+- {id: s_apple, label: 蘋果塊, role: intermediate}
+- {id: s_aromatic_prep, label: 切好的辛香料, role: intermediate}
+- {id: s_battered_pork, label: 裹好粉的肉塊, role: intermediate}
+- {id: s_fried_pork, label: 炸好的肉塊, role: intermediate}
+- {id: s_aromatics, label: 爆香的辛香料, role: intermediate}
+- {id: s_sauce_base, label: 滾沸的糖醋醬汁, role: intermediate}
+- {id: s_final, label: 咕咾肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 里肌肉以紙巾擦乾，切除肉筋後切成約 2 公分的方塊，用刀背輕輕拍鬆。
+  inputs: [i_pork]
+  outputs: [s_pork_cubes]
+  tool: tool/knife
+  completion:
+  - {observe: 肉塊, target: 大小厚薄一致，拍過的一面略扁, method: 目測}
+  note: 補寫依據：來源寫「里肌肉洗淨」，依家庭做法改以紙巾擦乾、生肉不沖洗；切 2 公分方塊與刀背拍打照來源。
+- id: a2
+  technique: tech/marinate
+  term: 把鹽、米酒、胡椒粉、味精與太白粉拌勻成醃料，放入肉塊抓拌，靜置醃約 30 分鐘。
+  inputs: [s_pork_cubes, i_salt, i_rice_wine, i_pepper, i_msg, i_potato_starch_marinade]
+  outputs: [s_marinated_pork]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: 醃約30分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉塊, target: 表面均勻沾附醃料，摸起來略帶黏性, method: 手感}
+  note: 補寫依據：來源寫「醃約30分鐘」為常溫靜置，天氣熱可改放冷藏；醃料先拌勻再下肉較均勻。
+- id: a3
+  technique: tech/cut
+  term: 蘋果去皮去核，切成約 2 公分的方塊，泡鹽水備用。
+  inputs: [i_apple]
+  outputs: [s_apple]
+  tool: tool/knife
+  completion:
+  - {observe: 蘋果塊, target: 切口潔白、沒有褐變, method: 目測}
+  note: 補寫依據：鹽水為來源所述的浸泡用途，僅需少量，不另計入調味料用量；泡過鹽水可避免氧化變色。
+- id: a4
+  technique: tech/cut
+  term: 青蔥切小段；大蒜、紅辣椒、薑各切小片。
+  inputs: [i_scallion, i_garlic, i_chili, i_ginger]
+  outputs: [s_aromatic_prep]
+  tool: tool/knife
+  completion:
+  - {observe: 辛香料, target: 大小相近，下鍋後能同時釋出香氣, method: 目測}
+- id: a5
+  technique: tech/combine
+  term: 太白粉倒在大盤中，肉塊均勻沾裹後，順手搓成圓柱狀。
+  inputs: [s_marinated_pork, i_potato_starch_coat]
+  outputs: [s_battered_pork]
+  tool: tool/bowl
+  completion:
+  - {observe: 肉塊, target: 表面沒有濕粉殘留，每塊搓成同樣大小的圓柱, method: 手感}
+- id: a6
+  technique: tech/pan_fry
+  term: 起油鍋燒到插入筷子周圍冒出細小氣泡，放入肉塊油炸約 3 分鐘後起鍋。
+  inputs: [s_battered_pork, i_oil_fry]
+  outputs: [s_fried_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: 將油燒熱至約130℃, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 油炸約3分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 肉塊, target: 外層定型呈淺金黃，撈起輕敲有酥聲、切面粉白無血色, method: 目測}
+  note: 補寫依據：來源只給油溫約 130℃ 與 3 分鐘，未寫火力；130℃ 屬中小火，下鍋後維持小火避免外焦內生，家用依切面無粉紅、流出湯汁清澈判斷熟度（整塊豬肉食安參考值 63°C）。
+- id: a7
+  technique: tech/aromatics
+  term: 另起一鍋放 2 大匙油燒熱，下蔥段、蒜片、辣椒片與薑片一起爆香。
+  inputs: [i_oil_stir, s_aromatic_prep]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 放入2大匙油燒熱後，放入作法4的材料一起爆香, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 香氣明顯、邊緣略透而不焦黑, method: 目測}
+  note: 補寫依據：來源只寫「爆香」，未給火力與時間；依常識表爆香為小火至中火 30–120 秒，這裡取中火 30–120 秒。
+- id: a8
+  technique: tech/combine
+  term: 倒入糖醋汁拌炒，煮到湯汁滾沸。
+  inputs: [s_aromatics, i_sweet_sour_sauce]
+  outputs: [s_sauce_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 加入調味料B拌炒, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 整鍋滾沸、表面冒泡，酸香味散出, method: 目測}
+  note: 補寫依據：來源只寫「拌炒」與「煮沸」，未給時間；依常識表煮為 180–900 秒，糖醋汁量少，取 180–240 秒。糖醋汁為來源指定的現成醬汁 3/4 杯，來源小撇步另指向站內糖醋醬汁食譜，故不自行調配比例。
+- id: a9
+  technique: tech/stir_fry
+  term: 放入炸好的肉塊與蘋果塊，快速拌炒均勻即完成。
+  inputs: [s_sauce_base, s_fried_pork, s_apple]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉塊與蘋果塊, target: 每塊都裹上紅亮醬汁，蘋果仍保有脆度, method: 目測}
+  note: 補寫依據：來源只寫「拌炒均勻」，未給火力與時間；依常識表炒為中大火至大火 60–300 秒，裹醬動作快，取大火 60–120 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 3 分鐘內趁熱上桌，醬汁仍亮、外層還酥, method: null, evidence: null, note: 補寫依據：糖醋炸肉放久外層會回軟，依一般家庭做法抓 3 分鐘內上桌。}
+  sensory_target: {color: 醬汁紅亮、肉塊金黃, taste: 酸甜鮮明、鹹味在後, texture: 外層微酥、肉塊軟嫩、蘋果脆口}
+notes: {total_min: '48', time_basis: 補寫依據：備料約 10 分鐘＋醃 30 分鐘＋油炸 3 分鐘＋爆香約 1 分鐘＋煮醬約 3 分鐘＋拌炒約 1 分鐘，合計約 48–51 分鐘，取 48 分鐘；超過 30 分鐘，列為週末菜。}

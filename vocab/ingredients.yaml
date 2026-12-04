@@ -794,3 +794,6 @@ concepts:
   - {id: ing/agaricus_mushroom, zh: 姬松茸, note: "阜陽粉雞 2026-12-02"}
   - {id: ing/kale, zh: 羽衣甘藍或芥藍葉, note: "葡式綠湯 2026-12-02"}
   - {id: ing/chourico, zh: 葡式辣腸, note: "葡式綠湯 2026-12-02"}
+  - {id: ing/red_pepper_paste, zh: 紅甜椒醬, note: "葡式蛤蜊炒豬肉 2026-12-02"}
+  - {id: ing/pickled_vegetable, zh: 醃漬蔬菜, alt: [醃菜], note: "葡式蛤蜊炒豬肉 2026-12-02"}
+  - {id: ing/sweet_sour_sauce, zh: 糖醋汁, note: "咕咾肉 2026-12-02"}
