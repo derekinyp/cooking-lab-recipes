@@ -1,0 +1,145 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_ning_meng_nai_you_ji_pai.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_ning_meng_nai_you_ji_pai
+  name:
+    zh_hant: 義式檸檬奶油雞排
+    zh_hans: 义式柠檬奶油鸡排
+    en: "Chicken with Lemon Butter Sauce, Italian Home Style"
+  variant: 義式家常版
+  summary: 雞胸拍薄後煎至金黃，再用鍋底的焦香炒蒜、酸豆與檸檬汁收成醬，離火拌入奶油，酸香滑順。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 依主來源標示為 2 人份，雞胸 2 片約 400 公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Meowchelin〈義式香煎雞胸佐檸檬〉
+    url: "https://themeowchelin.com/recipe/pollo-al-limone"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、材料與四段步驟皆依此頁，總時間 20 分鐘，材料另列酸豆為選用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_chicken
+  concept: ing/chicken_breast
+  label: 雞胸肉
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 雞胸肉 2 片（約 400g）, evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: 檸檬 2 顆 1 顆榨汁、1 顆切片裝飾, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 3, unit: tbsp, raw_text: 中筋麵粉 3 大匙 裹粉用, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 蒜頭 2 瓣 切片, evidence: S1, status: sourced}
+- id: i_capers
+  concept: ing/capers
+  label: 酸豆
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 酸豆 1 大匙 選用，增加鹹鮮, evidence: S1, status: sourced}
+  optional: true
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: 無鹽奶油 30 g 15g 煎雞 + 15g 收醬, evidence: S1, status: sourced}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 80, unit: ml, raw_text: 雞高湯 80 ml, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 特級初榨橄欖油 1 大匙 和奶油一起煎雞, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽 1/2 小匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 黑胡椒 適量, evidence: S1, status: inferred, note: 補寫依據：主來源寫「適量」，以 1 小匙作為家庭操作基準，可依口味增減。}
+- id: i_parsley
+  concept: ing/parsley
+  label: 新鮮巴西里
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: 新鮮巴西里 1 大匙 切碎，完成撒, evidence: S1, status: sourced}
+states:
+- {id: s_seasoned_chicken, label: 裹粉雞胸, role: intermediate}
+- {id: s_seared_chicken, label: 煎香雞胸, role: intermediate}
+- {id: s_pan_fond, label: 鍋底焦香, role: byproduct}
+- {id: s_lemon_butter_sauce, label: 檸檬奶油醬, role: intermediate}
+- {id: s_final, label: 義式檸檬奶油雞排, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 雞胸蝴蝶切開或拍薄，調味後薄裹麵粉
+  inputs: [i_chicken, i_salt, i_black_pepper, i_flour]
+  outputs: [s_seasoned_chicken]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: 3 min, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞胸厚度, target: 拍成約 1 公分厚、兩面均勻, method: 目測}
+  - {observe: 雞胸表面, target: 薄薄一層乾粉、看不到多餘粉末, method: 目測}
+  note: 雞胸先以廚房紙巾把表面水分擦乾，不要沖洗；裹粉後要拍掉多餘的粉，煎的時候才不會糊鍋。
+- id: a2
+  technique: tech/pan_fry
+  term: 中大火以奶油與橄欖油煎雞胸
+  inputs: [s_seasoned_chicken, i_butter, i_olive_oil]
+  outputs: [s_seared_chicken, s_pan_fond]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: 中大火, evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: 不動煎 3 分鐘 至金黃；翻面再煎 2-3 分鐘 至全熟, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞胸表面, target: 兩面金黃、邊緣微焦, method: 目測}
+  - {observe: 中心熟度, target: 最厚處切開呈白色、汁液清澈不帶血水, method: 切開目測}
+  note: 補寫依據：主來源以中心溫度 74°C 判定全熟；家中沒有溫度計，改用切開最厚處看顏色與汁液判斷，起鍋後靜置讓肉汁回吸。
+- id: a3
+  technique: tech/aromatics
+  term: 同鍋炒蒜與酸豆，加高湯、檸檬汁收成奶油醬
+  inputs: [s_pan_fond, i_garlic, i_capers, i_stock, i_lemon, i_butter]
+  outputs: [s_lemon_butter_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 105, max_s: 165, raw: 炒 30 秒；拌炒 15 秒；煮 1-2 分鐘 收到一半, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 醬汁份量, target: 收到約原來的一半, method: 目測}
+  - {observe: 醬汁質地, target: 離火拌入奶油後滑順、表面泛亮不分離, method: 目測}
+  note: 補寫依據：奶油要在關火後才放入並搖晃鍋子拌勻，火上加奶油容易油水分離；酸豆沒準備可省略，醬汁酸香仍靠檸檬汁。
+- id: a4
+  technique: tech/combine
+  term: 雞胸回鍋沾醬，盛盤後放檸檬片與巴西里
+  inputs: [s_seared_chicken, s_lemon_butter_sauce, i_lemon, i_parsley]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 120, max_s: 120, raw: 2 min, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 雞胸表面, target: 均勻沾附醬汁、切口吸到醬色, method: 目測}
+  - {observe: 盛盤外觀, target: 放上檸檬片與切碎的巴西里, method: 目測}
+  note: 雞胸切片或整片放回鍋中短暫翻拌即可，拌太久外皮會軟掉。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 醬汁溫熱、雞胸不燙口，盛盤後趁熱上桌, method: null, evidence: null, note: 補寫依據：主來源建議現做現吃，組合步驟 2 分鐘內完成，冷掉後麵粉外皮會吸汁變軟。}
+  sensory_target: {color: 雞胸表面金黃，醬汁呈淡琥珀色、帶檸檬片與綠色香草點綴, taste: 酸香明亮、奶油滑順，尾韻帶酸豆的鹹鮮, texture: 雞胸軟嫩多汁，外層薄薄一層醬汁不乾柴}
+notes: {total_min: '20', time_basis: 補寫依據：主來源標示總時間 20 分鐘（前置 5 分鐘、操作 15 分鐘），20 分鐘內可完成，列為平日可做。}

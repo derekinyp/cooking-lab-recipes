@@ -1,0 +1,192 @@
+schema_version: '1.0'
+recipe:
+  id: wei_tuo_xiao_niu_rou.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_tuo_xiao_niu_rou
+  name:
+    zh_hant: 維託小牛肉
+    zh_hans: 维托小牛肉
+    en: "Vitello Tonnato, Piedmontese Style"
+  variant: 義式家常版
+  summary: 小牛肉用白酒與蔬菜小火泡煮，放涼後切薄片，淋上鮪魚、酸豆與鯷魚打成的奶白醬汁，是皮埃蒙特的經典冷盤。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S2}
+  servings: {value: 4, status: sourced, note: 佐證來源標示 4 人份，主來源的醬料份量正好搭配一塊小牛肉}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈義式鮪魚醬〉
+    url: "https://icook.tw/recipes/33701"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：鮪魚酸豆醬的材料份量與作法全部照此頁，不與其他來源混用數字
+  - id: S2
+    title: Gilde〈Tonno e Vitello〉
+    url: "https://www.gilde.ch/de/rezepte/tonno-e-vitello/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：小牛肉的泡煮方式與 4 人份份量
+  extracted_by: [doubao]
+ingredients:
+- id: i_veal
+  concept: ing/beef
+  label: 小牛肉
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 1 Stk. Runder Mocken vom Kalb, evidence: S2, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: 1 l Wasser, evidence: S2, status: sourced}
+- id: i_wine
+  concept: ing/white_wine
+  label: 白葡萄酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: 2 dl Weisswein, evidence: S2, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 100 g Zwiebeln, evidence: S2, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 30 g Sellerie, evidence: S2, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: slice, raw_text: 1 Stk. Lorbeerblatt, evidence: S2, status: sourced}
+- id: i_tuna
+  concept: ing/tuna_in_oil
+  label: 油漬鮪魚罐頭
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 油漬鮪魚罐頭(100g) 1, evidence: S1, status: sourced}
+- id: i_capers
+  concept: ing/capers
+  label: 醋漬酸豆
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 醋漬酸豆 50g, evidence: S1, status: sourced}
+- id: i_anchovy
+  concept: ing/anchovy
+  label: 油漬鯷魚
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: 油漬鯷魚 2條, evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 白煮蛋 1顆, evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 240, unit: g, raw_text: 橄欖油一杯 240g, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[調味料]鹽、胡椒 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源寫「少許」，換算成 1 小匙，實際邊試邊加
+- id: i_pepper
+  concept: ing/pepper
+  label: 胡椒
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[調味料]鹽、胡椒 少許"
+    evidence: S1
+    status: inferred
+    qualitative: 少許
+    note: 補寫依據：來源寫「少許」，換算成 1 小匙，實際邊試邊加
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 調料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "[調味料]檸檬 1顆"
+    evidence: S1
+    status: sourced
+states:
+- {id: s_egg, label: 白煮蛋, role: intermediate}
+- {id: s_veal, label: 泡煮好的小牛肉, role: intermediate}
+- {id: s_paste, label: 鮪魚酸豆泥, role: intermediate}
+- {id: s_sauce, label: 鮪魚酸豆醬, role: intermediate}
+- {id: s_final, label: 維託小牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 雞蛋冷水下鍋，煮 8–9 分鐘成白煮蛋
+  inputs: [i_egg]
+  outputs: [s_egg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 540, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞蛋, target: 蛋殼容易剝開，蛋黃完全凝固, method: 目測}
+  note: 補寫依據：冷水下蛋，煮滾後轉中小火續煮 8–9 分鐘，來源未寫時間與火力
+- id: a2
+  technique: tech/lu
+  term: 小牛肉與洋蔥、芹菜、月桂葉、白酒一起小火泡煮 40–45 分鐘
+  inputs: [i_veal, i_water, i_wine, i_onion, i_celery, i_bay]
+  outputs: [s_veal]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: bei ca. 75° C pochieren, evidence: S2}
+    duration: {min_s: 2400, max_s: 2700, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 小牛肉, target: 筷子可輕鬆穿透，切開中心略帶粉紅、肉汁清澈, method: 目測與手觸}
+  note: 補寫依據：來源只寫小火泡煮至熟，未寫時間，依整塊小牛肉一般家庭煮法抓 40–45 分鐘；小牛肉下鍋前擦乾，不要沖洗。
+- id: a3
+  technique: tech/mince
+  term: 鮪魚、酸豆與鯷魚剁碎，和切碎的白煮蛋一起壓成泥，約 4–5 分鐘
+  inputs: [i_tuna, i_capers, i_anchovy, s_egg]
+  outputs: [s_paste]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬料, target: 成細泥狀，看不到大塊鮪魚，酸豆留幾顆完整備用, method: 目測}
+  note: 補寫依據：來源寫以攪拌器打成泥，家中沒有調理機，改用刀剁細再以湯匙在碗裡壓泥；時間為一般家庭速度
+- id: a4
+  technique: tech/combine
+  term: 分次打入橄欖油，再以鹽、胡椒與 1/4 顆檸檬汁調味，約 3–4 分鐘
+  inputs: [s_paste, i_olive_oil, i_salt, i_pepper, i_lemon]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 橄欖油完全吃進醬裡，表面看不見分離的油，味道鹹鮮帶檸檬香, method: 目測與試吃}
+  note: 補寫依據：來源寫慢慢加入橄欖油用調理機打，改為在碗裡分次淋油、每次拌到吸收；鹽與胡椒為「少許」，邊試邊加
+- id: a5
+  technique: tech/cut
+  term: 小牛肉切薄片鋪盤，淋上醬汁並撒上留用的酸豆，約 5–6 分鐘
+  inputs: [s_veal, s_sauce, i_capers]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品, target: 肉片薄而完整，醬汁均勻覆蓋，酸豆點綴其上, method: 目測}
+  note: 補寫依據：來源寫做好後上頭放幾顆酸豆，切片與鋪排時間為一般家庭速度；肉要完全涼透才好切
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 小牛肉與醬汁都冰鎮到完全涼透再上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：此菜為冷盤，泡煮後需放涼冷藏，醬汁現拌現用}
+  sensory_target: {color: 奶白色的醬汁蓋在淡粉褐色的小牛肉上, taste: 鹹鮮濃郁，尾韻有檸檬的酸香, texture: 肉片軟嫩，醬汁滑順濃稠}
+notes: {total_min: '84', time_basis: 補寫依據：備料 15 分鐘＋煮蛋 9 分鐘＋泡煮小牛肉 45 分鐘＋剁碎壓泥 5 分鐘＋打油調味 4 分鐘＋切片盛盤 6 分鐘，共 84 分鐘，超過 20 分鐘，屬週末菜}

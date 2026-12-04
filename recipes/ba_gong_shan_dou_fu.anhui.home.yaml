@@ -1,0 +1,156 @@
+schema_version: '1.0'
+recipe:
+  id: ba_gong_shan_dou_fu.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_gong_shan_dou_fu
+  name:
+    zh_hant: 八公山豆腐
+    zh_hans: 八公山豆腐
+    en: "Ba Gong Shan Tofu, Home-Style"
+  variant: 家常版
+  summary: 豆腐汆燙後裹上綠豆澱粉漿炸至金黃，再與筍片、木耳、蝦籽同燒勾芡，外皮微酥、內裡嫩滑，鹹鮮帶筍香。
+  cuisine:
+  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料豆腐250公克，依蔬菜類每人100–150公克估算為2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 香哈網〈八公山豆腐〉
+    url: "https://www.xiangha.cn/techan/194674.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，材料份量與兩段製作步驟完整，本食譜份量與工序皆依此。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tofu
+  concept: ing/tofu
+  label: 豆腐
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 豆腐250克, evidence: S1, status: sourced}
+- id: i_bamboo
+  concept: ing/bamboo_shoot
+  label: 熟竹筍
+  role: 輔料
+  qty: {value: 25, unit: g, raw_text: 熟筍25克, evidence: S1, status: sourced}
+- id: i_mushroom
+  concept: ing/wood_ear
+  label: 泡發木耳
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: 水發木耳50克, evidence: S1, status: sourced}
+- id: i_shrimp_roe
+  concept: ing/shrimp_roe
+  label: 蝦籽
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 蝦籽10克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥段
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 小蔥段5克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, raw_text: 精鹽2克, evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 50, unit: g, raw_text: 醬油50克, evidence: S1, status: sourced}
+- id: i_starch
+  concept: ing/starch
+  label: 綠豆澱粉
+  role: 芡粉
+  qty: {value: 100, unit: g, raw_text: 湿绿豆淀粉100克, evidence: S1, status: sourced, note: 補寫依據：另加少量冷水調成能掛住豆腐的糊漿，水量不另計。}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 50, unit: g, raw_text: 熟豬油50克, evidence: S1, status: sourced}
+- id: i_peanut_oil
+  concept: ing/peanut_oil
+  label: 花生油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: g, raw_text: 花生油500克（約耗100克）, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 50, unit: g, raw_text: 加入豆腐、醬油、精鹽和水50克, evidence: S1, status: sourced}
+states:
+- {id: s_tofu_cut, label: 切好的豆腐塊, role: intermediate}
+- {id: s_bamboo_slice, label: 筍片, role: intermediate}
+- {id: s_slurry, label: 綠豆澱粉漿, role: intermediate}
+- {id: s_tofu_blanched, label: 汆燙瀝乾的豆腐, role: intermediate}
+- {id: s_tofu_fried, label: 炸至金黃的豆腐, role: intermediate}
+- {id: s_aromatics, label: 爆香的筍片木耳, role: intermediate}
+- {id: s_final, label: 八公山豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豆腐切成2公分見方的塊；竹筍切成薄片；綠豆澱粉加少量水調成糊漿。
+  inputs: [i_tofu, i_bamboo, i_starch]
+  outputs: [s_tofu_cut, s_bamboo_slice, s_slurry]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐塊、筍片與澱粉漿, target: 豆腐塊約2公分見方、筍片薄而均勻、澱粉漿濃稠能掛住豆腐, method: 目測}
+  note: 補寫依據：切料與調漿時間依一般家庭備料速度估算5分鐘。
+- id: a2
+  technique: tech/blanch
+  term: 豆腐下冷水鍋中燒開後撈起，放入篩網瀝去水分。
+  inputs: [s_tofu_cut]
+  outputs: [s_tofu_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐, target: 表面略收緊、撈起後不再滴水, method: 目測}
+  note: 補寫依據：來源只寫「下冷水鍋中燒開撈起」，未寫火力與時間；依汆燙常識以大火煮至沸騰後撈起，計2–3分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 炒鍋放旺火燒熱，下花生油燒至五成熱，豆腐在澱粉漿中滾一圈後下鍋，炸至金黃色撈起，倒入漏杓瀝油。
+  inputs: [s_tofu_blanched, s_slurry, i_peanut_oil]
+  outputs: [s_tofu_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 將炒鍋放在旺火上燒熱, evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐, target: 外皮金黃、邊角微酥、鍋中油泡變小, method: 目測}
+  note: 補寫依據：來源未寫油炸時間；依一般家庭炸豆腐做法，2公分豆腐塊炸至金黃約3–4分鐘，油量需能蓋過豆腐一半。
+- id: a4
+  technique: tech/aromatics
+  term: 鍋仍放旺火，下熟豬油15公克燒至五成熱，放蝦籽、筍片、木耳、蔥段煸炒兩下。
+  inputs: [i_lard, i_shrimp_roe, s_bamboo_slice, i_mushroom, i_scallion]
+  outputs: [s_aromatics]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 鍋仍放在旺火上, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 筍片、木耳與蔥段, target: 蔥段轉翠綠、筍片邊緣略透、香氣出來, method: 目測與聞香}
+  note: 補寫依據：來源只寫「煸炒兩下」，未寫時間；依爆香常識以旺火30–60秒。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入豆腐、醬油50公克、鹽2公克和水50公克，放入剩餘澱粉漿勾芡，迅速翻炒幾下後起鍋盛盤。
+  inputs: [s_tofu_fried, s_aromatics, i_soy_sauce, i_salt, i_water, s_slurry]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 鍋仍放在旺火上, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 包芡, starch_ref: i_starch}
+  completion:
+  - {observe: 醬汁, target: 湯汁收緊、均勻裹在豆腐上、鍋底不留湯, method: 目測}
+  note: 補寫依據：來源只寫「迅速翻炒幾下」，未寫時間；依炒的常識以旺火1–2分鐘，勾芡後湯汁收緊即起鍋。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，10分鐘內吃完, method: null, evidence: null, note: 補寫依據：炸過再勾芡的豆腐放久會回軟，依一般家庭上菜習慣建議10分鐘內吃完。}
+  sensory_target: {color: 金黃帶醬色，筍片與木耳點綴其間, taste: 鹹鮮，帶筍香與蝦籽的鮮味, texture: 外皮微酥，內裡嫩滑}
+notes: {total_min: '15', time_basis: 補寫依據：備料5分鐘＋汆燙3分鐘＋油炸4分鐘＋爆香1分鐘＋合炒2分鐘，共15分鐘，平日可做。}
