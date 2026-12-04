@@ -41,6 +41,10 @@ tradition:
     - {id: cuisine/austrian, zh: 奧地利菜, alt: [奧式], en: Austrian cuisine, group: 西菜, source: SELF, note: "第 3 批 2026-12-04"}
     - {id: cuisine/greek, zh: 希臘菜, alt: [希臘式], en: Greek cuisine, group: 西菜, source: SELF, note: "第 1 批 2026-12-04"}
     - {id: cuisine/portuguese, zh: 葡萄牙菜, alt: [葡式], en: Portuguese cuisine, group: 西菜, source: SELF, note: "第 1 批 2026-12-04"}
+    - {id: cuisine/dutch, zh: 荷蘭菜, alt: [荷式], en: Dutch cuisine, group: 西菜, source: SELF, note: "第 6 批 2026-12-04"}
+    - {id: cuisine/swedish, zh: 瑞典菜, alt: [瑞典式], en: Swedish cuisine, group: 西菜, source: SELF, note: "第 6 批 2026-12-04"}
+    - {id: cuisine/mexican, zh: 墨西哥菜, alt: [墨式], en: Mexican cuisine, group: 西菜, source: SELF, note: "第 6 批 2026-12-04"}
+    - {id: cuisine/belgian, zh: 比利時菜, alt: [比式], en: Belgian cuisine, group: 西菜, source: SELF, note: "第 6 批 2026-12-04"}
     - {id: cuisine/japanese, zh: 日本料理, alt: [日式], en: Japanese cuisine, group: 其他, source: SELF}
     - {id: cuisine/korean, zh: 韓國料理, alt: [韓式], en: Korean cuisine, group: 其他, source: SELF}
     - {id: cuisine/american, zh: 美國菜, alt: [美式], en: American cuisine, group: 西菜, source: SELF, note: "P1 新增：班尼迪克蛋（GISSLEN 早餐章）"}
@@ -103,5 +107,9 @@ region:
     - {id: region/austria, zh: 奧地利}
     - {id: region/greece, zh: 希臘}
     - {id: region/portugal, zh: 葡萄牙}
+    - {id: region/netherlands, zh: 荷蘭}
+    - {id: region/sweden, zh: 瑞典}
+    - {id: region/mexico, zh: 墨西哥}
+    - {id: region/belgium, zh: 比利時}
     - {id: region/japan, zh: 日本}
     - {id: region/korea, zh: 韓國}

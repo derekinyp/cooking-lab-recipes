@@ -719,3 +719,13 @@ concepts:
   - {id: ing/pork_belly_or_spare_rib, zh: 整塊五花肉或豬肋排, note: "荷蘭豌豆濃湯 2026-12-02"}
   - {id: ing/bouillon_cube, zh: 濃湯塊, note: "荷蘭豌豆濃湯 2026-12-02"}
   - {id: ing/celeriac, zh: 根芹, note: "荷蘭豌豆濃湯 2026-12-02"}
+  - {id: ing/beef_kidney, zh: 牛腰, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_tripe_tip, zh: 牛肚尖, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_heart_crown, zh: 牛心冠, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_tripe_wall, zh: 牛草肚壁, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_liver, zh: 牛肝, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_honeycomb_tripe, zh: 牛蜂肚頭, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_tenderloin, zh: 牛里肌, note: "涮九門頭 2026-12-02"}
+  - {id: ing/xiangteng_root, zh: 香藤根, note: "涮九門頭 2026-12-02"}
+  - {id: ing/beef_leaf_tripe, zh: 牛百葉肚, note: "涮九門頭 2026-12-04"}
+  - {id: ing/pork_back_fat, zh: 豬肥膘肉, note: "玉麟香腰 2026-12-02"}

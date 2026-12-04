@@ -1,0 +1,227 @@
+schema_version: '1.0'
+recipe:
+  id: shuan_jiu_men_tou.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shuan_jiu_men_tou
+  name:
+    zh_hant: 涮九門頭
+    zh_hans: 涮九门头
+    en: "Shuan Jiu Men Tou, Hakka Nine-Part Beef Hot Pot"
+  variant: 家常版
+  summary: 牛舌、牛肚、牛心冠等九個部位切薄片，在花椒、陳皮與香藤根燉出的牛肉湯裡現涮，沾芝麻醬與薑汁趁熱吃。
+  cuisine:
+  - {id: cuisine/min, basis: 依清單歸為福建菜, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 源於福建連城朋口溪一帶的船工吃法, claim: origin_claim, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：九個部位與鮮牛肉合計約 3300 公克，湯水 2500 毫升；以湯量每人 250–300 毫升估算約 8–10 人，火鍋形式取 8 人。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 客家風情〈涮九門頭〉
+    url: "https://www.hakkaonline.com/thread-84556-1-1.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：完整列出九個部位份量、香料湯底與蘸碟組合，份量與步驟皆依此份。
+  - id: S2
+    title: 永定新聞網〈一道涮九品，品福一頭牛〉
+    url: "https://www.fjydnews.com/2017-09/12/content_829542.htm"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同一道菜的另篇報導，部位與用料與主來源一致，用於核對菜名與材料。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tongue
+  concept: ing/beef_tongue
+  label: 牛舌（舌裡肉）
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 净牛舌黄（舌里肉）250克, evidence: S1, status: sourced}
+- id: i_kidney
+  concept: ing/beef_kidney
+  label: 牛腰（牛腎）
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: 淨牛腰1個（約重250克）, evidence: S1, status: sourced}
+- id: i_tripe_tip
+  concept: ing/beef_tripe_tip
+  label: 牛肚尖
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 淨牛肚尖250克, evidence: S1, status: sourced}
+- id: i_heart_crown
+  concept: ing/beef_heart_crown
+  label: 牛心冠
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 淨牛心冠200克, evidence: S1, status: sourced}
+- id: i_leaf_tripe
+  concept: ing/beef_leaf_tripe
+  label: 牛百葉肚（厚）
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 牛百葉肚（厚的）250克, evidence: S1, status: sourced}
+- id: i_tripe_wall
+  concept: ing/beef_tripe_wall
+  label: 牛草肚壁
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 牛草肚壁400克, evidence: S1, status: sourced}
+- id: i_liver
+  concept: ing/beef_liver
+  label: 牛肝
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 牛肝250克, evidence: S1, status: sourced}
+- id: i_honeycomb
+  concept: ing/beef_honeycomb_tripe
+  label: 牛蜂肚頭
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 淨牛蜂肚頭200克, evidence: S1, status: sourced}
+- id: i_tenderloin
+  concept: ing/beef_tenderloin
+  label: 牛里肌
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: 牛里脊肉250克, evidence: S1, status: sourced}
+- id: i_beef
+  concept: ing/beef
+  label: 鮮牛肉
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 鮮牛肉1000克, evidence: S1, status: sourced}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 香菜100克, evidence: S1, status: sourced}
+- id: i_ginger_slice
+  concept: ing/ginger_slice
+  label: 薑片
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 薑片5克, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: g, raw_text: 花椒5克, evidence: S1, status: sourced}
+- id: i_tangerine_peel
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 陳皮5克, evidence: S1, status: sourced}
+- id: i_xiangteng_root
+  concept: ing/xiangteng_root
+  label: 香藤根
+  role: 香料
+  qty: {value: 25, unit: g, raw_text: 香藤根25克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 液體
+  qty: {value: 50, unit: g, raw_text: 紹酒50克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 精鹽20克, evidence: S1, status: sourced}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 味精15克, evidence: S1, status: sourced}
+- id: i_ginger_juice
+  concept: ing/ginger_juice
+  label: 薑汁
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 薑汁5克, evidence: S1, status: sourced, note: 補寫依據：以生薑磨泥後擠汁取得，現磨現用。}
+- id: i_sesame_paste
+  concept: ing/white_sesame_paste
+  label: 芝麻醬
+  role: 調料
+  qty: {value: 50, unit: g, raw_text: 芝麻醬50克, evidence: S1, status: sourced}
+- id: i_shacha_sauce
+  concept: ing/shacha_sauce
+  label: 沙茶辣醬
+  role: 調料
+  optional: true
+  qty: {value: 50, unit: g, raw_text: 沙茶辣醬50克, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/aromatic_vinegar
+  label: 香醋
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 香醋20克, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 2500, unit: ml, raw_text: 下清水2500克, evidence: S1, status: sourced, note: 補寫依據：原文以重量標示，同量換算為 2500 毫升。}
+states:
+- {id: s_sliced, label: 生料盤, role: intermediate}
+- {id: s_broth_base, label: 牛肉藥材湯, role: intermediate}
+- {id: s_broth, label: 調味湯底, role: intermediate}
+- {id: s_broth_table, label: 滾沸湯鍋, role: intermediate}
+- {id: s_dips, label: 沾醬碟, role: intermediate}
+- {id: s_final, label: 涮九門頭, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 清洗牛雜、切片盛盤
+  inputs: [i_tongue, i_kidney, i_tripe_tip, i_heart_crown, i_leaf_tripe, i_tripe_wall, i_liver, i_honeycomb, i_tenderloin]
+  outputs: [s_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 牛雜與肉片, target: 每片厚薄一致、約略透光，牛腰與牛心冠切花均勻, method: 目測}
+  note: 補寫依據：牛百葉肚以冷水漂淨外膜、擦乾後切條；草肚壁用刀背拍鬆、撕去黑皮與油膜；牛腰片成兩半再切花；其餘切成薄片。傳統以生石灰略醃去膜，家庭改用漂洗與撕膜處理較安全。生料以紙巾擦乾，不另外沖洗。
+- id: a2
+  technique: tech/lu
+  term: 牛肉與香料熬湯底
+  inputs: [i_beef, i_water, i_xiangteng_root, i_tangerine_peel, i_sichuan_pepper, i_ginger_slice]
+  outputs: [s_broth_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 改用微火煨3小時, evidence: S1}
+    duration: {min_s: 10800, max_s: 10800, raw: 改用微火煨3小時, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯色與牛肉, target: 湯色轉深褐、聞得到牛肉與香料味，牛肉塊用筷子戳得穿, method: 目測與試戳}
+  note: 補寫依據：香料裝紗布包再下鍋，湯滾後轉微火慢燉，中途不加水；牛肉先切大塊再燉，湯較清。
+- id: a3
+  technique: tech/combine
+  term: 過濾湯汁並調味
+  inputs: [s_broth_base, i_salt, i_msg, i_shaoxing_wine]
+  outputs: [s_broth]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯汁, target: 香料包與浮沫撈淨，湯色清澈、喝來鹹鮮, method: 目測與試喝}
+  note: 補寫依據：牛肉塊撈起切成小塊，可與湯一同上桌；鹽、味精與紹興酒先各下一半，試味後再補足。
+- id: a4
+  technique: tech/lu
+  term: 再次過濾、煮滾上桌
+  inputs: [s_broth]
+  outputs: [s_broth_table]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 燒旺火煮沸, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 湯面, target: 整鍋大滾、蒸氣明顯往上冒, method: 目測}
+  note: 補寫依據：煮滾時間依一般家庭煮湯常識，大火 3–5 分鐘可從微溫達到整鍋大滾。
+- id: a5
+  technique: tech/combine
+  term: 調沾醬（含現磨薑汁）
+  inputs: [i_ginger_juice, i_sesame_paste, i_shacha_sauce, i_vinegar, i_coriander]
+  outputs: [s_dips]
+  tool: tool/bowl
+  completion:
+  - {observe: 沾碟, target: 各醬分裝小碟、舀得動不結塊，香菜切段另放, method: 目測}
+  note: 補寫依據：薑削皮磨成泥、用濾網擠出薑汁即為薑汁；芝麻醬太稠可加一點湯汁調開；沙茶辣醬另放一碟，方便不吃辣的人取用。
+- id: a6
+  technique: tech/blanch
+  term: 邊涮邊吃
+  inputs: [s_sliced, s_broth_table, s_dips]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 20, max_s: 60, raw: null, is_guide: true, status: inferred, evidence: null}
+  completion:
+  - {observe: 肉片, target: 由紅轉白、邊緣微捲，牛肝與牛腰一變色就起鍋, method: 目測與試吃}
+  note: 補寫依據：湯要全程大滾，一次只下一小把、分批涮；薄片 20–60 秒即熟，久煮會老。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯全程保持大滾，涮好的肉片趁熱入口；生料離開冷藏後 2 小時內用完, method: null, evidence: null, note: 補寫依據：涮食靠沸湯保溫，生料久置室溫易生菌，故以 2 小時為限。}
+  sensory_target: {color: 湯色褐亮、肉片由紅轉白, taste: 湯汁鹹香帶香料與淡淡椒麻, texture: 肉片鮮嫩脆爽}
+notes: {total_min: '215', time_basis: 補寫依據：備料約 30 分鐘、燉湯 3 小時、過濾調味與煮滾約 5 分鐘，合計約 215 分鐘，屬週末菜。}

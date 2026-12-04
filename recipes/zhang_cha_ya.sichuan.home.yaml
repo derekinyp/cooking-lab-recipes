@@ -1,0 +1,208 @@
+schema_version: '1.0'
+recipe:
+  id: zhang_cha_ya.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhang_cha_ya
+  name:
+    zh_hant: 樟茶鴨
+    zh_hans: 樟茶鸭
+    en: "Camphor Tea Duck, Home Style"
+  variant: 家常版
+  summary: 花椒鹽先醃入味，茶葉與黑糖燻出茶香，電鍋蒸到軟嫩，最後淋油把皮酥起來，皮酥肉軟、茶香沉厚。
+  cuisine:
+  - {id: cuisine/chuan, basis: 依清單歸為四川菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 依清單歸類的地區：四川, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: 來源標明家常簡易版為 4 人份，主料為全鴨 1000 公克。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈樟茶鴨怎麼做？醃燻蒸炸四道工序全解〉
+    url: "https://blog.212.com.tw/posts/zhangcha-ya"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：家常簡易版 4 人份，含醃、燻、蒸、炸完整份量與工序。
+  - id: S2
+    title: Savvy Homecook〈Smoked Tea Duck 樟茶鸭〉
+    url: "https://www.savvyhomecook.com/blog/springtimerisotto-l2rtl-yrasy-dwc63-n5w5a-ej5hx-grw5w-6e7zg-4xf4h-3y93w-xfjaz-r8m42-gz8lm-hrnmp-fchpr-dwgmp-afkw7-d3m2b-p4wsl-d75xa-xec5j-gxcbf-x6t9f-y67r8-ybd9y-zcafr-basmm"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：燻以中火每面 10 分鐘，炸油 180 度到皮深色酥脆。
+  extracted_by: [doubao]
+ingredients:
+- id: i_duck
+  concept: ing/duck
+  label: 全鴨
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: 全鴨或鴨腿 1000公克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 30, unit: g, raw_text: 鹽 30公克, evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒
+  role: 香料
+  optional: true
+  qty: {value: 10, unit: g, raw_text: 花椒 10公克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑塊
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑塊 30公克拍鬆, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥段
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 蔥段 30公克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/cooking_wine
+  label: 紹興酒（或米酒）
+  role: 調料
+  qty: {value: 50, unit: ml, raw_text: 紹興酒或米酒 50ml, evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 4, unit: g, raw_text: 八角 4公克, evidence: S1, status: sourced}
+- id: i_cinnamon
+  concept: ing/cassia_bark
+  label: 肉桂
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 桂皮 3公克, evidence: S1, status: sourced}
+- id: i_fennel
+  concept: ing/fennel_seed
+  label: 小茴香
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 小茴香 3公克, evidence: S1, status: sourced}
+- id: i_tea
+  concept: ing/tea_leaves
+  label: 茶葉（烏龍茶或茉莉花茶）
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 烏龍茶葉或茉莉花茶 30公克, evidence: S1, status: sourced}
+- id: i_brown_sugar
+  concept: ing/brown_sugar
+  label: 黑糖
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: 紅糖 20公克, evidence: S1, status: sourced}
+- id: i_rice
+  concept: ing/rice_raw
+  label: 生米
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 生米 30公克, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 1000, unit: ml, raw_text: 油燒到約180度, evidence: S1, status: inferred, note: 補寫依據：以直徑約 30 公分的炒鍋半炸，油量約 1000 毫升，能到鴨身一半高即可，可依鍋子大小增減。}
+states:
+- {id: s_spice_mix, label: 焙香的花椒鹽, role: intermediate}
+- {id: s_cured_duck, label: 醃入味的鴨, role: intermediate}
+- {id: s_blanched_duck, label: 汆燙收皮的鴨, role: intermediate}
+- {id: s_smoked_duck, label: 燻成棕黃的鴨, role: intermediate}
+- {id: s_steamed_duck, label: 蒸軟的鴨, role: intermediate}
+- {id: s_dried_duck, label: 放涼擦乾的鴨, role: intermediate}
+- {id: s_fried_duck, label: 淋油酥皮的鴨, role: intermediate}
+- {id: s_final, label: 樟茶鴨, role: final}
+actions:
+- id: a1
+  technique: tech/aromatics
+  term: 乾鍋焙香花椒鹽
+  inputs: [i_salt, i_sichuan_pepper]
+  outputs: [s_spice_mix]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火焙香, evidence: S1}
+    duration: {min_s: 30, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 花椒與鹽, target: 花椒飄出香氣、鹽粒略轉微黃, method: 目測與聞香}
+  note: 補寫依據：乾鍋焙香屬爆香工序，依常識表小火 30–120 秒，炒到花椒有香氣就離火，炒焦會苦。
+- id: a2
+  technique: tech/marinate
+  term: 抹醃料冷藏入味
+  inputs: [s_spice_mix, i_duck, i_ginger, i_scallion, i_shaoxing_wine, i_star_anise, i_cinnamon, i_fennel]
+  outputs: [s_cured_duck]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 14400, max_s: 43200, raw: 冷藏醃4小時以上（過夜更好）, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鴨身, target: 裡外都均勻沾附醃料, method: 目測}
+  note: 補寫依據：薑塊拍鬆、蔥段略拍，連同紹興酒與八角、桂皮、小茴香一起抹勻，腿肉與胸肉厚處多抹一些花椒鹽，裝袋冷藏，中途可翻面一次。
+- id: a3
+  technique: tech/blanch
+  term: 滾水汆燙收緊鴨皮
+  inputs: [s_cured_duck]
+  outputs: [s_blanched_duck]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 滾水稍燙到皮面收緊, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨皮, target: 皮面收緊、顏色轉白, method: 目測}
+  note: 補寫依據：汆燙依常識表大火 20–180 秒，皮面收緊就撈起，燙久肉汁流失；起鍋後用紙巾把表面水分擦乾。
+- id: a4
+  technique: tech/pan_fry
+  term: 茶葉黑糖燻出茶香
+  inputs: [s_blanched_duck, i_tea, i_brown_sugar, i_rice]
+  outputs: [s_smoked_duck]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 大火燒到冒煙後轉小火, evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: 燻10分鐘，翻面再燻5分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鴨身, target: 全身呈棕黃色, method: 目測}
+  note: 補寫依據：鍋底鋪錫箔紙，茶葉、紅糖、生米拌勻鋪平，架上鐵網再放鴨，蓋緊鍋蓋；冒出濃煙後轉小火計時，10 分鐘翻面再 5 分鐘，全程開抽油煙機。
+- id: a5
+  technique: tech/lu
+  term: 電鍋蒸到軟嫩
+  inputs: [s_smoked_duck]
+  outputs: [s_steamed_duck]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 5400, max_s: 7200, raw: 大火蒸1.5到2小時, is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鴨腿最厚處, target: 筷子戳得穿、肉質軟嫩, method: 筷子測試}
+  note: 補寫依據：家裡沒有蒸籠，鴨放盤上進電鍋，外鍋加 2 杯水，開關跳起後悶 10 分鐘；筷子還戳不穿就外鍋再加水續蒸。
+- id: a6
+  technique: tech/combine
+  term: 放涼擦乾表面
+  inputs: [s_steamed_duck]
+  outputs: [s_dried_duck]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨皮, target: 表面乾爽、不滴水, method: 目測}
+  note: 補寫依據：蒸好取出放到不燙手、表皮水分收乾，約需 15–20 分鐘，再用紙巾輕壓擦乾，皮乾才酥得快。
+- id: a7
+  technique: tech/pan_fry
+  term: 淋油酥皮
+  inputs: [s_dried_duck, i_oil]
+  outputs: [s_fried_duck]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: 油燒到約180度, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨皮, target: 表皮棕紅酥脆, method: 目測與聽聲}
+  note: 補寫依據：油溫以筷子插入油中、周圍冒出細泡判斷；鴨身離油面用湯勺反覆淋油，依一般家庭做法約 2–3 分鐘，皮酥就停手。
+- id: a8
+  technique: tech/cut
+  term: 放涼切塊盛盤
+  inputs: [s_fried_duck]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨塊, target: 切面整齊、皮肉相連不散, method: 目測}
+  note: 補寫依據：先卸下鴨腿與翅，再順骨把鴨身切成均勻塊狀，皮面朝上排盤；剁切依一般家庭做法約 5 分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 切塊後趁溫熱上桌, method: null, evidence: null, note: 補寫依據：鴨皮涼了會回軟，盛盤後盡快上桌。}
+  sensory_target: {color: 表皮棕紅油亮、肉色淡粉, taste: 茶香與花椒、八角香氣明顯，鹹鮮順口、不麻不辣, texture: 皮酥脆、肉軟嫩帶汁}
+notes: {total_min: '405', time_basis: 補寫依據：醃 240 分鐘＋汆燙 1 分鐘＋燻 15 分鐘＋蒸 120 分鐘＋放涼 20 分鐘＋淋油 3 分鐘＋切塊 5 分鐘，約 405 分鐘，超過 20 分鐘，屬週末菜。}

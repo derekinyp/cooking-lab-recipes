@@ -1,0 +1,206 @@
+schema_version: '1.0'
+recipe:
+  id: he_lan_wan_dou_nong_tang.netherlands.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/he_lan_wan_dou_nong_tang
+  name:
+    zh_hant: 荷蘭豌豆濃湯
+    zh_hans: 荷兰豌豆浓汤
+    en: "Dutch Pea Soup, Home Style"
+  variant: 家常版
+  summary: 乾豌豆瓣與五花肉、煙燻香腸慢燉成濃湯，濃到勺子能短暫立住，起鍋前撒芹菜葉。
+  cuisine:
+  - {id: cuisine/dutch, basis: 依清單歸為荷蘭菜, claim: primary, evidence: S1}
+  - {id: region/netherlands, basis: 依清單歸類的地區：荷蘭, claim: primary, evidence: S1}
+  servings: {value: 2, status: sourced, note: 主來源標示 2 人份，總烹調時間 1 小時 50 分鐘}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 網站〈荷蘭豌豆濃湯（Snert）〉
+    url: "https://rookiepan.com/zh/recipes/erwtensoep/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量、材料與五個步驟皆依此頁，2 人份、總時間 1 小時 50 分鐘
+  - id: S2
+    title: 網站〈荷蘭冬季暖胃湯－不倒豌豆湯〉
+    url: "https://www.oranjeexpress.com/2012/02/07/%E8%8D%B7%E8%98%AD%E5%86%AC%E5%AD%A3%E6%9A%96%E8%83%83%E6%B9%AF-%E4%B8%8D%E5%80%92%E8%B1%8C%E8%B1%86%E6%B9%AF/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源：另一份以荷蘭家庭做法寫的豌豆湯，只用來核對材料組合與「勺子立住」的濃度判斷，份量不採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_peas
+  concept: ing/split_peas
+  label: 乾綠豌豆瓣
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 干绿豌豆瓣150g, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty:
+    value: 1100
+    unit: ml
+    raw_text: "水1,100ml"
+    evidence: S1
+    status: sourced
+- id: i_pork
+  concept: ing/pork_belly_or_spare_rib
+  label: 整塊五花肉或豬肋排
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 整块五花肉或猪肋排150g, evidence: S1, status: sourced}
+- id: i_bay
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: 月桂叶1个, evidence: S1, status: sourced}
+- id: i_bouillon
+  concept: ing/bouillon_cube
+  label: 濃湯塊（雞肉或蔬菜）
+  role: 調料
+  qty: {value: 0.5, unit: piece, raw_text: 浓汤块(鸡肉或蔬菜)½个, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 洋葱1个, evidence: S1, status: sourced}
+- id: i_leek
+  concept: ing/leek
+  label: 韭蔥（或蔥）
+  role: 輔料
+  qty: {value: 120, unit: g, raw_text: 韭葱(或大葱)120g, evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 胡萝卜1个, evidence: S1, status: sourced}
+- id: i_celeriac
+  concept: ing/celeriac
+  label: 根芹
+  role: 輔料
+  qty: {value: 120, unit: g, raw_text: 根芹120g, evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: 土豆150g, evidence: S1, status: sourced}
+- id: i_sausage
+  concept: ing/sausage
+  label: 煙燻香腸（荷蘭煙燻腸）
+  role: 主料
+  qty: {value: 140, unit: g, raw_text: 烟熏香肠(荷兰烟熏肠)140g, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 芹菜葉（切碎）
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: 芹菜叶(切碎)2汤匙, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 盐适量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量」，先以 1 小匙為起量，起鍋前試味道再增減}
+- id: i_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: 黑胡椒适量, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量」，以 0.5 小匙為起量，最後試味再補}
+states:
+- {id: s_peas_stock, label: 豌豆與豬肉湯底, role: intermediate}
+- {id: s_peas_stewed, label: 燉軟的豌豆湯底, role: intermediate}
+- {id: s_vegetables_diced, label: 切好的蔬菜丁, role: intermediate}
+- {id: s_soup_veg, label: 加蔬菜燉好的濃湯, role: intermediate}
+- {id: s_pork_diced, label: 豬肉丁, role: intermediate}
+- {id: s_sausage_sliced, label: 香腸片, role: intermediate}
+- {id: s_soup_mashed, label: 搗濃的豌豆湯, role: intermediate}
+- {id: s_final, label: 荷蘭豌豆濃湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 豌豆瓣沖洗後與水、豬肉、月桂葉一起大火煮開，沸騰前撈除浮沫
+  inputs: [i_peas, i_water, i_pork, i_bay]
+  outputs: [s_peas_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 用大火加熱8分鐘煮開, evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: 8分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯面, target: 大滾、表面浮起一層灰色浮沫, method: 目測}
+  note: 補寫依據：來源寫用 3 L 的鍋，家中以湯鍋代替；豌豆瓣用流水沖到水變清，不需浸泡
+- id: a2
+  technique: tech/combine
+  term: 轉小火加入濃湯塊，鍋蓋留一條縫慢燉 45 分鐘
+  inputs: [s_peas_stock, i_bouillon]
+  outputs: [s_peas_stewed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 轉小火, evidence: S1}
+    duration: {min_s: 2700, max_s: 2700, raw: 慢燉45分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 豌豆瓣, target: 用手指捏會散開、湯色轉成濁綠, method: 試吃}
+  note: 補寫依據：來源寫每 10 分鐘貼著鍋底攪拌一次，攪拌時間不另計
+- id: a3
+  technique: tech/cut
+  term: 洋蔥、紅蘿蔔、根芹切 1 公分丁，馬鈴薯切 1.5 公分丁，韭蔥切 1 公分圈
+  inputs: [i_onion, i_carrot, i_celeriac, i_potato, i_leek]
+  outputs: [s_vegetables_diced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜丁, target: 大小相近、韭蔥圈裡沒有夾泥沙, method: 目測}
+  note: 補寫依據：來源寫這一步與燉煮「同時」進行，切料約 8 到 10 分鐘，不另計入總時間；韭蔥切圈後放冷水中晃洗掉泥沙
+- id: a4
+  technique: tech/combine
+  term: 蔬菜全部下鍋，小火再燉 40 分鐘
+  inputs: [s_peas_stewed, s_vegetables_diced]
+  outputs: [s_soup_veg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 用小火再燉40分鐘, evidence: S1}
+    duration: {min_s: 2400, max_s: 2400, raw: 40分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 馬鈴薯與紅蘿蔔, target: 筷子戳得穿、豌豆瓣已化開, method: 目測}
+  note: 補寫依據：來源寫「經常攪拌；如果太稠攪不動，就少量加水」，加水以能攪動為準，不另計
+- id: a5
+  technique: tech/combine
+  term: 撈出豬肉與月桂葉，豬肉放涼切小丁；香腸整根下鍋小火加熱 10 分鐘再切片
+  inputs: [s_soup_veg, i_sausage]
+  outputs: [s_pork_diced, s_sausage_sliced]
+  tool: tool/knife
+  params:
+    heat: {level: heat/low, raw: 用小火加熱10分鐘, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 10分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 香腸, target: 摸起來溫熱、表面油脂化開，切面完整不散, method: 目測}
+  note: 補寫依據：豬肉要放到不燙手再切丁；香腸整根加熱可保住肉汁，撈出瀝一下湯再切 1 公分厚圓片
+- id: a6
+  technique: tech/combine
+  term: 用打蛋器或壓泥器把豌豆瓣搗散，攪到湯變濃稠
+  inputs: [s_soup_veg]
+  outputs: [s_soup_mashed]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯裡, target: 看不到完整的豌豆瓣、質地像濃粥, method: 目測}
+  note: 補寫依據：來源未寫時間，依一般家庭搗拌約 3 到 5 分鐘；湯很燙，操作時小心蒸氣
+- id: a7
+  technique: tech/combine
+  term: 放回豬肉丁、香腸片與芹菜葉，用鹽和黑胡椒調味，小火加熱 2 分鐘
+  inputs: [s_soup_mashed, s_pork_diced, s_sausage_sliced, i_celery, i_salt, i_pepper]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 用小火加熱2分鐘, evidence: S1}
+    duration: {min_s: 120, max_s: 120, raw: 2分鐘, is_guide: false, status: sourced}
+  completion:
+  - {observe: 濃度, target: 勺子插進湯裡能短暫立住, method: 目測}
+  note: 補寫依據：鹽與黑胡椒分兩次下，先各下一半，試味後再補；太濃時加少量水調開
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛入碗中上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：湯放涼會凝固成凍，離火後風味與口感都會變差，建議趁熱上桌}
+  sensory_target: {color: 濁綠帶乳白, taste: 豌豆的甜與煙燻香、鹹淡適中, texture: 濃稠如粥、勺子能短暫立住}
+notes: {total_min: '110', time_basis: 補寫依據：主來源標示總烹調時間 1 小時 50 分鐘，內含煮 8 分鐘、燉 45 分鐘、加蔬菜 40 分鐘、加熱香腸 10 分鐘與最後 2 分鐘，切料與燉煮同時進行}
