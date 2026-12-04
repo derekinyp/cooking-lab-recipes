@@ -1,0 +1,161 @@
+schema_version: '1.0'
+recipe:
+  id: hu_zhou_qian_zhang_bao_zi.zhejiang.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hu_zhou_qian_zhang_bao_zi
+  name: {zh_hant: 湖州千張包子, zh_hans: 湖州千张包子, en: Huzhou Tofu-Skin Pork Rolls}
+  variant: 家常版
+  summary: 千張皮捲起拌了開洋、薑末與蔥花的豬肉餡，用電鍋蒸熟，外皮滑嫩、內餡鮮甜，可直接上桌，也適合再紅燒或煮湯。
+  cuisine:
+  - {id: cuisine/zhe, basis: 依清單歸為浙江菜, claim: primary, evidence: S1}
+  - {id: region/zhejiang, basis: 依清單歸類的地區：浙江, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料豬肉 300 公克，每人份肉類主料約 100 公克，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈湖州千張包子〉
+    url: "https://zh.dachu.co/recipe/123993"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，列出豬肉、開洋、千張皮、蔥、薑、醬油、砂糖、鹽、米酒等材料，並有絞肉、拌餡、捲包到隔水蒸熟的完整作法。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pork
+  concept: ing/pork
+  label: 豬肉（肥瘦各半）
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 豬肉（肥瘦搭配）, evidence: S1, status: inferred, note: 補寫依據：來源只寫「豬肉（肥瘦搭配）」，未寫份量，300 公克為 3 人份的常用量。}
+- id: i_dried_shrimp
+  concept: ing/dried_shrimp
+  label: 開洋（乾蝦米）
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: 開洋, evidence: S1, status: inferred, note: 補寫依據：來源只寫「開洋」，未寫份量，20 公克約一小把，剛好提鮮不搶味。}
+- id: i_tofu_skin
+  concept: ing/tofu_skin
+  label: 千張皮
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: 千張皮, evidence: S1, status: inferred, note: 補寫依據：來源只寫「千張皮」，未寫張數，6 張切成 12 片，可包完 300 公克肉餡。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥, evidence: S1, status: inferred, note: 補寫依據：來源只寫「蔥」，未寫數量，2 根青蔥約可切出一小碗蔥花。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 輔料
+  qty: {value: 10, unit: g, raw_text: 姜, evidence: S1, status: inferred, note: 補寫依據：來源只寫「姜切薑末」，未寫份量，10 公克約拇指一截，去腥剛好。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1.5, unit: tbsp, raw_text: 生抽, evidence: S1, status: inferred, note: 補寫依據：來源寫「放適量生抽」，未寫份量，1.5 大匙為家庭拌餡的常用比例。}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 白糖, evidence: S1, status: inferred, note: 補寫依據：來源寫「放點點白糖」，未寫份量，1 小匙為提味用量。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽, evidence: S1, status: inferred, note: 補寫依據：來源寫「放適量鹽」，未寫份量，半小匙配 1.5 大匙醬油鹹度適中。}
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: 料酒, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許料酒」及「開洋提前用料酒浸泡」，未寫份量，2 大匙中 1 大匙泡開洋、其餘拌餡。}
+states:
+- {id: s_minced_pork, label: 豬肉餡料, role: intermediate}
+- {id: s_aromatics, label: 薑末與蔥花, role: intermediate}
+- {id: s_soaked_shrimp, label: 泡軟的開洋, role: intermediate}
+- {id: s_tofu_skin_strips, label: 千張皮長片, role: intermediate}
+- {id: s_filling, label: 拌好的肉餡, role: intermediate}
+- {id: s_raw_bao, label: 包好的千張包, role: intermediate}
+- {id: s_final, label: 湖州千張包子, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 豬肉擦乾後剁成粗絞肉
+  inputs: [i_pork]
+  outputs: [s_minced_pork]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 豬肉, target: 變成帶黏性、看不見大塊肥肉的細絞肉, method: 目測}
+  note: 補寫依據：來源寫「豬肉洗凈用料理機絞成肉糜，也可以直接用剁的」，家中沒有料理機，改以菜刀剁；生肉以紙巾擦乾、不沖洗；5 分鐘為剁 300 公克豬肉的估計時間。
+- id: a2
+  technique: tech/cut
+  term: 薑切末、蔥切蔥花
+  inputs: [i_ginger, i_scallion]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 薑與蔥, target: 薑成細末、蔥成均勻蔥花, method: 目測}
+  note: 補寫依據：來源寫「姜切薑末，蔥切蔥花」，未寫時間，3 分鐘為一般切末時間。
+- id: a3
+  technique: tech/marinate
+  term: 開洋用米酒浸泡至軟
+  inputs: [i_dried_shrimp, i_wine]
+  outputs: [s_soaked_shrimp]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 開洋, target: 捏起來軟、沒有硬芯, method: 手捏}
+  note: 補寫依據：來源寫「開洋提前用料酒浸泡下」，未寫時間；5 分鐘為米酒泡軟乾蝦米的常見時間，米酒取 1 大匙浸泡，其餘留著拌餡。
+- id: a4
+  technique: tech/cut
+  term: 千張皮洗淨後切成等分長片
+  inputs: [i_tofu_skin]
+  outputs: [s_tofu_skin_strips]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 千張皮, target: 瀝乾不滴水、每片大小相近, method: 目測}
+  note: 補寫依據：來源寫「千張皮洗凈，切成等分長塊」，未寫時間，4 分鐘為洗淨、瀝乾並切片的估計；一張切成 2 片，共 12 片。
+- id: a5
+  technique: tech/combine
+  term: 肉糜拌入薑末、蔥花、開洋與鹽、砂糖、醬油、米酒
+  inputs: [s_minced_pork, s_aromatics, s_soaked_shrimp, i_salt, i_sugar, i_soy_sauce, i_wine]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉餡, target: 顏色均勻、拌出黏性、抓起一團不會散開, method: 目測與手拌}
+  note: 補寫依據：來源把「薑蔥開洋入肉糜」「放適量鹽」「放點點白糖」「放適量生抽、少許料酒」「拌均勻即可」分成五個動作，此處合併為一個拌餡步驟；調味料來源只寫適量、少許、點點，份量為家庭常用比例。
+- id: a6
+  technique: tech/combine
+  term: 取肉餡放千張皮三分之一處，捲起一段、兩邊折起再往前滾合
+  inputs: [s_filling, s_tofu_skin_strips]
+  outputs: [s_raw_bao]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 千張包, target: 皮把餡完全包住、收口朝下不會鬆開, method: 目測}
+  note: 補寫依據：來源寫「去適量肉餡，放在千張皮1/3處」「捲起一段」「兩遍折起」「往前合上，滾過去」；12 片皮包 12 個，10 分鐘為一般包製時間。
+- id: a7
+  technique: tech/steam
+  term: 包好的千張包用電鍋蒸熟
+  inputs: [s_raw_bao]
+  outputs: [s_final]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 千張包外皮與肉餡, target: 皮呈半透明、筷子戳得穿、切開沒有粉紅汁液, method: 目測與筷子測試}
+  note: 補寫依據：來源寫「先入鍋隔水蒸熟」，家中沒有蒸籠，改用電鍋外鍋加一杯水蒸；15–20 分鐘為電鍋蒸千張包的常見範圍，開關跳起後再燜 5 分鐘；肉餡為絞肉，中心須達 71°C（食安參考）。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 蒸好趁熱上桌，起鍋後 10 分鐘內吃完, method: null, evidence: null, note: 補寫依據：千張包放涼後外皮會變硬、餡汁也會流失，10 分鐘內上桌口感最好。}
+  sensory_target: {color: 千張皮淡米色、略透出肉餡的粉褐色, taste: 豬肉鮮甜、開洋帶海味、醬油與米酒香淡而不鹹, texture: 外皮滑嫩、內餡柔軟帶肉感}
+notes: {total_min: '45', time_basis: 補寫依據：備料 17 分鐘（剁肉 5、切末 3、泡開洋 5、處理千張皮 4）＋拌餡 2 分鐘＋包製 10 分鐘＋電鍋蒸 15–20 分鐘，合計約 45 分鐘，超過 20 分鐘，屬週末菜。}

@@ -1,0 +1,217 @@
+schema_version: '1.0'
+recipe:
+  id: fu_qi_fei_pian.sichuan.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fu_qi_fei_pian
+  name:
+    zh_hant: 夫妻肺片
+    zh_hans: 夫妻肺片
+    en: "Fu Qi Fei Pian, Sichuan Home Style"
+  variant: 川式家常版
+  summary: 牛頭皮、牛舌與牛肉先汆燙再滷軟，切薄片淋上紅油花椒滷汁，撒碎花生與蔥花，麻辣鹹香、口感層次分明。
+  cuisine:
+  - {id: cuisine/chuan, basis: 依清單歸為四川菜, claim: primary, evidence: S1}
+  - {id: region/sichuan, basis: 夫妻肺片源自四川成都，是當地經典的滷味涼拌菜, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主料牛頭皮、牛舌與牛肉合計 450 公克，肉類主菜每人 100–120 公克，換算約 4 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈夫妻肺片〉
+    url: "https://www.ytower.com.tw/recipe/A01-263"
+    level: C
+    type: web
+    accessed: '2026-12-03'
+    note: 主來源：出自《40道全牛快炒》，牛頭皮、牛舌、牛肉各 150 公克，調味比例完整，份量與步驟皆採用此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_beef_head_skin
+  concept: ing/beef_head_skin
+  label: 牛頭皮
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 牛頭皮150公克, evidence: S1, status: sourced}
+- id: i_beef_tongue
+  concept: ing/beef_tongue
+  label: 牛舌
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 牛舌150公克, evidence: S1, status: sourced}
+- id: i_beef
+  concept: ing/beef
+  label: 牛肉
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 牛肉150公克, evidence: S1, status: sourced}
+- id: i_fried_peanut
+  concept: ing/fried_peanut
+  label: 油炸花生
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: 油炸花生30公克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: 蔥1根, evidence: S1, status: sourced}
+- id: i_chili_oil
+  concept: ing/chili_oil
+  label: 紅油
+  role: 油脂
+  qty: {value: 30, unit: ml, raw_text: 紅油30㏄, evidence: S1, status: sourced}
+  optional: true
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2茶匙, evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 糖
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 糖1/2茶匙, evidence: S1, status: sourced}
+- id: i_sichuan_pepper_powder
+  concept: ing/sichuan_pepper_powder
+  label: 花椒粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: 花椒粉1/4茶匙, evidence: S1, status: sourced}
+  optional: true
+- id: i_braise_liquid
+  concept: ing/braising_sauce
+  label: 滷汁
+  role: 液體
+  qty: {value: 50, unit: ml, raw_text: 滷汁50㏄, evidence: S1, status: sourced}
+  note: 補寫依據：滷汁需先煮成，取 50 毫升留作淋醬，其餘用來滷牛頭皮、牛舌與牛肉。
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 100, unit: ml, status: inferred, note: 補寫依據：滷汁以醬油打底，約 100 毫升供 450 公克肉滷製上色。}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 600, unit: ml, status: inferred, note: 補寫依據：湯鍋滷製需蓋過食材，約 600 毫升水與醬油調成滷汁。}
+- id: i_sugar_braise
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tbsp, status: inferred, note: 補寫依據：滷汁加 1 大匙砂糖平衡醬油鹹度，滷好後湯汁帶回甘。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 3, unit: slice, status: inferred, note: 補寫依據：滷汁放 3 片薑去腥，與米酒同煮。}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, status: inferred, note: 補寫依據：滷汁加 1 大匙米酒去腥，與薑片一同煮滾。}
+states:
+- {id: s_blanched, label: 汆燙後的牛頭皮與牛肉, role: intermediate}
+- {id: s_tongue, label: 去膜牛舌, role: intermediate}
+- {id: s_braise_liquid, label: 滷汁, role: intermediate}
+- {id: s_braised_beef_skin, label: 滷軟的牛頭皮與牛肉, role: intermediate}
+- {id: s_braised, label: 滷好的牛頭皮、牛舌與牛肉, role: intermediate}
+- {id: s_sliced, label: 切片排盤的滷味, role: intermediate}
+- {id: s_peanut_scallion, label: 碎花生與蔥花, role: intermediate}
+- {id: s_dressing, label: 麻辣淋醬, role: intermediate}
+- {id: s_final, label: 夫妻肺片, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 牛頭皮與牛肉汆燙去浮沫
+  inputs: [i_beef_head_skin, i_beef]
+  outputs: [s_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表面, target: 變色、浮沫浮起, method: 目測}
+  note: 補寫依據：汆燙依常識表大火 20–180 秒，浮沫浮起即撈起；撈起後用廚房紙巾把表面擦乾淨，不以水沖洗生肉。
+- id: a2
+  technique: tech/blanch
+  term: 牛舌煮軟後剝去厚膜
+  inputs: [i_beef_tongue]
+  outputs: [s_tongue]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 煮半小時, is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛舌表面, target: 厚膜能整片剝下, method: 手剝}
+  note: 補寫依據：滾水下牛舌後轉小火，煮好趁熱剝膜，可用紙巾墊手避免燙手。
+- id: a3
+  technique: tech/combine
+  term: 煮滷汁
+  inputs: [i_soy_sauce, i_water, i_sugar_braise, i_ginger, i_cooking_wine]
+  outputs: [s_braise_liquid]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 滷汁, target: 滾起、砂糖完全融化, method: 目測}
+  note: 補寫依據：煮依常識表中火至中大火 180–900 秒，醬油、水、砂糖、薑片與米酒煮滾約 5 分鐘後轉小火。
+- id: a4
+  technique: tech/lu
+  term: 滷牛頭皮與牛肉
+  inputs: [s_blanched, s_braise_liquid]
+  outputs: [s_braised_beef_skin]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 2400, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛頭皮, target: 筷子能戳穿、皮面呈透亮滷色, method: 筷子戳}
+  note: 補寫依據：燉滷依常識表小火至中小火 900–5400 秒；牛頭皮較厚，先滷 40–60 分鐘至筷子能戳穿。
+- id: a5
+  technique: tech/lu
+  term: 牛舌下鍋續滷
+  inputs: [s_tongue, s_braised_beef_skin, s_braise_liquid]
+  outputs: [s_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛舌切面, target: 筷子戳得穿、切面沒有血色, method: 筷子戳}
+  note: 補寫依據：牛舌已煮過半小時，後下鍋續滷 20–30 分鐘即可，與牛頭皮、牛肉一起撈起。
+- id: a6
+  technique: tech/cut
+  term: 滷味放涼切薄片排盤
+  inputs: [s_braised]
+  outputs: [s_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 切面, target: 薄片厚薄一致、排盤平整, method: 目測}
+  note: 補寫依據：滷好的肉放涼到不燙手再切，切面才平整；牛頭皮逆紋切薄片，牛舌與牛肉順紋切片。
+- id: a7
+  technique: tech/smash
+  term: 花生碾碎、蔥切蔥花
+  inputs: [i_fried_peanut, i_scallion]
+  outputs: [s_peanut_scallion]
+  tool: tool/knife
+  completion:
+  - {observe: 花生碎與蔥花, target: 花生成粗碎粒、蔥花細碎均勻, method: 目測}
+  note: 補寫依據：用刀背把花生壓成粗碎粒，保留口感；蔥白蔥綠一起切成細蔥花。
+- id: a8
+  technique: tech/combine
+  term: 調麻辣淋醬
+  inputs: [i_braise_liquid, i_salt, i_sugar, i_chili_oil, i_sichuan_pepper_powder]
+  outputs: [s_dressing]
+  tool: tool/bowl
+  completion:
+  - {observe: 淋醬, target: 拌勻、看不見鹽與糖的顆粒, method: 目測}
+  note: 補寫依據：先在滷汁裡把鹽與糖拌到融化，再拌紅油與花椒粉；辣與麻最後才下，方便先盛出不辣的一份。
+- id: a9
+  technique: tech/combine
+  term: 淋醬撒料上桌
+  inputs: [s_sliced, s_dressing, s_peanut_scallion]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 成品表面, target: 醬汁均勻裹上肉片、碎花生與蔥花鋪滿盤面, method: 目測}
+  note: 補寫依據：淋醬後靜置 3–5 分鐘讓肉片吸附湯汁再上桌，味道較融合。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 拌好後 15 分鐘內以常溫上桌, method: null, evidence: null, note: 補寫依據：涼拌菜以常溫上桌，久放會出水、肉片變乾。}
+  sensory_target: {color: 紅亮帶滷褐，盤底透出紅油光澤, taste: 麻辣鹹香、尾韻帶滷汁回甘, texture: 牛頭皮脆彈、牛舌軟嫩、牛肉緊實，碎花生添脆度}
+notes: {total_min: '120', time_basis: 補寫依據：備料約 15 分鐘、汆燙 3 分鐘、煮牛舌 30 分鐘、煮滷汁 5 分鐘、滷牛頭皮與牛肉 40–60 分鐘、續滷牛舌 20–30 分鐘、切片與淋醬約 8 分鐘，合計約 120 分鐘，超過 20 分鐘，屬週末菜。}
