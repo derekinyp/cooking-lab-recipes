@@ -1,0 +1,144 @@
+schema_version: '1.0'
+recipe:
+  id: yi_shi_fan_qie_mian_bao_tang.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yi_shi_fan_qie_mian_bao_tang
+  name:
+    zh_hant: 義式番茄麵包湯
+    zh_hans: 义式番茄面包汤
+    en: "Pappa al Pomodoro, Tuscan Tomato Bread Soup"
+  variant: 義式家常版
+  summary: 用放硬的剩麵包與熟番茄慢煮成的濃稠湯粥，蒜香與羅勒清香，口感介於湯與粥之間。
+  cuisine:
+  - {id: cuisine/italian, basis: 依清單歸為義大利菜, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 依清單歸類的地區：義大利, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：來源未標份量，以番茄 500 公克、麵包 200 公克與高湯 700 毫升估算，約 3 人份，每碗約 300 毫升。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 味之素〈番茄麵包粥〉
+    url: "https://www.ajinomoto.com/zh-TW/umami/umami_recipes/tomato-bread-porridge-made-from-hardened-old-bread-tomatoes"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料清單與四道作法；未標份量、火力與時間。
+  - id: S2
+    title: Meowchelin〈Pappa al Pomodoro (Tuscan Tomato Bread Soup)〉
+    url: "https://themeowchelin.com/recipe/pappa-al-pomodoro-tuscan-tomato-bread-soup"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：托斯卡尼番茄麵包湯的蔬菜基底與麵包燉煮手法；份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛番茄
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 成熟的西紅柿, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 3 人份湯品估算，約 3 顆中型牛番茄。}
+- id: i_bread
+  concept: ing/stale_bread
+  label: 隔夜鄉村麵包
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: 吃剩的麵包, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，以每人約 65 公克估算，使用放硬的鄉村麵包。}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: 橄欖油, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，3 人份用 3 大匙，供爆香蒜末與煮番茄使用。}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: 大蒜, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，3 人份用 2 瓣。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 鹽和胡椒, evidence: S1, status: inferred, note: 補寫依據：來源只寫以鹽和胡椒調味，未給份量；先放 1 小匙，試味後再增減。}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: 鹽和胡椒, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，3 人份約半小匙，現磨較香。}
+- id: i_vegetable_stock
+  concept: ing/stock_light
+  label: 蔬菜高湯
+  role: 液體
+  qty: {value: 700, unit: ml, raw_text: 蔬菜清湯浸泡麵包, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 3 人份、每碗約 300 毫升估算，並留些許損耗。}
+- id: i_basil
+  concept: ing/basil
+  label: 羅勒
+  role: 香料
+  qty: {value: 5, unit: g, raw_text: 裝飾用羅勒, evidence: S1, status: inferred, note: 補寫依據：來源只寫裝飾用羅勒，未給份量；約 5 公克，上桌前撕開。}
+states:
+- {id: s_tomato_peeled, label: 去皮粗切的番茄, role: intermediate}
+- {id: s_garlic_oil, label: 蒜香橄欖油, role: intermediate}
+- {id: s_tomato_sauce, label: 番茄醬底, role: intermediate}
+- {id: s_bread_soaked, label: 泡軟的麵包, role: intermediate}
+- {id: s_final, label: 義式番茄麵包湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 番茄去皮粗切
+  inputs: [i_tomato]
+  outputs: [s_tomato_peeled]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄, target: 外皮去除乾淨，切成約 2 公分粗塊, method: 目測}
+  note: 補寫依據：來源只寫去皮粗切，未給時間；番茄底部劃十字，以熱水燙約 30 秒後較好撕皮，切塊時間約 4–5 分鐘。
+- id: a2
+  technique: tech/aromatics
+  term: 橄欖油爆香蒜末
+  inputs: [i_olive_oil, i_garlic]
+  outputs: [s_garlic_oil]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末, target: 聞到蒜香、邊緣呈淡金黃色但未焦, method: 嗅聞與目測}
+  note: 補寫依據：來源只寫以橄欖油加熱鍋子至蒜香釋出，未寫火力與時間；以中小火加熱，蒜末下鍋後約 1–1.5 分鐘。
+- id: a3
+  technique: tech/stir_fry
+  term: 加入番茄煮至出汁並調味
+  inputs: [s_tomato_peeled, s_garlic_oil, i_salt, i_black_pepper]
+  outputs: [s_tomato_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄醬, target: 番茄軟化散開、湯汁略收、顏色轉深紅, method: 目測}
+  note: 補寫依據：來源只寫加入番茄煮至多汁並以鹽胡椒調味，未寫火力與時間；以中火煮 6–8 分鐘，期間翻動避免黏底。
+- id: a4
+  technique: tech/combine
+  term: 麵包撕碎泡熱高湯
+  inputs: [i_bread, i_vegetable_stock]
+  outputs: [s_bread_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包, target: 吸飽湯汁、按壓會軟陷, method: 手觸}
+  note: 補寫依據：來源只寫把撕碎或切一口大小的麵包浸泡在熱高湯中軟化，未寫時間；撕成一口大小後泡 3–4 分鐘。
+- id: a5
+  technique: tech/combine
+  term: 麵包加入番茄醬續煮並放羅勒
+  inputs: [s_tomato_sauce, s_bread_soaked, i_basil]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯, target: 麵包化開與番茄融成濃稠粥狀，羅勒香氣釋出, method: 目測與試吃}
+  note: 補寫依據：來源只寫把吸了湯汁的麵包加入番茄醬再煮、最後放羅勒，未寫火力與時間；以中小火續煮 6–8 分鐘，偶爾攪拌避免焦底。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱盛入碗中上桌，放涼前吃完, method: null, evidence: null, note: 補寫依據：麵包湯冷卻後會更稠，建議起鍋後 10 分鐘內上桌。}
+  sensory_target: {color: 橘紅色帶深紅番茄塊, taste: 番茄酸甜、蒜香與羅勒清香，鹹淡適中, texture: 濃稠如粥，仍保有麵包顆粒與番茄塊}
+notes: {total_min: '27', time_basis: 補寫依據：備料 5 分鐘，爆香 1.5 分鐘、煮番茄 8 分鐘、泡麵包 4 分鐘、續煮 8 分鐘，共約 27 分鐘；在 30 分鐘內，平日可做。}
