@@ -1,0 +1,203 @@
+schema_version: '1.0'
+recipe:
+  id: xian_xia_yun_tun_mian.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xian_xia_yun_tun_mian
+  name:
+    zh_hant: 鮮蝦雲吞麵
+    zh_hans: 鲜虾云吞面
+    en: "Shrimp Wonton Noodles, Home Style"
+  variant: 家常版
+  summary: 蝦仁摔打成餡包進餛飩皮，與廣式雞蛋麵同鍋滾煮，淋上扁魚乾與韭黃提香的高湯。
+  cuisine:
+  - {id: cuisine/yue, basis: 依清單歸為廣東菜, claim: primary, evidence: S1}
+  - {id: region/hongkong, basis: 雲吞在港粵一帶稱雲吞，是當地常見的湯麵, claim: origin_claim, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料麵 113 公克加蝦仁 150 公克共約 263 公克，依每人份 100–130 公克計，約 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 台視文化〈鮮蝦雲吞麵〉
+    url: "https://ttv.com.tw/cuisine/Detail2.aspx?rid=1160"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源摘要：出自《私房麵》一書，含材料、作法與小訣竅，份量與步驟皆以此頁為準。
+  extracted_by: [doubao]
+ingredients:
+- id: i_noodles
+  concept: ing/egg_noodle
+  label: 廣式雞蛋麵
+  role: 主料
+  qty: {value: 113, unit: g, raw_text: 廣式雞蛋麵3兩, evidence: S1, status: sourced}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: 蝦仁4兩, evidence: S1, status: sourced}
+- id: i_wrapper
+  concept: ing/wonton_wrapper
+  label: 餛飩皮
+  role: 主料
+  qty: {value: 12, unit: slice, qualitative: 數張, raw_text: 餛飩皮數張, evidence: S1, status: inferred, note: 補寫依據：來源寫數張，兩口份約包 12 張。}
+- id: i_egg
+  concept: ing/egg
+  label: 蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 蛋1個, evidence: S1, status: sourced, note: 補寫依據：來源材料表列有蛋一只，作法未指定用途，備料時可留作其他料理，不影響本道作法。}
+- id: i_dried_fish
+  concept: ing/dried_flatfish
+  label: 扁魚乾
+  role: 輔料
+  qty: {value: 2, unit: slice, raw_text: 扁魚乾2片, evidence: S1, status: sourced}
+- id: i_pork_fat
+  concept: ing/pork_fat
+  label: 肥豬肉
+  role: 輔料
+  qty: {value: 30, unit: g, qualitative: 少量, raw_text: 肥豬肉、蔥末、薑末、韭黃末、香菜末各少量, evidence: S1, status: inferred, note: 補寫依據：來源寫少量，取約 30 公克作為拌餡油脂。}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: 高湯2杯, evidence: S1, status: sourced}
+- id: i_fish_sauce
+  concept: ing/fish_sauce
+  label: 魚露
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: Ａ魚露1茶匙, evidence: S1, status: sourced}
+- id: i_sesame_oil
+  concept: ing/sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 麻油、胡椒粉、味精各少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取半小匙。}
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 麻油、胡椒粉、味精各少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取四分之一小匙。}
+- id: i_msg
+  concept: ing/msg
+  label: 味精
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 麻油、胡椒粉、味精各少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取四分之一小匙；不吃味精可省略。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 少許, raw_text: 扁魚乾用少許油、小火炸成金黃酥香, evidence: S1, status: inferred, note: 補寫依據：來源寫少許油，取 2 大匙鋪滿鍋底。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥末
+  role: 香料
+  qty: {value: 1, unit: tbsp, qualitative: 少量, raw_text: 肥豬肉、蔥末、薑末、韭黃末、香菜末各少量, evidence: S1, status: inferred, note: 補寫依據：來源寫少量，取 1 大匙。}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑末
+  role: 香料
+  qty: {value: 1, unit: tsp, qualitative: 少量, raw_text: 肥豬肉、蔥末、薑末、韭黃末、香菜末各少量, evidence: S1, status: inferred, note: 補寫依據：來源寫少量，取 1 小匙。}
+- id: i_chive
+  concept: ing/yellow_chive
+  label: 韭黃末
+  role: 香料
+  qty: {value: 1, unit: tbsp, qualitative: 少量, raw_text: 肥豬肉、蔥末、薑末、韭黃末、香菜末各少量, evidence: S1, status: inferred, note: 補寫依據：來源寫少量，取 1 大匙。}
+- id: i_coriander
+  concept: ing/coriander
+  label: 香菜末
+  role: 香料
+  qty: {value: 1, unit: tbsp, qualitative: 少量, raw_text: 肥豬肉、蔥末、薑末、韭黃末、香菜末各少量, evidence: S1, status: inferred, note: 補寫依據：來源寫少量，取 1 大匙。}
+states:
+- {id: s_filling, label: 蝦肉餡, role: intermediate}
+- {id: s_wonton, label: 生雲吞, role: intermediate}
+- {id: s_fish_powder, label: 扁魚乾末, role: intermediate}
+- {id: s_boiled_pot, label: 鍋中的麵條與雲吞, role: intermediate}
+- {id: s_noodles_rinse, label: 漂洗後的麵條, role: intermediate}
+- {id: s_in_bowl, label: 碗中的麵與雲吞, role: intermediate}
+- {id: s_final, label: 鮮蝦雲吞麵, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 蝦仁挑除腸泥後擦乾切大塊，肥豬肉切細丁，加薑末與魚露、麻油、胡椒粉、味精拌勻，摔打成膠狀。
+  inputs: [i_shrimp, i_pork_fat, i_ginger, i_fish_sauce, i_sesame_oil, i_pepper, i_msg]
+  outputs: [s_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡料, target: 整團黏結、抓起不易散落，表面泛光澤, method: 手觸}
+  note: 補寫依據：來源未給摔打時間與火力，此步不開火；依一般家庭做法摔打至成膠約 3–5 分鐘。
+- id: a2
+  technique: tech/combine
+  term: 取餛飩皮一張，中央放一匙餡料，自一端朝對角對折，再把左右兩側拉回集中捏緊成雲吞。
+  inputs: [s_filling, i_wrapper]
+  outputs: [s_wonton]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雲吞, target: 收口捏緊、餡料不外露，形狀飽滿不塌, method: 目測}
+  note: 補寫依據：來源未給包製時間，此步不開火；12 張皮逐張包約 5–10 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 扁魚乾用少許油、小火炸至金黃酥香，挑淨周邊細骨刺後輾磨成末。
+  inputs: [i_dried_fish, i_oil]
+  outputs: [s_fish_powder]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 扁魚乾, target: 兩面金黃、飄出酥香，沒有焦黑, method: 目測}
+  note: 補寫依據：來源只寫小火炸至金黃酥香，未給時間；依常識表爆香小火 30–120 秒，薄片魚乾取 60–180 秒。
+- id: a4
+  technique: tech/blanch
+  term: 湯鍋燒開半鍋水，麵條與雲吞一起下鍋滾煮約 3 分鐘。
+  inputs: [s_wonton, i_noodles]
+  outputs: [s_boiled_pot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 燒開半鍋水，放入麵條和雲吞一起滾煮約3分鐘, evidence: S1}
+    duration: {min_s: 180, max_s: 180, raw: 約3分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵條與雲吞, target: 麵條浮起、雲吞皮轉透明、餡料定型, method: 目測}
+  note: 補寫依據：來源寫燒開半鍋水後滾煮，未標火力，依常識表汆燙取大火。
+- id: a5
+  technique: tech/combine
+  term: 先撈出麵條，泡入冷水漂洗 10 秒後取出。
+  inputs: [s_boiled_pot]
+  outputs: [s_noodles_rinse]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 10, max_s: 10, raw: 10秒鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵條, target: 表面降溫、摸來滑順不黏, method: 手觸}
+  note: 補寫依據：來源只寫泡冷水 10 秒，未寫盛裝容器，以調理盆操作即可。
+- id: a6
+  technique: tech/blanch
+  term: 麵條放回鍋中再次加熱，與雲吞一起撈入麵碗。
+  inputs: [s_noodles_rinse, s_boiled_pot]
+  outputs: [s_in_bowl]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 放回鍋中再次加熱, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵條, target: 麵條回溫、鍋中湯水再次冒滾, method: 目測}
+  note: 補寫依據：來源未給回鍋加熱時間，回溫只需短暫受熱，取 30–60 秒。
+- id: a7
+  technique: tech/combine
+  term: 高湯加熱至滾，以魚露、胡椒粉、麻油、味精拌勻，倒入碗中，撒上蔥末、香菜末、韭黃末與扁魚乾末。
+  inputs: [s_in_bowl, i_stock, i_fish_sauce, i_pepper, i_sesame_oil, i_msg, i_scallion, i_coriander, i_chive, s_fish_powder]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: 高湯加熱至滾, evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯, target: 湯面滾起、拌勻後嘗來鹹鮮順口, method: 試吃}
+  - {observe: 配料, target: 蔥末、香菜末、韭黃末撒勻，扁魚乾末浮在湯面, method: 目測}
+  note: 補寫依據：來源材料表只列一組調味料（魚露、麻油、胡椒粉、味精），作法第 5 步所稱調味料Ｂ未另列，故以同一組調味料作湯底調味；煮滾時間未寫，依常識表煮 180–900 秒取 180–300 秒。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 湯麵趁熱上桌，現煮現吃, method: null, evidence: null, note: 補寫依據：麵條泡在湯裡會吸水變軟，煮好即上桌。}
+  sensory_target: {color: 湯色清亮帶淡金，麵條淡黃、雲吞皮透白, taste: 湯鮮帶蝦甜，胡椒與扁魚香收尾, texture: 麵條彈牙滑順、雲吞皮滑而不爛、餡料緊實}
+notes: {total_min: '34', time_basis: 補寫依據：備料約 18 分鐘（挑腸泥、切丁切末），加上拌餡 4、包雲吞 8、炸扁魚 3、煮麵與雲吞 3、過冷河 1、回鍋 1、煮湯 3，合計約 34 分鐘；超過 20 分鐘，列為週末菜。}
