@@ -702,3 +702,7 @@ concepts:
   - {id: ing/pizza_cheese_shred, zh: 披薩起士絲, note: "義式千層麵 2026-12-02"}
   - {id: ing/spaghetti, zh: 直麵, note: "義式蒜香白酒蛤蜊義大利麵 2026-12-02"}
   - {id: ing/pasta_water, zh: 煮麵水, note: "義式蒜香白酒蛤蜊義大利麵 2026-12-02"}
+  - {id: ing/blue_crab, zh: 藍蟹, note: "路易斯安那海鮮秋葵湯 2026-12-02"}
+  - {id: ing/file_powder, zh: 檫樹葉粉, note: "路易斯安那海鮮秋葵湯 2026-12-02"}
+  - {id: ing/long_grain_rice, zh: 長粒米, note: "路易斯安那海鮮秋葵湯 2026-12-02"}
+  - {id: ing/alkaline_noodle, zh: 鹼水麵, note: "宜賓燃麵 2026-12-02"}

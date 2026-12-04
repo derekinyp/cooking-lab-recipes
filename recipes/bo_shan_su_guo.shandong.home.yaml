@@ -1,0 +1,334 @@
+schema_version: '1.0'
+recipe:
+  id: bo_shan_su_guo.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_shan_su_guo
+  name:
+    zh_hant: 博山酥鍋
+    zh_hans: 博山酥锅
+    en: "Boshan Soy-Vinegar Braised Pot, Home Style"
+  variant: 家常版
+  summary: 白菜墊底，豬腳、海帶、蓮藕、炸豆腐與肉魚一層層堆進湯鍋，倒入醋香調味汁小火燉透，放涼切片上桌的年節冷盤。
+  cuisine:
+  - {id: cuisine/lu, basis: 山東淄博博山的年節冷盤，醋、醬油、糖與酒一層層燜燉，屬魯菜家常菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 源自山東淄博博山，當地過年家家戶戶燉一大鍋, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：主料總重約 2000 公克，依蔬菜每人 100 到 150 公克、肉類每人 100 到 120 公克估算，取 8 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 大廚網〈博山酥鍋〉
+    url: "https://www.dachu.co/recipe/230614"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：材料項目、醋醬油糖鹽與酒的分量、炸料與分層鋪鍋的順序均出自此頁。
+  extracted_by: [doubao]
+ingredients:
+- id: i_cabbage
+  concept: ing/napa_cabbage
+  label: 白菜
+  role: 主料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "白菜: 棵"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫單位「棵」，取 1 棵約 500 公克。
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty:
+    value: 300
+    unit: g
+    raw_text: "五花肉: 克"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源未給數字，依 8 人份取 300 公克。
+- id: i_pig_trotter
+  concept: ing/pork_trotter
+  label: 豬腳
+  role: 主料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "豬蹄: 只"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫「只」未給數量，取 1 隻約 400 公克。
+- id: i_fish
+  concept: ing/mackerel
+  label: 鮁魚
+  role: 主料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "鮁魚: 條"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫「條」未給數量，取 1 條約 300 公克。
+- id: i_tofu
+  concept: ing/firm_tofu
+  label: 板豆腐
+  role: 主料
+  qty:
+    value: 250
+    unit: g
+    raw_text: "豆腐:"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源未給數字，取 1 塊約 250 公克。
+- id: i_kelp
+  concept: ing/kelp
+  label: 海帶
+  role: 主料
+  qty:
+    value: 150
+    unit: g
+    raw_text: "海帶: 克"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源未給數字，取 150 公克。
+- id: i_lotus
+  concept: ing/lotus_root
+  label: 蓮藕
+  role: 主料
+  qty:
+    value: 1
+    unit: piece
+    raw_text: "藕: 節"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫「節」未給數量，取 1 節約 150 公克。
+- id: i_quail_egg
+  concept: ing/quail_egg
+  label: 鵪鶉蛋
+  role: 輔料
+  qty: {value: 12, unit: piece, raw_text: 我還放了鵪鶉蛋, evidence: S1, status: inferred, note: 補寫依據：來源寫「我還放了鵪鶉蛋」未給數量，取 12 顆。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty:
+    value: 1
+    unit: stalk
+    raw_text: "蔥1: 根"
+    evidence: S1
+    status: sourced
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty:
+    value: 5
+    unit: slice
+    raw_text: "姜: 片"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：來源只寫「片」未給數量，取 5 片。
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty:
+    value: 3.5
+    unit: tbsp
+    raw_text: "醋: 1兩"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源為大陸食譜，1 兩以 50 毫升計，換算約 3.5 大匙。
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 6.5
+    unit: tbsp
+    raw_text: "醬油: 2兩"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源為大陸食譜，2 兩以 100 毫升計，換算約 6.5 大匙。
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty:
+    value: 4
+    unit: tbsp
+    raw_text: "糖: 1-1.5兩"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源為大陸食譜，1 到 1.5 兩約 50 到 75 公克，取下限 4 大匙約 50 公克，可依口味加到 6 大匙。
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 8
+    unit: tsp
+    raw_text: "鹽: 1兩"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源為大陸食譜，1 兩約 50 公克，換算約 8 小匙；份量很鹹，先放一半、起鍋前試味再補。
+- id: i_kaoliang
+  concept: ing/sorghum_liquor
+  label: 高粱酒
+  role: 調料
+  qty:
+    value: 6.5
+    unit: tbsp
+    raw_text: "高度白酒: 2兩"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源為大陸食譜，2 兩以 100 毫升計，換算約 6.5 大匙；以台灣常見的高粱酒代替高度白酒。
+- id: i_beer
+  concept: ing/beer
+  label: 啤酒
+  role: 調料
+  qty:
+    value: 6.5
+    unit: tbsp
+    raw_text: "啤酒: 2兩"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：來源為大陸食譜，2 兩以 100 毫升計，換算約 6.5 大匙。
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty:
+    value: 2
+    unit: piece
+    raw_text: "八角: 兩個"
+    evidence: S1
+    status: sourced
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: 熱油，豆腐切2到3厘米塊，炸至表面金黃, evidence: S1, status: inferred, note: 補寫依據：來源只寫「熱油」未給油量，取能淹過食材的 500 毫升。}
+states:
+- {id: s_tofu, label: 炸豆腐, role: intermediate}
+- {id: s_pork, label: 炸五花肉, role: intermediate}
+- {id: s_fish, label: 炸鮁魚, role: intermediate}
+- {id: s_cabbage, label: 白菜塊, role: intermediate}
+- {id: s_kelp, label: 海帶條, role: intermediate}
+- {id: s_lotus, label: 蓮藕片, role: intermediate}
+- {id: s_trotter, label: 汆燙豬腳, role: intermediate}
+- {id: s_seasoning, label: 調味汁, role: intermediate}
+- {id: s_assembled, label: 入鍋料, role: intermediate}
+- {id: s_final, label: 博山酥鍋, role: final}
+actions:
+- id: a1
+  technique: tech/pan_fry
+  term: 炸豆腐
+  inputs: [i_tofu, i_oil]
+  outputs: [s_tofu]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 豆腐表面, target: 金黃且外皮定型, method: 目測}
+  note: 補寫依據：來源只寫切 2 到 3 公分塊炸至表面金黃，未寫火力與時間，依一般油炸豆腐補為中大火 5 到 8 分鐘。
+- id: a2
+  technique: tech/pan_fry
+  term: 炸五花肉
+  inputs: [i_pork_belly, i_oil]
+  outputs: [s_pork]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 五花肉邊緣, target: 金黃微焦、表面收乾, method: 目測}
+  note: 補寫依據：來源只寫「豬肉，炸」，未寫火力與時間，依切塊五花肉油炸補為中大火 4 到 6 分鐘。
+- id: a3
+  technique: tech/pan_fry
+  term: 炸鮁魚
+  inputs: [i_fish, i_oil]
+  outputs: [s_fish]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 魚身兩面, target: 金黃定型、表面乾爽, method: 目測}
+  note: 補寫依據：來源只寫「鮁魚下油鍋炸」，未寫火力與時間，依整條魚油炸補為中大火 5 到 8 分鐘。
+- id: a4
+  technique: tech/cut
+  term: 白菜切塊鋪底
+  inputs: [i_cabbage]
+  outputs: [s_cabbage]
+  tool: tool/knife
+  completion:
+  - {observe: 白菜塊, target: 切成大塊、白菜幫與菜葉分開堆, method: 目測}
+  note: 補寫依據：來源寫白菜切大塊鋪鍋底、要鋪厚一點、最好用白菜幫，據此補足切法。
+- id: a5
+  technique: tech/cut
+  term: 海帶切條
+  inputs: [i_kelp]
+  outputs: [s_kelp]
+  tool: tool/knife
+  completion:
+  - {observe: 海帶, target: 切成寬約 2 公分的條, method: 目測}
+  note: 補寫依據：來源只寫「切海帶」未寫規格，依一般滷鍋補為寬條。
+- id: a6
+  technique: tech/cut
+  term: 蓮藕切片
+  inputs: [i_lotus]
+  outputs: [s_lotus]
+  tool: tool/knife
+  completion:
+  - {observe: 蓮藕, target: 削皮後切厚片, method: 目測}
+  note: 補寫依據：來源只寫「切藕」未寫規格，依耐燉需求補為厚片。
+- id: a7
+  technique: tech/blanch
+  term: 豬腳汆燙
+  inputs: [i_pig_trotter]
+  outputs: [s_trotter]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 水面浮沫, target: 浮沫浮起、豬腳表面變色, method: 目測}
+  note: 補寫依據：來源只寫「豬蹄」未寫前處理，依豬腳去腥常用做法補為冷水下鍋大火汆燙 2 到 3 分鐘，撈起瀝乾不沖水。
+- id: a8
+  technique: tech/combine
+  term: 拌調味汁
+  inputs: [i_vinegar, i_soy_sauce, i_sugar, i_salt, i_kaoliang, i_beer]
+  outputs: [s_seasoning]
+  tool: tool/bowl
+  completion:
+  - {observe: 調味汁, target: 糖與鹽攪散、汁液均勻, method: 目測}
+  note: 補寫依據：來源寫把混合後的湯料倒入鍋內，未寫調法，補為醋、醬油、糖、鹽、高粱酒與啤酒先在小碗拌勻。
+- id: a9
+  technique: tech/combine
+  term: 分層鋪鍋
+  inputs: [s_cabbage, s_trotter, s_kelp, s_lotus, s_tofu, s_pork, s_fish, i_quail_egg, i_scallion, i_ginger, i_star_anise, s_seasoning]
+  outputs: [s_assembled]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 鍋內堆疊, target: 一層層平整堆起、最上層再蓋一層白菜，調味汁均勻淋過, method: 目測}
+  note: 補寫依據：來源寫白菜鋪底後放豬蹄，後面的海帶、藕、豆腐一層層放到鍋裡，加蔥薑絲與八角，倒入湯料，最後用白菜鋪面。
+- id: a10
+  technique: tech/lu
+  term: 小火燉煮
+  inputs: [s_assembled]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 4500, max_s: 5400, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 豬腳與肉塊, target: 筷子能輕鬆戳穿、湯汁收濃剩三分之二, method: 試戳}
+  - {observe: 鍋底湯汁, target: 白菜出水後湯汁一直淹過鍋底、鍋底不焦, method: 中途掀蓋看一次, note: 補寫依據：改用湯鍋燉時水分散失比高壓鍋多，要確認不燒乾。}
+  note: 補寫依據：來源用 26 公分高壓鍋上氣後壓 15 分鐘；家中無高壓鍋，改用湯鍋小火燉 75 到 90 分鐘。關火後加蓋靜置約 1 小時稍涼再取出，放冷藏冰透後切片較好切，也比在室溫放涼安全。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 放涼或冷藏後切片盛盤，冷藏 3 天內吃完, method: null, evidence: null, note: 補寫依據：酥鍋屬冷食年菜，放涼後較好切片，冷藏可保存 3 天。}
+  sensory_target: {color: 醬色透亮帶琥珀光, taste: 酸香鹹甘、尾韻回甜, texture: 豬腳軟糯帶筋、豆腐含汁}
+notes: {total_min: '135', time_basis: 補寫依據：備料與切料 20 分鐘，炸豆腐 8 分鐘、炸五花肉 6 分鐘、炸魚 8 分鐘、汆燙豬腳 3 分鐘，小火燉煮 90 分鐘，合計約 135 分鐘，超過 20 分鐘，列為週末菜。}

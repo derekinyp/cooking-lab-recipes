@@ -1,0 +1,263 @@
+schema_version: '1.0'
+recipe:
+  id: lu_yi_si_an_na_hai_xian_qiu_kui_tang.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lu_yi_si_an_na_hai_xian_qiu_kui_tang
+  name:
+    zh_hant: 路易斯安那海鮮秋葵湯
+    zh_hans: 路易斯安那海鲜秋葵汤
+    en: "Louisiana Seafood Gumbo, Home Style"
+  variant: 美式家常版
+  summary: 以蝦殼高湯和深棕色麵糊為底，把蟹、蝦、牡蠣與秋葵一鍋慢燉，湯濃鮮香，澆在長粒米飯上。
+  cuisine:
+  - {id: cuisine/american, basis: 美國南方家常燉湯，以油炒麵粉的麵糊增稠，海鮮與秋葵同鍋慢燉, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 路易斯安那州紐奧良一帶的代表性湯品，常與長粒米飯一起上桌, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: 補寫依據：海鮮主料約 850 公克，每人 100–120 公克約可分 7 份；長粒米 400 公克約可盛 5–6 碗，湯量約 2 公升，取 6 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: fishtakes.com〈路易斯安那海鮮秋葵湯〉
+    url: "https://fishtakes.com/zh/recipes/seafood-gumbo/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源；份量、材料與步驟全部取自本頁。
+  - id: S2
+    title: 食色天然香料研究所〈海鮮秋葵湯〉
+    url: "https://shise.com.tw/gumbo/"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證來源；僅核對作法方向與調味邏輯，份量與步驟不採用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦子
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: 500克生的墨西哥灣蝦，去殼（蝦殼留用）, evidence: S1, status: sourced}
+- id: i_crab
+  concept: ing/blue_crab
+  label: 藍蟹
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: 2只蓝蟹，洗净对半切开，或200克蟹肉, evidence: S1, status: sourced}
+- id: i_oyster
+  concept: ing/oyster
+  label: 牡蠣
+  role: 主料
+  qty: {value: 12, unit: piece, raw_text: 12個去殼牡蠣，連同汁水, evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: 1.5升水, evidence: S1, status: sourced}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 120, unit: ml, raw_text: 120毫升植物油, evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 100, unit: g, raw_text: 100克中筋面粉, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1個大洋蔥，切碎, evidence: S1, status: sourced}
+- id: i_bell_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 1個青椒，切碎, evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西芹
+  role: 輔料
+  qty: {value: 3, unit: stalk, raw_text: 3根西芹，切碎, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: 4瓣蒜，切碎, evidence: S1, status: sourced}
+- id: i_okra
+  concept: ing/okra
+  label: 秋葵
+  role: 輔料
+  qty: {value: 250, unit: g, raw_text: 250克秋葵，切片, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: slice, raw_text: 2片月桂葉, evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/dried_thyme
+  label: 乾百里香
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 1茶匙干百里香, evidence: S1, status: sourced}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 1茶匙卡宴辣椒粉, evidence: S1, status: sourced}
+- id: i_file
+  concept: ing/file_powder
+  label: 檫樹葉粉
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: 1茶匙檫樹葉粉（可選）, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 4, unit: stalk, raw_text: 4根蔥，切段, evidence: S1, status: sourced}
+- id: i_rice
+  concept: ing/long_grain_rice
+  label: 長粒米
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: 400克長粒米，煮熟後搭配, evidence: S1, status: sourced}
+states:
+- {id: s_rice, label: 長粒米飯, role: intermediate}
+- {id: s_shrimp_meat, label: 蝦肉, role: intermediate}
+- {id: s_shells, label: 蝦殼, role: byproduct}
+- {id: s_shrimp_stock, label: 蝦殼高湯, role: intermediate}
+- {id: s_roux, label: 麵糊, role: intermediate}
+- {id: s_veg_roux, label: 蔬菜麵糊, role: intermediate}
+- {id: s_veg_okra, label: 秋葵蔬菜底, role: intermediate}
+- {id: s_gumbo_base, label: 海鮮秋葵湯底, role: intermediate}
+- {id: s_gumbo_shrimp, label: 下蝦後的湯底, role: intermediate}
+- {id: s_gumbo_seafood, label: 海高湯底, role: intermediate}
+- {id: s_gumbo_finished, label: 完成的秋葵湯, role: intermediate}
+- {id: s_final, label: 路易斯安那海鮮秋葵湯, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 長粒米洗淨後放進電鍋煮熟，備著配湯上桌
+  inputs: [i_rice]
+  outputs: [s_rice]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 1800, max_s: 2100, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米飯, target: 粒粒分明、沒有硬芯, method: 試吃}
+  note: 補寫依據：來源只寫米量；長粒米吸水較多，內鍋加水約 520 毫升（米重的 1.3 倍），外鍋加一杯水，開關跳起後再燜 10 分鐘；時間依一般煮飯行程估算。
+- id: a2
+  technique: tech/cut
+  term: 蝦子去殼，蝦肉擦乾備用，蝦殼集中留著熬湯
+  inputs: [i_shrimp]
+  outputs: [s_shrimp_meat, s_shells]
+  tool: tool/knife
+  completion:
+  - {observe: 蝦肉, target: 表面乾爽、沒有殘留蝦殼, method: 目測}
+  note: 補寫依據：生蝦用紙巾擦乾、不沖洗；蝦殼挑出留用，不要丟掉。
+- id: a3
+  technique: tech/combine
+  term: 蝦殼與水小火煮成簡易高湯，煮好濾掉蝦殼
+  inputs: [s_shells, i_water]
+  outputs: [s_shrimp_stock]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: 20 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁, target: 有蝦殼香氣、湯色略帶渾濁, method: 聞香與目測}
+  note: 高湯煮好後濾除蝦殼，湯留在鍋邊保溫，後段要溫熱著倒入麵糊。
+- id: a4
+  technique: tech/pan_fry
+  term: 厚底鍋把油燒熱，攪入麵粉，不停翻炒成深棕色麵糊
+  inputs: [i_oil, i_flour]
+  outputs: [s_roux]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 中火, evidence: S1}
+    duration: {min_s: 1200, max_s: 1800, raw: 20 到 30 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糊顏色, target: 像巧克力一樣的深棕色、沒有焦味, method: 目測與聞香}
+  note: 全程不停翻炒；顏色一到深棕就立刻下蔬菜，寧可早一點起鍋，炒焦會帶苦味。
+- id: a5
+  technique: tech/stir_fry
+  term: 加入洋蔥、青椒與西芹，與麵糊一起翻炒
+  inputs: [s_roux, i_onion, i_bell_pepper, i_celery]
+  outputs: [s_veg_roux]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 480, raw: 8 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蔬菜, target: 洋蔥呈透明、青椒與西芹軟化, method: 目測}
+  note: 補寫依據：蔬菜炒軟用中火，避免麵糊在高溫下焦掉。
+- id: a6
+  technique: tech/stir_fry
+  term: 加入蒜末與秋葵片繼續翻炒
+  inputs: [s_veg_roux, i_garlic, i_okra]
+  outputs: [s_veg_okra]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: 5 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 秋葵, target: 顏色轉深、邊緣變軟並開始釋出黏液, method: 目測}
+  note: 補寫依據：蒜末容易焦，維持中火、翻炒不停。
+- id: a7
+  technique: tech/combine
+  term: 分次倒入溫熱高湯，加月桂葉、百里香與蟹塊，小火慢燉
+  inputs: [s_veg_okra, s_shrimp_stock, i_bay_leaf, i_thyme, i_crab]
+  outputs: [s_gumbo_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 小火, evidence: S1}
+    duration: {min_s: 2700, max_s: 2700, raw: 45 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯面與蟹殼, target: 浮油撇淨、蟹殼轉紅、湯汁略收濃, method: 目測}
+  note: 高湯要溫熱著慢慢加、邊加邊攪，麵糊才不會結塊。補寫依據：來源在此下卡宴辣椒粉；為了辣可省，改到盛碗時再依口味撒。
+- id: a8
+  technique: tech/combine
+  term: 加入蝦肉煮到變紅
+  inputs: [s_gumbo_base, s_shrimp_meat]
+  outputs: [s_gumbo_shrimp]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: 3 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蝦身, target: 整尾變紅、捲曲, method: 目測}
+  note: 補寫依據：蝦下鍋後保持中火，湯面微滾即可，久煮會變硬。
+- id: a9
+  technique: tech/combine
+  term: 加入牡蠣與汁水，煮到牡蠣邊緣捲起
+  inputs: [s_gumbo_shrimp, i_oyster]
+  outputs: [s_gumbo_seafood]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: 1 到 2 分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牡蠣, target: 牡蠣鼓起、邊緣捲起、整顆熱透, method: 目測}
+  note: 補寫依據：牡蠣下鍋後保持中火，鼓起、邊緣捲起、整顆熱透就離火，煮久會縮成硬塊。
+- id: a10
+  technique: tech/combine
+  term: 離火，拌入檫樹葉粉與蔥段
+  inputs: [s_gumbo_seafood, i_file, i_scallion]
+  outputs: [s_gumbo_finished]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯面, target: 檫樹葉粉拌勻、蔥段翠綠, method: 目測}
+  note: 檫樹葉粉離火後才拌入，湯一滾就會變得拉絲。不吃檫樹葉粉的可以省略。
+- id: a11
+  technique: tech/combine
+  term: 米飯盛碗，湯汁連海鮮一起澆在飯上，要辣的碗再撒卡宴辣椒粉
+  inputs: [s_gumbo_finished, s_rice, i_cayenne]
+  outputs: [s_final]
+  tool: tool/bowl
+  completion:
+  - {observe: 每碗的飯與湯, target: 湯汁蓋過米飯、每碗都有蟹、蝦與牡蠣, method: 目測}
+  note: 先把飯盛好再澆湯，湯才不會被飯吸乾；蟹殼較硬，吃的時候先挑出來。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 現煮現盛、趁熱上桌，放涼後不再回鍋供應, method: null, evidence: null, note: 補寫依據：海鮮湯品冷卻後風味與口感都變差，建議一次吃完。}
+  sensory_target: {color: 深棕近乎巧克力色的湯底, taste: 海鮮鮮甜濃厚，辣度依個人加, texture: 湯汁濃稠滑順，秋葵帶些微黏性}
+notes: {total_min: '140', time_basis: 補寫依據：備料約 25 分鐘＋蝦殼高湯 20 分鐘＋炒麵糊 20–30 分鐘＋炒蔬菜 8 分鐘＋炒蒜與秋葵 5 分鐘＋燉 45 分鐘＋海鮮 4–5 分鐘＋盛盤 5 分鐘，煮飯以電鍋同時進行，合計約 140 分鐘。}
