@@ -802,3 +802,8 @@ concepts:
   - {id: ing/chicken_mince, zh: 雞茸, note: "開水白菜 2026-12-02"}
   - {id: ing/black_boned_chicken, zh: 烏骨雞, note: "福州紅糟雞 2026-12-02"}
   - {id: ing/chickpea, zh: 乾燥鷹嘴豆, note: "西班牙鷹嘴豆炒菠菜 2026-12-02"}
+  - {id: ing/dried_wild_mushroom, zh: 乾野生菌, note: "波蘭酸菜燉肉 2026-12-02"}
+  - {id: ing/smoked_bacon, zh: 煙燻培根, note: "波蘭酸菜燉肉 2026-12-02"}
+  - {id: ing/prune, zh: 去核西梅乾, note: "波蘭酸菜燉肉 2026-12-02"}
+  - {id: ing/allspice, zh: 整粒多香果, note: "波蘭酸菜燉肉 2026-12-02"}
+  - {id: ing/marjoram, zh: 乾馬鬱蘭, note: "波蘭酸菜燉肉 2026-12-02"}
