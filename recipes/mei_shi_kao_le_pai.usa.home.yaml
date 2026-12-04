@@ -1,0 +1,131 @@
+schema_version: '1.0'
+recipe:
+  id: mei_shi_kao_le_pai.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mei_shi_kao_le_pai
+  name:
+    zh_hant: 美式烤肋排
+    zh_hans: 美式烤肋排
+    en: "American-Style Barbecued Pork Ribs, Home Style"
+  variant: 美式家常版
+  summary: 以蘋果、鳳梨與洋蔥剁成的醃醬醃上一夜，先小火慢悶、再中大火煎出酥脆表面，酸甜果香包住軟嫩肋排。
+  cuisine:
+  - {id: cuisine/american, basis: 依清單歸為美國菜, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 依清單歸類的地區：美國, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：肋排 12 支、每人約 4 支，約 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈美式烤肋排〉
+    url: "https://www.ytower.com.tw/recipe/A02-234"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源：份量與步驟一律照此頁；肋排 12 支、醃料七項、冷藏一夜、低溫 30 分鐘後高溫 10 分鐘上色。
+  - id: S2
+    title: Cookpad 台灣〈美式烤肋排〉
+    url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/2042935"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣以洋蔥、水果與醬料軟化肉質、先醃再烤；份量與步驟不採用，僅比對風味方向。
+  extracted_by: [doubao]
+ingredients:
+- id: i_ribs
+  concept: ing/pork_ribs
+  label: 肋排
+  role: 主料
+  qty: {value: 12, unit: piece, raw_text: 肋排12支, evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: 洋蔥1/2個, evidence: S1, status: sourced}
+- id: i_apple
+  concept: ing/apple
+  label: 蘋果
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: 蘋果1個, evidence: S1, status: sourced}
+- id: i_pineapple
+  concept: ing/pineapple_fresh
+  label: 鳳梨
+  role: 輔料
+  qty: {value: 0.25, unit: piece, raw_text: 鳳梨1/4個, evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 3, unit: slice, raw_text: 月桂葉3片, evidence: S1, status: sourced}
+- id: i_red_wine
+  concept: ing/red_wine
+  label: 紅酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 紅酒1大匙, evidence: S1, status: sourced}
+- id: i_steak_sauce
+  concept: ing/steak_sauce
+  label: 牛排醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 牛排醬1大匙, evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: 黑胡椒粒1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_marinade, label: 水果醃醬, role: intermediate}
+- {id: s_ribs_marinated, label: 醃好的肋排, role: intermediate}
+- {id: s_ribs_tender, label: 悶軟的肋排, role: intermediate}
+- {id: s_final, label: 美式烤肋排, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 洋蔥、蘋果、鳳梨剁成細泥，拌入紅酒與牛排醬
+  inputs: [i_onion, i_apple, i_pineapple, i_red_wine, i_steak_sauce]
+  outputs: [s_marinade]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 醃醬, target: 質地細緻均勻、看不到明顯塊狀，紅酒與牛排醬拌到顏色一致, method: 目測}
+  note: 補寫依據：家中無果汁機，改以刀把去皮切塊的洋蔥、蘋果、鳳梨剁成細泥再拌醬；剁切與拌勻約 5 分鐘為一般家庭備料估算。
+- id: a2
+  technique: tech/marinate
+  term: 肋排擦乾劃刀，與醃醬、月桂葉、黑胡椒粒搓揉後冷藏
+  inputs: [i_ribs, s_marinade, i_bay_leaf, i_black_pepper]
+  outputs: [s_ribs_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 43200, raw: 放置冰箱冷藏1夜, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肋排, target: 兩面都沾附醃醬，月桂葉與黑胡椒粒平均分布在肉面, method: 目測}
+  note: 補寫依據：生肉不沖水，以廚房紙巾擦乾後再劃刀；冷藏一夜以 8–12 小時計，取 min_s 28800、max_s 43200。
+- id: a3
+  technique: tech/pan_fry
+  term: 炒鍋加蓋，小火慢悶肋排
+  inputs: [s_ribs_marinated]
+  outputs: [s_ribs_tender]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: 160℃, evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: 烤約30分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肋排肉厚處, target: 筷子戳得進去，流出清澈肉汁而不是血水, method: 筷子試探}
+  note: 補寫依據：來源以烤箱 160℃ 包鋁箔紙烤 30 分鐘；家中無烤箱，改用炒鍋加蓋、小火對應 160℃ 的低溫慢煮，時間照來源 30 分鐘，中途翻面一至兩次避免醬汁焦黑。食安：豬肉須全熟，整塊豬肉中心 63℃ 以上，家用以外觀與肉汁清澈判斷。
+- id: a4
+  technique: tech/pan_fry
+  term: 刷上剩餘醃醬，中大火煎到表面酥脆
+  inputs: [s_ribs_tender, s_marinade]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: 200℃, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 烤約10分鐘, is_guide: true, evidence: S1, status: sourced}
+  completion:
+  - {observe: 肋排表面, target: 醬汁收乾附著、表面油亮微酥，顏色轉深紅褐, method: 目測}
+  note: 補寫依據：來源最後以 200℃ 烤 10 分鐘上色；改以平底鍋中大火煎 10 分鐘，需邊煎邊翻面讓各面均勻上色，醬汁含糖若快焦就暫時轉中小火。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，放到微溫前吃完, method: null, evidence: null, note: 補寫依據：肋排涼掉後表面醬汁會變黏、香氣減弱，因此現煎現上桌。}
+  sensory_target: {color: 深紅褐色、表面油亮, taste: 果香與紅酒微酸、鹹甜平衡, texture: 外層微酥、裡面軟嫩含汁}
+notes: {total_min: '70', time_basis: 補寫依據：需冷藏一夜，實作超過 30 分鐘，列為週末菜；約 70 分鐘＝備料 15 分鐘＋剁泥拌醬 5 分鐘＋劃刀搓揉 10 分鐘＋小火慢悶 30 分鐘＋煎上色 10 分鐘（不含冷藏一夜）。}

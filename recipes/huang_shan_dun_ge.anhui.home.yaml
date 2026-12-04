@@ -1,0 +1,172 @@
+schema_version: '1.0'
+recipe:
+  id: huang_shan_dun_ge.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/huang_shan_dun_ge
+  name:
+    zh_hant: 黃山燉鴿
+    zh_hans: 黄山炖鸽
+    en: "Huangshan Steamed Pigeon, Home Style"
+  variant: 家常版
+  summary: 乳鴿與山藥以雞高湯隔水蒸成，湯清味鮮，鴿肉軟嫩，山藥綿鬆甘甜。
+  cuisine:
+  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: 補寫依據：乳鴿一隻約 400–500 公克，雞湯 500 公克約兩碗湯量，取 2 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 做菜菜〈［徽菜］－黃山燉鴿〉
+    url: "https://www.zuocaicai.com/caipu/24920.html"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，作者紅豆廚房；材料份量與八個步驟全部依此頁，未與其他版本混用。
+  extracted_by: [doubao]
+ingredients:
+- id: i_pigeon
+  concept: ing/squab
+  label: 乳鴿
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: 乳鴿：一隻, evidence: S1, status: sourced}
+- id: i_yam
+  concept: ing/chinese_yam
+  label: 山藥
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: 山藥：100克, evidence: S1, status: sourced}
+- id: i_greens
+  concept: ing/greens
+  label: 青菜
+  role: 輔料
+  qty: {value: 2, unit: piece, qualitative: 少許, raw_text: 青菜：少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，取 2 株，燙好後鋪在湯面。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 葱姜：各15克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 葱姜：各15克, evidence: S1, status: sourced}
+- id: i_rock_sugar
+  concept: ing/rock_sugar
+  label: 冰糖
+  role: 調料
+  qty: {value: 5, unit: g, qualitative: 少許, raw_text: 冰糖：少許, evidence: S1, status: inferred, note: 補寫依據：來源寫少許，取 5 公克，約一小塊。}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, qualitative: 適量, raw_text: 鹽：適量, evidence: S1, status: inferred, note: 補寫依據：來源寫適量，取 3 公克，起鍋前試味再增減。}
+- id: i_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 500, unit: g, raw_text: 雞湯：500克, evidence: S1, status: sourced, note: 補寫依據：來源寫「雞湯」，台灣稱雞高湯。}
+- id: i_rice_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: 料酒：15克, evidence: S1, status: sourced, note: 補寫依據：來源「料酒」即台灣米酒。}
+states:
+- {id: s_yam_sliced, label: 去皮切片的山藥, role: intermediate}
+- {id: s_aromatics, label: 切好的蔥段與薑片, role: intermediate}
+- {id: s_blanched_pigeon, label: 汆燙過的乳鴿, role: intermediate}
+- {id: s_seasoned_pot, label: 放好蔥薑與調味的湯鍋, role: intermediate}
+- {id: s_pot_filled, label: 放了山藥與乳鴿的湯鍋, role: intermediate}
+- {id: s_assembled, label: 加好雞高湯的湯鍋, role: intermediate}
+- {id: s_steamed_soup, label: 蒸好的鴿湯, role: intermediate}
+- {id: s_blanched_greens, label: 汆燙過的青菜, role: intermediate}
+- {id: s_final, label: 黃山燉鴿, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 山藥去皮後切片，厚薄盡量一致。
+  inputs: [i_yam]
+  outputs: [s_yam_sliced]
+  tool: tool/knife
+  completion:
+  - {observe: 山藥片, target: 切面平整、厚薄一致, method: 目測}
+  note: 補寫依據：來源第四步寫「去皮切片的山藥」，厚度依一般燉湯切法，約一片一口大小。
+- id: a2
+  technique: tech/cut
+  term: 蔥切段、薑切片。
+  inputs: [i_scallion, i_ginger]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 蔥與薑, target: 蔥段約一節長、薑片薄而均勻, method: 目測}
+  note: 補寫依據：來源第三步寫「蔥段和薑片」，切法依家常做法。
+- id: a3
+  technique: tech/blanch
+  term: 乳鴿表面擦乾，放入滾水汆燙後撈起放涼。
+  inputs: [i_pigeon]
+  outputs: [s_blanched_pigeon]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 入開水中汆燙燙, evidence: S1}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴿肉表面, target: 由紅轉白、看不出血色, method: 目測}
+  note: 補寫依據：來源未寫汆燙時間，依常識表汆燙大火 20–180 秒，鴿身小取 1–2 分鐘；來源寫洗淨，依生肉不沖洗原則改為擦乾。
+- id: a4
+  technique: tech/combine
+  term: 湯鍋裡放蔥段、薑片、米酒與冰糖。
+  inputs: [s_aromatics, i_rice_wine, i_rock_sugar]
+  outputs: [s_seasoned_pot]
+  tool: tool/stock_pot
+  note: 補寫依據：來源用燉盅，家中沒有砂鍋與燉盅，改用湯鍋。
+- id: a5
+  technique: tech/combine
+  term: 放入山藥片與汆燙過的乳鴿。
+  inputs: [s_yam_sliced, s_blanched_pigeon, s_seasoned_pot]
+  outputs: [s_pot_filled]
+  tool: tool/stock_pot
+  note: 補寫依據：來源第四步的擺放順序照做，山藥鋪底、乳鴿放上。
+- id: a6
+  technique: tech/combine
+  term: 倒入雞高湯，湯量約蓋過食材。
+  inputs: [s_pot_filled, i_stock]
+  outputs: [s_assembled]
+  tool: tool/stock_pot
+  note: 補寫依據：來源第五步寫加適量雞湯，500 公克約可蓋過一隻乳鴿。
+- id: a7
+  technique: tech/steam
+  term: 湯鍋加蓋，放入電鍋，外鍋加水，隔水蒸 2 小時。
+  inputs: [s_assembled]
+  outputs: [s_steamed_soup]
+  tool: tool/electric_cooker
+  params:
+    heat: {level: null, raw: 電鍋按下開關，無火力檔位, evidence: null}
+    duration: {min_s: 7200, max_s: 7200, raw: 隔水蒸製2個小時, is_guide: false, status: sourced}
+  completion:
+  - {observe: 鴿肉與湯汁, target: 筷子戳得穿鴿腿最厚處、湯面清澈不濁, method: 目測}
+  note: 補寫依據：來源只寫隔水蒸 2 小時、未寫火力，電鍋外鍋加水蒸氣足，以大火計；外鍋水乾了就再加水續蒸，累計 2 小時。
+- id: a8
+  technique: tech/blanch
+  term: 青菜洗淨摘成小段，放入滾水汆燙後撈起。
+  inputs: [i_greens]
+  outputs: [s_blanched_greens]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 入開水中汆燙燙一下, evidence: S1}
+    duration: {min_s: 30, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青菜, target: 葉片轉翠綠、菜梗略軟仍挺, method: 目測}
+  note: 補寫依據：來源未寫時間，依常識表汆燙大火 20–180 秒取 30–60 秒；來源小訣竅提到水中加點鹽，青菜顏色更翠綠。
+- id: a9
+  technique: tech/combine
+  term: 取出湯鍋，加鹽調味，放入燙好的青菜即完成。
+  inputs: [s_steamed_soup, i_salt, s_blanched_greens]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  completion:
+  - {observe: 湯面與青菜, target: 湯清不濁、青菜翠綠浮在湯面, method: 目測}
+  note: 補寫依據：來源第八步只寫加鹽與放青菜，未寫火力，起鍋前拌勻試味即可。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 趁熱上桌，湯鍋加蓋保溫，半小時內喝完, method: null, evidence: null, note: 補寫依據：清湯類放涼後氣味變淡，依一般家常做法趁熱上桌。}
+  sensory_target: {color: 湯色清澈帶淡金，山藥潔白、青菜翠綠, taste: 清鮮甘甜，尾韻有淡淡米酒香, texture: 鴿肉軟嫩、筷子一戳就穿，山藥綿鬆}
+notes: {total_min: '140', time_basis: 補寫依據：備料約 10 分鐘＋汆燙約 3 分鐘＋蒸 120 分鐘＋調味上桌約 5 分鐘，合計約 140 分鐘，超過 30 分鐘，屬週末菜。}

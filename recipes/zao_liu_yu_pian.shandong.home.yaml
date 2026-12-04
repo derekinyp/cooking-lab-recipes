@@ -1,0 +1,271 @@
+schema_version: '1.0'
+recipe:
+  id: zao_liu_yu_pian.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zao_liu_yu_pian
+  name:
+    zh_hant: 糟溜魚片
+    zh_hans: 糟溜鱼片
+    en: "Fish Slices Glazed with Fermented Rice Sauce, Home Style"
+  variant: 家常版
+  summary: 鯛魚片裹粉半煎炸後與酒釀、黑木耳快炒，魚肉滑嫩、醬汁帶酒香與微酸。
+  cuisine:
+  - {id: cuisine/lu, basis: 依清單歸為山東菜, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 依清單歸類的地區：山東, claim: primary, evidence: S1}
+  servings: {value: 3, status: inferred, note: 補寫依據：主料鯛魚 300 公克，依肉類主菜每人 100 公克估為 3 人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈糟溜魚片〉
+    url: "https://icook.tw/recipes/340259"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 主來源，份量與步驟皆取自此頁
+  - id: S2
+    title: Cookidoo〈糟溜魚片〉
+    url: "https://cookidoo.it/recipes/recipe/it-IT/r177553"
+    level: C
+    type: web
+    accessed: '2026-12-04'
+    note: 佐證：同樣以酒釀類香糟與黑木耳配魚片，份量未採用
+  extracted_by: [doubao]
+ingredients:
+- id: i_fish
+  concept: ing/tilapia
+  label: 鯛魚片
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: 鯛魚 300公克, evidence: S1, status: sourced}
+- id: i_wood_ear
+  concept: ing/wood_ear
+  label: 黑木耳
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: 黑木耳 3-4片, evidence: S1, status: sourced, note: 補寫依據：原文為 3-4 片，取 4 片。}
+- id: i_scallion
+  concept: ing/scallion
+  label: 蔥
+  role: 輔料
+  qty: {value: 2, unit: stalk, raw_text: 蔥( 切段) 2支, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: 蒜 ( 切片) 5粒, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[醃料] 鹽 1小匙"
+    evidence: S1
+    status: sourced
+- id: i_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    raw_text: "[醃料] 酒 1中匙"
+    evidence: S1
+    status: sourced
+    note: 補寫依據：原文以「中匙」計，換算為 1 大匙。
+- id: i_pepper
+  concept: ing/white_pepper
+  label: 胡椒粉
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    raw_text: "[醃料] 胡椒粉 1小匙"
+    evidence: S1
+    status: sourced
+- id: i_egg_white
+  concept: ing/egg_white
+  label: 蛋白
+  role: 調料
+  qty:
+    value: 0.5
+    unit: piece
+    raw_text: "[醃料] 蛋白 1/2個"
+    evidence: S1
+    status: sourced
+- id: i_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 芡粉
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 少許
+    raw_text: "[醃料] 太白粉 少許"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文「少許」，以 1 小匙估。
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 麵粉
+  role: 輔料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 再鋪些麵粉可下鍋油炸, evidence: S1, status: inferred, note: 補寫依據：材料表未列麵粉，作法第 4 步提到鋪麵粉，以 1 大匙估。}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 200, unit: ml, raw_text: 原鍋留點油爆香蔥蒜, evidence: S1, status: inferred, note: 補寫依據：材料表未列油，作法需油炸並留底油，以 200 毫升估。}
+- id: i_jiuniang
+  concept: ing/fermented_rice
+  label: 酒釀（酒糟）
+  role: 調料
+  qty:
+    value: 2
+    unit: tbsp
+    raw_text: "[調味料] 酒糟汁 2大匙"
+    evidence: S1
+    status: sourced
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 糖1小匙, evidence: S1, status: sourced, note: 補寫依據：材料表記糖為適量，作法第 8 步記糖 1 小匙，取 1 小匙。}
+- id: i_soy
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty:
+    value: 1
+    unit: tbsp
+    qualitative: 適量
+    raw_text: "[調味料] 糖, 醬油, 黑醋 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文「適量」，以 1 大匙估。
+- id: i_black_vinegar
+  concept: ing/black_vinegar
+  label: 黑醋
+  role: 調料
+  qty:
+    value: 1
+    unit: tsp
+    qualitative: 適量
+    raw_text: "[調味料] 糖, 醬油, 黑醋 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文「適量」，以 1 小匙估，起鍋前嗆香。
+states:
+- {id: s_wood_ear_cut, label: 黑木耳小片, role: intermediate}
+- {id: s_aromatics, label: 蔥段與蒜片, role: intermediate}
+- {id: s_wood_ear, label: 汆燙後的黑木耳, role: intermediate}
+- {id: s_fish_marinated, label: 醃好的魚片, role: intermediate}
+- {id: s_fish_coated, label: 裹粉魚片, role: intermediate}
+- {id: s_fish_fried, label: 炸至金黃的魚片, role: intermediate}
+- {id: s_aromatics_fried, label: 爆香的蔥蒜, role: intermediate}
+- {id: s_sauce_base, label: 酒釀木耳醬汁, role: intermediate}
+- {id: s_final, label: 糟溜魚片, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 黑木耳切小片，蔥切段，蒜頭切片
+  inputs: [i_wood_ear, i_scallion, i_garlic]
+  outputs: [s_wood_ear_cut, s_aromatics]
+  tool: tool/knife
+  completion:
+  - {observe: 黑木耳, target: 片身大小相近、約一口大小, method: 目測}
+  - {observe: 蔥與蒜, target: 蔥白成段、蒜片厚薄一致, method: 目測}
+  note: 補寫依據：原文只寫切法，未寫時間，以切料 8 分鐘估。
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+- id: a2
+  technique: tech/blanch
+  term: 黑木耳先汆燙備用
+  inputs: [s_wood_ear_cut]
+  outputs: [s_wood_ear]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 黑木耳, target: 片身轉軟、邊緣略捲, method: 目測}
+  note: 補寫依據：原文「先川燙備用」未寫火力與時間，依汆燙常識大火 20-180 秒取 60 秒。
+- id: a3
+  technique: tech/marinate
+  term: 魚切長片，用蔥段、鹽、米酒、胡椒粉醃一下
+  inputs: [i_fish, s_aromatics, i_salt, i_wine, i_pepper]
+  outputs: [s_fish_marinated]
+  tool: tool/bowl
+  completion:
+  - {observe: 魚片, target: 表面均勻沾上醃料、按下去有彈性, method: 目測}
+  note: 補寫依據：原文「先醃一下」未寫時間，以 10 分鐘入味估；材料表未列薑，僅用蔥段。
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+- id: a4
+  technique: tech/combine
+  term: 拌入蛋白，下鍋前裹太白粉與麵粉
+  inputs: [s_fish_marinated, i_egg_white, i_starch, i_flour]
+  outputs: [s_fish_coated]
+  tool: tool/bowl
+  completion:
+  - {observe: 魚片, target: 表面有一層薄薄的乾粉、不濕黏, method: 目測}
+  note: 補寫依據：原文分寫蛋白抓勻與裹粉兩動作，未寫時間，合併為 2 分鐘。
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+- id: a5
+  technique: tech/pan_fry
+  term: 下鍋油炸至金黃
+  inputs: [s_fish_coated, i_oil]
+  outputs: [s_fish_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚片, target: 表面金黃、魚肉由透明轉白不透明, method: 目測}
+  - {observe: 魚片邊緣, target: 微酥、輕推會離鍋, method: 目測}
+  note: 補寫依據：原文「炸至金黃即可撈起」未寫火力與時間，以中大火半煎炸、分兩批共 4 分鐘估。
+- id: a6
+  technique: tech/aromatics
+  term: 原鍋留點油爆香蔥蒜
+  inputs: [s_aromatics, i_oil]
+  outputs: [s_aromatics_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔥白與蒜片, target: 香味出來、邊緣微微透金黃, method: 目測}
+  - {observe: 香氣, target: 聞得到蔥蒜香、沒有焦味, method: 嗅覺}
+  note: 補寫依據：原文未寫火力與時間，依爆香常識小火至中火 30-120 秒取 60 秒。
+- id: a7
+  technique: tech/stir_fry
+  term: 加入黑木耳拌炒，下酒釀、糖與醬油調味
+  inputs: [s_wood_ear, s_aromatics_fried, i_jiuniang, i_sugar, i_soy]
+  outputs: [s_sauce_base]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 滾起小泡、木耳吸汁呈油亮, method: 目測}
+  - {observe: 味道, target: 甜香帶鹹、酒釀香明顯, method: 試吃}
+  note: "補寫依據：原文「加入黑木耳拌炒，先調味加入酒糟2大匙, 糖1小匙, 醬油適量」未寫火力與時間，以中大火 90 秒估。"
+- id: a8
+  technique: tech/stir_fry
+  term: 加入魚片輕翻，最後嗆黑醋、撒蔥花起鍋
+  inputs: [s_sauce_base, s_fish_fried, i_black_vinegar, i_scallion]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 90, max_s: 90, raw: null, is_guide: true, status: inferred}
+    thickening: {type: 滑溜芡, starch_ref: i_starch}
+  completion:
+  - {observe: 魚片, target: 片形完整、沒有散開, method: 目測}
+  - {observe: 醬汁, target: 略稠、能薄薄掛在魚片上, method: 目測}
+  note: 補寫依據：原文「輕輕翻炒，避免魚片弄碎」「最後加點黑醋及蔥花」未寫火力與時間，以中火 90 秒估；魚片上的太白粉遇熱釋出即成溜芡，不需另調太白粉水。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 起鍋後 5 分鐘內趁熱上桌, method: null, evidence: null, note: 補寫依據：溜菜放涼後芡會變稠、酒香散失，建議現做現吃。}
+  sensory_target: {color: 魚片潔白、醬汁透亮帶淺琥珀色, taste: 酒釀甜香為底、尾韻一點黑醋酸、鹹度輕, texture: 魚片滑嫩、木耳脆口、醬汁薄薄掛身}
+notes: {total_min: '29', time_basis: 補寫依據：切料 8 分＋木耳汆燙 1 分＋醃 10 分＋裹粉 2 分＋半煎炸 4 分＋爆香 1 分＋拌炒 1.5 分＋收尾 1.5 分，合計約 29 分鐘；超過 30 分鐘；30 分鐘內，屬平日可做。}
