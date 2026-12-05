@@ -71,12 +71,12 @@ ingredients:
   concept: ing/salt
   label: 鹽
   role: 調料
-  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: Season all over with a pinch of salt and pepper, evidence: S1, status: inferred, note: 補寫依據：來源每片只寫一小撮、總量原文沒寫，以 1 小匙估量，可依口味增減。}
+  qty: {qualitative: 適量, raw_text: Season all over with a pinch of salt and pepper, evidence: S1, status: inferred, note: 補寫依據：來源每片只寫一小撮、總量原文沒寫；依 2026-12-05 裁決記為適量。}
 - id: i_pepper
-  concept: ing/black_pepper
-  label: 黑胡椒
+  concept: ing/pepper
+  label: 胡椒
   role: 調料
-  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: Season all over with a pinch of salt and pepper, evidence: S1, status: inferred, note: 補寫依據：來源每片只寫一小撮、總量原文沒寫，以 1 小匙估量，可依口味增減。}
+  qty: {qualitative: 適量, raw_text: Season all over with a pinch of salt and pepper, evidence: S1, status: inferred, note: 補寫依據：來源每片只寫一小撮、總量原文沒寫；依 2026-12-05 裁決記為適量。}
 - id: i_cooking_oil
   concept: ing/cooking_oil
   label: 食用油
@@ -155,14 +155,14 @@ actions:
   note: 補寫依據：來源只寫切法沒寫時間，依一般切三條醃黃瓜抓 2–3 分鐘。
 - id: a2
   technique: tech/combine
-  term: 牛肉片撒鹽與黑胡椒，抹上芥末，鋪培根、二條酸小黃瓜與幾片洋蔥，兩側往內折約半吋再捲緊，用牙籤或棉線固定。
+  term: 牛肉片撒鹽與胡椒，抹上芥末，鋪培根、二條酸小黃瓜與幾片洋蔥，兩側往內折約半吋再捲緊，用牙籤或棉線固定。
   inputs: [i_beef, i_mustard, i_salt, i_pepper, i_bacon, s_pickle_spears, i_onion_small]
   outputs: [s_rouladen_raw]
   tool: tool/knife
   params:
     duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
   completion:
-  - {observe: 捲好的牛肉捲, target: 兩端收口、餡料不會從側邊掉出，外層再撒一層鹽與黑胡椒, method: 目測}
+  - {observe: 捲好的牛肉捲, target: 兩端收口、餡料不會從側邊掉出，外層再撒一層鹽與胡椒, method: 目測}
   note: 補寫依據：牛肉片先用紙巾把表面水分擦乾、不要沖洗；六捲約需 10–12 分鐘。
 - id: a3
   technique: tech/pan_fry
@@ -229,7 +229,7 @@ actions:
   completion:
   - {observe: 醬汁, target: 舀起來會掛在匙背、剩約一半，表面亮一層油光, method: 目測}
   - {observe: 味道, target: 鹹度夠、帶紅酒酸香，芥末味不刺口, method: 試吃}
-  note: 來源寫取出肉捲、拿掉牙籤或棉線，中大火收汁約 10 分鐘，離火拌入奶油與少許酸小黃瓜汁，試味道再補鹽與黑胡椒。
+  note: 來源寫取出肉捲、拿掉牙籤或棉線，中大火收汁約 10 分鐘，離火拌入奶油與少許酸小黃瓜汁，試味道再補鹽與胡椒。
 serving:
   completion:
   - {observe: 上桌溫度與時限, target: 醬汁淋上後趁熱上桌，室溫放超過 30 分鐘風味會轉淡, method: null, evidence: null, note: 補寫依據：燉菜離火後趁熱吃，室溫放置不超過 2 小時。}

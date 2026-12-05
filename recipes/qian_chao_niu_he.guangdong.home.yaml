@@ -48,7 +48,7 @@ ingredients:
   role: 輔料
   qty: {value: 0.5, unit: piece, raw_text: 洋蔥絲1/2顆, evidence: S1, status: sourced}
 - id: i_bean_sprouts
-  concept: ing/bean_sprouts
+  concept: ing/bean_sprout
   label: 豆芽
   role: 輔料
   qty: {value: 50, unit: g, raw_text: 豆芽50公克, evidence: S1, status: sourced}

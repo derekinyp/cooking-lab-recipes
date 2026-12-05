@@ -33,10 +33,10 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - id: i_fish
-  concept: ing/mandarin_fish
+  concept: ing/yellow_croaker
   label: 黃魚
   role: 主料
-  qty: {value: 1, unit: piece, raw_text: 黃魚1條, evidence: S1, status: sourced, note: 補寫依據：主來源以黃魚示範同一道菜，蘇式松鼠鱖魚用鱖魚；台灣買不到鱖魚時可用黃魚一條代替，份量相同。}
+  qty: {value: 1, unit: piece, raw_text: 黃魚1條, evidence: S1, status: sourced, note: 補寫依據：主來源以黃魚示範；依 2026-12-05 裁決主料用黃魚，菜名維持松鼠鱖魚，也可用鱖魚。}
 - id: i_starch_coating
   concept: ing/potato_starch
   label: 太白粉

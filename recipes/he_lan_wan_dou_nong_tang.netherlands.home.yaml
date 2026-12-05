@@ -48,8 +48,8 @@ ingredients:
     evidence: S1
     status: sourced
 - id: i_pork
-  concept: ing/pork_belly_or_spare_rib
-  label: 整塊五花肉或豬肋排
+  concept: ing/pork_belly
+  label: 五花肉
   role: 主料
   qty: {value: 150, unit: g, raw_text: 整块五花肉或猪肋排150g, evidence: S1, status: sourced}
 - id: i_bay

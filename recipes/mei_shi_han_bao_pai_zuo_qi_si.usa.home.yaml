@@ -94,7 +94,7 @@ ingredients:
   qty: {value: 1, unit: tbsp, raw_text: 食用油 1 大匙, evidence: S1, status: sourced}
 - id: i_water
   concept: ing/stock_light
-  label: 水或高湯
+  label: 高湯
   role: 液體
   qty: {value: 4, unit: tbsp, raw_text: 水或高湯 3～4 大匙, evidence: S1, status: sourced, note: 補寫依據：蒸煎先用 3 大匙、收醬再補 1 大匙，合計取來源上限 4 大匙。}
 states:

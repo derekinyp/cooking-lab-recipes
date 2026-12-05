@@ -41,8 +41,8 @@ ingredients:
   role: 主料
   qty: {value: 200, unit: g, raw_text: 帶殼中蝦200g, evidence: S1, status: sourced}
 - id: i_rice
-  concept: ing/rice
-  label: 義大利米（阿伯里奧米）
+  concept: ing/medium_grain_rice
+  label: 中粒米
   role: 主料
   qty: {value: 160, unit: g, raw_text: 中粒米（葡萄牙卡罗利诺米或意大利阿伯里奥米）160g, evidence: S1, status: sourced}
 - id: i_olive_oil

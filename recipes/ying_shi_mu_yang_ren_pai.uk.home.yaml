@@ -121,8 +121,8 @@ ingredients:
     evidence: S1
     status: sourced
 - id: i_meat
-  concept: ing/ground_meat
-  label: 羊絞肉（或牛絞肉）
+  concept: ing/ground_lamb
+  label: 羊絞肉
   role: 主料
   qty:
     value: 450

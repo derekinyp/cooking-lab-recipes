@@ -48,7 +48,7 @@ components:
         status: cross_checked
       ingredients:
         - {id: r_beef, concept: ing/beef_minced_coarse, label: 粗絞牛肉, role: 主料, qty: {value: 400, unit: g, evidence: R1, status: sourced}, allowed_variants: ["牛約60%＋豬約40%（里肌或頸肉）", "手切絞肉"], forbidden: ["小牛肉", "全豬肉"]}
-        - {id: r_wine, concept: ing/wine_red_or_white, label: 酒（紅或白）, role: 液體, qty: {value: 1, unit: bicchiere, raw_text: "1 bicchiere di vino rosso o bianco", evidence: R1, status: sourced, note: "杯容量原文未定義，不換算"}}
+        - {id: r_wine, concept: ing/wine_red_or_white, label: 紅酒或白酒, role: 液體, qty: {value: 1, unit: bicchiere, raw_text: "1 bicchiere di vino rosso o bianco", evidence: R1, status: sourced, note: "杯容量原文未定義，不換算"}}
         - {id: r_passata, concept: ing/tomato_passata, label: 番茄泥, role: 輔料, qty: {value: 200, unit: g, evidence: R1, status: sourced}}
         - {id: r_paste, concept: ing/tomato_paste_double, label: 雙倍濃縮番茄膏, role: 調料, qty: {value: 1, unit: cucchiaio, evidence: R1, status: sourced}}
         - {id: r_milk, concept: ing/whole_milk, label: 全脂牛奶, role: 液體, optional: true, qty: {value: 1, unit: bicchiere, evidence: R1, status: sourced}}

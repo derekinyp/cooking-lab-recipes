@@ -9,7 +9,7 @@ recipe:
     zh_hans: 葡式绿汤
     en: "Portuguese Green Soup, Home Style"
   variant: 家常版
-  summary: 馬鈴薯與洋蔥燉軟壓成泥當湯底，起鍋前加入細切的羽衣甘藍，最後鋪上煎香的葡式辣腸，是葡萄牙家家戶戶都做的家常湯品。
+  summary: 馬鈴薯與洋蔥燉軟壓成泥當湯底，起鍋前加入細切的芥藍，最後鋪上煎香的葡式辣腸，是葡萄牙家家戶戶都做的家常湯品。
   cuisine:
   - {id: cuisine/portuguese, basis: 依清單歸為葡萄牙菜, claim: primary, evidence: S1}
   - {id: region/portugal, basis: 依清單歸類的地區：葡萄牙, claim: primary, evidence: S1}
@@ -63,8 +63,8 @@ ingredients:
   role: 調料
   qty: {value: 0.75, unit: tsp, raw_text: 3/4茶匙 鹽, evidence: S1, status: sourced}
 - id: i_kale
-  concept: ing/kale
-  label: 羽衣甘藍或芥藍葉
+  concept: ing/gai_lan
+  label: 芥藍
   role: 主料
   qty: {value: 1, unit: piece, raw_text: 1大把 羽衣甘藍或芥藍葉，去梗, evidence: S1, status: sourced, note: 補寫依據：來源以「1大把」計量，這裡記為 1 份。}
 - id: i_chourizo
@@ -82,7 +82,7 @@ states:
 - {id: s_onion, label: 炒軟的洋蔥, role: intermediate}
 - {id: s_aromatics, label: 洋蔥蒜片底, role: intermediate}
 - {id: s_potato_soup, label: 馬鈴薯湯, role: intermediate}
-- {id: s_kale_shredded, label: 羽衣甘藍細絲, role: intermediate}
+- {id: s_kale_shredded, label: 芥藍細絲, role: intermediate}
 - {id: s_chourizo_fried, label: 煎香的辣腸片, role: intermediate}
 - {id: s_puree, label: 打勻的馬鈴薯湯底, role: intermediate}
 - {id: s_soup_kale, label: 加菜後的綠湯, role: intermediate}
@@ -127,7 +127,7 @@ actions:
   note: 補寫依據：來源寫馬鈴薯、水與鹽下鍋煮滾後轉小火燉約 20 分鐘至非常軟爛；煮滾前的時間未寫，以中火煮到滾再轉小火。
 - id: a4
   technique: tech/cut
-  term: 羽衣甘藍去梗捲緊切細絲
+  term: 芥藍去梗捲緊切細絲
   inputs: [i_kale]
   outputs: [s_kale_shredded]
   tool: tool/knife

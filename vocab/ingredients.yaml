@@ -847,3 +847,6 @@ concepts:
   - {id: ing/macaroni, zh: 彎管通心粉, alt: [彎管馬卡羅尼], note: "美式乳酪通心粉 2026-12-05；elbow macaroni，與筆管麵不同"}
   - {id: ing/hai_shan_sauce, zh: 海山醬, note: "擔擔麵 2026-12-05；台式甜醬，不是辣椒醬"}
   - {id: ing/chopped_pickled_chili, zh: 剁辣椒, alt: [剁椒], note: "剁椒魚頭 2026-12-05；醃漬碎辣椒，與新鮮辣椒不同"}
+  - {id: ing/ground_lamb, zh: 羊絞肉, broader: ing/lamb, note: "英式牧羊人派 2026-12-05；牛絞肉寫為替換說明"}
+  - {id: ing/medium_grain_rice, zh: 中粒米, note: "葡式海鮮燉飯 2026-12-05；卡羅利諾米或義大利米，與在來米（ing/rice）不同"}
+  - {id: ing/bean_sprout, zh: 豆芽, note: "乾炒牛河 2026-12-05；泛用豆芽，原文未分綠或黃；與綠豆芽（ing/bean_sprouts）、黃豆芽（ing/soybean_sprouts）分開"}

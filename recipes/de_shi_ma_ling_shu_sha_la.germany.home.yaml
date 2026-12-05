@@ -9,7 +9,7 @@ recipe:
     zh_hans: 德式马铃薯沙拉
     en: "German Potato Salad, Home Style"
   variant: 家常版
-  summary: 馬鈴薯厚片蒸熟後用培根油煎香，拌上微酸的日式美奶滋，起鍋撒培根碎與蔥花，溫熱吃最對味。
+  summary: 馬鈴薯厚片蒸熟後用培根油煎香，拌上微酸的日式美奶滋，起鍋撒培根碎與巴西里，溫熱吃最對味。
   cuisine:
   - {id: cuisine/german, basis: 菜名標明德式，是德國家常馬鈴薯沙拉的做法, claim: primary, evidence: S1}
   - {id: region/germany, basis: 德式馬鈴薯沙拉源自德國, claim: primary, evidence: S1}
@@ -68,8 +68,8 @@ ingredients:
   role: 調料
   qty: {value: 1, unit: tbsp, raw_text: 日式美奶滋（微酸不甜) 1湯匙), evidence: S1, status: sourced}
 - id: i_herb
-  concept: ing/scallion_or_parsley
-  label: 蔥花或巴西里碎
+  concept: ing/parsley
+  label: 巴西里
   role: 香料
   qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 蔥花或巴西里葉 少許, evidence: S1, status: sourced}
 states:
@@ -156,7 +156,7 @@ actions:
   note: 補寫依據：原文未寫火力與時間，美奶滋不耐久煮，以中小火 1 分鐘拌勻即起鍋
 - id: a7
   technique: tech/combine
-  term: 試味道微調，撒蔥花或巴西里碎拌一下起鍋，盛盤後撒培根碎
+  term: 試味道微調，撒巴西里拌一下起鍋，盛盤後撒培根碎
   inputs: [s_mixed, s_bacon_crisp, i_herb]
   outputs: [s_final]
   tool: tool/frying_pan

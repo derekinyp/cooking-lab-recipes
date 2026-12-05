@@ -107,7 +107,7 @@ ingredients:
   role: 輔料
   qty: {value: 4, unit: cup, raw_text: 熱米飯盛碗, evidence: S1, status: inferred, note: 補寫依據：每人一碗，4 人份約 4 碗熟飯。}
 - id: i_pickled_mustard_greens
-  concept: ing/pickled_mustard_greens
+  concept: ing/suancai
   label: 酸菜
   role: 輔料
   qty: {value: 4, unit: tbsp, raw_text: 旁邊配一勺酸菜或炒青菜, evidence: S1, status: inferred, note: 補寫依據：來源寫每人一勺，4 人份取 4 大匙。}
