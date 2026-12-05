@@ -6,6 +6,8 @@
 import hashlib, html, json, math, os, re, shutil, sys
 from pathlib import Path
 import yaml
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from report_page import report_page, REPORT_HREF
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
@@ -729,7 +731,8 @@ def topbar(depth='', back=True):
     wk = f'<a class="top-conv" href="{depth}{WEEKLY_HREF}">最新食譜</a>' if WEEKLY_HREF else ''
     sea = f'<a class="top-conv" href="{depth}seasonings.html">調味料</a>'
     conv = f'<a class="top-conv" href="{depth}conversions.html">量匙換算</a>'
-    links = f'{nav}{wk}{sea}{conv}'
+    rep = f'<a class="top-conv" href="{depth}{REPORT_HREF}">菜系分析</a>'
+    links = f'{nav}{wk}{sea}{conv}{rep}'
     lockup = (
         f'<a class="brand-lockup" href="{depth}index.html">'
         f'{BRAND_MARK}'
@@ -1336,6 +1339,7 @@ def main():
     plan = yaml.safe_load((SITE / 'plan.yaml').read_text(encoding='utf-8'))
     pages = {'index.html': index_page(dishes, plan), 'conversions.html': conversions_page(), 'seasonings.html': seasonings_page(), 'progress.html': redirect_page('index.html', '振達廚房・食譜')}
     pages['new.html'] = new_page(weeklies, by_slug)
+    pages[REPORT_HREF] = report_page(head, topbar, FOOT, E, asset_href, SITE / 'static')
     # 舊網址（每週頁、本週菜單頁）一律轉到最新食譜
     for stem, wk in weeklies: pages[f'weekly-{stem}.html'] = redirect_page('new.html', '最新食譜')
     pages['menu-2026-W48.html'] = redirect_page('new.html', '最新食譜')
@@ -1360,6 +1364,8 @@ def main():
     shutil.copy(SITE / 'static/site.js', OUT / 'assets/site.js')
     shutil.copy(SITE / 'static/pinyin.json', OUT / 'assets/pinyin.json')
     shutil.copy(SITE / 'static/find.js', OUT / 'assets/find.js')
+    shutil.copy(SITE / 'static/report.js', OUT / 'assets/report.js')
+    if (SITE / 'static/report').exists(): shutil.copytree(SITE / 'static/report', OUT / 'assets/report')
     shutil.copy(SITE / 'vendor/fuse.min.js', OUT / 'assets/fuse.min.js')
     photos = SITE / 'static' / 'photos'
     if photos.exists():
