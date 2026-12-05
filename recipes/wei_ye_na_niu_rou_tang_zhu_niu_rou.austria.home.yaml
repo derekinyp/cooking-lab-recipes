@@ -95,7 +95,7 @@ ingredients:
   role: 油脂
   qty: {value: 15, unit: g, raw_text: 黃油 15g, evidence: S1, status: sourced}
 - id: i_chives
-  concept: ing/chives
+  concept: ing/chive
   label: 細香蔥（或青蔥）切蔥花
   role: 輔料
   qty: {value: 2, unit: tbsp, raw_text: 細香蔥（或小蔥），切蔥花 2湯匙, evidence: S1, status: sourced}

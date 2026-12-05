@@ -52,7 +52,7 @@ ingredients:
   role: 輔料
   qty: {value: 1, unit: piece, raw_text: 火腿腸一根或午餐肉少許, evidence: S1, status: sourced, qualitative: 少許}
 - id: i_soybean_sprout
-  concept: ing/bean_sprouts
+  concept: ing/soybean_sprouts
   label: 黃豆芽
   role: 輔料
   qty: {value: 1, unit: piece, raw_text: 黃豆芽一把，鳳尾兩顆, evidence: S1, status: sourced, qualitative: 一把}

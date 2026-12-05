@@ -105,7 +105,7 @@ ingredients:
   role: 調料
   qty: {value: 1, unit: tsp, raw_text: 最後加鹽、黃酒、味精、冰糖等調成味湯, evidence: S1, status: inferred, note: 補寫依據：來源只寫「加鹽」，未給量，依 3 人份澆料估 1 小匙。}
 - id: i_shaoxing
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 1, unit: tbsp, raw_text: 最後加鹽、黃酒、味精、冰糖等調成味湯, evidence: S1, status: inferred, note: 補寫依據：來源寫黃酒、未給量，家裡以紹興酒代替，估 1 大匙。}

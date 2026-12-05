@@ -94,7 +94,7 @@ ingredients:
   role: 主料
   qty: {value: 60, unit: g, raw_text: 草蝦60g, evidence: S1, status: sourced}
 - id: i_scallop
-  concept: ing/scallop
+  concept: ing/dried_scallop
   label: 干貝
   role: 主料
   qty: {value: 20, unit: g, raw_text: 干貝20g, evidence: S1, status: sourced}
@@ -124,7 +124,7 @@ ingredients:
   role: 輔料
   qty: {value: 20, unit: g, raw_text: 加入蕃茄丁、青豆仁及蝦夷蔥即可, evidence: S1, status: inferred, note: 補寫依據：來源只在作法與配菜列出青豆仁，未給份量，以一小把約 20 公克估算}
 - id: i_chives
-  concept: ing/chives
+  concept: ing/chive
   label: 蝦夷蔥
   role: 香料
   qty: {value: 5, unit: g, raw_text: 盤飾：蝦夷蔥, evidence: S1, status: inferred, note: 補寫依據：來源只寫盤飾用的蝦夷蔥，未給份量，以一小把約 5 公克估算}

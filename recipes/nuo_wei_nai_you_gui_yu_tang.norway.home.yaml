@@ -88,7 +88,7 @@ ingredients:
   role: 主料
   qty: {value: 60, unit: g, raw_text: 熟蝦仁 60g, evidence: S1, status: sourced}
 - id: i_chives
-  concept: ing/chives
+  concept: ing/chive
   label: 細香蔥或青蔥（切蔥花）
   role: 香料
   qty: {value: 2, unit: tbsp, raw_text: 細香蔥或小蔥（切蔥花） 2湯匙, evidence: S1, status: sourced}

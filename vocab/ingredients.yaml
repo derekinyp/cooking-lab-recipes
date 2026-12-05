@@ -838,3 +838,12 @@ concepts:
   - {id: ing/flatbread, zh: 水烙饃, note: "濰坊朝天鍋 2026-12-02"}
   - {id: ing/fried_fish_maw, zh: 油爆魚肚, note: "胡適一品鍋 2026-12-02"}
   - {id: ing/salmon_fillet, zh: 去皮鮭魚片, note: "挪威奶油鮭魚湯 2026-12-02"}
+  - {id: ing/soybean_sprouts, zh: 黃豆芽, note: "毛血旺 2026-12-05；與綠豆芽（ing/bean_sprouts）不同"}
+  - {id: ing/ancho_chili, zh: 安喬辣椒, note: "墨西哥雞肉莫雷醬 2026-12-05"}
+  - {id: ing/salted_cod, zh: 鹹鱈魚, note: "葡式鹹鱈魚炒蛋 2026-12-05；鹽漬乾鱈，與鮮鱈不同"}
+  - {id: ing/sauerkraut, zh: 德式酸菜, alt: [德國酸菜], note: "德式酸菜燉豬肉、波蘭酸菜燉肉 2026-12-05；與中式酸菜（ing/suancai）不同"}
+  - {id: ing/jinhua_ham, zh: 金華火腿, note: "八寶冬瓜盅、西湖蓴菜湯 2026-12-05；中式乾醃火腿，與西式熟火腿不同"}
+  - {id: ing/yunnan_ham, zh: 雲腿, alt: [宣威火腿], note: "開水白菜 2026-12-05；雲南宣威火腿"}
+  - {id: ing/macaroni, zh: 彎管通心粉, alt: [彎管馬卡羅尼], note: "美式乳酪通心粉 2026-12-05；elbow macaroni，與筆管麵不同"}
+  - {id: ing/hai_shan_sauce, zh: 海山醬, note: "擔擔麵 2026-12-05；台式甜醬，不是辣椒醬"}
+  - {id: ing/chopped_pickled_chili, zh: 剁辣椒, alt: [剁椒], note: "剁椒魚頭 2026-12-05；醃漬碎辣椒，與新鮮辣椒不同"}

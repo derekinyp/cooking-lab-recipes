@@ -31,7 +31,7 @@ ingredients:
   role: 主料
   qty: {value: 100, unit: g, raw_text: 100 g fresh water shield (chuncai) leaves, evidence: S1, status: sourced}
 - id: i_jinhua_ham
-  concept: ing/ham
+  concept: ing/jinhua_ham
   label: 金華火腿
   role: 輔料
   qty: {value: 40, unit: g, raw_text: 40 g Jinhua ham, evidence: S1, status: sourced}

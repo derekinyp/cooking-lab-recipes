@@ -105,7 +105,7 @@ ingredients:
   role: 調料
   qty: {value: 20, unit: ml, raw_text: 20 ml soy sauce, evidence: S1, status: sourced}
 - id: i_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty: {value: 15, unit: g, raw_text: 15 g rock sugar, evidence: S1, status: sourced}

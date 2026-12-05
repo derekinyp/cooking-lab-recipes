@@ -46,7 +46,7 @@ ingredients:
   role: 調料
   qty: {value: 100, unit: g, raw_text: 酱油、黄酒各100克，香油50克，冰糖30克，小葱、姜各25克，醋20克。, evidence: S1, status: sourced, note: 補寫依據：調料列醬油與黃酒各100公克，製法另分次寫75公克與175公克，兩處數字不一致，總量以調料列登錄，實作時分兩次使用。}
 - id: i_shaoxing_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 100, unit: g, raw_text: 酱油、黄酒各100克，香油50克，冰糖30克，小葱、姜各25克，醋20克。, evidence: S1, status: sourced, note: 補寫依據：製法於燜汁用黃酒75公克，其餘於醃漬時使用。}

@@ -121,7 +121,7 @@ ingredients:
   role: 調料
   qty: {value: 25, unit: g, raw_text: 精鹽25克, evidence: S1, status: sourced}
 - id: i_shaoxing
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 25, unit: g, raw_text: 紹酒25克, evidence: S1, status: sourced}

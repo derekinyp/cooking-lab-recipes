@@ -90,7 +90,7 @@ ingredients:
   role: 調料
   qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: 生抽老抽糖鹽 適量, evidence: S1, status: inferred, note: 補寫依據：原文寫適量，取 1 小匙。}
 - id: i_cooking_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 2, unit: tbsp, raw_text: 倒入黃酒生抽老抽, evidence: S1, status: inferred, note: 補寫依據：原文只寫倒入黃酒，未寫份量，取 2 大匙；黃酒改稱紹興酒。}

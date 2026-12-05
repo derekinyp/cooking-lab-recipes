@@ -36,7 +36,7 @@ ingredients:
   role: 液體
   qty: {value: 50, unit: ml, raw_text: 水約 50 毫升, evidence: S1, status: sourced}
 - id: i_baking_soda
-  concept: ing/baking_soda
+  concept: ing/edible_alkali
   label: 食用純鹼
   role: 調料
   qty: {value: 0.3, unit: g, raw_text: 食用純鹼一小撮（約 0.3 克）, evidence: S1, status: sourced}

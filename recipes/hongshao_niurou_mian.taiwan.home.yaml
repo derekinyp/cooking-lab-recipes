@@ -304,7 +304,7 @@ ingredients:
     status: sourced
 - id: i_pickled_mustard
   concept: ing/pickled_mustard_greens
-  label: 酸菜
+  label: 酸菜（醃高菜）
   role: 輔料
   qty:
     value: 4

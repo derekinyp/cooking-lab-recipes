@@ -75,7 +75,7 @@ ingredients:
   role: 輔料
   qty: {value: 2, unit: piece, raw_text: 2-3 dried scallops 幹貝, evidence: S1, status: sourced, note: 來源寫 2–3 粒，未給單一數字，取 2 粒}
 - id: i_ham
-  concept: ing/ham
+  concept: ing/jinhua_ham
   label: 金華火腿
   role: 輔料
   qty:

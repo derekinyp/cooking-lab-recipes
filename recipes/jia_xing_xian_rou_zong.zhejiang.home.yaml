@@ -98,18 +98,36 @@ ingredients:
     evidence: S1
     status: inferred
     note: 補寫依據：原文只寫適量，取 1 小匙。
-- id: i_spice_blend
-  concept: ing/spice_blend
-  label: 香料（八角、月桂葉、丁香）
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
   role: 香料
   qty:
-    value: 1
-    unit: piece
     qualitative: 適量
     raw_text: "香料: 適量"
     evidence: S1
     status: inferred
-    note: 補寫依據：原文材料只寫香料適量，作法列出八角、香葉、丁香，取各少量合為一份。
+    note: 補寫依據：原文材料只寫香料適量，作法列出八角、香葉、丁香，各列適量。
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty:
+    qualitative: 適量
+    raw_text: "香料: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文材料只寫香料適量，作法列出八角、香葉、丁香，各列適量。
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty:
+    qualitative: 適量
+    raw_text: "香料: 適量"
+    evidence: S1
+    status: inferred
+    note: 補寫依據：原文材料只寫香料適量，作法列出八角、香葉、丁香，各列適量。
 - id: i_sichuan_pepper
   concept: ing/sichuan_pepper
   label: 花椒
@@ -147,7 +165,7 @@ actions:
 - id: a2
   technique: tech/marinate
   term: 五花肉擦乾，與醬油、蠔油、鹽、砂糖、香料、花椒、紹興酒拌勻，冷藏醃過夜。
-  inputs: [i_pork, i_soy_sauce, i_oyster_sauce, i_salt, i_sugar, i_spice_blend, i_sichuan_pepper, i_shaoxing_wine]
+  inputs: [i_pork, i_soy_sauce, i_oyster_sauce, i_salt, i_sugar, i_star_anise, i_bay_leaf, i_clove, i_sichuan_pepper, i_shaoxing_wine]
   outputs: [s_pork_marinated]
   tool: tool/bowl
   params:

@@ -58,7 +58,7 @@ ingredients:
   role: 調料
   qty: {value: 1, unit: g, raw_text: 玫瑰鹽 少許, evidence: S1, status: inferred, qualitative: 少許, note: 補寫依據：來源寫「少許」，醬油已有鹹度，抓 1 公克，起鍋前試味道再增減。}
 - id: i_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty: {value: 1, unit: tsp, raw_text: 冰糖 1小匙, evidence: S1, status: sourced}

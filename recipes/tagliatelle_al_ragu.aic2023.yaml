@@ -52,8 +52,9 @@ components:
         - {id: r_passata, concept: ing/tomato_passata, label: 番茄泥, role: 輔料, qty: {value: 200, unit: g, evidence: R1, status: sourced}}
         - {id: r_paste, concept: ing/tomato_paste_double, label: 雙倍濃縮番茄膏, role: 調料, qty: {value: 1, unit: cucchiaio, evidence: R1, status: sourced}}
         - {id: r_milk, concept: ing/whole_milk, label: 全脂牛奶, role: 液體, optional: true, qty: {value: 1, unit: bicchiere, evidence: R1, status: sourced}}
-        - {id: r_broth, concept: ing/meat_or_veg_broth_light, label: 高湯, role: 液體, qty: {qualitative: "一杯起，按需添加", raw_text: "una tazza di brodo bollente … aggiungendo il brodo caldo man mano che occorre", evidence: R1, status: sourced, note: "tazza 容量原文未定義，不換算；原文也允許只用水"}}
-        - {id: r_salt_pepper, concept: [ing/salt, ing/black_pepper], label: 鹽、胡椒, role: 調料, qty: {qualitative: 適量, evidence: R1, status: sourced}}
+        - {id: r_broth, concept: ing/stock_light, label: 高湯, role: 液體, qty: {qualitative: "一杯起，按需添加", raw_text: "una tazza di brodo bollente … aggiungendo il brodo caldo man mano che occorre", evidence: R1, status: sourced, note: "tazza 容量原文未定義，不換算；原文也允許只用水"}}
+        - {id: r_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {qualitative: 適量, evidence: R1, status: sourced}}
+        - {id: r_pepper, concept: ing/black_pepper, label: 胡椒, role: 調料, qty: {qualitative: 適量, evidence: R1, status: sourced}}
       components:
         - id: c_soffritto
           call: {ref: recipe/soffritto_bolognese.aic2023, version: "1.0", scale: 1.0}
@@ -81,7 +82,7 @@ components:
         - {id: r2, technique: tech/deglaze_reduce, term: 下酒收乾, inputs: [rs_browned, r_wine], outputs: [rs_deglazed], tool: tool/stock_pot, completion: [{observe: 氣味, target: 聞不到酒味, method: 嗅覺, evidence: R1}]}
         - {id: r3, technique: tech/combine, term: 加番茄膏與番茄泥, inputs: [rs_deglazed, r_paste, r_passata], outputs: [rs_tomato], tool: tool/stock_pot}
         - {id: r4, technique: tech/simmer_covered, term: 加熱高湯加蓋慢燉, inputs: [rs_tomato, r_broth], outputs: [rs_simmered], tool: tool/stock_pot, params: {heat: {level: heat/low, raw: "cuocere piano, a recipiente coperto", evidence: R1}, duration: {min_s: 7200, max_s: 10800, raw: "per circa 2 ore (anche 3 ore)", is_guide: true, evidence: R1, status: sourced}}, control: "持續：按需添加熱高湯（觀察→補加→續燉，單一複合動作內的迴圈）", optional_branch: {at: 燉煮中段, input: r_milk, action: 加牛奶並收乾, evidence: R1}, completion: [{observe: 湯汁, target: 不乾鍋；乾了就補熱高湯, method: 目測, evidence: R1}]}
-        - {id: r5, technique: tech/season, term: 以鹽與胡椒調味, inputs: [rs_simmered, r_salt_pepper, r_milk], outputs: [s_ragu], tool: tool/stock_pot, note: "r_milk 為可省略的分支材料，實際在 r4 燉煮中段加入（見 r4.optional_branch）；此處列入只為讓材料有去處", completion: [{observe: 外觀, target: "深橘色、包覆感、綿滑（arancione scuro, avvolgente e cremoso）", method: 目測, evidence: R1}]}
+        - {id: r5, technique: tech/season, term: 以鹽與胡椒調味, inputs: [rs_simmered, r_salt, r_pepper, r_milk], outputs: [s_ragu], tool: tool/stock_pot, note: "r_milk 為可省略的分支材料，實際在 r4 燉煮中段加入（見 r4.optional_branch）；此處列入只為讓材料有去處", completion: [{observe: 外觀, target: "深橘色、包覆感、綿滑（arancione scuro, avvolgente e cremoso）", method: 目測, evidence: R1}]}
 
 states:
   - {id: s_boiling, label: 鹽水沸騰}

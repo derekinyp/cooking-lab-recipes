@@ -51,13 +51,20 @@ ingredients:
     evidence: S1
     status: sourced
     note: 補寫依據：一小撮約為 1/8 小匙，可依喜好省略。
-- id: i_salt_pepper_mash
-  concept: ing/salt_and_pepper
-  label: 鹽及研磨胡椒
+- id: i_salt_mash
+  concept: ing/salt
+  label: 鹽
   role: 調料
   qty:
-    value: 1
-    unit: tsp
+    qualitative: 適量
+    raw_text: "[馬鈴薯泥]鹽及研磨胡椒 適量"
+    evidence: S1
+    status: sourced
+- id: i_pepper_mash
+  concept: ing/black_pepper
+  label: 研磨胡椒
+  role: 調料
+  qty:
     qualitative: 適量
     raw_text: "[馬鈴薯泥]鹽及研磨胡椒 適量"
     evidence: S1
@@ -173,13 +180,20 @@ ingredients:
     raw_text: "[愛爾蘭肉醬]匈牙利紅椒粉 paprika 1/2 小匙"
     evidence: S1
     status: sourced
-- id: i_salt_pepper_meat
-  concept: ing/salt_and_pepper
-  label: 鹽及研磨胡椒
+- id: i_salt_meat
+  concept: ing/salt
+  label: 鹽
   role: 調料
   qty:
-    value: 1
-    unit: tsp
+    qualitative: 適量
+    raw_text: "[愛爾蘭肉醬]鹽及研磨胡椒 適量"
+    evidence: S1
+    status: sourced
+- id: i_pepper_meat
+  concept: ing/black_pepper
+  label: 研磨胡椒
+  role: 調料
+  qty:
     qualitative: 適量
     raw_text: "[愛爾蘭肉醬]鹽及研磨胡椒 適量"
     evidence: S1
@@ -252,7 +266,7 @@ actions:
 - id: a2
   technique: tech/smash
   term: 壓碎薯泥並拌入奶油
-  inputs: [s_potato_boiled, i_butter, i_nutmeg, i_salt_pepper_mash]
+  inputs: [s_potato_boiled, i_butter, i_nutmeg, i_salt_mash, i_pepper_mash]
   outputs: [s_mashed_potato]
   tool: tool/bowl
   completion:
@@ -294,7 +308,7 @@ actions:
 - id: a6
   technique: tech/stir_fry
   term: 拌炒麵粉與調味料
-  inputs: [s_meat, i_flour, i_tomato_paste, i_garlic, i_rosemary, i_paprika, i_salt_pepper_meat]
+  inputs: [s_meat, i_flour, i_tomato_paste, i_garlic, i_rosemary, i_paprika, i_salt_meat, i_pepper_meat]
   outputs: [s_seasoned_meat]
   tool: tool/stock_pot
   params:

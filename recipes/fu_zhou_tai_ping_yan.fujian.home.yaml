@@ -75,7 +75,7 @@ ingredients:
   role: 芡粉
   qty: {value: 250, unit: g, raw_text: 紅薯澱粉 250 g, evidence: S1, status: sourced}
 - id: i_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 2, unit: tbsp, raw_text: 紹酒 2 湯匙, evidence: S1, status: sourced}

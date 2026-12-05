@@ -51,7 +51,7 @@ ingredients:
   role: 液體
   qty: {value: 200, unit: g, raw_text: 清水（200克左右）, evidence: S1, status: sourced}
 - id: i_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 15, unit: g, raw_text: 紹酒15克, evidence: S1, status: sourced}

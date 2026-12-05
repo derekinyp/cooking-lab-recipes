@@ -36,7 +36,7 @@ ingredients:
   role: 輔料
   qty: {value: 50, unit: g, raw_text: 50 g 煙燻五花肉, evidence: S1, status: sourced}
 - id: i_sauerkraut
-  concept: ing/suancai
+  concept: ing/sauerkraut
   label: 德國酸菜
   role: 主料
   qty: {value: 300, unit: g, raw_text: 300 g 德國酸菜, evidence: S1, status: sourced}

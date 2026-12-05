@@ -90,7 +90,7 @@ ingredients:
   role: 輔料
   qty: {value: 3, unit: stalk, raw_text: 蔥 3 根, evidence: S1, status: sourced}
 - id: i_rock_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty: {value: 15, unit: g, raw_text: 冰糖 15 g, evidence: S1, status: sourced}

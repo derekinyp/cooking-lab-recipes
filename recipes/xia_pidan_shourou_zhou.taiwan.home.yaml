@@ -62,7 +62,7 @@ ingredients:
   - {id: i_salt, concept: ing/salt, label: 鹽（調味）, role: 調料, qty: {value: 0.75, unit: tbsp, raw_text: "鹽巴 3/4大湯匙", evidence: M, status: sourced, note: "M 原量。M 沒有鹹蛋黃和醬油醃肉，本檔兩者都帶鹹：先下一半試味（推論）"}}
   - {id: i_chicken_powder, concept: ing/chicken_powder, label: 雞粉（可省）, role: 調料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "雞粉 1/4大湯匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 調料, qty: {value: 0.5, unit: tbsp, raw_text: "香油 半大湯匙", evidence: M, status: sourced, note: "M 原量"}}
-  - {id: i_pepper_finish, concept: [ing/white_pepper_powder, ing/black_pepper], label: 胡椒粉（最後撒）, role: 香料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "白胡椒粉 1/4大湯匙", evidence: M, status: sourced, note: "M 原量（白胡椒）；影片字幕『最後撒點黑胡椒』（量沒寫）。不辣版：胡椒最後各自在碗裡加"}}
+  - {id: i_pepper_finish, concept: ing/white_pepper_powder, label: 胡椒粉（最後撒）, role: 香料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "白胡椒粉 1/4大湯匙", evidence: M, status: sourced, note: "M 原量（白胡椒）；影片字幕『最後撒點黑胡椒』（量沒寫）。不辣版：胡椒最後各自在碗裡加"}}
 
 states:
   - {id: s_rice_soaked, label: 洗好泡過的米}

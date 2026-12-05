@@ -63,7 +63,7 @@ ingredients:
   role: 調料
   qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
 - id: i_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty: {value: 0.25, unit: tbsp, raw_text: 冰糖1/4大匙, evidence: S1, status: sourced}

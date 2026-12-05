@@ -64,7 +64,7 @@ ingredients:
   role: 香料
   qty: {value: 2, unit: slice, raw_text: 白芷真的是好東西，做羊湯白芷是絕對不能少的使用, evidence: S1, status: inferred, note: 補寫依據：來源未給份量，依 5 人份湯鍋估 2 片。}
 - id: i_cooking_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 2, unit: tbsp, raw_text: 将香料袋和姜片，葱白，黄酒，大蒜头加入锅里, evidence: S1, status: inferred, note: 補寫依據：來源寫黃酒未給份量，依 5 人份湯鍋估 2 大匙，台灣以紹興酒代替。}

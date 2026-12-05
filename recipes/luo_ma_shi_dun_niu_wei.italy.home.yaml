@@ -70,7 +70,7 @@ ingredients:
   role: 香料
   qty: {value: 5, unit: slice, raw_text: 月桂葉 5片, evidence: S1, status: sourced}
 - id: i_italian_herb
-  concept: ing/spice_blend
+  concept: ing/italian_seasoning
   label: 義式香料
   role: 香料
   qty: {value: 2, unit: tsp, raw_text: 義式香料 2小匙, evidence: S1, status: sourced}

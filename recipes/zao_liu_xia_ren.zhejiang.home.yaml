@@ -65,7 +65,7 @@ ingredients:
   role: 香料
   qty: {value: 1, unit: g, raw_text: 小蔥1克, evidence: S1, status: sourced}
 - id: i_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 10, unit: g, raw_text: 黃酒10克, evidence: S1, status: sourced, note: 補寫依據：來源寫黃酒，台灣家庭以紹興酒烹調。}

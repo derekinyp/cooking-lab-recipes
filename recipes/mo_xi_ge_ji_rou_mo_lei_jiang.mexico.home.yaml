@@ -44,7 +44,7 @@ ingredients:
   optional: true
   qty: {value: 3, unit: piece, raw_text: 瓜希約辣椒 3根, evidence: S1, status: sourced}
 - id: i_ancho
-  concept: ing/chili_fresh
+  concept: ing/ancho_chili
   label: 安喬辣椒
   role: 香料
   optional: true

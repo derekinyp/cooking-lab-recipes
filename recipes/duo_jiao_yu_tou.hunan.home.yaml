@@ -41,7 +41,7 @@ ingredients:
   qty: {value: 2, unit: stalk, raw_text: 蔥2支, evidence: S1, status: sourced}
   note: 切成段，鋪在盤底
 - id: i_chili
-  concept: ing/chili_fresh
+  concept: ing/chopped_pickled_chili
   label: 剁辣椒
   role: 調料
   optional: true

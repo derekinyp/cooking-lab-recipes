@@ -26,7 +26,7 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - id: i_pork_shank
-  concept: ing/pork_trotter
+  concept: ing/pork_hock
   label: 蹄膀（去骨帶皮）
   role: 主料
   qty: {value: 1, unit: piece, raw_text: 去骨帶皮豬蹄膀一隻約 1 公斤, evidence: S1, status: sourced}
@@ -58,7 +58,7 @@ ingredients:
   role: 香料
   qty: {value: 1, unit: g, raw_text: 花椒、八角、小茴香各 1 克, evidence: S1, status: sourced}
 - id: i_rock_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty: {value: 6, unit: g, raw_text: 冰糖 6 克, evidence: S1, status: sourced}

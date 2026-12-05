@@ -39,7 +39,7 @@ ingredients:
   qty: {value: 400, unit: g, raw_text: 五花肉400公克, evidence: S1, status: sourced}
 - id: i_bamboo
   concept: ing/dried_bamboo_shoots
-  label: 筍絲
+  label: 筍乾絲
   role: 輔料
   qty: {value: 150, unit: g, raw_text: 荀絲150公克, evidence: S1, status: sourced}
 - id: i_ginger

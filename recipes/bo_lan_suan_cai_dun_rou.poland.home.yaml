@@ -71,7 +71,7 @@ ingredients:
   role: 液體
   qty: {value: 100, unit: ml, raw_text: 乾紅葡萄酒（可用水代替）100ml, evidence: S1, status: sourced}
 - id: i_sauerkraut
-  concept: ing/suancai
+  concept: ing/sauerkraut
   label: 德式酸菜（瓶裝或袋裝）
   role: 主料
   qty: {value: 300, unit: g, raw_text: 德式酸菜（瓶裝或袋裝）300g, evidence: S1, status: sourced}

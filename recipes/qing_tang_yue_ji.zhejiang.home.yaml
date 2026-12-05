@@ -38,7 +38,7 @@ ingredients:
   role: 主料
   qty: {value: 1000, unit: g, raw_text: 主料：雞(1000克), evidence: S1, status: sourced}
 - id: i_bokchoy
-  concept: ing/bok_choy
+  concept: ing/yu_choy
   label: 油菜心
   role: 輔料
   qty: {value: 50, unit: g, raw_text: 輔料：油菜心(50克) 火腿(25克) 冬筍(25克) 香菇（乾）(10克), evidence: S1, status: sourced}
@@ -58,7 +58,7 @@ ingredients:
   role: 輔料
   qty: {value: 10, unit: g, raw_text: 輔料：油菜心(50克) 火腿(25克) 冬筍(25克) 香菇（乾）(10克), evidence: S1, status: sourced}
 - id: i_shaoxing_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 25, unit: g, raw_text: 調料：黃酒(25克) 鹽(2克) 味素(3克), evidence: S1, status: sourced}

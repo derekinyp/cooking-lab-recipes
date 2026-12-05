@@ -53,7 +53,7 @@ ingredients:
   role: 調料
   qty: {value: 3, unit: tbsp, raw_text: 酒 3大匙, evidence: S1, status: sourced, note: 補寫依據：來源寫「酒」，台灣家庭廚房以米酒計。}
 - id: i_haishan_sauce
-  concept: ing/chili_sauce
+  concept: ing/hai_shan_sauce
   label: 海山醬
   role: 調料
   optional: true

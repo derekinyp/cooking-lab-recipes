@@ -96,7 +96,7 @@ ingredients:
   role: 調料
   qty: {value: 3, unit: tbsp, raw_text: 放入糖、酒、老抽、水加熱沸騰, evidence: S1, status: inferred, note: 補寫依據：S1 步驟寫「老抽」未給量，依紅燒上色所需取 3 大匙，對外稱蔭油。}
 - id: i_shaoxing_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 4, unit: tbsp, raw_text: 黃酒, evidence: S1, qualitative: 適量, status: inferred, note: 補寫依據：S1 只寫「黃酒…適量」，取 4 大匙，分用於醃魚與燒魚。}

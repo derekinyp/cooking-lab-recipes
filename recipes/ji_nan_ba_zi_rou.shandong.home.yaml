@@ -63,7 +63,7 @@ ingredients:
   role: 液體
   qty: {value: 3, unit: tbsp, raw_text: 米酒 3 大匙, evidence: S1, status: sourced}
 - id: i_brown_sugar
-  concept: ing/white_sugar
+  concept: ing/brown_sugar
   label: 黑糖
   role: 調料
   qty: {value: 1, unit: tbsp, raw_text: 紅糖 1 大匙, evidence: S1, status: sourced}

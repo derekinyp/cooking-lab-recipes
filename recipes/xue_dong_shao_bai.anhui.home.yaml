@@ -38,7 +38,7 @@ ingredients:
   role: 主料
   qty: {value: 500, unit: g, raw_text: 五花肉500g, evidence: S1, status: sourced}
 - id: i_xuelihong
-  concept: ing/pickled_mustard_greens
+  concept: ing/xuecai
   label: 雪菜
   role: 輔料
   qty: {value: 300, unit: g, qualitative: 適量, raw_text: 雪里蕻适量, evidence: S1, status: inferred, note: 補寫依據：來源只寫適量，依一般家常比例取與五花肉份量相當。}

@@ -68,7 +68,7 @@ ingredients:
   role: 調料
   qty: {value: 80, unit: ml, raw_text: 醬油 80 cc, evidence: S1, status: sourced}
 - id: i_rock_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty: {value: 55, unit: g, raw_text: 冰糖 55 g, evidence: S1, status: sourced}

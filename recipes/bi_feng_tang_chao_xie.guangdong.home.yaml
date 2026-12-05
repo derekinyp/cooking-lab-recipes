@@ -40,7 +40,7 @@ ingredients:
   role: 香料
   qty: {value: 2, unit: clove, raw_text: 蒜頭 2瓣, evidence: S1, status: sourced}
 - id: i_chili
-  concept: ing/chili_pepper
+  concept: ing/bird_chili
   label: 朝天椒
   role: 香料
   optional: true

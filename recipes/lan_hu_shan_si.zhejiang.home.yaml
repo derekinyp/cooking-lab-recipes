@@ -56,7 +56,7 @@ ingredients:
   role: 芡粉
   qty: {value: 13, unit: g, raw_text: 澱粉(蠶豆)13克, evidence: S1, status: sourced, note: 補寫依據：來源列蠶豆澱粉 13 公克，做法以濕澱粉勾芡，即以太白粉加水調成太白粉水。}
 - id: i_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 15, unit: g, raw_text: 黃酒15克, evidence: S1, status: sourced}

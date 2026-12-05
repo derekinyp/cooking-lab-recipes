@@ -51,7 +51,7 @@ ingredients:
   role: 輔料
   qty: {value: 6, unit: piece, raw_text: 添加鴨、乾貝、豬排骨、雲腿等配料提鮮。, evidence: S1, status: inferred, note: 補寫依據：來源未給乾貝用量，取 6 粒提海味鮮。}
 - id: i_ham
-  concept: ing/ham
+  concept: ing/yunnan_ham
   label: 雲腿
   role: 輔料
   qty: {value: 40, unit: g, raw_text: 添加鴨、乾貝、豬排骨、雲腿等配料提鮮。, evidence: S1, status: inferred, note: 補寫依據：雲腿鹹香重，來源未給用量，家庭版少量提味。}

@@ -59,7 +59,7 @@ ingredients:
   role: 香料
   qty: {value: 30, unit: g, raw_text: 蔥段 30公克, evidence: S1, status: sourced}
 - id: i_shaoxing_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒（或米酒）
   role: 調料
   qty: {value: 50, unit: ml, raw_text: 紹興酒或米酒 50ml, evidence: S1, status: sourced}

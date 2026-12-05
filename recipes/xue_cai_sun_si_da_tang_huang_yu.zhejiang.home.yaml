@@ -35,7 +35,7 @@ ingredients:
   role: 主料
   qty: {value: 1, unit: piece, raw_text: 黃魚 1 條, evidence: S1, status: sourced}
 - id: i_xuecai
-  concept: ing/pickled_mustard_greens
+  concept: ing/xuecai
   label: 雪菜
   role: 輔料
   qty: {value: 1, unit: cup, raw_text: 雪菜 約1米杯, evidence: S1, status: sourced, note: 補寫依據：來源寫約一米杯，取一杯計。}

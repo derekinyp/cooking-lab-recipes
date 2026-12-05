@@ -50,7 +50,7 @@ ingredients:
   role: 調料
   qty: {value: 20, unit: g, raw_text: 醬油：20克, evidence: S1, status: sourced}
 - id: i_wine
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   note: 來源材料表寫的是黃酒，台灣用紹興酒即可

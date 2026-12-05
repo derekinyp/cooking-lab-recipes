@@ -150,7 +150,7 @@ ingredients:
     status: inferred
     note: 補寫依據：來源寫「適量」，以約 5 片、15 公克估算。
 - id: i_sugar
-  concept: ing/white_sugar
+  concept: ing/rock_sugar
   label: 冰糖
   role: 調料
   qty:

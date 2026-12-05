@@ -35,7 +35,7 @@ ingredients:
   role: 油脂
   qty: {value: 1, unit: tbsp, raw_text: 1 湯匙 奶油, evidence: S1, status: sourced}
 - id: i_pasta
-  concept: ing/penne
+  concept: ing/macaroni
   label: 彎管通心粉
   role: 主料
   qty: {value: 450, unit: g, raw_text: 450 g 彎管馬卡羅尼, evidence: S1, status: sourced}

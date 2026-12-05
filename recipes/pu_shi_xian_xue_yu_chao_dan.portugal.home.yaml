@@ -26,7 +26,7 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - id: i_cod
-  concept: ing/cod
+  concept: ing/salted_cod
   label: 鹹鱈魚
   role: 主料
   qty: {value: 454, unit: g, raw_text: 1 lb salted cod, evidence: S1, status: sourced, note: 補寫依據：來源以 1 磅標示，換算為 454 公克。}

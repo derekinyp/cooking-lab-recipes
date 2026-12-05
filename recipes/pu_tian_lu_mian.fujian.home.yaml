@@ -97,7 +97,7 @@ ingredients:
   role: 香料
   qty: {value: 1, unit: piece, raw_text: 薑 一小塊切片, evidence: S1, status: sourced}
 - id: i_cabbage
-  concept: ing/cabbage
+  concept: ing/napa_cabbage
   label: 白菜
   role: 輔料
   qty: {value: 1, unit: piece, raw_text: 白菜 1顆, evidence: S1, status: sourced}

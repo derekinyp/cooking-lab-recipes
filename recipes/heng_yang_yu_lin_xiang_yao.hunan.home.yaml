@@ -93,7 +93,7 @@ ingredients:
   role: 輔料
   qty: {value: 2, unit: piece, raw_text: 雞蛋清2個, evidence: S1, status: sourced}
 - id: i_shaoxing
-  concept: ing/cooking_wine
+  concept: ing/shaoxing_wine
   label: 紹興酒
   role: 調料
   qty: {value: 75, unit: g, raw_text: 紹酒75克, evidence: S1, status: sourced}
