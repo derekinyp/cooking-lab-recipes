@@ -129,6 +129,21 @@ for g, col, nm, ttl in [('八大', RED, 'seq-eight', '八大'), ('西方', BLUE,
         ax.text(*pos[s], s, ha='center', va='center', fontsize=10.5, fontweight='bold', zorder=4, bbox=dict(boxstyle='round,pad=0.18', fc='white', ec='black', lw=.8))
     ax.set_xlim(-1.45, 1.45); ax.set_ylim(-1.4, 1.4); ax.set_aspect('equal'); ax.axis('off'); ax.set_title(f'{ttl}（{int(round(E_[E_.group == g].eval("n_dishes / share_of_dishes").iloc[0]))} 道有兩個以上階段）', fontsize=12, color=col, fontweight='bold')
     save(fig, nm)
+def seq_plain_label(gram, name, a, b):
+    # 只改列標籤用語，項目與道數不變
+    counts = f'（八大 {int(a)}、西方 {int(b)}）'
+    if gram == '收尾':
+        return f'最後一步用{name.replace("收尾:", "")}{counts}'
+    if gram == '起手':
+        return f'第一步就{name.replace("起手:", "")}{counts}'
+    if gram == '1元':
+        return f'有{name}這個步驟{counts}'
+    if gram == '2元':
+        parts = [p.strip() for p in name.split('→')]
+        if len(parts) == 2:
+            return f'先{parts[0]}再{parts[1]}{counts}'
+    raise ValueError(f'未對應的順序標籤：{gram} {name}')
+
 t = SEQ[(SEQ['cmp'] == '八大vs西方') & (SEQ.q < .05)].copy(); t['l2'] = np.log2(t.lift); t = t.sort_values('l2')
 fig, ax = plt.subplots(figsize=(4.9, 5.2))
 y = np.arange(len(t))
@@ -136,7 +151,7 @@ eight_p = t.share_in.values * 100; west_p = t.share_out.values * 100
 ax.barh(y - 0.18, eight_p, 0.36, color=CN_C, edgecolor='white', label='八大 167 道')
 ax.barh(y + 0.18, west_p, 0.36, color=WEST_C, hatch='//', edgecolor='white', label='西方 97 道')
 ax.set_yticks(y)
-ax.set_yticklabels([f'[{r.gram.replace("元", "步")}] {r.name}（八大 {int(r.a)}、西方 {int(r.b)}）' for r in t.itertuples()], fontsize=9.5)
+ax.set_yticklabels([seq_plain_label(r.gram, r.name, r.a, r.b) for r in t.itertuples()], fontsize=9.5)
 ax.invert_yaxis()
 cheng_ticks(ax); ax.set_xlim(0, 100)
 ax.set_xlabel('幾成的菜有這個步驟', fontsize=11)
