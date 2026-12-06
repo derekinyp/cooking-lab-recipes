@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""菜系資料探勘報告頁的點擊測試：導覽新入口、頁內目錄、點選切換菜系、名詞說明展開、回頂部、圖片都載入、手機寬度不橫向捲動。
+"""菜系資料探勘報告頁的點擊測試：導覽新入口、頁內目錄、點選切換菜系、回頂部、圖片都載入、手機寬度不橫向捲動。
 用法：先 python3 site/build_site.py，再 python3 tests/test_report_page.py。結束代碼：0 通過、1 失敗。"""
-import os, re, sys, functools
+import os, sys, functools
 sys.stdout.reconfigure(line_buffering=True)
 print = functools.partial(print, flush=True)
 from pathlib import Path
@@ -18,9 +18,18 @@ def ok(cond, msg):
     checked += 1
     if not cond: fails.append(msg)
 
-TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles', 'small', 'method']
+TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles']
 TABS = ['川', '魯', '粵', '蘇', '浙', '閩', '湘', '徽', '台式家常', '義大利', '法國', '美國']
-GONE = ['請你決定', '四條路', '外部語料', '維持不加菜', '只補樣本不足的四組', '再加強八大較弱各系', 'Kimi', 'Gemini']
+GONE = [
+    '請你決定', '四條路', '外部語料', '維持不加菜', '只補樣本不足的四組', '再加強八大較弱各系', 'Kimi', 'Gemini',
+    '樣本不足的組', '出現在 3 道以上的食材', '只列計數、不下判斷',
+    '資料與方法', '站得住', '只能描述',
+    'q 值', 'p 值', '費雪', '排列檢定', '交叉驗證', '準確率', '倍率', '邏輯迴歸',
+    '轉移熵', '位元', '模組度', '一致度', '分類器', '多數類', '多重比較',
+    '測試集', '訓練 /', 'q = 0', 'q <', 'p = 0', 'p <',
+]
+MUST = ['先講結論', '閱讀前先知道', '中式與西方', '八大之內分不開的程度', '各菜系與主要國家',
+        '分得開', '分不太開', '郫縣豆瓣醬', '地瓜粉']
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
@@ -30,9 +39,8 @@ with sync_playwright() as p:
         errs, bad = [], []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        pg.on('requestfailed', lambda r: bad.append(r.url) if '/assets/icons/' not in r.url else None)  # 換頁時被中斷的網站小圖示不算
+        pg.on('requestfailed', lambda r: bad.append(r.url) if '/assets/icons/' not in r.url else None)
         pg.on('response', lambda r: bad.append(f'{r.status} {r.url}') if r.status >= 400 else None)
-        # 1 新入口：從首頁點進報告
         pg.goto(INDEX); pg.wait_for_load_state('load')
         links = pg.locator('header.top a.top-conv', has_text='菜系分析')
         ok(links.count() == 1, f'{label}: 首頁導覽列「菜系分析」應有 1 個，實際 {links.count()}')
@@ -40,30 +48,40 @@ with sync_playwright() as p:
         links.first.click(); pg.wait_for_load_state('load')
         ok(pg.url.endswith('cuisine-report.html'), f'{label}: 點「菜系分析」沒有進報告頁：{pg.url}')
         ok('菜系資料探勘總報告' in pg.locator('h1').inner_text(), f'{label}: 報告頁標題不對')
-        # 其他頁也有同一個入口
         for other in ('seasonings.html', 'conversions.html', 'new.html'):
             pg.goto((DOCS / other).resolve().as_uri())
             ok(pg.locator('header.top a.top-conv', has_text='菜系分析').count() == 1, f'{label}: {other} 沒有新入口')
             pg.locator('header.top a.top-conv', has_text='菜系分析').first.click(); pg.wait_for_load_state('load')
             ok(pg.url.endswith('cuisine-report.html'), f'{label}: 從 {other} 點新入口沒到報告頁')
         pg.goto((DOCS / 'cuisine-report.html').resolve().as_uri()); pg.wait_for_load_state('load')
+        html = pg.content()
         txt = pg.locator('body').inner_text()
         for g in GONE:
-            ok(g not in txt, f'{label}: 報告頁還有已拿掉的內容「{g}」')
-        for must in ('站得住', '只能描述', '先講結論', '資料與方法', '樣本不足的組'):
+            ok(g not in html and g not in txt, f'{label}: 報告頁還有已拿掉的內容「{g}」')
+        for must in MUST:
             ok(must in txt, f'{label}: 報告頁缺「{must}」')
-        # 2 頁內目錄：每個連結都要捲到對的區塊
+        ok(pg.locator('#method').count() == 0, f'{label}: 不應再有資料與方法區塊')
+        ok(pg.locator('#small').count() == 0, f'{label}: 不應再有樣本不足區塊')
+        ok(pg.locator('nav.jump a[href="#small"]').count() == 0, f'{label}: 目錄不應再有樣本不足連結')
+        ok(pg.locator('nav.jump a[href="#method"]').count() == 0, f'{label}: 目錄不應再有資料與方法連結')
+        ok(pg.locator('details.rep-gloss').count() == 0, f'{label}: 不應再有統計詞彙表')
+        ok(pg.locator('h4.rep-sub-ok, h4.rep-sub-desc').count() == 0, f'{label}: 不應再有站得住／只能描述小標')
+        # 限制數字仍在結論或閱讀說明（不是獨立的樣本不足節）
+        ok('英國、西班牙各 9 道' in txt and '日本、韓國各 8 道' in txt, f'{label}: 應保留英西日韓道數限制的說明')
+        ok('西方其他 27 道' in txt and '其他中式 31 道' in txt, f'{label}: 應保留混雜類限制數字')
+        # 2 頁內目錄
+        ok(pg.locator('nav.jump a').count() == len(TOC), f'{label}: 目錄應有 {len(TOC)} 項，實際 {pg.locator("nav.jump a").count()}')
         for sid in TOC:
             pg.evaluate('window.scrollTo(0,0)')
             pg.locator(f'nav.jump a[href="#{sid}"]').click()
             pg.wait_for_function(f"() => location.hash === '#{sid}'")
-            try:  # 頁面用平滑捲動，遠的區塊要等它捲完
+            try:
                 pg.wait_for_function(f"() => {{ const t = document.getElementById('{sid}').getBoundingClientRect().top; return t >= -10 && t <= {vh * 0.6}; }}", timeout=6000)
             except Exception:
                 pass
             top = pg.evaluate(f"() => document.getElementById('{sid}').getBoundingClientRect().top")
             ok(-10 <= top <= vh * 0.6, f'{label}: 目錄 #{sid} 點了之後區塊不在畫面上（top={top:.0f}）')
-        # 3 點選切換菜系／國家
+        # 3 分頁
         tabs = pg.locator('.rep-tab')
         ok(tabs.count() == len(TABS), f'{label}: 菜系標籤應有 {len(TABS)} 個，實際 {tabs.count()}')
         for i, name in enumerate(TABS):
@@ -75,23 +93,32 @@ with sync_playwright() as p:
             sel = pg.locator('.rep-tab[aria-selected=true]').count()
             ok(sel == 1, f'{label}: 同時被選取的標籤應為 1，實際 {sel}')
             body = pg.locator(f'#panel-{name}').inner_text()
-            ok('站得住' in body and '只能描述' in body and '道數' in body, f'{label}: 「{name}」面板缺站得住／只能描述／道數')
+            ok('道數' in body, f'{label}: 「{name}」面板缺道數')
+            ok(pg.locator(f'#panel-{name} h4.rep-sub-ok').count() == 0, f'{label}: 「{name}」不應有站得住小標')
+        for g in ('英國', '西班牙', '日本', '韓國'):
+            ok(pg.locator(f'#tab-{g}').count() == 0, f'{label}: 不應有「{g}」分頁')
         pg.locator('#tab-川').click()
-        ok('郫縣豆瓣醬' in pg.locator('#panel-川').inner_text(), f'{label}: 川面板沒有郫縣豆瓣醬')
+        ok('郫縣豆瓣醬' in pg.locator('#panel-川').inner_text() and '明顯較常用' in pg.locator('#panel-川').inner_text(), f'{label}: 川面板沒有郫縣豆瓣醬的白話結論')
+        ok('還不能當成' in pg.locator('#panel-川').inner_text(), f'{label}: 川面板應保留不能當成確立特色的限制')
+        pg.locator('#tab-粵').click()
+        ok('油脂明顯較少' in pg.locator('#panel-粵').inner_text(), f'{label}: 粵面板沒有油脂較少')
+        ok('還沒看出哪一味特別突出' in pg.locator('#panel-粵').inner_text(), f'{label}: 粵面板應保留食材上還沒看出特色的結論')
+        pg.locator('#tab-閩').click()
+        ok('地瓜粉' in pg.locator('#panel-閩').inner_text() and '6 道' in pg.locator('#panel-閩').inner_text(), f'{label}: 閩面板沒有地瓜粉道數')
+        pg.locator('#tab-徽').click()
+        ok('收尾是燒的有 9/20 道' in pg.locator('#panel-徽').inner_text() and '其餘七大 147 道' in pg.locator('#panel-徽').inner_text(), f'{label}: 徽面板沒有燒這一步的白話結論')
+        pg.locator('#tab-美國').click()
+        ok('還沒看出哪一味特別突出' in pg.locator('#panel-美國').inner_text(), f'{label}: 美國面板應保留還沒看出特色的結論')
+        pg.locator('#tab-川').click()
         pg.locator('#tab-川').focus(); pg.keyboard.press('ArrowRight')
         ok(pg.locator('#tab-魯').get_attribute('aria-selected') == 'true', f'{label}: 方向鍵右沒有切到魯')
         pg.keyboard.press('End'); ok(pg.locator('#tab-美國').get_attribute('aria-selected') == 'true', f'{label}: End 沒有切到最後一個')
-        # 4 名詞說明展開
-        d = pg.locator('details.rep-gloss'); d.locator('summary').click()
-        ok(d.evaluate('e => e.open') is True, f'{label}: 名詞說明沒有展開')
-        ok(pg.locator('details.rep-gloss td', has_text='不太可能只是巧合').is_visible(), f'{label}: 展開後看不到名詞說明內容')
-        d.locator('summary').click(); ok(d.evaluate('e => e.open') is False, f'{label}: 名詞說明沒有收合')
         # 5 回頂部
         pg.locator('.rep-top a').scroll_into_view_if_needed(); pg.locator('.rep-top a').click()
         try: pg.wait_for_function('() => window.scrollY < 5', timeout=8000)
         except Exception: pass
         ok(pg.evaluate('window.scrollY') < 5, f'{label}: 回頂部沒有回到頂端')
-        # 6 圖片都載入、頁面不橫向捲動
+        # 6 圖片
         pg.evaluate("() => document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager')")
         pg.wait_for_timeout(1500)
         imgs = pg.evaluate("() => [...document.querySelectorAll('.rep img')].map(i => [i.getAttribute('src'), i.naturalWidth, i.alt.length])")
@@ -100,12 +127,10 @@ with sync_playwright() as p:
             ok(w > 0, f'{label}: 圖沒載入 {s}'); ok(a > 10, f'{label}: 圖缺替代文字 {s}')
         over = pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
         ok(over <= 1, f'{label}: 頁面橫向溢出 {over}px')
-        # 7 品牌列回首頁
         pg.locator('a.brand-lockup').click(); pg.wait_for_load_state('load')
         ok(pg.url.endswith('index.html'), f'{label}: 品牌列沒有回首頁：{pg.url}')
         ok(not errs, f'{label}: 瀏覽器錯誤 {errs[:3]}'); ok(not bad, f'{label}: 請求失敗 {bad[:3]}')
         ctx.close()
-    # 沒有 JS：所有菜系面板都看得到（內容不會被藏起來）
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, java_script_enabled=False); pg = ctx.new_page()
     pg.goto((DOCS / 'cuisine-report.html').resolve().as_uri())
     ok(pg.locator('.rep-panel:visible').count() == len(TABS), f'沒有 JS 時應顯示全部 {len(TABS)} 個面板，實際 {pg.locator(".rep-panel:visible").count()}')
