@@ -22,19 +22,31 @@ def save(fig, name): fig.savefig(f'{OUT}/{name}.png', dpi=DPI, facecolor='white'
 def mult_ticks(ax, vals):
     ax.set_xticks(vals); ax.set_xticklabels(['1 倍' if v == 0 else f'{2**abs(v):g} 倍' for v in vals])
 
-# ---------- 1 中式全體 vs 西方（含選用，概念層，站得住）
+# 工坊規範：並列比較用高對比色（line-4 玫紅、line-1 藍），再加底紋，印成黑白也分得出來。
+CN_C, WEST_C = '#C2185B', '#1F5FBF'
+WALNUT, CREAM = '#6B4A2E', '#F8F1E9'
+
+def cheng_ticks(ax, vmax=100):
+    ticks = [0, 20, 40, 60, 80, 100]
+    ticks = [t for t in ticks if t <= vmax]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(['0', '兩成', '四成', '六成', '八成', '十成'][:len(ticks)], fontsize=11)
+
+# ---------- 1 中式全體對西方（含選用，概念層）：項目與排序與原圖相同，改畫各組用到的比例
 inc = pd.read_csv(f'{RES}/P2-1_concept_含選用.csv')
 d = inc[(inc['cmp'] == '中式全體vs西方') & (inc.verdict == '站得住')].copy(); d['l2'] = np.log2(d.lift)
 top = pd.concat([d.sort_values('l2').head(10), d.sort_values('l2').tail(14)]).drop_duplicates('feature').sort_values('l2')
-fig, ax = plt.subplots(figsize=(4.8, 0.30 * len(top) + 1.3))
-ax.barh([f'{r.name}（{r.a}：{r.b}）' for r in top.itertuples()], top.l2, color=[RED if v > 0 else BLUE for v in top.l2],
-        hatch=None, edgecolor='white'); ax.axvline(0, color='black', lw=1)
-for r, y in zip(top.itertuples(), range(len(top))):
-    pass
-mult_ticks(ax, [-6, -4, -2, 0, 2, 4, 6]); ax.set_xlim(-7.2, 7.2)
-ax.text(0.99, 1.01, '中式較多 →', transform=ax.transAxes, ha='right', va='bottom', color=RED, fontweight='bold')
-ax.text(0.01, 1.01, '← 西方較多', transform=ax.transAxes, ha='left', va='bottom', color=BLUE, fontweight='bold')
-ax.set_xlabel('出現比例相差幾倍', fontsize=10.5)
+fig, ax = plt.subplots(figsize=(4.9, 0.42 * len(top) + 1.6))
+y = np.arange(len(top))
+cn = top.share_in.values * 100; west = top.share_out.values * 100
+ax.barh(y - 0.18, cn, 0.36, color=CN_C, edgecolor='white', label='中式 269 道')
+ax.barh(y + 0.18, west, 0.36, color=WEST_C, hatch='//', edgecolor='white', label='西方 100 道')
+ax.set_yticks(y)
+ax.set_yticklabels([f'{r.name}（中式 {int(r.a)}、西方 {int(r.b)}）' for r in top.itertuples()], fontsize=9.5)
+ax.invert_yaxis()
+cheng_ticks(ax); ax.set_xlim(0, 100)
+ax.set_xlabel('幾成的菜用到', fontsize=11)
+ax.legend(frameon=False, fontsize=10.5, loc='lower right')
 save(fig, 'cn-vs-west')
 
 # ---------- 2 中式與西方、台式家常：主烹法
@@ -118,11 +130,17 @@ for g, col, nm, ttl in [('八大', RED, 'seq-eight', '八大'), ('西方', BLUE,
     ax.set_xlim(-1.45, 1.45); ax.set_ylim(-1.4, 1.4); ax.set_aspect('equal'); ax.axis('off'); ax.set_title(f'{ttl}（{int(round(E_[E_.group == g].eval("n_dishes / share_of_dishes").iloc[0]))} 道有兩個以上階段）', fontsize=12, color=col, fontweight='bold')
     save(fig, nm)
 t = SEQ[(SEQ['cmp'] == '八大vs西方') & (SEQ.q < .05)].copy(); t['l2'] = np.log2(t.lift); t = t.sort_values('l2')
-fig, ax = plt.subplots(figsize=(4.8, 4.6))
-ax.barh([f'[{r.gram.replace("元", "步")}] {r.name}\n（{r.a}：{r.b}）' for r in t.itertuples()], t.l2, color=[RED if v > 0 else BLUE for v in t.l2], edgecolor='white'); ax.axvline(0, color='black', lw=1)
-mult_ticks(ax, [-2, -1, 0, 1, 2, 3, 4]); ax.set_xlim(-2.3, 4.4)
-ax.text(0.99, 1.01, '八大較多 →', transform=ax.transAxes, ha='right', va='bottom', color=RED, fontweight='bold'); ax.text(0.01, 1.01, '← 西方較多', transform=ax.transAxes, ha='left', va='bottom', color=BLUE, fontweight='bold')
-ax.set_xlabel('出現比例相差幾倍', fontsize=10.5)
+fig, ax = plt.subplots(figsize=(4.9, 5.2))
+y = np.arange(len(t))
+eight_p = t.share_in.values * 100; west_p = t.share_out.values * 100
+ax.barh(y - 0.18, eight_p, 0.36, color=CN_C, edgecolor='white', label='八大 167 道')
+ax.barh(y + 0.18, west_p, 0.36, color=WEST_C, hatch='//', edgecolor='white', label='西方 97 道')
+ax.set_yticks(y)
+ax.set_yticklabels([f'[{r.gram.replace("元", "步")}] {r.name}（八大 {int(r.a)}、西方 {int(r.b)}）' for r in t.itertuples()], fontsize=9.5)
+ax.invert_yaxis()
+cheng_ticks(ax); ax.set_xlim(0, 100)
+ax.set_xlabel('幾成的菜有這個步驟', fontsize=11)
+ax.legend(frameon=False, fontsize=10.5, loc='lower right')
 save(fig, 'seq-features')
 
 # ---------- 7 八大熱圖（含選用）：沿用原分析的選取邏輯，格內占比由原始食材矩陣重算
@@ -136,18 +154,20 @@ feat = list(dict.fromkeys(feat))
 Qm = pd.DataFrame({e: inc[inc['cmp'] == f'八大內:{e}vs其餘七大'].set_index('feature')['q'] for e in EIGHT_LIST}).reindex(feat)
 X = ing_rows(R, I); slugs = R.slug.tolist(); M = matrix(X, slugs); M.index = slugs
 pool = g_.reindex(slugs).isin(EIGHT_LIST).values; Mp = M[pool]; gg = g_.reindex(slugs)[pool]
-share = pd.DataFrame({e: Mp.loc[(gg == e).values, feat].mean() for e in EIGHT_LIST}); rest = pd.DataFrame({e: Mp.loc[(gg != e).values, feat].mean() for e in EIGHT_LIST})
-L = np.log2((share + .5 / 25) / (rest + .5 / 150))
-fig, ax = plt.subplots(figsize=(4.9, 0.30 * len(feat) + 1.9)); im = ax.imshow(L.values, cmap='RdBu_r', vmin=-3.5, vmax=3.5, aspect='auto')
+share = pd.DataFrame({e: Mp.loc[(gg == e).values, feat].mean() for e in EIGHT_LIST})
+from matplotlib.colors import LinearSegmentedColormap
+cmap = LinearSegmentedColormap.from_list('workshop', [CREAM, '#D4B48A', WALNUT])
+fig, ax = plt.subplots(figsize=(4.9, 0.30 * len(feat) + 1.9)); im = ax.imshow(share.values, cmap=cmap, vmin=0, vmax=1, aspect='auto')
 ax.set_xticks(range(8)); ax.set_xticklabels([f'{e}\n{int((g_ == e).sum())} 道' for e in EIGHT_LIST], fontsize=9); ax.xaxis.tick_top()
 ax.set_yticks(range(len(feat))); ax.set_yticklabels([ZH[f].replace('（台式／中式）', '') for f in feat], fontsize=9.5)
 for s in ax.spines.values(): s.set_visible(False)
 for i in range(len(feat)):
     for j, e in enumerate(EIGHT_LIST):
-        q = Qm.iloc[i, j]; s = share.iloc[i, j]; star = '★' if (q == q and q < 0.05) else ''
-        ax.text(j, i, f'{s:.0%}{star}', ha='center', va='center', fontsize=8, fontweight='bold' if star else 'normal', color='white' if abs(L.iloc[i, j]) > 2 else 'black')
-cb = plt.colorbar(im, ax=ax, orientation='horizontal', fraction=0.03, pad=0.03, aspect=30, ticks=[-3, -2, -1, 0, 1, 2, 3]); cb.ax.set_xticklabels(['少8倍', '少4倍', '少2倍', '相同', '多2倍', '多4倍', '多8倍'], fontsize=8.5)
-cb.set_label('該菜系比其餘七大系多或少幾倍', fontsize=9.5)
+        s = share.iloc[i, j]
+        ax.text(j, i, f'{s:.0%}', ha='center', va='center', fontsize=8, color='white' if s >= 0.45 else '#1C1917')
+cb = plt.colorbar(im, ax=ax, orientation='horizontal', fraction=0.03, pad=0.03, aspect=30, ticks=[0, 0.2, 0.4, 0.6, 0.8, 1.0])
+cb.ax.set_xticklabels(['0', '兩成', '四成', '六成', '八成', '十成'], fontsize=8.5)
+cb.set_label('幾成的菜用到', fontsize=9.5)
 save(fig, 'eight-heatmap')
 
 # ---------- 8 辣與麻：含選用 vs 必放（組內占比；台式家常不在檢定表內，由同一份旗標檔直接算）
