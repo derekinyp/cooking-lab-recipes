@@ -24,13 +24,26 @@ GONE = [
     '請你決定', '四條路', '外部語料', '維持不加菜', '只補樣本不足的四組', '再加強八大較弱各系', 'Kimi', 'Gemini',
     '樣本不足的組', '出現在 3 道以上的食材', '只列計數、不下判斷',
     '資料與方法', '站得住', '只能描述',
-    'q 值', 'p 值', '費雪', '排列檢定', '交叉驗證', '準確率', '倍率', '邏輯迴歸',
+    'q 值', 'p 值', '費雪', '排列檢定', '交叉驗證', '準確率', '邏輯迴歸',
     '轉移熵', '位元', '模組度', '一致度', '分類器', '多數類', '多重比較',
     '測試集', '訓練 /', 'q = 0', 'q <', 'p = 0', 'p <',
-    '相差幾倍', '少8倍', '多8倍',
 ]
 MUST = ['先講結論', '閱讀前先知道', '中式與西方', '八大之內分不開的程度', '各菜系與主要國家',
         '分得開', '分不太開', '郫縣豆瓣醬', '地瓜粉']
+
+def _fig_source_block(src, name):
+    token = f"save(fig, '{name}')"
+    end = src.find(token)
+    if end < 0:
+        return ''
+    start = src.rfind('# ----------', 0, end)
+    return src[start:end + len(token)]
+
+_src = (ROOT / 'site' / 'report' / 'make_figs.py').read_text()
+for _name in ('cn-vs-west', 'seq-features', 'eight-heatmap'):
+    block = _fig_source_block(_src, _name)
+    ok(block, f'找不到 {_name} 的畫圖程式')
+    ok('★' not in block, f'{_name} 的畫圖程式還有顯著星號')
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
@@ -126,6 +139,19 @@ with sync_playwright() as p:
         ok(len(imgs) == 12, f'{label}: 報告頁圖片應有 12 張，實際 {len(imgs)}')
         for s, w, a in imgs:
             ok(w > 0, f'{label}: 圖沒載入 {s}'); ok(a > 10, f'{label}: 圖缺替代文字 {s}')
+        # 三張倍率圖與對應圖說不能有顯著星號（刀工圖仍可有星號，不在此列）
+        FOLD_FIGS = ('cn-vs-west', 'seq-features', 'eight-heatmap')
+        for name in FOLD_FIGS:
+            loc = pg.locator(f'img[src*="{name}.png"]').first
+            alt = loc.get_attribute('alt') or ''
+            cap = loc.locator('xpath=ancestor::figure').inner_text()
+            ok('★' not in alt and '星號' not in alt and '★' not in cap and '星號' not in cap,
+               f'{label}: {name} 圖說或替代文字還有顯著星號')
+            png = (DOCS / 'assets' / 'report' / f'{name}.png')
+            ok(png.is_file(), f'{label}: 缺少圖檔 {name}')
+            raw = png.read_bytes()
+            ok('★'.encode('utf-8') not in raw and '星號'.encode('utf-8') not in raw,
+               f'{label}: 圖檔 {name} 內嵌了顯著星號文字')
         over = pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
         ok(over <= 1, f'{label}: 頁面橫向溢出 {over}px')
         pg.locator('a.brand-lockup').click(); pg.wait_for_load_state('load')
