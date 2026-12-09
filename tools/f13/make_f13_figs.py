@@ -75,10 +75,27 @@ def draw_groups(mobile):
         return out, nrows
     lays = {k: layout_names(groups[k][1]) for k in range(len(groups))}
     rows = math.ceil(len(groups) / cols)
+
+    # 標題：每個群的字級一律相同（title_fs）；放不下就改成兩行（群名一行、「N 道」一行），不縮字
+    _mf = plt.figure(figsize=(W, 1)); _r = _mf.canvas.get_renderer()
+    def text_w(t):
+        tt = _mf.text(0, 0, t, fontsize=title_fs, fontweight='bold'); w = tt.get_window_extent(_r).width / _mf.dpi; tt.remove(); return w
+    avail = panel_w - 0.33 - 0.15
+    titles = {}
+    for k, (i, mem) in enumerate(groups):
+        nm = '單獨或只有一道相近的菜' if i == 'rest' else gname[i]
+        one = f'{nm}（{len(mem)} 道）'
+        titles[k] = [one] if text_w(one) <= avail else [nm, f'{len(mem)} 道']
+        assert all(text_w(t) <= avail for t in titles[k]), f'標題太長放不下：{titles[k]}'
+    plt.close(_mf)
+    row_extra = []      # 這一列標題若有兩行，整列的菜名往下挪同一段距離，同列的菜名才對齊
     row_h = []
     for r in range(rows):
-        mx = max(lays[k][1] for k in range(r * cols, min(len(groups), (r + 1) * cols)))
-        row_h.append(0.5 + unit_h * mx + 0.12)
+        ks = range(r * cols, min(len(groups), (r + 1) * cols))
+        extra = 0.3 if any(len(titles[k]) == 2 for k in ks) else 0.0
+        row_extra.append(extra)
+        mx = max(lays[k][1] for k in ks)
+        row_h.append(0.5 + extra + unit_h * mx + 0.12)
     H = head + sum(row_h) + gap_y * (rows + 1)
     fig = plt.figure(figsize=(W, H))
     if mobile:
@@ -96,16 +113,14 @@ def draw_groups(mobile):
             y0 = y_top - h
             col = GREY if i == 'rest' else color[i]
             mk = 'o' if i == 'rest' else marker[i]
-            title = f'單獨或只有一道相近的菜（{len(mem)} 道）' if i == 'rest' else f'{gname[i]}（{len(mem)} 道）'
-            tfs = title_fs
-            while len(title) * tfs / 72 * 1.02 > panel_w - 0.45 and tfs > 9: tfs -= 0.5
             fig.patches.append(FancyBboxPatch((x0 / W, y0 / H), panel_w / W, h / H, boxstyle='round,pad=0.003,rounding_size=0.012',
                                               transform=fig.transFigure, fc='#fbfaf7', ec=col, lw=2.4))
             hy = y_top - 0.27
             fig.add_artist(Line2D([(x0 + 0.17) / W], [hy / H], marker=mk, ls='', color=col, markersize=13, transform=fig.transFigure))
-            fig.text((x0 + 0.33) / W, hy / H, title, fontsize=tfs, fontweight='bold', va='center', color='#222')
+            for li, line in enumerate(titles[k]):
+                fig.text((x0 + 0.33) / W, (hy - 0.3 * li) / H, line, fontsize=title_fs, fontweight='bold', va='center', color='#222')
             for n, rr, cc, span in lays[k][0]:
-                yy = y_top - 0.66 - unit_h * rr
+                yy = y_top - 0.66 - row_extra[r] - unit_h * rr
                 xx = x0 + 0.16 + cc * colw
                 fig.add_artist(Line2D([xx / W], [yy / H], marker=mk, ls='', color=col, markersize=6, transform=fig.transFigure))
                 fig.text((xx + 0.1) / W, yy / H, n, fontsize=fs, va='center', color='#333' if i == 'rest' else '#222')

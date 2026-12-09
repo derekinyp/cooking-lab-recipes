@@ -1,8 +1,9 @@
 scheme: also_like
 version: '1.0'
 generated_by: tools/f13/make_also_like.py
-note: 「你可能也想做」對照檔：每道已上架的菜列出最多 5 道相近的菜。main_sim＝主要層這道菜對總菜單其他已上架菜的相似度；group＝補充層的群。兩者只給測試核對規則用，頁面不顯示。主要層＝總菜單
-  120 道（做法 3＋味型 2＋主料 2，4 分以上）；補充層＝其他已上架的菜，只推同一群。只連網站上有的菜；不收甲魚、田雞、蟲類。不改任何食譜。
+note: '「你可能也想做」對照檔：每道已上架的菜列出最多 5 道相近的菜。main_sim＝主要層這道菜對總菜單其他已上架菜的相似度；group＝補充層的群。兩者只給測試核對規則用，頁面不顯示。主要層＝總菜單
+  120 道（做法 3＋味型 2＋主料 2，4 分以上）；總菜單裡一道相近菜都沒有的（layer: main_isolated）和其他已上架的菜（layer: supplementary）一樣用補充層，只推同一群、補充層相似度
+  0.30 以上；補充層的推薦可以包含總菜單裡的菜。只連網站上有的菜；不收甲魚、田雞、蟲類。不改任何食譜。'
 dishes:
   a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian:
     layer: supplementary
@@ -107,7 +108,7 @@ dishes:
     - slug: chun_he_lou_xiang_su_ji
       score: 0.558
   bai_zhuo_xia:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_zhong_juan: 3
@@ -225,9 +226,19 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: you_men_da_xia
+      score: 0.6
+    - slug: dan_zao_xia_ren
+      score: 0.55
+    - slug: gan_shao_xia_ren
+      score: 0.537
+    - slug: hang_zhou_you_bao_xia
+      score: 0.52
+    - slug: long_jing_xia_ren
+      score: 0.512
   bai_zhuo_zhong_juan:
-    layer: main
+    layer: main_isolated
     group: 4
     main_sim:
       bai_zhuo_xia: 3
@@ -345,7 +356,11 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: xi_ban_ya_zha_you_yu_quan
+      score: 0.483
+    - slug: qincai_chao_zhongjuan
+      score: 0.46
   baicai_lu:
     layer: main
     group: 8
@@ -2979,7 +2994,7 @@ dishes:
     - slug: na_bu_le_si_fan_qie_rou_wan
       score: 0.331
   fanqie_chaodan:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 0
@@ -3097,9 +3112,19 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 3
-    recs: []
+    recs:
+    - slug: huadan_xiaren
+      score: 0.475
+    - slug: yi_shi_fan_qie_mian_bao_tang
+      score: 0.452
+    - slug: danchao_fan
+      score: 0.443
+    - slug: mei_shi_chao_dan
+      score: 0.443
+    - slug: pu_shi_xian_xue_yu_chao_dan
+      score: 0.411
   fanqie_doufu_tang:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 0
@@ -3217,7 +3242,11 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: fanqie_chaodan
+      score: 0.362
+    - slug: yi_shi_fan_qie_mian_bao_tang
+      score: 0.3
   fen_zheng_pai_gu:
     layer: supplementary
     group: 3
@@ -3247,7 +3276,7 @@ dishes:
     - slug: mao_shi_hong_shao_rou
       score: 0.445
   feng_li_xia_qiu:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 2
@@ -3365,7 +3394,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: long_jing_xia_ren
+      score: 0.775
+    - slug: gan_shao_xia_ren
+      score: 0.721
+    - slug: zao_liu_xia_ren
+      score: 0.69
+    - slug: dan_zao_xia_ren
+      score: 0.63
+    - slug: hang_zhou_you_bao_xia
+      score: 0.605
   fengli_kugua_ji:
     layer: main
     group: 8
@@ -3717,7 +3756,7 @@ dishes:
     - slug: shou_si_gao_li_cai
       score: 5
   gan_jian_bai_dai_yu:
-    layer: main
+    layer: main_isolated
     group: 6
     main_sim:
       bai_zhuo_xia: 0
@@ -3835,9 +3874,19 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: fa_shi_nai_you_jian_bi_mu_yu
+      score: 0.7
+    - slug: qie_zhi_hui_yu_pian
+      score: 0.692
+    - slug: fa_shi_gui_yu_zuo_bai_jiu_nai_you_jiang
+      score: 0.65
+    - slug: song_shu_gui_yu
+      score: 0.65
+    - slug: sha_guo_ya_yu
+      score: 0.64
   gan_shao_xia_ren:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 2
@@ -3955,7 +4004,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: long_jing_xia_ren
+      score: 0.811
+    - slug: zao_liu_xia_ren
+      score: 0.725
+    - slug: feng_li_xia_qiu
+      score: 0.721
+    - slug: dan_zao_xia_ren
+      score: 0.717
+    - slug: hang_zhou_you_bao_xia
+      score: 0.65
   gan_zha_xiang_ling:
     layer: supplementary
     group: 4
@@ -5119,7 +5178,7 @@ dishes:
     - slug: xi_ban_ya_suan_wei_xia
       score: 0.62
   haoyou_jielan:
-    layer: main
+    layer: main_isolated
     group: 16
     main_sim:
       bai_zhuo_xia: 3
@@ -6339,7 +6398,7 @@ dishes:
     - slug: rui_shi_su_li_shi_xiao_niu_rou
       score: 0.667
   hujiao_xia:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 2
@@ -6457,7 +6516,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: you_men_da_xia
+      score: 0.662
+    - slug: long_jing_xia_ren
+      score: 0.632
+    - slug: gan_shao_xia_ren
+      score: 0.615
+    - slug: dan_zao_xia_ren
+      score: 0.612
+    - slug: hang_zhou_you_bao_xia
+      score: 0.586
   huo_shan_feng_qian_yang:
     layer: supplementary
     group: 7
@@ -6833,7 +6902,7 @@ dishes:
     - slug: dan_jiao
       score: 5
   jiangsi_geli_tang:
-    layer: main
+    layer: main_isolated
     group: 8
     main_sim:
       bai_zhuo_xia: 0
@@ -6951,7 +7020,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: fu_zhou_cha_cheng
+      score: 0.52
+    - slug: suancai_dupian_tang
+      score: 0.47
+    - slug: zhu_xiang_nan_ri_bao
+      score: 0.447
+    - slug: shui_jiao
+      score: 0.436
+    - slug: ji_tang_cuan_hai_bang
+      score: 0.425
   jiao_ma_ji:
     layer: main
     group: 8
@@ -9047,7 +9126,7 @@ dishes:
     - slug: a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian
       score: 0.308
   luo_song_tang:
-    layer: main
+    layer: main_isolated
     group: 1
     main_sim:
       bai_zhuo_xia: 0
@@ -9165,7 +9244,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 3
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: pu_luo_wang_si_dun_cai
+      score: 0.378
+    - slug: hong_jiu_dun_niu_rou
+      score: 0.357
+    - slug: zhu_hou_niu_nan
+      score: 0.333
+    - slug: yi_shi_dun_niu_rou
+      score: 0.319
+    - slug: yi_shi_shu_cai_tang
+      score: 0.308
   luobo_paigu_tang:
     layer: main
     group: 8
@@ -9577,7 +9666,7 @@ dishes:
     - slug: de_shi_ma_ling_shu_sha_la
       score: 0.595
   ma_yi_shang_shu:
-    layer: main
+    layer: main_isolated
     group: 0
     main_sim:
       bai_zhuo_xia: 0
@@ -9695,7 +9784,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: yuxiang_rousi
+      score: 0.612
+    - slug: hua_chao_li_ji_rou_si
+      score: 0.525
+    - slug: yi_bin_ran_mian
+      score: 0.519
+    - slug: cangying_tou
+      score: 0.508
+    - slug: guo_you_rou
+      score: 0.492
   mao_shi_hong_shao_rou:
     layer: supplementary
     group: 3
@@ -10321,7 +10420,7 @@ dishes:
     - slug: kejia_xiaochao
       score: 4
   mi_jiu_zheng_xia:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 2
@@ -10439,7 +10538,17 @@ dishes:
       zhen_zhu_wan_zi: 3
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: dan_zao_xia_ren
+      score: 0.5
+    - slug: hujiao_xia
+      score: 0.487
+    - slug: bai_zhuo_xia
+      score: 0.486
+    - slug: hang_zhou_you_bao_xia
+      score: 0.475
+    - slug: gan_shao_xia_ren
+      score: 0.472
   mi_lan_dun_fan:
     layer: supplementary
     group: 0
@@ -10675,7 +10784,7 @@ dishes:
     group: 24
     recs: []
   nai_you_jiang_shao_xian_gu:
-    layer: main
+    layer: main_isolated
     group: 11
     main_sim:
       bai_zhuo_xia: 0
@@ -10793,7 +10902,13 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: mo_gu_nong_tang
+      score: 0.475
+    - slug: mo_gu_dun_fan
+      score: 0.4
+    - slug: wei_er_si_qi_si_tu_si
+      score: 0.313
   nan_jian_gan:
     layer: supplementary
     group: 0
@@ -11397,7 +11512,7 @@ dishes:
     - slug: pu_shi_hai_xian_dun_fan
       score: 0.334
   qie_zhi_hui_yu_pian:
-    layer: main
+    layer: main_isolated
     group: 6
     main_sim:
       bai_zhuo_xia: 0
@@ -11515,7 +11630,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: song_shu_gui_yu
+      score: 0.757
+    - slug: gan_jian_bai_dai_yu
+      score: 0.692
+    - slug: sha_guo_ya_yu
+      score: 0.658
+    - slug: fa_shi_gui_yu_zuo_bai_jiu_nai_you_jiang
+      score: 0.64
+    - slug: fa_shi_nai_you_jian_bi_mu_yu
+      score: 0.625
   qin_zi_don:
     layer: supplementary
     group: 2
@@ -12997,7 +13122,7 @@ dishes:
     - slug: cangying_tou
       score: 5
   suan_mo_dong_fen_shan_bei:
-    layer: main
+    layer: main_isolated
     group: 8
     main_sim:
       bai_zhuo_xia: 0
@@ -13115,7 +13240,11 @@ dishes:
       zhen_zhu_wan_zi: 3
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: fu_zhou_cha_cheng
+      score: 0.336
+    - slug: jiangsi_geli_tang
+      score: 0.315
   suan_tang_yu:
     layer: main
     group: 6
@@ -13367,7 +13496,7 @@ dishes:
     - slug: dong_gua_wan_zi_tang
       score: 5
   suanla_tang:
-    layer: main
+    layer: main_isolated
     group: 0
     main_sim:
       bai_zhuo_xia: 0
@@ -13485,9 +13614,19 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: bo_shan_dou_fu_xiang
+      score: 0.565
+    - slug: guo_you_rou
+      score: 0.564
+    - slug: yuxiang_rousi
+      score: 0.56
+    - slug: jing_jiang_rou_si
+      score: 0.545
+    - slug: mu_xu_rou
+      score: 0.517
   suanni_bairou:
-    layer: main
+    layer: main_isolated
     group: 26
     main_sim:
       bai_zhuo_xia: 3
@@ -14541,7 +14680,7 @@ dishes:
     - slug: huo_tui_dun_ji
       score: 0.4
   wu_liu_zhi_yu:
-    layer: main
+    layer: main_isolated
     group: 6
     main_sim:
       bai_zhuo_xia: 0
@@ -14659,7 +14798,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: song_shu_gui_yu
+      score: 0.561
+    - slug: suan_tang_yu
+      score: 0.557
+    - slug: zao_liu_yu_pian
+      score: 0.546
+    - slug: suan_cai_yu
+      score: 0.542
+    - slug: qie_zhi_hui_yu_pian
+      score: 0.519
   wu_xi_jiang_pai_gu:
     layer: supplementary
     group: 3
@@ -16195,7 +16344,7 @@ dishes:
     - slug: dong_gua_wan_zi_tang
       score: 4
   yang_rou_lu:
-    layer: main
+    layer: main_isolated
     group: 7
     main_sim:
       bai_zhuo_xia: 0
@@ -16313,7 +16462,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 3
       zi_ran_yang_rou: 2
-    recs: []
+    recs:
+    - slug: huo_shan_feng_qian_yang
+      score: 0.617
+    - slug: su_zhou_cang_shu_yang_rou
+      score: 0.513
+    - slug: zi_ran_yang_rou
+      score: 0.43
+    - slug: bai_zhan_ji
+      score: 0.429
+    - slug: chi_you_ji
+      score: 0.425
   yang_zhou_fei_cui_shao_mai:
     layer: supplementary
     group: 3
@@ -16467,7 +16626,7 @@ dishes:
     - slug: yi_shi_fan_qie_mian_bao_tang
       score: 0.35
   yin_shi_he_zai:
-    layer: main
+    layer: main_isolated
     group: 2
     main_sim:
       bai_zhuo_xia: 0
@@ -16585,7 +16744,17 @@ dishes:
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
       zi_ran_yang_rou: 0
-    recs: []
+    recs:
+    - slug: yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian
+      score: 0.387
+    - slug: gan_shao_xia_ren
+      score: 0.367
+    - slug: you_bao_shuang_cui
+      score: 0.362
+    - slug: pu_shi_hai_xian_dun_fan
+      score: 0.352
+    - slug: long_jing_xia_ren
+      score: 0.339
   ying_shi_jiu_cong_ji_rou_dun_guo:
     layer: supplementary
     group: 5
@@ -17899,7 +18068,7 @@ dishes:
     group: 36
     recs: []
   zi_ran_yang_rou:
-    layer: main
+    layer: main_isolated
     group: 7
     main_sim:
       bai_zhuo_xia: 0
@@ -18017,4 +18186,12 @@ dishes:
       zhajiang_mian: 0
       zhen_zhu_wan_zi: 0
       zhu_jiao_jiang: 0
-    recs: []
+    recs:
+    - slug: yang_rou_lu
+      score: 0.43
+    - slug: huo_shan_feng_qian_yang
+      score: 0.425
+    - slug: xi_la_kao_yang_pai
+      score: 0.42
+    - slug: you_fan
+      score: 0.346

@@ -3,8 +3,8 @@
 一、規則檢查（不開瀏覽器）：
   - 每一筆推薦都指向網站上有的食譜頁（docs/recipes/<slug>.html）；不推薦自己；最多 5 道；不重複。
   - 不推薦甲魚、田雞、蟲類。
-  - 總菜單 120 道裡的菜（主要層）：每筆推薦相似度 ≥ 4（做法 3＋味型 2＋主料 2），推薦的也在總菜單裡。
-  - 其他已上架的菜（補充層）：每筆推薦和這道菜在補充層同一群。
+  - 總菜單 120 道裡有相近菜的菜（主要層）：每筆推薦相似度 ≥ 4（做法 3＋味型 2＋主料 2），推薦的也在總菜單裡。
+  - 總菜單裡單獨一格的 22 道（沒有任何 ≥4 分的相近菜），和其他已上架的菜（補充層）：每筆推薦和這道菜在補充層同一群、補充層相似度 ≥ 0.30；推薦可以是總菜單裡的菜（跨層）。
   - 頁面上的卡片和對照檔一致：卡片數＝推薦數；沒有推薦的頁不放這一節。
 二、點擊測試（1280 與 390）：抽至少 30 道食譜頁，點每一個推薦連結，確認 200（本機檔存在）且目標頁標題＝卡片上的菜名；
   頁首高度上限 70（1280）／114（390）；沒有 console 錯誤、沒有載入失敗的請求。
@@ -52,7 +52,12 @@ for p in sorted((ROOT / 'recipes').glob('*.yaml')):
 # 主要層／補充層的核對資料寫在對照檔裡（tools/f13/make_also_like.py 產生）：
 #   主要層 main_sim：這道菜對總菜單其他已上架菜的相似度（做法 3＋味型 2＋主料 2）
 #   補充層 group：補充層分群的群編號
-main_slugs = {s for s, e in AL.items() if e.get('layer') == 'main'}
+menu_slugs = {s for s, e in AL.items() if 'main_sim' in e}      # 總菜單 120 道裡有網頁的菜
+def expected_layer(s):
+    e = AL[s]
+    if s not in menu_slugs: return 'supplementary'
+    return 'main' if any(v >= 4 for v in e['main_sim'].values()) else 'main_isolated'   # 單獨一格的菜改用補充層（秘書 2026-12-09）
+main_slugs = {s for s in AL if expected_layer(s) == 'main'}   # 用主要層（做法 3＋味型 2＋主料 2，≥4 分）的菜
 
 # ── 一、規則檢查
 stats = {}
@@ -61,7 +66,7 @@ ok(set(AL) <= set(pub), f'對照檔有不在網站上的菜：{sorted(set(AL) - 
 ok(set(pub) <= set(AL), f'有上架的菜沒有列在對照檔：{sorted(set(pub) - set(AL))[:5]}')
 for s, e in AL.items():
     recs = [r['slug'] for r in e.get('recs') or []]
-    layer = 'main' if s in main_slugs else 'supplementary'
+    layer = expected_layer(s)
     ok(e.get('layer') == layer, f'{s} 層別應為 {layer}，對照檔寫 {e.get("layer")}')
     ok(len(recs) <= 5, f'{s} 推薦超過 5 道')
     ok(len(set(recs)) == len(recs), f'{s} 推薦重複')
@@ -71,10 +76,11 @@ for s, e in AL.items():
         ok(t in pub and (DOCS / 'recipes' / f'{t}.html').is_file(), f'{s} → {t}：網站上沒有這一頁')
         ok(not any(w in pub.get(t, t) for w in FORBIDDEN), f'{s} → {t}：推薦了甲魚、田雞或蟲類（{pub.get(t)}）')
         if layer == 'main':
-            ok(t in main_slugs, f'{s} → {t}：主要層的推薦不在總菜單 120 道裡')
+            ok(t in menu_slugs, f'{s} → {t}：主要層的推薦不在總菜單 120 道裡')
             v = (e.get('main_sim') or {}).get(t)
             ok(v is not None and v >= 4, f'{s} → {t}：主要層相似度 {v} < 4')
         else:
+            ok(e.get('recs') is not None and all(r['score'] >= 0.30 for r in e['recs']), f'{s} → {t}：補充層相似度低於 0.30')
             ok('group' in e and e.get('group') is not None and e.get('group') == (AL.get(t) or {}).get('group'),
                f'{s} → {t}：補充層不同群（{e.get("group")} / {(AL.get(t) or {}).get("group")}）')
     stats.setdefault(layer, {}).setdefault(len(recs), 0)
@@ -92,13 +98,18 @@ for s, e in AL.items():
         cards = re.findall(r'<li class="dish-card[^"]*" data-slug="([^"]+)"', sec)
         ok(cards == recs, f'{s}：頁面卡片 {cards} 和對照檔 {recs} 不一致')
         ok('你可能也想做' in sec, f'{s}：標題不是「你可能也想做」')
+# 單獨一格的菜（總菜單 22 道）：不用主要層的推薦
+iso = [s for s in AL if AL[s]['layer'] == 'main_isolated']
+ok(len(iso) == 22, f'總菜單單獨一格的菜應有 22 道，實際 {len(iso)}')
+for s in iso:
+    ok(all(v < 4 for v in AL[s]['main_sim'].values()), f'{s}：單獨一格的菜在總菜單裡卻有 ≥4 分的相近菜')
 print('規則檢查完成；每道菜的推薦數分布：', json.dumps(stats, ensure_ascii=False))
 
 # ── 二、點擊測試
 pages_with = [s for s, e in AL.items() if e.get('recs')]
 rnd = random.Random(20261209)
-main_pages = [s for s in pages_with if s in main_slugs]; supp_pages = [s for s in pages_with if s not in main_slugs]
-sample = rnd.sample(main_pages, 15) + rnd.sample(supp_pages, 15)
+main_pages = [s for s in pages_with if AL[s]['layer'] == 'main']; iso_pages = [s for s in pages_with if AL[s]['layer'] == 'main_isolated']; supp_pages = [s for s in pages_with if AL[s]['layer'] == 'supplementary']
+sample = rnd.sample(main_pages, 12) + rnd.sample(iso_pages, 6) + rnd.sample(supp_pages, 12)
 clicks = {1280: 0, 390: 0}
 CAP = {1280: 70, 390: 114}
 with sync_playwright() as pw:
@@ -136,7 +147,7 @@ with sync_playwright() as pw:
             pg.close()
     br.close()
 
-print(f'點擊測試：抽 {len(sample)} 道食譜頁（主要層 15、補充層 15）；點擊推薦連結 1280：{clicks[1280]} 次、390：{clicks[390]} 次')
+print(f'點擊測試：抽 {len(sample)} 道食譜頁（主要層 12、單獨一格 6、其他 12）；點擊推薦連結 1280：{clicks[1280]} 次、390：{clicks[390]} 次')
 print(f'檢查 {checked} 項，失敗 {len(fails)} 項')
 for f in fails[:40]: print(' ✗', f)
 sys.exit(1 if fails else 0)
