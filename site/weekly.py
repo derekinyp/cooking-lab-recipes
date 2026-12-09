@@ -154,7 +154,9 @@ def profile(m, rules):
         if d and d.get('min_s') is not None:
             mid = (d['min_s'] + (d.get('max_s') if d.get('max_s') is not None else d['min_s'])) / 2 / 60
         if raw and raw[-1][0] == eq:
-            raw[-1][1] = None if (raw[-1][1] is None or mid is None) else raw[-1][1] + mid
+            # 同一個鍋具連續幾步合成一段：有寫時間的相加；沒寫時間的步驟（例如「放進電鍋」）算 0，全都沒寫才是未知
+            a_, b_ = raw[-1][1], mid
+            raw[-1][1] = None if (a_ is None and b_ is None) else (a_ or 0) + (b_ or 0)
         else:
             raw.append([eq, mid])
     if not raw:
@@ -200,8 +202,13 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
         row['q'] = 1 if (soup and (any(e == 3 for e, _ in pf['g']) or heat <= rules['soup_quick_heat_min'])) else 0
         att = [EQ.index(x) for x in rules['attended_equipment']]
         row['h'] = pf['p'] + sum(x for e, x in pf['g'] if e in att)          # 你動手的分鐘數：備料＋要一直顧的炒鍋、平底鍋
-        row['rc'] = 1 if (soup and any(e == 3 for e, _ in pf['g'])) else 0    # 電鍋湯
+        row['rc'] = 1 if (soup and any(e == 3 for e, _ in pf['g'])) else 0    # 有用到電鍋的湯（一晚最多一道）
+        row['ec'] = 1 if (soup and pf['g'] and all(e == 3 for e, _ in pf['g'])) else 0   # 每一步都在電鍋（逐步看工具）：才可能提早下鍋
         rows.append(row)
+    for key in ('dinner_time', 'earliest_start'):                       # 鐘點格式要對，而且最早開工要早於開飯
+        if not re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', str(rules[key])): raise ValueError(f'規則檔 {key} 不是 HH:MM：{rules[key]!r}')
+    _m = lambda s: int(s[:2]) * 60 + int(s[3:])
+    if _m(str(rules['earliest_start'])) >= _m(str(rules['dinner_time'])): raise ValueError('規則檔 earliest_start 要早於 dinner_time')
     days = rules['days']
     wk = [d for d in days if d not in rules['weekend_days']]
     nd, ns = int(rules['weeknight_dishes']), int(rules['weeknight_soups'])
@@ -213,6 +220,7 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
            'oneWok': bool(rules['one_wok_per_night']), 'burners': int(rules['burners']),
            'rice': rules['rice_mode'], 'riceMin': int(rules['rice_cooker_min']),
            'early': bool(rules['early_cooker_soup']), 'dinner': str(rules['dinner_time']),
+           'earliest': str(rules['earliest_start']), 'earlyHands': int(rules['early_cooker_hands_max_min']),
            'attended': [EQ.index(x) for x in rules['attended_equipment']],
            'favBoost': rules['favorite_boost'], 'longBoost': rules['weekend_long_boost'],
            'soupBoost': rules['soup_quick_boost'], 'stapleW': rules['staple_weight'],
@@ -227,7 +235,7 @@ def week_page(data, pool_html, head, topbar, FOOT, E, asset_href):
     body = f'''{topbar('')}
 <main class="wrap">
 <header class="hero card"><p class="zd-kicker">{WEEK_TITLE}</p><h1 class="dish-name">這週晚餐吃什麼？</h1>
-<p class="intro">幫你排好一週七天的晚餐。每天晚上兩道菜加一道湯配飯。平日每一樣你動手 {c['wdMax']} 分鐘內，整晚你動手約 {c['nightMax']} 分鐘內；週末每一樣 {c['weMax']} 分鐘內，可以慢慢做。飯事先煮好，電鍋空著；電鍋湯可以提早下電鍋，流程裡會寫開飯前幾分鐘要先下。菜都不辣不麻（或辣和麻可以不放），連兩天不會用到同一種主料。不喜歡就按「換一道」。</p></header>
+<p class="intro">幫你排好一週七天的晚餐。每天晚上兩道菜加一道湯配飯。平日每一樣你動手 {c['wdMax']} 分鐘內，整晚你動手約 {c['nightMax']} 分鐘內；週末每一樣 {c['weMax']} 分鐘內，可以慢慢做。飯事先煮好，電鍋空著；全程在電鍋、你只動手一下的湯可以提早下電鍋，會寫開飯前幾分鐘要先下；每晚標出「人要顧約幾分鐘」和「從幾點開始」。菜都不辣不麻（或辣和麻可以不放），連兩天不會用到同一種主料。不喜歡就按「換一道」。</p></header>
 <noscript><p class="card wk-card">這一頁需要瀏覽器的互動功能才能排菜單，目前好像被關掉了。回到<a href="index.html">全部菜色</a>自己挑菜也可以。</p></noscript>
 <div id="wk-app" hidden>
 <section class="card wk-card" aria-label="操作">

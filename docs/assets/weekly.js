@@ -33,15 +33,19 @@
   function isWeekend(data, day) { return data.cfg.weekend.indexOf(day) >= 0; }
   function maxMin(data, day) { return isWeekend(data, day) ? data.cfg.weMax : data.cfg.wdMax; }
   function share(a, b) { return a.f.some(function (x) { return b.f.indexOf(x) >= 0; }); }
-  // 平日每一項算幾分鐘：電鍋湯（可以提早下）只算你動手的時間，其他算食譜總時間
-  function itemMin(data, d) { return isRcSoup(data, d) ? d.h : d.t; }
+  // 平日每一項算幾分鐘：只有「全程在電鍋、你動手 ≤ earlyHands 分鐘」的電鍋湯（可以提早下）只算你動手的時間；
+  // 湯鍋、平底鍋、炒鍋有任何一段開火的湯，一律算食譜總時間。
+  function itemMin(data, d) { return isEarlyOk(data, d) ? d.h : d.t; }
+  function hmMin(hhmm) { var p = String(hhmm).split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
   function usesWok(d) { return d.g.some(function (x) { return x[0] === 0; }); }
 
   // ───────── 一晚的流程（備料、爐子、電鍋怎麼排）─────────
   // 每一項：備料 p 分鐘（只用手），再依序做幾段（鍋具編號 0 炒鍋 1 平底鍋 2 湯鍋 3 電鍋、分鐘）。
-  function isRcSoup(data, d) { return !!(d && d.k === 's' && d.rc && data.cfg.early); }
+  function isRcSoup(data, d) { return !!(d && d.k === 's' && d.rc); }                       // 有用到電鍋的湯（一晚最多一道）
+  function isEarly(data, d) { return !!(d && d.k === 's' && d.ec && data.cfg.early); }      // 可以提早下鍋：每一步都在電鍋（看食譜步驟的工具，不是整道湯的標籤）
+  function isEarlyOk(data, d) { return isEarly(data, d) && d.h <= data.cfg.earlyHands; }     // 平日再加：動手（備料＋下鍋）≤ earlyHands 分鐘
   function chainOf(data, d) {
-    var c = data.cfg, ch = [], early = isRcSoup(data, d);
+    var c = data.cfg, ch = [], early = isEarly(data, d);
     if (d.p > 0) ch.push({ eq: -1, m: d.p, cook: true, burner: false, kind: 'prep', early: early });
     d.g.forEach(function (x) { ch.push({ eq: x[0], m: x[1], cook: c.attended.indexOf(x[0]) >= 0, burner: x[0] !== 3, kind: 'heat', early: early }); });
     return ch;
@@ -105,7 +109,7 @@
     best.tasks.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
     // 電鍋湯從開飯時間往回排：讓它剛好在開飯時完成，可以提早開始（負的分鐘數），並避開別項占用的鍋具、爐子和你的手
     (function () {
-      var rcIds = slugs.filter(function (x) { return isRcSoup(data, by[x]); });
+      var rcIds = slugs.filter(function (x) { return isEarly(data, by[x]); });
       if (!rcIds.length) return;
       var id = rcIds[0], mine = best.tasks.filter(function (q) { return q.item === id; }).sort(function (a, b) { return a.start - b.start; });
       var others = best.tasks.filter(function (q) { return q.item !== id; });
@@ -140,12 +144,15 @@
     best.tasks.filter(function (q) { return q.burner; }).sort(function (a, b) { return a.start - b.start || a.end - b.end; }).forEach(function (q) {
       for (var k = 0; k < data.cfg.burners; k++) { if (!lanes[k] || lanes[k] <= q.start) { lanes[k] = q.end; q.lane = k + 1; break; } }
     });
-    // 電鍋湯要在什麼時候下電鍋：開飯前幾分鐘、幾點
-    var rcIds = slugs.filter(function (s) { return isRcSoup(data, by[s]); });
-    if (rcIds.length) {
-      var seg = best.tasks.filter(function (q) { return q.item === rcIds[0] && q.eq === 3; })[0];
-      if (seg) { var before = best.total - seg.start; best.rc = { item: rcIds[0], before: before, clock: clockMinus(data.cfg.dinner, before), dinner: data.cfg.dinner }; }
+    // 電鍋湯要在什麼時候下電鍋：開飯前幾分鐘、幾點；還有整晚第一步幾點開始
+    var rcIds2 = slugs.filter(function (s) { return isRcSoup(data, by[s]); });
+    if (rcIds2.length) {
+      var seg = best.tasks.filter(function (q) { return q.item === rcIds2[0] && q.eq === 3; })[0];
+      if (seg) { var before = best.total - seg.start; best.rc = { item: rcIds2[0], before: before, clock: clockMinus(data.cfg.dinner, before), dinner: data.cfg.dinner }; }
     }
+    var first = 0; best.tasks.forEach(function (q) { if (q.start < first) first = q.start; });
+    best.first = first;                                                   // 第一步的分鐘數（0 或負數）
+    best.startClock = clockMinus(data.cfg.dinner, best.total - first);   // 第一步的鐘點
     return best;
   }
   function clockAt(hhmm, off) { return clockMinus(hhmm, -off); }   // 相對開飯的分鐘數（負＝開飯前）→ 鐘點
@@ -161,9 +168,14 @@
     if (ds.some(function (d) { return !d; })) return { ok: false, why: 'unknown', total: null };
     if (ds.filter(function (d) { return isRcSoup(data, d); }).length > 1) return { ok: false, why: 'two_cooker_soup', total: null };
     if (data.cfg.oneWok && ds.filter(usesWok).length > 1) return { ok: false, why: 'two_wok', total: null };
+    var wk = !isWeekend(data, day);
+    if (wk && ds.some(function (d) { return itemMin(data, d) > data.cfg.wdMax; })) return { ok: false, why: 'item_too_long', total: null };
     var sc = schedule(data, slugs);
     if (sc.total === null) return { ok: false, why: 'no_schedule', total: null };
-    if (!isWeekend(data, day) && sc.hands > data.cfg.nightMax) return { ok: false, why: 'too_long', total: sc.total, hands: sc.hands };
+    if (wk && sc.hands > data.cfg.nightMax) return { ok: false, why: 'too_long', total: sc.total, hands: sc.hands };
+    // 平日提早下鍋的湯：一定要全程在電鍋、動手 ≤ earlyHands；整晚第一步不能早於最早開工時間
+    if (wk && ds.some(function (d) { return isEarly(data, d) && d.h > data.cfg.earlyHands; })) return { ok: false, why: 'early_hands', total: sc.total, hands: sc.hands };
+    if (wk && data.cfg.earliest && hmMin(data.cfg.dinner) + (sc.first - sc.total) < hmMin(data.cfg.earliest)) return { ok: false, why: 'too_early', total: sc.total, hands: sc.hands };
     return { ok: true, why: '', total: sc.total, hands: sc.hands };
   }
 
@@ -296,7 +308,7 @@
     var cards = {};
     Array.prototype.forEach.call(pool.children, function (li) { cards[li.getAttribute('data-slug')] = li; });
     var list = document.getElementById('wk-days'), say = document.getElementById('wk-status'), shop = document.getElementById('wk-shop');
-    var cur = null;
+    var cur = null, opened = {};
     app.hidden = false;
     function seedNow() { return Math.floor(Math.random() * 4294967295) + 1; }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -314,13 +326,22 @@
       cur.days.forEach(function (l, day) {
         var sec = el('li', 'wk-day'), h = el('h2', 'h2 wk-dayh', data.cfg.days[day]);
         var wkend = isWeekend(data, day), night = nightOk(data, day, l), sc = schedule(data, l);
-        var tip;
-        if (wkend) tip = '週末' + (night.total !== null ? '，從開始做菜到上桌約 ' + night.total + ' 分鐘（每一樣 ' + data.cfg.weMax + ' 分鐘內）' : '，可以慢慢做');
-        else tip = '平日，你動手約 ' + night.hands + ' 分鐘（每一樣 ' + data.cfg.wdMax + ' 分鐘內）' + (sc.rc ? '；電鍋湯可以提早下' : '');
         sec.setAttribute('data-day', String(day));
         if (night.total !== null) sec.setAttribute('data-total', String(night.total));
         if (night.hands !== null && night.hands !== undefined) sec.setAttribute('data-hands', String(night.hands));
-        sec.appendChild(h); sec.appendChild(el('p', 'zd-small wk-daytip', tip));
+        sec.appendChild(h);
+        if (sc.total !== null) {
+          var tip = el('p', 'wk-daytip');
+          var a1 = el('span', 'wk-hands', '人要顧約 ' + sc.hands + ' 分鐘'), a2 = el('span', 'wk-start', '從 ' + sc.startClock + ' 開始'), a3 = el('span', 'wk-dinner zd-small', data.cfg.dinner + ' 開飯');
+          a1.setAttribute('data-hands', String(sc.hands)); a2.setAttribute('data-start', sc.startClock);
+          tip.appendChild(el('span', 'wk-daykind', wkend ? '週末' : '平日')); tip.appendChild(a1); tip.appendChild(a2); tip.appendChild(a3);
+          sec.appendChild(tip);
+          if (sc.rc) {
+            var note = el('p', 'wk-rc', '電鍋湯「' + index(data)[sc.rc.item].n + '」：開飯前 ' + sc.rc.before + ' 分鐘先下電鍋（' + sc.rc.clock + '，以 ' + sc.rc.dinner + ' 開飯計）');
+            note.setAttribute('data-before', String(sc.rc.before)); note.setAttribute('data-clock', sc.rc.clock);
+            sec.appendChild(note);
+          }
+        }
         var ul = el('ul', 'dish-grid wk-cards'), slots = data.cfg.slots[day], nd = 0;
         l.forEach(function (s, k) {
           var li = cards[s].cloneNode(true), isSoup = slots[k] === 's';
@@ -334,21 +355,20 @@
         });
         sec.appendChild(ul);
         if (sc.total !== null) {
-          var det = el('details', 'wk-plan'), sm = el('summary', 'wk-plan-s', '這一晚怎麼排（流程）');
-          det.appendChild(sm);
-          if (sc.rc) {
-            var note = el('p', 'wk-rc', '電鍋湯「' + index(data)[sc.rc.item].n + '」：開飯前 ' + sc.rc.before + ' 分鐘先下電鍋（' + sc.rc.clock + '，以 ' + sc.rc.dinner + ' 開飯計）');
-            note.setAttribute('data-before', String(sc.rc.before)); note.setAttribute('data-clock', sc.rc.clock);
-            det.appendChild(note);
-          }
+          var det = el('div', 'wk-plan'), pid = 'wk-plan-' + day, isOpen = !!opened[day];
+          var btn = el('button', 'wk-plan-btn'); btn.type = 'button';
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); btn.setAttribute('aria-controls', pid); btn.setAttribute('data-day', String(day));
+          btn.appendChild(el('span', 'wk-plan-mark', isOpen ? '▾' : '▸')); btn.appendChild(el('span', 'wk-plan-lab', '這一晚怎麼排（流程）')); btn.appendChild(el('span', 'wk-plan-act', isOpen ? '收合' : '展開'));
+          var panel = el('div', 'wk-plan-body'); panel.id = pid; panel.hidden = !isOpen;
           var ol = el('ol', 'wk-tl');
           sc.tasks.slice().sort(function (a, b) { return a.start - b.start || a.end - b.end; }).forEach(function (q) {
             var t = lineOf({ item: q.item, kind: q.kind, eq: q.eq, lane: q.lane, start: q.start, end: q.end, total: sc.total }), li2 = el('li', 'wk-tl-i');
             li2.appendChild(el('span', 'wk-tl-t', t[0])); li2.appendChild(el('span', 'wk-tl-w', t[1])); li2.appendChild(el('span', 'wk-tl-n', t[2]));
             ol.appendChild(li2);
           });
-          det.appendChild(ol);
-          det.appendChild(el('p', 'zd-small wk-tl-note', '時間是鐘點，以 ' + data.cfg.dinner + ' 開飯計。開飯＝全部上桌。'));
+          panel.appendChild(ol);
+          panel.appendChild(el('p', 'zd-small wk-tl-note', '時間是鐘點，以 ' + data.cfg.dinner + ' 開飯計。開飯＝全部上桌。'));
+          det.appendChild(btn); det.appendChild(panel);
           sec.appendChild(det);
         }
         list.appendChild(sec);
@@ -361,7 +381,7 @@
     function fresh(msg) {
       var p = plan(data, seedNow());
       if (!p) { say.textContent = '這次排不出符合條件的一週，請再按一次「重排一週」。'; return; }
-      cur = p; render(); if (msg) say.textContent = msg;
+      cur = p; opened = {}; render(); if (msg) say.textContent = msg;
     }
     function restore() {
       var m = /[#&]w=([^&]*)/.exec(location.hash || ''), p = m ? decode(data, decodeURIComponent(m[1])) : null;
@@ -370,6 +390,16 @@
     }
     document.getElementById('wk-reroll').addEventListener('click', function () { fresh('已重新排好一週。'); });
     list.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('.wk-plan-btn');
+      if (t) {
+        var open = t.getAttribute('aria-expanded') !== 'true', day0 = +t.getAttribute('data-day');
+        opened[day0] = open;
+        t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        t.querySelector('.wk-plan-mark').textContent = open ? '▾' : '▸';
+        t.querySelector('.wk-plan-act').textContent = open ? '收合' : '展開';
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !open;
+        return;
+      }
       var b = e.target.closest && e.target.closest('.wk-swap'); if (!b) return;
       var day = +b.getAttribute('data-day'), slot = +b.getAttribute('data-slot');
       var s = swap(data, cur, day, slot, seedNow());

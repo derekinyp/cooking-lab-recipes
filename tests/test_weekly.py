@@ -140,6 +140,36 @@ for s, d in rows.items():
     gs = [g[0] for g in d['g']]
     if gs != seq or d['p'] < 0 or any(g[1] < 1 for g in d['g']) or d['p'] + sum(g[1] for g in d['g']) != d['t']:
         badp += 1; print('  流程拆解不對', s, d['p'], d['g'], d['t'], seq)
+def o_profile(m):
+    """獨立重算流程拆解：逐步看工具與時間；同一鍋具連續幾步合成一段，沒寫時間的步驟算 0（全都沒寫才未知）；未知的段用中位數，全未知用總時間一半平分。"""
+    T = o_total(m); segs = []
+    for a in m['flat']['actions']:
+        t = a.get('tool'); t = t if isinstance(t, list) else [t]
+        e = next((EQN[x] for x in t if x in EQN), None)
+        if e is None: continue
+        du = (a.get('params') or {}).get('duration')
+        sec = None if not du or du.get('min_s') is None else (du['min_s'] + (du['max_s'] if du.get('max_s') is not None else du['min_s'])) / 2 / 60
+        if segs and segs[-1][0] == e: segs[-1][1] = None if (segs[-1][1] is None and sec is None) else (segs[-1][1] or 0) + (sec or 0)
+        else: segs.append([e, sec])
+    if not segs: return T, []
+    known = sorted(x for _, x in segs if x is not None)
+    mins = [x if x is not None else known[len(known) // 2] for _, x in segs] if known else [R['heat_fallback_share'] * T / len(segs)] * len(segs)
+    mins = [max(1, int(round(x))) for x in mins]
+    while sum(mins) > T and max(mins) > 1: mins[mins.index(max(mins))] -= 1
+    return max(0, T - sum(mins)), [[segs[k][0], mins[k]] for k in range(len(segs))]
+badprof = badec = 0
+for s_, d in rows.items():
+    pp, gg = o_profile(models[s_])
+    if d['p'] != pp or d['g'] != gg: badprof += 1; print('  流程分鐘和獨立重算不同', s_, d['p'], d['g'], pp, gg)
+    ec_exp = int(o_soup(models[s_]) and bool(gg) and all(e == 3 for e, _ in gg))
+    rc_exp = int(o_soup(models[s_]) and any(e == 3 for e, _ in gg))
+    if d['ec'] != ec_exp or d['rc'] != rc_exp: badec += 1; print('  電鍋湯標記不對', s_, d['ec'], d['rc'], ec_exp, rc_exp)
+ok(badprof == 0, f'{badprof} 道菜的流程分鐘和獨立重算不同')
+ok(badec == 0, f'{badec} 道湯的「全程電鍋／有用電鍋」標記和逐步檢查不同')
+# 每一道湯逐步看工具：只有每一步（有鍋具的步驟）都是電鍋，才能提早下鍋；清湯越雞有湯鍋段、法式洋蔥湯有炒鍋與湯鍋段，都不行
+ok(rows['qing_tang_yue_ji']['ec'] == 0 and rows['qing_tang_yue_ji']['rc'] == 1, '清湯越雞有湯鍋燉煮，不能提早下電鍋')
+ok(rows['fa_shi_yang_cong_tang']['ec'] == 0, '法式洋蔥湯有炒鍋、湯鍋段，不能提早下電鍋')
+ok(rows['shen_ji_tang']['ec'] == 1 and rows['shen_ji_tang']['g'] == [[3, 60]] and rows['shen_ji_tang']['p'] == 15, '參雞湯：備料 15 分鐘、電鍋 60 分鐘（來源「保溫約一小時」）')
 ok(badf == 0, f'{badf} 道菜的主料家族和獨立重算不同')
 ok(badk == 0, f'{badk} 道菜的湯／菜分類不同')
 ok(badp == 0, f'{badp} 道菜的流程拆解不對（總和要等於總時間、鍋具順序要等於步驟）')
@@ -180,9 +210,9 @@ FAM = {s: o_fams(models[s]) for s in rows}
 ATT_EQ = {0, 1}
 COOK_EQ = {'tool/wok': 0, 'tool/frying_pan': 1, 'tool/stock_pot': 2, 'tool/pot': 2, 'tool/saucepan': 2, 'tool/heavy_pot': 2, 'tool/electric_cooker': 3}
 def o_item_min(s, weekend):
-    """獨立算「這一項算幾分鐘」：週末看食譜總時間；平日的電鍋湯（可提早下）只算動手的時間（備料＋炒鍋、平底鍋）。"""
+    """獨立算「這一項算幾分鐘」：週末看食譜總時間；平日只有「全程在電鍋、備料加下鍋 ≤10 分鐘」的電鍋湯（可提早下）只算動手時間，其他一律算食譜總時間。"""
     d = rows[s]
-    if weekend or not (d['k'] == 's' and d.get('rc') and data['cfg'].get('early')): return o_total(models[s])
+    if weekend or not (d['k'] == 's' and d.get('ec') and data['cfg'].get('early') and o_hands_of(s) <= R['early_cooker_hands_max_min']): return o_total(models[s])
     return o_hands_of(s)
 
 def verify_night(slugs, tasks, total, cfg=None, tag=''):
@@ -197,7 +227,7 @@ def verify_night(slugs, tasks, total, cfg=None, tag=''):
         if [(t['kind'], t['eq'], t['end'] - t['start']) for t in mine] != exp_chain: bad.append(f'{tag}{s}: 格子和資料不同')
         for a, b in zip(mine, mine[1:]):
             if b['start'] < a['end']: bad.append(f'{tag}{s}: 步驟順序亂')
-        if mine and mine[0]['start'] < 0 and not (items[s].get('rc') and cfg.get('early')): bad.append(f'{tag}{s}: 開始時間為負')
+        if mine and mine[0]['start'] < 0 and not (items[s].get('ec') and cfg.get('early')): bad.append(f'{tag}{s}: 不是全程電鍋的湯，卻提早開始')
     rice = [t for t in tasks if t['item'] == 'rice']
     if cfg['rice'] == 'cooker':
         if len(rice) != 1 or rice[0]['end'] - rice[0]['start'] != cfg['riceMin'] or rice[0]['eq'] != 3: bad.append(f'{tag}煮飯那格不對')
@@ -233,26 +263,43 @@ def clock_minus(hhmm, mins):
     t = (h * 60 + m - mins) % 1440
     return f'{t // 60:02d}:{t % 60:02d}'
 
-def verify_hands_and_rc(slugs, nt, day, tag=''):
-    """獨立核對：動手分鐘數、平日整晚 ≤30、電鍋湯只有一道、提早下電鍋的時間（開飯前幾分鐘、幾點）和流程一致、電鍋湯剛好在開飯時完成。"""
+def hm_min(hhmm): h, m = [int(x) for x in str(hhmm).split(':')]; return h * 60 + m
+
+def verify_hands_and_rc(slugs, nt, day, tag='', cfg=None):
+    """獨立核對：動手分鐘數、平日整晚 ≤30、電鍋湯只有一道、「開飯前幾分鐘先下電鍋」和鐘點與流程一致、
+    只有全程電鍋的湯才提早（平日再加：動手 ≤10 分鐘）、平日第一步不早於最早開工時間、每晚的「從幾點開始」和流程一致。"""
+    cfg = cfg or data['cfg']
     bad = []
     tasks = nt['tasks']
-    hands = sum(t['end'] - t['start'] for t in tasks if t['kind'] == 'prep' or t['eq'] in data['cfg']['attended'])
+    hands = sum(t['end'] - t['start'] for t in tasks if t['kind'] == 'prep' or t['eq'] in cfg['attended'])
     if nt.get('hands') != hands: bad.append(f'{tag}動手分鐘數 {nt.get("hands")} 不等於獨立計算 {hands}')
     if day < 5 and hands > 30: bad.append(f'{tag}平日動手 {hands} 分鐘超過 30')
     rc = [s for s in slugs if rows[s].get('rc')]
     if len(rc) > 1: bad.append(f'{tag}一晚有 {len(rc)} 道電鍋湯')
-    if rc and data['cfg'].get('early'):
+    # 提早：只有全程電鍋的湯；平日動手還要 ≤ earlyHands
+    for s in slugs:
+        mine = [t for t in tasks if t['item'] == s]
+        if mine and min(t['start'] for t in mine) < 0:
+            if not rows[s].get('ec'): bad.append(f'{tag}{s} 不是全程電鍋，卻提早開始')
+            if day < 5 and rows[s]['h'] > cfg['earlyHands']: bad.append(f'{tag}{s} 平日提早下鍋，動手 {rows[s]["h"]} 分鐘超過 {cfg["earlyHands"]}')
+    if day < 5:
+        for s in slugs:
+            if rows[s]['k'] == 's' and not rows[s].get('ec') and rows[s]['t'] > 20: bad.append(f'{tag}{s} 平日有開火燉煮的湯超過 20 分鐘')
+    # 整晚第一步與「從幾點開始」
+    first = min([t['start'] for t in tasks] + [0])
+    exp_start = clock_minus(cfg['dinner'], nt['total'] - first)
+    if nt.get('startClock') != exp_start: bad.append(f'{tag}「從幾點開始」{nt.get("startClock")} 和流程算出的 {exp_start} 不同')
+    if day < 5 and hm_min(cfg['dinner']) + (first - nt['total']) < hm_min(cfg['earliest']): bad.append(f'{tag}第一步 {exp_start} 早於最早開工 {cfg["earliest"]}')
+    if rc:
         seg = [t for t in tasks if t['item'] == rc[0] and t['eq'] == 3]
         if not seg: bad.append(f'{tag}電鍋湯沒有電鍋那一格')
         else:
             before = nt['total'] - min(t['start'] for t in seg)
             info = nt.get('rc')
-            if not info or info['before'] != before: bad.append(f'{tag}提早下電鍋的時間不一致：頁面 {info} 獨立算 {before}')
-            elif info['clock'] != clock_minus(data['cfg']['dinner'], before): bad.append(f'{tag}鐘點不對 {info["clock"]}')
-            mine_end = max(t['end'] for t in tasks if t['item'] == rc[0])
-            if mine_end > nt['total']: bad.append(f'{tag}電鍋湯在開飯之後才完成（{mine_end} vs {nt["total"]}）')
-    elif nt.get('rc'): bad.append(f'{tag}沒有電鍋湯卻有提早下電鍋的說明')
+            if not info or info['before'] != before: bad.append(f'{tag}先下電鍋的時間不一致：頁面 {info} 獨立算 {before}')
+            elif info['clock'] != clock_minus(cfg['dinner'], before): bad.append(f'{tag}鐘點不對 {info["clock"]}')
+            if max(t['end'] for t in tasks if t['item'] == rc[0]) > nt['total']: bad.append(f'{tag}電鍋湯在開飯之後才完成')
+    elif nt.get('rc'): bad.append(f'{tag}沒有電鍋湯卻有先下電鍋的說明')
     return bad
 
 viol = {'heat': 0, 'time': 0, 'night': 0, 'family': 0, 'dup': 0, 'shape': 0, 'sched': 0}
@@ -378,9 +425,72 @@ if r:
 heavy = copy.deepcopy(data); 
 for s in ('bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'):
     for d in heavy['dishes']:
-        if d['s'] == s: d['p'] += 8; d['t'] += 8
+        if d['s'] == s: d['p'] += 8; d['h'] += 8
 HF = Path('/tmp/zd_week_heavy.json'); HF.write_text(json.dumps(heavy), encoding='utf-8')
 r = cli('night', json.dumps(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan']), None, HF); ok(not r['ok'] and r['why'] == 'too_long', f'備料各加 8 分鐘（你一個人備不完）應 too_long，實際 {r["why"]}')
+# 平日提早下電鍋的規則（假湯，逐項驗）：全程電鍋＋動手 ≤10 才能提早；有開火燉煮的湯平日照總時間；最早開工時間；開飯時間
+def fake_soup(slug, t, p, g, rc, ec):
+    att = data['cfg']['attended']
+    return {'s': slug, 'n': slug, 't': t, 'f': [], 'r': '', 'fav': 0, 'k': 's', 'p': p, 'g': g, 'st': 0, 'q': 1 if rc else 0,
+            'h': p + sum(x for e, x in g if e in att), 'rc': rc, 'ec': ec}
+FAKES = [fake_soup('fake_ec_ok', 70, 8, [[3, 62]], 1, 1), fake_soup('fake_ec_h15', 70, 15, [[3, 55]], 1, 1),
+         fake_soup('fake_ec_150', 150, 8, [[3, 142]], 1, 1), fake_soup('fake_ec_151', 151, 8, [[3, 143]], 1, 1),
+         fake_soup('fake_stove', 70, 10, [[2, 60]], 0, 0), fake_soup('fake_mixed', 75, 5, [[2, 40], [3, 30]], 1, 0)]
+fk = copy.deepcopy(data); fk['dishes'] += FAKES
+FKF = Path('/tmp/zd_week_fake.json'); FKF.write_text(json.dumps(fk), encoding='utf-8')
+for f_ in FAKES: rows[f_['s']] = f_
+def fnight(soup, day=0, over=None, partners=('bai_zhuo_xia', 'pidan_doufu')):
+    o = dict(over or {}); o['__day'] = day
+    return cli('night', json.dumps(list(partners) + [soup]), o, FKF)
+CFG = data['cfg']
+ok(CFG['dinner'] == '20:00' and CFG['earliest'] == '17:30' and CFG['earlyHands'] == 10, f'開飯 20:00、最早開工 17:30、提早下鍋動手 ≤10 的設定不對：{CFG["dinner"]} {CFG["earliest"]} {CFG["earlyHands"]}')
+r = fnight('fake_ec_ok')
+ok(r['ok'] and r['first'] < 0 and r['rc'] and r['hands'] <= 30, f'全程電鍋、動手 8 分鐘的湯，平日應能提早下鍋：{r["why"]} {r.get("first")}')
+ok(not verify_night(['bai_zhuo_xia', 'pidan_doufu', 'fake_ec_ok'], r['tasks'], r['total']) and not verify_hands_and_rc(['bai_zhuo_xia', 'pidan_doufu', 'fake_ec_ok'], r, 0), '假電鍋湯的流程驗證不過')
+ok(hm_min(r['startClock']) >= hm_min('17:30'), f'第一步 {r["startClock"]} 早於 17:30')
+r = fnight('fake_ec_h15'); ok(not r['ok'] and r['why'] == 'item_too_long', f'動手 15 分鐘的電鍋湯，平日不能提早（要照總時間 70 分鐘算）：{r["why"]}')
+r = fnight('fake_ec_h15', 5); ok(r['ok'] and r['first'] < 0, f'週末沒有動手 ≤10 的限制，全程電鍋的湯可提早：{r["why"]}')
+r = fnight('fake_ec_150'); ok(r['ok'] and r['startClock'] == '17:30', f'電鍋湯從下鍋到上桌 150 分鐘：第一步剛好 17:30，應可排：{r["why"]} {r.get("startClock")}')
+r = fnight('fake_ec_151'); ok(not r['ok'] and r['why'] == 'too_early', f'151 分鐘會早於 17:30，平日不能排（too_early）：{r["why"]} {r.get("startClock")}')
+r = fnight('fake_ec_151', 5); ok(r['ok'], f'週末不設最早開工時間：{r["why"]}')
+r = fnight('fake_ec_ok', 0, {'earliest': '19:00'}); ok(not r['ok'] and r['why'] == 'too_early', f'最早開工 19:00 時，70 分鐘的電鍋湯排不進（too_early）：{r["why"]}')
+r = fnight('fake_ec_ok', 0, {'earliest': '18:30'}); ok(r['ok'], f'最早開工 18:30，70 分鐘（20:00 開飯→18:50）應可：{r["why"]}')
+r = fnight('fake_ec_ok', 0, {'dinner': '18:00'}); ok(not r['ok'] and r['why'] == 'too_early', f'開飯改 18:00 → 第一步 16:50 早於 17:30（too_early）：{r["why"]}')
+r = fnight('fake_ec_ok', 0, {'dinner': '19:00'}); ok(r['ok'] and hm_min(r['startClock']) >= hm_min('17:30') and r['rc']['clock'] == clock_minus('19:00', r['rc']['before']), f'開飯改 19:00，鐘點要跟著變：{r.get("startClock")} {r.get("rc")}')
+r = fnight('fake_stove'); ok(not r['ok'] and r['why'] == 'item_too_long', f'平日有 60 分鐘湯鍋燉煮的湯不能排：{r["why"]}')
+r = fnight('fake_stove', 5); ok(r['ok'] and min(t['start'] for t in r['tasks']) >= 0, '週末的湯鍋湯不提早（所有格子從 0 起）')
+r = fnight('fake_mixed'); ok(not r['ok'] and r['why'] == 'item_too_long', f'有湯鍋段的電鍋湯，平日不能提早、也排不進：{r["why"]}')
+r = fnight('fake_mixed', 5); ok(r['ok'] and min(t['start'] for t in r['tasks']) >= 0 and r['rc'] and r['rc']['before'] == r['total'] - min(t['start'] for t in r['tasks'] if t['item'] == 'fake_mixed' and t['eq'] == 3), '週末有湯鍋段的電鍋湯不提早，先下電鍋的時間要和流程一致')
+r = cli('night', json.dumps(['bai_zhuo_xia', 'fake_ec_ok', 'shen_ji_tang']), {'__day': 5}, FKF); ok(not r['ok'] and r['why'] == 'two_cooker_soup', f'一晚兩道電鍋湯要擋：{r["why"]}')
+r = cli('night', json.dumps(['guazai_rou', 'pidan_doufu', 'fake_ec_ok']), None, FKF)
+ok(r['ok'] and not verify_night(['guazai_rou', 'pidan_doufu', 'fake_ec_ok'], r['tasks'], r['total']) and not verify_hands_and_rc(['guazai_rou', 'pidan_doufu', 'fake_ec_ok'], r, 0), f'電鍋菜（瓜仔肉）和電鍋湯同一晚，電鍋不能重疊：{r["why"]}')
+# 用假湯排很多週：每一晚逐項驗
+fw = cli('plan', '300', None, FKF)
+n_early = n_bad = 0
+for w in fw:
+    for di, l in enumerate(w['days'] or []):
+        nt = w['nights'][di]
+        if any(s.startswith('fake_') for s in l) and di < 5 and any(t['start'] < 0 for t in nt['tasks']): n_early += 1
+        bb = verify_night(l, nt['tasks'], nt['total']) + verify_hands_and_rc(l, nt, di)
+        if bb: n_bad += 1; print('  ', bb[:2])
+ok(n_bad == 0, f'用假電鍋湯排 300 週，有 {n_bad} 晚驗證不過')
+ok(n_early > 0, '假電鍋湯在 300 週裡從沒在平日提早下鍋（排程沒用上這條路）')
+ok(all(not w['bad'] for w in fw), '用假電鍋湯排出來的週，有的沒過 check')
+for f_ in FAKES: rows.pop(f_['s'], None)
+print(f'  假電鍋湯：300 週裡平日提早下鍋 {n_early} 晚，全部驗證通過')
+# 規則檔鐘點驗證
+for key, bad_v in (('dinner_time', '8pm'), ('earliest_start', '25:00'), ('earliest_start', '17:3'), ('earliest_start', '20:00'), ('earliest_start', '21:00')):
+    rr = copy.deepcopy(R); rr[key] = bad_v; raised = False
+    try: W.build_weekly_data(list(models.values()), lambda m: 'x', rules=rr, concepts_of=B._concepts)
+    except ValueError: raised = True
+    ok(raised, f'規則檔 {key}={bad_v!r} 應被擋（格式或要早於開飯）')
+rules_text = (ROOT / 'vocab/weekly_menu_rules.yaml').read_text(encoding='utf-8')
+ok(R['dinner_time'] == '20:00' and R['earliest_start'] == '17:30' and R['early_cooker_hands_max_min'] == 10 and R['weekend_night_cap'] in (None, 'none'), '規則檔的開飯、最早開工、提早動手上限、週末無整晚上限不對')
+ok(len(re.findall(r'振達 2026-12-09 確認', rules_text)) == 2, '規則檔的 dinner_time、earliest_start 要標「振達 2026-12-09 確認」')
+RM = Path('/workspace/cooking-system/RULES.md')
+if RM.exists():
+    rt = RM.read_text(encoding='utf-8'); f5 = rt[rt.index('## F5 一週菜單'):]; f5 = f5[:f5.index('\n## ', 5)] if '\n## ' in f5[5:] else f5
+    ok('20:00' in f5 and '17:30' in f5 and f5.count('2026-12-09 確認') >= 2 and '週末' in f5 and '不設整晚' in f5 and '酸辣湯' in f5 and '匈牙利辣椒燉雞' in f5, 'RULES.md 的 F5 段要寫 20:00、17:30（振達 2026-12-09 確認）、週末不設整晚上限、酸辣湯與匈牙利辣椒燉雞維持排除')
 # 網址還原：不合規的一律不收
 good = weeks[0]['days']; enc = ','.join('+'.join(l) for l in good)
 ok(cli('decode', enc) == {'days': good}, '合規的網址還原不回來')
@@ -443,20 +553,54 @@ with sync_playwright() as p:
         ok(nv['n'] == 7 and nv['h'] <= cap and nv['cur'] == '一週菜單', f'{tag}: 導覽應 7 顆、≤{cap}px、目前頁「一週菜單」；實際 {nv}')
         ok(nv['doc'] <= nv['vw'], f'{tag}: 有橫向捲動 {nv["doc"]}>{nv["vw"]}')
         ok(pg.locator('.wk-day').count() == 7, f'{tag}: 應有 7 天')
-        tips = pg.locator('.wk-day .wk-daytip').all_inner_texts()
-        for i, t in enumerate(tips[:5]):
-            m_ = re.search(r'動手約 (\d+) 分鐘', t); ok(m_ and int(m_.group(1)) <= 30, f'{tag}: 第 {i + 1} 天動手時間：{t}')
-        for i, t in enumerate(tips[5:]):
-            m_ = re.search(r'約 (\d+) 分鐘', t); ok(m_ is not None and '週末' in t, f'{tag}: 週末提示 {t}')
+        # 每晚標題：人要顧約 X 分鐘、從 HH:MM 開始（用 Node 另外算一次核對）；不再有「預估 N 分鐘做完」
+        for i in range(7):
+            dayel = pg.locator('.wk-day').nth(i)
+            t = dayel.locator('.wk-daytip').inner_text(); nn = cli('night', json.dumps(days[i]), {'__day': i})
+            m1 = re.search(r'人要顧約 (\d+) 分鐘', t); m2 = re.search(r'從 (\d\d:\d\d) 開始', t)
+            ok(m1 and m2, f'{tag}: 第 {i + 1} 天標題要有「人要顧約 X 分鐘」和「從 HH:MM 開始」：{t!r}')
+            if m1 and m2:
+                ok(int(m1.group(1)) == nn['hands'] and m2.group(1) == nn['startClock'], f'{tag}: 第 {i + 1} 天標題 {t!r} 和流程 {nn["hands"]}、{nn["startClock"]} 不同')
+                if i < 5: ok(int(m1.group(1)) <= 30 and hm_min(m2.group(1)) >= hm_min('17:30'), f'{tag}: 第 {i + 1} 天動手超過 30 或早於 17:30：{t!r}')
+                ok(('週末' in t) == (i >= 5) and '20:00 開飯' in t, f'{tag}: 第 {i + 1} 天標題的平日／週末或開飯時間不對：{t!r}')
+            ok('預估' not in t and '做完' not in t, f'{tag}: 標題不該再有「預估…做完」：{t!r}')
         kinds = pg.locator('.wk-day:nth-child(1) .wk-kind').all_inner_texts(); ok(kinds == ['菜 1', '菜 2', '湯'], f'{tag}: 第一天標示 {kinds}')
-        # 流程展開
-        d0 = pg.locator('.wk-day').first.locator('details.wk-plan')
-        ok(d0.count() == 1 and pg.locator('.wk-day').nth(5).locator('details.wk-plan').count() == 1, f'{tag}: 平日和週末都要有流程')
-        d0.locator('summary').click(); pg.wait_for_timeout(100)
-        lines = pg.locator('.wk-day').first.locator('.wk-tl-i').all_inner_texts()
-        ok(len(lines) >= 4 and any('備料' in l for l in lines), f'{tag}: 流程列表 {lines[:3]}')
-        ok(not any('煮飯' in l for l in lines), f'{tag}: 飯事先煮好，流程不該有煮飯')
-        ok(pg.locator('.wk-day').first.locator('details summary').bounding_box()['height'] >= 44, f'{tag}: 流程鈕不到 44px')
+        # 流程展開／收合：每一晚都測（一開始收合；點一下展開並看到內容；再點收合；aria-expanded、記號、文字跟著變；按鈕 ≥44px）
+        def plan_state(i):
+            dayel = pg.locator('.wk-day').nth(i); bt = dayel.locator('.wk-plan-btn')
+            return {'exp': bt.get_attribute('aria-expanded'), 'mark': bt.locator('.wk-plan-mark').inner_text(), 'act': bt.locator('.wk-plan-act').inner_text(),
+                    'vis': dayel.locator('.wk-plan-body').is_visible(), 'rows': dayel.locator('.wk-tl-i').count(), 'ctl': bt.get_attribute('aria-controls'),
+                    'pid': dayel.locator('.wk-plan-body').get_attribute('id'), 'h': bt.bounding_box()['height'], 'w': bt.bounding_box()['width']}
+        for i in range(7):
+            dayel = pg.locator('.wk-day').nth(i); bt = dayel.locator('.wk-plan-btn')
+            ok(bt.count() == 1 and dayel.locator('details').count() == 0, f'{tag}: 第 {i + 1} 天要有一個流程按鈕')
+            st0 = plan_state(i)
+            ok(st0['exp'] == 'false' and st0['mark'] == '▸' and st0['act'] == '展開' and not st0['vis'], f'{tag}: 第 {i + 1} 天一開始應收合：{st0}')
+            ok(st0['ctl'] == st0['pid'] and st0['h'] >= 44, f'{tag}: 第 {i + 1} 天按鈕的 aria-controls 或高度不對：{st0}')
+            ok('展開' in bt.inner_text() and '這一晚怎麼排' in bt.inner_text(), f'{tag}: 第 {i + 1} 天按鈕文字 {bt.inner_text()!r}')
+            bt.click(); pg.wait_for_timeout(60)
+            st1 = plan_state(i)
+            ok(st1['exp'] == 'true' and st1['mark'] == '▾' and st1['act'] == '收合' and st1['vis'] and st1['rows'] >= 3, f'{tag}: 第 {i + 1} 天點一下應展開並看到流程：{st1}')
+            rowsx = dayel.locator('.wk-tl-i').all_inner_texts()
+            ok(any('備料' in l for l in rowsx) and all(re.search(r'\d\d:\d\d–\d\d:\d\d', l) for l in rowsx), f'{tag}: 第 {i + 1} 天流程列要用鐘點：{rowsx[:2]}')
+            ok(not any('煮飯' in l for l in rowsx), f'{tag}: 飯事先煮好，流程不該有煮飯')
+            times = [hm_min(re.search(r'(\d\d:\d\d)–', l).group(1)) for l in rowsx]
+            ok(times == sorted(times), f'{tag}: 第 {i + 1} 天流程沒有依時間排序')
+            ok(dayel.locator('.wk-plan-btn').evaluate('e => document.activeElement === e'), f'{tag}: 點完焦點應留在按鈕上')
+            bt.click(); pg.wait_for_timeout(60)
+            st2 = plan_state(i)
+            ok(st2['exp'] == 'false' and st2['mark'] == '▸' and st2['act'] == '展開' and not st2['vis'], f'{tag}: 第 {i + 1} 天再點一下應收合：{st2}')
+        # 鍵盤也能開合
+        kb = pg.locator('.wk-day').nth(2).locator('.wk-plan-btn'); kb.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(60)
+        ok(kb.get_attribute('aria-expanded') == 'true', f'{tag}: Enter 應展開'); pg.keyboard.press('Space'); pg.wait_for_timeout(60)
+        ok(kb.get_attribute('aria-expanded') == 'false', f'{tag}: 空白鍵應收合')
+        # 換菜時，已展開的那一晚維持展開；重排一週後全部收合
+        pg.locator('.wk-day').nth(1).locator('.wk-plan-btn').click(); pg.wait_for_timeout(40)
+        sw_btn = pg.locator('.wk-day').nth(1).locator('.wk-swap').first; sw_btn.click(); pg.wait_for_timeout(60)
+        ok(pg.locator('.wk-day').nth(1).locator('.wk-plan-btn').get_attribute('aria-expanded') == 'true', f'{tag}: 換菜後該晚的流程應維持展開')
+        pg.click('#wk-reroll'); pg.wait_for_timeout(60)
+        ok(all(pg.locator('.wk-day').nth(i).locator('.wk-plan-btn').get_attribute('aria-expanded') == 'false' for i in range(7)), f'{tag}: 重排後流程應全部收合')
+        pg.goto(URL); pg.wait_for_selector('.wk-day'); pg.wait_for_timeout(100); days = slugs_dom(pg)
         # 電鍋湯：頁面上的「開飯前 N 分鐘先下電鍋（幾點）」要和流程一致（用 Node 另外算一次）
         rc_seen = 0
         for wk_i in range(6):
@@ -465,9 +609,7 @@ with sync_playwright() as p:
             for di in range(7):
                 day_el = pg.locator('.wk-day').nth(di)
                 note = day_el.locator('.wk-rc')
-                det = day_el.locator('details.wk-plan')
-                if det.count() and not det.evaluate('e => e.open'): det.locator('summary').click()
-                r_ = cli('night', json.dumps(dd[di]))
+                r_ = cli('night', json.dumps(dd[di]), {'__day': di})
                 if r_.get('rc'):
                     rc_seen += 1
                     ok(note.count() == 1, f'{tag}: 第 {di + 1} 天有電鍋湯，頁面沒有提早下電鍋的說明')
@@ -525,7 +667,7 @@ with sync_playwright() as p:
         pg.click('#wk-shop'); pg.wait_for_load_state('load'); pg.wait_for_selector('#sl-chips')
         pg.wait_for_timeout(200)
         names_in = pg.locator('#sl-chips .sl-chip-n').all_inner_texts()
-        ok(len(names_in) == len(uniq_s) == 21, f'{tag}: 買菜頁應有 17 道，實際 {len(names_in)}')
+        ok(len(names_in) == len(uniq_s) == 21, f'{tag}: 買菜頁應有 21 道，實際 {len(names_in)}')
         ok(set(names_in) == {rows[s]['n'] for s in uniq_s}, f'{tag}: 買菜頁的菜名不同')
         ok(pg.locator('#sl-listbox li').count() > 0, f'{tag}: 買菜清單沒有品項')
         ok(not errs, f'{tag}: 頁面錯誤 {errs[:2]}')

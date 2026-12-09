@@ -396,14 +396,23 @@ a{color:var(--color-text-link)}
 .wk-actions .zd-btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .wk-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5)}
 .wk-dayh{margin:0 0 var(--space-1)}
-.wk-daytip{margin:0 0 var(--space-3);color:var(--color-text-muted)}
+.wk-daytip{margin:0 0 var(--space-3);display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-4)}
+.wk-daykind{color:var(--color-text-muted)}
+.wk-hands,.wk-start{font-weight:var(--weight-bold);color:var(--color-text-default)}
+.wk-dinner{color:var(--color-text-muted)}
+.wk-rc{margin:0 0 var(--space-3);font-weight:var(--weight-bold);color:var(--color-brand-default)}
 .wk-cards{margin:0}
 .wk-cards .dish-card{display:flex;flex-direction:column}
 .wk-cards .dish-card>a{flex:1 1 auto;height:auto}
 .wk-swap{margin:0 var(--space-5) var(--space-5);min-height:48px}
 .wk-kind{margin:0;padding:var(--space-3) var(--space-5) 0;font-weight:var(--weight-bold);color:var(--color-brand-default)}
 .wk-plan{margin:var(--space-3) 0 0}
-.wk-plan-s{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:var(--weight-bold);color:var(--color-brand-default)}
+.wk-plan-btn{box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);cursor:pointer;font:inherit;font-weight:var(--weight-bold);color:var(--color-brand-default);background:var(--color-surface-default);border:1px solid var(--color-border-default);border-radius:var(--radius-md);text-align:left}
+.wk-plan-btn[aria-expanded="true"]{background:var(--color-surface-sunken)}
+.wk-plan-mark{flex:none;width:1.2em;text-align:center}
+.wk-plan-lab{flex:1 1 auto}
+.wk-plan-act{flex:none;font-weight:var(--weight-regular);color:var(--color-text-muted)}
+.wk-plan-body[hidden]{display:none}
 .wk-tl{list-style:none;margin:var(--space-2) 0 0;padding:0}
 .wk-tl-i{display:flex;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px dashed var(--color-border-default)}
 .wk-tl-t{flex:none;min-width:7em;font-weight:var(--weight-bold)}
