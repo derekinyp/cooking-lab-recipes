@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""買菜清單頁（F4）驗收：
+ A 資料：每道菜的材料一個不漏地進了買菜資料（386 道逐道比對）。
+ B 合併：10 組菜單，用另一套寫法算出預期清單，與網頁實際合併結果逐項相同（含「約」、單位、常備不列、適量不加總）。
+ C 人工抽查：3 組菜單，預期結果是照食譜原文數字手算出來的，直接寫死在這裡。
+ D 真的點擊（桌機 1280、手機 390）：搜尋、加入、移除、勾常備、勾已買、複製、網址帶菜單、清空、沒有 JavaScript。
+ E 導覽：每種頁面的導覽列都有「買菜清單」入口，且首頁導覽按鈕數 = 5。
+用法：先 python3 site/build_site.py，再 python3 tests/test_shopping.py。結束代碼 0 通過、1 失敗。"""
+import json, math, os, re, subprocess, sys, functools
+sys.stdout.reconfigure(line_buffering=True)
+print = functools.partial(print, flush=True)
+from collections import Counter
+from pathlib import Path
+import yaml
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / 'docs'
+sys.path.insert(0, str(ROOT / 'site')); sys.path.insert(0, str(ROOT / 'tools'))
+import ext_data_check as D
+import build_site as B
+
+fails = []; checked = 0
+def ok(c, msg):
+    global checked
+    checked += 1
+    if not c:
+        fails.append(msg); print('  失敗:', msg)
+
+# ---------- 讀頁面內嵌資料 ----------
+html = (DOCS / 'shopping.html').read_text(encoding='utf-8')
+blob = re.search(r'<script type="application/json" id="shop-data">(.*?)</script>', html, re.S).group(1).replace('<\\/', '</')
+data = json.loads(blob)
+DATAFILE = Path('/tmp/zd_shop_data_test.json'); DATAFILE.write_text(blob, encoding='utf-8')
+CON = {c['k']: i for i, c in enumerate(data['con'])}
+
+def merge_cli(menu, staples_on=()):
+    out = subprocess.run(['node', str(ROOT / 'tests/shopping_merge_cli.js'), str(DATAFILE), json.dumps(menu), json.dumps(list(staples_on))], capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+# ---------- 另一套算法（預期值）----------
+order = yaml.safe_load((ROOT / 'site/order.yaml').read_text(encoding='utf-8'))
+models = {}
+for p in sorted((ROOT / 'recipes').glob('*.yaml')):
+    if p.name.split('.')[0] in order:
+        m = B.build_model(p)
+        if (m['r'].get('kind') or 'dish') == 'dish':
+            models[m['slug']] = m
+meta = yaml.safe_load((ROOT / 'vocab/ingredient_meta.yaml').read_text(encoding='utf-8'))
+cv = D.Conv(yaml.safe_load((ROOT / 'vocab/unit_conv.yaml').read_text(encoding='utf-8')))
+item = {i['concept']: i for i in meta['items']}
+cat_order = [c['name'] for c in meta['categories']]
+cat_mode = {c['name']: c['list_mode'] for c in meta['categories']}
+SKIP = {'ing/water', 'ing/pan_fond'}
+
+def lines_of(m):
+    for i in m['flat']['ings']:
+        c = D.first_concept(i.get('concept'))
+        if c and c not in SKIP:
+            yield c, i
+
+def qv(i):
+    q = i.get('qty') or {}
+    v = None if q.get('qualitative') else q.get('value')       # 少許、適量：不加總
+    return (v, q['unit']) if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 and q.get('unit') and q['unit'] not in D.NOT_AMOUNT else (None, None)
+
+fam = {}
+for m in models.values():
+    for c, i in lines_of(m):
+        if cat_mode[item[c]['category']] == '列量':
+            v, u = qv(i)
+            if v is not None: fam.setdefault(c, Counter())[D.family(u)] += 1
+BASE = {c: sorted(k.items(), key=lambda t: (-t[1], t[0]))[0][0] for c, k in fam.items()}
+
+def rnd(x): return math.floor(x + 0.5)
+def numtxt(n): return str(rnd(n * 10) / 10).rstrip('0').rstrip('.') if rnd(n * 10) % 10 else str(rnd(n * 10) // 10)
+
+def to_base(c, u, v):
+    b = BASE[c]
+    if D.family(u) == b:
+        if b == 'g': return v * (cv.liang() if u == 'liang' else D.MASS[u]), False
+        if b == 'ml':
+            x = cv.ml(c, u, v); return (x, False) if x is not None else (None, None)
+        return v, False
+    if b in ('g', 'ml'):
+        x = cv.grams(c, u, v) if b == 'g' else cv.ml(c, u, v)
+        return (x, True) if x is not None else (None, None)
+    g = cv.grams(c, u, v); per = cv.per.get(c, {}).get(b)
+    return (g / per, True) if g is not None and per else (None, None)
+
+def fmt_total(c, total, approx, label):
+    b = BASE[c]
+    if b in ('g', 'ml'):
+        if total >= 1000:
+            n = rnd(total / 100) / 10; unit = '公斤' if b == 'g' else '公升'; ch = abs(n * 1000 - total) > 0.5
+        else:
+            step = 0.5 if total < 10 else 5; n = rnd(total / step) * step or step; unit = label; ch = abs(n - total) > 0.05
+    else:
+        n = rnd(total) if total >= 5 else max(0.5, rnd(total * 2) / 2); unit = label; ch = abs(n - total) > 0.01
+    return ('約 ' if (approx or ch) else '') + numtxt(n) + ' ' + unit
+
+def expected(menu, staples_on=()):
+    """回傳 {材料編號 → (分區, 名稱, 數量文字, 是否可省)}"""
+    rows = {}
+    for s in menu:
+        for c, i in lines_of(models[s]):
+            it = item[c]
+            if it.get('staple') and c not in staples_on: continue
+            r = rows.setdefault(c, {'cat': it['category'], 'tot': 0.0, 'has': False, 'apx': False, 'ex': [], 'opt': True})
+            v, u = qv(i)
+            if not i.get('optional'): r['opt'] = False
+            if cat_mode[it['category']] != '列量': continue
+            if v is None:
+                q = i.get('qty') or {}
+                if (q.get('min') is not None or q.get('max') is not None) and q.get('unit') and q['unit'] not in D.NOT_AMOUNT:
+                    w = B.unit_word(q['unit'], i.get('label') or '') or {'whole_bird': '隻', 'can': '罐'}.get(q['unit'], q['unit'])
+                    a, bb = q.get('min'), q.get('max')
+                    r['ex'].append((f'{a:g}–{bb:g} {w}' if a is not None and bb is not None else f'{(a if a is not None else bb):g} {w}'))
+                continue
+            nv, ap = to_base(c, u, v) if c in BASE else (None, None)
+            if nv is None:
+                w = B.unit_word(u, i.get('label') or '') or {'whole_bird': '隻', 'can': '罐', 'bicchiere': '杯', 'cucchiaio': '匙'}.get(u, u)
+                r['ex'].append(f'{round(v, 2):g} {w}'); continue
+            r['tot'] += round(nv, 3); r['has'] = True; r['apx'] = r['apx'] or ap
+    out = {}
+    for c, r in rows.items():
+        txt = ''
+        if cat_mode[r['cat']] == '列量':
+            parts = []
+            if r['has'] and r['tot'] > 0:
+                con = data['con'][CON[c]]
+                parts.append(fmt_total(c, r['tot'], r['apx'], con['w']))
+            parts += r['ex']
+            txt = ' ＋ '.join(parts) or '適量'
+        out[c] = (r['cat'], B.VZH.get(c) or c, txt, r['opt'])
+    return out
+
+def flatten_result(res):
+    """網頁（node）的合併結果 → {材料名稱 → (分區, 數量文字, 可省)}，順便檢查分區順序"""
+    d = {}
+    cats = [g['cat'] for g in res['groups']]
+    for g in res['groups']:
+        for r in g['items']:
+            d[r['name']] = (g['cat'], r['amt'], r['opt'])
+    return d, cats
+
+# ---------- A 資料完整 ----------
+print('== A 資料')
+ok(len(data['dishes']) == len(models), f'菜數不一致：頁面 {len(data["dishes"])}、食譜 {len(models)}')
+bad_a = 0
+for d in data['dishes']:
+    want = {c for c, _ in lines_of(models[d['s']])}
+    got = {data['con'][l[0]]['k'] for l in d['l']}
+    if want != got:
+        bad_a += 1; print('  不一致', d['s'], sorted(want ^ got)[:5])
+ok(bad_a == 0, f'有 {bad_a} 道菜的材料沒有完整進買菜資料')
+ok(all(c['c'] < len(data['cats']) for c in data['con']), '材料的分區編號超出範圍')
+ok([c['n'] for c in data['cats']] == cat_order, '分區順序和 D1 分類表不同')
+ok(len({d['s'] for d in data['dishes']}) == len(data['dishes']), '菜的代號有重複')
+ok(all(len(set(c['k'] for c in data['con'])) == len(data['con']) for _ in [0]), '材料有重複')
+ok(sum(1 for c in data['con'] if c['s']) >= 15, '常備材料太少，D1 的 staple 旗標沒讀到')
+
+# ---------- B 10 組菜單 ----------
+print('== B 10 組菜單對照')
+MENUS = [
+    ['sanbei_ji', 'chao_kongxincai', 'ganbian_sijidou'],
+    ['pasta_bianca', 'spaghetti_aglio_olio', 'qing_jiang_yi_da_li_mian'],
+    ['fanqie_chaodan', 'fanqie_doufu_tang', 'mapo_doufu'],
+    ['baicai_lu', 'yanduxian', 'danchao_fan'],
+    ['congbao_niurou', 'hei_hu_jiao_niu_liu', 'shacha_niurou'],
+    ['tai_shi_ka_li_ji', 'hongshao_yu', 'jiachang_doufu'],
+    ['fan_qie_hong_jiang_yi_da_li_mian', 'yi_shi_fan_qie_mian_bao_tang', 'steak_au_poivre'],
+    ['yanduxian'],
+    ['hongshao_niurou_mian', 'cong_you_ban_mian', 'danchao_fan', 'pidan_doufu'],
+    ['sanbei_ji', 'chao_kongxincai', 'ganbian_sijidou', 'mapo_doufu', 'baicai_lu'],
+]
+ok(all(s in models for m in MENUS for s in m), '測試菜單裡有不存在的菜')
+for k, menu in enumerate(MENUS, 1):
+    for on_names in ((), ('ing/soy_sauce', 'ing/salt')):
+        on = [CON[c] for c in on_names if c in CON]
+        exp = expected(menu, set(on_names))
+        res = merge_cli(menu, on)
+        got, cats = flatten_result(res)
+        want = {v[1]: (v[0], v[2], v[3]) for v in exp.values()}
+        ok(set(got) == set(want), f'菜單 {k}{"+常備" if on_names else ""}：材料名稱不同 缺 {sorted(set(want) - set(got))[:4]} 多 {sorted(set(got) - set(want))[:4]}')
+        for n in sorted(set(got) & set(want)):
+            ok(got[n][0] == want[n][0], f'菜單 {k}：{n} 分區 {got[n][0]} ≠ {want[n][0]}')
+            ok(got[n][1] == want[n][1], f'菜單 {k}：{n} 數量 {got[n][1]!r} ≠ 預期 {want[n][1]!r}')
+            ok(got[n][2] == want[n][2], f'菜單 {k}：{n} 可省標示不同')
+        ok(cats == sorted(cats, key=cat_order.index), f'菜單 {k}：分區順序不對 {cats}')
+        ok(res['n'] == len(menu), f'菜單 {k}：道數 {res["n"]}')
+        if not on_names:
+            stap_in_list = [n for n in got if item.get(next((c for c in item if B.VZH.get(c) == n), ''), {}).get('staple')]
+            ok(not stap_in_list, f'菜單 {k}：預設不該列常備材料 {stap_in_list}')
+        for n, (_, amt, _) in got.items():
+            ok(amt == '' or amt == '適量' or re.search(r'\d', amt), f'菜單 {k}：{n} 數量文字怪怪的：{amt!r}')
+    # 適量、少許不加總：只有文字量的材料，不會冒出數字
+    qual_only = {c for c in exp if cat_mode[exp[c][0]] == '列量' and exp[c][2] == '適量'}
+    for c in qual_only:
+        ok(not any(qv(i)[0] for s in menu for cc, i in lines_of(models[s]) if cc == c), f'菜單 {k}：{c} 有數字卻被寫成適量')
+
+# ---------- C 人工抽查（照食譜原文手算）----------
+print('== C 人工抽查')
+# 抽查 1：三杯雞＋蒜炒空心菜＋乾煸四季豆
+#   空心菜原文 225 公克；四季豆 250；九層塔 40；薑 40 公克（三杯雞）＋2（空心菜，由別的單位換算，所以寫約）；豬肉 50
+#   油、鹽、醬油、米酒、冰糖、雞粉、味精都是常備，預設不列
+g, _ = flatten_result(merge_cli(MENUS[0]))
+ok(g['四季豆'][1] == '250 公克', f'抽查1 四季豆 {g["四季豆"]}')
+ok(g['九層塔'][1] == '40 公克', f'抽查1 九層塔 {g["九層塔"]}')
+ok(g['空心菜'][1] == '225 公克', f'抽查1 空心菜 {g["空心菜"]}')
+ok(g['豬肉'][1] == '50 公克', f'抽查1 豬肉 {g["豬肉"]}')
+ok(g['帶骨雞腿塊'][1] == '2 包', f'抽查1 帶骨雞腿塊 {g["帶骨雞腿塊"]}')
+ok(g['薑'][1] == '40 公克', f'抽查1 薑只有三杯雞的 40 公克，空心菜的「薑絲少許」不加總：{g["薑"]}')
+ok('醬油' not in g and '鹽' not in g and '食用油' not in g, '抽查1 常備材料被列進去了')
+ok(g['醬油膏'][1] == '' and g['麻油（黑麻油）'][1] == '', '抽查1 只列名稱的材料不該有數量')
+ok(g['新鮮辣椒'] == ('蔬菜', '適量', True), f'抽查1 新鮮辣椒「少許、可省」只列名稱：{g["新鮮辣椒"]}')
+# 抽查 2：兩道菜都用到同一種材料時要加總
+two = merge_cli(['sanbei_ji', 'chao_kongxincai'])
+tg, _ = flatten_result(two)
+ok(tg['蒜'][1].startswith('約 15'), f'抽查2 蒜 13⅓ 瓣＋2 瓣 ≈ 15 瓣：{tg["蒜"]}')
+one = flatten_result(merge_cli(['sanbei_ji']))[0]
+ok(one['蒜'][1].startswith('約 13'), f'抽查2 單獨三杯雞蒜 ≈ 13 瓣：{one["蒜"]}')
+# 抽查 3：義大利麵三道，看有沒有把油、鹽、水、黑胡椒（常備）和水排除
+pg, _ = flatten_result(merge_cli(MENUS[1]))
+ok(not any(n in pg for n in ('水', '食用油', '鹽', '海鹽', '粗鹽', '黑胡椒')), f'抽查3 常備材料沒有排除：{[n for n in ("水", "食用油", "鹽", "海鹽", "粗鹽", "黑胡椒") if n in pg]}')
+for must in ('蒜',):
+    ok(must in pg, f'抽查3 缺 {must}')
+print('  抽查3 義大利麵清單：', {k: v[1] for k, v in pg.items()})
+
+# ---------- D 點擊測試 ----------
+print('== D 點擊')
+URL = (DOCS / 'shopping.html').resolve().as_uri()
+CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
+M1 = MENUS[0]
+M1_EXP = {v[1]: v for v in expected(M1).values()}
+
+def rows(pg):
+    return pg.evaluate("() => [...document.querySelectorAll('#sl-list .sl-row')].map(li => ({n: li.querySelector('.sl-nm').textContent, a: (li.querySelector('.sl-amt') || {}).textContent || '', g: li.closest('.shop-g').querySelector('h3').textContent}))")
+
+def search_add(pg, term, name):
+    pg.fill('#sl-q', term)
+    btn = pg.locator('#sl-results li', has_text=name).locator('.sl-add').first
+    ok(btn.count() == 1, f'搜尋「{term}」找不到「{name}」')
+    btn.click()
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
+    for label, vw, vh in (('桌機 1280', 1280, 900), ('手機 390', 390, 844)):
+        ctx = b.new_context(viewport={'width': vw, 'height': vh}, locale='zh-TW', permissions=['clipboard-read', 'clipboard-write'])
+        pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.goto(URL); pg.wait_for_load_state('load')
+        ok(pg.locator('#sl-app').is_visible(), f'{label}: 有開啟互動功能時頁面要顯示')
+        ok(not pg.locator('#sl-listbox').is_visible(), f'{label}: 沒選菜時不該有清單')
+        ok('還沒選菜' in pg.locator('#sl-selempty').inner_text(), f'{label}: 空狀態說明不見了')
+        # 搜尋與加入
+        search_add(pg, '三杯雞', '三杯雞')
+        ok(pg.locator('#sl-chips li').count() == 1 and '三杯雞' in pg.locator('#sl-chips').inner_text(), f'{label}: 加入後沒出現在已選的菜')
+        ok(pg.locator('#sl-results li', has_text='三杯雞').locator('.sl-add').is_disabled(), f'{label}: 已加入的菜按鈕要停用')
+        ok('已加入' in pg.locator('#sl-results li', has_text='三杯雞').locator('.sl-add').inner_text(), f'{label}: 已加入的菜按鈕文字')
+        ok(pg.locator('#sl-listbox').is_visible(), f'{label}: 選了菜要出現清單')
+        n1 = len(rows(pg))
+        search_add(pg, '空心菜', '蒜炒空心菜'); n2 = len(rows(pg))
+        search_add(pg, '四季豆', '乾煸四季豆'); n3 = len(rows(pg))
+        ok(n1 < n3, f'{label}: 加菜後清單沒變多（{n1}→{n2}→{n3}）')
+        ok(pg.locator('#sl-chips li').count() == 3, f'{label}: 應已選 3 道')
+        ok('3 道' in pg.locator('#sl-seln').inner_text(), f'{label}: 已選道數沒更新')
+        # 清單內容 = 預期
+        ui = {r['n'].replace('（可省）', ''): r for r in rows(pg)}
+        for nme, v in M1_EXP.items():
+            if nme in ui:
+                ok(ui[nme]['a'] == v[2] and ui[nme]['g'] == v[0], f'{label}: {nme} 畫面 {ui[nme]["a"]!r}/{ui[nme]["g"]} ≠ 預期 {v[2]!r}/{v[0]}')
+        ok(set(ui) == set(M1_EXP), f'{label}: 畫面材料和預期不同 {sorted(set(ui) ^ set(M1_EXP))}')
+        ok(any(r['n'] == '蒜' for r in rows(pg)) and sum(1 for r in rows(pg) if r['n'] == '蒜') == 1, f'{label}: 蒜應合併成 1 行')
+        # 常備材料：預設不列、勾了才加入
+        ok('醬油' not in ui and '食用油' not in ui, f'{label}: 預設就列了常備材料')
+        ok(pg.locator('#sl-stapbox').is_visible() and not pg.locator('#sl-stapbox').evaluate('e => e.open'), f'{label}: 常備區應預設收合')
+        pg.locator('#sl-stapbox summary').click()
+        ok(pg.locator('#sl-stapbox').evaluate('e => e.open'), f'{label}: 點開常備區沒展開')
+        sn = pg.locator('.sl-stap').count()
+        ok(sn >= 5, f'{label}: 常備區項目太少 {sn}')
+        before = len(rows(pg))
+        pg.locator('.sl-stap').first.check()
+        after = len(rows(pg))
+        ok(after == before + 1, f'{label}: 勾常備材料後清單沒加一行 {before}→{after}')
+        picked_ci = pg.locator('.sl-stap:checked').first.get_attribute('data-ci')
+        picked_name = pg.locator('.sl-stap:checked').first.evaluate("e => e.closest('li').querySelector('.sl-nm').textContent")
+        ok(any(r['n'] == picked_name for r in rows(pg)), f'{label}: 勾的常備材料「{picked_name}」沒出現在清單')
+        ok(pg.locator('.sl-stap:checked').count() == 1, f'{label}: 重畫後勾選狀態沒保留')
+        pg.locator(f'.sl-stap[data-ci="{picked_ci}"]').uncheck()
+        ok(len(rows(pg)) == before, f'{label}: 取消勾選後清單沒回復')
+        # 已買 + 複製
+        pg.locator('#sl-list .sl-row input').first.check()
+        bought_name = pg.locator('#sl-list .sl-row').first.locator('.sl-nm').inner_text()
+        pg.locator('#sl-copy').click(); pg.wait_for_timeout(200)
+        clip = pg.evaluate('navigator.clipboard.readText()')
+        ok('已複製' in pg.locator('#sl-copymsg').inner_text(), f'{label}: 複製後沒有提示')
+        ok(clip.startswith('買菜清單（3 道菜）：三杯雞、蒜炒空心菜、乾煸四季豆'), f'{label}: 複製內容開頭不對：{clip[:40]!r}')
+        ok(bought_name not in clip, f'{label}: 已買的「{bought_name}」不該在複製內容裡')
+        ok('□ 四季豆　250 公克' in clip and '【蔬菜】' in clip and '【肉品】' in clip, f'{label}: 複製內容缺分區或品項')
+        # 網址帶菜單、重新整理後還在
+        ok('#d=sanbei_ji,chao_kongxincai,ganbian_sijidou' in pg.url, f'{label}: 網址沒帶菜單 {pg.url[-60:]}')
+        pg.reload(); pg.wait_for_load_state('load')
+        ok(pg.locator('#sl-chips li').count() == 3 and len(rows(pg)) == before, f'{label}: 重新整理後沒還原')
+        # 移除
+        pg.locator('#sl-chips .sl-rm[aria-label="移除 乾煸四季豆"]').click()
+        ok(pg.locator('#sl-chips li').count() == 2 and '四季豆' not in {r['n'] for r in rows(pg)}, f'{label}: 移除後清單沒更新')
+        ok('已移除' in pg.locator('#sl-status').inner_text(), f'{label}: 移除後沒有提示')
+        # 沒有結果
+        pg.fill('#sl-q', 'ㄅㄆㄇㄈ嗡嗡嗡'); ok('找不到' in pg.locator('#sl-results').inner_text(), f'{label}: 搜尋不到時沒有說明')
+        pg.locator('#sl-qclear').click(); ok(pg.locator('#sl-q').input_value() == '' and pg.locator('#sl-results li').count() == 0, f'{label}: 清除搜尋沒有清掉結果')
+        # Enter 直接加入第一筆
+        pg.fill('#sl-q', '白菜滷'); pg.press('#sl-q', 'Enter')
+        ok(pg.locator('#sl-chips li', has_text='白菜滷').count() == 1, f'{label}: 按 Enter 沒加入第一筆')
+        # 全部清空
+        pg.locator('#sl-clear').click()
+        ok(pg.locator('#sl-chips li').count() == 0 and not pg.locator('#sl-listbox').is_visible() and '#d=' not in pg.url, f'{label}: 全部清空沒清乾淨')
+        # 直接用網址帶入
+        pg.goto(URL + '#d=pasta_bianca,qing_jiang_yi_da_li_mian,不存在的菜'); pg.reload(); pg.wait_for_load_state('load')
+        ok(pg.locator('#sl-chips li').count() == 2, f'{label}: 網址帶菜單應只收有效的菜，實際 {pg.locator("#sl-chips li").count()}')
+        uig = {r['n'].replace('（可省）', ''): r for r in rows(pg)}
+        ew = {v[1]: v for v in expected(['pasta_bianca', 'qing_jiang_yi_da_li_mian']).values()}
+        ok(set(uig) == set(ew) and all(uig[n]['a'] == ew[n][2] for n in ew if n in uig), f'{label}: 網址帶入的清單和預期不同')
+        # 版面
+        ok(pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{label}: 頁面橫向溢出')
+        pg.fill('#sl-q', '義大利麵')
+        hh = pg.locator('.sl-add').first.evaluate('e => e.getBoundingClientRect().height'); ok(hh >= 44, f'{label}: 加入按鈕高度 {hh}')
+        ok(pg.locator('#sl-chips .sl-rm').first.evaluate('e => e.getBoundingClientRect().height') >= 40, f'{label}: 移除按鈕太小')
+        ok(pg.locator('#sl-list .sl-row label').first.evaluate('e => e.getBoundingClientRect().height') >= 44, f'{label}: 清單列太矮')
+        ok(not errs, f'{label}: 有錯誤訊息 {errs[:2]}')
+        ctx.close()
+    # 沒有 JavaScript
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False, locale='zh-TW'); pg = ctx.new_page()
+    pg.goto(URL); pg.wait_for_load_state('load')
+    ok(not pg.locator('#sl-app').is_visible() and '互動功能' in pg.locator('main').inner_text(), '沒有 JavaScript 時要顯示說明並引導到各道菜頁面')
+    ctx.close()
+    # 導覽
+    for label, vw, vh in (('桌機 1280', 1280, 900), ('手機 390', 390, 844)):
+        ctx = b.new_context(viewport={'width': vw, 'height': vh}, locale='zh-TW'); pg = ctx.new_page()
+        for other in ('index.html', 'seasonings.html', 'conversions.html', 'new.html', 'cuisine-report.html', 'recipes/sanbei_ji.html', 'shopping.html'):
+            pg.goto((DOCS / other).resolve().as_uri())
+            ln = pg.locator('header.top a.top-conv', has_text='買菜清單')
+            ok(ln.count() == 1, f'{label}: {other} 導覽列「買菜清單」應有 1 個，實際 {ln.count()}')
+            if other == 'index.html':
+                ok(pg.locator('header.top a.top-conv').count() == 5, f'{label}: 首頁導覽按鈕應為 5 個，實際 {pg.locator("header.top a.top-conv").count()}')
+            hh = pg.evaluate("document.querySelector('header.top').getBoundingClientRect().height")
+            ok(hh <= (114 if vw == 390 else 70) + 1, f'{label}: {other} 導覽列變高了（{hh}px）')
+            if other != 'shopping.html':
+                ln.first.click(); pg.wait_for_load_state('load')
+                ok(pg.url.endswith('shopping.html'), f'{label}: 從 {other} 點「買菜清單」沒進頁面')
+        ctx.close()
+    b.close()
+
+print(f'檢查 {checked} 項，失敗 {len(fails)} 項')
+sys.exit(1 if fails else 0)
