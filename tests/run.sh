@@ -30,6 +30,7 @@ run test_fridge.py          python3 tests/test_fridge.py
 run test_nav.py             python3 tests/test_nav.py
 run test_weekly.py          python3 tests/test_weekly.py
 run test_shopping_cards.py  python3 tests/test_shopping_cards.py
+run test_also_like.py       python3 tests/test_also_like.py
 if [ -f /workspace/cooking-system/pipeline/tools/lint_recipe.py ]; then
   run "lint_recipe.py --published" python3 /workspace/cooking-system/pipeline/tools/lint_recipe.py --published --site "$ROOT"
 fi

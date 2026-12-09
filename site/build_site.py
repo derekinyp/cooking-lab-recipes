@@ -791,6 +791,25 @@ def notes_html(m):
         if xs: parts.append(f'<div class="note-block"><h3 class="h3">{ttl}</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs) + '</ul></div>')
     return ''.join(parts)
 
+# ------------------------------------------------------------------ 你可能也想做（F13）
+ALSO_LIKE_PATH = ROOT / 'vocab' / 'also_like.yaml'
+ALSO_LIKE = (yaml.safe_load(ALSO_LIKE_PATH.read_text(encoding='utf-8')) or {}).get('dishes') or {} if ALSO_LIKE_PATH.exists() else {}
+ALSO_LIKE_MODELS = {}     # slug → model（main() 建好 models 後填入）
+ALSO_LIKE_PLAN = {}
+
+def also_like_html(m):
+    """食譜頁最下方的「你可能也想做」：對照檔 vocab/also_like.yaml 列出的相近菜，用首頁同一種卡片（有圖、可點）。沒有相近的菜就不放這一節。"""
+    e = ALSO_LIKE.get(m['slug']) or {}
+    cards = []
+    for r in e.get('recs') or []:
+        rm = ALSO_LIKE_MODELS.get(r['slug'])
+        if rm is None or r['slug'] == m['slug']: continue
+        cards.append(dish_card_html(rm, ALSO_LIKE_PLAN, dish_facets(rm, ALSO_LIKE_PLAN), base='../'))
+    if not cards: return ''
+    return ('\n<section class="block also-like" aria-labelledby="like-h"><h2 class="h2" id="like-h">你可能也想做</h2>'
+            '<p class="lead">做法、口味或主料相近的菜。</p>'
+            f'<ul class="dish-grid like-grid">{"".join(cards)}</ul></section>')
+
 def also_html(m):
     """代表菜頁面最下方的「也可以這樣做」：只換主食材的變體不另做頁，在這裡用一兩句寫換什麼、要調整什麼。
     資料來自說明檔 site/content/<rid>.yaml 的 also: [{name, text}]；文字過 pub_ok（過程用語整句不顯示）。"""
@@ -913,7 +932,7 @@ def recipe_page(m):
 {serving_html(m)}
 {f'<section class="block" aria-labelledby="nt-h"><h2 class="h2" id="nt-h">小提醒</h2><div class="card notes">{notes_html(m)}</div></section>' if notes_html(m) else ''}
 <section class="block" aria-labelledby="src-h"><h2 class="h2" id="src-h">參考食譜</h2><div class="card notes">{sources_html(m)}<p class="zd-small">本頁做法整理自以上公開食譜，份量與時間已依家庭廚房調整。</p></div></section>
-{also_html(m)}</main>
+{also_html(m)}{also_like_html(m)}</main>
 {FOOT}
 <script>window.ZD_CONV={json.dumps([[it.get('g_per_tbsp'), it.get('g_per_piece'), it.get('piece')] for it in CONV['items']], ensure_ascii=False)};window.ZD_KEY={json.dumps(m['slug'])};</script>
 <script src="{asset_href('../', 'site.js')}"></script>
@@ -1077,7 +1096,7 @@ def card_meta(m):
     t = total_min(m); spm = (m['ov'].get('spice') or {}).get('mode', 'none')
     return '・'.join(x for x in (f'約 {fmt_min(t)}' if t else '', servings_text(m), SPICE_LABEL[spm]) if x)
 
-def dish_card_html(m, plan, fc, pick=False):
+def dish_card_html(m, plan, fc, pick=False, base=''):
     """一張菜餚卡片（首頁、買菜清單、一週菜單共用）。pick=True 時多一個「加入」按鈕。"""
     ov = m['ov']
     btn = (f'<button type="button" class="zd-btn zd-btn--primary sl-pick" data-s="{m["slug"]}" aria-pressed="false" aria-label="加入 {E(m["name"])}">加入</button>' if pick else '')
@@ -1087,10 +1106,10 @@ def dish_card_html(m, plan, fc, pick=False):
     thumb = ''
     if photo:
         thumb = (
-            f'<img class="dc-photo" src="assets/photos/{photo["thumb"]}" width="640" height="480" '
+            f'<img class="dc-photo" src="{base}assets/photos/{photo["thumb"]}" width="640" height="480" '
             f'alt="{E(m["name"])}" decoding="async" loading="lazy">'
         )
-    return f'''<li class="dish-card card{' has-photo' if photo else ''}" data-slug="{m['slug']}" {data}><a href="recipes/{m['slug']}.html">
+    return f'''<li class="dish-card card{' has-photo' if photo else ''}" data-slug="{m['slug']}" {data}><a href="{base}recipes/{m['slug']}.html">
 {thumb}<p class="zd-kicker">{E(cuis)}</p><h2 class="h2 dc-name">{E(m['name'])}</h2>
 <p class="dc-tag">{tag_badge(m['tag'])}</p>
 <p class="dc-intro">{E(pub_ok(ov.get('card'), m['rid'] + ' card') or pub_ok(m['clean'](m['r'].get('summary') or ''), m['rid'] + ' summary') or '')}</p>
@@ -1351,8 +1370,10 @@ def main():
     # 防呆：基底（recipe.kind 不是 dish）不算「一道菜」：不進首頁清單、菜數、搜尋資料、最新食譜頁；頁面仍會產生，但沒有任何連結指向它
     dishes = [m for m in models if (m['r'].get('kind') or 'dish') == 'dish']
     by_slug = {m['slug']: m for m in dishes}
+    ALSO_LIKE_MODELS.update(by_slug)
     if weeklies: WEEKLY_HREF = 'new.html'
     plan = yaml.safe_load((SITE / 'plan.yaml').read_text(encoding='utf-8'))
+    ALSO_LIKE_PLAN.update(plan or {})
     pages = {'index.html': index_page(dishes, plan), 'conversions.html': conversions_page(), 'seasonings.html': seasonings_page(), 'progress.html': redirect_page('index.html', '振達廚房・食譜')}
     pages['new.html'] = new_page(weeklies, by_slug)
     _pf, _pc = finder_block(dishes, plan, pick=True)

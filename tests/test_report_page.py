@@ -37,7 +37,7 @@ def ok(cond, msg):
     checked += 1
     if not cond: fails.append(msg)
 
-TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles', 'seasoning']
+TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles', 'seasoning', 'similar']
 TABS = ['川', '魯', '粵', '蘇', '浙', '閩', '湘', '徽', '台式家常', '義大利', '法國', '美國']
 GONE = [
     '請你決定', '四條路', '外部語料', '維持不加菜', '只補樣本不足的四組', '再加強八大較弱各系', 'Kimi', 'Gemini',
@@ -155,7 +155,7 @@ with sync_playwright() as p:
         pg.evaluate("() => document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager')")
         pg.wait_for_timeout(1500)
         imgs = pg.evaluate("() => [...document.querySelectorAll('.rep img')].map(i => [i.getAttribute('src'), i.naturalWidth, i.alt.length])")
-        ok(len(imgs) == 14, f'{label}: 報告頁圖片應有 14 張，實際 {len(imgs)}')
+        ok(len(imgs) == 16, f'{label}: 報告頁圖片應有 16 張（含 F13 新增 2 張），實際 {len(imgs)}')
         for s, w, a in imgs:
             ok(w > 0, f'{label}: 圖沒載入 {s}'); ok(a > 10, f'{label}: 圖缺替代文字 {s}')
         # 三張倍率圖與對應圖說不能有顯著星號（刀工圖仍可有星號，不在此列）
@@ -171,6 +171,19 @@ with sync_playwright() as p:
             raw = png.read_bytes()
             ok('★'.encode('utf-8') not in raw and '星號'.encode('utf-8') not in raw,
                f'{label}: 圖檔 {name} 內嵌了顯著星號文字')
+
+        # 6b 哪些菜彼此相近（F13）：兩張圖、手機改用直式圖、文字不寫權重／門檻／分數
+        ok(pg.locator('section#similar').count() == 1, f'{label}: 應有「哪些菜彼此相近」一節')
+        for desk, mob in (('f13-groups', 'f13-groups-mobile'), ('f13-combos', 'f13-combos-mobile')):
+            src = pg.evaluate("(n) => { const i=[...document.querySelectorAll('section#similar img')].find(x => (x.getAttribute('src')||'').includes(n + '.png')); if(!i) return null; const so=i.closest('picture') && i.closest('picture').querySelector('source'); return [i.currentSrc.split('/').pop(), so ? so.getAttribute('srcset') : null, so ? so.getAttribute('media') : null]; }", desk)
+            ok(src is not None, f'{label}: 缺少 {desk} 圖')
+            if src:
+                want = mob + '.png' if w <= 760 else desk + '.png'
+                ok(src[0] == want, f'{label}: {desk} 實際顯示 {src[0]}，應為 {want}')
+                ok(src[1] and mob in src[1] and src[2] == '(max-width: 760px)', f'{label}: {desk} 沒有用 <picture> 切換手機直式圖 {src}')
+        txt = pg.locator('section#similar').inner_text()
+        for word in ('權重', '門檻', '分數', '相似度', 'Jaccard'):
+            ok(word not in txt, f'{label}: 「哪些菜彼此相近」出現技術用語「{word}」')
 
         # 7 調味料要先備哪些（F14）：兩個版本各一張圖、註記、只加新區塊
         import json as _json
