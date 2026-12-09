@@ -13,7 +13,7 @@ if (cmd === 'plan') {
   for (let s = 1; s <= +arg; s++) {
     const p = W.plan(data, s);
     out.push({ seed: s, days: p ? p.days : null, bad: p ? W.check(data, p) : ['null'],
-      nights: p ? p.days.map((l, d) => data.cfg.weekend.indexOf(d) >= 0 ? null : W.schedule(data, l)) : null });
+      nights: p ? p.days.map((l) => W.schedule(data, l)) : null });
   }
   console.log(JSON.stringify(out));
 } else if (cmd === 'swap') {
@@ -27,7 +27,7 @@ if (cmd === 'plan') {
   console.log(JSON.stringify(out));
 } else if (cmd === 'night') {
   const slugs = JSON.parse(arg), r = W.nightOk(data, 0, slugs), sc = W.schedule(data, slugs);
-  console.log(JSON.stringify({ ok: r.ok, why: r.why, total: sc.total, tasks: sc.tasks }));
+  console.log(JSON.stringify({ ok: r.ok, why: r.why, total: sc.total, hands: sc.hands, rc: sc.rc || null, tasks: sc.tasks }));
 } else if (cmd === 'decode') {
   console.log(JSON.stringify(W.decode(data, arg)));
 }

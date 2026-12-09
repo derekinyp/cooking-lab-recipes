@@ -6,13 +6,14 @@ version: 1
 weeknight_dishes: 2            # 平日每晚幾道菜（配飯）
 weeknight_soups: 1             # 平日每晚幾道湯
 weekend_prefer_long: true      # 週末是否偏好超過 20 分鐘的菜（只是偏好，沒有也照排）
-dishes_per_weekend_day: 1      # 週末每天幾道菜（週末不排湯）
+weekend_dishes: 2              # 週末每天幾道菜（振達 2026-12-09 15:26：週末也是兩道菜＋一道湯）
+weekend_soups: 1               # 週末每天幾道湯
 
 # ── 平日（週一到週五）的硬規則 ──
 weekday_max_min: 20            # 平日每一項（每道菜、每道湯）最多幾分鐘
 weeknight_total_max_min: 30    # 平日一晚從開始備料到全部上桌，最多幾分鐘（照下面的流程排出來算）
 one_wok_per_night: true        # 同一晚不能有兩項都要用炒鍋
-weekend_max_min: 120           # 週末每道菜最多幾分鐘（假設值，待確認）
+weekend_max_min: 120           # 週末每一項（菜、湯）最多幾分鐘（振達 2026-12-09 15:26 保留）
 days: [週一, 週二, 週三, 週四, 週五, 週六, 週日]
 weekend_days: [週六, 週日]
 # 偏好的力度（只影響被排到的機率，不是硬規則）
@@ -28,7 +29,9 @@ staple_name_terms: [飯, 麵, 粥, 丼, 米粉, 河, 餅, 餃, 抄手, 水餃, �
 # 炒鍋、平底鍋要一直顧著（你的手被占住），湯鍋煮湯、電鍋是放著等（你的手可以去備別的料）。
 # 同一時間最多 2 個爐上的鍋；炒鍋、平底鍋、湯鍋、電鍋各一個，同一時間只能做一件事。
 burners: 2
-rice_mode: cooker              # cooker＝飯在電鍋裡煮（占電鍋 rice_cooker_min 分鐘，從第 0 分鐘開始）；ready＝飯已煮好，電鍋是空的
+rice_mode: ready               # ready＝飯事先煮好，電鍋是空的（振達 2026-12-09 15:26 選 B）；cooker＝飯在電鍋裡煮（占電鍋 rice_cooker_min 分鐘）
+early_cooker_soup: true        # 電鍋湯可以提早下電鍋：放著燜的時間不算，平日只算你動手的時間（每項 ≤20 分鐘）
+dinner_time: "19:00"           # 開飯時間（假設值，待振達確認）：用來把「開飯前 N 分鐘先下電鍋」換算成幾點
 rice_cooker_min: 25
 heat_fallback_share: 0.5       # 食譜沒寫某一段上爐的時間時，用「總時間的一半，平分各段」估
 attended_equipment: [wok, pan]  # 要一直顧著的鍋

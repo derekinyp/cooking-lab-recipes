@@ -198,16 +198,21 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
                'p': pf['p'], 'g': pf['g'], 'st': 1 if (staple and not soup) else 0}
         heat = sum(x for _, x in pf['g'])
         row['q'] = 1 if (soup and (any(e == 3 for e, _ in pf['g']) or heat <= rules['soup_quick_heat_min'])) else 0
+        att = [EQ.index(x) for x in rules['attended_equipment']]
+        row['h'] = pf['p'] + sum(x for e, x in pf['g'] if e in att)          # 你動手的分鐘數：備料＋要一直顧的炒鍋、平底鍋
+        row['rc'] = 1 if (soup and any(e == 3 for e, _ in pf['g'])) else 0    # 電鍋湯
         rows.append(row)
     days = rules['days']
     wk = [d for d in days if d not in rules['weekend_days']]
     nd, ns = int(rules['weeknight_dishes']), int(rules['weeknight_soups'])
-    slots = [['d'] * nd + ['s'] * ns if d in wk else ['d'] * int(rules['dishes_per_weekend_day']) for d in days]
+    ed, es = int(rules['weekend_dishes']), int(rules['weekend_soups'])
+    slots = [['d'] * nd + ['s'] * ns if d in wk else ['d'] * ed + ['s'] * es for d in days]
     cfg = {'days': days, 'weekend': [days.index(d) for d in rules['weekend_days']], 'slots': slots,
            'preferLong': bool(rules['weekend_prefer_long']), 'wdMax': int(rules['weekday_max_min']),
            'weMax': int(rules['weekend_max_min']), 'nightMax': int(rules['weeknight_total_max_min']),
            'oneWok': bool(rules['one_wok_per_night']), 'burners': int(rules['burners']),
            'rice': rules['rice_mode'], 'riceMin': int(rules['rice_cooker_min']),
+           'early': bool(rules['early_cooker_soup']), 'dinner': str(rules['dinner_time']),
            'attended': [EQ.index(x) for x in rules['attended_equipment']],
            'favBoost': rules['favorite_boost'], 'longBoost': rules['weekend_long_boost'],
            'soupBoost': rules['soup_quick_boost'], 'stapleW': rules['staple_weight'],
@@ -222,7 +227,7 @@ def week_page(data, pool_html, head, topbar, FOOT, E, asset_href):
     body = f'''{topbar('')}
 <main class="wrap">
 <header class="hero card"><p class="zd-kicker">{WEEK_TITLE}</p><h1 class="dish-name">這週晚餐吃什麼？</h1>
-<p class="intro">幫你排好一週七天的晚餐。平日每晚兩道菜加一道湯配飯，每一樣 {c['wdMax']} 分鐘內做得完，整晚從備料到上桌約 {c['nightMax']} 分鐘內（兩口爐加電鍋排得過來）；週末可以慢慢做。菜都不辣不麻（或辣和麻可以不放），連兩天不會用到同一種主料。不喜歡就按「換一道」。</p></header>
+<p class="intro">幫你排好一週七天的晚餐。每天晚上兩道菜加一道湯配飯。平日每一樣你動手 {c['wdMax']} 分鐘內，整晚你動手約 {c['nightMax']} 分鐘內；週末每一樣 {c['weMax']} 分鐘內，可以慢慢做。飯事先煮好，電鍋空著；電鍋湯可以提早下電鍋，流程裡會寫開飯前幾分鐘要先下。菜都不辣不麻（或辣和麻可以不放），連兩天不會用到同一種主料。不喜歡就按「換一道」。</p></header>
 <noscript><p class="card wk-card">這一頁需要瀏覽器的互動功能才能排菜單，目前好像被關掉了。回到<a href="index.html">全部菜色</a>自己挑菜也可以。</p></noscript>
 <div id="wk-app" hidden>
 <section class="card wk-card" aria-label="操作">
