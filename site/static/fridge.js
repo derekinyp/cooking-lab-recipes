@@ -1,11 +1,11 @@
-/* 冰箱找菜：手上有的食材 → 可以做的菜與缺的主料。比對規則在上半（網頁和測試共用），下半是畫面。 */
+/* 冰箱找菜：手上有的食材 → 可以做的菜與少了的主料。比對規則在上半（網頁和測試共用），下半是畫面。 */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api; else root.ZDFridge = api;
 })(this, function () {
   function norm(s) { return String(s || '').replace(/\s+/g, '').toLowerCase(); }
 
-  // 輸入框打字 → 符合的食材選項（名稱或別名：完全相同 > 開頭相同 > 包含；輸入的字裡含有完整名稱也算，例如打「五花肉片」找到「五花肉」）
+  // 在輸入欄打字 → 符合的食材選項（名稱或別名：完全相同 > 開頭相同 > 包含；輸入的字裡含有完整名稱也算，例如打「五花肉片」找到「五花肉」）
   function suggest(data, q, skip) {
     q = norm(q); skip = skip || {};
     if (!q) return [];
@@ -117,7 +117,7 @@
         var li = el('li', 'fr-dish'), a = el('a', 'fr-dish-a', d.n); a.href = 'recipes/' + d.s + '.html';
         li.appendChild(a);
         var sub = [d.r, d.m].filter(Boolean).join('・'); if (sub) li.appendChild(el('span', 'fr-dish-d', sub));
-        if (d.miss.length) li.appendChild(el('span', 'fr-dish-m', '還缺：' + d.miss.join('、')));
+        if (d.miss.length) li.appendChild(el('span', 'fr-dish-m', '還差：' + d.miss.join('、')));
         ul.appendChild(li);
       });
       sec.appendChild(ul);

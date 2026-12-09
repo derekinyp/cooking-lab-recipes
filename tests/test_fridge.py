@@ -151,11 +151,11 @@ for k, combo in enumerate(COMBOS, 1):
     for lv in range(3):
         got = {x['s']: sorted(x['miss']) for x in r[lv]}
         want = {s: v[0] for s, v in e[lv].items()}
-        ok(got == want, f'組合 {k} {combo} 缺 {lv} 樣：多 {sorted(set(got) - set(want))[:3]} 少 {sorted(set(want) - set(got))[:3]}')
+        ok(got == want, f'組合 {k} {combo} 差 {lv} 樣：多 {sorted(set(got) - set(want))[:3]} 少 {sorted(set(want) - set(got))[:3]}')
         # 順序：吃到的主料多的在前，同分依菜名
         keys = [(-e[lv][x['s']][1], B.__dict__.get('x', 0)) for x in r[lv] if x['s'] in e[lv]]
         used_seq = [e[lv][x['s']][1] for x in r[lv] if x['s'] in e[lv]]
-        ok(used_seq == sorted(used_seq, reverse=True), f'組合 {k} 缺 {lv} 樣：排序不是「用到手邊食材多的在前」')
+        ok(used_seq == sorted(used_seq, reverse=True), f'組合 {k} 差 {lv} 樣：排序不是「用到手邊食材多的在前」')
     ok(len(r[0]) + len(r[1]) + len(r[2]) > 0, f'組合 {k} 完全沒結果')
     print(f'  組合 {k} {combo}：{len(r[0])} / {len(r[1])} / {len(r[2])}')
 
@@ -242,12 +242,12 @@ with sync_playwright() as p:
         ok(pg.locator('#fr-chips li').count() == 2, f'{label}: 點常用食材沒加入')
         ok('fanqie_chaodan' in dishes_in(pg, 0), f'{label}: 雞蛋＋番茄應該能做番茄炒蛋')
         ok(pg.locator('#fr-quick button', has_text='雞蛋').first.get_attribute('aria-pressed') == 'true', f'{label}: 已加入的常用食材要顯示選取')
-        ok('還缺：馬鈴薯' in sec(pg, 1).inner_text(), f'{label}: 只差 1 樣的卡片要寫缺什麼')
+        ok('還差：馬鈴薯' in sec(pg, 1).inner_text(), f'{label}: 只差 1 樣的卡片要寫缺什麼')
         ok('5 道' in sec(pg, 0).locator('h2').inner_text(), f'{label}: 現在就能做應為 5 道：{sec(pg, 0).locator("h2").inner_text()}')
         # 結果和程式算的一致
         want = cli('match', json.dumps(['番茄', '雞蛋'], ensure_ascii=False))
         for lv in range(3):
-            ok(dishes_in(pg, lv)[:12] == [x['s'] for x in want[lv]][:12], f'{label}: 缺 {lv} 樣畫面與預期不同')
+            ok(dishes_in(pg, lv)[:12] == [x['s'] for x in want[lv]][:12], f'{label}: 差 {lv} 樣畫面與預期不同')
         # 移除
         pg.locator('#fr-chips .fr-rm[aria-label="移除 雞蛋"]').click()
         ok(pg.locator('#fr-chips li').count() == 1 and 'fanqie_chaodan' not in dishes_in(pg, 0), f'{label}: 移除雞蛋後番茄炒蛋應變成只差 1 樣')
