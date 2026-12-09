@@ -1,0 +1,266 @@
+# F7 依冰箱食材找菜：食材家族對照檔（由 plans/extensions/f7/gen_fridge_groups.py 產生；不動食譜）
+# members：手上有這個「家族」時，視為都有（例如有「豬肉」就當五花肉、里肌肉都有）。
+# generic：食譜只寫籠統名稱的食材；手上有該家族任何一種具體食材，就算符合。
+version: 1
+groups:
+- name: 豬肉
+  category: 肉品
+  generic:
+  - ing/pork
+  - ing/pork_lean
+  members:
+  - ing/pork
+  - ing/pork_belly
+  - ing/pork_belly_slice
+  - ing/pork_chop
+  - ing/pork_fat
+  - ing/pork_hard_rib
+  - ing/pork_hock
+  - ing/pork_lean
+  - ing/pork_leg
+  - ing/pork_leg_diced
+  - ing/pork_leg_lean
+  - ing/pork_loin
+  - ing/pork_minced
+  - ing/pork_ribs
+  - ing/pork_shoulder
+  - ing/pork_shoulder_butt
+  - ing/pork_sliced
+  - ing/pork_spare_ribs
+  - ing/pork_strips
+  - ing/pork_tenderloin
+- name: 牛肉
+  category: 肉品
+  generic:
+  - ing/beef
+  - ing/beef_lean
+  members:
+  - ing/beef
+  - ing/beef_brisket
+  - ing/beef_fillet
+  - ing/beef_lean
+  - ing/beef_minced_coarse
+  - ing/beef_rib_finger
+  - ing/beef_round
+  - ing/beef_round_slices
+  - ing/beef_shank
+  - ing/beef_slices
+  - ing/beef_stewing_meat
+  - ing/beef_tafelspitz
+  - ing/beef_tenderloin
+  - ing/ground_beef
+  - ing/ribeye_steak
+- name: 雞肉
+  category: 肉品
+  generic:
+  - ing/chicken
+  members:
+  - ing/black_boned_chicken
+  - ing/chicken
+  - ing/chicken_breast
+  - ing/chicken_breast_bone_in
+  - ing/chicken_leg
+  - ing/chicken_leg_bone_in
+  - ing/chicken_thigh
+  - ing/chicken_thigh_breast
+  - ing/chicken_wing
+  - ing/old_chicken
+  - ing/wenchang_chicken
+  - ing/white_cut_chicken
+  - ing/whole_chicken
+  - ing/young_chicken
+- name: 鴨肉
+  category: 肉品
+  generic:
+  - ing/duck
+  - ing/duck_meat
+  members:
+  - ing/duck
+  - ing/duck_breast
+  - ing/duck_leg
+  - ing/duck_meat
+  - ing/roast_duck
+  - ing/whole_duck
+- name: 羊肉
+  category: 肉品
+  generic:
+  - ing/lamb
+  members:
+  - ing/french_rack_lamb
+  - ing/ground_lamb
+  - ing/lamb
+  - ing/mutton
+- name: 蝦
+  category: 海鮮
+  generic:
+  - ing/shrimp
+  members:
+  - ing/large_shrimp
+  - ing/river_shrimp
+  - ing/shrimp
+  - ing/shrimp_shell_on
+  - ing/small_shrimp
+  - ing/white_shrimp
+- name: 魚
+  category: 海鮮
+  generic:
+  - ing/fresh_fish
+  - ing/fish_whole
+  - ing/fish
+  - ing/white_fish_fillet
+  members:
+  - ing/belt_fish
+  - ing/cod
+  - ing/crucian_carp
+  - ing/dace
+  - ing/dace_flesh
+  - ing/fish
+  - ing/fish_whole
+  - ing/flounder
+  - ing/fresh_fish
+  - ing/grass_carp
+  - ing/grouper
+  - ing/mackerel
+  - ing/mandarin_fish
+  - ing/salmon
+  - ing/salmon_fillet
+  - ing/sea_bass
+  - ing/sea_bream
+  - ing/seabass
+  - ing/tilapia
+  - ing/tilapia_fillet
+  - ing/tuna
+  - ing/white_fish_fillet
+  - ing/white_pomfret
+  - ing/whitebait
+  - ing/ya_fish
+  - ing/yellow_croaker
+  - ing/yellow_croaker_fish
+- name: 蟹
+  category: 海鮮
+  generic: []
+  members:
+  - ing/blue_crab
+  - ing/crab_roe_meat
+  - ing/small_crab
+  - ing/three_spot_crab
+- name: 貝類
+  category: 海鮮
+  generic: []
+  members:
+  - ing/abalone
+  - ing/clam
+  - ing/live_mussels
+  - ing/mussel
+  - ing/oyster
+  - ing/razor_clam
+  - ing/scallop
+  - ing/sea_clam
+- name: 雞蛋
+  category: 蛋與乳製品
+  generic:
+  - ing/egg
+  members:
+  - ing/boiled_egg
+  - ing/egg
+  - ing/poached_egg
+- name: 豆腐
+  category: 豆製品
+  generic:
+  - ing/tofu
+  members:
+  - ing/firm_tofu
+  - ing/silken_tofu
+  - ing/tofu
+  - ing/tofu_gypsum
+- name: 起司
+  category: 蛋與乳製品
+  generic: []
+  members:
+  - ing/american_cheese
+  - ing/cheddar
+  - ing/cheese
+  - ing/colby_jack
+  - ing/cream_cheese
+  - ing/feta_cheese
+  - ing/gorgonzola
+  - ing/grated_cheese
+  - ing/gruyere
+  - ing/mozzarella
+  - ing/parmesan
+  - ing/parmesan_cheese
+  - ing/pecorino_romano
+  - ing/shredded_cheese
+  - ing/vacherin
+- name: 菇類
+  category: 蔬菜
+  generic: []
+  members:
+  - ing/baby_oyster_mushroom
+  - ing/button_mushroom
+  - ing/enoki
+  - ing/king_oyster_mushroom
+  - ing/shiitake
+  - ing/shiitake_fresh
+  - ing/shimeji
+  - ing/straw_mushroom
+- name: 義大利麵
+  category: 米麵與澱粉
+  generic:
+  - ing/dried_pasta
+  members:
+  - ing/bucatini
+  - ing/dried_pasta
+  - ing/macaroni
+  - ing/penne
+  - ing/spaghetti
+  - ing/tagliatelle
+- name: 麵條
+  category: 米麵與澱粉
+  generic:
+  - ing/wheat_noodles
+  - ing/noodles
+  members:
+  - ing/alkaline_noodle
+  - ing/cooked_noodles
+  - ing/dry_noodles
+  - ing/egg_noodle
+  - ing/egg_noodles
+  - ing/hot_pot_noodle
+  - ing/noodles
+  - ing/oil_noodles
+  - ing/ramen_noodles
+  - ing/soba_noodles
+  - ing/udon_noodle
+  - ing/wheat_noodle
+  - ing/wheat_noodles
+equivalents:
+- - ing/chicken_leg
+  - ing/chicken_thigh
+  - ing/chicken_leg_bone_in
+- - ing/chicken_breast
+  - ing/chicken_breast_bone_in
+- - ing/pork_loin
+  - ing/pork_tenderloin
+- - ing/pork_shoulder
+  - ing/pork_shoulder_butt
+- - ing/pork_minced
+  - ing/pork_ground
+- - ing/pork_spare_rib
+  - ing/pork_ribs
+  - ing/pork_spare_ribs
+- - ing/ground_beef
+  - ing/beef_minced_coarse
+- - ing/duck
+  - ing/duck_meat
+- - ing/shrimp
+  - ing/shrimp_shell_on
+  - ing/large_shrimp
+- - ing/salmon
+  - ing/salmon_fillet
+- - ing/seabass
+  - ing/sea_bass
+- - ing/yellow_croaker
+  - ing/yellow_croaker_fish
+- - ing/pork_strips
+  - ing/pork_sliced

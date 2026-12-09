@@ -320,3 +320,20 @@ a{color:var(--color-text-link)}
   .rep-callout{padding:var(--space-3) var(--space-4)}
 }
 @media print{.rep-tabs{display:none}.rep-panel[hidden]{display:block}}
+/* 冰箱找菜頁（fridge.html） */
+.fr-card{padding:var(--space-5);margin:0 0 var(--space-5)}
+#fr-app[hidden],.fr-card [hidden],.fr-card[hidden]{display:none}
+.fr-n{font-weight:var(--weight-regular);font-size:var(--zd-font-body);color:var(--color-text-muted);margin-left:var(--space-2)}
+.fr-sug,.fr-quick,.fr-chiplist,.fr-dishes{list-style:none;margin:var(--space-3) 0 0;padding:0}
+.fr-sug,.fr-quick,.fr-chiplist{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.fr-sug-b,.fr-q-b{min-height:44px;padding:0 var(--space-4);font:inherit;font-weight:var(--weight-bold);border-radius:var(--radius-pill);border:2px solid var(--color-border-strong);background:var(--color-surface-default);color:var(--color-text-default);cursor:pointer}
+.fr-sug-b{border-color:var(--color-brand-default);color:var(--color-brand-default)}
+.fr-q-b.on{border-color:var(--color-brand-default);background:var(--color-brand-tint)}
+.fr-quick-h{margin:var(--space-4) 0 0;color:var(--color-text-muted);font-size:var(--zd-font-label)}
+.fr-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-1) 0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--color-brand-default);background:var(--color-brand-tint);font-weight:var(--weight-bold)}
+.fr-rm{min-height:40px;min-width:56px;padding:0 var(--space-3);font:inherit;font-size:var(--zd-font-label);font-weight:var(--weight-bold);border-radius:var(--radius-pill);border:0;background:var(--color-surface-default);color:var(--color-brand-default);cursor:pointer}
+.fr-dish{display:flex;flex-direction:column;gap:2px;border-bottom:1px dashed var(--color-border-default);padding:var(--space-3) 0;min-height:56px}
+.fr-dish-a{font-weight:var(--weight-bold);font-size:var(--zd-font-lead);display:inline-flex;align-items:center;min-height:44px}
+.fr-dish-d{font-size:var(--zd-font-label);color:var(--color-text-muted)}
+.fr-dish-m{font-size:var(--zd-font-label);color:var(--color-brand-default);font-weight:var(--weight-bold)}
+.fr-more{margin-top:var(--space-4);min-height:48px}

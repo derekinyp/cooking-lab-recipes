@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from report_page import report_page, REPORT_HREF
+from fridge import fridge_page, build_fridge_data, FRIDGE_HREF, FRIDGE_TITLE
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
@@ -732,7 +733,8 @@ def topbar(depth='', back=True):
     sea = f'<a class="top-conv" href="{depth}seasonings.html">調味料</a>'
     conv = f'<a class="top-conv" href="{depth}conversions.html">量匙換算</a>'
     rep = f'<a class="top-conv" href="{depth}{REPORT_HREF}">菜系分析</a>'
-    links = f'{nav}{wk}{sea}{conv}{rep}'
+    frg = f'<a class="top-conv" href="{depth}{FRIDGE_HREF}">{FRIDGE_TITLE}</a>'
+    links = f'{nav}{wk}{frg}{sea}{conv}{rep}'
     lockup = (
         f'<a class="brand-lockup" href="{depth}index.html">'
         f'{BRAND_MARK}'
@@ -1339,6 +1341,7 @@ def main():
     plan = yaml.safe_load((SITE / 'plan.yaml').read_text(encoding='utf-8'))
     pages = {'index.html': index_page(dishes, plan), 'conversions.html': conversions_page(), 'seasonings.html': seasonings_page(), 'progress.html': redirect_page('index.html', '振達廚房・食譜')}
     pages['new.html'] = new_page(weeklies, by_slug)
+    pages[FRIDGE_HREF] = fridge_page(build_fridge_data(dishes, VZH, VALT, _concepts, lambda m: region_label(m, plan), card_meta, s2t), head, topbar, FOOT, E, asset_href)
     pages[REPORT_HREF] = report_page(head, topbar, FOOT, E, asset_href, SITE / 'static')
     # 舊網址（每週頁、本週菜單頁）一律轉到最新食譜
     for stem, wk in weeklies: pages[f'weekly-{stem}.html'] = redirect_page('new.html', '最新食譜')
@@ -1357,7 +1360,7 @@ def main():
     vend = SITE / 'assets' / ASSET_VER
     if '--fonts' in sys.argv:
         (vend / 'fonts').mkdir(parents=True, exist_ok=True)
-        allt = ''.join(html.unescape(re.sub(r'<[^>]+>', ' ', p) + ' '.join(re.findall(r'(?:placeholder|aria-label|title|alt)="([^"]*)"', p))) for p in pages.values()) + (SITE / 'static/site.js').read_text(encoding='utf-8') + (SITE / 'static/find.js').read_text(encoding='utf-8')
+        allt = ''.join(html.unescape(re.sub(r'<[^>]+>', ' ', p) + ' '.join(re.findall(r'(?:placeholder|aria-label|title|alt)="([^"]*)"', p))) for p in pages.values()) + (SITE / 'static/site.js').read_text(encoding='utf-8') + (SITE / 'static/find.js').read_text(encoding='utf-8') + (SITE / 'static/fridge.js').read_text(encoding='utf-8')
         build_fonts(allt, vend / 'fonts')
     shutil.copytree(vend, OUT / 'assets' / ASSET_VER)
     shutil.copy(SITE / 'static/site.css', OUT / 'assets/site.css')
@@ -1365,6 +1368,7 @@ def main():
     shutil.copy(SITE / 'static/pinyin.json', OUT / 'assets/pinyin.json')
     shutil.copy(SITE / 'static/find.js', OUT / 'assets/find.js')
     shutil.copy(SITE / 'static/report.js', OUT / 'assets/report.js')
+    shutil.copy(SITE / 'static/fridge.js', OUT / 'assets/fridge.js')
     if (SITE / 'static/report').exists(): shutil.copytree(SITE / 'static/report', OUT / 'assets/report')
     shutil.copy(SITE / 'vendor/fuse.min.js', OUT / 'assets/fuse.min.js')
     photos = SITE / 'static' / 'photos'
