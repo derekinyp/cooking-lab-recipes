@@ -1,7 +1,7 @@
 """「菜系資料探勘總報告」頁。只放一般讀者看得懂的結論與簡單數字；
 檢定指標與方法細節留在資料檔與內部對照（plans/report-section/）。
 由 build_site.py 匯入：report_page(head, topbar, foot, esc, asset_href, static_dir)。"""
-import struct
+import json, struct
 from pathlib import Path
 
 REPORT_HREF = 'cuisine-report.html'
@@ -99,11 +99,20 @@ def _png_size(path):
 def report_page(head, topbar, foot, E, asset_href, static_dir):
     fig_dir = Path(static_dir) / 'report'
 
-    def fig(name, alt, cap, title='', cls=''):
+    def fig(name, alt, cap, title='', cls='', mobile=None, mcap=''):
+        """mobile：手機（寬 760px 以下）改用的直式大字圖檔名（不含 .png）；mcap：手機圖的補充圖說。"""
         w, h = _png_size(fig_dir / f'{name}.png')
         t = f'<strong>{E(title)}</strong> ' if title else ''
-        return (f'<figure class="rep-fig card {cls}"><div class="rep-scroll"><img src="assets/report/{name}.png" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async"></div>'
-                f'<figcaption>{t}{E(cap)}</figcaption></figure>')
+        if mobile and mcap: t += f'<span class="rep-cap-d">{E(cap)}</span>'
+        img = f'<img src="assets/report/{name}.png" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">'
+        mc = ''
+        if mobile:
+            mw, mh = _png_size(fig_dir / f'{mobile}.png')
+            img = (f'<picture><source media="(max-width: 760px)" srcset="assets/report/{mobile}.png" width="{mw}" height="{mh}">'
+                   f'{img}</picture>')
+            if mcap: mc = f'<span class="rep-cap-m"> {E(mcap)}</span>'
+        return (f'<figure class="rep-fig card {cls}"><div class="rep-scroll">{img}</div>'
+                f'<figcaption>{t}{"" if (mobile and mcap) else E(cap)}{mc}</figcaption></figure>')
 
     def ul(items, cls='rep-list'):
         return f'<ul class="{cls}">' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul>'
@@ -193,8 +202,44 @@ def report_page(head, topbar, foot, E, asset_href, static_dir):
     profiles_sec = sec('profiles', '各菜系與主要國家', profiles,
                        intro='<p class="lead">只列 10 道以上的組。點選上方的菜系或國家，看該組和同一大類其他菜的比較；每句都附道數。</p>')
 
+
+    # ---------------- 調味料要先備哪些（F14；以目前上線的 386 道計）
+    F14 = json.loads((Path(__file__).resolve().parent / 'report' / 'f14_seasoning.json').read_text(encoding='utf-8'))
+    fw, fn = F14['variants']['with'], F14['variants']['no']
+    order_w = '、'.join(x['name'] for x in fw['steps'][:fw['knee_step']])
+    order_n = '、'.join(x['name'] for x in fn['steps'][:fn['knee_step']])
+    next_w = '、'.join(x[0] for x in fw['one_short']['knee'][:2])
+    n1 = fn['steps'][0]
+    def h3(t): return f'<h3 class="h3 rep-sub">{E(t)}</h3>'
+    seasoning = (
+        P(f'以目前上線的 {F14["total"]} 道計。一道菜要備的調味料都有了，才算「能做」。')
+        + callout('先備好鹽、糖、油、醬油，再照下面的順序補。',
+                  '蔥、薑、蒜、辣椒也算要備的調味料時，備到薑共 12 種，能做 94 道，約四分之一；如果蔥、薑、蒜、辣椒家裡本來就有，備到橄欖油共 9 種，就能做 97 道，約四分之一。')
+        + h3('蔥、薑、蒜、辣椒也算要備的調味料')
+        + ul([f'只有鹽、糖、油、醬油：能做 {fw["start_cum"]} 道。',
+              f'常見家裡一組（鹽、糖、油、醬油＋米酒、醋、蠔油）：只能做 {fw["common_cum"]} 道。',
+              f'再依序補{order_w}：補到{fw["steps"][fw["knee_step"]-1]["name"]}，手邊共 {fw["knee_items"]} 種，能做 {fw["knee_cum"]} 道，約四分之一。其中最後補的{fw["steps"][fw["knee_step"]-1]["name"]}，一步就多出 {fw["steps"][fw["knee_step"]-1]["new"]} 道。',
+              f'再往下補：先補{next_w.split("、")[0]}，再補{next_w.split("、")[1]}。'])
+        + fig('f14-with-aromatics',
+              f'含辛香料版：從鹽、糖、油、醬油開始，每多一種調味料後累計能做的菜數，以及每一步多出來的菜數。轉折點在第 {fw["knee_step"]} 種（{fw["steps"][fw["knee_step"]-1]["name"]}），累計能做 {fw["knee_cum"]} 道；常見家裡一組只能做 {fw["common_cum"]} 道',
+              f'上圖：每多一種調味料後，累計能做的菜數；圓圈是轉折點。◇ 是常見家裡一組（鹽、糖、油、醬油＋米酒、醋、蠔油），只能做 {fw["common_cum"]} 道。下圖：每一步多出來能做的菜數，黑框長條是轉折點那一步。',
+              '含辛香料版：每多一種調味料，能多做幾道菜', mobile='f14-with-aromatics-mobile',
+              mcap='手機版：每一列是一種調味料，由上往下依加入順序；長條是這一步多出來的菜數，右邊是累計能做的菜數，黑框是轉折點。')
+        + h3('蔥、薑、蒜、辣椒家裡本來就有')
+        + ul([f'只有鹽、糖、油、醬油：能做 {fn["start_cum"]} 道。',
+              f'常見家裡一組（鹽、糖、油、醬油＋米酒、醋、蠔油）：能做 {fn["common_cum"]} 道。',
+              f'先補{n1["name"]}，多做 {n1["new"]} 道，累計 {n1["cum"]} 道；再依序補{"、".join(x["name"] for x in fn["steps"][1:fn["knee_step"]])}。補到{fn["steps"][fn["knee_step"]-1]["name"]}，手邊共 {fn["knee_items"]} 種（不含蔥、薑、蒜、辣椒），能做 {fn["knee_cum"]} 道，約四分之一。',
+              f'再往下補：先補{fn["one_short"]["knee"][0][0]}，再補{fn["one_short"]["knee"][1][0]}。'])
+        + fig('f14-no-aromatics',
+              f'不含辛香料版：蔥、薑、蒜、辣椒當作家裡本來就有，每多一種調味料後累計能做的菜數，以及每一步多出來的菜數。轉折點在第 {fn["knee_step"]} 種（{fn["steps"][fn["knee_step"]-1]["name"]}），累計能做 {fn["knee_cum"]} 道；常見家裡一組能做 {fn["common_cum"]} 道',
+              f'畫法同上。轉折點在第 {fn["knee_step"]} 種（{fn["steps"][fn["knee_step"]-1]["name"]}），累計能做 {fn["knee_cum"]} 道；◇ 常見家裡一組能做 {fn["common_cum"]} 道。',
+              '不含辛香料版：每多一種調味料，能多做幾道菜', mobile='f14-no-aromatics-mobile',
+              mcap='手機版畫法同上。')
+    )
+
     toc = [('concl', '先講結論'), ('how', '閱讀前先知道'), ('cnwest', '中式與西方'), ('eight', '八大之內分不開的程度'),
-           ('profiles', '各菜系與主要國家')]
+           ('profiles', '各菜系與主要國家'),
+           ('seasoning', '調味料要先備哪些')]
     jump = ''.join(f'<a href="#{i}">{E(t)}</a>' for i, t in toc)
     summary = '用現有 385 道家常代表菜來看：中式和西方分得開；八大菜系之間大多分不開。本頁寫各菜系比較清楚的差別，也標明哪些只是這批食譜裡看得到的傾向。'
     body = (
@@ -206,6 +251,7 @@ def report_page(head, topbar, foot, E, asset_href, static_dir):
         f'<nav class="jump" aria-label="跳到">{jump}</nav></header>'
         + sec('concl', '先講結論', concl) + sec('how', '閱讀前先知道', how) + sec('cnwest', '中式與西方', cnwest)
         + sec('eight', '八大之內分不開的程度', eight) + profiles_sec
+        + sec('seasoning', '調味料要先備哪些', seasoning)
         + '<p class="rep-top"><a class="top-conv" href="#">回頂部</a></p>'
         '</main>'
         f'{foot}'

@@ -18,7 +18,7 @@ def ok(cond, msg):
     checked += 1
     if not cond: fails.append(msg)
 
-TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles']
+TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles', 'seasoning']
 TABS = ['川', '魯', '粵', '蘇', '浙', '閩', '湘', '徽', '台式家常', '義大利', '法國', '美國']
 GONE = [
     '請你決定', '四條路', '外部語料', '維持不加菜', '只補樣本不足的四組', '再加強八大較弱各系', 'Kimi', 'Gemini',
@@ -58,7 +58,7 @@ with sync_playwright() as p:
         pg.goto(INDEX); pg.wait_for_load_state('load')
         links = pg.locator('header.top a.top-conv', has_text='菜系分析')
         ok(links.count() == 1, f'{label}: 首頁導覽列「菜系分析」應有 1 個，實際 {links.count()}')
-        ok(pg.locator('header.top a.top-conv').count() == 5, f'{label}: 導覽只能新增一個入口（首頁預期 5 個導覽按鈕），實際 {pg.locator("header.top a.top-conv").count()}')
+        ok(pg.locator('header.top a.top-conv').count() == 6, f'{label}: 導覽只能新增一個入口（首頁預期 6 個導覽按鈕：最新食譜、買菜清單、冰箱找菜、調味料、量匙換算、菜系分析），實際 {pg.locator("header.top a.top-conv").count()}')
         links.first.click(); pg.wait_for_load_state('load')
         ok(pg.url.endswith('cuisine-report.html'), f'{label}: 點「菜系分析」沒有進報告頁：{pg.url}')
         ok('菜系資料探勘總報告' in pg.locator('h1').inner_text(), f'{label}: 報告頁標題不對')
@@ -136,7 +136,7 @@ with sync_playwright() as p:
         pg.evaluate("() => document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager')")
         pg.wait_for_timeout(1500)
         imgs = pg.evaluate("() => [...document.querySelectorAll('.rep img')].map(i => [i.getAttribute('src'), i.naturalWidth, i.alt.length])")
-        ok(len(imgs) == 12, f'{label}: 報告頁圖片應有 12 張，實際 {len(imgs)}')
+        ok(len(imgs) == 14, f'{label}: 報告頁圖片應有 14 張，實際 {len(imgs)}')
         for s, w, a in imgs:
             ok(w > 0, f'{label}: 圖沒載入 {s}'); ok(a > 10, f'{label}: 圖缺替代文字 {s}')
         # 三張倍率圖與對應圖說不能有顯著星號（刀工圖仍可有星號，不在此列）
@@ -152,6 +152,54 @@ with sync_playwright() as p:
             raw = png.read_bytes()
             ok('★'.encode('utf-8') not in raw and '星號'.encode('utf-8') not in raw,
                f'{label}: 圖檔 {name} 內嵌了顯著星號文字')
+
+        # 7 調味料要先備哪些（F14）：兩個版本各一張圖、註記、只加新區塊
+        import json as _json
+        f14 = _json.loads((ROOT / 'site' / 'report' / 'f14_seasoning.json').read_text(encoding='utf-8'))
+        sec14 = pg.locator('#seasoning')
+        ok(sec14.count() == 1, f'{label}: 應有一個「調味料要先備哪些」區塊')
+        s14 = sec14.inner_text()
+        ok('以目前上線的 386 道計' in s14, f'{label}: 新區塊應寫「以目前上線的 386 道計」')
+        ok(pg.locator('nav.jump a[href="#seasoning"]').count() == 1, f'{label}: 目錄應有「調味料要先備哪些」')
+        for name in ('f14-with-aromatics', 'f14-no-aromatics'):
+            loc = sec14.locator(f'img[src*="{name}.png"]')
+            ok(loc.count() == 1, f'{label}: 新區塊應有 {name} 圖 1 張')
+            ok((DOCS / 'assets' / 'report' / f'{name}.png').is_file(), f'{label}: 缺少圖檔 {name}')
+        ok(sec14.locator('img').count() == 2, f'{label}: 新區塊應剛好兩張圖（含／不含辛香料各一張）')
+        ok(sec14.locator('button, details, input, select').count() == 0, f'{label}: 新區塊不應有互動元件')
+        w, n = f14['variants']['with'], f14['variants']['no']
+        for must in (f"能做 {w['knee_cum']} 道", f"只能做 {w['common_cum']} 道", f"能做 {n['common_cum']} 道", f"能做 {n['knee_cum']} 道",
+                     f"手邊共 {w['knee_items']} 種", f"手邊共 {n['knee_items']} 種", '雞粉', '白醋'):
+            ok(must in s14, f'{label}: 新區塊缺「{must}」')
+        for bw in ('貪婪', '合併', '演算法', 'p 值', 'q 值', '信賴區間', '顯著', '★', '逐步加入一種能讓', '採買品項'):
+            ok(bw not in s14, f'{label}: 新區塊不應出現「{bw}」')
+        others = pg.evaluate("() => [...document.querySelectorAll('section.rep-sec')].filter(s => s.id !== 'seasoning').map(s => s.innerText).join('\\n')")
+        ok('386 道' not in others, f'{label}: 其他區塊不應改成 386 道')
+
+
+        # 8 手機版圖：<picture> 依螢幕寬度換圖（手機 390 用直式大字圖，桌機 1280 用原本的圖）
+        pics = pg.evaluate("""() => [...document.querySelectorAll('#seasoning picture')].map(p => {
+            const i = p.querySelector('img'); const s = p.querySelector('source');
+            return {cur: (i.currentSrc || '').split('/').pop(), src: i.getAttribute('src').split('/').pop(),
+                    media: s ? s.getAttribute('media') : null, msrc: s ? s.getAttribute('srcset').split('/').pop() : null,
+                    w: i.getBoundingClientRect().width, h: i.getBoundingClientRect().height, nw: i.naturalWidth, nh: i.naturalHeight};
+        })""")
+        ok(len(pics) == 2, f'{label}: 新區塊應有 2 個 <picture>，實際 {len(pics)}')
+        want_mobile = vw <= 760
+        for pc, base in zip(pics, ('f14-with-aromatics', 'f14-no-aromatics')):
+            exp = f'{base}-mobile.png' if want_mobile else f'{base}.png'
+            ok(pc['cur'] == exp, f'{label}: {base} 實際載入的圖應為 {exp}，實際 {pc["cur"]}')
+            ok(pc['src'] == f'{base}.png', f'{label}: <img> 的預設圖應是桌機版 {base}.png')
+            ok(pc['media'] == '(max-width: 760px)' and pc['msrc'] == f'{base}-mobile.png', f'{label}: <source> 設定不對：{pc["media"]} {pc["msrc"]}')
+            if pc['nw']:
+                ok(abs(pc['w'] / pc['h'] - pc['nw'] / pc['nh']) < 0.02, f'{label}: {base} 圖被拉伸（顯示 {pc["w"]:.0f}x{pc["h"]:.0f}，原圖 {pc["nw"]}x{pc["nh"]}）')
+        # 圖說：手機只顯示手機版圖說，桌機只顯示原本圖說
+        caps = pg.evaluate("""() => [...document.querySelectorAll('#seasoning figcaption')].map(c => ({
+            d: [...c.querySelectorAll('.rep-cap-d')].filter(e => e.offsetParent !== null).length,
+            m: [...c.querySelectorAll('.rep-cap-m')].filter(e => e.offsetParent !== null).length}))""")
+        for c in caps:
+            ok(c['m'] == (1 if want_mobile else 0) and c['d'] == (0 if want_mobile else 1), f'{label}: 圖說顯示不對 {c}')
+
         over = pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
         ok(over <= 1, f'{label}: 頁面橫向溢出 {over}px')
         pg.locator('a.brand-lockup').click(); pg.wait_for_load_state('load')
@@ -161,7 +209,17 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, java_script_enabled=False); pg = ctx.new_page()
     pg.goto((DOCS / 'cuisine-report.html').resolve().as_uri())
     ok(pg.locator('.rep-panel:visible').count() == len(TABS), f'沒有 JS 時應顯示全部 {len(TABS)} 個面板，實際 {pg.locator(".rep-panel:visible").count()}')
-    ctx.close(); b.close()
+    ctx.close()
+    for label, vw in (('無 JS 桌機 1280', 1280), ('無 JS 手機 390', 390)):
+        ctx = b.new_context(viewport={'width': vw, 'height': 900}, java_script_enabled=False); pg = ctx.new_page()
+        pg.goto((DOCS / 'cuisine-report.html').resolve().as_uri())
+        pg.evaluate("() => document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager')")
+        pg.locator('#seasoning').scroll_into_view_if_needed(); pg.wait_for_timeout(800)
+        curs = pg.evaluate("() => [...document.querySelectorAll('#seasoning picture img')].map(i => (i.currentSrc || '').split('/').pop())")
+        exp = [f'f14-{b_}-mobile.png' if vw <= 760 else f'f14-{b_}.png' for b_ in ('with-aromatics', 'no-aromatics')]
+        ok(curs == exp, f'{label}: 載入的圖應為 {exp}，實際 {curs}')
+        ctx.close()
+    b.close()
 
 if fails:
     print(f'失敗 {len(fails)} 項（報告頁點擊測試，共 {checked} 項檢查）：')
