@@ -71,7 +71,7 @@ items:
   - {concept: ing/eggplant, category: 蔬菜}  # 茄子
   - {concept: ing/enoki, category: 蔬菜}  # 金針菇
   - {concept: ing/flat_bean, category: 蔬菜}  # 扁豆
-  - {concept: ing/fresh_rosemary, category: 蔬菜}  # 新鮮迷迭月桂葉
+  - {concept: ing/fresh_rosemary, category: 蔬菜}  # 新鮮迷迭香
   - {concept: ing/fried_burdock, category: 蔬菜}  # 炸牛蒡
   - {concept: ing/gai_lan, category: 蔬菜}  # 芥藍
   - {concept: ing/garlic, category: 蔬菜, seasoning: 辛香料}  # 蒜
@@ -109,6 +109,7 @@ items:
   - {concept: ing/old_ginger, category: 蔬菜, seasoning: 辛香料}  # 老薑
   - {concept: ing/onion, category: 蔬菜}  # 洋蔥
   - {concept: ing/parsley, category: 蔬菜}  # 巴西里
+  - {concept: ing/parsley_root, category: 蔬菜}  # 歐芹根
   - {concept: ing/pea_shoots, category: 蔬菜}  # 豌豆苗
   - {concept: ing/perilla_leaf, category: 蔬菜}  # 芝麻葉
   - {concept: ing/potato, category: 蔬菜}  # 馬鈴薯

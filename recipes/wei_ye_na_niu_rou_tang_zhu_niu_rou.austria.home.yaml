@@ -65,7 +65,7 @@ ingredients:
   role: 輔料
   qty: {value: 1, unit: piece, raw_text: 胡蘿蔔（根） 1個, evidence: S1, status: sourced}
 - id: i_parsnip
-  concept: ing/parsley
+  concept: ing/parsley_root
   label: 歐芹根（或歐洲防風根）
   role: 輔料
   qty: {value: 1, unit: piece, raw_text: 歐洲防風或歐芹根（根） 1個, evidence: S1, status: sourced}

@@ -26,6 +26,25 @@ def _load(name):
     return yaml.load((ROOT / 'vocab' / name).read_text(encoding='utf-8'), Loader=_Y)
 
 
+COUNT_WORDS = '個顆隻尾根片塊朵罐盒包碗把瓣付條枝棵粒'      # 買得到、數得出來的單位字（和 shopping.js 的 COUNT 相同）
+_FRAC = [(0, ''), (1 / 8, '1/8'), (1 / 4, '1/4'), (1 / 3, '1/3'), (3 / 8, '3/8'), (1 / 2, '1/2'), (5 / 8, '5/8'), (2 / 3, '2/3'), (3 / 4, '3/4'), (7 / 8, '7/8'), (1, '')]
+
+
+def fr(x):
+    """清單上的數字一律不帶小數點：5 以上取整數，5 以下用整數或分數（1/4、1/2、1 1/2…）。"""
+    if x >= 5:
+        return str(int(x + 0.5))
+    w = int(x + 1e-9); f = x - w
+    best = min(_FRAC, key=lambda t: abs(t[0] - f))
+    if best[0] == 1:
+        w, lab = w + 1, ''
+    else:
+        lab = best[1]
+    if w == 0 and not lab:
+        lab = '1/4'
+    return (str(w) + ' ' + lab).strip() if w and lab else (str(w) if w else lab)
+
+
 def first_concept(c):
     return D.first_concept(c)
 
@@ -57,10 +76,9 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
     est = _load('unit_estimates.yaml') if (ROOT / 'vocab' / 'unit_estimates.yaml').exists() else {}
     for e in est.get('per_ingredient') or []:          # 沒有重量的「1 把」「1 塊」：補每單位幾克（unit_conv 已有的不覆蓋）
         cv.per[e['concept']].setdefault(e['unit'], float(e['g']))
-    disp = {}
-    for d in est.get('display') or []:                 # 新鮮香草以匙、杯量：清單顯示大匙，不轉毫升
-        for c in d['concepts']:
-            disp[c] = [d['word'], d['ml_per_unit'], d['small_word'], d['small_ml_per_unit']]
+    herbs = {c for d in est.get('display') or [] for c in d['concepts']}      # 新鮮香草：只用匙，不轉毫升也不轉公克
+    liquids = set(est.get('liquid_ml') or [])                                  # 真的是液體：維持毫升
+    count_word = est.get('count_word') or {}                                   # 數量字（例如鮑魚寫「隻」）
     mg = _load('shopping_merge.yaml') if (ROOT / 'vocab' / 'shopping_merge.yaml').exists() else {}
     cat_names = [c['name'] for c in meta['categories']]
     cat_idx = {n: k for k, n in enumerate(cat_names)}
@@ -96,8 +114,9 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
         e = {'k': c, 'n': vzh.get(c) or label_of.get(c) or c, 'c': cat_idx[it['category']], 's': 1 if it.get('staple') else 0}
         if b:
             e['b'] = b; e['w'] = w
-            if b == 'ml' and c in disp:
-                e['du'] = disp[c]
+            if b == 'ml' and c not in liquids:
+                dens = cv.density(c)         # 粉類、醬料、香草：不顯示毫升，改大匙／小匙（量大時改公克）
+                e['du'] = {'h': 1 if c in herbs else 0, 'd': round(dens, 4) if dens else 0}
         con.append(e)
 
     def to_base(c, u, v):
@@ -159,8 +178,8 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                 mn, mx = q.get('min'), q.get('max')
                 if is_list and (mn is not None or mx is not None) and q.get('unit') and q['unit'] not in D.NOT_AMOUNT:
                     w = unit_word(q['unit'], i.get('label') or '') or UNIT_FALLBACK.get(q['unit'], q['unit'])
-                    a = ('{:g}'.format(mn) if mn is not None else '')
-                    b_ = ('{:g}'.format(mx) if mx is not None else '')
+                    a = (fr(mn) if mn is not None else '')
+                    b_ = (fr(mx) if mx is not None else '')
                     lines.append([ci, None, flags, f'{a}–{b_} {w}'.strip() if a and b_ else f'{a or b_} {w}'.strip()])
                 else:
                     lines.append([ci, None, flags, None])        # 適量、少許、沒寫量：只列名稱
@@ -170,11 +189,16 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                 nv, approx = to_base(c, u, v)
                 if nv is None:
                     w = unit_word(u, i.get('label') or '') or UNIT_FALLBACK.get(u, u)
-                    lines.append([ci, None, flags, ('{:g}'.format(round(v, 2)) + ' ' + w)])
+                    lines.append([ci, None, flags, fr(v) + ' ' + w])
                 else:
                     if approx:
                         flags |= 2
                     lines.append([ci, round(nv, 3), flags, None])
+            cinfo = None       # 數得出來的單位（隻、片、把…）：[食譜寫的數量, 數量字]，清單顯示「4 隻（約 120 公克）」「薑 3 片」
+            if len(lines) > n0 and v is not None and lines[-1][1] is not None and u not in D.MASS and u != 'liang' and u not in D.VOLUME_UNITS:
+                cw_ = (count_word.get(c) if u == 'piece' else None) or unit_word(u, i.get('label') or '') or UNIT_FALLBACK.get(u, u)
+                if len(cw_) == 1 and cw_ in COUNT_WORDS:
+                    cinfo = [v, cw_]
             if c in grp_of and len(lines) > n0:
                 g_, mem_ = grp_of[c]
                 label_ = i.get('label') or ''
@@ -182,17 +206,17 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                 # 第 7 格：小字裡「這道菜怎麼用」的份量（照食譜寫的數字與單位，換算人數時在網頁裡按比例乘）
                 nt = None
                 if v is not None:
-                    w_ = unit_word(u, label_) or UNIT_FALLBACK.get(u, u)
-                    vv_ = round(v, 2)
-                    vt_ = f'{vv_:g}'
-                    nt = f'{vt_} {w_}'.strip()
+                    w_ = (count_word.get(c) if u == 'piece' else None) or unit_word(u, label_) or UNIT_FALLBACK.get(u, u)
+                    nt = f'{fr(v)} {w_}'.strip()
                 elif lines[-1][3]:
                     nt = lines[-1][3]
                 elif q.get('qualitative'):
                     nt = str(q['qualitative'])
                 if ba is not None and u != g_['unit'] and not (g_['unit'] == 'g' and (u in D.MASS or u == 'liang')):
                     lines[-1][2] |= 4          # 這一行是用常見重量換成購買單位的（不是食譜直接寫的單位）→ 合併後的量寫「約」
-                lines[-1] = lines[-1] + [form_of(mem_, label_), round(ba, 4) if ba is not None else None, nt]
+                lines[-1] = lines[-1][:4] + [form_of(mem_, label_), round(ba, 4) if ba is not None else None, nt] + (cinfo or [])
+            elif cinfo and base.get(c) == 'g' and len(lines) > n0:
+                lines[-1] = lines[-1] + [None, None, None] + cinfo
         rec = search_record(m)
         sv = (m['r'].get('servings') or {}).get('value')
         out_dishes.append({'s': m['slug'], 'n': m['name'], 'r': region_label(m), 'l': lines, 'q': rec,

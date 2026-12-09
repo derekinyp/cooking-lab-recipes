@@ -40,6 +40,18 @@ display:
     concepts: [ing/parsley, ing/italian_parsley, ing/chive, ing/fresh_rosemary, ing/night_fragrant_flower]
     basis: 新鮮香草、葉菜在食譜裡用匙、杯量；清單轉成毫升沒人量得出來，改顯示大匙
 
-# 這次檢查過、但不換算、清單照食譜原文留文字的行
-left_as_text:
-  - {concept: ing/parsley, unit: piece, dish: wei_ye_na_niu_rou_tang_zhu_niu_rou, why: 歐芹根（根莖）被標成香草巴西里的概念，換成大匙會變成葉子；留「1 個」}
+# 液體：食譜用毫升、杯量，清單維持毫升／公升。基準是毫升的食材，不在這裡也不在上面香草名單的（粉類、醬料等）一律改顯示大匙／小匙，
+# 量大（60 毫升以上）且有密度時改公克，沒有密度時改杯；任何情況都不出現毫升。
+liquid_ml: [ing/milk, ing/half_and_half, ing/double_cream, ing/fresh_cream]
+
+# 數量字：食譜單位是泛稱的「個」（piece）、但這樣的東西買的時候該用別的字（清單顯示「4 隻（約 120 公克）」）；食譜自己寫片、根、把的不受影響
+count_word:
+  ing/abalone: 隻
+  ing/bird_chili: 條
+  ing/water_chestnut: 顆
+  ing/a_choy: 根
+  ing/napa_cabbage: 顆
+  ing/ginger: 塊
+
+# 這次檢查過、但不換算、清單照食譜原文留文字的行（目前沒有：歐芹根已改成自己的食材 ing/parsley_root，清單寫「1 個」）
+left_as_text: []

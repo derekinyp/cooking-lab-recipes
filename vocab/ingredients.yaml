@@ -666,7 +666,7 @@ concepts:
   - {id: ing/salt_and_pepper, zh: 鹽及研磨胡椒, note: "英式牧羊人派 2026-12-02"}
   - {id: ing/greek_yogurt, zh: 希臘優格, note: "英式牧羊人派 2026-12-02"}
   - {id: ing/ground_meat, zh: 牛絞肉或羊絞肉, note: "英式牧羊人派 2026-12-02"}
-  - {id: ing/fresh_rosemary, zh: 新鮮迷迭月桂葉, note: "英式牧羊人派 2026-12-02"}
+  - {id: ing/fresh_rosemary, zh: 新鮮迷迭香, note: "英式牧羊人派 2026-12-02"}
   - {id: ing/irish_stout, zh: 愛爾蘭黑啤酒, note: "英式牧羊人派 2026-12-02"}
   - {id: ing/crispy_batter_flour, zh: 脆漿粉, note: "美式炸雞 2026-12-02"}
   - {id: ing/razor_clam, zh: 老蟶, note: "福州插蟶 2026-12-02"}
@@ -850,3 +850,4 @@ concepts:
   - {id: ing/ground_lamb, zh: 羊絞肉, broader: ing/lamb, note: "英式牧羊人派 2026-12-05；牛絞肉寫為替換說明"}
   - {id: ing/medium_grain_rice, zh: 中粒米, note: "葡式海鮮燉飯 2026-12-05；卡羅利諾米或義大利米，與在來米（ing/rice）不同"}
   - {id: ing/bean_sprout, zh: 豆芽, note: "乾炒牛河 2026-12-05；泛用豆芽，原文未分綠或黃；與綠豆芽（ing/bean_sprouts）、黃豆芽（ing/soybean_sprouts）分開"}
+  - {id: ing/parsley_root, zh: 歐芹根, note: "維也納牛肉湯 2026-12-09；根莖（漢堡根），不是巴西里的葉子；原文「歐洲防風或歐芹根」"}

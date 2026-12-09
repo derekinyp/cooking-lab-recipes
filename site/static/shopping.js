@@ -3,33 +3,49 @@
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api; else root.ZDShop = api;
 })(this, function () {
-  // 數量四捨五入：公克、毫升 10 以下抓 0.5、其餘抓 5；一千以上改公斤、公升（抓 0.1）；其他單位 5 以下抓 0.5、5 以上取整數。
-  function roundAmt(v, base) {
+  // 清單上的數字一律不帶小數點。公克、毫升：10 以下取整數、其餘抓 5；一千以上寫成「3 公斤 500 公克」（抓 100 公克）。
+  // 數得出來的單位（顆、片、根…）：5 以下往上取整數、5 以上四捨五入；不到 1 就寫 1。其他單位取整數，最少 1。
+  var COUNT = '個顆隻尾根片塊朵罐盒包碗把瓣付條枝棵粒';
+  function isCountWord(w) { return !!w && w.length === 1 && COUNT.indexOf(w) >= 0; }
+  function amt(v, base, word) {
     if (base === 'g' || base === 'ml') {
-      if (v >= 1000) { var big = Math.round(v / 100) / 10; return { n: big, unit: base === 'g' ? '公斤' : '公升', changed: Math.abs(big * 1000 - v) > 0.5 }; }
-      var step = v < 10 ? 0.5 : 5, r = Math.round(v / step) * step;
-      if (r === 0) r = step;
-      return { n: r, unit: null, changed: Math.abs(r - v) > 0.05 };
+      var kw = base === 'g' ? ['公斤', '公克'] : ['公升', '毫升'];
+      if (v >= 1000) {
+        var r = Math.round(v / 100) * 100, k = Math.floor(r / 1000), rem = r - k * 1000;
+        return { txt: k + ' ' + kw[0] + (rem ? ' ' + rem + ' ' + kw[1] : ''), changed: Math.abs(r - v) > 0.5 };
+      }
+      var n = v < 10 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5;
+      return { txt: n + ' ' + word, changed: Math.abs(n - v) > 0.05 };
     }
-    var h = v >= 5 ? Math.round(v) : Math.max(0.5, Math.round(v * 2) / 2);
-    return { n: h, unit: null, changed: Math.abs(h - v) > 0.01 };
+    if (v < 1) return { txt: '1 ' + word, changed: false, exact: true };   // 不到 1 就寫 1，不加「約」
+    var m = isCountWord(word) ? (v < 5 ? Math.ceil(v - 1e-9) : Math.round(v)) : Math.max(1, Math.round(v));
+    return { txt: m + ' ' + word, changed: Math.abs(m - v) > 0.01 };
   }
-  function numText(n) { return String(Math.round(n * 10) / 10); }
+  // 食譜原文裡的數字（也可能是 1/4、1 1/2 這樣的分數）：換算人數時一起換算；不用小數
+  var FRAC = [[0, ''], [1 / 8, '1/8'], [1 / 4, '1/4'], [1 / 3, '1/3'], [3 / 8, '3/8'], [1 / 2, '1/2'], [5 / 8, '5/8'], [2 / 3, '2/3'], [3 / 4, '3/4'], [7 / 8, '7/8'], [1, '']];
+  function fracFmt(x, ceil) {
+    if (ceil) return String(Math.max(1, Math.ceil(x - 1e-9)));
+    if (x >= 5) return String(Math.round(x));
+    var w = Math.floor(x + 1e-9), f = x - w, best = FRAC[0];
+    FRAC.forEach(function (t) { if (Math.abs(t[0] - f) < Math.abs(best[0] - f)) best = t; });
+    var lab = best[1];
+    if (best[0] === 1) { w += 1; lab = ''; }
+    if (w === 0 && !lab) lab = '1/4';
+    return w && lab ? w + ' ' + lab : (w ? String(w) : lab);
+  }
+  var NUMRE = /(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)|\d+(?:\.\d+)?/g;
+  function numOf(m, w1, n1, d1, n2, d2) { return w1 ? +w1 + n1 / d1 : (n2 ? n2 / d2 : parseFloat(m)); }
 
   // 換算人數：每道菜依「想要的人數 ÷ 食譜份量」按比例乘。個、顆、隻、片這類數得出來的單位往上取整數（買不到半個）；
   // 其他單位照原本的進位。沒有份量資料的菜不換算。
-  var COUNT = '個顆隻尾根片塊朵罐盒包碗把瓣付';
   function isCount(con) { return !!(con && con.b && con.b !== 'g' && con.b !== 'ml' && COUNT.indexOf(con.w) >= 0); }
   function factorOf(d, n) { return n && d.sv && d.sv !== n ? n / d.sv : 1; }
-  function niceNum(x, ceil) {
-    var v = ceil ? Math.ceil(x - 1e-9) : (x >= 5 ? Math.round(x) : Math.max(0.5, Math.round(x * 2) / 2));
-    return String(Math.round(v * 10) / 10);
-  }
-  // 「2–3 個」「1.5 大匙」這類文字裡的數字一起換算
+  // 「2–3 個」「1 1/2 大匙」這類文字裡的數字一起換算
   function scaleText(x, f) {
     if (f === 1) return x;
     var ceil = COUNT.split('').some(function (c) { return x.indexOf(c) >= 0; });
-    return x.replace(/\d+(?:\.\d+)?/g, function (m) { return niceNum(parseFloat(m) * f, ceil); }).replace(/(\d+(?:\.\d+)?)–\1(?!\d)/g, '$1');
+    return x.replace(NUMRE, function (m, w1, n1, d1, n2, d2) { return fracFmt(numOf(m, w1, n1, d1, n2, d2) * f, ceil); })
+            .replace(/(\d+(?: \d+\/\d+)?|\d+\/\d+)–\1(?![\d/])/g, '$1');
   }
 
   // 合併：slugs 是選了哪幾道菜；staplesOn 是使用者打勾要買的常備材料（以材料編號 ci 為鍵）。
@@ -44,7 +60,12 @@
         var fa = fac, ci = ln[0], v = ln[1], f = ln[2], x = ln[3], con = data.con[ci];
         var bucket = con.s ? staples : rows;
         var r = bucket[ci] || (bucket[ci] = { ci: ci, name: con.n, cat: con.c, total: 0, hasV: false, approx: false, extras: [], opt: true, dishes: [], scaled: false });
-        if (v !== null && v !== undefined) { r.total += v * fa; r.hasV = true; if (f & 2) r.approx = true; }
+        if (v !== null && v !== undefined) {
+          r.total += v * fa; r.hasV = true; if (f & 2) r.approx = true;
+          // 數得出來的單位（隻、片、把…）：另外加總數量；只要有一行不是同一個數量字，就只寫重量
+          if (ln.length > 8 && ln[7] !== null && ln[8]) { if (r.cw === undefined || r.cw === ln[8]) { r.cw = ln[8]; r.cn = (r.cn || 0) + ln[7] * fa; } else r.cmix = true; }
+          else r.cmix = true;
+        }
         if (fa !== 1) r.scaled = true;
         if (n) r.ppl = true;
         if (x) r.extras.push(scaleText(x, fa));
@@ -92,15 +113,18 @@
           delete b[ci];
         });
       });
-      var total = 0, hasNum = false, conv4 = false;
+      var total = 0, hasNum = false, conv4 = false, gcn = 0, gcw, gmix = false;
       slugs.forEach(function (s) {
         var d = bySlug[s]; if (!d) return;
         var fac = factorOf(d, n), byForm = {}, forms = [], dishHas = false, dishNum = false;
         d.l.forEach(function (ln) {
-          if (g.m.indexOf(ln[0]) < 0 || ln.length < 5) return;
+          if (g.m.indexOf(ln[0]) < 0 || ln[4] === null || ln[4] === undefined) return;
           dishHas = true;
           var form = ln[4], buy = ln[5], nt = ln.length > 6 ? ln[6] : null;
           if (buy !== null && buy !== undefined) { byForm[form] = (byForm[form] || 0) + buy * fac; dishNum = true; if (ln[2] & 4) conv4 = true; }
+          if (ln[1] !== null && ln[1] !== undefined) {   // 食譜寫的數量（片、根…）：全部同一個數量字時，直接加總數量
+            if (ln.length > 8 && ln[7] !== null && ln[8]) { if (gcw === undefined || gcw === ln[8]) { gcw = ln[8]; gcn += ln[7] * fac; } else gmix = true; } else gmix = true;
+          }
           var txt = form + (nt ? ' ' + scaleText(nt, fac) : '');
           if (forms.indexOf(txt) < 0) forms.push(txt);
         });
@@ -115,6 +139,7 @@
           total += dv; hasNum = true;
         }
       });
+      if (!gmix && gcw) { r.cn = gcn; r.cw = gcw; }
       if (hasNum) { r.total = Math.round(total * 1e4) / 1e4; r.hasV = true; r.approx = Math.abs(total - Math.round(total)) > 1e-6 || conv4; }
       bucket[parent] = r;
     });
@@ -130,6 +155,16 @@
     return '';
   }
 
+  // 基準是毫升、又不是液體的食材（粉類、醬料、香草）：不顯示毫升。不到 15 毫升用小匙、其餘用大匙；
+  // 量大（60 毫升以上）的粉類、醬料有密度就改公克，沒有密度超過 240 毫升改杯；新鮮香草一律只用匙。
+  function spoonAmt(con, ml) {
+    var d = con.du;
+    if (!d.h && d.d && ml >= 60) return { txt: amt(ml * d.d, 'g', '公克').txt, changed: true };
+    if (ml < 15) return amt(ml / 5, 'tsp', '小匙');
+    if (!d.h && !d.d && ml >= 240) return amt(ml / 240, 'cup', '杯');
+    return amt(ml / 15, 'tbsp', '大匙');
+  }
+
   // 一行材料右邊的數量文字
   function amountText(data, r) {
     if (r.mode === 1) return '';
@@ -141,10 +176,13 @@
         if (st) parts.push(st);
         else if (COUNT.indexOf(g.w) >= 0 && g.u !== 'g') {
           var c = Math.max(1, Math.ceil(r.total - 1e-6));
-          parts.push((Math.abs(c - r.total) > 1e-6 ? '約 ' : '') + c + ' ' + g.w);
+          parts.push((Math.abs(c - r.total) > 1e-6 && r.total >= 1 ? '約 ' : '') + c + ' ' + g.w);
+        } else if (g.u === 'g' && r.cw !== undefined && r.cn > 0) {     // 食譜寫的都是同一種數得出來的單位（例如薑片 3 片）：直接寫數量
+          var cq = amt(r.cn, 'count', r.cw);
+          parts.push((cq.changed ? '約 ' : '') + cq.txt);
         } else {
-          var q2 = roundAmt(r.total, g.u), u2 = q2.unit || g.w;
-          parts.push(((r.approx || q2.changed) ? '約 ' : '') + numText(q2.n) + ' ' + u2);
+          var q2 = amt(r.total, g.u, g.w);
+          parts.push(((!q2.exact && (r.approx || q2.changed)) ? '約 ' : '') + q2.txt);
         }
       }
       r.extras.forEach(function (x) { parts.push(x); });
@@ -154,14 +192,16 @@
     if (r.hasV && r.total > 0) {
       var smt = (con.b === 'g' || con.b === 'ml') ? (r.extras.length ? '' : smallText(data, r, r.total, con.b)) : '';
       if (smt) { parts.push(smt); r.extras.forEach(function (x) { parts.push(x); }); return parts.join(' ＋ '); }
-      var q, unit;
-      if (r.scaled && isCount(con)) { q = { n: Math.max(1, Math.ceil(r.total - 1e-9)), unit: null, changed: false }; unit = con.w; }
-      else if (con.du && con.b === 'ml') {   // 新鮮香草：大匙（不到 15 毫升用小匙），不轉毫升
-        var small = r.total < con.du[1];
-        q = roundAmt(r.total / (small ? con.du[3] : con.du[1]), 'tbsp'); unit = small ? con.du[2] : con.du[0];
+      var q;
+      if (r.scaled && isCount(con)) { q = { txt: Math.max(1, Math.ceil(r.total - 1e-9)) + ' ' + con.w, changed: false, exact: r.total < 1 }; }
+      else if (con.du && con.b === 'ml') { q = spoonAmt(con, r.total); }
+      else if (con.b === 'g' && r.cw !== undefined && !r.cmix && r.cn > 0) {     // 數得出來的東西：4 隻（約 120 公克）
+        var cq2 = amt(r.cn, 'count', r.cw);
+        parts.push((cq2.changed ? '約 ' : '') + cq2.txt + '（約 ' + amt(r.total, 'g', con.w).txt + '）');
+        q = null;
       }
-      else { q = roundAmt(r.total, con.b); unit = q.unit || con.w; }
-      parts.push(((r.approx || q.changed) ? '約 ' : '') + numText(q.n) + ' ' + unit);
+      else { q = amt(r.total, con.b, con.w); }
+      if (q) parts.push(((!q.exact && (r.approx || q.changed)) ? '約 ' : '') + q.txt);
     }
     r.extras.forEach(function (x) { parts.push(x); });
     var t = parts.join(' ＋ ');
@@ -188,7 +228,7 @@
     return lines.join('\n');
   }
 
-  return { roundAmt: roundAmt, scaleText: scaleText, factorOf: factorOf, merge: merge, amountText: amountText, toText: toText, usesText: usesText };
+  return { amt: amt, scaleText: scaleText, factorOf: factorOf, merge: merge, amountText: amountText, toText: toText, usesText: usesText };
 });
 
 (function () {
