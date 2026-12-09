@@ -1,0 +1,484 @@
+#!/usr/bin/env python3
+"""一週菜單頁（F5）驗收：
+ A 資料：可排的菜用另一套寫法（直接讀食譜與規則檔）重算，與頁面逐道相同；辣麻（標記與食材雙重判斷）、工具、禁用食材、
+   主料家族、湯與菜的分法、每一項的流程拆解（備料＋鍋具各段，總和等於食譜總時間）；手動抽查；辣度標記與食材不一致的假菜會被擋。
+ B 排菜規則（Node 跑 weekly.js，Python 用獨立寫法逐週驗證）：1500 個隨機的一週，每一週都要：
+   (1) 辣麻：每一道都不是「辣」、食材裡沒有不可省略的辣麻（用食譜原文判斷，不看頁面的過濾結果）；
+   (2) 平日每一項 ≤20 分鐘、整晚預估 ≤30 分鐘；週末每道 ≤120 分鐘；
+   (3) 同一主料家族不連兩天（也不在同一天）、一週不重複；
+   (4) 平日每晚兩道菜＋一道湯；流程要排得進鍋子和爐子：同一時間最多 2 個爐上的鍋、各鍋具一次一件事、一個人不分身、
+       電鍋煮飯時不能同時煮別的、不能有兩項都用炒鍋——流程由 JS 排出，這裡獨立驗證它的每一格。
+   再加：同一個 seed 排出同一週、換一項後整週仍合規、偏好（愛吃的菜、週末長時間、快湯）真的有效、可排的一晚夠不夠多樣。
+   一晚的判斷另用假資料測：兩個炒鍋菜、超過 30 分鐘、電鍋被飯占住、單爐。網址還原：不合規的網址一律不收。
+   一晚兩道菜一道湯、週末要不要長菜都可以只改規則檔一行（用改過的設定重新排 500 週驗證）。
+ C 真的點擊（桌機 1280、手機 390）：重排、換一道、流程展開、網址還原、加入買菜清單（點過去買菜頁真的出現這些菜）、
+   導覽 7 顆按鈕 70／114px、按鈕 ≥44px、沒有橫向捲動、沒有 JavaScript 的提示。
+用法：先 python3 site/build_site.py，再 python3 tests/test_weekly.py。結束代碼 0 通過、1 失敗。"""
+import copy, json, os, re, subprocess, sys, functools, random
+sys.stdout.reconfigure(line_buffering=True)
+print = functools.partial(print, flush=True)
+from pathlib import Path
+import yaml
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / 'docs'
+CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
+sys.path.insert(0, str(ROOT / 'site'))
+import build_site as B
+import weekly as W
+
+fails = []; checked = 0
+def ok(c, msg):
+    global checked
+    checked += 1
+    if not c:
+        fails.append(msg); print('  失敗:', msg)
+
+html = (DOCS / 'week-menu.html').read_text(encoding='utf-8')
+blob = re.search(r'<script type="application/json" id="week-data">(.*?)</script>', html, re.S).group(1).replace('<\\/', '</')
+data = json.loads(blob)
+DATAFILE = Path('/tmp/zd_week_data_test.json'); DATAFILE.write_text(blob, encoding='utf-8')
+CLI = str(ROOT / 'tests/weekly_cli.js')
+def cli(cmd, arg, over=None, datafile=DATAFILE):
+    a = ['node', CLI, str(datafile), cmd, arg] + ([json.dumps(over)] if over else [])
+    out = subprocess.run(a, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+# ---------- 另一套寫法：直接讀食譜與規則檔 ----------
+R = yaml.safe_load((ROOT / 'vocab/weekly_menu_rules.yaml').read_text(encoding='utf-8'))
+order = yaml.safe_load((ROOT / 'site/order.yaml').read_text(encoding='utf-8'))
+models = {}
+for p in sorted((ROOT / 'recipes').glob('*.yaml')):
+    if p.name.split('.')[0] in order:
+        m = B.build_model(p)
+        if (m['r'].get('kind') or 'dish') == 'dish': models[m['slug']] = m
+voc = {c['id']: c for c in yaml.safe_load((ROOT / 'vocab/ingredients.yaml').read_text(encoding='utf-8'))['concepts']}
+meta = yaml.safe_load((ROOT / 'vocab/ingredient_meta.yaml').read_text(encoding='utf-8'))
+mode = {c['name']: c['list_mode'] for c in meta['categories']}
+item = {i['concept']: i for i in meta['items']}
+fg = yaml.safe_load((ROOT / 'vocab/fridge_groups.yaml').read_text(encoding='utf-8'))
+
+def canon(c):
+    seen = set()
+    while voc.get(c, {}).get('alias_of') and c not in seen:
+        seen.add(c); c = voc[c]['alias_of']
+    return c
+def cons(i):
+    raw = i.get('concept'); raw = raw if isinstance(raw, list) else [raw]
+    return {canon(c) for c in raw if isinstance(c, str)}
+def is_skipped(c):
+    it = item.get(c)
+    return bool(it) and (bool(it.get('staple')) or mode[it['category']] != '列量')
+def o_mode(m): return (m['ov'].get('spice') or {}).get('mode', 'none')
+def o_total(m): return int((m['d'].get('notes') or {}).get('total_min'))
+SPICY = {canon(c) for c in R['spicy_concepts']}; NUMB = {canon(c) for c in R['numbing_concepts']}
+DEFN = {canon(c) for c in R['defining_heat_concepts']}
+
+def o_has_hard_heat(m):
+    """食材表有「不可省略」的辣或麻食材（用詞表代號；沒有代號的看標籤字）"""
+    for i in m['flat']['ings']:
+        if i.get('optional'): continue
+        cs = cons(i)
+        if cs & (SPICY | NUMB): return True
+        lab = i.get('label') or ''
+        if not (cs & (SPICY | NUMB)) and not re.search(r'甜不辣|不辣|胡椒|梅林辣醬油|辣根|不加辣', lab) and re.search(r'辣椒|辣油|辣醬|(?<!豌)豆瓣|朝天椒|剁椒|泡椒|辣粉|辣味|辣|花椒|麻椒|藤椒', lab):
+            return True
+    return False
+def o_by_nature(m):
+    if any(t in m['name'] for t in R['spicy_name_terms']): return True
+    return o_mode(m) == 'addon' and any(i.get('optional') and (cons(i) & DEFN) for i in m['flat']['ings'])
+def o_tools(m):
+    out = set()
+    for a in m['flat']['actions']:
+        t = a.get('tool')
+        for x in (t if isinstance(t, list) else [t]):
+            if x: out.add(x)
+    return out
+def o_eligible(m):
+    if o_mode(m) == 'separate': return False
+    if o_has_hard_heat(m): return False
+    if o_by_nature(m): return False
+    if any(t in m['name'] + ''.join(i.get('label') or '' for i in m['flat']['ings']) for t in R['forbidden_name_terms']): return False
+    if o_tools(m) - set(R['allowed_tools']): return False
+    return o_total(m) <= R['weekend_max_min']
+def o_soup(m): return m['slug'] not in R['soup_exclude_slugs'] and any(t in m['name'] for t in R['soup_name_terms'])
+
+GM = {}
+for g in fg['groups']:
+    for x in list(g['members']) + list(g['generic']): GM[canon(x)] = g['name']
+def zh(c): return re.sub(r'[（(][^）)]*[）)]', '', B.VZH.get(c, '')).strip() or B.VZH.get(c, c)
+def o_fams(m):
+    out = set()
+    for i in m['flat']['ings']:
+        if i.get('role') != '主料' or i.get('optional'): continue
+        cs = {c for c in cons(i) if not is_skipped(c)}
+        for c in cs: out.add(GM.get(c) or zh(c))
+    return out
+
+# ---------- A 資料 ----------
+print('== A 資料')
+exp = {s for s, m in models.items() if o_eligible(m)}
+got = {d['s'] for d in data['dishes']}
+ok(got == exp, f'可排的菜和獨立重算不同：多 {sorted(got - exp)[:3]}、缺 {sorted(exp - got)[:3]}')
+print(f'  386 道裡可排 {len(got)} 道（平日 ≤20 分鐘：{sum(1 for d in data["dishes"] if d["t"] <= 20)}；湯 {sum(1 for d in data["dishes"] if d["k"] == "s")}）')
+rows = {d['s']: d for d in data['dishes']}
+fam_names = data['fam']
+badf = badk = badp = 0
+EQN = {'tool/wok': 0, 'tool/frying_pan': 1, 'tool/stock_pot': 2, 'tool/pot': 2, 'tool/saucepan': 2, 'tool/heavy_pot': 2, 'tool/electric_cooker': 3}
+for s, d in rows.items():
+    m = models[s]
+    if {fam_names[i] for i in d['f']} != o_fams(m): badf += 1; print('  家族不同', s)
+    if (d['k'] == 's') != o_soup(m): badk += 1; print('  湯菜分類不同', s)
+    if d['t'] != o_total(m): badp += 1; print('  總時間不同', s)
+    seq = []
+    for a in m['flat']['actions']:
+        t = a.get('tool')
+        e = next((EQN[x] for x in (t if isinstance(t, list) else [t]) if x in EQN), None)
+        if e is not None and (not seq or seq[-1] != e): seq.append(e)
+    gs = [g[0] for g in d['g']]
+    if gs != seq or d['p'] < 0 or any(g[1] < 1 for g in d['g']) or d['p'] + sum(g[1] for g in d['g']) != d['t']:
+        badp += 1; print('  流程拆解不對', s, d['p'], d['g'], d['t'], seq)
+ok(badf == 0, f'{badf} 道菜的主料家族和獨立重算不同')
+ok(badk == 0, f'{badk} 道菜的湯／菜分類不同')
+ok(badp == 0, f'{badp} 道菜的流程拆解不對（總和要等於總時間、鍋具順序要等於步驟）')
+# 手動抽查（照食譜原文與辣度說明手查）
+IN = ['pasta_bianca', 'yanduxian', 'ganbian_sijidou', 'chaye_dan', 'yumi_dandan', 'wei_zeng_tang', 'bai_zhuo_xia', 'pidan_doufu']
+OUT = {'hongshao_niurou_mian': '辣度改為「辣」（豆瓣醬省不掉）', 'eggs_benedict': '卡宴辣椒粉沒標可省略', 'suanni_bairou': '紅油沒標可省略',
+       'la_zi_ji': '本來就是辣的菜', 'ma_la_zai_ji': '麻辣', 'dan_dan_mian': '擔擔麵', 'ma_po_doufu': '辣度標記是辣', 'spaghetti_aglio_olio': '菜名帶辣',
+       'steak_au_poivre': '用擂缽', 'fan_qie_hong_jiang_yi_da_li_mian': '番茄紅醬麵本來就能排？', 'xiong_ya_li_la_jiao_dun_ji': '菜名帶辣（保守不排）'}
+for s in IN: ok(s in rows, f'{s} 應該可以排')
+for s, why in OUT.items():
+    if s in models and s != 'fan_qie_hong_jiang_yi_da_li_mian': ok(s not in rows, f'{s} 不該排（{why}）')
+# 假菜：辣度標記寫不辣，食材卻有不可省略的辣椒／豆瓣醬／花椒，要被擋掉
+V = W.Vocab()
+for fake_mode in ('none', 'addon'):
+    fm = copy.deepcopy(models['hongshao_niurou_mian']); fm['ov']['spice'] = {'mode': fake_mode}
+    ok('spice_conflict' in W.ineligible_reasons(fm, V, R, B._concepts), f'標記「{fake_mode}」但有不可省略的豆瓣醬，應被擋（spice_conflict）')
+fm = copy.deepcopy(models['hongshao_niurou_mian']); fm['ov']['spice'] = {'mode': 'separate'}
+ok('spice_separate' in W.ineligible_reasons(fm, V, R, B._concepts), '標記「辣」應被擋')
+fm = copy.deepcopy(models['sanbei_ji']); fm['flat']['ings'] = fm['flat']['ings'] + [{'label': '花椒粒', 'concept': 'ing/sichuan_pepper', 'role': '調料', 'optional': False}]
+ok('spice_conflict' in W.ineligible_reasons(fm, V, R, B._concepts), '多了不可省略的花椒，應被擋')
+fm = copy.deepcopy(models['sanbei_ji']); fm['flat']['ings'] = fm['flat']['ings'] + [{'label': '花椒粒', 'concept': 'ing/sichuan_pepper', 'role': '調料', 'optional': True}]
+ok('spice_conflict' not in W.ineligible_reasons(fm, V, R, B._concepts), '花椒標為可省略就不算衝突')
+fm = copy.deepcopy(models['sanbei_ji']); fm['name'] = '田雞三杯'
+ok('forbidden' in W.ineligible_reasons(fm, V, R, B._concepts), '田雞要被擋')
+fm = copy.deepcopy(models['sanbei_ji']); fm['flat']['actions'] = fm['flat']['actions'] + [{'tool': 'tool/oven', 'technique': 'tech/bake'}]
+ok(any(x.startswith('tool:') for x in W.ineligible_reasons(fm, V, R, B._concepts)), '用到烤箱要被擋')
+ok(set(R['allowed_tools']).isdisjoint({'tool/oven', 'tool/steamer', 'tool/thermometer', 'tool/scale'}), '規則檔不該允許烤箱、蒸籠、溫度計、電子秤')
+ok(R['weeknight_dishes'] == 2 and R['weeknight_soups'] == 1 and R['weekend_prefer_long'] is True, '預設應是平日 2 菜 1 湯、週末偏好長菜')
+ok(data['cfg']['slots'][0] == ['d', 'd', 's'] and data['cfg']['slots'][5] == ['d'], '每天的菜數不對')
+ok(data['cfg']['wdMax'] == 20 and data['cfg']['nightMax'] == 30 and data['cfg']['burners'] == 2, '時間或爐數設定不對')
+ok(all(d['t'] <= 120 for d in data['dishes']), '有菜超過週末上限')
+
+# ---------- B 規則（很多週）----------
+print('== B 排菜規則')
+N = int(os.environ.get('ZD_WEEKS', '1500'))   # 預設 1500 週；開發時可用環境變數縮小
+weeks = cli('plan', str(N))
+ok(len(weeks) == N and all(w['days'] for w in weeks), '有排不出來的週')
+FAM = {s: o_fams(models[s]) for s in rows}
+def verify_night(slugs, tasks, total, cfg=None, tag=''):
+    """獨立驗證流程：每一格都核對。回傳違規清單。"""
+    bad = []
+    cfg = cfg or data['cfg']
+    items = {s: rows[s] for s in slugs}
+    # 每項的格子要和該項的資料相符
+    for s, d in items.items():
+        mine = sorted([t for t in tasks if t['item'] == s], key=lambda t: t['start'])
+        exp_chain = ([('prep', -1, d['p'])] if d['p'] > 0 else []) + [('heat', g[0], g[1]) for g in d['g']]
+        if [(t['kind'], t['eq'], t['end'] - t['start']) for t in mine] != exp_chain: bad.append(f'{tag}{s}: 格子和資料不同')
+        for a, b in zip(mine, mine[1:]):
+            if b['start'] < a['end']: bad.append(f'{tag}{s}: 步驟順序亂')
+        if mine and mine[0]['start'] < 0: bad.append(f'{tag}{s}: 開始時間為負')
+    rice = [t for t in tasks if t['item'] == 'rice']
+    if cfg['rice'] == 'cooker':
+        if len(rice) != 1 or rice[0]['end'] - rice[0]['start'] != cfg['riceMin'] or rice[0]['eq'] != 3: bad.append(f'{tag}煮飯那格不對')
+    elif rice: bad.append(f'{tag}飯已煮好卻還有煮飯格')
+    if {t['item'] for t in tasks} - set(slugs) - {'rice'}: bad.append(f'{tag}多出不認識的項目')
+    # 時間點逐分鐘核對資源
+    end = max([t['end'] for t in tasks] or [0])
+    if end != total: bad.append(f'{tag}總時間 {total} 不等於最後一格結束 {end}')
+    for x in range(0, end):
+        act = [t for t in tasks if t['start'] <= x < t['end']]
+        if sum(1 for t in act if t['burner']) > cfg['burners']: bad.append(f'{tag}第 {x} 分鐘爐上超過 {cfg["burners"]} 個鍋')
+        eqs = [t['eq'] for t in act if t['eq'] >= 0]
+        if len(eqs) != len(set(eqs)): bad.append(f'{tag}第 {x} 分鐘同一個鍋具做兩件事')
+        if sum(1 for t in act if t['cook']) > 1: bad.append(f'{tag}第 {x} 分鐘你要同時顧兩件事')
+    for t in tasks:
+        if t['burner'] != (t['eq'] in (0, 1, 2)): bad.append(f'{tag}爐上標記不對')
+        if t['cook'] != (t['kind'] == 'prep' or t['eq'] in cfg['attended']): bad.append(f'{tag}要顧著的標記不對')
+        if t['burner'] and t.get('lane') not in range(1, cfg['burners'] + 1): bad.append(f'{tag}沒有爐號')
+    for lane in range(1, cfg['burners'] + 1):
+        L = sorted([t for t in tasks if t.get('lane') == lane], key=lambda t: t['start'])
+        for a, b in zip(L, L[1:]):
+            if b['start'] < a['end']: bad.append(f'{tag}爐 {lane} 重疊')
+    if cfg['oneWok'] and sum(1 for s in slugs if any(g[0] == 0 for g in rows[s]['g'])) > 1: bad.append(f'{tag}兩項都用炒鍋')
+    return bad
+
+viol = {'heat': 0, 'time': 0, 'night': 0, 'family': 0, 'dup': 0, 'shape': 0, 'sched': 0}
+nights_seen = 0; totals = []
+use_dish = {}; use_soup = {}; wk_long = wk_all = 0; fav_hits = 0; soup_quick = soup_all = 0; staple_n = dish_n = 0
+for w in weeks:
+    days = w['days']; flat = [s for l in days for s in l]
+    if len(days) != 7 or [len(l) for l in days] != [3, 3, 3, 3, 3, 1, 1]: viol['shape'] += 1; continue
+    if len(flat) != len(set(flat)): viol['dup'] += 1
+    for di, l in enumerate(days):
+        kinds = [rows[s]['k'] for s in l]
+        if kinds != (['d', 'd', 's'] if di < 5 else ['d']): viol['shape'] += 1
+        for s in l:
+            m = models[s]
+            if o_mode(m) == 'separate' or o_has_hard_heat(m): viol['heat'] += 1; print('  辣麻違規', s)   # 規則 1
+            lim = 20 if di < 5 else 120
+            if o_total(m) > lim: viol['time'] += 1; print('  時間違規', s)                                      # 規則 2
+        if di > 0:
+            for a in days[di - 1]:
+                for b in l:
+                    if FAM[a] & FAM[b]: viol['family'] += 1                                               # 規則 3
+        for i, a in enumerate(l):
+            for b in l[i + 1:]:
+                if FAM[a] & FAM[b]: viol['family'] += 1
+        if di < 5:                                                                                          # 規則 4：流程
+            nt = w['nights'][di]; nights_seen += 1; totals.append(nt['total'])
+            if nt['total'] is None or nt['total'] > 30: viol['night'] += 1
+            b = verify_night(l, nt['tasks'], nt['total'], tag=f'seed{w["seed"]} 第{di + 1}天 ')
+            if b: viol['sched'] += len(b); print('  ', b[:3])
+    for di, l in enumerate(days):
+        for s in l:
+            d = rows[s]
+            if di < 5 and d['k'] == 'd': use_dish[s] = use_dish.get(s, 0) + 1; dish_n += 1; staple_n += d['st']
+            if di < 5 and d['k'] == 's': use_soup[s] = use_soup.get(s, 0) + 1; soup_all += 1; soup_quick += d['q']
+            if di >= 5: wk_all += 1; wk_long += d['t'] > 20
+            fav_hits += d['fav']
+ok(viol['heat'] == 0, f'規則 1 辣麻違規 {viol["heat"]} 次（{N} 週）')
+ok(viol['time'] == 0, f'規則 2 單項時間違規 {viol["time"]} 次')
+ok(viol['night'] == 0, f'規則 2 整晚超過 30 分鐘 {viol["night"]} 次')
+ok(viol['family'] == 0, f'規則 3 連兩天（或同一天）同主料 {viol["family"]} 次')
+ok(viol['dup'] == 0 and viol['shape'] == 0, f'一週重複 {viol["dup"]}、形狀不對 {viol["shape"]}')
+ok(viol['sched'] == 0, f'規則 4 流程驗證違規 {viol["sched"]} 格')
+print(f'  {N} 週、{nights_seen} 個平日晚上全數驗證；一晚預估 {min(totals)}–{max(totals)} 分鐘（平均 {sum(totals) / len(totals):.1f}）')
+ok(max(totals) <= 30, '有一晚超過 30 分鐘')
+print(f'  平日用到的菜 {len(use_dish)} 道、湯 {len(use_soup)} 道；最常出現的菜 {max(use_dish.values())} 次、湯 {max(use_soup.values())} 次（共 {N * 5} 個晚上）')
+nweekdish = sum(1 for d in data['dishes'] if d['k'] == 'd' and d['t'] <= 20); nsoup = sum(1 for d in data['dishes'] if d['k'] == 's' and d['t'] <= 20)
+top = sorted(use_dish.items(), key=lambda kv: -kv[1])[:5]; print('  最常排到的菜：' + '、'.join(f'{rows[k]["n"]} {v}' for k, v in top))
+print('  最常排到的湯：' + '、'.join(f'{rows[k]["n"]} {v}' for k, v in sorted(use_soup.items(), key=lambda kv: -kv[1])[:4]))
+ok(len(use_dish) >= 0.7 * nweekdish, f'平日的菜太單調：只用到 {len(use_dish)}／{nweekdish} 道')
+ok(len(use_soup) >= nsoup - 2, f'平日的湯太單調：只用到 {len(use_soup)}／{nsoup} 道')
+uniq = len({json.dumps(w['days']) for w in weeks}); ok(uniq >= N * 0.99, f'{N} 個 seed 只排出 {uniq} 種一週')
+# 決定性
+again = cli('plan', '40')
+ok(all(a['days'] == b['days'] for a, b in zip(again, weeks[:40])), '同一個 seed 排出的一週不一樣')
+# 偏好
+print(f'  偏好：愛吃的菜出現 {fav_hits} 次；週末超過 20 分鐘的菜 {wk_long}／{wk_all}；快湯或電鍋湯 {soup_quick}／{soup_all}；平日飯麵類的菜 {staple_n}／{dish_n}')
+ok(fav_hits > 0, '愛吃的菜從沒被排到')
+flat_off = cli('plan', '500', {'preferLong': False})
+off_long = sum(1 for w in flat_off for s in (w['days'][5] + w['days'][6]) if rows[s]['t'] > 20) / (500 * 2)
+on_long = wk_long / wk_all
+print(f'  週末偏好長菜：開 {on_long:.2f}、關 {off_long:.2f}')
+ok(on_long > off_long + 0.1, '週末偏好長菜的開關沒有作用')
+ok(wk_long > 0, '週末從沒排到超過 20 分鐘的菜')
+# 一晚的可排組合夠不夠多樣（嚴格解讀）
+share = lambda a, b: bool(FAM[a] & FAM[b])
+dishes20 = [s for s, d in rows.items() if d['k'] == 'd' and d['t'] <= 20]; soups20 = [s for s, d in rows.items() if d['k'] == 's' and d['t'] <= 20]
+print(f'  平日可排：菜 {len(dishes20)} 道、湯 {len(soups20)} 道')
+
+# ---------- 換一項 ----------
+print('== 換一項')
+sw = cli('swap', '600')
+n_null = sum(1 for x in sw if x['to'] is None)
+bad_sw = 0
+for x in sw:
+    if x['to'] is None: continue
+    newp = [list(l) for l in x['plan']]
+    ok(x['to'] != newp[x['day']][x['slot']], '換一道換出同一道')
+    newp[x['day']][x['slot']] = x['to']
+    flat = [s for l in newp for s in l]
+    kinds = [rows[s]['k'] for s in newp[x['day']]]
+    if len(set(flat)) != len(flat) or kinds != (['d', 'd', 's'] if x['day'] < 5 else ['d']): bad_sw += 1; continue
+    for di, l in enumerate(newp):
+        for s in l:
+            if o_mode(models[s]) == 'separate' or o_has_hard_heat(models[s]) or o_total(models[s]) > (20 if di < 5 else 120): bad_sw += 1
+        if di and any(FAM[a] & FAM[b] for a in newp[di - 1] for b in l): bad_sw += 1
+        if any(FAM[a] & FAM[b] for i, a in enumerate(l) for b in l[i + 1:]): bad_sw += 1
+    if x['day'] < 5:
+        r = cli('night', json.dumps(newp[x['day']]))
+        if not r['ok'] or verify_night(newp[x['day']], r['tasks'], r['total']): bad_sw += 1
+ok(bad_sw == 0, f'換一項後有 {bad_sw} 處違規')
+print(f'  {len(sw)} 次換菜；沒有別的選擇 {n_null} 次')
+ok(n_null < len(sw) * 0.5, f'換一項太常「沒得換」：{n_null}／{len(sw)}')
+
+# ---------- 一晚的判斷（假資料）----------
+print('== 一晚的判斷')
+def night(slugs, over=None): return cli('night', json.dumps(slugs), over)
+wok = [s for s in dishes20 if any(g[0] == 0 for g in rows[s]['g'])]
+a, b = None, None
+for x in wok:
+    for y in wok:
+        if x < y and not share(x, y): a, b = x, y; break
+    if a: break
+r = night([a, b, 'yumi_dandan']); ok(not r['ok'] and r['why'] == 'two_wok', f'兩個炒鍋菜應被擋（two_wok），實際 {r["why"]}')
+r = night([a, b, 'yumi_dandan'], {'oneWok': False}); ok(r['why'] != 'two_wok', '關掉「一晚一炒鍋」後不該再因炒鍋被擋')
+if r['total'] is not None: ok(not verify_night([a, b, 'yumi_dandan'], r['tasks'], r['total'], {**data['cfg'], 'oneWok': False}), '兩個炒鍋菜依序用炒鍋：流程驗證不過')
+for s in ('bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'): ok(s in rows, s)
+r = night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan']); ok(r['ok'] and r['total'] <= 30 and not verify_night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'], r['tasks'], r['total']), '白灼蝦、皮蛋豆腐、玉米蛋花湯應可排')
+r = night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'], {'nightMax': 20}); ok(not r['ok'] and r['why'] == 'too_long', f'上限 20 分鐘應排不進（too_long），實際 {r["why"]}')
+r = night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'], {'rice': 'ready'}); ok(r['ok'] and r['total'] < 25 + 1 and not any(t['item'] == 'rice' for t in r['tasks']), '飯已煮好：不該有煮飯格')
+r1 = night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'], {'burners': 1, 'rice': 'ready'}); r2 = night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'], {'burners': 2, 'rice': 'ready'})
+ok(r1['total'] >= r2['total'], '單爐不該比雙爐快')
+ok(not verify_night(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'], r1['tasks'], r1['total'], {**data['cfg'], 'burners': 1, 'rice': 'ready'}), '單爐流程驗證不過')
+# 電鍋被飯占住：電鍋菜（瓜仔肉）要等飯，整晚超過 30
+r = night(['guazai_rou', 'pidan_doufu', 'yumi_dandan']) if 'guazai_rou' in rows else None
+if r: ok(not r['ok'] and r['why'] in ('too_long', 'no_schedule'), f'飯占電鍋時電鍋菜應排不進 30 分鐘，實際 {r["why"]}、{r["total"]}')
+if r:
+    r = night(['guazai_rou', 'pidan_doufu', 'yumi_dandan'], {'rice': 'ready'}); ok(r['ok'] and not verify_night(['guazai_rou', 'pidan_doufu', 'yumi_dandan'], r['tasks'], r['total'], {**data['cfg'], 'rice': 'ready'}), '飯已煮好時電鍋菜可排')
+# 你一個人：把每項備料拉長，整晚就排不進
+heavy = copy.deepcopy(data); 
+for s in ('bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan'):
+    for d in heavy['dishes']:
+        if d['s'] == s: d['p'] += 8; d['t'] += 8
+HF = Path('/tmp/zd_week_heavy.json'); HF.write_text(json.dumps(heavy), encoding='utf-8')
+r = cli('night', json.dumps(['bai_zhuo_xia', 'pidan_doufu', 'yumi_dandan']), None, HF); ok(not r['ok'] and r['why'] == 'too_long', f'備料各加 8 分鐘（你一個人備不完）應 too_long，實際 {r["why"]}')
+# 網址還原：不合規的一律不收
+good = weeks[0]['days']; enc = ','.join('+'.join(l) for l in good)
+ok(cli('decode', enc) == {'days': good}, '合規的網址還原不回來')
+ok(cli('decode', enc.replace(good[0][0], 'hongshao_niurou_mian', 1)) is None, '辣的菜（紅燒牛肉麵）的網址不該還原')
+ok(cli('decode', enc.replace(good[0][0], 'eggs_benedict', 1)) is None, '班尼迪克蛋（辣椒粉不可省）的網址不該還原')
+long_d = next(s for s, d in rows.items() if d['k'] == 'd' and d['t'] > 20)
+ok(cli('decode', enc.replace(good[0][0], long_d, 1)) is None, '平日放超過 20 分鐘的菜，網址不該還原')
+ok(cli('decode', enc.replace(good[0][2], good[0][0], 1)) is None, '菜放在湯的位置，網址不該還原')
+ok(cli('decode', ','.join('+'.join(l) for l in good[:6])) is None, '少一天的網址不該還原')
+ok(cli('decode', enc.replace(good[0][0], 'no_such_dish', 1)) is None, '不認識的菜，網址不該還原')
+ok(cli('decode', '') is None, '空網址不該還原')
+# 連兩天同主料
+found = None
+for s1 in rows:
+    for s2 in rows:
+        if s1 != s2 and share(s1, s2) and rows[s1]['k'] == 'd' == rows[s2]['k'] and rows[s1]['t'] <= 20 and rows[s2]['t'] <= 20: found = (s1, s2); break
+    if found: break
+p2 = [list(l) for l in good]; p2[0][0] = found[0]; p2[1][0] = found[1]
+ok(cli('decode', ','.join('+'.join(l) for l in p2)) is None, f'連兩天同主料（{found}）的網址不該還原')
+# 規則檔一行改設定：平日 1 菜 0 湯、週末不偏好長菜
+r2 = copy.deepcopy(R); r2['weeknight_dishes'] = 1; r2['weeknight_soups'] = 0; r2['weekend_prefer_long'] = False
+d2, _, _ = W.build_weekly_data(list(models.values()), lambda m: 'x', rules=r2, concepts_of=B._concepts)
+ok(d2['cfg']['slots'][0] == ['d'] and d2['cfg']['preferLong'] is False, '改規則檔一行，設定沒跟著變')
+D2 = Path('/tmp/zd_week_data2.json'); D2.write_text(json.dumps(d2), encoding='utf-8')
+w2 = cli('plan', '300', None, D2)
+ok(all(w['days'] and [len(l) for l in w['days']] == [1] * 7 and not w['bad'] for w in w2), '平日 1 菜 0 湯的設定排不出合規的一週')
+r3 = copy.deepcopy(R); r3['weeknight_dishes'] = 3; r3['weeknight_soups'] = 1
+d3, _, _ = W.build_weekly_data(list(models.values()), lambda m: 'x', rules=r3, concepts_of=B._concepts)
+D3 = Path('/tmp/zd_week_data3.json'); D3.write_text(json.dumps(d3), encoding='utf-8')
+w3 = cli('plan', '4', None, D3)
+ok(all((w['days'] is None) or not w['bad'] for w in w3), '平日 3 菜 1 湯：排得出來的週一律要合規（排不出來就回傳空，不放寬規則）')
+print(f'  3 菜 1 湯：{sum(1 for w in w3 if w["days"])}／4 週排得出（排不出就不排，不放寬規則）')
+
+# ---------- C 點擊 ----------
+print('== C 點擊')
+URL = (DOCS / 'week-menu.html').resolve().as_uri()
+def slugs_dom(pg): return pg.evaluate("() => [...document.querySelectorAll('.wk-day')].map(d => [...d.querySelectorAll('.dish-card')].map(c => c.dataset.slug))")
+def dom_check(days, tag):
+    flat = [s for l in days for s in l]
+    ok(len(days) == 7 and [len(l) for l in days] == [3, 3, 3, 3, 3, 1, 1], f'{tag}: 一週的形狀不對 {[len(l) for l in days]}')
+    ok(len(flat) == len(set(flat)), f'{tag}: 有重複')
+    for di, l in enumerate(days):
+        for s in l:
+            ok(s in rows and o_mode(models[s]) != 'separate' and not o_has_hard_heat(models[s]), f'{tag}: {s} 辣麻不合規')
+            ok(o_total(models[s]) <= (20 if di < 5 else 120), f'{tag}: {s} 時間不合規')
+        if di: ok(not any(FAM[a] & FAM[b] for a in days[di - 1] for b in l), f'{tag}: 第 {di + 1} 天和前一天同主料')
+        if di < 5: ok([rows[s]['k'] for s in l] == ['d', 'd', 's'], f'{tag}: 第 {di + 1} 天不是兩菜一湯')
+JS_NAV = "() => ({h: document.querySelector('header.top').getBoundingClientRect().height, n: document.querySelectorAll('.top-nav a').length, cur: (document.querySelector('.top-nav [aria-current]')||{}).textContent, doc: document.documentElement.scrollWidth, vw: window.innerWidth})"
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
+    first_weeks = []
+    for vw, vh, cap in ((1280, 900, 70), (390, 844, 114)):
+        ctx = b.new_context(viewport={'width': vw, 'height': vh}, locale='zh-TW'); pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.goto(URL); pg.wait_for_selector('.wk-day'); pg.wait_for_timeout(200)
+        tag = f'{vw}px'
+        days = slugs_dom(pg); dom_check(days, tag); first_weeks.append(days)
+        nv = pg.evaluate(JS_NAV)
+        ok(nv['n'] == 7 and nv['h'] <= cap and nv['cur'] == '一週菜單', f'{tag}: 導覽應 7 顆、≤{cap}px、目前頁「一週菜單」；實際 {nv}')
+        ok(nv['doc'] <= nv['vw'], f'{tag}: 有橫向捲動 {nv["doc"]}>{nv["vw"]}')
+        ok(pg.locator('.wk-day').count() == 7, f'{tag}: 應有 7 天')
+        tips = pg.locator('.wk-day .wk-daytip').all_inner_texts()
+        for i, t in enumerate(tips[:5]):
+            m_ = re.search(r'預估 (\d+) 分鐘', t); ok(m_ and 25 <= int(m_.group(1)) <= 30, f'{tag}: 第 {i + 1} 天預估時間：{t}')
+        ok('可以慢慢做' in tips[5] and '可以慢慢做' in tips[6], f'{tag}: 週末提示')
+        kinds = pg.locator('.wk-day:nth-child(1) .wk-kind').all_inner_texts(); ok(kinds == ['菜 1', '菜 2', '湯'], f'{tag}: 第一天標示 {kinds}')
+        # 流程展開
+        d0 = pg.locator('.wk-day').first.locator('details.wk-plan')
+        ok(d0.count() == 1 and pg.locator('.wk-day').nth(5).locator('details').count() == 0, f'{tag}: 平日有流程、週末沒有')
+        d0.locator('summary').click(); pg.wait_for_timeout(100)
+        lines = pg.locator('.wk-day').first.locator('.wk-tl-i').all_inner_texts()
+        ok(len(lines) >= 5 and any('煮飯' in l for l in lines) and any('備料' in l for l in lines), f'{tag}: 流程列表 {lines[:3]}')
+        ok(any('電鍋' in l and '煮飯' in l for l in lines), f'{tag}: 應有電鍋煮飯那行')
+        ok(pg.locator('.wk-day').first.locator('details summary').bounding_box()['height'] >= 44, f'{tag}: 流程鈕不到 44px')
+        # 網址
+        h = pg.evaluate('location.hash'); ok(h.startswith('#w=') and len(h.split(',')) == 7, f'{tag}: 網址 {h[:40]}')
+        # 買菜清單連結
+        href = pg.get_attribute('#wk-shop', 'href'); uniq_s = sorted({s for l in days for s in l})
+        ok(href.startswith('shopping.html#d=') and sorted(href.split('#d=')[1].split(',')) == uniq_s, f'{tag}: 買菜清單連結不對')
+        ok(pg.inner_text('#wk-shopn') == f'（{len(uniq_s)} 道）', f'{tag}: 道數 {pg.inner_text("#wk-shopn")}')
+        # 觸控大小
+        for sel in ('#wk-reroll', '#wk-shop', '.wk-swap'):
+            for bx in [e.bounding_box() for e in pg.locator(sel).all()]:
+                ok(bx['height'] >= 44 and bx['width'] >= 44, f'{tag}: {sel} 小於 44px {bx}')
+        # 重排 40 次，每次都驗
+        seen = {json.dumps(days)}
+        for k in range(40):
+            pg.click('#wk-reroll'); pg.wait_for_timeout(30)
+            dd = slugs_dom(pg); dom_check(dd, f'{tag}重排{k}'); seen.add(json.dumps(dd))
+            ok(pg.evaluate('location.hash') .count(',') == 6, f'{tag}: 重排後網址沒更新')
+        ok(len(seen) >= 38, f'{tag}: 重排 40 次只有 {len(seen)} 種')
+        ok('重新排好' in pg.inner_text('#wk-status'), f'{tag}: 重排後沒有提示')
+        # 換一道：每個位置各一次，只有那一項變
+        def try_swap(di, slot):
+            before = slugs_dom(pg)
+            pg.locator(f'.wk-swap[data-day="{di}"][data-slot="{slot}"]').click(); pg.wait_for_timeout(50)
+            after = slugs_dom(pg); dom_check(after, f'{tag}換{di}-{slot}')
+            diff = [(i, j) for i in range(7) for j in range(len(before[i])) if before[i][j] != after[i][j]]
+            st = pg.inner_text('#wk-status')
+            if diff:
+                ok(diff == [(di, slot)], f'{tag}: 換一道應只改 {(di, slot)}，實際 {diff}')
+                ok('換成' in st, f'{tag}: 換菜提示 {st}')
+                ok('wk-swap' in pg.evaluate('document.activeElement.className'), f'{tag}: 換菜後焦點沒留在換一道')
+            else:
+                ok('沒有別的菜可以換' in st, f'{tag}: 沒換成卻沒有說明 {st}')
+            return bool(diff)
+        for di, slot in ((0, 0), (0, 1), (1, 0), (5, 0), (6, 0)):
+            ok(try_swap(di, slot) or True, '')
+        soup_done = any(try_swap(di, 2) for di in range(5))          # 湯的選擇比較少：五天裡至少要有一天換得成
+        ok(soup_done, f'{tag}: 五天的湯都換不成')
+        # 網址還原
+        cur = slugs_dom(pg); hsh = pg.evaluate('location.hash')
+        pg.goto(URL + hsh); pg.reload(); pg.wait_for_selector('.wk-day'); pg.wait_for_timeout(100)
+        ok(slugs_dom(pg) == cur, f'{tag}: 網址還原的一週和原本不同')
+        pg.goto(URL + '#w=hongshao_niurou_mian,a,b,c,d,e,f'); pg.reload(); pg.wait_for_selector('.wk-day')
+        dd = slugs_dom(pg); dom_check(dd, f'{tag}壞網址'); ok('hongshao_niurou_mian' not in sum(dd, []), f'{tag}: 壞網址不該顯示紅燒牛肉麵')
+        # 點「全部加入買菜清單」→ 買菜頁真的出現這些菜
+        dd = slugs_dom(pg); uniq_s = sorted({s for l in dd for s in l})
+        pg.click('#wk-shop'); pg.wait_for_load_state('load'); pg.wait_for_selector('#sl-chips')
+        pg.wait_for_timeout(200)
+        names_in = pg.locator('#sl-chips .sl-chip-n').all_inner_texts()
+        ok(len(names_in) == len(uniq_s) == 17, f'{tag}: 買菜頁應有 17 道，實際 {len(names_in)}')
+        ok(set(names_in) == {rows[s]['n'] for s in uniq_s}, f'{tag}: 買菜頁的菜名不同')
+        ok(pg.locator('#sl-listbox li').count() > 0, f'{tag}: 買菜清單沒有品項')
+        ok(not errs, f'{tag}: 頁面錯誤 {errs[:2]}')
+        ctx.close()
+    # 兩個全新瀏覽環境，第一次載入的一週不該一樣
+    heads = set()
+    for k in range(4):
+        c = b.new_context(viewport={'width': 1280, 'height': 900}); q = c.new_page(); q.goto(URL); q.wait_for_selector('.wk-day'); heads.add(json.dumps(slugs_dom(q))); c.close()
+    ok(len(heads) >= 3, f'全新環境每次開都排出一樣的一週（{len(heads)} 種／4 次）')
+    # 沒有 JavaScript
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False, locale='zh-TW'); pg = ctx.new_page()
+    pg.goto(URL); pg.wait_for_timeout(200)
+    ok(pg.locator('#wk-app').is_hidden() and pg.locator('noscript').count() == 1, '沒有 JavaScript：應隱藏操作區並有提示')
+    ok(pg.locator('#wk-pool').is_hidden(), '沒有 JavaScript：候選菜單不該露出來')
+    nv = pg.evaluate(JS_NAV); ok(nv['h'] <= 114 and nv['n'] == 7, f'沒有 JavaScript：導覽 {nv}')
+    ctx.close(); b.close()
+
+print(f'\n一週菜單頁檢查 {checked} 項，失敗 {len(fails)} 項')
+if fails:
+    for f in fails[:30]: print(' -', f)
+sys.exit(1 if fails else 0)

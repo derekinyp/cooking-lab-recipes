@@ -1,0 +1,153 @@
+# F5 一週菜單：排菜規則對照檔（不動食譜；要改規則只改這個檔）
+# 兩個預設開關在最前面，各一行。
+version: 1
+
+# ── 可切換的預設（振達 2026-12-09 14:44 決定；要改就改這幾行）──
+weeknight_dishes: 2            # 平日每晚幾道菜（配飯）
+weeknight_soups: 1             # 平日每晚幾道湯
+weekend_prefer_long: true      # 週末是否偏好超過 20 分鐘的菜（只是偏好，沒有也照排）
+dishes_per_weekend_day: 1      # 週末每天幾道菜（週末不排湯）
+
+# ── 平日（週一到週五）的硬規則 ──
+weekday_max_min: 20            # 平日每一項（每道菜、每道湯）最多幾分鐘
+weeknight_total_max_min: 30    # 平日一晚從開始備料到全部上桌，最多幾分鐘（照下面的流程排出來算）
+one_wok_per_night: true        # 同一晚不能有兩項都要用炒鍋
+weekend_max_min: 120           # 週末每道菜最多幾分鐘（假設值，待確認）
+days: [週一, 週二, 週三, 週四, 週五, 週六, 週日]
+weekend_days: [週六, 週日]
+# 偏好的力度（只影響被排到的機率，不是硬規則）
+favorite_boost: 3              # 振達愛的菜
+weekend_long_boost: 3          # 週末的長時間菜（超過平日上限）
+soup_quick_boost: 3            # 平日的湯：電鍋湯，或開火煮 10 分鐘內的快湯
+soup_quick_heat_min: 10
+staple_weight: 0.25            # 平日的「菜」若本身就是飯麵粥類（炒飯、義大利麵…），因為已經有飯，被排到的機率打折
+staple_name_terms: [飯, 麵, 粥, 丼, 米粉, 河, 餅, 餃, 抄手, 水餃, 湯圓]
+
+# ── 一晚怎麼排（流程模擬）──
+# 一個人做菜，兩口瓦斯爐、一個電鍋。每一項分成「備料」（只有你的手）和「上爐／進電鍋」的幾段；
+# 炒鍋、平底鍋要一直顧著（你的手被占住），湯鍋煮湯、電鍋是放著等（你的手可以去備別的料）。
+# 同一時間最多 2 個爐上的鍋；炒鍋、平底鍋、湯鍋、電鍋各一個，同一時間只能做一件事。
+burners: 2
+rice_mode: cooker              # cooker＝飯在電鍋裡煮（占電鍋 rice_cooker_min 分鐘，從第 0 分鐘開始）；ready＝飯已煮好，電鍋是空的
+rice_cooker_min: 25
+heat_fallback_share: 0.5       # 食譜沒寫某一段上爐的時間時，用「總時間的一半，平分各段」估
+attended_equipment: [wok, pan]  # 要一直顧著的鍋
+equipment_class:               # 食譜步驟用的工具 → 鍋具類別
+  tool/wok: wok
+  tool/frying_pan: pan
+  tool/stock_pot: pot
+  tool/pot: pot
+  tool/saucepan: pot
+  tool/heavy_pot: pot
+  tool/electric_cooker: cooker
+# 哪些算「湯」：菜名有這些字，且不在排除清單裡
+soup_name_terms: [湯, 羹]
+soup_exclude_slugs: [xian_tang_yuan, jing_jiang_xie_huang_tang_bao, suan_tang_yu, tang_pao_du_jian]
+
+# ── 辣、麻的判斷（以食材為準，不只看菜的辣度標記）──
+# 菜的辣度標記是「辣」（separate）的一律不排；
+# 標記為不辣／可另外加辣，但食材表裡有「非可省略」的下列食材，也視為辣或麻，不排。
+spicy_concepts:
+  - ing/dried_chili
+  - ing/dried_chili_erjingtiao
+  - ing/dried_chili_bullet
+  - ing/dried_chili_lantern
+  - ing/dried_chili_flakes
+  - ing/chili_flakes
+  - ing/chili_powder
+  - ing/chili_fresh
+  - ing/chili
+  - ing/chili_pepper
+  - ing/bird_chili
+  - ing/red_chili
+  - ing/cayenne
+  - ing/chili_oil
+  - ing/chili_sauce
+  - ing/pixian_doubanjiang
+  - ing/pixian_chili_bean_paste
+  - ing/spicy_soybean_paste
+  - ing/paolajiao
+  - ing/pickled_chili
+  - ing/chopped_pickled_chili
+  - ing/gochujang
+  - ing/kimchi
+  - ing/xo_sauce
+  - ing/sweet_chili_sauce
+  - ing/canned_chili_meat_sauce
+  - ing/guajillo_chili
+  - ing/pasilla_chili
+  - ing/ancho_chili
+  - ing/aji_amarillo_paste
+  - ing/hungarian_sausage
+  - ing/chourico
+  - ing/beef_tallow_hotpot_base
+numbing_concepts:
+  - ing/sichuan_pepper
+  - ing/sichuan_pepper_powder
+  - ing/sichuan_pepper_oil
+  - ing/litsea_pepper_oil
+  - ing/spice_mix
+  - ing/beef_tallow_hotpot_base
+# 「本來就是辣的菜」：辣椒、花椒在食譜裡雖然標為可省略，但拿掉就不像原本那道菜（辣子雞、麻辣仔雞、擔擔麵…）。
+# 太太不吃辣，所以預設不排（exclude_spicy_by_nature: false 就會放行，菜卡上仍標「可另外加辣」）。
+exclude_spicy_by_nature: true
+spicy_name_terms: [辣, 麻辣, 麻婆, 紅油, 擔擔, 燃麵, 口味蝦, 夫妻肺片, 剁椒, 水煮]
+# 辣度標記為「可另外加辣」的菜，若這些食材是「可省略」，也當作本來就是辣的菜（只看標記為可另外加辣的菜；
+# 標記為不辣的菜裡，可省略的花椒多半只是滷包的香氣，例如茶葉蛋）
+defining_heat_concepts:
+  - ing/dried_chili
+  - ing/dried_chili_erjingtiao
+  - ing/dried_chili_bullet
+  - ing/dried_chili_lantern
+  - ing/dried_chili_flakes
+  - ing/chili_flakes
+  - ing/chili_oil
+  - ing/sichuan_pepper
+  - ing/sichuan_pepper_powder
+  - ing/sichuan_pepper_oil
+  - ing/pixian_doubanjiang
+  - ing/pixian_chili_bean_paste
+  - ing/paolajiao
+  - ing/pickled_chili
+  - ing/chopped_pickled_chili
+  - ing/beef_tallow_hotpot_base
+# 看起來像辣、其實不辣（名稱裡有椒或辣字）：不算
+not_spicy_lookalikes:
+  - ing/black_pepper
+  - ing/white_pepper
+  - ing/bell_pepper
+  - ing/green_pepper
+  - ing/paprika
+  - ing/sweet_paprika
+  - ing/red_pepper_paste
+  - ing/worcestershire_sauce
+  - ing/tempura
+
+# ── 不收的食材（振達 2026-11-29）──
+forbidden_name_terms: [甲魚, 鱉, 田雞, 青蛙, 蟲, 蟬, 蠶蛹, 竹蟲, 蚱蜢]
+
+# ── 家裡有的工具（炒鍋、平底鍋、湯鍋、電鍋、兩口爐；沒有烤箱、氣炸鍋、蒸籠、溫度計、秤）──
+# 菜用到下列以外的工具就不排。未列出的工具一律當作沒有。
+allowed_tools:
+  - tool/wok
+  - tool/frying_pan
+  - tool/stock_pot
+  - tool/pot
+  - tool/saucepan
+  - tool/heavy_pot
+  - tool/electric_cooker
+  - tool/bowl
+  - tool/knife
+  - tool/board
+  - tool/cutting_board
+  - tool/spatula
+  - tool/wooden_spoon
+  - tool/strainer
+  - tool/colander
+  - tool/whisk
+  - tool/bain_marie     # 家庭定稿用小鍋加不鏽鋼碗，不需要專用隔水鍋
+  - tool/spice_bag
+# 沒列的（烤箱、蒸籠、溫度計、電子秤、鑄鐵鍋、砂鍋、擂缽等）就當作家裡沒有，用到的菜不排。
+
+# ── 偏好（只影響排序，不是硬規則）──
+favorites: [yanduxian, pasta_bianca, ganbian_sijidou]   # 醃篤鮮、白醬義大利麵、乾煸四季豆（振達最愛）

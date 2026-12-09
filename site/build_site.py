@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from report_page import report_page, REPORT_HREF
 from shopping import shopping_page, build_shopping_data, SHOPPING_HREF, SHOPPING_TITLE
 from fridge import fridge_page, build_fridge_data, FRIDGE_HREF, FRIDGE_TITLE
+from weekly import week_page, build_weekly_data, WEEK_HREF, WEEK_TITLE
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
@@ -736,7 +737,8 @@ def topbar(depth='', back=True):
     rep = f'<a class="top-conv" href="{depth}{REPORT_HREF}">菜系分析</a>'
     shp = f'<a class="top-conv" href="{depth}{SHOPPING_HREF}">{SHOPPING_TITLE}</a>'
     frg = f'<a class="top-conv" href="{depth}{FRIDGE_HREF}">{FRIDGE_TITLE}</a>'
-    links = f'{nav}<div class="top-navwrap"><nav class="top-nav" aria-label="主選單">{wk}{shp}{frg}{sea}{conv}{rep}</nav></div><script src="{asset_href(depth, "nav.js")}" defer></script>'
+    wkm = f'<a class="top-conv" href="{depth}{WEEK_HREF}">{WEEK_TITLE}</a>'
+    links = f'{nav}<div class="top-navwrap"><nav class="top-nav" aria-label="主選單">{wk}{wkm}{shp}{frg}{sea}{conv}{rep}</nav></div><script src="{asset_href(depth, "nav.js")}" defer></script>'
     lockup = (
         f'<a class="brand-lockup" href="{depth}index.html">'
         f'{BRAND_MARK}'
@@ -1075,30 +1077,34 @@ def card_meta(m):
     t = total_min(m); spm = (m['ov'].get('spice') or {}).get('mode', 'none')
     return '・'.join(x for x in (f'約 {fmt_min(t)}' if t else '', servings_text(m), SPICE_LABEL[spm]) if x)
 
+def dish_card_html(m, plan, fc, pick=False):
+    """一張菜餚卡片（首頁、買菜清單、一週菜單共用）。pick=True 時多一個「加入」按鈕。"""
+    ov = m['ov']
+    btn = (f'<button type="button" class="zd-btn zd-btn--primary sl-pick" data-s="{m["slug"]}" aria-pressed="false" aria-label="加入 {E(m["name"])}">加入</button>' if pick else '')
+    cuis = region_label(m, plan)
+    data = ' '.join(f'data-{k}="{E("|".join(fc[k]))}"' for k, _ in FACET_GROUPS)
+    photo = dish_photo(m['slug'])
+    thumb = ''
+    if photo:
+        thumb = (
+            f'<img class="dc-photo" src="assets/photos/{photo["thumb"]}" width="640" height="480" '
+            f'alt="{E(m["name"])}" decoding="async" loading="lazy">'
+        )
+    return f'''<li class="dish-card card{' has-photo' if photo else ''}" data-slug="{m['slug']}" {data}><a href="recipes/{m['slug']}.html">
+{thumb}<p class="zd-kicker">{E(cuis)}</p><h2 class="h2 dc-name">{E(m['name'])}</h2>
+<p class="dc-tag">{tag_badge(m['tag'])}</p>
+<p class="dc-intro">{E(pub_ok(ov.get('card'), m['rid'] + ' card') or pub_ok(m['clean'](m['r'].get('summary') or ''), m['rid'] + ' summary') or '')}</p>
+<p class="zd-small dc-meta">{E(card_meta(m))}</p>
+<p class="zd-small dc-hit" hidden></p></a>{btn}</li>'''
+
 def finder_block(models, plan, pick=False):
     """首頁的「找菜」（搜尋＋用分類找）與菜餚卡片格。買菜清單頁（pick=True）沿用同一份，只在每張卡片多一個「加入／已加入」按鈕。"""
     al = load_aliases()
     cards, facets, recs = [], {}, []
     for m in models:
-        ov = m['ov']; spm = (ov.get('spice') or {}).get('mode', 'none')
         fc = dish_facets(m, plan); facets[m['slug']] = fc
         recs.append(search_record(m, al))
-        btn = (f'<button type="button" class="zd-btn zd-btn--primary sl-pick" data-s="{m["slug"]}" aria-pressed="false" aria-label="加入 {E(m["name"])}">加入</button>' if pick else '')
-        cuis = region_label(m, plan)
-        data = ' '.join(f'data-{k}="{E("|".join(fc[k]))}"' for k, _ in FACET_GROUPS)
-        photo = dish_photo(m['slug'])
-        thumb = ''
-        if photo:
-            thumb = (
-                f'<img class="dc-photo" src="assets/photos/{photo["thumb"]}" width="640" height="480" '
-                f'alt="{E(m["name"])}" decoding="async" loading="lazy">'
-            )
-        cards.append(f'''<li class="dish-card card{' has-photo' if photo else ''}" data-slug="{m['slug']}" {data}><a href="recipes/{m['slug']}.html">
-{thumb}<p class="zd-kicker">{E(cuis)}</p><h2 class="h2 dc-name">{E(m['name'])}</h2>
-<p class="dc-tag">{tag_badge(m['tag'])}</p>
-<p class="dc-intro">{E(pub_ok(ov.get('card'), m['rid'] + ' card') or pub_ok(m['clean'](m['r'].get('summary') or ''), m['rid'] + ' summary') or '')}</p>
-<p class="zd-small dc-meta">{E(card_meta(m))}</p>
-<p class="zd-small dc-hit" hidden></p></a>{btn}</li>''')
+        cards.append(dish_card_html(m, plan, fc, pick))
     groups = []
     def pill(key, v, shown=None):
         return (f'<label class="fopt"><input type="checkbox" name="{key}" value="{E(v)}"><span class="fopt-t">{E(shown or v)}</span>'
@@ -1352,6 +1358,8 @@ def main():
     _pf, _pc = finder_block(dishes, plan, pick=True)
     pages[SHOPPING_HREF] = shopping_page(build_shopping_data(dishes, VZH, unit_word, lambda m, _al=load_aliases(): search_record(m, _al), lambda m: region_label(m, plan)), head, topbar, FOOT, E, asset_href, _pf, _pc)
     pages[FRIDGE_HREF] = fridge_page(build_fridge_data(dishes, VZH, VALT, _concepts, lambda m: region_label(m, plan), card_meta, s2t), head, topbar, FOOT, E, asset_href)
+    _wd, _wout, _wel = build_weekly_data(dishes, lambda m: region_label(m, plan), concepts_of=_concepts)
+    pages[WEEK_HREF] = week_page(_wd, ''.join(dish_card_html(m, plan, dish_facets(m, plan)) for m in _wel), head, topbar, FOOT, E, asset_href)
     pages[REPORT_HREF] = report_page(head, topbar, FOOT, E, asset_href, SITE / 'static')
     # 舊網址（每週頁、本週菜單頁）一律轉到最新食譜
     for stem, wk in weeklies: pages[f'weekly-{stem}.html'] = redirect_page('new.html', '最新食譜')
@@ -1370,7 +1378,7 @@ def main():
     vend = SITE / 'assets' / ASSET_VER
     if '--fonts' in sys.argv:
         (vend / 'fonts').mkdir(parents=True, exist_ok=True)
-        allt = ''.join(html.unescape(re.sub(r'<[^>]+>', ' ', p) + ' '.join(re.findall(r'(?:placeholder|aria-label|title|alt)="([^"]*)"', p))) for p in pages.values()) + (SITE / 'static/site.js').read_text(encoding='utf-8') + (SITE / 'static/find.js').read_text(encoding='utf-8') + (SITE / 'static/shopping.js').read_text(encoding='utf-8') + (SITE / 'static/fridge.js').read_text(encoding='utf-8')
+        allt = ''.join(html.unescape(re.sub(r'<[^>]+>', ' ', p) + ' '.join(re.findall(r'(?:placeholder|aria-label|title|alt)="([^"]*)"', p))) for p in pages.values()) + (SITE / 'static/site.js').read_text(encoding='utf-8') + (SITE / 'static/find.js').read_text(encoding='utf-8') + (SITE / 'static/shopping.js').read_text(encoding='utf-8') + (SITE / 'static/fridge.js').read_text(encoding='utf-8') + (SITE / 'static/weekly.js').read_text(encoding='utf-8')
         build_fonts(allt, vend / 'fonts')
     shutil.copytree(vend, OUT / 'assets' / ASSET_VER)
     shutil.copy(SITE / 'static/site.css', OUT / 'assets/site.css')
@@ -1380,6 +1388,7 @@ def main():
     shutil.copy(SITE / 'static/report.js', OUT / 'assets/report.js')
     shutil.copy(SITE / 'static/shopping.js', OUT / 'assets/shopping.js')
     shutil.copy(SITE / 'static/fridge.js', OUT / 'assets/fridge.js')
+    shutil.copy(SITE / 'static/weekly.js', OUT / 'assets/weekly.js')
     shutil.copy(SITE / 'static/nav.js', OUT / 'assets/nav.js')
     if (SITE / 'static/report').exists(): shutil.copytree(SITE / 'static/report', OUT / 'assets/report')
     shutil.copy(SITE / 'vendor/fuse.min.js', OUT / 'assets/fuse.min.js')

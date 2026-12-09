@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """全站導覽列（頁首）測試：
- A 標記：每一頁（含 519 頁裡有頁首的）導覽區只有一份、6 顆按鈕、載入 nav.js，返回鍵不在導覽區裡。
- B 桌機 1280：6 顆真按鈕與「加 2 顆假按鈕＝8 顆」（只在測試頁面裡臨時加，不動網站）都在同一列、頁首高度 70px、不捲動、沒有淡出。
+ A 標記：每一頁（含 519 頁裡有頁首的）導覽區只有一份、7 顆按鈕、載入 nav.js，返回鍵不在導覽區裡。
+ B 桌機 1280：7 顆真按鈕與「加 2 顆假按鈕＝9 顆」（只在測試頁面裡臨時加，不動網站）都在同一列、頁首高度 70px、不捲動、沒有淡出。
  C 窄視窗 900：一列、70px；放不下時在導覽區內捲動，不換行。
  D 手機 390：頁首高度 114px（含返回鍵的頁面也一樣）、按鈕單列橫向捲動、右緣淡出「還有更多才顯示、捲到底就消失」、
-   載入後目前頁的按鈕在畫面內（尤其最右邊的菜系分析）、按鈕至少 44px、點按鈕會換頁；8 顆假按鈕也一樣。
+   載入後目前頁的按鈕在畫面內（尤其最右邊的菜系分析）、按鈕至少 44px、點按鈕會換頁；9 顆假按鈕也一樣。
  E 沒有 JavaScript：高度不變、仍可捲動、淡出仍會隨捲動出現／消失，只是不會自動捲到目前頁。
 高度上限（70／114）不放寬。用法：先 python3 site/build_site.py，再 python3 tests/test_nav.py。結束代碼 0 通過、1 失敗。"""
 import os, sys, re, functools, glob
@@ -24,11 +24,11 @@ def ok(c, msg):
     if not c:
         fails.append(msg); print('  失敗:', msg)
 
-PAGES = ['index.html', 'new.html', 'shopping.html', 'fridge.html', 'seasonings.html', 'conversions.html', 'cuisine-report.html',
+PAGES = ['index.html', 'new.html', 'week-menu.html', 'shopping.html', 'fridge.html', 'seasonings.html', 'conversions.html', 'cuisine-report.html',
          'recipes/sanbei_ji.html', 'recipes/fanqie_chaodan.html', 'recipes/dong_po_rou.html']
-CURRENT = {'new.html': '最新食譜', 'shopping.html': '買菜清單', 'fridge.html': '冰箱找菜', 'seasonings.html': '調味料',
+CURRENT = {'new.html': '最新食譜', 'week-menu.html': '一週菜單', 'shopping.html': '買菜清單', 'fridge.html': '冰箱找菜', 'seasonings.html': '調味料',
            'conversions.html': '量匙換算', 'cuisine-report.html': '菜系分析'}
-NAMES = ['最新食譜', '買菜清單', '冰箱找菜', '調味料', '量匙換算', '菜系分析']
+NAMES = ['最新食譜', '一週菜單', '買菜清單', '冰箱找菜', '調味料', '量匙換算', '菜系分析']
 
 # ---------- A 標記 ----------
 print('== A 標記')
@@ -42,7 +42,7 @@ for f in allp:
     hdr = re.search(r'<header class="top">.*?</header>', h, re.S).group(0)
     ok(hdr.count('class="top-navwrap"') == 1 and hdr.count('<nav class="top-nav"') == 1, f'{nm}: 導覽區應只有 1 份')
     nav = re.search(r'<nav class="top-nav".*?</nav>', hdr, re.S).group(0)
-    ok(nav.count('class="top-conv"') == 6 and [re.sub('<[^>]+>', '', x) for x in re.findall(r'<a class="top-conv"[^>]*>.*?</a>', nav)] == NAMES, f'{nm}: 導覽按鈕應是 {NAMES}')
+    ok(nav.count('class="top-conv"') == len(NAMES) and [re.sub('<[^>]+>', '', x) for x in re.findall(r'<a class="top-conv"[^>]*>.*?</a>', nav)] == NAMES, f'{nm}: 導覽按鈕應是 {NAMES}')
     ok('top-back' not in nav, f'{nm}: 返回鍵不該在可捲動的導覽區裡')
     ok(re.search(r'<script src="(\.\./)?assets/nav\.js\?v=[0-9a-f]{10}" defer></script>', hdr) is not None, f'{nm}: 沒載入 nav.js')
 ok(n_hdr >= 380, f'有頁首的頁面只有 {n_hdr} 頁')
@@ -80,7 +80,7 @@ with sync_playwright() as p:
     for x in PAGES:
         pg.goto((DOCS / x).resolve().as_uri()); settle(pg); i = info(pg)
         ok(i['h'] <= CAP[1280], f'桌機 1280 {x}: 頁首高度 {i["h"]}px 超過 {CAP[1280]}px')
-        ok(len(i['links']) == 6 and same_row(i['links']), f'桌機 1280 {x}: 6 顆按鈕應在同一列')
+        ok(len(i['links']) == len(NAMES) and same_row(i['links']), f'桌機 1280 {x}: 7 顆按鈕應在同一列')
         ok(i['sw'] <= i['cw'] and i['fade'] == 0, f'桌機 1280 {x}: 放得下時不該捲動或淡出（scrollWidth {i["sw"]}／{i["cw"]}，淡出 {i["fade"]}）')
         ok(all(l['h'] >= 44 and l['w'] >= 44 for l in i['links']), f'桌機 1280 {x}: 按鈕小於 44px')
         ok(i['nav']['right'] - i['brand']['left'] > 960, f'桌機 1280 {x}: 頁首內容沒有用到整個頁首寬度')
@@ -89,15 +89,15 @@ with sync_playwright() as p:
         if x in CURRENT: ok(i['cur'] == CURRENT[x], f'桌機 1280 {x}: 目前頁標記應是 {CURRENT[x]}，實際 {i["cur"]}')
     for x in ('index.html', 'shopping.html', 'fridge.html', 'cuisine-report.html', 'recipes/sanbei_ji.html'):
         pg.goto((DOCS / x).resolve().as_uri()); settle(pg); add_fixture(pg, 2); i = info(pg)
-        ok(len(i['links']) == 8, f'桌機 1280 {x}: 假按鈕沒加成 8 顆')
-        ok(i['h'] <= CAP[1280] and same_row(i['links']) and i['sw'] <= i['cw'] and i['fade'] == 0, f'桌機 1280 {x}（8 顆）: 應同一列、{CAP[1280]}px、不捲動；實際高 {i["h"]}、同列 {same_row(i["links"])}、scrollWidth {i["sw"]}/{i["cw"]}、淡出 {i["fade"]}')
-        ok(i['links'][-1]['right'] <= i['nav']['right'] + 1, f'桌機 1280 {x}（8 顆）: 最右邊的按鈕被切到')
-        if i['back']: ok(i['back']['top'] - i['brand']['top'] < 20, f'桌機 1280 {x}（8 顆）: 返回鍵換列了')
+        ok(len(i['links']) == len(NAMES) + 2, f'桌機 1280 {x}: 假按鈕沒加成 9 顆')
+        ok(i['h'] <= CAP[1280] and same_row(i['links']) and i['sw'] <= i['cw'] and i['fade'] == 0, f'桌機 1280 {x}（9 顆）: 應同一列、{CAP[1280]}px、不捲動；實際高 {i["h"]}、同列 {same_row(i["links"])}、scrollWidth {i["sw"]}/{i["cw"]}、淡出 {i["fade"]}')
+        ok(i['links'][-1]['right'] <= i['nav']['right'] + 1, f'桌機 1280 {x}（9 顆）: 最右邊的按鈕被切到')
+        if i['back']: ok(i['back']['top'] - i['brand']['top'] < 20, f'桌機 1280 {x}（9 顆）: 返回鍵換列了')
     # 導覽列點擊：從首頁點每顆按鈕都到對的頁
     for name in NAMES:
         pg.goto((DOCS / 'index.html').resolve().as_uri()); settle(pg)
         pg.locator('.top-nav a', has_text=name).first.click(); pg.wait_for_load_state('load')
-        ok(pg.url.endswith(next(k for k, v in CURRENT.items() if v == name)), f'桌機 1280: 點「{name}」沒到對的頁 {pg.url}')
+        ok(pg.url.split('#')[0].endswith(next(k for k, v in CURRENT.items() if v == name)), f'桌機 1280: 點「{name}」沒到對的頁 {pg.url}')
     ok(not errs, f'桌機 1280: 有錯誤訊息 {errs[:2]}')
     ctx.close()
 
@@ -106,7 +106,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={'width': 900, 'height': 800}, locale='zh-TW'); pg = ctx.new_page()
     for x in ('index.html', 'shopping.html', 'cuisine-report.html'):
         pg.goto((DOCS / x).resolve().as_uri()); settle(pg); add_fixture(pg, 2); i = info(pg)
-        ok(i['h'] <= CAP[900] and same_row(i['links']), f'視窗 900 {x}（8 顆）: 應同一列且 {CAP[900]}px；實際 {i["h"]}px')
+        ok(i['h'] <= CAP[900] and same_row(i['links']), f'視窗 900 {x}（9 顆）: 應同一列且 {CAP[900]}px；實際 {i["h"]}px')
         if i['sw'] > i['cw']:
             ok(i['fade'] == 1 or i['cur'] is not None, f'視窗 900 {x}: 放不下時應有右緣淡出')
         ok(i['doc'] <= i['vw'], f'視窗 900 {x}: 頁面橫向溢出')
@@ -119,7 +119,7 @@ with sync_playwright() as p:
     for x in PAGES:
         pg.goto((DOCS / x).resolve().as_uri()); settle(pg); i = info(pg)
         ok(i['h'] <= CAP[390], f'手機 390 {x}: 頁首高度 {i["h"]}px 超過 {CAP[390]}px')
-        ok(len(i['links']) == 6 and same_row(i['links']), f'手機 390 {x}: 按鈕應單列不換行')
+        ok(len(i['links']) == len(NAMES) and same_row(i['links']), f'手機 390 {x}: 按鈕應單列不換行')
         ok(i['sw'] > i['cw'], f'手機 390 {x}: 導覽區應可橫向捲動（{i["sw"]}／{i["cw"]}）')
         ok(i['js'] and all(l['h'] >= 44 and l['w'] >= 44 for l in i['links']), f'手機 390 {x}: 按鈕小於 44px')
         ok(i['nav']['top'] >= (i['back'] or i['brand'])['bottom'] - 1, f'手機 390 {x}: 導覽區應在品牌列下面一列')
@@ -159,15 +159,15 @@ with sync_playwright() as p:
     for name in NAMES:
         pg.goto((DOCS / 'index.html').resolve().as_uri()); settle(pg)
         pg.locator('.top-nav a', has_text=name).first.scroll_into_view_if_needed(); pg.locator('.top-nav a', has_text=name).first.click(); pg.wait_for_load_state('load')
-        ok(pg.url.endswith(next(k for k, v in CURRENT.items() if v == name)), f'手機 390: 點「{name}」沒到對的頁 {pg.url}')
+        ok(pg.url.split('#')[0].endswith(next(k for k, v in CURRENT.items() if v == name)), f'手機 390: 點「{name}」沒到對的頁 {pg.url}')
     # 8 顆假按鈕
     for x in ('index.html', 'shopping.html', 'cuisine-report.html'):
         pg.goto((DOCS / x).resolve().as_uri()); settle(pg); add_fixture(pg, 2); i = info(pg)
-        ok(len(i['links']) == 8 and i['h'] <= CAP[390] and same_row(i['links']) and i['sw'] > i['cw'], f'手機 390 {x}（8 顆）: 應單列、{CAP[390]}px、可捲動；實際高 {i["h"]}')
+        ok(len(i['links']) == len(NAMES) + 2 and i['h'] <= CAP[390] and same_row(i['links']) and i['sw'] > i['cw'], f'手機 390 {x}（9 顆）: 應單列、{CAP[390]}px、可捲動；實際高 {i["h"]}')
         pg.evaluate("() => { const n = document.querySelector('.top-nav'); n.scrollLeft = n.scrollWidth; }"); settle(pg); i = info(pg)
-        ok(i['fade'] == 0 and i['links'][-1]['right'] <= i['nav']['right'] + 1, f'手機 390 {x}（8 顆）: 捲到底淡出應消失、最後一顆完整看得到')
+        ok(i['fade'] == 0 and i['links'][-1]['right'] <= i['nav']['right'] + 1, f'手機 390 {x}（9 顆）: 捲到底淡出應消失、最後一顆完整看得到')
         pg.evaluate("() => { document.querySelector('.top-nav').scrollLeft = 0; }"); settle(pg)
-        ok(info(pg)['fade'] == 1, f'手機 390 {x}（8 顆）: 回到最左應有淡出')
+        ok(info(pg)['fade'] == 1, f'手機 390 {x}（9 顆）: 回到最左應有淡出')
     ok(not errs, f'手機 390: 有錯誤訊息 {errs[:2]}')
     ctx.close()
 

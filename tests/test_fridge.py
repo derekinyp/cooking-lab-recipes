@@ -346,7 +346,7 @@ with sync_playwright() as p:
             pg.goto((DOCS / other).resolve().as_uri())
             ln = pg.locator('header.top a.top-conv', has_text='冰箱找菜')
             ok(ln.count() == 1, f'{label}: {other} 導覽列「冰箱找菜」應有 1 個，實際 {ln.count()}')
-            if other == 'index.html': ok(pg.locator('header.top a.top-conv').count() == 6, f'{label}: 首頁導覽按鈕應為 6 個（含買菜清單、冰箱找菜）')
+            if other == 'index.html': ok(pg.locator('header.top a.top-conv').count() == 7, f'{label}: 首頁導覽按鈕應為 7 個（含一週菜單、買菜清單、冰箱找菜）')
             hh = pg.evaluate("document.querySelector('header.top').getBoundingClientRect().height")
             ok(hh <= (114 if vw == 390 else 70) + 1, f'{label}: {other} 導覽列變高了（{hh}px）')
             if other != 'fridge.html':

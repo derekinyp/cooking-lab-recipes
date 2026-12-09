@@ -389,3 +389,23 @@ a{color:var(--color-text-link)}
 .fr-dish-d{font-size:var(--zd-font-label);color:var(--color-text-muted)}
 .fr-dish-m{font-size:var(--zd-font-label);color:var(--color-brand-default);font-weight:var(--weight-bold)}
 .fr-more{margin-top:var(--space-4);min-height:48px}
+/* 一週菜單頁（week-menu.html） */
+.wk-card{padding:var(--space-5);margin:0 0 var(--space-5)}
+#wk-app[hidden],#wk-pool[hidden]{display:none}
+.wk-actions{flex-wrap:wrap;margin-top:0}
+.wk-actions .zd-btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.wk-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-5)}
+.wk-dayh{margin:0 0 var(--space-1)}
+.wk-daytip{margin:0 0 var(--space-3);color:var(--color-text-muted)}
+.wk-cards{margin:0}
+.wk-cards .dish-card{display:flex;flex-direction:column}
+.wk-cards .dish-card>a{flex:1 1 auto;height:auto}
+.wk-swap{margin:0 var(--space-5) var(--space-5);min-height:48px}
+.wk-kind{margin:0;padding:var(--space-3) var(--space-5) 0;font-weight:var(--weight-bold);color:var(--color-brand-default)}
+.wk-plan{margin:var(--space-3) 0 0}
+.wk-plan-s{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:var(--weight-bold);color:var(--color-brand-default)}
+.wk-tl{list-style:none;margin:var(--space-2) 0 0;padding:0}
+.wk-tl-i{display:flex;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px dashed var(--color-border-default)}
+.wk-tl-t{flex:none;min-width:7em;font-weight:var(--weight-bold)}
+.wk-tl-w{flex:none;min-width:7em;color:var(--color-text-muted)}
+.wk-tl-n{flex:1 1 8em}
