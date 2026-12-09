@@ -193,7 +193,7 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
         parent = con_idx.get(g['members'][0]['concept'])
         merge_out.append({'k': g['key'], 'n': g['buy'], 'w': g['unit_word'], 'u': g['unit'], 'within': g.get('within_dish', 'sum'), 'p': parent, 'm': mem})
     small = mg.get('small_amount') or {}
-    small_out = {'g': small.get('under_g', 5), 'few': small.get('default_text', '少許'), 'hand': small.get('handful_text', '1 小把'),
+    small_out = {'g': small.get('under_g', 5), 'ml': small.get('under_ml', 5), 'few': small.get('default_text', '少許'), 'hand': small.get('handful_text', '1 小把'),
                  'handful': [con_idx[c] for c in small.get('handful') or [] if c in con_idx],
                  'pinch': [con_idx[c] for c in small.get('pinch') or [] if c in con_idx]}
     return {'cats': [{'n': c['name'], 'm': 0 if c['list_mode'] == '列量' else 1} for c in meta['categories']],

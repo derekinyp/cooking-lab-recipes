@@ -165,7 +165,8 @@ ambiguous:
   - {what: 豬肉 vs 豬肉絲 vs 豬肉片, concepts: [ing/pork, ing/pork_strips, ing/pork_slice, ing/pork_sliced], why: 部位不明}
 
 small_amount:
-  under_g: 5
+  under_g: 5          # 以公克計的香草、香料：換算後未滿 5 公克
+  under_ml: 5         # 以毫升計的香草（食譜寫小匙、大匙的新鮮香草）：換算後未滿 5 毫升（約 1 小匙）
   default_text: 少許
   handful_text: 1 小把
   handful:            # 葉菜類香草：未滿 5 公克顯示「1 小把」
@@ -176,7 +177,9 @@ small_amount:
     - ing/italian_parsley # 義大利香芹
     - ing/basil           # 新鮮羅勒葉
     - ing/mint            # 新鮮薄荷葉
+    - ing/chive           # 細香蔥
   pinch:              # 辛香料：未滿 5 公克顯示「少許」
     - ing/ginger
     - ing/ginger_slice
     - ing/ginger_shred
+    - ing/fresh_rosemary  # 新鮮迷迭月桂葉

@@ -355,6 +355,7 @@ a{color:var(--color-text-link)}
 .sl-name{display:flex;flex-direction:column;min-width:0}
 .sl-nm{font-weight:var(--weight-bold)}
 .sl-uses{font-size:var(--zd-font-label);color:var(--color-text-muted);margin-top:2px}
+.sl-row label input[type=checkbox]{flex:none}
 .sl-amt{flex:none;text-align:right;font-weight:var(--weight-bold)}
 .sl-staples{margin:var(--space-4) 0 0;border-top:1px solid var(--color-border-default);padding-top:var(--space-3)}
 .sl-staples[open] .fbox-s::before{content:"－"}

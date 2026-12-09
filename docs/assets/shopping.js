@@ -120,10 +120,11 @@
     });
   }
 
-  // 小量：換算人數後未滿 5 公克的香草、香料 → 「少許」；葉菜類香草 → 「1 小把」
-  function smallText(data, r, grams) {
+  // 小量：換算人數後未滿 5 公克（以毫升計的香草：未滿 5 毫升）的香草、香料 → 「少許」；葉菜類香草 → 「1 小把」
+  function smallText(data, r, amount, base) {
     var sm = data.small; if (!sm) return '';
-    if (!(grams > 0 && grams < sm.g)) return '';
+    var lim = base === 'ml' ? sm.ml : sm.g;
+    if (!(amount > 0 && lim && amount < lim)) return '';
     if (sm.handful.indexOf(r.ci) >= 0) return sm.hand;
     if (sm.pinch.indexOf(r.ci) >= 0) return sm.few;
     return '';
@@ -136,7 +137,7 @@
     if (r.grp) {
       var g = r.grp;
       if (r.hasV && r.total > 0) {
-        var st = g.u === 'g' ? (r.extras.length ? '' : smallText(data, r, r.total)) : '';
+        var st = g.u === 'g' ? (r.extras.length ? '' : smallText(data, r, r.total, 'g')) : '';
         if (st) parts.push(st);
         else if (COUNT.indexOf(g.w) >= 0 && g.u !== 'g') {
           var c = Math.max(1, Math.ceil(r.total - 1e-6));
@@ -151,7 +152,7 @@
       return tg || '適量';
     }
     if (r.hasV && r.total > 0) {
-      var smt = con.b === 'g' ? (r.extras.length ? '' : smallText(data, r, r.total)) : '';
+      var smt = (con.b === 'g' || con.b === 'ml') ? (r.extras.length ? '' : smallText(data, r, r.total, con.b)) : '';
       if (smt) { parts.push(smt); r.extras.forEach(function (x) { parts.push(x); }); return parts.join(' ＋ '); }
       var q, unit;
       if (r.scaled && isCount(con)) { q = { n: Math.max(1, Math.ceil(r.total - 1e-9)), unit: null, changed: false }; unit = con.w; }

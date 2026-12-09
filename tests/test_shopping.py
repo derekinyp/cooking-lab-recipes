@@ -174,8 +174,9 @@ def fmt_total_unit(total, b, label):
         n = rnd(total) if total >= 5 else max(0.5, rnd(total * 2) / 2); unit = label; ch = abs(n - total) > 0.01
     return ('約 ' if ch else '') + numtxt(n) + ' ' + unit
 
-def small_text(c, grams):
-    if not (grams and 0 < grams < SMALL['under_g']): return None
+def small_text(c, amount, base='g'):
+    lim = SMALL['under_ml'] if base == 'ml' else SMALL['under_g']
+    if not (amount and 0 < amount < lim): return None
     if c in SMALL.get('handful', []): return SMALL['handful_text']
     if c in SMALL.get('pinch', []): return SMALL['default_text']
     return None
@@ -261,8 +262,8 @@ def expected(menu, staples_on=(), n=0):
     for c in list(out):
         if c in uses_by_parent or c not in rows: continue
         r = rows[c]
-        if BASE.get(c) == 'g' and r['has'] and not r['ex']:
-            st = small_text(c, r['tot'])
+        if BASE.get(c) in ('g', 'ml') and r['has'] and not r['ex']:
+            st = small_text(c, r['tot'], BASE.get(c))
             if st: out[c] = (out[c][0], out[c][1], st, out[c][3], out[c][4])
     expected.uses = uses_by_parent
     return out
@@ -293,7 +294,7 @@ ok(all(len(set(c['k'] for c in data['con'])) == len(data['con']) for _ in [0]), 
 ok(sum(1 for c in data['con'] if c['s']) >= 15, '常備材料太少，D1 的 staple 旗標沒讀到')
 
 # ---------- B 10 組菜單 ----------
-print('== B 10 組菜單對照')
+print('== B 菜單對照（含形態合併與少許）')
 MENUS = [
     ['sanbei_ji', 'chao_kongxincai', 'ganbian_sijidou'],
     ['pasta_bianca', 'spaghetti_aglio_olio', 'qing_jiang_yi_da_li_mian'],
@@ -305,6 +306,11 @@ MENUS = [
     ['yanduxian'],
     ['hongshao_niurou_mian', 'cong_you_ban_mian', 'danchao_fan', 'pidan_doufu'],
     ['sanbei_ji', 'chao_kongxincai', 'ganbian_sijidou', 'mapo_doufu', 'baicai_lu'],
+    # 形態合併：檸檬（汁、皮、片、半顆）、雞蛋（整顆、只取蛋黃）、蒜、薑、鹹檸檬（有疑問，不合）
+    ['xi_la_ning_meng_ji_tang', 'ningmeng_ya', 'tangcu_paigu', 'eggs_benedict'],
+    # 少許／1 小把：薑絲 3 公克、九層塔 3 公克（兩道加起來 6 公克就不是少許）、香菜 2 大匙、新鮮迷迭香（毫升）
+    ['si_gua_ge_li', 'xi_xi_li_qie_zi_dun_cai', 'yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian', 'mi_lu_chao_niu_rou', 'ying_shi_mu_yang_ren_pai'],
+    ['xi_xi_li_qie_zi_dun_cai'], ['si_gua_ge_li'], ['ying_shi_mu_yang_ren_pai'],
 ]
 ok(all(s in models for m in MENUS for s in m), '測試菜單裡有不存在的菜')
 for k, menu in enumerate(MENUS, 1):
@@ -325,11 +331,93 @@ for k, menu in enumerate(MENUS, 1):
             stap_in_list = [n for n in got if item.get(next((c for c in item if B.VZH.get(c) == n), ''), {}).get('staple')]
             ok(not stap_in_list, f'菜單 {k}：預設不該列常備材料 {stap_in_list}')
         for n, (_, amt, _) in got.items():
-            ok(amt == '' or amt == '適量' or re.search(r'\d', amt), f'菜單 {k}：{n} 數量文字怪怪的：{amt!r}')
+            ok(amt in ('', '適量', SMALL['default_text'], SMALL['handful_text']) or re.search(r'\d', amt), f'菜單 {k}：{n} 數量文字怪怪的：{amt!r}')
     # 適量、少許不加總：只有文字量的材料，不會冒出數字
     qual_only = {c for c in exp if cat_mode[exp[c][0]] == '列量' and exp[c][2] == '適量'}
     for c in qual_only:
         ok(not any(qv(i)[0] for s in menu for cc, i in lines_of(models[s]) if cc == c), f'菜單 {k}：{c} 有數字卻被寫成適量')
+
+
+# ---------- B3 形態合併與少許（專屬檢查）----------
+print('== B3 形態合併與少許')
+mem_all = [m['concept'] for g_ in MG['groups'] for m in g_['members']]
+amb_all = [c for a_ in MG['ambiguous'] for c in a_['concepts']]
+ok(len(mem_all) == len(set(mem_all)), '同一個食材概念不能同時在兩個合併組')
+ok(not (set(mem_all) & set(amb_all)), f'有疑問的概念不能在合併組裡：{sorted(set(mem_all) & set(amb_all))}')
+ok(set(mem_all) <= set(CON), f'合併組的概念網站沒有：{sorted(set(mem_all) - set(CON))}')
+ok(len(MG['groups']) == 6 and len(data['merge']) == 6, f'有把握的合併組應是 6 組（檸檬、蔥、薑、蒜、雞蛋、香菜），實際 {len(MG["groups"])}／{len(data["merge"])}')
+ok(all(e.get('basis') and float(e['buy_per_unit']) > 0 for g_ in MG['groups'] for e in g_['conv']), '每一條換算都要有依據（basis）而且大於 0')
+ok(all(g_.get('within_dish') in ('max', 'sum') for g_ in MG['groups']), 'within_dish 只能是 max 或 sum')
+# 換算依據只留在資料檔：頁面（含內嵌資料）完全沒有依據文字、也沒有「估算」「依據」
+bases = [e['basis'] for g_ in MG['groups'] for e in g_['conv'] if len(e['basis']) >= 8]
+ok(bases and not any(b_ in html for b_ in bases), '換算依據不該出現在買菜頁')
+ok('估算' not in html and '依據' not in html and 'buy_per_unit' not in html, '買菜頁不該有「估算」「依據」等字眼')
+# 有疑問不合：每個有疑問的概念（網站上有的）在清單上維持自己的一行，名稱不變，不出現在任何合併行的小字裡
+amb_here = [c for c in amb_all if c in CON]
+amb_dishes = [d['s'] for d in data['dishes'] if any(data['con'][l[0]]['k'] in amb_all for l in d['l'])]
+ok(len(amb_here) >= 10 and len(amb_dishes) >= 20, f'有疑問的概念太少，測不出東西：{len(amb_here)} 個概念、{len(amb_dishes)} 道菜')
+big = merge_cli(amb_dishes)
+big_items = [it for gp in big['groups'] for it in gp['items']]
+names = [it['name'].replace('（可省）', '') for it in big_items]
+dups = {n_ for n_, c_ in Counter(names).items() if c_ > 1}
+ok(dups <= {'番茄醬'}, f'清單有同名的兩行：{sorted(dups)}（番茄糊、番茄醬兩個概念同名是資料重複，不在這次合併範圍）')
+for c in amb_here:
+    nm = B.VZH.get(c) or c
+    ok(nm in names or nm in {x['name'] for x in big['staples']}, f'有疑問的「{nm}」（{c}）沒有維持自己的一行')
+    ok(nm not in {g_['buy'] for g_ in MG['groups']}, f'有疑問的「{nm}」名稱和合併行相同，會被誤認')
+dish_names = {models[s_]['name'] for s_ in amb_dishes}
+for it in big_items:
+    if not it['uses']: continue
+    t = it['uses']
+    for dn in dish_names: t = t.replace(dn, '')
+    ok(not any((B.VZH.get(c) or c) in t for c in amb_here if (B.VZH.get(c) or c) not in ('薑', '蒜', '蔥', '檸檬', '雞蛋')), f'合併行「{it["name"]}」的小字出現有疑問的食材：{it["uses"][:40]}')
+ok(any(it['uses'] for it in big_items), '大菜單裡應有至少一行合併行（小字）')
+# 鹹檸檬和檸檬分開（檸檬鴨同時有兩者）
+dk = flatten_result(merge_cli(['ningmeng_ya']))[0]
+ok(dk['鹹檸檬'][1] == '250 公克' and dk['檸檬'][1] == '約 1 顆', f'檸檬鴨：鹹檸檬 250 公克要自己一行、鮮檸檬 3 片 ≈ 1/4 顆 → 約 1 顆：{dk["鹹檸檬"]} {dk["檸檬"]}')
+# 手算（照食譜原文與對照檔的換算）
+#  檸檬：希臘檸檬雞湯 同一顆的汁 24 公克×(1/30.4)＝0.79、皮 10 公克×(1/6)＝1.67、1 片×(1/12)＝0.08 → 同一道菜取最多 1.67；
+#       檸檬鴨 3 片＝0.25；糖醋排骨 汁 1 顆；班尼迪克蛋 ¼ 顆 → 1.67＋0.25＋1＋0.25＝3.17 → 約 4 顆
+#  雞蛋：希臘檸檬雞湯 1 顆；班尼迪克蛋 4 顆（只取蛋黃）＋1 顆，同一道菜相加＝5 → 6 顆
+#  蒜：檸檬鴨 250 公克÷3＝83.33 瓣；糖醋排骨 3 瓣 → 86.33 → 約 87 瓣
+hm, _ = flatten_result(merge_cli(['xi_la_ning_meng_ji_tang', 'ningmeng_ya', 'tangcu_paigu', 'eggs_benedict']))
+ok(hm['檸檬'][1] == '約 4 顆', f'手算 檸檬 3.17 顆 → 約 4 顆：{hm["檸檬"]}')
+ok(hm['雞蛋'][1] == '6 顆', f'手算 雞蛋 1＋5 → 6 顆：{hm["雞蛋"]}')
+ok(hm['蒜'][1] == '約 87 瓣', f'手算 蒜 86.33 瓣 → 約 87 瓣：{hm["蒜"]}')
+ok('檸檬汁' not in hm and '檸檬皮' not in hm and '檸檬片' not in hm and '蛋黃' not in hm, f'檸檬、雞蛋的各種形態應合成一行，不該還有：{[n_ for n_ in ("檸檬汁", "檸檬皮", "檸檬片", "蛋黃") if n_ in hm]}')
+hm1 = merge_cli(['xi_la_ning_meng_ji_tang'])
+lem1 = [it for gp in hm1['groups'] for it in gp['items'] if it['name'] == '檸檬'][0]
+ok(lem1['amt'] == '約 2 顆' and lem1['uses'] == '希臘檸檬雞湯：檸檬汁 24 公克、檸檬皮 10 公克、檸檬片 1 片', f'希臘檸檬雞湯：檸檬 約 2 顆，小字列出每種形態：{lem1["amt"]!r} {lem1["uses"]!r}')
+# 少許／1 小把（換算後未滿 5 公克；未滿 5 毫升的新鮮香草）
+ok(flatten_result(merge_cli(['si_gua_ge_li']))[0]['薑'][1] == '少許', '薑絲 3 公克 → 少許')
+ok(flatten_result(merge_cli(['xi_xi_li_qie_zi_dun_cai']))[0]['九層塔'][1] == '1 小把', '九層塔 3 公克 → 1 小把')
+ok(flatten_result(merge_cli(['mi_lu_chao_niu_rou']))[0]['香菜'][1] == '1 小把', '香菜 2 大匙＝2 公克 → 1 小把')
+ok(flatten_result(merge_cli(['xi_xi_li_qie_zi_dun_cai', 'yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian']))[0]['九層塔'][1] == '6 公克', '兩道各 3 公克加起來 6 公克（不到少許）')
+sx = flatten_result(merge_cli(['xi_xi_li_qie_zi_dun_cai'], [], 2))[0]['九層塔'][1]
+ok(sx in ('少許', '1 小把'), f'換算成 2 人份後九層塔不到 5 公克，應是 1 小把，實際 {sx!r}')
+# 邊界：剛好 5 公克不是少許，4.9 才是。改內嵌資料裡薑絲那一行的量來測
+def with_ginger(g_amount):
+    d2 = json.loads(json.dumps(data))
+    dd = next(x for x in d2['dishes'] if x['s'] == 'si_gua_ge_li')
+    ln = next(l for l in dd['l'] if d2['con'][l[0]]['k'] == 'ing/ginger')
+    ln[1] = g_amount
+    if len(ln) > 5: ln[5] = g_amount
+    f = Path('/tmp/zd_shop_data_edge.json'); f.write_text(json.dumps(d2, ensure_ascii=False), encoding='utf-8')
+    o = subprocess.run(['node', str(ROOT / 'tests/shopping_merge_cli.js'), str(f), json.dumps(['si_gua_ge_li']), '[]', '0'], capture_output=True, text=True)
+    return {it['name']: it['amt'] for gp in json.loads(o.stdout)['groups'] for it in gp['items']}['薑']
+ok(with_ginger(4.9) == '少許', f'4.9 公克應顯示少許：{with_ginger(4.9)!r}')
+ok(with_ginger(5) == '5 公克', f'剛好 5 公克不是少許，應顯示 5 公克：{with_ginger(5)!r}')
+ok(with_ginger(5.4) == '5.5 公克' or with_ginger(5.4) == '約 5.5 公克', f'5.4 公克不是少許：{with_ginger(5.4)!r}')
+# 全部菜：少許／1 小把只出現在香草、香料名單裡的材料；其他材料不會被改成少許
+allfew = {}
+for d in data['dishes']:
+    for gp in merge_cli([d['s']])['groups']:
+        for it in gp['items']:
+            if it['amt'] in ('少許', '1 小把'): allfew.setdefault(it['name'], set()).add(it['amt'])
+okn = {B.VZH.get(c) or c for c in SMALL.get('handful', []) + SMALL.get('pinch', [])}
+ok(allfew and set(allfew) <= okn, f'少許／1 小把出現在名單以外的材料：{sorted(set(allfew) - okn)}')
+ok(all(v == {SMALL['handful_text']} for k, v in allfew.items() if k in {B.VZH.get(c) or c for c in SMALL['handful']}) , '葉菜類香草只能顯示「1 小把」')
+print('  少許／1 小把的材料：', {k: sorted(v) for k, v in sorted(allfew.items())})
 
 # ---------- B2 換算人數 ----------
 print('== B2 換算人數')
@@ -520,6 +608,52 @@ with sync_playwright() as p:
         ok(not pg.locator('#sl-scale').is_visible(), f'{label}: 沒帶人數就不該顯示換算說明')
         pg.goto(URL + '#d=sanbei_ji&n=abc'); pg.reload(); pg.wait_for_load_state('load')
         ok(not pg.locator('#sl-scale').is_visible() and pg.locator('#sl-chips li').count() == 1, f'{label}: 壞的人數應被忽略')
+        # 形態合併與少許：畫面、小字、行數、已買、複製、換算、加減菜
+        HM = ['xi_la_ning_meng_ji_tang', 'ningmeng_ya', 'tangcu_paigu', 'eggs_benedict']
+        pg.goto(URL + '#d=' + ','.join(HM)); pg.reload(); pg.wait_for_load_state('load')
+        def uses_of(nm):
+            return pg.evaluate("(nm) => { const li = [...document.querySelectorAll('#sl-list .sl-row')].find(l => l.querySelector('.sl-nm').textContent.replace('（可省）','') === nm); return li ? ((li.querySelector('.sl-uses') || {}).textContent || '') : null }", nm)
+        ui4 = {r['n'].replace('（可省）', ''): r for r in rows(pg)}; ex4 = {v[1]: v for v in expected(HM).values()}
+        ok(set(ui4) == set(ex4) and all(ui4[n_]['a'] == ex4[n_][2] for n_ in ex4), f'{label}: 形態合併後的清單和獨立算法不同 {[(n_, ui4.get(n_, {}).get("a"), ex4[n_][2]) for n_ in ex4 if ui4.get(n_, {}).get("a") != ex4[n_][2]][:3]}')
+        ok(ui4['檸檬']['a'] == '約 4 顆' and sum(1 for r in rows(pg) if r['n'] == '檸檬') == 1, f'{label}: 檸檬應合成一行「約 4 顆」：{ui4["檸檬"]}')
+        ok('鹹檸檬' in ui4, f'{label}: 鹹檸檬（有疑問）應自己一行')
+        up = expected.uses
+        want_uses = {MGROUP[par][0]['buy']: '；'.join(f'{dn}：' + '、'.join(fs) for dn, fs in lst) for par, lst in up.items()}
+        ut = uses_of('檸檬')
+        ok(ut == want_uses['檸檬'] and '希臘檸檬雞湯：檸檬汁 24 公克、檸檬皮 10 公克、檸檬片 1 片' in ut and '檸檬鴨：檸檬片 3 片' in ut, f'{label}: 檸檬行底下的小字不對：{ut!r}')
+        ok(all('估算' not in (uses_of(n_) or '') for n_ in ui4), f'{label}: 小字不該寫估算')
+        ok(pg.locator('#sl-listn').inner_text() == f'（{len(rows(pg))} 種）', f'{label}: 行數「{pg.locator("#sl-listn").inner_text()}」≠ 實際 {len(rows(pg))} 行')
+        # 已買（以合併行的編號記錄）：勾檸檬 → 複製內容不含檸檬、重畫（勾常備）後仍勾著
+        lem_cb = pg.locator('#sl-list .sl-row', has=pg.locator('.sl-nm', has_text='檸檬')).first.locator('input')
+        pg.locator('#sl-copy').click(); pg.wait_for_timeout(200)
+        clip4 = pg.evaluate('navigator.clipboard.readText()')
+        ok('□ 檸檬　約 4 顆' in clip4 and '　・希臘檸檬雞湯：檸檬汁 24 公克、檸檬皮 10 公克、檸檬片 1 片' in clip4 and '□ 雞蛋　6 顆' in clip4, f'{label}: 複製內容少了合併行或小字：{clip4[:200]!r}')
+        ok(clip4.count('□ 檸檬') == 1 and '□ 鹹檸檬' in clip4, f'{label}: 複製內容裡檸檬應只有 1 行，鹹檸檬另列')
+        lem_cb.check()
+        pg.locator('#sl-stapbox summary').click(); pg.locator('.sl-stap').first.check(); pg.locator('.sl-stap').first.uncheck()
+        ok(pg.locator('#sl-list .sl-row', has=pg.locator('.sl-nm', has_text='檸檬')).first.locator('input').is_checked(), f'{label}: 重畫後合併行的「已買」勾選沒保留')
+        pg.locator('#sl-copy').click(); pg.wait_for_timeout(200)
+        clip5 = pg.evaluate('navigator.clipboard.readText()')
+        ok('□ 檸檬　' not in clip5 and '□ 鹹檸檬' in clip5 and '希臘檸檬雞湯：檸檬汁' not in clip5, f'{label}: 勾了已買的檸檬不該在複製內容裡（鹹檸檬不受影響）')
+        # 減一道菜：合併行重算；&n=2：和獨立算法相同，且網址、說明保留（一週菜單「全部加入」就是帶 &n=2 進來）
+        pg.locator('#sl-chips .sl-rm[aria-label="移除 糖醋排骨"]').click()
+        HM3 = [s_ for s_ in HM if s_ != 'tangcu_paigu']
+        ui5 = {r['n'].replace('（可省）', ''): r for r in rows(pg)}; ex5 = {v[1]: v for v in expected(HM3).values()}
+        ok(set(ui5) == set(ex5) and all(ui5[n_]['a'] == ex5[n_][2] for n_ in ex5), f'{label}: 移除一道菜後合併行沒有重算 {[(n_, ui5.get(n_, {}).get("a"), ex5[n_][2]) for n_ in ex5 if ui5.get(n_, {}).get("a") != ex5[n_][2]][:3]}')
+        ok('糖醋排骨' not in uses_of('檸檬'), f'{label}: 移除的菜不該還在小字裡')
+        pg.goto(URL + '#d=' + ','.join(HM) + '&n=2'); pg.reload(); pg.wait_for_load_state('load')
+        ui6 = {r['n'].replace('（可省）', ''): r for r in rows(pg)}; ex6 = {v[1]: v for v in expected(HM, set(), 2).values()}
+        ok(set(ui6) == set(ex6) and all(ui6[n_]['a'] == ex6[n_][2] for n_ in ex6), f'{label}: &n=2 合併後和獨立算法不同 {[(n_, ui6.get(n_, {}).get("a"), ex6[n_][2]) for n_ in ex6 if ui6.get(n_, {}).get("a") != ex6[n_][2]][:3]}')
+        ok(pg.locator('#sl-scale').inner_text() == '已換算成 2 人份' and pg.locator('#sl-listn').inner_text() == f'（{len(rows(pg))} 種）', f'{label}: &n=2 的說明或行數不對')
+        # 少許：菜單 絲瓜蛤蜊＋西西里茄子燉菜＋蜜露炒牛肉（九層塔、香菜、薑都不到 5 公克）
+        SMN = ['si_gua_ge_li', 'xi_xi_li_qie_zi_dun_cai', 'mi_lu_chao_niu_rou']
+        pg.goto(URL + '#d=' + ','.join(SMN)); pg.reload(); pg.wait_for_load_state('load')
+        ui7 = {r['n'].replace('（可省）', ''): r['a'] for r in rows(pg)}
+        ok(ui7.get('薑') == '少許' and ui7.get('九層塔') == '1 小把' and ui7.get('香菜') == '1 小把', f'{label}: 少許／1 小把沒有顯示 {ui7.get("薑")} {ui7.get("九層塔")} {ui7.get("香菜")}')
+        pg.locator('#sl-copy').click(); pg.wait_for_timeout(200)
+        clip7 = pg.evaluate('navigator.clipboard.readText()')
+        ok('□ 薑　少許' in clip7 and '□ 九層塔　1 小把' in clip7 and '□ 香菜　1 小把' in clip7, f'{label}: 複製內容少了少許／1 小把：{clip7[:160]!r}')
+        ok(not re.search(r'(薑|九層塔|香菜)　(約 )?[0-4](\.\d)? 公克', clip7), f'{label}: 還有「1.5 公克」這類不好買的量')
         # 版面
         ok(pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{label}: 頁面橫向溢出')
         hh = pg.locator('.sl-pick').first.evaluate('e => e.getBoundingClientRect().height'); ok(hh >= 44, f'{label}: 加入按鈕高度 {hh}')
