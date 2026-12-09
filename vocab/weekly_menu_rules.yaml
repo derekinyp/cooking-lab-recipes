@@ -32,10 +32,18 @@ burners: 2
 rice_mode: ready               # ready＝飯事先煮好，電鍋是空的（振達 2026-12-09 15:26 選 B）；cooker＝飯在電鍋裡煮（占電鍋 rice_cooker_min 分鐘）
 early_cooker_soup: true        # 只有電鍋湯可以提早下電鍋（秘書 2026-12-09 決定）：食譜「每一步」的工具都是電鍋才算（看步驟，不看整道湯的標籤）；有任何一段用湯鍋、平底鍋、炒鍋的湯不能提早，要照一般時間算
 early_cooker_hands_max_min: 10 # 平日提早下電鍋的湯：你動手（備料＋放進電鍋）最多幾分鐘；超過就不能算動手時間，平日照總時間 ≤20 分鐘算（秘書 2026-12-09 16:10）
-earliest_start: "17:30"        # 【振達 2026-12-09 確認】最早開工時間：平日整晚第一步不能早於這個鐘點（週末不設）
+earliest_start: "17:30"        # 【振達 2026-12-09 確認】最早開工時間：平日整晚第一步不能早於這個鐘點（週末看 weekend_earliest_start）
 dinner_time: "20:00"           # 【振達 2026-12-09 確認】平日開飯時間：把「開飯前 N 分鐘先下電鍋」換算成幾點，也用來算每晚「從幾點開始」。
                                # 由此，電鍋湯從下鍋到上桌最長 150 分鐘（20:00－17:30）
-weekend_night_cap: none        # 週末整晚總時間不設上限（秘書 2026-12-09 決定；每一項仍 ≤ weekend_max_min）
+# 週末整晚的上限（秘書 2026-12-09 17:04 決定，取代先前的「不設上限」）：你整晚動手（備料＋要顧的炒鍋、平底鍋；等待不算）最多 120 分鐘；
+# 最早開工 16:30（開飯仍是 dinner_time）；每一項仍 ≤ weekend_max_min，偏好長菜不變。
+# 備料裡「放著就好」的等待（醃、泡、靜置、冷藏、放涼）不算動手：對照檔 vocab/weekly_prep_wait.yaml（依據是食譜原文，只留在資料檔）。
+weekend_night_hands_max_min: 120
+weekend_earliest_start: "16:30"
+# 秘書 2026-12-09 17:04 決定：參雞湯平日維持不排（備料 15 分鐘 >10；即使之後資料變動也一樣）
+weeknight_exclude_slugs: [shen_ji_tang]
+# 一週菜單以幾人份為準：「全部加入買菜清單」把每道菜依食譜份量按比例換算成這個人數
+menu_servings: 2
 rice_cooker_min: 25
 heat_fallback_share: 0.5       # 食譜沒寫某一段上爐的時間時，用「總時間的一半，平分各段」估
 attended_equipment: [wok, pan]  # 要一直顧著的鍋

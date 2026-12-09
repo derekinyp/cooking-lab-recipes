@@ -27,6 +27,12 @@ def load_rules():
     return yaml.load((ROOT / 'vocab' / 'weekly_menu_rules.yaml').read_text(encoding='utf-8'), Loader=_Y)
 
 
+def load_waits():
+    """備料裡的等待時間對照檔（vocab/weekly_prep_wait.yaml）：{slug: {before_min, before_label, after_min, after_label, ...}}。"""
+    f = ROOT / 'vocab' / 'weekly_prep_wait.yaml'
+    return (yaml.load(f.read_text(encoding='utf-8'), Loader=_Y) or {}).get('dishes', {}) if f.exists() else {}
+
+
 def spice_mode(m):
     return (m['ov'].get('spice') or {}).get('mode', 'none')
 
@@ -138,7 +144,7 @@ def is_soup(m, rules):
     return (m['slug'] not in rules['soup_exclude_slugs']) and any(t in m['name'] for t in rules['soup_name_terms'])
 
 
-def profile(m, rules):
+def profile(m, rules, waits=None):
     """一道菜的做法拆解：備料幾分鐘（只有手）＋上爐／進電鍋的幾段（鍋具、分鐘）。總和等於食譜的總時間。
     依食譜每個步驟用的工具與時間；某一段沒寫時間，用中位數估；全都沒寫就用總時間的一半平分。"""
     T = total_min_of(m)
@@ -160,7 +166,7 @@ def profile(m, rules):
         else:
             raw.append([eq, mid])
     if not raw:
-        return {'p': T, 'g': []}
+        return _split_wait({'p': T, 'g': []}, m, waits)
     known = sorted(x for _, x in raw if x is not None)
     if known:
         med = known[len(known) // 2]
@@ -171,10 +177,22 @@ def profile(m, rules):
     while sum(mins) > T and max(mins) > 1:
         mins[mins.index(max(mins))] -= 1
     segs = [[EQ.index(raw[k][0]), mins[k]] for k in range(len(raw))]
-    return {'p': max(0, T - sum(mins)), 'g': segs}
+    return _split_wait({'p': max(0, T - sum(mins)), 'g': segs}, m, waits)
 
 
-def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
+def _split_wait(pf, m, waits):
+    """備料 p ＝ 動手 ＋ 等待（醃、泡、靜置、冷藏、放涼…）。等待由對照檔給（依據在檔裡，頁面不顯示）；等待不算「人要顧」。"""
+    e = (waits or {}).get(m['slug'])
+    wb = wa = 0; lb = la = ''
+    if e:
+        wb, wa = int(e.get('before_min') or 0), int(e.get('after_min') or 0)
+        lb, la = e.get('before_label') or '等待', e.get('after_label') or '等待'
+        if wb + wa > pf['p']:                        # 對照檔不可超過備料總分鐘
+            raise ValueError(f"{m['slug']} 等待 {wb + wa} 分鐘超過備料 {pf['p']} 分鐘")
+    return {'p': pf['p'] - wb - wa, 'g': pf['g'], 'wb': wb, 'wa': wa, 'wbl': lb if wb else '', 'wal': la if wa else ''}
+
+
+def build_weekly_data(dishes, region_label, rules=None, concepts_of=None, waits=None):
     """可排進一週菜單的菜（已過濾）與排菜設定。回傳 (嵌進頁面的資料, 被排除的菜 {slug: 原因}, 可排的菜 models)。"""
     rules = rules or load_rules()
     V = Vocab()
@@ -187,17 +205,20 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
             elig.append(m)
     fams = {}
     rows = []
+    waits = load_waits() if waits is None else waits
     fav = set(rules.get('favorites') or [])
     for m in elig:
         fk = main_families(m, V, concepts_of)
         for k in fk:
             fams.setdefault(k, len(fams))
-        pf = profile(m, rules)
+        pf = profile(m, rules, waits)
         soup = is_soup(m, rules)
         staple = any(t in m['name'] for t in rules['staple_name_terms'])
         row = {'s': m['slug'], 'n': m['name'], 't': total_min_of(m), 'f': sorted(fams[k] for k in fk),
                'r': region_label(m), 'fav': 1 if m['slug'] in fav else 0, 'k': 's' if soup else 'd',
-               'p': pf['p'], 'g': pf['g'], 'st': 1 if (staple and not soup) else 0}
+               'p': pf['p'], 'g': pf['g'], 'st': 1 if (staple and not soup) else 0,
+               'wb': pf['wb'], 'wa': pf['wa'], 'wbl': pf['wbl'], 'wal': pf['wal'],
+               'sv': (m['r'].get('servings') or {}).get('value')}
         heat = sum(x for _, x in pf['g'])
         row['q'] = 1 if (soup and (any(e == 3 for e, _ in pf['g']) or heat <= rules['soup_quick_heat_min'])) else 0
         att = [EQ.index(x) for x in rules['attended_equipment']]
@@ -205,10 +226,11 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
         row['rc'] = 1 if (soup and any(e == 3 for e, _ in pf['g'])) else 0    # 有用到電鍋的湯（一晚最多一道）
         row['ec'] = 1 if (soup and pf['g'] and all(e == 3 for e, _ in pf['g'])) else 0   # 每一步都在電鍋（逐步看工具）：才可能提早下鍋
         rows.append(row)
-    for key in ('dinner_time', 'earliest_start'):                       # 鐘點格式要對，而且最早開工要早於開飯
+    for key in ('dinner_time', 'earliest_start', 'weekend_earliest_start'):                       # 鐘點格式要對，而且最早開工要早於開飯
         if not re.fullmatch(r'([01]\d|2[0-3]):[0-5]\d', str(rules[key])): raise ValueError(f'規則檔 {key} 不是 HH:MM：{rules[key]!r}')
     _m = lambda s: int(s[:2]) * 60 + int(s[3:])
-    if _m(str(rules['earliest_start'])) >= _m(str(rules['dinner_time'])): raise ValueError('規則檔 earliest_start 要早於 dinner_time')
+    for key in ('earliest_start', 'weekend_earliest_start'):
+        if _m(str(rules[key])) >= _m(str(rules['dinner_time'])): raise ValueError(f'規則檔 {key} 要早於 dinner_time')
     days = rules['days']
     wk = [d for d in days if d not in rules['weekend_days']]
     nd, ns = int(rules['weeknight_dishes']), int(rules['weeknight_soups'])
@@ -221,6 +243,8 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None):
            'rice': rules['rice_mode'], 'riceMin': int(rules['rice_cooker_min']),
            'early': bool(rules['early_cooker_soup']), 'dinner': str(rules['dinner_time']),
            'earliest': str(rules['earliest_start']), 'earlyHands': int(rules['early_cooker_hands_max_min']),
+           'weHands': int(rules['weekend_night_hands_max_min']), 'weEarliest': str(rules['weekend_earliest_start']),
+           'wkExclude': sorted(rules.get('weeknight_exclude_slugs') or []), 'servings': int(rules['menu_servings']),
            'attended': [EQ.index(x) for x in rules['attended_equipment']],
            'favBoost': rules['favorite_boost'], 'longBoost': rules['weekend_long_boost'],
            'soupBoost': rules['soup_quick_boost'], 'stapleW': rules['staple_weight'],
@@ -235,12 +259,13 @@ def week_page(data, pool_html, head, topbar, FOOT, E, asset_href):
     body = f'''{topbar('')}
 <main class="wrap">
 <header class="hero card"><p class="zd-kicker">{WEEK_TITLE}</p><h1 class="dish-name">這週晚餐吃什麼？</h1>
-<p class="intro">幫你排好一週七天的晚餐。每天晚上兩道菜加一道湯配飯。平日每一樣你動手 {c['wdMax']} 分鐘內，整晚你動手約 {c['nightMax']} 分鐘內；週末每一樣 {c['weMax']} 分鐘內，可以慢慢做。飯事先煮好，電鍋空著；全程在電鍋、你只動手一下的湯可以提早下電鍋，會寫開飯前幾分鐘要先下；每晚標出「人要顧約幾分鐘」和「從幾點開始」。菜都不辣不麻（或辣和麻可以不放），連兩天不會用到同一種主料。不喜歡就按「換一道」。</p></header>
+<p class="intro">幫你排好一週七天的晚餐。每天晚上兩道菜加一道湯配飯。平日每一樣你動手 {c['wdMax']} 分鐘內，整晚你動手約 {c['nightMax']} 分鐘內；週末每一樣 {c['weMax']} 分鐘內，整晚你動手約 {c['weHands']} 分鐘內，最早 {c['weEarliest']} 開始，可以慢慢做。醃、泡、靜置這類等著的時間會寫成「等待」，不算你動手的時間。飯事先煮好，電鍋空著；全程在電鍋、你只動手一下的湯可以提早下電鍋，會寫開飯前幾分鐘要先下；每晚標出「人要顧約幾分鐘」和「從幾點開始」。菜都不辣不麻（或辣和麻可以不放），連兩天不會用到同一種主料。不喜歡就按「換一道」。</p></header>
 <noscript><p class="card wk-card">這一頁需要瀏覽器的互動功能才能排菜單，目前好像被關掉了。回到<a href="index.html">全部菜色</a>自己挑菜也可以。</p></noscript>
 <div id="wk-app" hidden>
 <section class="card wk-card" aria-label="操作">
 <div class="shop-actions wk-actions"><button type="button" class="zd-btn zd-btn--primary" id="wk-reroll">重排一週</button>
 <a class="zd-btn zd-btn--secondary" id="wk-shop" href="shopping.html">全部加入買菜清單<span id="wk-shopn"></span></a></div>
+<p class="finder-tip" id="wk-scale" hidden>已換算成 {c['servings']} 人份</p>
 <p class="finder-tip" id="wk-status" role="status" aria-live="polite"></p>
 </section>
 <ol class="wk-days" id="wk-days" aria-label="一週菜單"></ol>

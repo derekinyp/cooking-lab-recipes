@@ -46,8 +46,11 @@
   function isEarlyOk(data, d) { return isEarly(data, d) && d.h <= data.cfg.earlyHands; }     // 平日再加：動手（備料＋下鍋）≤ earlyHands 分鐘
   function chainOf(data, d) {
     var c = data.cfg, ch = [], early = isEarly(data, d);
+    // 備料（只用手）→ 等待（醃、泡、靜置…，不用手也不用鍋）→ 上爐／進電鍋各段 → 等待（放涼、冷藏…）
     if (d.p > 0) ch.push({ eq: -1, m: d.p, cook: true, burner: false, kind: 'prep', early: early });
+    if (d.wb > 0) ch.push({ eq: -1, m: d.wb, cook: false, burner: false, kind: 'wait', lab: d.wbl, early: early });
     d.g.forEach(function (x) { ch.push({ eq: x[0], m: x[1], cook: c.attended.indexOf(x[0]) >= 0, burner: x[0] !== 3, kind: 'heat', early: early }); });
+    if (d.wa > 0) ch.push({ eq: -1, m: d.wa, cook: false, burner: false, kind: 'wait', lab: d.wal, early: early });
     return ch;
   }
   function overlap(a0, a1, b0, b1) { return a0 < b1 && b0 < a1; }
@@ -96,7 +99,7 @@
           if (fail) return;
           var s = startFor(data, placed, t, ready, t.early ? LO : 0);
           if (s === null) { fail = true; return; }
-          placed.push({ item: it.id, kind: t.kind, eq: t.eq, start: s, end: s + t.m, cook: t.cook, burner: t.burner });
+          placed.push({ item: it.id, kind: t.kind, eq: t.eq, start: s, end: s + t.m, cook: t.cook, burner: t.burner, lab: t.lab });
           ready = s + t.m;
         });
       });
@@ -131,7 +134,7 @@
           if (!bad) { found = s0; break; }
         }
         if (found === null) { ok = false; break; }
-        placedNew.push({ item: t.item, kind: t.kind, eq: t.eq, start: found, end: e, cook: t.cook, burner: t.burner });
+        placedNew.push({ item: t.item, kind: t.kind, eq: t.eq, start: found, end: e, cook: t.cook, burner: t.burner, lab: t.lab });
         limit = found;
       }
       if (ok) {
@@ -168,14 +171,17 @@
     if (ds.some(function (d) { return !d; })) return { ok: false, why: 'unknown', total: null };
     if (ds.filter(function (d) { return isRcSoup(data, d); }).length > 1) return { ok: false, why: 'two_cooker_soup', total: null };
     if (data.cfg.oneWok && ds.filter(usesWok).length > 1) return { ok: false, why: 'two_wok', total: null };
-    var wk = !isWeekend(data, day);
-    if (wk && ds.some(function (d) { return itemMin(data, d) > data.cfg.wdMax; })) return { ok: false, why: 'item_too_long', total: null };
+    var wk = !isWeekend(data, day), c = data.cfg;
+    if (wk && ds.some(function (d) { return (c.wkExclude || []).indexOf(d.s) >= 0; })) return { ok: false, why: 'weeknight_excluded', total: null };
+    if (wk && ds.some(function (d) { return itemMin(data, d) > c.wdMax; })) return { ok: false, why: 'item_too_long', total: null };
     var sc = schedule(data, slugs);
     if (sc.total === null) return { ok: false, why: 'no_schedule', total: null };
-    if (wk && sc.hands > data.cfg.nightMax) return { ok: false, why: 'too_long', total: sc.total, hands: sc.hands };
-    // 平日提早下鍋的湯：一定要全程在電鍋、動手 ≤ earlyHands；整晚第一步不能早於最早開工時間
-    if (wk && ds.some(function (d) { return isEarly(data, d) && d.h > data.cfg.earlyHands; })) return { ok: false, why: 'early_hands', total: sc.total, hands: sc.hands };
-    if (wk && data.cfg.earliest && hmMin(data.cfg.dinner) + (sc.first - sc.total) < hmMin(data.cfg.earliest)) return { ok: false, why: 'too_early', total: sc.total, hands: sc.hands };
+    // 整晚動手上限：平日 nightMax（30）、週末 weHands（120）；第一步不能早於最早開工（平日 earliest、週末 weEarliest）
+    if (sc.hands > (wk ? c.nightMax : c.weHands)) return { ok: false, why: 'too_long', total: sc.total, hands: sc.hands };
+    // 平日提早下鍋的湯：一定要全程在電鍋、動手 ≤ earlyHands
+    if (wk && ds.some(function (d) { return isEarly(data, d) && d.h > c.earlyHands; })) return { ok: false, why: 'early_hands', total: sc.total, hands: sc.hands };
+    var ear = wk ? c.earliest : c.weEarliest;
+    if (ear && hmMin(c.dinner) + (sc.first - sc.total) < hmMin(ear)) return { ok: false, why: 'too_early', total: sc.total, hands: sc.hands };
     return { ok: true, why: '', total: sc.total, hands: sc.hands };
   }
 
@@ -184,7 +190,7 @@
     var by = index(data);
     if (d.k !== kind) return false;
     if (isWeekend(data, day)) { if (d.t > data.cfg.weMax) return false; }
-    else if (itemMin(data, d) > data.cfg.wdMax) return false;
+    else if (itemMin(data, d) > data.cfg.wdMax || (data.cfg.wkExclude || []).indexOf(d.s) >= 0) return false;
     var used = {};
     for (var k in other) other[k].forEach(function (s) { if (s !== ignore && s) used[s] = true; });
     if (used[d.s]) return false;
@@ -276,7 +282,7 @@
         var d = by[s];
         if (!d) { bad.push('不在可排的菜裡：' + s); return; }
         if (d.k !== slots[k]) bad.push('菜和湯放錯位置：' + s);
-        if (isWeekend(data, day) ? d.t > data.cfg.weMax : itemMin(data, d) > data.cfg.wdMax) bad.push('時間超過：' + s + ' 第 ' + (day + 1) + ' 天');
+        if (isWeekend(data, day) ? d.t > data.cfg.weMax : (itemMin(data, d) > data.cfg.wdMax || (data.cfg.wkExclude || []).indexOf(s) >= 0)) bad.push('時間超過：' + s + ' 第 ' + (day + 1) + ' 天');
         if (seen[s]) bad.push('重複：' + s); seen[s] = true;
         l.forEach(function (s2, k2) { if (k2 > k && by[s2] && share(d, by[s2])) bad.push('同一天同主料：' + s + '、' + s2); });
         if (day > 0) p.days[day - 1].forEach(function (s2) { if (by[s2] && share(d, by[s2])) bad.push('連兩天同主料：' + s2 + '、' + s); });
@@ -318,6 +324,7 @@
       var by = index(data), who = q.item === 'rice' ? '煮飯' : by[q.item].n, eqn = data.cfg.eq;
       var when = clockAt(data.cfg.dinner, q.start - q.total) + '–' + clockAt(data.cfg.dinner, q.end - q.total);
       if (q.kind === 'prep') return [when, '備料', who];
+      if (q.kind === 'wait') return [when, '等待・' + (q.lab || '等待'), who];
       if (q.eq === 3) return [when, '電鍋', who];
       return [when, '爐 ' + q.lane + '・' + eqn[q.eq], who];
     }
@@ -362,7 +369,7 @@
           var panel = el('div', 'wk-plan-body'); panel.id = pid; panel.hidden = !isOpen;
           var ol = el('ol', 'wk-tl');
           sc.tasks.slice().sort(function (a, b) { return a.start - b.start || a.end - b.end; }).forEach(function (q) {
-            var t = lineOf({ item: q.item, kind: q.kind, eq: q.eq, lane: q.lane, start: q.start, end: q.end, total: sc.total }), li2 = el('li', 'wk-tl-i');
+            var t = lineOf({ item: q.item, kind: q.kind, eq: q.eq, lane: q.lane, start: q.start, end: q.end, total: sc.total, lab: q.lab }), li2 = el('li', 'wk-tl-i');
             li2.appendChild(el('span', 'wk-tl-t', t[0])); li2.appendChild(el('span', 'wk-tl-w', t[1])); li2.appendChild(el('span', 'wk-tl-n', t[2]));
             ol.appendChild(li2);
           });
@@ -374,8 +381,10 @@
         list.appendChild(sec);
       });
       var u = shopHash(cur);
-      shop.setAttribute('href', 'shopping.html#d=' + u.join(','));
+      var by2 = index(data), scaled = u.some(function (x) { return by2[x] && by2[x].sv && by2[x].sv !== data.cfg.servings; });
+      shop.setAttribute('href', 'shopping.html#d=' + u.join(',') + '&n=' + data.cfg.servings);
       document.getElementById('wk-shopn').textContent = '（' + u.length + ' 道）';
+      var sl = document.getElementById('wk-scale'); if (sl) sl.hidden = !scaled;
       save();
     }
     function fresh(msg) {

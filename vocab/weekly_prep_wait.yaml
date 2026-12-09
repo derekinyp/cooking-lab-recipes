@@ -1,0 +1,1647 @@
+# F5：備料裡的等待時間（醃、泡、靜置、冷藏、放涼…）。由 plans/extensions/f5/build_prep_wait.py 從食譜步驟產生；不改食譜。
+version: 1
+rule: 備料分鐘＝動手＋等待；等待不算「人要顧」的時間。等待分鐘由食譜步驟（或食譜 time_basis）推出，basis 只留在資料檔，頁面不顯示。where=before 等待在上爐之前，after 在上爐之後。
+dishes:
+  ba_bao_dong_gua_zhong:
+    before_min: 59
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冬菇用熱水泡軟
+      source: actions.a1
+      minutes: 60.0
+    - quote: 干貝泡軟後用手撕成絲
+      source: actions.a2
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 八寶冬瓜盅
+    prep_total_min: 77
+    wait_min: 59
+    hands_min: 18
+  bai_jiu_nai_you_dan_cai:
+    before_min: 9
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 沁泡十分鐘
+      source: actions.a1
+      minutes: 14.0
+    note: 各步驟等待合計 14 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 白酒奶油淡菜
+    prep_total_min: 19
+    wait_min: 9
+    hands_min: 10
+  bao_chao_yao_hua:
+    before_min: 210
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 浸泡在清水裡（加幾粒花椒）3至4 小時
+      source: actions.a2
+      minutes: 210.0
+    note: 各步驟等待合計 210 分鐘
+    name: 爆炒腰花
+    prep_total_min: 234
+    wait_min: 210
+    hands_min: 24
+  bao_gong_yu:
+    before_min: 30
+    before_label: 醃
+    after_min: 40
+    after_label: 放涼
+    method: steps
+    basis:
+    - quote: 醃漬30分鐘左右
+      source: actions.a3
+      minutes: 30.0
+    - quote: 離火冷卻後覆扣大盤
+      source: actions.a7
+      minutes: 40.0
+    note: 各步驟等待合計 70 分鐘
+    name: 包公魚
+    prep_total_min: 100
+    wait_min: 70
+    hands_min: 30
+  bo_shan_dou_fu_xiang:
+    before_min: 20
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 泡蝦米20分鐘可同時切配料
+      source: notes.time_basis
+    note: 泡蝦米 20 分鐘，同時切配料
+    name: 博山豆腐箱
+    prep_total_min: 42
+    wait_min: 20
+    hands_min: 22
+  cao_cao_ji:
+    before_min: 51
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 雞加鹽醃漬30分鐘
+      source: actions.a1
+      minutes: 30.0
+    - quote: 晾到不黏手
+      source: actions.a3
+      minutes: 22.5
+    note: 各步驟等待合計 52.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 曹操雞
+    prep_total_min: 61
+    wait_min: 51
+    hands_min: 10
+  chang_shu_jiao_hua_ji:
+    before_min: 120
+    before_label: 冷藏
+    after_min: 10
+    after_label: 靜置
+    method: steps
+    basis:
+    - quote: 冷藏醃 2 小時
+      source: actions.a1
+      minutes: 120.0
+    - quote: 取出稍放 10 分鐘
+      source: actions.a5
+      minutes: 10.0
+    note: 各步驟等待合計 130 分鐘
+    name: 常熟叫化雞
+    prep_total_min: 167
+    wait_min: 130
+    hands_min: 37
+  chao_shan_lu_e:
+    before_min: 5
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 泡 5 分鐘
+      source: actions.a2
+      minutes: 5.0
+    note: 各步驟等待合計 5 分鐘
+    name: 潮汕滷鵝
+    prep_total_min: 57
+    wait_min: 5
+    hands_min: 52
+  chaye_dan:
+    before_min: 40
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 其中大部分是等待時間
+      source: notes.time_basis
+    note: 茶葉蛋：電鍋兩次各約 20 分鐘、水煮到滾約 10 分鐘，其餘泡在鍋裡入味，備料 55 分鐘裡真正動手約 15 分鐘
+    name: 茶葉蛋
+    prep_total_min: 55
+    wait_min: 40
+    hands_min: 15
+  chi_zhi_pai_gu:
+    before_min: 30
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 放置醃約30分鐘
+      source: actions.a2
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘
+    name: 豉汁排骨
+    prep_total_min: 40
+    wait_min: 30
+    hands_min: 10
+  chun_he_lou_xiang_su_ji:
+    before_min: 179
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃製3小時以上（我是晚上醃製的）
+      source: actions.a4
+      minutes: 450.0
+    note: 各步驟等待合計 450 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 春和樓香酥雞
+    prep_total_min: 204
+    wait_min: 179
+    hands_min: 25
+  congyou_bing:
+    before_min: 5
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 包上保鮮膜靜置 20 分鐘
+      source: actions.a2
+      minutes: 5.0
+    note: 各步驟等待合計 5 分鐘
+    name: 蔥油餅
+    prep_total_min: 94
+    wait_min: 5
+    hands_min: 89
+  dan_zao_xia_ren:
+    before_min: 6
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃10分鐘左右
+      source: actions.a2
+      minutes: 10.5
+    note: 各步驟等待合計 10.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 淡糟蝦仁
+    prep_total_min: 16
+    wait_min: 6
+    hands_min: 10
+  de_zhou_ba_ji:
+    before_min: 120
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 浸泡約2小時
+      source: actions.a2
+      minutes: 120.0
+    note: 各步驟等待合計 120 分鐘
+    name: 德州扒雞
+    prep_total_min: 140
+    wait_min: 120
+    hands_min: 20
+  ding_bian_hu:
+    before_min: 10
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置一下
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘
+    name: 鼎邊糊
+    prep_total_min: 32
+    wait_min: 10
+    hands_min: 22
+  dong_an_zi_ji:
+    before_min: 10
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃10分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘
+    name: 東安子雞
+    prep_total_min: 20
+    wait_min: 10
+    hands_min: 10
+  e_shi_nai_you_niu_rou_si:
+    before_min: 9
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃20分鐘
+      source: actions.a1
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 俄式奶油牛肉絲
+    prep_total_min: 19
+    wait_min: 9
+    hands_min: 10
+  fa_shi_dun_ji:
+    before_min: 27
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 覆上保鮮膜放冰箱浸泡至少12個小時
+      source: actions.a1
+      minutes: 720.0
+    note: 各步驟等待合計 720 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 法式燉雞
+    prep_total_min: 37
+    wait_min: 27
+    hands_min: 10
+  fa_shi_xiang_jian_ya_xiong:
+    before_min: 40
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置入味
+      source: actions.a1
+      minutes: 30.0
+    - quote: 離火後用鋁箔紙包住鴨胸靜置
+      source: actions.a4
+      minutes: 10.0
+    note: 各步驟等待合計 40 分鐘
+    name: 法式香煎鴨胸
+    prep_total_min: 52
+    wait_min: 40
+    hands_min: 12
+  fen_zheng_pai_gu:
+    before_min: 60
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置約1小時
+      source: actions.a1
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘
+    name: 粉蒸排骨
+    prep_total_min: 81
+    wait_min: 60
+    hands_min: 21
+  fen_zheng_rou:
+    before_min: 18
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 攪拌均勻醃漬約20分鐘
+      source: actions.a3
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 粉蒸肉
+    prep_total_min: 28
+    wait_min: 18
+    hands_min: 10
+  feng_li_xia_qiu:
+    before_min: 13
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃約15分鐘
+      source: actions.a2
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 鳳梨蝦球
+    prep_total_min: 23
+    wait_min: 13
+    hands_min: 10
+  fu_zhou_cha_cheng:
+    before_min: 58
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 浸泡1個小時
+      source: actions.a1
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 福州插蟶
+    prep_total_min: 68
+    wait_min: 58
+    hands_min: 10
+  fu_zhou_yu_wan:
+    before_min: 10
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 放進冰箱冷藏備用
+      source: actions.a2
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘
+    name: 福州魚丸
+    prep_total_min: 81
+    wait_min: 10
+    hands_min: 71
+  gan_jian_bai_dai_yu:
+    before_min: 4
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置約10分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 乾煎白帶魚
+    prep_total_min: 14
+    wait_min: 4
+    hands_min: 10
+  gan_shao_xia_ren:
+    before_min: 4
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃10分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 乾燒蝦仁
+    prep_total_min: 14
+    wait_min: 4
+    hands_min: 10
+  gu_lao_rou:
+    before_min: 29
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃約30分鐘
+      source: actions.a2
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 咕咾肉
+    prep_total_min: 39
+    wait_min: 29
+    hands_min: 10
+  han_shi_hai_dai_ya_tang:
+    before_min: 15
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 浸泡到海帶芽展開
+      source: actions.a1
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘
+    name: 韓式海帶芽湯
+    prep_total_min: 37
+    wait_min: 15
+    hands_min: 22
+  han_shi_kao_niu_rou:
+    before_min: 14
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置10分鐘
+      source: actions.a1
+      minutes: 10.0
+    - quote: 再醃10分鐘
+      source: actions.a3
+      minutes: 10.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 韓式烤牛肉
+    prep_total_min: 24
+    wait_min: 14
+    hands_min: 10
+  han_shi_kao_wu_hua_rou:
+    before_min: 17
+    before_label: 回溫
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 回溫 15 到 20 分鐘
+      source: notes.time_basis
+    note: 肉回溫 15–20 分鐘，取中間值 17
+    name: 韓式烤五花肉
+    prep_total_min: 35
+    wait_min: 17
+    hands_min: 18
+  han_shi_za_cai:
+    before_min: 15
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置至少15分鐘
+      source: actions.a1
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘（同時進行取最長）
+    name: 韓式雜菜
+    prep_total_min: 27
+    wait_min: 15
+    hands_min: 12
+  he_ye_nuo_mi_ji:
+    before_min: 120
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 荷葉浸泡2小時
+      source: actions.a1
+      minutes: 120.0
+    note: 各步驟等待合計 120 分鐘（同時進行取最長）
+    name: 荷葉糯米雞
+    prep_total_min: 148
+    wait_min: 120
+    hands_min: 28
+  hei_hu_jiao_niu_liu:
+    before_min: 120
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冷藏約2小時
+      source: actions.a2
+      minutes: 120.0
+    note: 各步驟等待合計 120 分鐘
+    name: 黑胡椒牛柳
+    prep_total_min: 136
+    wait_min: 120
+    hands_min: 16
+  hong_shao_hai_shuang_wei:
+    before_min: 5
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 花椒沖入熱水泡開
+      source: actions.a5
+      minutes: 7.5
+    note: 各步驟等待合計 7.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 紅燒海雙味
+    prep_total_min: 15
+    wait_min: 5
+    hands_min: 10
+  hu_shi_yi_pin_guo:
+    before_min: 20
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 油爆魚肚與冬菇分別用溫水泡發
+      source: actions.a1
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘
+    name: 胡適一品鍋
+    prep_total_min: 32
+    wait_min: 20
+    hands_min: 12
+  hu_zhou_qian_zhang_bao_zi:
+    before_min: 3
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 開洋用米酒浸泡至軟
+      source: actions.a3
+      minutes: 5.0
+    note: 各步驟等待合計 5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 湖州千張包子
+    prep_total_min: 27
+    wait_min: 3
+    hands_min: 24
+  huai_nan_niu_rou_tang:
+    before_min: 3
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 浸泡10-15分鐘
+      source: actions.a4
+      minutes: 12.5
+    note: 各步驟等待合計 12.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 淮南牛肉湯
+    prep_total_min: 63
+    wait_min: 3
+    hands_min: 60
+  ji_nan_ba_zi_rou:
+    before_min: 49
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 醃製 60 分鐘
+      source: notes.time_basis
+    note: 醃製 60 分鐘
+    name: 濟南把子肉
+    prep_total_min: 59
+    wait_min: 49
+    hands_min: 10
+  jia_xiang_niang_ling_yu:
+    before_min: 12
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 泡軟荸薺、陳皮與香菇
+      source: actions.a1
+      minutes: 11.5
+    note: 各步驟等待合計 11.5 分鐘
+    name: 家鄉釀鯪魚
+    prep_total_min: 58
+    wait_min: 12
+    hands_min: 46
+  jia_xing_xian_rou_zong:
+    before_min: 600
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 浸泡2小時以上
+      source: actions.a1
+      minutes: 120.0
+    - quote: 冷藏醃過夜
+      source: actions.a2
+      minutes: 600.0
+    - quote: 粽葉洗淨後泡軟
+      source: actions.a3
+      minutes: 30.0
+    note: 各步驟等待合計 600 分鐘（同時進行取最長）
+    name: 嘉興鮮肉粽
+    prep_total_min: 645
+    wait_min: 600
+    hands_min: 45
+  jiao_ma_ji:
+    before_min: 104
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 線辣椒浸泡 120 分鐘（可與醃雞重疊）
+      source: notes.time_basis
+    note: 線辣椒浸泡 120 分鐘，與醃雞重疊，只算一次
+    name: 椒麻雞
+    prep_total_min: 114
+    wait_min: 104
+    hands_min: 10
+  jiao_yan_mi_ji:
+    before_min: 8
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃漬10分鐘
+      source: actions.a2
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 椒鹽米雞
+    prep_total_min: 76
+    wait_min: 8
+    hands_min: 68
+  jing_jiang_xie_huang_tang_bao:
+    before_min: 241
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 放涼後冷藏 4 小時至凝固
+      source: actions.a4
+      minutes: 300.0
+    - quote: 揉勻後醒 45 分鐘
+      source: actions.a6
+      minutes: 45.0
+    note: 各步驟等待合計 345 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 靖江蟹黃湯包
+    prep_total_min: 283
+    wait_min: 241
+    hands_min: 42
+  jiu_cai_he_zi:
+    before_min: 30
+    before_label: 醒麵
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 在室溫醒麵至少30分鐘
+      source: actions.a3
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘
+    name: 韭菜盒子
+    prep_total_min: 71
+    wait_min: 30
+    hands_min: 41
+  kai_shui_bai_cai:
+    before_min: 20
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冷清湯浸泡20分鐘
+      source: actions.a7
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘
+    name: 開水白菜
+    prep_total_min: 87
+    wait_min: 20
+    hands_min: 67
+  kejia_xiaochao:
+    before_min: 22
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 乾魷魚泡水軟化
+      source: actions.a1
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 客家小炒
+    prep_total_min: 32
+    wait_min: 22
+    hands_min: 10
+  le_shan_bo_bo_ji:
+    before_min: 0
+    before_label: ''
+    after_min: 147
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 冷藏浸泡2小時以上（過夜最入味）
+      source: actions.a9
+      minutes: 420.0
+    note: 各步驟等待合計 420 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 樂山缽缽雞
+    prep_total_min: 173
+    wait_min: 147
+    hands_min: 26
+  liangban_luzhusun:
+    before_min: 0
+    before_label: ''
+    after_min: 20
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 放入冰箱冷藏
+      source: actions.a2
+      minutes: 45.0
+    note: 各步驟等待合計 45 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 涼拌綠竹筍
+    prep_total_min: 30
+    wait_min: 20
+    hands_min: 10
+  liangban_xiaohuanggua:
+    before_min: 0
+    before_label: ''
+    after_min: 45
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 靜置約15分鐘
+      source: actions.a2
+      minutes: 15.0
+    - quote: 冷藏入味（S2 寫最少四小時
+      source: actions.a5
+      minutes: 30.0
+    note: 各步驟等待合計 45 分鐘
+    name: 涼拌小黃瓜
+    prep_total_min: 55
+    wait_min: 45
+    hands_min: 10
+  liu_rou_duan:
+    before_min: 15
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 拌勻醃制15分鐘
+      source: actions.a2
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘（同時進行取最長）
+    name: 溜肉段
+    prep_total_min: 27
+    wait_min: 15
+    hands_min: 12
+  luo_bo_gao:
+    before_min: 120
+    before_label: 放涼
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 取出放涼
+      source: actions.a6
+      minutes: 120.0
+    note: 各步驟等待合計 120 分鐘
+    name: 蘿蔔糕
+    prep_total_min: 151
+    wait_min: 120
+    hands_min: 31
+  luo_ma_shi_dun_niu_wei:
+    before_min: 52
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃1小時
+      source: actions.a1
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 羅馬式燉牛尾
+    prep_total_min: 62
+    wait_min: 52
+    hands_min: 10
+  ma_yi_shang_shu:
+    before_min: 9
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冬粉泡水至完全軟後切短
+      source: actions.a1
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 螞蟻上樹
+    prep_total_min: 19
+    wait_min: 9
+    hands_min: 10
+  mei_shi_kao_le_pai:
+    before_min: 20
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 放置冰箱冷藏1夜
+      source: actions.a2
+      minutes: 600.0
+    note: 各步驟等待合計 600 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 美式烤肋排
+    prep_total_min: 30
+    wait_min: 20
+    hands_min: 10
+  mei_shi_ma_ling_shu_sha_la:
+    before_min: 0
+    before_label: ''
+    after_min: 60
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 冷藏入味
+      source: actions.a8
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘
+    name: 美式馬鈴薯沙拉
+    prep_total_min: 78
+    wait_min: 60
+    hands_min: 18
+  mei_shi_zha_ji:
+    before_min: 28
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 以所有醃料醃約30分鐘至入味備用
+      source: actions.a1
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 美式炸雞
+    prep_total_min: 38
+    wait_min: 28
+    hands_min: 10
+  mi_lan_shi_zha_xiao_niu_pai:
+    before_min: 0
+    before_label: ''
+    after_min: 3
+    after_label: 靜置
+    method: steps
+    basis:
+    - quote: 靜置5分鐘
+      source: actions.a6
+      minutes: 5.0
+    note: 各步驟等待合計 5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 米蘭式炸小牛排
+    prep_total_min: 15
+    wait_min: 3
+    hands_min: 12
+  mo_xi_ge_ji_rou_mo_lei_jiang:
+    before_min: 15
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 熱水泡軟辣椒
+      source: actions.a3
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘
+    name: 墨西哥雞肉莫雷醬
+    prep_total_min: 55
+    wait_min: 15
+    hands_min: 40
+  nai_tang_pu_cai:
+    before_min: 153
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 蒲菜先用清水浸泡三至四小時
+      source: actions.a2
+      minutes: 210.0
+    note: 各步驟等待合計 210 分鐘（同時進行取最長）；超過備料可容納的時間，只取到動手下限為止
+    name: 奶湯蒲菜
+    prep_total_min: 252
+    wait_min: 153
+    hands_min: 99
+  nan_jian_gan:
+    before_min: 120
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 將肝浸泡兩個小時以上
+      source: actions.a1
+      minutes: 120.0
+    note: 各步驟等待合計 120 分鐘
+    name: 南煎肝
+    prep_total_min: 135
+    wait_min: 120
+    hands_min: 15
+  pu_shi_ge_li_chao_zhu_rou:
+    before_min: 60
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 醃肉 60 分鐘
+      source: notes.time_basis
+    note: 醃肉 60 分鐘
+    name: 葡式蛤蜊炒豬肉
+    prep_total_min: 102
+    wait_min: 60
+    hands_min: 42
+  pu_shi_hai_xian_dun_fan:
+    before_min: 30
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置30分鐘
+      source: actions.a1
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘
+    name: 葡式海鮮燉飯
+    prep_total_min: 40
+    wait_min: 30
+    hands_min: 10
+  pu_shi_xian_xue_yu_chao_dan:
+    before_min: 8
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 鹹鱈魚泡水去鹽：放冰箱泡 24 小時
+      source: actions.a1
+      minutes: 1440.0
+    note: 各步驟等待合計 1440 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 葡式鹹鱈魚炒蛋
+    prep_total_min: 18
+    wait_min: 8
+    hands_min: 10
+  qian_jiang_ji_za:
+    before_min: 6
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置入味
+      source: actions.a1
+      minutes: 7.5
+    note: 各步驟等待合計 7.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 黔江雞雜
+    prep_total_min: 16
+    wait_min: 6
+    hands_min: 10
+  qie_zhi_hui_yu_pian:
+    before_min: 3
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃漬約10分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 茄汁燴魚片
+    prep_total_min: 13
+    wait_min: 3
+    hands_min: 10
+  qingzheng_yu:
+    before_min: 18
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 放入冷藏醃10～30分鐘
+      source: actions.a2
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 清蒸魚（電鍋版）
+    prep_total_min: 28
+    wait_min: 18
+    hands_min: 10
+  rui_dian_rou_wan:
+    before_min: 5
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃5分鐘
+      source: actions.a1
+      minutes: 5.0
+    note: 各步驟等待合計 5 分鐘
+    name: 瑞典肉丸
+    prep_total_min: 19
+    wait_min: 5
+    hands_min: 14
+  rui_shi_su_li_shi_xiao_niu_rou:
+    before_min: 25
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 再放30分鐘
+      source: actions.a2
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 瑞士蘇黎世小牛肉
+    prep_total_min: 35
+    wait_min: 25
+    hands_min: 10
+  shacha_niurou:
+    before_min: 13
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃20分鐘
+      source: actions.a1
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 沙茶牛肉
+    prep_total_min: 23
+    wait_min: 13
+    hands_min: 10
+  shao_xing_zui_ji:
+    before_min: 0
+    before_label: ''
+    after_min: 267
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 放涼
+      source: actions.a4
+      minutes: 17.5
+    - quote: 冷藏浸泡至入味
+      source: actions.a5
+      minutes: 480.0
+    note: 各步驟等待合計 497.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 紹興醉雞
+    prep_total_min: 277
+    wait_min: 267
+    hands_min: 10
+  shui_jiao:
+    before_min: 15
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置 15 分鐘
+      source: actions.a2
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘
+    name: 高麗菜豬肉水餃
+    prep_total_min: 49
+    wait_min: 15
+    hands_min: 34
+  shui_jing_yao_rou:
+    before_min: 13
+    before_label: 醃
+    after_min: 2
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 蓋好放冰箱醃兩天
+      source: actions.a1
+      minutes: 2880.0
+    - quote: 放冰箱冷藏一夜
+      source: actions.a6
+      minutes: 480.0
+    note: 各步驟等待合計 3360 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 水晶餚肉
+    prep_total_min: 45
+    wait_min: 15
+    hands_min: 30
+  si_gua_ge_li:
+    before_min: 60
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 蛤蜊泡在鹽水裡吐沙約 1 小時
+      source: actions.a1
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘
+    name: 絲瓜蛤蜊
+    prep_total_min: 70
+    wait_min: 60
+    hands_min: 10
+  sishen_tang:
+    before_min: 19
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 泡水2小時
+      source: actions.a2
+      minutes: 120.0
+    note: 各步驟等待合計 120 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 四神湯
+    prep_total_min: 29
+    wait_min: 19
+    hands_min: 10
+  su_zhou_feng_zhen_da_mian:
+    before_min: 45
+    before_label: 醒麵
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 擺在灶邊溫熱處讓它發酵到米粒浮起
+      source: actions.a7
+      minutes: 45.0
+    note: 各步驟等待合計 45 分鐘
+    name: 蘇州楓鎮大麵
+    prep_total_min: 268
+    wait_min: 45
+    hands_min: 223
+  suan_mo_dong_fen_shan_bei:
+    before_min: 5
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冬粉用清水泡軟
+      source: actions.a2
+      minutes: 7.5
+    note: 各步驟等待合計 7.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 蒜末冬粉蒸扇貝
+    prep_total_min: 18
+    wait_min: 5
+    hands_min: 13
+  suan_tang_yu:
+    before_min: 12
+    before_label: 靜置
+    after_min: 5
+    after_label: 靜置
+    method: steps
+    basis:
+    - quote: 靜置入味
+      source: actions.a2
+      minutes: 12.5
+    - quote: 關火靜置
+      source: actions.a10
+      minutes: 5.0
+    note: 各步驟等待合計 17.5 分鐘
+    name: 酸湯魚
+    prep_total_min: 36
+    wait_min: 17
+    hands_min: 19
+  suanla_tang:
+    before_min: 8
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃 10 分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 酸辣湯
+    prep_total_min: 18
+    wait_min: 8
+    hands_min: 10
+  sun_qian_shao_rou:
+    before_min: 20
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 筍絲泡水還原
+      source: actions.a1
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 筍乾燒肉
+    prep_total_min: 30
+    wait_min: 20
+    hands_min: 10
+  taishi_paocai:
+    before_min: 0
+    before_label: ''
+    after_min: 10
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 灑鹽拌勻後靜置
+      source: actions.a2
+      minutes: 25.0
+    - quote: 加蓋放冰箱冷藏
+      source: actions.a6
+      minutes: 5400.0
+    note: 各步驟等待合計 5425 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 台式泡菜
+    prep_total_min: 20
+    wait_min: 10
+    hands_min: 10
+  taishi_zha_paigu:
+    before_min: 15
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃漬30分鐘
+      source: actions.a2
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 台式炸排骨
+    prep_total_min: 25
+    wait_min: 15
+    hands_min: 10
+  tang_pao_du_jian:
+    before_min: 4
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 用清水泡5分鐘
+      source: actions.a4
+      minutes: 5.0
+    note: 各步驟等待合計 5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 湯泡肚尖
+    prep_total_min: 49
+    wait_min: 4
+    hands_min: 45
+  wei_zeng_zhu_qing_yu:
+    before_min: 6
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置10分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 味噌煮鯖魚
+    prep_total_min: 16
+    wait_min: 6
+    hands_min: 10
+  wu_yi_xun_e:
+    before_min: 24
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃製 30 分鐘
+      source: actions.a5
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 武夷燻鵝
+    prep_total_min: 34
+    wait_min: 24
+    hands_min: 10
+  xi_ban_ya_ying_zui_dou_chao_bo_cai:
+    before_min: 464
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 浸泡 8 小時
+      source: notes.time_basis
+    note: 鷹嘴豆泡 8 小時，期間不用顧
+    name: 西班牙鷹嘴豆炒菠菜
+    prep_total_min: 474
+    wait_min: 464
+    hands_min: 10
+  xi_la_chuan_kao_rou:
+    before_min: 27
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冷藏至少 30 分鐘
+      source: actions.a1
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 希臘串烤肉
+    prep_total_min: 37
+    wait_min: 27
+    hands_min: 10
+  xi_la_dou_tang:
+    before_min: 0
+    before_label: ''
+    after_min: 10
+    after_label: 靜置
+    method: manual
+    basis:
+    - quote: 靜置 10 分鐘
+      source: notes.time_basis
+    note: 最後靜置 10 分鐘
+    name: 希臘豆湯
+    prep_total_min: 30
+    wait_min: 10
+    hands_min: 20
+  xi_la_kao_yang_pai:
+    before_min: 40
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冷藏至少 30 分鐘（最佳 2-4 小時）
+      source: actions.a1
+      minutes: 135.0
+    note: 各步驟等待合計 135 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 希臘烤羊排
+    prep_total_min: 50
+    wait_min: 40
+    hands_min: 10
+  xi_xi_li_qie_zi_dun_cai:
+    before_min: 0
+    before_label: ''
+    after_min: 60
+    after_label: 冷藏
+    method: steps
+    basis:
+    - quote: 冷藏約 60 分鐘讓味道融合
+      source: actions.a7
+      minutes: 60.0
+    note: 各步驟等待合計 60 分鐘
+    name: 西西里茄子燉菜
+    prep_total_min: 81
+    wait_min: 60
+    hands_min: 21
+  xianggu_rougeng:
+    before_min: 21
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 乾香菇泡水
+      source: actions.a1
+      minutes: 25.0
+    note: 各步驟等待合計 25 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 香菇肉羹
+    prep_total_min: 31
+    wait_min: 21
+    hands_min: 10
+  xiao_chao_huang_niu_rou:
+    before_min: 7
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃10分鐘
+      source: actions.a1
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 小炒黃牛肉
+    prep_total_min: 17
+    wait_min: 7
+    hands_min: 10
+  xiaohuanggua_chao_jiding:
+    before_min: 20
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃製約20分鐘
+      source: actions.a2
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘
+    name: 小黃瓜炒雞丁
+    prep_total_min: 32
+    wait_min: 20
+    hands_min: 12
+  xue_cai_bai_ye_mao_dou:
+    before_min: 113
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 雪菜浸泡 120 分鐘
+      source: notes.time_basis
+    note: 雪菜泡 120 分鐘
+    name: 雪菜百頁毛豆
+    prep_total_min: 123
+    wait_min: 113
+    hands_min: 10
+  xue_dong_shao_bai:
+    before_min: 15
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 雪菜泡水去除多餘鹽分後漂洗乾淨
+      source: actions.a2
+      minutes: 20.0
+    note: 各步驟等待合計 20 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 雪冬燒白
+    prep_total_min: 25
+    wait_min: 15
+    hands_min: 10
+  yan_jian_rou:
+    before_min: 14
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃15分鐘
+      source: actions.a2
+      minutes: 15.0
+    note: 各步驟等待合計 15 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 鹽煎肉
+    prep_total_min: 24
+    wait_min: 14
+    hands_min: 10
+  yan_tai_men_zi:
+    before_min: 60
+    before_label: 放涼
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 倒進碗裡自然放涼
+      source: actions.a4
+      minutes: 90.0
+    note: 各步驟等待合計 90 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 煙台燜子
+    prep_total_min: 70
+    wait_min: 60
+    hands_min: 10
+  yi_shi_dun_niu_rou:
+    before_min: 518
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃一晚
+      source: actions.a3
+      minutes: 600.0
+    note: 各步驟等待合計 600 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 義式燉牛肉
+    prep_total_min: 535
+    wait_min: 518
+    hands_min: 17
+  yi_shi_qian_ceng_mian:
+    before_min: 0
+    before_label: ''
+    after_min: 5
+    after_label: 靜置
+    method: manual
+    basis:
+    - quote: 靜置 5
+      source: notes.time_basis
+    note: 烤好後靜置 5 分鐘
+    name: 義式千層麵
+    prep_total_min: 28
+    wait_min: 5
+    hands_min: 23
+  ying_shi_ka_li_ji:
+    before_min: 120
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 冷藏醃漬一百二十分鐘
+      source: notes.time_basis
+    note: 冷藏醃 120 分鐘
+    name: 英式咖哩雞
+    prep_total_min: 130
+    wait_min: 120
+    hands_min: 10
+  ying_shi_mu_yang_ren_pai:
+    before_min: 0
+    before_label: ''
+    after_min: 10
+    after_label: 靜置
+    method: manual
+    basis:
+    - quote: 靜置 10 分鐘
+      source: notes.time_basis
+    note: 烤好後靜置 10 分鐘
+    name: 英式牧羊人派
+    prep_total_min: 32
+    wait_min: 10
+    hands_min: 22
+  ying_shi_zha_yu_shu_tiao:
+    before_min: 30
+    before_label: 靜置
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 靜置30分鐘
+      source: actions.a1
+      minutes: 30.0
+    - quote: 靜置20分鐘
+      source: actions.a2
+      minutes: 20.0
+    note: 各步驟等待合計 30 分鐘（同時進行取最長）
+    name: 英式炸魚薯條
+    prep_total_min: 49
+    wait_min: 30
+    hands_min: 19
+  you_fan:
+    before_min: 232
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: manual
+    basis:
+    - quote: 泡米 4 小時
+      source: notes.time_basis
+    note: 泡米 4 小時（240 分鐘），其中備料約 8 分鐘可同時做，動手合計約 10 分鐘
+    name: 油飯
+    prep_total_min: 242
+    wait_min: 232
+    hands_min: 10
+  you_po_mian:
+    before_min: 165
+    before_label: 醒麵
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醒麵45分鐘
+      source: actions.a2
+      minutes: 45.0
+    - quote: 蓋保鮮膜醒兩個小時
+      source: actions.a4
+      minutes: 120.0
+    note: 各步驟等待合計 165 分鐘
+    name: 油潑麵
+    prep_total_min: 201
+    wait_min: 165
+    hands_min: 36
+  zhang_cha_ya:
+    before_min: 271
+    before_label: 冷藏
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 冷藏醃4小時以上（過夜更好）
+      source: actions.a2
+      minutes: 480.0
+    - quote: 放涼擦乾表面
+      source: actions.a6
+      minutes: 17.5
+    note: 各步驟等待合計 497.5 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 樟茶鴨
+    prep_total_min: 281
+    wait_min: 271
+    hands_min: 10
+  zhen_zhu_wan_zi:
+    before_min: 510
+    before_label: 泡
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 大约泡8-9小时
+      source: actions.a1
+      minutes: 510.0
+    note: 各步驟等待合計 510 分鐘
+    name: 珍珠丸子
+    prep_total_min: 530
+    wait_min: 510
+    hands_min: 20
+  zhu_xiang_nan_ri_bao:
+    before_min: 9
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃10分鐘
+      source: actions.a2
+      minutes: 10.0
+    note: 各步驟等待合計 10 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 竹香南日鮑
+    prep_total_min: 19
+    wait_min: 9
+    hands_min: 10
+  zi_ran_yang_rou:
+    before_min: 25
+    before_label: 醃
+    after_min: 0
+    after_label: ''
+    method: steps
+    basis:
+    - quote: 醃半小時
+      source: actions.a1
+      minutes: 30.0
+    note: 各步驟等待合計 30 分鐘；超過備料可容納的時間，只取到動手下限為止
+    name: 孜然羊肉
+    prep_total_min: 35
+    wait_min: 25
+    hands_min: 10

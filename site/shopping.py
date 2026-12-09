@@ -143,7 +143,9 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                 flags |= 2
             lines.append([ci, round(nv, 3), flags, None])
         rec = search_record(m)
-        out_dishes.append({'s': m['slug'], 'n': m['name'], 'r': region_label(m), 'l': lines, 'q': rec})
+        sv = (m['r'].get('servings') or {}).get('value')
+        out_dishes.append({'s': m['slug'], 'n': m['name'], 'r': region_label(m), 'l': lines, 'q': rec,
+                           'sv': (int(sv) if float(sv) == int(sv) else sv) if sv else None})
     return {'cats': [{'n': c['name'], 'm': 0 if c['list_mode'] == '列量' else 1} for c in meta['categories']],
             'con': con, 'dishes': out_dishes}
 
@@ -169,6 +171,7 @@ def shopping_page(data, head, topbar, FOOT, E, asset_href, pick_html='', cards_h
 </section>
 <section class="card sl-card" id="sl-listbox" aria-labelledby="sl-list-h" hidden>
 <h2 class="finder-h" id="sl-list-h">要買的材料<span class="sl-n" id="sl-listn"></span></h2>
+<p class="finder-tip" id="sl-scale" hidden></p>
 <div id="sl-list"></div>
 <details class="sl-staples" id="sl-stapbox" hidden><summary class="fbox-s"><span>家裡常備的先不列</span><span class="fbox-n" id="sl-stapn"></span></summary>
 <p class="finder-tip">這幾道菜用到、但家裡通常都有的材料。需要買的打勾，就會加進上面的清單。</p>

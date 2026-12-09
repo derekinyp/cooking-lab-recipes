@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """買菜清單頁（F4）驗收：
  A 資料：每道菜的材料一個不漏地進了買菜資料（386 道逐道比對）。
+ B2 換算人數（F5）：每道菜依「想要的人數 ÷ 食譜份量」按比例換算；個、顆、隻、片這類往上取整數；不印奇怪的小數；有換算才出現「已換算成 N 人份」。
  B 合併：10 組菜單，用另一套寫法算出預期清單，與網頁實際合併結果逐項相同（含「約」、單位、常備不列、適量不加總）。
  C 人工抽查：3 組菜單，預期結果是照食譜原文數字手算出來的，直接寫死在這裡。
  D 真的點擊（桌機 1280、手機 390）：搜尋、加入、移除、勾常備、勾已買、複製、網址帶菜單、清空、沒有 JavaScript。
@@ -34,8 +35,8 @@ data = json.loads(blob)
 DATAFILE = Path('/tmp/zd_shop_data_test.json'); DATAFILE.write_text(blob, encoding='utf-8')
 CON = {c['k']: i for i, c in enumerate(data['con'])}
 
-def merge_cli(menu, staples_on=()):
-    out = subprocess.run(['node', str(ROOT / 'tests/shopping_merge_cli.js'), str(DATAFILE), json.dumps(menu), json.dumps(list(staples_on))], capture_output=True, text=True)
+def merge_cli(menu, staples_on=(), people=0):
+    out = subprocess.run(['node', str(ROOT / 'tests/shopping_merge_cli.js'), str(DATAFILE), json.dumps(menu), json.dumps(list(staples_on)), str(people)], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
     return json.loads(out.stdout)
 
@@ -89,8 +90,26 @@ def to_base(c, u, v):
     g = cv.grams(c, u, v); per = cv.per.get(c, {}).get(b)
     return (g / per, True) if g is not None and per else (None, None)
 
-def fmt_total(c, total, approx, label):
+COUNTW = '個顆隻尾根片塊朵罐盒包碗把瓣付'
+def sv_of(slug):
+    v = (models[slug]['r'].get('servings') or {}).get('value')
+    return v or None
+def factor(slug, n):
+    sv = sv_of(slug)
+    return n / sv if n and sv and sv != n else 1
+def nice(x, ceil):
+    v = math.ceil(x - 1e-9) if ceil else (rnd(x) if x >= 5 else max(0.5, rnd(x * 2) / 2))
+    return f'{rnd(v * 10) / 10:g}'
+def scale_text(x, f):
+    if f == 1: return x
+    ceil = any(ch in x for ch in COUNTW)
+    y = re.sub(r'\d+(?:\.\d+)?', lambda m: nice(float(m.group(0)) * f, ceil), x)
+    return re.sub(r'(\d+(?:\.\d+)?)–\1(?!\d)', r'\1', y)
+
+def fmt_total(c, total, approx, label, scaled=False):
     b = BASE[c]
+    if scaled and b not in ('g', 'ml') and label and label[0] in COUNTW:
+        return ('約 ' if approx else '') + f'{max(1, math.ceil(total - 1e-9))} {label}'
     if b in ('g', 'ml'):
         if total >= 1000:
             n = rnd(total / 100) / 10; unit = '公斤' if b == 'g' else '公升'; ch = abs(n * 1000 - total) > 0.5
@@ -100,14 +119,16 @@ def fmt_total(c, total, approx, label):
         n = rnd(total) if total >= 5 else max(0.5, rnd(total * 2) / 2); unit = label; ch = abs(n - total) > 0.01
     return ('約 ' if (approx or ch) else '') + numtxt(n) + ' ' + unit
 
-def expected(menu, staples_on=()):
+def expected(menu, staples_on=(), n=0):
     """回傳 {材料編號 → (分區, 名稱, 數量文字, 是否可省)}"""
     rows = {}
     for s in menu:
+        fa = factor(s, n)
         for c, i in lines_of(models[s]):
             it = item[c]
             if it.get('staple') and c not in staples_on: continue
-            r = rows.setdefault(c, {'cat': it['category'], 'tot': 0.0, 'has': False, 'apx': False, 'ex': [], 'opt': True})
+            r = rows.setdefault(c, {'cat': it['category'], 'tot': 0.0, 'has': False, 'apx': False, 'ex': [], 'opt': True, 'sc': False})
+            if fa != 1: r['sc'] = True
             v, u = qv(i)
             if not i.get('optional'): r['opt'] = False
             if cat_mode[it['category']] != '列量': continue
@@ -116,13 +137,13 @@ def expected(menu, staples_on=()):
                 if (q.get('min') is not None or q.get('max') is not None) and q.get('unit') and q['unit'] not in D.NOT_AMOUNT:
                     w = B.unit_word(q['unit'], i.get('label') or '') or {'whole_bird': '隻', 'can': '罐'}.get(q['unit'], q['unit'])
                     a, bb = q.get('min'), q.get('max')
-                    r['ex'].append((f'{a:g}–{bb:g} {w}' if a is not None and bb is not None else f'{(a if a is not None else bb):g} {w}'))
+                    r['ex'].append(scale_text(f'{a:g}–{bb:g} {w}' if a is not None and bb is not None else f'{(a if a is not None else bb):g} {w}', fa))
                 continue
             nv, ap = to_base(c, u, v) if c in BASE else (None, None)
             if nv is None:
                 w = B.unit_word(u, i.get('label') or '') or {'whole_bird': '隻', 'can': '罐', 'bicchiere': '杯', 'cucchiaio': '匙'}.get(u, u)
-                r['ex'].append(f'{round(v, 2):g} {w}'); continue
-            r['tot'] += round(nv, 3); r['has'] = True; r['apx'] = r['apx'] or ap
+                r['ex'].append(scale_text(f'{round(v, 2):g} {w}', fa)); continue
+            r['tot'] += round(nv, 3) * fa; r['has'] = True; r['apx'] = r['apx'] or ap
     out = {}
     for c, r in rows.items():
         txt = ''
@@ -130,10 +151,10 @@ def expected(menu, staples_on=()):
             parts = []
             if r['has'] and r['tot'] > 0:
                 con = data['con'][CON[c]]
-                parts.append(fmt_total(c, r['tot'], r['apx'], con['w']))
+                parts.append(fmt_total(c, r['tot'], r['apx'], con['w'], r['sc']))
             parts += r['ex']
             txt = ' ＋ '.join(parts) or '適量'
-        out[c] = (r['cat'], B.VZH.get(c) or c, txt, r['opt'])
+        out[c] = (r['cat'], B.VZH.get(c) or c, txt, r['opt'], r['sc'])
     return out
 
 def flatten_result(res):
@@ -199,6 +220,54 @@ for k, menu in enumerate(MENUS, 1):
     qual_only = {c for c in exp if cat_mode[exp[c][0]] == '列量' and exp[c][2] == '適量'}
     for c in qual_only:
         ok(not any(qv(i)[0] for s in menu for cc, i in lines_of(models[s]) if cc == c), f'菜單 {k}：{c} 有數字卻被寫成適量')
+
+# ---------- B2 換算人數 ----------
+print('== B2 換算人數')
+SV1 = sorted(s for s in models if sv_of(s) == 1)[:3]
+ok('xi_la_ning_meng_ji_tang' in models and sv_of('xi_la_ning_meng_ji_tang') == 1, '希臘檸檬雞湯應是 1 人份')
+ok(all((d['sv'] or 0) == (sv_of(d['s']) or 0) for d in data['dishes']), '買菜資料的份量和食譜不同')
+SCALE_MENUS = MENUS + [['xi_la_ning_meng_ji_tang', 'sanbei_ji', 'chao_kongxincai'], SV1 + ['sanbei_ji'], [s for s in models if sv_of(s) == 4][:2] + [s for s in models if sv_of(s) == 6][:1]]
+n_scaled_rows = 0; sc_checked = 0
+for k, menu in enumerate(SCALE_MENUS, 1):
+    for people in (2, 4):
+        exp = expected(menu, set(), people)
+        res = merge_cli(menu, [], people)
+        got, _ = flatten_result(res)
+        want = {v[1]: (v[0], v[2], v[3]) for v in exp.values()}
+        ok(set(got) == set(want), f'換算 {k}（{people} 人）：材料名稱不同')
+        bad_amt = [n for n in set(got) & set(want) if got[n][1] != want[n][1]]
+        ok(not bad_amt, f'換算 {k}（{people} 人）：{len(bad_amt)} 項數量和獨立重算不同，例 {[(n, got[n][1], want[n][1]) for n in bad_amt[:3]]}')
+        sc_checked += len(want)
+        need = any(factor(s, people) != 1 for s in menu)
+        ok(res['scaled'] == need, f'換算 {k}（{people} 人）：有沒有換算的旗標不對')
+        ok(('已換算成 %d 人份' % people in res['text']) == need, f'換算 {k}（{people} 人）：複製文字的「已換算成 N 人份」不對')
+        scaled_names = {v[1] for v in exp.values() if v[4]}
+        for n_, (_, amt, _) in got.items():
+            ok(not re.search(r'\d\.\d\d', amt) and not re.search(r'(?<![\d.])0 ', amt), f'換算 {k}：{n_} 數量有怪小數或 0：{amt!r}')
+            if n_ in scaled_names and re.search(r'[個顆隻尾根片塊朵罐盒包碗把瓣付]$', amt.split(' ＋ ')[0]):
+                ok(re.match(r'^(約 )?\d+(–\d+)? ', amt.split(' ＋ ')[0]) is not None, f'換算 {k}：{n_} 個數單位沒取整數：{amt!r}')
+ok(sc_checked > 300, f'換算比對的項目太少 {sc_checked}')
+# 不換算（沒帶人數）時，結果和以前完全一樣
+ok(merge_cli(['sanbei_ji', 'chao_kongxincai'])['scaled'] is False and '已換算' not in merge_cli(['sanbei_ji'])['text'], '沒帶人數時不該換算')
+# 人工抽查：希臘檸檬雞湯 1 人份 → 2 人份，每樣分量剛好 ×2（用食譜原文）
+gr0 = flatten_result(merge_cli(['xi_la_ning_meng_ji_tang']))[0]; gr2 = flatten_result(merge_cli(['xi_la_ning_meng_ji_tang'], [], 2))[0]
+chk = 0
+for n_, (_, a0, _) in gr0.items():
+    m0 = re.match(r'^(?:約 )?([\d.]+) (\S+)$', a0)
+    if m0:
+        m2 = re.match(r'^(?:約 )?([\d.]+) (\S+)$', gr2[n_][1])
+        ok(m2 is not None, f'希臘檸檬雞湯 {n_}：2 人份沒有數量 {gr2[n_][1]!r}')
+        if not m2: continue
+        v0, v2 = float(m0.group(1)), float(m2.group(1)) * (1000 if m2.group(2) in ('公斤', '公升') else 1)
+        ok(abs(v2 - 2 * v0) <= (max(5, 0.06 * 2 * v0) if m0.group(2) in ('公克', '毫升') else 0.01), f'希臘檸檬雞湯 {n_}：1 人份 {a0} → 2 人份 {gr2[n_][1]} 不是兩倍'); chk += 1
+ok(chk >= 5, f'希臘檸檬雞湯抽查的項目太少 {chk}')
+print(f'  換算比對 {sc_checked} 個項目；希臘檸檬雞湯抽查 {chk} 項')
+# 份量 3 → 2：每樣是原本的 2/3（舉三杯雞若份量為 3）
+for slug in [s for s in models if sv_of(s) == 3][:1]:
+    a0 = flatten_result(merge_cli([slug]))[0]; a2 = flatten_result(merge_cli([slug], [], 2))[0]
+    for n_, (_, x0, _) in a0.items():
+        mm = re.match(r'^(?:約 )?([\d.]+) (公克|毫升)$', x0); m2 = re.match(r'^(?:約 )?([\d.]+) (公克|毫升)$', a2[n_][1])
+        if mm and m2: ok(abs(float(m2.group(1)) - float(mm.group(1)) * 2 / 3) <= max(5, 0.08 * float(mm.group(1))), f'{slug} {n_} 3 人份 {x0} → 2 人份 {a2[n_][1]} 不是 2/3')
 
 # ---------- C 人工抽查（照食譜原文手算）----------
 print('== C 人工抽查')
@@ -325,6 +394,22 @@ with sync_playwright() as p:
         uig = {r['n'].replace('（可省）', ''): r for r in rows(pg)}
         ew = {v[1]: v for v in expected(['pasta_bianca', 'qing_jiang_yi_da_li_mian']).values()}
         ok(set(uig) == set(ew) and all(uig[n]['a'] == ew[n][2] for n in ew if n in uig), f'{label}: 網址帶入的清單和預期不同')
+        # 換算人數：網址帶 &n=2（一週菜單頁「全部加入」會帶）→ 顯示「已換算成 2 人份」，數量照獨立算法換算；加減菜保留；沒帶就不換算
+        SM = ['xi_la_ning_meng_ji_tang', 'sanbei_ji', 'chao_kongxincai']
+        pg.goto(URL + '#d=' + ','.join(SM) + '&n=2'); pg.reload(); pg.wait_for_load_state('load')
+        ok(pg.locator('#sl-scale').is_visible() and pg.locator('#sl-scale').inner_text() == '已換算成 2 人份', f'{label}: 帶 &n=2 應顯示「已換算成 2 人份」')
+        ok(pg.locator('#sl-chips li').count() == 3, f'{label}: 帶 &n=2 的菜單應有 3 道')
+        ui2 = {r['n'].replace('（可省）', ''): r for r in rows(pg)}; ew2 = {v[1]: v for v in expected(SM, set(), 2).values()}
+        ok(set(ui2) == set(ew2) and all(ui2[n_]['a'] == ew2[n_][2] for n_ in ew2 if n_ in ui2), f'{label}: 換算後的清單和獨立算法不同 {[(n_, ui2[n_]["a"], ew2[n_][2]) for n_ in ew2 if n_ in ui2 and ui2[n_]["a"] != ew2[n_][2]][:3]}')
+        ok(pg.evaluate('location.hash').endswith('&n=2'), f'{label}: 網址沒留住 &n=2：{pg.evaluate("location.hash")}')
+        pg.locator('#sl-chips .sl-rm[aria-label="移除 蒜炒空心菜"]').click()
+        ok(pg.locator('#sl-chips li').count() == 2 and pg.evaluate('location.hash').endswith('&n=2') and pg.locator('#sl-scale').is_visible(), f'{label}: 移除一道後應保留 &n=2 與換算說明')
+        pg.locator('#sl-copy').click(); pg.wait_for_timeout(200)
+        ok('已換算成 2 人份' in pg.evaluate('navigator.clipboard.readText()'), f'{label}: 複製內容少了「已換算成 2 人份」')
+        pg.goto(URL + '#d=' + ','.join(SM)); pg.reload(); pg.wait_for_load_state('load')
+        ok(not pg.locator('#sl-scale').is_visible(), f'{label}: 沒帶人數就不該顯示換算說明')
+        pg.goto(URL + '#d=sanbei_ji&n=abc'); pg.reload(); pg.wait_for_load_state('load')
+        ok(not pg.locator('#sl-scale').is_visible() and pg.locator('#sl-chips li').count() == 1, f'{label}: 壞的人數應被忽略')
         # 版面
         ok(pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{label}: 頁面橫向溢出')
         hh = pg.locator('.sl-pick').first.evaluate('e => e.getBoundingClientRect().height'); ok(hh >= 44, f'{label}: 加入按鈕高度 {hh}')
