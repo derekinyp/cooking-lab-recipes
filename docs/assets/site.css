@@ -323,3 +323,26 @@ a{color:var(--color-text-link)}
   .rep-callout{padding:var(--space-3) var(--space-4)}
 }
 @media print{.rep-tabs{display:none}.rep-panel[hidden]{display:block}}
+/* 買菜清單頁（shopping.html） */
+.sl-card{padding:var(--space-5);margin:0 0 var(--space-5)}
+.sl-card[hidden],#sl-app[hidden],.sl-staples[hidden],.sl-card [hidden]{display:none}
+.sl-n{font-weight:var(--weight-regular);font-size:var(--zd-font-body);color:var(--color-text-muted);margin-left:var(--space-2)}
+.sl-results,.sl-chips{list-style:none;margin:var(--space-3) 0 0;padding:0}
+.sl-res{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);border-bottom:1px dashed var(--color-border-default);padding:var(--space-2) 0;min-height:56px}
+.sl-res-t{display:flex;flex-direction:column;min-width:0}
+.sl-res-n{font-weight:var(--weight-bold);font-size:var(--zd-font-body)}
+.sl-res-d,.sl-for{font-size:var(--zd-font-label);color:var(--color-text-muted)}
+.sl-add{min-height:48px;min-width:84px;flex:none}
+.sl-none{color:var(--color-text-muted);padding:var(--space-3) 0}
+.sl-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.sl-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:0 var(--space-1) 0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--color-brand-default);background:var(--color-brand-tint);font-weight:var(--weight-bold)}
+.sl-rm{min-height:40px;min-width:56px;padding:0 var(--space-3);font:inherit;font-size:var(--zd-font-label);font-weight:var(--weight-bold);border-radius:var(--radius-pill);border:0;background:var(--color-surface-default);color:var(--color-brand-default);cursor:pointer}
+.sl-row{padding:var(--space-2) 0}
+.sl-name{display:flex;flex-direction:column;min-width:0}
+.sl-nm{font-weight:var(--weight-bold)}
+.sl-amt{flex:none;text-align:right;font-weight:var(--weight-bold)}
+.sl-staples{margin:var(--space-4) 0 0;border-top:1px solid var(--color-border-default);padding-top:var(--space-3)}
+.sl-staples[open] .fbox-s::before{content:"－"}
+.sl-staples .fbox-s::before{content:"＋"}
+.sl-staples .shop-list input:checked+span{text-decoration:none;color:inherit}
+.sl-card .shop-actions{flex-wrap:wrap}

@@ -58,7 +58,7 @@ with sync_playwright() as p:
         pg.goto(INDEX); pg.wait_for_load_state('load')
         links = pg.locator('header.top a.top-conv', has_text='菜系分析')
         ok(links.count() == 1, f'{label}: 首頁導覽列「菜系分析」應有 1 個，實際 {links.count()}')
-        ok(pg.locator('header.top a.top-conv').count() == 4, f'{label}: 導覽只能新增一個入口（首頁預期 4 個導覽按鈕），實際 {pg.locator("header.top a.top-conv").count()}')
+        ok(pg.locator('header.top a.top-conv').count() == 5, f'{label}: 導覽只能新增一個入口（首頁預期 5 個導覽按鈕：最新食譜、買菜清單、調味料、量匙換算、菜系分析），實際 {pg.locator("header.top a.top-conv").count()}')
         links.first.click(); pg.wait_for_load_state('load')
         ok(pg.url.endswith('cuisine-report.html'), f'{label}: 點「菜系分析」沒有進報告頁：{pg.url}')
         ok('菜系資料探勘總報告' in pg.locator('h1').inner_text(), f'{label}: 報告頁標題不對')
