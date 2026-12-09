@@ -24,6 +24,7 @@ run test_kind_guard.py      python3 tests/test_kind_guard.py
 run test_variant_note.py    python3 tests/test_variant_note.py
 run test_filter_click.py    python3 tests/test_filter_click.py
 run test_report_page.py     python3 tests/test_report_page.py
+run test_ext_data.py        python3 tests/test_ext_data.py
 if [ -f /workspace/cooking-system/pipeline/tools/lint_recipe.py ]; then
   run "lint_recipe.py --published" python3 /workspace/cooking-system/pipeline/tools/lint_recipe.py --published --site "$ROOT"
 fi

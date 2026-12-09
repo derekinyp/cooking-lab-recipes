@@ -1,0 +1,253 @@
+# 單位換算表：把「大匙、小匙、杯、兩、一個、一根」換成公克或毫升，供買菜清單加總用。
+# 獨立對照檔，不改動 units.yaml 與任何食譜。沒有出處的數字不放進來（寫不出出處就不換算）。
+# 注意：本檔不使用 id／zh 欄位名，避免被 build_site 的詞表掃描誤認為詞條。
+scheme: unit_conv
+version: '1.0'
+updated: '2026-12-09'
+sources:
+  nist: {title: '美國國家標準與技術研究院（NIST）〈Metric Kitchen〉：1 小匙＝5 毫升、1 大匙＝15 毫升、1 杯＝240 毫升', url: 'https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies'}
+  bsmi: {title: '經濟部標準檢驗局〈衡器檢定檢查技術規範〉4.8：1 台斤＝0.6 公斤、1 台兩＝37.5 公克', url: 'https://www.bsmi.gov.tw/wSite/laws/review.jsp?lawId=2c9081fe1cb0bfc1011cb1593d190699'}
+  owner: {title: '振達 2026-12-09 決定：電鍋量米杯 1 杯＝180 毫升（白米、糯米用）；其他一般 1 杯＝240 毫升', url: ''}
+  usda_sr_legacy: {title: '美國農業部 FoodData Central（SR Legacy，2018 年 4 月版）各食材「常用份量」重量；fdc 欄位為該食材編號', url: 'https://fdc.nal.usda.gov/download-datasets/'}
+  estimate: {title: '估計值：台灣市售常見大小或同類食材代入，沒有可查的出處；精度一律標 estimate，只供買菜份量參考', url: ''}
+precision_levels:
+  standard: 度量衡定義或官方公告的固定換算
+  usda: 直接取 USDA 常用份量的重量
+  derived: 由 USDA 份量做簡單算術得到（例：1 杯 ÷ 16 ＝ 每大匙）
+  estimate: 估計值（來源欄為 estimate；依據寫在 basis）
+generic:   # 不分食材的通用換算（to：換成什麼單位；value：1 個單位等於多少）
+  - {unit: tsp, to: ml, value: 5, precision: standard, source: nist}
+  - {unit: tbsp, to: ml, value: 15, precision: standard, source: nist}
+  - {unit: cup, to: ml, value: 240, precision: standard, source: nist, note: 一般量杯}
+  - {unit: cup, to: ml, value: 180, precision: standard, source: owner, note: 電鍋量米杯, only_concepts: [ing/rice_raw, ing/glutinous_rice]}
+  - {unit: liang, to: g, value: 37.5, precision: standard, source: bsmi, note: 台制兩}
+per_ingredient:   # 各食材：g＝每 1 個該單位幾克（tsp／tbsp／cup 以通用毫升數換成容量；一律以每 1 單位計）
+  - {concept: ing/scallion, unit: stalk, g: 25, precision: usda, source: usda_sr_legacy, fdc: 170005, basis: 青蔥 large＝25 g}
+  - {concept: ing/scallion, unit: piece, g: 25, precision: derived, source: usda_sr_legacy, fdc: 170005, basis: 一個＝一根，同 large 25 g}
+  - {concept: ing/scallion, unit: tbsp, g: 6, precision: usda, source: usda_sr_legacy, fdc: 170005, basis: 1 tbsp chopped＝6 g（與網頁換算表相同）}
+  - {concept: ing/scallion, unit: tsp, g: 2, precision: derived, source: usda_sr_legacy, fdc: 170005, basis: 6 g ÷ 3}
+  - {concept: ing/ginger, unit: slice, g: 2.2, precision: usda, source: usda_sr_legacy, fdc: 169231, basis: 5 slices (1" dia)＝11 g，每片 2.2 g（與網頁換算表相同）}
+  - {concept: ing/ginger, unit: piece, g: 20, precision: estimate, source: estimate, basis: 薑一塊約拇指大小 20 g（估計）}
+  - {concept: ing/ginger, unit: tsp, g: 2, precision: usda, source: usda_sr_legacy, fdc: 169231, basis: 1 tsp＝2 g}
+  - {concept: ing/ginger, unit: tbsp, g: 6, precision: derived, source: usda_sr_legacy, fdc: 169231, basis: 2 g × 3}
+  - {concept: ing/ginger_shred, unit: tbsp, g: 6, precision: derived, source: usda_sr_legacy, fdc: 169231, basis: 同薑 6 g／大匙}
+  - {concept: ing/ginger_slice, unit: slice, g: 2.2, precision: usda, source: usda_sr_legacy, fdc: 169231, basis: 同薑片 2.2 g}
+  - {concept: ing/garlic, unit: clove, g: 3, precision: usda, source: usda_sr_legacy, fdc: 169230, basis: 1 clove＝3 g（與網頁換算表相同）}
+  - {concept: ing/garlic, unit: tsp, g: 2.8, precision: usda, source: usda_sr_legacy, fdc: 169230, basis: 1 tsp＝2.8 g}
+  - {concept: ing/garlic, unit: tbsp, g: 8.4, precision: derived, source: usda_sr_legacy, fdc: 169230, basis: 2.8 g × 3}
+  - {concept: ing/garlic, unit: piece, g: 30, precision: estimate, source: estimate, basis: 整顆蒜頭約 10 瓣 × 3 g（食譜寫「1 顆」時多半指整顆，估計）}
+  - {concept: ing/garlic_paste, unit: tbsp, g: 8.4, precision: derived, source: usda_sr_legacy, fdc: 169230, basis: 以蒜 2.8 g／小匙 × 3 計}
+  - {concept: ing/garlic_paste, unit: tsp, g: 2.8, precision: usda, source: usda_sr_legacy, fdc: 169230, basis: 1 tsp＝2.8 g}
+  - {concept: ing/garlic_minced, unit: tbsp, g: 8.4, precision: derived, source: usda_sr_legacy, fdc: 169230, basis: 以蒜 2.8 g／小匙 × 3 計}
+  - {concept: ing/garlic_minced, unit: tsp, g: 2.8, precision: usda, source: usda_sr_legacy, fdc: 169230, basis: 1 tsp＝2.8 g}
+  - {concept: ing/garlic_sprout, unit: stalk, g: 30, precision: estimate, source: estimate, basis: 蒜苗一根約 30 g（估計）}
+  - {concept: ing/shallot, unit: tbsp, g: 10, precision: usda, source: usda_sr_legacy, fdc: 170499, basis: 1 tbsp chopped＝10 g}
+  - {concept: ing/shallot, unit: piece, g: 15, precision: estimate, source: estimate, basis: 紅蔥頭一顆約 15 g（估計）}
+  - {concept: ing/shallot, unit: clove, g: 15, precision: estimate, source: estimate, basis: 同一顆 15 g（估計）}
+  - {concept: ing/onion, unit: piece, g: 150, precision: usda, source: usda_sr_legacy, fdc: 170000, basis: 洋蔥 large＝150 g}
+  - {concept: ing/onion, unit: tbsp, g: 10, precision: usda, source: usda_sr_legacy, fdc: 170000, basis: 1 tbsp chopped＝10 g}
+  - {concept: ing/chili_fresh, unit: piece, g: 10, precision: estimate, source: estimate, basis: 台灣紅／青辣椒一根約 10 g（USDA 45 g 是墨西哥辣椒大小，不適用；估計）}
+  - {concept: ing/chili_fresh, unit: stalk, g: 10, precision: estimate, source: estimate, basis: 同上}
+  - {concept: ing/chili_fresh, unit: tbsp, g: 9.4, precision: derived, source: usda_sr_legacy, fdc: 170106, basis: 1/2 cup chopped＝75 g → 150 g/杯 ÷ 16}
+  - {concept: ing/chili_fresh, unit: tsp, g: 3.1, precision: derived, source: usda_sr_legacy, fdc: 170106, basis: 9.4 g ÷ 3}
+  - {concept: ing/red_chili, unit: piece, g: 10, precision: estimate, source: estimate, basis: 同新鮮辣椒（估計）}
+  - {concept: ing/red_chili, unit: stalk, g: 10, precision: estimate, source: estimate, basis: 同新鮮辣椒（估計）}
+  - {concept: ing/red_chili, unit: tbsp, g: 9.4, precision: derived, source: usda_sr_legacy, fdc: 170106, basis: 同新鮮辣椒}
+  - {concept: ing/red_chili, unit: tsp, g: 3.1, precision: derived, source: usda_sr_legacy, fdc: 170106, basis: 同新鮮辣椒}
+  - {concept: ing/chili, unit: piece, g: 10, precision: estimate, source: estimate, basis: 同新鮮辣椒（估計）}
+  - {concept: ing/chili, unit: stalk, g: 10, precision: estimate, source: estimate, basis: 同新鮮辣椒（估計）}
+  - {concept: ing/chili, unit: tbsp, g: 9.4, precision: derived, source: usda_sr_legacy, fdc: 170106, basis: 同新鮮辣椒}
+  - {concept: ing/chili, unit: tsp, g: 3.1, precision: derived, source: usda_sr_legacy, fdc: 170106, basis: 同新鮮辣椒}
+  - {concept: ing/chili_pepper, unit: piece, g: 10, precision: estimate, source: estimate, basis: 同新鮮辣椒（估計）}
+  - {concept: ing/chili_pepper, unit: stalk, g: 10, precision: estimate, source: estimate, basis: 同新鮮辣椒（估計）}
+  - {concept: ing/cilantro, unit: tbsp, g: 1, precision: derived, source: usda_sr_legacy, fdc: 169997, basis: 1/4 cup＝4 g → 每大匙 1 g}
+  - {concept: ing/cilantro, unit: stalk, g: 10, precision: estimate, source: estimate, basis: 香菜一棵（整株）約 10 g（估計）}
+  - {concept: ing/cilantro, unit: piece, g: 10, precision: estimate, source: estimate, basis: 同上（估計）}
+  - {concept: ing/coriander, unit: tbsp, g: 1, precision: derived, source: usda_sr_legacy, fdc: 169997, basis: 同香菜}
+  - {concept: ing/coriander, unit: stalk, g: 10, precision: estimate, source: estimate, basis: 同香菜（估計）}
+  - {concept: ing/coriander, unit: piece, g: 10, precision: estimate, source: estimate, basis: 同香菜（估計）}
+  - {concept: ing/parsley, unit: tbsp, g: 3.8, precision: usda, source: usda_sr_legacy, fdc: 170416, basis: 1 tbsp＝3.8 g}
+  - {concept: ing/parsley, unit: tsp, g: 1.3, precision: derived, source: usda_sr_legacy, fdc: 170416, basis: 3.8 g ÷ 3}
+  - {concept: ing/celery, unit: stalk, g: 40, precision: usda, source: usda_sr_legacy, fdc: 169988, basis: 芹菜 stalk medium＝40 g}
+  - {concept: ing/celery, unit: tbsp, g: 7.5, precision: usda, source: usda_sr_legacy, fdc: 169988, basis: 1 tbsp＝7.5 g}
+  - {concept: ing/thyme, unit: stalk, g: 1, precision: estimate, source: estimate, basis: 百里香一枝約 1 g（估計）}
+  - {concept: ing/thyme, unit: piece, g: 1, precision: estimate, source: estimate, basis: 同上（估計）}
+  - {concept: ing/carrot, unit: piece, g: 150, precision: estimate, source: estimate, basis: 台灣紅蘿蔔一條約 150 g（USDA large 72 g 是美國細長種，偏小；估計）}
+  - {concept: ing/carrot, unit: stalk, g: 150, precision: estimate, source: estimate, basis: 同上（估計）}
+  - {concept: ing/carrot, unit: cup, g: 128, precision: usda, source: usda_sr_legacy, fdc: 170393, basis: 1 cup chopped＝128 g}
+  - {concept: ing/potato, unit: piece, g: 213, precision: usda, source: usda_sr_legacy, fdc: 170026, basis: 馬鈴薯 medium＝213 g}
+  - {concept: ing/potato, unit: stalk, g: 213, precision: derived, source: usda_sr_legacy, fdc: 170026, basis: 同一個 213 g}
+  - {concept: ing/tomato, unit: piece, g: 123, precision: usda, source: usda_sr_legacy, fdc: 170457, basis: 番茄 medium whole＝123 g}
+  - {concept: ing/cucumber, unit: piece, g: 100, precision: estimate, source: estimate, basis: 台灣小黃瓜一條約 100 g（USDA 301 g 是大型黃瓜，不適用；估計）}
+  - {concept: ing/cucumber, unit: stalk, g: 100, precision: estimate, source: estimate, basis: 同上（估計）}
+  - {concept: ing/napa_cabbage, unit: piece, g: 1500, precision: estimate, source: estimate, basis: 大白菜一顆約 1.5 公斤（估計）}
+  - {concept: ing/cabbage, unit: piece, g: 908, precision: usda, source: usda_sr_legacy, fdc: 169975, basis: 高麗菜 head medium＝908 g}
+  - {concept: ing/green_pepper, unit: piece, g: 119, precision: usda, source: usda_sr_legacy, fdc: 170427, basis: 青椒 medium＝119 g}
+  - {concept: ing/bell_pepper, unit: piece, g: 119, precision: usda, source: usda_sr_legacy, fdc: 170108, basis: 甜椒 medium＝119 g}
+  - {concept: ing/bok_choy, unit: piece, g: 50, precision: estimate, source: estimate, basis: 青江菜一株約 50 g（估計）}
+  - {concept: ing/lettuce, unit: piece, g: 300, precision: estimate, source: estimate, basis: 生菜一顆約 300 g（估計）}
+  - {concept: ing/white_radish, unit: piece, g: 800, precision: estimate, source: estimate, basis: 白蘿蔔一條約 800 g（估計）}
+  - {concept: ing/bamboo_shoot, unit: piece, g: 300, precision: estimate, source: estimate, basis: 竹筍一支約 300 g（估計）}
+  - {concept: ing/green_bamboo_shoot, unit: piece, g: 400, precision: estimate, source: estimate, basis: 綠竹筍一支約 400 g（估計）}
+  - {concept: ing/eggplant, unit: piece, g: 200, precision: estimate, source: estimate, basis: 台灣茄子一條約 200 g（估計）}
+  - {concept: ing/corn, unit: piece, g: 143, precision: usda, source: usda_sr_legacy, fdc: 169998, basis: 玉米 ear large 可食部分＝143 g}
+  - {concept: ing/corn, unit: stalk, g: 143, precision: derived, source: usda_sr_legacy, fdc: 169998, basis: 同一根 143 g}
+  - {concept: ing/okra, unit: piece, g: 12, precision: derived, source: usda_sr_legacy, fdc: 169260, basis: 8 pods＝95 g，每條 12 g}
+  - {concept: ing/lotus_root, unit: piece, g: 115, precision: usda, source: usda_sr_legacy, fdc: 169250, basis: 蓮藕 root (9-1/2")＝115 g}
+  - {concept: ing/sweet_potato, unit: piece, g: 130, precision: usda, source: usda_sr_legacy, fdc: 168482, basis: 地瓜 5" long＝130 g}
+  - {concept: ing/leek, unit: piece, g: 89, precision: usda, source: usda_sr_legacy, fdc: 169246, basis: 韭蔥 1 leek＝89 g}
+  - {concept: ing/button_mushroom, unit: piece, g: 18, precision: usda, source: usda_sr_legacy, fdc: 169251, basis: 洋菇 medium＝18 g}
+  - {concept: ing/king_oyster_mushroom, unit: piece, g: 80, precision: estimate, source: estimate, basis: 杏鮑菇一根約 80 g（估計）}
+  - {concept: ing/shimeji, unit: piece, g: 100, precision: estimate, source: estimate, basis: 鴻喜菇一包約 100 g（估計）}
+  - {concept: ing/enoki, unit: pack, g: 100, precision: estimate, source: estimate, basis: 金針菇一包約 100 g（估計）}
+  - {concept: ing/shiitake, unit: piece, g: 19, precision: usda, source: usda_sr_legacy, fdc: 169242, basis: 鮮香菇 piece whole＝19 g}
+  - {concept: ing/shiitake, unit: pack, g: 100, precision: estimate, source: estimate, basis: 香菇一包約 100 g（估計）}
+  - {concept: ing/spinach, unit: stalk, g: 10, precision: derived, source: usda_sr_legacy, fdc: 168462, basis: 1 leaf＝10 g}
+  - {concept: ing/green_bean, unit: stalk, g: 5.5, precision: derived, source: usda_sr_legacy, fdc: 169961, basis: 10 beans＝55 g}
+  - {concept: ing/cauliflower, unit: piece, g: 588, precision: usda, source: usda_sr_legacy, fdc: 169986, basis: 花椰菜 head medium＝588 g}
+  - {concept: ing/taro, unit: piece, g: 400, precision: estimate, source: estimate, basis: 芋頭一顆約 400 g（估計）}
+  - {concept: ing/chives, unit: piece, g: 100, precision: estimate, source: estimate, basis: 韭菜一把約 100 g（估計）}
+  - {concept: ing/gai_lan, unit: piece, g: 100, precision: estimate, source: estimate, basis: 芥藍一株約 100 g（估計）}
+  - {concept: ing/thai_basil, unit: piece, g: 3, precision: estimate, source: estimate, basis: 九層塔一枝約 3 g（估計）}
+  - {concept: ing/yu_choy, unit: stalk, g: 30, precision: estimate, source: estimate, basis: 小油菜一株約 30 g（估計）}
+  - {concept: ing/water_spinach, unit: stalk, g: 20, precision: estimate, source: estimate, basis: 空心菜一根約 20 g（估計）}
+  - {concept: ing/xuecai, unit: cup, g: 150, precision: estimate, source: estimate, basis: 雪菜切碎一杯約 150 g（估計）}
+  - {concept: ing/green_peas, unit: cup, g: 145, precision: usda, source: usda_sr_legacy, fdc: 170419, basis: 1 cup＝145 g}
+  - {concept: ing/suancai, unit: slice, g: 20, precision: estimate, source: estimate, basis: 酸菜一片約 20 g（估計）}
+  - {concept: ing/suancai, unit: piece, g: 60, precision: estimate, source: estimate, basis: 酸菜一株約 60 g（估計）}
+  - {concept: ing/suancai, unit: tbsp, g: 9, precision: estimate, source: estimate, basis: 酸菜切碎每大匙約 9 g（估計）}
+  - {concept: ing/pickled_cucumber, unit: piece, g: 100, precision: estimate, source: estimate, basis: 一條約 100 g（估計）}
+  - {concept: ing/winter_melon, unit: piece, g: 500, precision: estimate, source: estimate, basis: 冬瓜一塊約 500 g（估計）}
+  - {concept: ing/winter_melon, unit: cup, g: 150, precision: estimate, source: estimate, basis: 冬瓜切塊一杯約 150 g（估計）}
+  - {concept: ing/lemon, unit: piece, g: 84, precision: usda, source: usda_sr_legacy, fdc: 167746, basis: 檸檬 fruit (2-3/8" dia)＝84 g（可食部分）}
+  - {concept: ing/lemon, unit: slice, g: 7, precision: usda, source: usda_sr_legacy, fdc: 167746, basis: wedge or slice＝7 g}
+  - {concept: ing/lemon, unit: tbsp, g: 15.2, precision: derived, source: usda_sr_legacy, fdc: 167747, basis: 檸檬汁 1 cup＝244 g ÷ 16}
+  - {concept: ing/lemon, unit: tsp, g: 5.1, precision: derived, source: usda_sr_legacy, fdc: 167747, basis: 15.2 g ÷ 3}
+  - {concept: ing/lemon_zest, unit: tsp, g: 2, precision: usda, source: usda_sr_legacy, fdc: 167749, basis: 檸檬皮 1 tsp＝2 g}
+  - {concept: ing/pineapple_fresh, unit: piece, g: 905, precision: usda, source: usda_sr_legacy, fdc: 169124, basis: 鳳梨 fruit＝905 g}
+  - {concept: ing/chicken, unit: whole_bird, g: 1200, precision: estimate, source: estimate, basis: 全雞一隻約 1.2 公斤（來源食譜寫 1.0～1.5 公斤，取 1.2；估計）}
+  - {concept: ing/duck, unit: whole_bird, g: 1400, precision: estimate, source: estimate, basis: '一隻鴨約 1.4 公斤（來源食譜寫光鴨 1,400 克；估計）'}
+  - {concept: ing/chicken_leg, unit: piece, g: 323, precision: derived, source: usda_sr_legacy, fdc: 172373, basis: 雞腿（棒腿 130 g＋大腿 193 g，帶骨）}
+  - {concept: ing/chicken_thigh, unit: piece, g: 193, precision: usda, source: usda_sr_legacy, fdc: 172385, basis: 雞大腿 thigh with skin＝193 g}
+  - {concept: ing/chicken_breast, unit: piece, g: 200, precision: estimate, source: estimate, basis: 雞胸一片約 200 g（估計）}
+  - {concept: ing/chicken_wing, unit: piece, g: 107, precision: usda, source: usda_sr_legacy, fdc: 172390, basis: 雞翅 piece＝107 g}
+  - {concept: ing/chicken_leg_bone_in, unit: whole_bird_piece, g: 130, precision: usda, source: usda_sr_legacy, fdc: 172373, basis: 帶骨雞腿塊（以棒腿計）130 g}
+  - {concept: ing/chicken_leg_bone_in, unit: pack, g: 500, precision: estimate, source: estimate, basis: 一包約 500 g（估計）}
+  - {concept: ing/chicken_gizzard, unit: piece, g: 30, precision: estimate, source: estimate, basis: 雞胗一個約 30 g（估計）}
+  - {concept: ing/bacon, unit: slice, g: 26, precision: usda, source: usda_sr_legacy, fdc: 168382, basis: 培根 slice＝26 g}
+  - {concept: ing/bacon, unit: piece, g: 26, precision: derived, source: usda_sr_legacy, fdc: 168382, basis: 同一片 26 g}
+  - {concept: ing/ham, unit: piece, g: 28, precision: usda, source: usda_sr_legacy, fdc: 173864, basis: 火腿 slice＝28 g}
+  - {concept: ing/sausage, unit: piece, g: 60, precision: estimate, source: estimate, basis: 香腸一條約 60 g（估計）}
+  - {concept: ing/pork_trotter, unit: piece, g: 800, precision: estimate, source: estimate, basis: 豬腳一隻約 800 g（估計）}
+  - {concept: ing/pork_tripe, unit: piece, g: 500, precision: estimate, source: estimate, basis: 豬肚一個約 500 g（估計）}
+  - {concept: ing/pork_stomach, unit: piece, g: 500, precision: estimate, source: estimate, basis: 豬肚一個約 500 g（估計）}
+  - {concept: ing/pork_skin, unit: piece, g: 200, precision: estimate, source: estimate, basis: 豬皮一塊約 200 g（估計）}
+  - {concept: ing/pork_skin, unit: slice, g: 30, precision: estimate, source: estimate, basis: 豬皮一片約 30 g（估計）}
+  - {concept: ing/pork_chop, unit: piece, g: 150, precision: estimate, source: estimate, basis: 豬排一片約 150 g（估計）}
+  - {concept: ing/pork_chop, unit: slice, g: 150, precision: estimate, source: estimate, basis: 豬排一片約 150 g（估計）}
+  - {concept: ing/pork_hock, unit: piece, g: 700, precision: estimate, source: estimate, basis: 豬肘一隻約 700 g（估計）}
+  - {concept: ing/pork_loin, unit: piece, g: 150, precision: estimate, source: estimate, basis: 里肌一片約 150 g（估計）}
+  - {concept: ing/pork_belly, unit: piece, g: 500, precision: estimate, source: estimate, basis: 五花肉一塊約 500 g（估計）}
+  - {concept: ing/pork_spare_rib, unit: piece, g: 60, precision: estimate, source: estimate, basis: 小排一塊約 60 g（估計）}
+  - {concept: ing/pork_ribs, unit: piece, g: 80, precision: estimate, source: estimate, basis: 肋排一塊約 80 g（估計）}
+  - {concept: ing/pork_intestine, unit: piece, g: 300, precision: estimate, source: estimate, basis: 豬大腸一條約 300 g（估計）}
+  - {concept: ing/white_cut_chicken, unit: piece, g: 1200, precision: estimate, source: estimate, basis: 白斬雞一隻約 1.2 公斤（估計）}
+  - {concept: ing/egg, unit: piece, g: 50, precision: usda, source: usda_sr_legacy, fdc: 171287, basis: 雞蛋 large＝50 g（去殼）}
+  - {concept: ing/egg, unit: tbsp, g: 15.2, precision: derived, source: usda_sr_legacy, fdc: 171287, basis: 蛋液 1 cup＝243 g ÷ 16}
+  - {concept: ing/egg_white, unit: piece, g: 33, precision: usda, source: usda_sr_legacy, fdc: 172183, basis: 蛋白 large＝33 g}
+  - {concept: ing/egg_white, unit: tbsp, g: 15.2, precision: derived, source: usda_sr_legacy, fdc: 172183, basis: 1 cup＝243 g ÷ 16}
+  - {concept: ing/egg_white, unit: tsp, g: 5.1, precision: derived, source: usda_sr_legacy, fdc: 172183, basis: 15.2 g ÷ 3}
+  - {concept: ing/shrimp, unit: piece, g: 7, precision: derived, source: usda_sr_legacy, fdc: 174210, basis: large 4 隻＝28 g，每隻 7 g（去殼蝦仁）}
+  - {concept: ing/shrimp, unit: cup, g: 145, precision: estimate, source: estimate, basis: 蝦仁一杯約 145 g（估計）}
+  - {concept: ing/shrimp_shell_on, unit: piece, g: 20, precision: estimate, source: estimate, basis: 帶殼蝦一隻約 20 g（估計）}
+  - {concept: ing/squid, unit: piece, g: 150, precision: estimate, source: estimate, basis: 中卷一尾約 150 g（估計）}
+  - {concept: ing/squid, unit: cup, g: 130, precision: estimate, source: estimate, basis: 魷魚切圈一杯約 130 g（估計）}
+  - {concept: ing/clam, unit: piece, g: 15, precision: estimate, source: estimate, basis: 蛤蜊一顆約 15 g（連殼，估計）}
+  - {concept: ing/oyster, unit: piece, g: 14, precision: derived, source: usda_sr_legacy, fdc: 171978, basis: 6 medium＝84 g，每顆 14 g}
+  - {concept: ing/salmon, unit: piece, g: 200, precision: derived, source: usda_sr_legacy, fdc: 173686, basis: 1/2 fillet＝198 g}
+  - {concept: ing/salmon, unit: slice, g: 100, precision: estimate, source: estimate, basis: 鮭魚一片約 100 g（估計）}
+  - {concept: ing/fresh_fish, unit: piece, g: 400, precision: estimate, source: estimate, basis: 一尾約 400 g（估計）}
+  - {concept: ing/yellow_croaker, unit: piece, g: 300, precision: estimate, source: estimate, basis: 黃魚一尾約 300 g（估計）}
+  - {concept: ing/tilapia, unit: piece, g: 600, precision: estimate, source: estimate, basis: 吳郭魚一尾約 600 g（估計）}
+  - {concept: ing/seabass, unit: piece, g: 700, precision: estimate, source: estimate, basis: 鱸魚一尾約 700 g（估計）}
+  - {concept: ing/fish_ball, unit: piece, g: 20, precision: estimate, source: estimate, basis: 魚丸一顆約 20 g（估計）}
+  - {concept: ing/firm_tofu, unit: box, g: 300, precision: estimate, source: estimate, basis: 板豆腐一盒約 300 g（估計）}
+  - {concept: ing/firm_tofu, unit: piece, g: 300, precision: estimate, source: estimate, basis: 板豆腐一塊約 300 g（估計）}
+  - {concept: ing/silken_tofu, unit: box, g: 300, precision: estimate, source: estimate, basis: 嫩豆腐一盒約 300 g（估計）}
+  - {concept: ing/silken_tofu, unit: piece, g: 300, precision: estimate, source: estimate, basis: 嫩豆腐一盒約 300 g（估計）}
+  - {concept: ing/tofu, unit: piece, g: 300, precision: estimate, source: estimate, basis: 豆腐一塊約 300 g（估計）}
+  - {concept: ing/tofu_skin, unit: piece, g: 20, precision: estimate, source: estimate, basis: 豆腐皮一張約 20 g（估計）}
+  - {concept: ing/tofu_skin, unit: slice, g: 20, precision: estimate, source: estimate, basis: 豆腐皮一張約 20 g（估計）}
+  - {concept: ing/dougan, unit: piece, g: 40, precision: estimate, source: estimate, basis: 豆干一塊約 40 g（估計）}
+  - {concept: ing/dougan, unit: slice, g: 20, precision: estimate, source: estimate, basis: 豆干一片約 20 g（估計）}
+  - {concept: ing/fried_tofu_puff, unit: piece, g: 13, precision: usda, source: usda_sr_legacy, fdc: 172451, basis: 炸豆腐 piece＝13 g}
+  - {concept: ing/all_purpose_flour, unit: tbsp, g: 7.8, precision: derived, source: usda_sr_legacy, fdc: 168894, basis: 1 cup＝125 g ÷ 16}
+  - {concept: ing/all_purpose_flour, unit: tsp, g: 2.6, precision: derived, source: usda_sr_legacy, fdc: 168894, basis: 7.8 g ÷ 3}
+  - {concept: ing/low_gluten_flour, unit: tbsp, g: 7.5, precision: estimate, source: estimate, basis: 低筋麵粉一杯約 120 g ÷ 16（估計；USDA 無對應品項）}
+  - {concept: ing/sweet_potato_starch, unit: tbsp, g: 8, precision: estimate, source: estimate, basis: 以玉米澱粉代（USDA 1 cup＝128 g ÷ 16；USDA 無地瓜粉品項；估計）}
+  - {concept: ing/breadcrumbs, unit: tbsp, g: 7, precision: derived, source: usda_sr_legacy, fdc: 174924, basis: 麵包粉 1 cup＝112 g ÷ 16（USDA 麵包屑 45 g/杯為軟麵包屑，不適用；乾麵包粉估計）}
+  - {concept: ing/rice_raw, unit: tbsp, g: 11.7, precision: derived, source: usda_sr_legacy, fdc: 168877, basis: 生米 1 cup(236.6 ml)＝185 g → 每 15 ml 11.7 g；米杯 180 ml≈141 g}
+  - {concept: ing/glutinous_rice, unit: tbsp, g: 11.7, precision: estimate, source: estimate, basis: 以白米代（糯米略重，估計）}
+  - {concept: ing/steamed_rice, unit: cup, g: 200, precision: estimate, source: estimate, basis: 一碗白飯約 200 g（USDA 1 cup＝158 g 是美式小杯；估計）}
+  - {concept: ing/steamed_rice, unit: bowl, g: 200, precision: estimate, source: estimate, basis: 一碗白飯約 200 g（估計）}
+  - {concept: ing/steamed_rice, unit: piece, g: 200, precision: estimate, source: estimate, basis: 一碗白飯約 200 g（估計）}
+  - {concept: ing/glass_noodles, unit: piece, g: 50, precision: estimate, source: estimate, basis: 冬粉一份約 50 g（乾，估計）}
+  - {concept: ing/glass_noodles, unit: handful, g: 50, precision: estimate, source: estimate, basis: 冬粉一把約 50 g（乾，估計）}
+  - {concept: ing/wheat_noodles, unit: piece, g: 100, precision: estimate, source: estimate, basis: 麵條一份約 100 g（乾，估計）}
+  - {concept: ing/rice_vermicelli, unit: pack, g: 300, precision: estimate, source: estimate, basis: 米粉一包約 300 g（估計）}
+  - {concept: ing/rice_vermicelli, unit: piece, g: 100, precision: estimate, source: estimate, basis: 米粉一份約 100 g（估計）}
+  - {concept: ing/rice_vermicelli, unit: tbsp, g: 10, precision: estimate, source: estimate, basis: 乾米粉每大匙約 10 g（估計）}
+  - {concept: ing/rice_noodle, unit: piece, g: 100, precision: estimate, source: estimate, basis: 河粉一份約 100 g（估計）}
+  - {concept: ing/wonton_wrapper, unit: slice, g: 6, precision: estimate, source: estimate, basis: 餛飩皮一張約 6 g（估計）}
+  - {concept: ing/bread, unit: slice, g: 28, precision: usda, source: usda_sr_legacy, fdc: 167532, basis: 白吐司 slice＝28 g}
+  - {concept: ing/steamed_rice_powder, unit: tbsp, g: 8, precision: estimate, source: estimate, basis: 蒸肉粉每大匙約 8 g（估計）}
+  - {concept: ing/goji, unit: tbsp, g: 5.6, precision: derived, source: usda_sr_legacy, fdc: 173032, basis: 5 tbsp＝28 g}
+  - {concept: ing/goji, unit: tsp, g: 1.9, precision: derived, source: usda_sr_legacy, fdc: 173032, basis: 5.6 g ÷ 3}
+  - {concept: ing/white_sesame, unit: tbsp, g: 9, precision: usda, source: usda_sr_legacy, fdc: 170150, basis: 1 tbsp＝9 g}
+  - {concept: ing/white_sesame, unit: tsp, g: 3, precision: derived, source: usda_sr_legacy, fdc: 170150, basis: 9 g ÷ 3}
+  - {concept: ing/toasted_sesame, unit: tbsp, g: 9, precision: usda, source: usda_sr_legacy, fdc: 170150, basis: 1 tbsp＝9 g}
+  - {concept: ing/toasted_sesame, unit: tsp, g: 3, precision: derived, source: usda_sr_legacy, fdc: 170150, basis: 9 g ÷ 3}
+  - {concept: ing/wood_ear, unit: piece, g: 5, precision: estimate, source: estimate, basis: 木耳一朵約 5 g（乾，估計）}
+  - {concept: ing/dried_shrimp, unit: tbsp, g: 6, precision: estimate, source: estimate, basis: 蝦米每大匙約 6 g（估計）}
+  - {concept: ing/shiitake_dried, unit: piece, g: 3.6, precision: usda, source: usda_sr_legacy, fdc: 168436, basis: 乾香菇 1 mushroom＝3.6 g}
+  - {concept: ing/dried_shiitake, unit: piece, g: 3.6, precision: usda, source: usda_sr_legacy, fdc: 168436, basis: 乾香菇 1 mushroom＝3.6 g}
+  - {concept: ing/dried_scallop, unit: piece, g: 5, precision: estimate, source: estimate, basis: 干貝一顆約 5 g（乾，估計）}
+  - {concept: ing/sea_cucumber, unit: piece, g: 50, precision: estimate, source: estimate, basis: 海參一條約 50 g（泡發，估計）}
+  - {concept: ing/kombu, unit: piece, g: 10, precision: estimate, source: estimate, basis: 昆布一片約 10 g（乾，估計）}
+  - {concept: ing/lotus_leaf, unit: piece, g: 10, precision: estimate, source: estimate, basis: 荷葉一張約 10 g（乾，估計）}
+  - {concept: ing/lotus_leaf, unit: slice, g: 10, precision: estimate, source: estimate, basis: 荷葉一張約 10 g（乾，估計）}
+  - {concept: ing/laver_sheet, unit: slice, g: 2.6, precision: derived, source: usda_sr_legacy, fdc: 168458, basis: 10 sheets＝26 g}
+  - {concept: ing/laver_sheet, unit: piece, g: 2.6, precision: derived, source: usda_sr_legacy, fdc: 168458, basis: 10 sheets＝26 g}
+  - {concept: ing/lotus_seed, unit: cup, g: 150, precision: estimate, source: estimate, basis: 蓮子一杯約 150 g（估計）}
+  - {concept: ing/dried_wakame, unit: tbsp, g: 2, precision: estimate, source: estimate, basis: 乾海帶芽每大匙約 2 g（估計）}
+  - {concept: ing/tea_leaves, unit: tbsp, g: 2, precision: estimate, source: estimate, basis: 茶葉每大匙約 2 g（估計）}
+  - {concept: ing/bonito_flakes, unit: handful, g: 5, precision: estimate, source: estimate, basis: 柴魚片一把約 5 g（估計）}
+  - {concept: ing/dried_anchovy, unit: piece, g: 1, precision: estimate, source: estimate, basis: 小魚乾一尾約 1 g（估計）}
+  - {concept: ing/butter, unit: tbsp, g: 14.2, precision: usda, source: usda_sr_legacy, fdc: 173410, basis: 1 tbsp＝14.2 g（與網頁換算表相同）}
+  - {concept: ing/butter, unit: tsp, g: 4.7, precision: derived, source: usda_sr_legacy, fdc: 173410, basis: 14.2 g ÷ 3}
+  - {concept: ing/butter, unit: piece, g: 5, precision: usda, source: usda_sr_legacy, fdc: 173410, basis: 1 pat＝5 g}
+  - {concept: ing/milk, unit: tbsp, g: 15, precision: usda, source: usda_sr_legacy, fdc: 171265, basis: 牛奶 1 tbsp＝15 g}
+  - {concept: ing/fresh_cream, unit: tbsp, g: 15, precision: usda, source: usda_sr_legacy, fdc: 170859, basis: 鮮奶油 1 tbsp＝15 g}
+  - {concept: ing/greek_yogurt, unit: tbsp, g: 17, precision: estimate, source: estimate, basis: 希臘優格每大匙約 17 g（估計）}
+  - {concept: ing/sour_cream, unit: tbsp, g: 12, precision: usda, source: usda_sr_legacy, fdc: 173443, basis: 酸奶油 1 tbsp＝12 g}
+  - {concept: ing/cheddar, unit: slice, g: 20, precision: estimate, source: estimate, basis: 起司片一片約 20 g（估計）}
+  - {concept: ing/tomato_paste, unit: tbsp, g: 16, precision: usda, source: usda_sr_legacy, fdc: 170459, basis: 番茄糊 1 tbsp＝16 g}
+  - {concept: ing/capers, unit: tbsp, g: 8.6, precision: usda, source: usda_sr_legacy, fdc: 172238, basis: 酸豆 1 tbsp drained＝8.6 g}
+  - {concept: ing/cream_style_corn, unit: can, g: 425, precision: estimate, source: estimate, basis: 玉米醬一罐約 425 g（估計）}
+  - {concept: ing/cream_style_corn, unit: piece, g: 425, precision: estimate, source: estimate, basis: 玉米醬一罐約 425 g（估計）}
+  - {concept: ing/pickled_chili, unit: piece, g: 5, precision: estimate, source: estimate, basis: 泡椒一根約 5 g（估計）}
+  - {concept: ing/potato_starch, unit: tbsp, g: 8, precision: estimate, source: estimate, basis: 以玉米澱粉代（USDA 169698：1 cup＝128 g ÷ 16；馬鈴薯澱粉無對應品項；估計）}
+  - {concept: ing/starch, unit: tbsp, g: 8, precision: estimate, source: estimate, basis: 以玉米澱粉代（USDA 169698：1 cup＝128 g ÷ 16；估計）}
+  - {concept: ing/starch_slurry_1to1, unit: tbsp, g: 15, precision: estimate, source: estimate, basis: '水澱粉（粉水 1:1）密度約等於水，每大匙約 15 g（估計）'}
+  - {concept: ing/greens, unit: piece, g: 300, precision: estimate, source: estimate, basis: 青菜一把約 300 g（估計）}
+  - {concept: ing/salt, unit: tbsp, g: 18, precision: usda, source: usda_sr_legacy, fdc: 173468, basis: 'Salt, table：1 tbsp＝18 g'}
+  - {concept: ing/white_sugar, unit: tbsp, g: 12.6, precision: derived, source: usda_sr_legacy, fdc: 169655, basis: 砂糖 1 tsp＝4.2 g × 3}
+  - {concept: ing/soy_sauce, unit: tbsp, g: 16, precision: usda, source: usda_sr_legacy, fdc: 174277, basis: 醬油 1 tbsp＝16 g}
+  - {concept: ing/cooking_oil, unit: tbsp, g: 13.6, precision: usda, source: usda_sr_legacy, fdc: 172370, basis: 大豆油 1 tbsp＝13.6 g}
+  - {concept: ing/chili_oil, unit: tbsp, g: 13.6, precision: derived, source: usda_sr_legacy, fdc: 172370, basis: 以植物油計 13.6 g（辣椒渣會使實際略有不同）}
+  - {concept: ing/sesame_oil, unit: tbsp, g: 13.6, precision: usda, source: usda_sr_legacy, fdc: 171016, basis: 芝麻油 1 tbsp＝13.6 g}
+  - {concept: ing/vinegar, unit: tbsp, g: 14.9, precision: usda, source: usda_sr_legacy, fdc: 172237, basis: 蒸餾白醋 1 tbsp＝14.9 g}
+  - {concept: ing/cooking_wine, unit: tbsp, g: 14.55, precision: derived, source: usda_sr_legacy, fdc: 167723, basis: 米酒 1 fl oz＝29.1 g ÷ 2}
+  - {concept: ing/stock_light, unit: tbsp, g: 15, precision: derived, source: usda_sr_legacy, fdc: 172884, basis: 雞高湯 1 cup＝240 g ÷ 16}
+  - {concept: ing/chili_powder, unit: tbsp, g: 5.3, precision: usda, source: usda_sr_legacy, fdc: 170932, basis: 紅辣椒粉 1 tbsp＝5.3 g}
+  - {concept: ing/peanut_fried, unit: piece, g: 0.886, precision: derived, source: usda_sr_legacy, fdc: 174261, basis: 1 oz（32 顆）＝28.35 g，每顆 0.886 g}

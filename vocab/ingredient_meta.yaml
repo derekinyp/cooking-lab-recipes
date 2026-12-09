@@ -1,0 +1,853 @@
+# 食材附加資料：採買分區（對應 ingredients.yaml 每個概念）。獨立對照檔，不改動 ingredients.yaml。
+# 供「買菜清單」等功能使用；只放分區與列量方式，不放任何會出現在食譜頁上的文字。
+# 注意：本檔不使用 id／zh 欄位名，避免被 build_site 的詞表掃描誤認為詞條。
+scheme: ing_meta
+version: '1.0'
+updated: '2026-12-09'
+# seasoning：調味料類型（醬料、香料、酒醋、辛香料、基礎調味＝鹽糖油與鮮味粉）；沒有這欄的就不是調味料。
+# compound：市售複合醬料或綜合香料（沙茶醬、蠔油、豆瓣醬、五香粉…），整瓶算一項；staple：家家都有的基本款（鹽、糖、油、醬油…），一樣列入、不略過。
+# list_mode：列量＝買菜清單加總份量；只列名稱＝只列品名（家裡多半有，不算份量）。
+categories:
+  - {name: 蔬菜, list_mode: 列量}
+  - {name: 水果, list_mode: 列量}
+  - {name: 肉品, list_mode: 列量}
+  - {name: 海鮮, list_mode: 列量}
+  - {name: 蛋與乳製品, list_mode: 列量}
+  - {name: 豆製品, list_mode: 列量}
+  - {name: 米麵與澱粉, list_mode: 列量}
+  - {name: 乾貨, list_mode: 列量}
+  - {name: 罐頭與加工品, list_mode: 列量}
+  - {name: 冷凍, list_mode: 列量}
+  - {name: 調味料, list_mode: 只列名稱}
+  - {name: 香辛料, list_mode: 只列名稱}
+  - {name: 油品, list_mode: 只列名稱}
+  - {name: 酒與飲品, list_mode: 只列名稱}
+  - {name: 湯底與高湯, list_mode: 只列名稱}
+  - {name: 水, list_mode: 只列名稱}
+  - {name: 耗材, list_mode: 只列名稱}
+items:
+  - {concept: ing/a_choy, category: 蔬菜}  # A菜
+  - {concept: ing/agaricus_mushroom, category: 蔬菜}  # 姬松茸
+  - {concept: ing/alfalfa_sprout, category: 蔬菜}  # 苜蓿芽
+  - {concept: ing/amaranth, category: 蔬菜}  # 莧菜
+  - {concept: ing/aromatics, category: 蔬菜, seasoning: 辛香料}  # 蔥薑蒜
+  - {concept: ing/baby_corn, category: 蔬菜}  # 玉米筍
+  - {concept: ing/baby_oyster_mushroom, category: 蔬菜}  # 袖珍菇
+  - {concept: ing/bamboo_shoot, category: 蔬菜}  # 竹筍
+  - {concept: ing/bamboo_shoot_spring, category: 蔬菜}  # 春筍
+  - {concept: ing/bamboo_shoot_strips, category: 蔬菜}  # 筍絲
+  - {concept: ing/basil, category: 蔬菜}  # 新鮮羅勒葉
+  - {concept: ing/bean_sprout, category: 蔬菜}  # 豆芽
+  - {concept: ing/bean_sprouts, category: 蔬菜}  # 綠豆芽
+  - {concept: ing/beetroot, category: 蔬菜}  # 甜菜根
+  - {concept: ing/bell_pepper, category: 蔬菜}  # 甜椒
+  - {concept: ing/bird_chili, category: 蔬菜, seasoning: 辛香料}  # 朝天椒
+  - {concept: ing/bitter_melon, category: 蔬菜}  # 苦瓜
+  - {concept: ing/bok_choy, category: 蔬菜}  # 青江菜
+  - {concept: ing/burdock, category: 蔬菜}  # 牛蒡
+  - {concept: ing/button_mushroom, category: 蔬菜}  # 洋菇
+  - {concept: ing/cabbage, category: 蔬菜}  # 高麗菜
+  - {concept: ing/carrot, category: 蔬菜}  # 紅蘿蔔
+  - {concept: ing/cattail_shoot, category: 蔬菜}  # 蒲菜
+  - {concept: ing/cauliflower, category: 蔬菜}  # 花椰菜
+  - {concept: ing/celeriac, category: 蔬菜}  # 根芹
+  - {concept: ing/celery, category: 蔬菜}  # 芹菜
+  - {concept: ing/celery_mince, category: 蔬菜}  # 芹菜末
+  - {concept: ing/celtuce_stem, category: 蔬菜}  # 青筍
+  - {concept: ing/celtuce_tip, category: 蔬菜}  # 鳳尾
+  - {concept: ing/chayote_shoots, category: 蔬菜}  # 龍鬚菜
+  - {concept: ing/chili, category: 蔬菜, seasoning: 辛香料}  # 辣椒末
+  - {concept: ing/chili_fresh, category: 蔬菜, seasoning: 辛香料}  # 新鮮辣椒
+  - {concept: ing/chili_pepper, category: 蔬菜, seasoning: 辛香料}  # 辣椒絲
+  - {concept: ing/chinese_yam, category: 蔬菜}  # 山藥
+  - {concept: ing/chive, category: 蔬菜}  # 細香蔥
+  - {concept: ing/chive_flower, category: 蔬菜}  # 韭菜花
+  - {concept: ing/chives, category: 蔬菜}  # 韭菜
+  - {concept: ing/cilantro, category: 蔬菜}  # 香菜
+  - {concept: ing/coriander, category: 蔬菜}  # 香菜末
+  - {concept: ing/corn, category: 蔬菜}  # 玉米
+  - {concept: ing/cucumber, category: 蔬菜}  # 小黃瓜
+  - {concept: ing/edamame, category: 蔬菜}  # 毛豆仁
+  - {concept: ing/eggplant, category: 蔬菜}  # 茄子
+  - {concept: ing/enoki, category: 蔬菜}  # 金針菇
+  - {concept: ing/flat_bean, category: 蔬菜}  # 扁豆
+  - {concept: ing/fresh_rosemary, category: 蔬菜}  # 新鮮迷迭月桂葉
+  - {concept: ing/fried_burdock, category: 蔬菜}  # 炸牛蒡
+  - {concept: ing/gai_lan, category: 蔬菜}  # 芥藍
+  - {concept: ing/garlic, category: 蔬菜, seasoning: 辛香料}  # 蒜
+  - {concept: ing/garlic_minced, category: 蔬菜, seasoning: 辛香料}  # 蒜末
+  - {concept: ing/garlic_paste, category: 蔬菜, seasoning: 辛香料}  # 蒜泥
+  - {concept: ing/garlic_sprout, category: 蔬菜}  # 蒜苗
+  - {concept: ing/ginger, category: 蔬菜, seasoning: 辛香料}  # 薑
+  - {concept: ing/ginger_scallion_mince, category: 蔬菜, seasoning: 辛香料}  # 薑末與蔥末
+  - {concept: ing/ginger_shred, category: 蔬菜, seasoning: 辛香料}  # 薑絲
+  - {concept: ing/ginger_slice, category: 蔬菜, seasoning: 辛香料}  # 薑片
+  - {concept: ing/green_bamboo_shoot, category: 蔬菜}  # 綠竹筍
+  - {concept: ing/green_bean, category: 蔬菜}  # 四季豆
+  - {concept: ing/green_onion, category: 蔬菜, seasoning: 辛香料}  # 蔥花
+  - {concept: ing/green_papaya, category: 蔬菜}  # 青木瓜
+  - {concept: ing/green_peas, category: 蔬菜}  # 青豆仁
+  - {concept: ing/green_pepper, category: 蔬菜}  # 青椒
+  - {concept: ing/greens, category: 蔬菜}  # 青菜
+  - {concept: ing/gynura_bicolor, category: 蔬菜}  # 紅鳳菜
+  - {concept: ing/herb, category: 蔬菜}  # 香草
+  - {concept: ing/horseradish, category: 蔬菜, seasoning: 辛香料}  # 新鮮辣根
+  - {concept: ing/italian_parsley, category: 蔬菜}  # 義大利香芹
+  - {concept: ing/kale, category: 蔬菜}  # 羽衣甘藍或芥藍葉
+  - {concept: ing/king_oyster_mushroom, category: 蔬菜}  # 杏鮑菇
+  - {concept: ing/leek, category: 蔬菜}  # 韭蔥
+  - {concept: ing/lemongrass, category: 蔬菜}  # 香茅
+  - {concept: ing/lettuce, category: 蔬菜}  # 生菜
+  - {concept: ing/loofah, category: 蔬菜}  # 絲瓜
+  - {concept: ing/lotus_root, category: 蔬菜}  # 蓮藕
+  - {concept: ing/mint, category: 蔬菜}  # 新鮮薄荷葉
+  - {concept: ing/mitsuba, category: 蔬菜}  # 三葉芹
+  - {concept: ing/mixed_vegetables, category: 蔬菜}  # 綜合蔬菜
+  - {concept: ing/napa_cabbage, category: 蔬菜}  # 大白菜
+  - {concept: ing/night_fragrant_flower, category: 蔬菜}  # 夜香花
+  - {concept: ing/okra, category: 蔬菜}  # 秋葵
+  - {concept: ing/old_ginger, category: 蔬菜, seasoning: 辛香料}  # 老薑
+  - {concept: ing/onion, category: 蔬菜}  # 洋蔥
+  - {concept: ing/parsley, category: 蔬菜}  # 巴西里
+  - {concept: ing/pea_shoots, category: 蔬菜}  # 豌豆苗
+  - {concept: ing/perilla_leaf, category: 蔬菜}  # 芝麻葉
+  - {concept: ing/potato, category: 蔬菜}  # 馬鈴薯
+  - {concept: ing/pumpkin, category: 蔬菜}  # 南瓜
+  - {concept: ing/red_carrot, category: 蔬菜}  # 紅蘿蔔
+  - {concept: ing/red_chili, category: 蔬菜, seasoning: 辛香料}  # 紅椒
+  - {concept: ing/red_onion, category: 蔬菜}  # 紫洋蔥
+  - {concept: ing/red_radish, category: 蔬菜}  # 小紅蘿蔔
+  - {concept: ing/scallion, category: 蔬菜, seasoning: 辛香料}  # 蔥
+  - {concept: ing/scallion_ginger, category: 蔬菜, seasoning: 辛香料}  # 蔥薑
+  - {concept: ing/scallion_green, category: 蔬菜, seasoning: 辛香料}  # 蔥綠
+  - {concept: ing/scallion_or_parsley, category: 蔬菜, seasoning: 辛香料}  # 蔥花或巴西里碎
+  - {concept: ing/scallion_shred, category: 蔬菜, seasoning: 辛香料}  # 蔥絲
+  - {concept: ing/scallion_white, category: 蔬菜, seasoning: 辛香料}  # 蔥白
+  - {concept: ing/shallot, category: 蔬菜, seasoning: 辛香料}  # 紅蔥頭
+  - {concept: ing/shiitake, category: 蔬菜}  # 香菇
+  - {concept: ing/shiitake_fresh, category: 蔬菜}  # 鮮香菇
+  - {concept: ing/shimeji, category: 蔬菜}  # 鴻喜菇
+  - {concept: ing/snow_pea, category: 蔬菜}  # 甜豆
+  - {concept: ing/soybean_sprouts, category: 蔬菜}  # 黃豆芽
+  - {concept: ing/spinach, category: 蔬菜}  # 菠菜
+  - {concept: ing/straw_mushroom, category: 蔬菜}  # 草菇
+  - {concept: ing/sugar_snap_pea, category: 蔬菜}  # 甜豆莢
+  - {concept: ing/sweet_potato, category: 蔬菜}  # 地瓜
+  - {concept: ing/taro, category: 蔬菜}  # 芋頭
+  - {concept: ing/tender_ginger, category: 蔬菜, seasoning: 辛香料}  # 子薑
+  - {concept: ing/thai_basil, category: 蔬菜}  # 九層塔
+  - {concept: ing/thyme, category: 蔬菜}  # 百里香
+  - {concept: ing/tomato, category: 蔬菜}  # 番茄
+  - {concept: ing/vegetable_heart, category: 蔬菜}  # 菜心
+  - {concept: ing/vegetable_topping, category: 蔬菜}  # 青頭
+  - {concept: ing/water_chestnut, category: 蔬菜}  # 荸薺
+  - {concept: ing/water_shield, category: 蔬菜}  # 蓴菜
+  - {concept: ing/water_spinach, category: 蔬菜}  # 空心菜
+  - {concept: ing/white_radish, category: 蔬菜}  # 白蘿蔔
+  - {concept: ing/winter_bamboo_shoot, category: 蔬菜}  # 冬筍
+  - {concept: ing/winter_melon, category: 蔬菜}  # 冬瓜
+  - {concept: ing/xiao_bai_cai, category: 蔬菜}  # 小白菜
+  - {concept: ing/xuecai, category: 蔬菜}  # 雪菜
+  - {concept: ing/yellow_bell_pepper, category: 蔬菜}  # 黃椒
+  - {concept: ing/yellow_chive, category: 蔬菜}  # 韭黃末
+  - {concept: ing/yellow_chives, category: 蔬菜}  # 韭黃
+  - {concept: ing/yu_choy, category: 蔬菜}  # 小油菜
+  - {concept: ing/zucchini, category: 蔬菜}  # 櫛瓜
+  - {concept: ing/apple, category: 水果}  # 蘋果
+  - {concept: ing/lemon, category: 水果}  # 檸檬
+  - {concept: ing/lemon_slice, category: 水果}  # 檸檬片
+  - {concept: ing/lemon_zest, category: 水果}  # 現剉檸檬皮
+  - {concept: ing/lychee, category: 水果}  # 荔枝肉
+  - {concept: ing/orange, category: 水果}  # 柳橙
+  - {concept: ing/pineapple_fresh, category: 水果}  # 新鮮鳳梨
+  - {concept: ing/bacon, category: 肉品}  # 培根片
+  - {concept: ing/beef, category: 肉品}  # 牛肉
+  - {concept: ing/beef_blood, category: 肉品}  # 牛血
+  - {concept: ing/beef_bone, category: 肉品}  # 牛大骨
+  - {concept: ing/beef_brisket, category: 肉品}  # 牛腩塊
+  - {concept: ing/beef_fillet, category: 肉品}  # 牛菲力
+  - {concept: ing/beef_head_skin, category: 肉品}  # 牛頭皮
+  - {concept: ing/beef_heart_crown, category: 肉品}  # 牛心冠
+  - {concept: ing/beef_honeycomb_tripe, category: 肉品}  # 牛蜂肚頭
+  - {concept: ing/beef_kidney, category: 肉品}  # 牛腰
+  - {concept: ing/beef_leaf_tripe, category: 肉品}  # 牛百葉肚
+  - {concept: ing/beef_lean, category: 肉品}  # 淨瘦牛肉
+  - {concept: ing/beef_liver, category: 肉品}  # 牛肝
+  - {concept: ing/beef_meatball, category: 肉品}  # 牛肉丸
+  - {concept: ing/beef_minced_coarse, category: 肉品}  # 粗絞牛肉
+  - {concept: ing/beef_rib_finger, category: 肉品}  # 牛肋條
+  - {concept: ing/beef_round, category: 肉品}  # 牛臀肉
+  - {concept: ing/beef_round_slices, category: 肉品}  # 牛後腿肉薄片
+  - {concept: ing/beef_shank, category: 肉品}  # 牛腱
+  - {concept: ing/beef_slices, category: 肉品}  # 牛霜降肉片
+  - {concept: ing/beef_stewing_meat, category: 肉品}  # 燉煮用瘦牛肉
+  - {concept: ing/beef_tafelspitz, category: 肉品}  # 帶脂肪層的牛臀肉
+  - {concept: ing/beef_tenderloin, category: 肉品}  # 牛里肌
+  - {concept: ing/beef_tongue, category: 肉品}  # 牛舌
+  - {concept: ing/beef_tripe, category: 肉品}  # 牛毛肚
+  - {concept: ing/beef_tripe_tip, category: 肉品}  # 牛肚尖
+  - {concept: ing/beef_tripe_wall, category: 肉品}  # 牛草肚壁
+  - {concept: ing/black_boned_chicken, category: 肉品}  # 烏骨雞
+  - {concept: ing/canadian_bacon_or_ham, category: 肉品}  # 加拿大培根或火腿（熟）
+  - {concept: ing/chicken, category: 肉品}  # 雞肉
+  - {concept: ing/chicken_breast, category: 肉品}  # 雞胸肉
+  - {concept: ing/chicken_breast_bone_in, category: 肉品}  # 帶骨雞胸肉
+  - {concept: ing/chicken_feet, category: 肉品}  # 雞爪
+  - {concept: ing/chicken_gizzard, category: 肉品}  # 雞胗
+  - {concept: ing/chicken_intestine, category: 肉品}  # 雞腸
+  - {concept: ing/chicken_leg, category: 肉品}  # 雞腿
+  - {concept: ing/chicken_leg_bone_in, category: 肉品}  # 帶骨雞腿塊
+  - {concept: ing/chicken_liver, category: 肉品}  # 雞肝
+  - {concept: ing/chicken_mince, category: 肉品}  # 雞茸
+  - {concept: ing/chicken_thigh, category: 肉品}  # 雞腿肉
+  - {concept: ing/chicken_thigh_breast, category: 肉品}  # 雞肉（腿肉與胸肉）
+  - {concept: ing/chicken_wing, category: 肉品}  # 雞翅
+  - {concept: ing/chourico, category: 肉品}  # 葡式辣腸
+  - {concept: ing/cured_pork, category: 肉品}  # 臘肉
+  - {concept: ing/cured_sausage, category: 肉品}  # 臘腸
+  - {concept: ing/duck, category: 肉品}  # 鴨
+  - {concept: ing/duck_blood, category: 肉品}  # 鴨血
+  - {concept: ing/duck_breast, category: 肉品}  # 鴨胸肉
+  - {concept: ing/duck_leg, category: 肉品}  # 鴨腿肉
+  - {concept: ing/duck_meat, category: 肉品}  # 鴨肉
+  - {concept: ing/french_rack_lamb, category: 肉品}  # 法式羊排
+  - {concept: ing/goose, category: 肉品}  # 全鵝
+  - {concept: ing/ground_beef, category: 肉品}  # 牛絞肉
+  - {concept: ing/ground_lamb, category: 肉品}  # 羊絞肉
+  - {concept: ing/ground_meat, category: 肉品}  # 牛絞肉或羊絞肉
+  - {concept: ing/guanciale, category: 肉品}  # 豬頰肉
+  - {concept: ing/ham, category: 肉品}  # 火腿
+  - {concept: ing/hungarian_sausage, category: 肉品}  # 匈牙利辣腸
+  - {concept: ing/jinhua_ham, category: 肉品}  # 金華火腿
+  - {concept: ing/lamb, category: 肉品}  # 羊肉
+  - {concept: ing/lamb_fat, category: 肉品}  # 羊油
+  - {concept: ing/meatball, category: 肉品}  # 肉丸子
+  - {concept: ing/mutton, category: 肉品}  # 帶皮羊腿肉
+  - {concept: ing/mutton_bone, category: 肉品}  # 羊骨
+  - {concept: ing/old_chicken, category: 肉品}  # 老母雞
+  - {concept: ing/oxtail, category: 肉品}  # 牛尾
+  - {concept: ing/pancetta_fresh, category: 肉品}  # 新鮮豬腹肉（非煙燻）
+  - {concept: ing/pork, category: 肉品}  # 豬肉
+  - {concept: ing/pork_aorta, category: 肉品}  # 豬黃喉
+  - {concept: ing/pork_back_fat, category: 肉品}  # 豬肥膘肉
+  - {concept: ing/pork_ball, category: 肉品}  # 貢丸
+  - {concept: ing/pork_belly, category: 肉品}  # 五花肉
+  - {concept: ing/pork_belly_or_spare_rib, category: 肉品}  # 整塊五花肉或豬肋排
+  - {concept: ing/pork_belly_slice, category: 肉品}  # 五花肉片
+  - {concept: ing/pork_blood, category: 肉品}  # 豬血
+  - {concept: ing/pork_bone, category: 肉品}  # 豬骨
+  - {concept: ing/pork_caul, category: 肉品}  # 豬網油
+  - {concept: ing/pork_chop, category: 肉品}  # 豬肉排
+  - {concept: ing/pork_fat, category: 肉品}  # 肥肉
+  - {concept: ing/pork_front_trotter, category: 肉品}  # 豬前蹄
+  - {concept: ing/pork_ground, category: 肉品}  # 豬夾心絞肉
+  - {concept: ing/pork_hard_rib, category: 肉品}  # 豬硬肋肉
+  - {concept: ing/pork_heart, category: 肉品}  # 豬心條
+  - {concept: ing/pork_hind_leg_skin_on, category: 肉品}  # 帶皮二刀肉
+  - {concept: ing/pork_hock, category: 肉品}  # 白煮豬肘
+  - {concept: ing/pork_intestine, category: 肉品}  # 豬大腸
+  - {concept: ing/pork_kidney, category: 肉品}  # 豬腰
+  - {concept: ing/pork_lean, category: 肉品}  # 瘦肉
+  - {concept: ing/pork_leg, category: 肉品}  # 豬腿肉
+  - {concept: ing/pork_leg_diced, category: 肉品}  # 後腿肉丁
+  - {concept: ing/pork_leg_lean, category: 肉品}  # 豬後腿瘦肉
+  - {concept: ing/pork_liver, category: 肉品}  # 豬肝
+  - {concept: ing/pork_loin, category: 肉品}  # 里肌肉
+  - {concept: ing/pork_meatball, category: 肉品}  # 鮮肉丸子
+  - {concept: ing/pork_minced, category: 肉品}  # 豬絞肉
+  - {concept: ing/pork_ribs, category: 肉品}  # 肋排
+  - {concept: ing/pork_salted, category: 肉品}  # 鹹肉
+  - {concept: ing/pork_shoulder, category: 肉品}  # 豬梅花肉
+  - {concept: ing/pork_shoulder_butt, category: 肉品}  # 梅花肉
+  - {concept: ing/pork_skin, category: 肉品}  # 豬皮
+  - {concept: ing/pork_slice, category: 肉品}  # 肉片
+  - {concept: ing/pork_sliced, category: 肉品}  # 豬肉片
+  - {concept: ing/pork_small_intestine, category: 肉品}  # 豬小腸
+  - {concept: ing/pork_spare_rib, category: 肉品}  # 小排骨
+  - {concept: ing/pork_spare_ribs, category: 肉品}  # 子排
+  - {concept: ing/pork_stomach, category: 肉品}  # 豬肚絲
+  - {concept: ing/pork_strips, category: 肉品}  # 豬肉絲
+  - {concept: ing/pork_tenderloin, category: 肉品}  # 豬里肌
+  - {concept: ing/pork_tongue, category: 肉品}  # 豬舌條
+  - {concept: ing/pork_tripe, category: 肉品}  # 豬肚
+  - {concept: ing/pork_trotter, category: 肉品}  # 豬腳
+  - {concept: ing/rabbit, category: 肉品}  # 兔肉
+  - {concept: ing/ribeye_steak, category: 肉品}  # 肋眼牛排
+  - {concept: ing/roast_duck, category: 肉品}  # 烤鴨
+  - {concept: ing/sausage, category: 肉品}  # 香腸
+  - {concept: ing/smoked_bacon, category: 肉品}  # 煙燻培根
+  - {concept: ing/squab, category: 肉品}  # 乳鴿
+  - {concept: ing/veal_cutlet, category: 肉品}  # 帶骨小牛肉
+  - {concept: ing/veal_shank, category: 肉品}  # 帶骨小牛膝
+  - {concept: ing/veal_shoulder, category: 肉品}  # 小牛肩肉或胸肉
+  - {concept: ing/veal_steak, category: 肉品}  # 小牛後腿肉排
+  - {concept: ing/wenchang_chicken, category: 肉品}  # 文昌雞
+  - {concept: ing/white_cut_chicken, category: 肉品}  # 白斬雞
+  - {concept: ing/whole_chicken, category: 肉品}  # 全雞
+  - {concept: ing/whole_duck, category: 肉品}  # 白煮鴨
+  - {concept: ing/young_chicken, category: 肉品}  # 春雞
+  - {concept: ing/yunnan_ham, category: 肉品}  # 雲腿
+  - {concept: ing/abalone, category: 海鮮}  # 南日鮑
+  - {concept: ing/belt_fish, category: 海鮮}  # 白帶魚
+  - {concept: ing/blue_crab, category: 海鮮}  # 藍蟹
+  - {concept: ing/clam, category: 海鮮}  # 蛤蜊
+  - {concept: ing/cod, category: 海鮮}  # 鱈魚
+  - {concept: ing/conch, category: 海鮮}  # 海螺
+  - {concept: ing/crab_roe_meat, category: 海鮮}  # 蟹黃蟹肉
+  - {concept: ing/crab_stick, category: 海鮮}  # 蟹味棒
+  - {concept: ing/crayfish, category: 海鮮}  # 小龍蝦
+  - {concept: ing/crucian_carp, category: 海鮮}  # 鯽魚
+  - {concept: ing/cured_fish, category: 海鮮}  # 臘魚
+  - {concept: ing/dace, category: 海鮮}  # 鯪魚
+  - {concept: ing/dace_flesh, category: 海鮮}  # 鯪魚肉
+  - {concept: ing/eel, category: 海鮮}  # 鱔魚清肉
+  - {concept: ing/fish, category: 海鮮}  # 淨魚肉
+  - {concept: ing/fish_ball, category: 海鮮}  # 魚丸
+  - {concept: ing/fish_bones, category: 海鮮}  # 魚骨
+  - {concept: ing/fish_cake, category: 海鮮}  # 魚板
+  - {concept: ing/fish_intestine, category: 海鮮}  # 魚腸
+  - {concept: ing/fish_tail, category: 海鮮}  # 魚划水
+  - {concept: ing/fish_whole, category: 海鮮}  # 鮮魚（整尾或魚片）
+  - {concept: ing/flounder, category: 海鮮}  # 比目魚
+  - {concept: ing/fresh_fish, category: 海鮮}  # 鮮魚
+  - {concept: ing/grass_carp, category: 海鮮}  # 草魚片
+  - {concept: ing/grass_carp_head, category: 海鮮}  # 草魚頭
+  - {concept: ing/grouper, category: 海鮮}  # 石斑魚
+  - {concept: ing/large_shrimp, category: 海鮮}  # 大白蝦
+  - {concept: ing/live_mussels, category: 海鮮}  # 帶殼活淡菜
+  - {concept: ing/mackerel, category: 海鮮}  # 鯖魚
+  - {concept: ing/mandarin_fish, category: 海鮮}  # 鱖魚
+  - {concept: ing/milkfish_belly, category: 海鮮}  # 虱目魚肚
+  - {concept: ing/mussel, category: 海鮮}  # 貽貝
+  - {concept: ing/octopus, category: 海鮮}  # 小章魚
+  - {concept: ing/oyster, category: 海鮮}  # 蚵仔
+  - {concept: ing/razor_clam, category: 海鮮}  # 老蟶
+  - {concept: ing/river_shrimp, category: 海鮮}  # 河蝦
+  - {concept: ing/salmon, category: 海鮮}  # 鮭魚
+  - {concept: ing/salmon_fillet, category: 海鮮}  # 去皮鮭魚片
+  - {concept: ing/salted_cod, category: 海鮮}  # 鹹鱈魚
+  - {concept: ing/scallop, category: 海鮮}  # 扇貝
+  - {concept: ing/sea_bass, category: 海鮮}  # 鱸魚塊
+  - {concept: ing/sea_bream, category: 海鮮}  # 加吉魚
+  - {concept: ing/sea_clam, category: 海鮮}  # 鮮海蚌
+  - {concept: ing/seabass, category: 海鮮}  # 鱸魚
+  - {concept: ing/shark_meat, category: 海鮮}  # 鯊魚肉
+  - {concept: ing/shrimp, category: 海鮮}  # 蝦
+  - {concept: ing/shrimp_shell_on, category: 海鮮}  # 帶殼鮮蝦
+  - {concept: ing/silver_carp_head, category: 海鮮}  # 鰱魚頭
+  - {concept: ing/small_crab, category: 海鮮}  # 小毛蟹
+  - {concept: ing/small_shrimp, category: 海鮮}  # 小蝦
+  - {concept: ing/squid, category: 海鮮}  # 中卷
+  - {concept: ing/tempura, category: 海鮮}  # 甜不辣
+  - {concept: ing/three_spot_crab, category: 海鮮}  # 三點蟹
+  - {concept: ing/tilapia, category: 海鮮}  # 吳郭魚
+  - {concept: ing/tilapia_fillet, category: 海鮮}  # 鯛魚片
+  - {concept: ing/tuna, category: 海鮮}  # 鮪魚
+  - {concept: ing/white_fish_fillet, category: 海鮮}  # 白肉魚片
+  - {concept: ing/white_pomfret, category: 海鮮}  # 白鯧魚
+  - {concept: ing/white_shrimp, category: 海鮮}  # 白蝦
+  - {concept: ing/whitebait, category: 海鮮}  # 吻仔魚
+  - {concept: ing/ya_fish, category: 海鮮}  # 雅魚
+  - {concept: ing/yellow_croaker, category: 海鮮}  # 黃魚
+  - {concept: ing/yellow_croaker_fish, category: 海鮮}  # 去骨黃魚肉
+  - {concept: ing/american_cheese, category: 蛋與乳製品}  # 美式加工起司
+  - {concept: ing/boiled_egg, category: 蛋與乳製品}  # 水煮蛋
+  - {concept: ing/braised_egg, category: 蛋與乳製品}  # 滷蛋
+  - {concept: ing/butter, category: 蛋與乳製品}  # 奶油
+  - {concept: ing/century_egg, category: 蛋與乳製品}  # 皮蛋
+  - {concept: ing/cheddar, category: 蛋與乳製品}  # 切達起司
+  - {concept: ing/cheese, category: 蛋與乳製品}  # 乳酪
+  - {concept: ing/cheese_slice, category: 蛋與乳製品}  # 起士片
+  - {concept: ing/colby_jack, category: 蛋與乳製品}  # 科比傑克起司
+  - {concept: ing/cream_cheese, category: 蛋與乳製品}  # 費城奶油乳酪
+  - {concept: ing/double_cream, category: 蛋與乳製品}  # 高脂鮮奶油
+  - {concept: ing/duck_egg, category: 蛋與乳製品}  # 鴨蛋
+  - {concept: ing/egg, category: 蛋與乳製品}  # 雞蛋
+  - {concept: ing/egg_liquid, category: 蛋與乳製品}  # 蛋液
+  - {concept: ing/egg_white, category: 蛋與乳製品}  # 蛋白
+  - {concept: ing/egg_yolk, category: 蛋與乳製品}  # 蛋黃
+  - {concept: ing/evaporated_milk, category: 蛋與乳製品}  # 奶水
+  - {concept: ing/feta_cheese, category: 蛋與乳製品}  # 菲達起司
+  - {concept: ing/fresh_cream, category: 蛋與乳製品}  # 鮮奶油
+  - {concept: ing/gorgonzola, category: 蛋與乳製品}  # 戈貢佐拉起司
+  - {concept: ing/grated_cheese, category: 蛋與乳製品}  # 起司粉
+  - {concept: ing/greek_yogurt, category: 蛋與乳製品}  # 希臘優格
+  - {concept: ing/gruyere, category: 蛋與乳製品}  # 格呂耶爾起司
+  - {concept: ing/half_and_half, category: 蛋與乳製品}  # 半奶半鮮奶油
+  - {concept: ing/milk, category: 蛋與乳製品}  # 牛奶
+  - {concept: ing/milk_powder, category: 蛋與乳製品}  # 奶粉
+  - {concept: ing/mozzarella, category: 蛋與乳製品}  # 莫札瑞拉起司
+  - {concept: ing/parmesan, category: 蛋與乳製品}  # 帕瑪森乳酪
+  - {concept: ing/parmesan_cheese, category: 蛋與乳製品}  # 帕馬善起司粉
+  - {concept: ing/pecorino_romano, category: 蛋與乳製品}  # 佩科里諾羊奶起司
+  - {concept: ing/pigeon_egg, category: 蛋與乳製品}  # 鴿蛋
+  - {concept: ing/pizza_cheese_shred, category: 蛋與乳製品}  # 披薩起士絲
+  - {concept: ing/plain_yoghurt, category: 蛋與乳製品}  # 原味優格
+  - {concept: ing/poached_egg, category: 蛋與乳製品}  # 荷包蛋
+  - {concept: ing/quail_egg, category: 蛋與乳製品}  # 鷓鴣蛋
+  - {concept: ing/salted_egg, category: 蛋與乳製品}  # 鹹蛋
+  - {concept: ing/salted_egg_yolk, category: 蛋與乳製品}  # 鹹蛋黃
+  - {concept: ing/shredded_cheese, category: 蛋與乳製品}  # 起司絲
+  - {concept: ing/sour_cream, category: 蛋與乳製品}  # 酸奶油
+  - {concept: ing/vacherin, category: 蛋與乳製品}  # 弗里堡瓦什寒起司
+  - {concept: ing/whole_milk, category: 蛋與乳製品}  # 全脂牛奶
+  - {concept: ing/baiyejie, category: 豆製品}  # 百葉結
+  - {concept: ing/dougan, category: 豆製品}  # 豆干
+  - {concept: ing/dougan_shreds, category: 豆製品}  # 豆干絲
+  - {concept: ing/dried_tofu_skin, category: 豆製品}  # 豆皮
+  - {concept: ing/dried_tofu_stick, category: 豆製品}  # 腐竹
+  - {concept: ing/firm_tofu, category: 豆製品}  # 板豆腐
+  - {concept: ing/fried_tofu_atsuage, category: 豆製品}  # 油炸厚豆腐
+  - {concept: ing/fried_tofu_puff, category: 豆製品}  # 炸豆包
+  - {concept: ing/grilled_tofu, category: 豆製品}  # 烤豆腐
+  - {concept: ing/silken_tofu, category: 豆製品}  # 嫩豆腐
+  - {concept: ing/tofu, category: 豆製品}  # 豆腐
+  - {concept: ing/tofu_gypsum, category: 豆製品}  # 石膏豆腐
+  - {concept: ing/tofu_skin, category: 豆製品}  # 豆腐皮
+  - {concept: ing/vegetarian_meat, category: 豆製品}  # 素肉
+  - {concept: ing/wheat_gluten, category: 豆製品}  # 烤麩
+  - {concept: ing/alkaline_noodle, category: 米麵與澱粉}  # 鹼水麵
+  - {concept: ing/all_purpose_flour, category: 米麵與澱粉}  # 中筋麵粉
+  - {concept: ing/baguette, category: 米麵與澱粉}  # 法國麵包
+  - {concept: ing/bread, category: 米麵與澱粉}  # 麵包
+  - {concept: ing/breadcrumbs, category: 米麵與澱粉}  # 細麵包粉
+  - {concept: ing/bucatini, category: 米麵與澱粉}  # 粗管麵
+  - {concept: ing/cellophane_noodle, category: 米麵與澱粉}  # 龍鬚粉
+  - {concept: ing/chocolate_rice, category: 米麵與澱粉}  # 巧克力米
+  - {concept: ing/cooked_noodles, category: 米麵與澱粉}  # 熟麵條
+  - {concept: ing/corn_tortilla, category: 米麵與澱粉}  # 玉米餅
+  - {concept: ing/crispy_batter_flour, category: 米麵與澱粉}  # 脆漿粉
+  - {concept: ing/custard_powder, category: 米麵與澱粉}  # 吉士粉
+  - {concept: ing/dried_pasta, category: 米麵與澱粉}  # 義大利麵
+  - {concept: ing/dry_noodles, category: 米麵與澱粉}  # 掛麵
+  - {concept: ing/dumpling_wrapper, category: 米麵與澱粉}  # 水餃皮
+  - {concept: ing/egg_noodle, category: 米麵與澱粉}  # 廣式雞蛋麵
+  - {concept: ing/egg_noodles, category: 米麵與澱粉}  # 蛋麵
+  - {concept: ing/english_muffin, category: 米麵與澱粉}  # 英式瑪芬
+  - {concept: ing/fermented_dough, category: 米麵與澱粉}  # 發酵麵團
+  - {concept: ing/flatbread, category: 米麵與澱粉}  # 水烙饃
+  - {concept: ing/fresh_yeast, category: 米麵與澱粉}  # 新鮮酵母
+  - {concept: ing/glass_noodles, category: 米麵與澱粉}  # 冬粉
+  - {concept: ing/glutinous_rice, category: 米麵與澱粉}  # 長糯米
+  - {concept: ing/high_gluten_flour, category: 米麵與澱粉}  # 高筋麵粉
+  - {concept: ing/hot_pot_noodle, category: 米麵與澱粉}  # 火鍋麵
+  - {concept: ing/instant_noodle, category: 米麵與澱粉}  # 泡麵麵條
+  - {concept: ing/konjac_noodle, category: 米麵與澱粉}  # 蒟蒻麵
+  - {concept: ing/korean_glass_noodle, category: 米麵與澱粉}  # 韓式冬粉
+  - {concept: ing/korean_rice_cake, category: 米麵與澱粉}  # 韓式年糕
+  - {concept: ing/long_grain_rice, category: 米麵與澱粉}  # 長粒米
+  - {concept: ing/low_gluten_flour, category: 米麵與澱粉}  # 低筋麵粉
+  - {concept: ing/macaroni, category: 米麵與澱粉}  # 彎管通心粉
+  - {concept: ing/medium_grain_rice, category: 米麵與澱粉}  # 中粒米
+  - {concept: ing/no_boil_lasagna_sheet, category: 米麵與澱粉}  # 免煮千層麵皮
+  - {concept: ing/noodles, category: 米麵與澱粉}  # 生麵條
+  - {concept: ing/oil_noodles, category: 米麵與澱粉}  # 油麵
+  - {concept: ing/old_dough, category: 米麵與澱粉}  # 老麵麵糰
+  - {concept: ing/pancake_wrapper, category: 米麵與澱粉}  # 食餅皮
+  - {concept: ing/penne, category: 米麵與澱粉}  # 筆管麵
+  - {concept: ing/potato_starch, category: 米麵與澱粉}  # 太白粉
+  - {concept: ing/ramen_noodles, category: 米麵與澱粉}  # 拉麵
+  - {concept: ing/red_mianxian, category: 米麵與澱粉}  # 紅麵線
+  - {concept: ing/rice, category: 米麵與澱粉}  # 在來米
+  - {concept: ing/rice_flour, category: 米麵與澱粉}  # 在來米粉
+  - {concept: ing/rice_noodle, category: 米麵與澱粉}  # 河粉
+  - {concept: ing/rice_raw, category: 米麵與澱粉}  # 白米（生米）
+  - {concept: ing/rice_vermicelli, category: 米麵與澱粉}  # 米粉
+  - {concept: ing/risotto_rice, category: 米麵與澱粉}  # 義大利燉飯米
+  - {concept: ing/saffron_rice, category: 米麵與澱粉}  # 紅花米
+  - {concept: ing/soba_noodles, category: 米麵與澱粉}  # 蕎麥麵
+  - {concept: ing/spaghetti, category: 米麵與澱粉}  # 直麵
+  - {concept: ing/stale_bread, category: 米麵與澱粉}  # 隔夜鄉村麵包
+  - {concept: ing/starch, category: 米麵與澱粉}  # 太白粉／玉米粉
+  - {concept: ing/starch_slurry_1to1, category: 米麵與澱粉}  # 太白粉水（太白粉:水 1:1）
+  - {concept: ing/steamed_rice, category: 米麵與澱粉}  # 白飯
+  - {concept: ing/steamed_rice_powder, category: 米麵與澱粉}  # 蒸肉粉
+  - {concept: ing/sweet_potato_starch, category: 米麵與澱粉}  # 地瓜粉
+  - {concept: ing/tagliatelle, category: 米麵與澱粉}  # 義大利寬麵
+  - {concept: ing/toast, category: 米麵與澱粉}  # 吐司
+  - {concept: ing/udon_noodle, category: 米麵與澱粉}  # 烏龍麵
+  - {concept: ing/wheat_noodle, category: 米麵與澱粉}  # 細麵
+  - {concept: ing/wheat_noodles, category: 米麵與澱粉}  # 白麵條
+  - {concept: ing/white_rice, category: 米麵與澱粉}  # 白米
+  - {concept: ing/wonton_wrapper, category: 米麵與澱粉}  # 餛飩皮
+  - {concept: ing/almond, category: 乾貨}  # 杏仁
+  - {concept: ing/bamboo_fungus, category: 乾貨}  # 竹笙
+  - {concept: ing/bamboo_leaf, category: 乾貨}  # 粽葉
+  - {concept: ing/bamboo_shoot_slice, category: 乾貨}  # 玉蘭片
+  - {concept: ing/bonito_flakes, category: 乾貨}  # 柴魚片
+  - {concept: ing/caipu, category: 乾貨}  # 菜脯
+  - {concept: ing/candied_pineapple, category: 乾貨}  # 糖漬鳳梨片
+  - {concept: ing/cashew_nut, category: 乾貨}  # 腰果
+  - {concept: ing/chestnut, category: 乾貨}  # 栗子
+  - {concept: ing/chickpea, category: 乾貨}  # 乾燥鷹嘴豆
+  - {concept: ing/coix_seed, category: 乾貨}  # 薏仁
+  - {concept: ing/cordyceps, category: 乾貨}  # 黃金蟲草
+  - {concept: ing/dangshen, category: 乾貨}  # 黨參
+  - {concept: ing/dried_anchovy, category: 乾貨}  # 小魚乾
+  - {concept: ing/dried_bamboo_shoots, category: 乾貨}  # 筍乾
+  - {concept: ing/dried_chestnut, category: 乾貨}  # 乾栗子
+  - {concept: ing/dried_flatfish, category: 乾貨}  # 扁魚乾
+  - {concept: ing/dried_jujube, category: 乾貨}  # 紅棗
+  - {concept: ing/dried_lily_bud, category: 乾貨}  # 金針菜
+  - {concept: ing/dried_oyster, category: 乾貨}  # 蚵乾
+  - {concept: ing/dried_scallop, category: 乾貨}  # 干貝
+  - {concept: ing/dried_seaweed, category: 乾貨}  # 苔菜末
+  - {concept: ing/dried_shiitake, category: 乾貨}  # 冬菇
+  - {concept: ing/dried_shrimp, category: 乾貨}  # 蝦米
+  - {concept: ing/dried_shrimp_shell, category: 乾貨}  # 蝦糠
+  - {concept: ing/dried_squid, category: 乾貨}  # 乾魷魚
+  - {concept: ing/dried_wakame, category: 乾貨}  # 乾海帶芽
+  - {concept: ing/dried_white_beans, category: 乾貨}  # 白豆
+  - {concept: ing/dried_wild_mushroom, category: 乾貨}  # 乾野生菌
+  - {concept: ing/euryale_seed, category: 乾貨}  # 芡實
+  - {concept: ing/fat_choy, category: 乾貨}  # 髮菜
+  - {concept: ing/fish_maw, category: 乾貨}  # 泡發魚肚
+  - {concept: ing/fried_fish_maw, category: 乾貨}  # 油爆魚肚
+  - {concept: ing/fried_peanut, category: 乾貨}  # 油炸花生
+  - {concept: ing/ginseng, category: 乾貨}  # 人蔘
+  - {concept: ing/goji, category: 乾貨}  # 枸杞
+  - {concept: ing/huai_shan, category: 乾貨}  # 淮山
+  - {concept: ing/kelp, category: 乾貨}  # 海帶
+  - {concept: ing/kombu, category: 乾貨}  # 昆布
+  - {concept: ing/laver_sheet, category: 乾貨}  # 紫菜
+  - {concept: ing/longjing_tea, category: 乾貨}  # 龍井茶葉
+  - {concept: ing/lotus_leaf, category: 乾貨}  # 荷葉
+  - {concept: ing/lotus_seed, category: 乾貨}  # 蓮子
+  - {concept: ing/meigan_cai, category: 乾貨}  # 梅乾菜
+  - {concept: ing/mung_bean, category: 乾貨}  # 綠豆
+  - {concept: ing/peanut, category: 乾貨}  # 花生
+  - {concept: ing/peanut_fried, category: 乾貨}  # 酥花生
+  - {concept: ing/peanut_powder, category: 乾貨}  # 花生粉
+  - {concept: ing/pine_nut, category: 乾貨}  # 松子
+  - {concept: ing/poria_cocos, category: 乾貨}  # 茯苓
+  - {concept: ing/prune, category: 乾貨}  # 去核西梅乾
+  - {concept: ing/raisin, category: 乾貨}  # 葡萄乾
+  - {concept: ing/raw_peanut, category: 乾貨}  # 生花生
+  - {concept: ing/red_bean, category: 乾貨}  # 紅豆
+  - {concept: ing/sakura_shrimp, category: 乾貨}  # 櫻花蝦
+  - {concept: ing/sea_cucumber, category: 乾貨}  # 海參
+  - {concept: ing/shiitake_dried, category: 乾貨}  # 乾香菇
+  - {concept: ing/shredded_nori, category: 乾貨}  # 海苔絲
+  - {concept: ing/shrimp_roe, category: 乾貨}  # 蝦籽
+  - {concept: ing/split_peas, category: 乾貨}  # 乾綠豌豆瓣
+  - {concept: ing/squid_roll, category: 乾貨}  # 泡發魷魚卷
+  - {concept: ing/tea_leaves, category: 乾貨}  # 茶葉
+  - {concept: ing/toasted_sesame, category: 乾貨}  # 熟白芝麻
+  - {concept: ing/white_sesame, category: 乾貨}  # 白芝麻
+  - {concept: ing/wood_ear, category: 乾貨}  # 木耳
+  - {concept: ing/yacai, category: 乾貨}  # 碎米芽菜
+  - {concept: ing/anchovy, category: 罐頭與加工品}  # 醃漬鯷魚
+  - {concept: ing/black_olive, category: 罐頭與加工品}  # 黑橄欖
+  - {concept: ing/canned_chili_meat_sauce, category: 罐頭與加工品, seasoning: 醬料, compound: true}  # 罐頭辣肉醬
+  - {concept: ing/canned_chopped_tomato, category: 罐頭與加工品}  # 罐裝切丁番茄
+  - {concept: ing/canned_chopped_tomatoes, category: 罐頭與加工品}  # 切塊番茄罐頭
+  - {concept: ing/canned_clam, category: 罐頭與加工品}  # 切碎蛤蜊罐頭
+  - {concept: ing/canned_diced_tomato, category: 罐頭與加工品}  # 罐裝番茄丁
+  - {concept: ing/canned_whole_peeled_tomato, category: 罐頭與加工品}  # 整顆去皮番茄
+  - {concept: ing/capers, category: 罐頭與加工品}  # 酸豆
+  - {concept: ing/chopped_pickled_chili, category: 罐頭與加工品, seasoning: 醬料, compound: true}  # 剁辣椒
+  - {concept: ing/cream_style_corn, category: 罐頭與加工品}  # 玉米醬
+  - {concept: ing/cream_white_sauce, category: 罐頭與加工品}  # 奶油白醬
+  - {concept: ing/dill_pickle, category: 罐頭與加工品}  # 酸小黃瓜
+  - {concept: ing/dongcai, category: 罐頭與加工品}  # 冬菜
+  - {concept: ing/egg_yolk_cake, category: 罐頭與加工品}  # 蛋黃糕
+  - {concept: ing/green_olive, category: 罐頭與加工品}  # 青橄欖
+  - {concept: ing/kalamata_olives, category: 罐頭與加工品}  # 帶核橄欖
+  - {concept: ing/kimchi, category: 罐頭與加工品}  # 韓式泡菜
+  - {concept: ing/konnyaku, category: 罐頭與加工品}  # 蒟蒻
+  - {concept: ing/paolajiao, category: 罐頭與加工品, seasoning: 辛香料}  # 泡辣椒
+  - {concept: ing/pickled_chili, category: 罐頭與加工品, seasoning: 辛香料}  # 泡椒
+  - {concept: ing/pickled_cucumber, category: 罐頭與加工品}  # 胡瓜漬物
+  - {concept: ing/pickled_cucumber_onion, category: 罐頭與加工品}  # 迷你酸小黃瓜與醃小洋蔥
+  - {concept: ing/pickled_ginger, category: 罐頭與加工品}  # 泡薑
+  - {concept: ing/pickled_lemon, category: 罐頭與加工品}  # 鹹檸檬
+  - {concept: ing/pickled_melon, category: 罐頭與加工品}  # 蔭瓜
+  - {concept: ing/pickled_mustard_greens, category: 罐頭與加工品}  # 醃高菜
+  - {concept: ing/pickled_pobuzi, category: 罐頭與加工品}  # 樹子
+  - {concept: ing/pickled_vegetable, category: 罐頭與加工品}  # 醃漬蔬菜
+  - {concept: ing/pineapple_sauce, category: 罐頭與加工品}  # 鳳梨罐頭醬汁
+  - {concept: ing/potato_sticks, category: 罐頭與加工品}  # 細馬鈴薯脆條
+  - {concept: ing/preserved_mustard_green, category: 罐頭與加工品}  # 福菜
+  - {concept: ing/radish_cake, category: 罐頭與加工品}  # 蘿蔔糕
+  - {concept: ing/rou_gen, category: 罐頭與加工品}  # 肉羹
+  - {concept: ing/sauerkraut, category: 罐頭與加工品}  # 德式酸菜
+  - {concept: ing/suancai, category: 罐頭與加工品}  # 酸菜
+  - {concept: ing/tomato_passata, category: 罐頭與加工品}  # 番茄泥
+  - {concept: ing/tomato_paste, category: 罐頭與加工品}  # 番茄醬
+  - {concept: ing/tomato_paste_double, category: 罐頭與加工品}  # 雙倍濃縮番茄膏
+  - {concept: ing/tuna_in_oil, category: 罐頭與加工品}  # 油漬鮪魚罐頭
+  - {concept: ing/umeboshi, category: 罐頭與加工品}  # 梅干
+  - {concept: ing/zhacai, category: 罐頭與加工品}  # 榨菜
+  - {concept: ing/broccoli, category: 冷凍}  # 冷凍綠花椰菜
+  - {concept: ing/frozen_dumplings, category: 冷凍}  # 冷凍水餃
+  - {concept: ing/frozen_peas, category: 冷凍}  # 冷凍豌豆
+  - {concept: ing/steamed_bun, category: 冷凍}  # 饅頭
+  - {concept: ing/tangyuan, category: 冷凍}  # 湯圓
+  - {concept: ing/aged_vinegar, category: 調味料, seasoning: 酒醋}  # 陳年醋
+  - {concept: ing/aji_amarillo_paste, category: 調味料, seasoning: 醬料, compound: true}  # 秘魯黃辣椒醬
+  - {concept: ing/alum, category: 調味料, non_seasoning: true}  # 明礬
+  - {concept: ing/aromatic_vinegar, category: 調味料, seasoning: 酒醋}  # 香醋
+  - {concept: ing/baking_powder, category: 調味料, non_seasoning: true}  # 泡打粉
+  - {concept: ing/baking_soda, category: 調味料, non_seasoning: true}  # 小蘇打
+  - {concept: ing/bbq_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 烤肉醬
+  - {concept: ing/beef_tallow_hotpot_base, category: 調味料, seasoning: 醬料, compound: true}  # 牛油火鍋底料
+  - {concept: ing/black_pepper_pork_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 黑胡椒肉片醬
+  - {concept: ing/black_vinegar, category: 調味料, seasoning: 酒醋}  # 烏醋
+  - {concept: ing/bone_stock_powder, category: 調味料, seasoning: 基礎調味}  # 大骨粉
+  - {concept: ing/bonito_powder, category: 調味料, seasoning: 基礎調味}  # 柴魚粉
+  - {concept: ing/bouillon_cube, category: 調味料, seasoning: 基礎調味}  # 濃湯塊
+  - {concept: ing/brown_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 褐醬
+  - {concept: ing/brown_sugar, category: 調味料, seasoning: 基礎調味, staple: true}  # 黑糖
+  - {concept: ing/caesar_dressing, category: 調味料, seasoning: 醬料, compound: true}  # 凱薩醬
+  - {concept: ing/caramel_color, category: 調味料, seasoning: 基礎調味}  # 糖色
+  - {concept: ing/chicken_bouillon, category: 調味料, seasoning: 基礎調味}  # 雞精
+  - {concept: ing/chicken_bouillon_powder, category: 調味料, seasoning: 基礎調味}  # 雞精粉
+  - {concept: ing/chicken_powder, category: 調味料, seasoning: 基礎調味, staple: true}  # 雞粉
+  - {concept: ing/chili_oil, category: 調味料, seasoning: 醬料, compound: true}  # 辣椒油
+  - {concept: ing/chili_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 辣椒醬（台式／中式）
+  - {concept: ing/chu_hou_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 柱侯醬
+  - {concept: ing/coarse_salt, category: 調味料, seasoning: 基礎調味, staple: true}  # 粗鹽
+  - {concept: ing/curing_salt, category: 調味料, seasoning: 基礎調味}  # 醃製鹽
+  - {concept: ing/dashi_powder, category: 調味料, seasoning: 基礎調味}  # 日式高湯粉
+  - {concept: ing/dijon_mustard, category: 調味料, seasoning: 醬料, compound: true}  # 第戎芥末醬
+  - {concept: ing/dipping_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 沾醬
+  - {concept: ing/distilled_vinegar, category: 調味料, seasoning: 醬料}  # 白醋（蒸餾醋）
+  - {concept: ing/doenjang, category: 調味料, seasoning: 醬料, compound: true}  # 韓式大醬
+  - {concept: ing/douchi, category: 調味料, seasoning: 醬料, compound: true}  # 豆豉
+  - {concept: ing/edible_alkali, category: 調味料, non_seasoning: true}  # 食用鹼
+  - {concept: ing/english_mustard, category: 調味料, seasoning: 醬料, compound: true}  # 英式芥末
+  - {concept: ing/erythritol, category: 調味料, seasoning: 基礎調味}  # 赤藻糖醇
+  - {concept: ing/fermented_rice, category: 調味料, seasoning: 酒醋}  # 酒釀
+  - {concept: ing/fermented_rice_wine, category: 調味料, seasoning: 酒醋}  # 醪糟汁
+  - {concept: ing/fermented_rice_wine_lees, category: 調味料, seasoning: 醬料}  # 紅糟
+  - {concept: ing/fermented_tofu, category: 調味料, seasoning: 醬料, compound: true}  # 豆腐乳
+  - {concept: ing/fermented_tofu_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 腐乳汁
+  - {concept: ing/fish_sauce, category: 調味料, seasoning: 醬料}  # 魚露
+  - {concept: ing/flavor_enhancer, category: 調味料, seasoning: 基礎調味}  # 風味素
+  - {concept: ing/flavor_seasoning, category: 調味料, seasoning: 醬料, compound: true}  # 鮮味露
+  - {concept: ing/fried_shallot, category: 調味料, seasoning: 醬料, compound: true}  # 油蔥酥
+  - {concept: ing/garlic_crisp, category: 調味料, seasoning: 醬料, compound: true}  # 蒜酥
+  - {concept: ing/german_mustard, category: 調味料, seasoning: 醬料, compound: true}  # 德式芥末醬
+  - {concept: ing/ginger_juice, category: 調味料, seasoning: 辛香料}  # 薑汁
+  - {concept: ing/gochujang, category: 調味料, seasoning: 醬料, compound: true}  # 韓式辣椒醬
+  - {concept: ing/hai_shan_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 海山醬
+  - {concept: ing/honey, category: 調味料, seasoning: 基礎調味}  # 蜂蜜
+  - {concept: ing/huangpi_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 黃皮醬
+  - {concept: ing/instant_noodle_seasoning, category: 調味料, seasoning: 醬料, compound: true}  # 泡麵調味料包
+  - {concept: ing/iodized_salt, category: 調味料, seasoning: 基礎調味, staple: true}  # 精鹽
+  - {concept: ing/japanese_mayonnaise, category: 調味料, seasoning: 醬料, compound: true}  # 日式美奶滋
+  - {concept: ing/jelly_powder, category: 調味料, non_seasoning: true}  # 果凍粉
+  - {concept: ing/karashi_mustard, category: 調味料, seasoning: 醬料, compound: true}  # 黃芥末
+  - {concept: ing/ketchup, category: 調味料, seasoning: 醬料, compound: true}  # 番茄醬
+  - {concept: ing/kosher_salt, category: 調味料, seasoning: 基礎調味}  # 猶太鹽
+  - {concept: ing/kumquat_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 金桔醬
+  - {concept: ing/malt_powder, category: 調味料, non_seasoning: true}  # 麥芽粉
+  - {concept: ing/maltose, category: 調味料, seasoning: 基礎調味}  # 麥芽糖
+  - {concept: ing/mayo, category: 調味料, seasoning: 醬料, compound: true}  # 沙拉醬
+  - {concept: ing/mayonnaise, category: 調味料, seasoning: 醬料, compound: true}  # 美乃滋
+  - {concept: ing/meat_tenderizer, category: 調味料, non_seasoning: true}  # 嫩精
+  - {concept: ing/mexican_chocolate, category: 調味料, non_seasoning: true}  # 墨西哥巧克力
+  - {concept: ing/miso, category: 調味料, seasoning: 醬料, compound: true}  # 味噌
+  - {concept: ing/msg, category: 調味料, seasoning: 基礎調味, staple: true}  # 味精
+  - {concept: ing/mushroom_pasta_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 洋菇義大利麵醬
+  - {concept: ing/mustard_powder, category: 調味料, seasoning: 醬料}  # 芥末粉
+  - {concept: ing/nisato_sugar, category: 調味料, seasoning: 基礎調味}  # 二砂糖
+  - {concept: ing/oyster_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 蠔油
+  - {concept: ing/peanut_butter, category: 調味料, seasoning: 醬料}  # 花生醬
+  - {concept: ing/pear_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 梨香醬
+  - {concept: ing/pickle_brine, category: 調味料, seasoning: 醬料}  # 漬物汁
+  - {concept: ing/pixian_chili_bean_paste, category: 調味料, seasoning: 醬料, compound: true}  # 郫縣豆瓣醬
+  - {concept: ing/pixian_doubanjiang, category: 調味料, seasoning: 醬料, compound: true}  # 郫縣豆瓣
+  - {concept: ing/red_fermented_tofu, category: 調味料, seasoning: 醬料, compound: true}  # 南乳
+  - {concept: ing/red_pepper_paste, category: 調味料, seasoning: 醬料, compound: true}  # 紅甜椒醬
+  - {concept: ing/red_scallion_meat_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 紅蔥肉燥
+  - {concept: ing/red_wine_vinegar, category: 調味料, seasoning: 酒醋}  # 紅酒醋
+  - {concept: ing/rice_vinegar, category: 調味料, seasoning: 酒醋, staple: true}  # 米醋
+  - {concept: ing/rock_sugar, category: 調味料, seasoning: 基礎調味, staple: true}  # 冰糖
+  - {concept: ing/rose_salt, category: 調味料, seasoning: 基礎調味}  # 玫瑰鹽
+  - {concept: ing/salt, category: 調味料, seasoning: 基礎調味, staple: true}  # 鹽
+  - {concept: ing/salt_and_pepper, category: 調味料, seasoning: 香料, compound: true}  # 鹽及研磨胡椒
+  - {concept: ing/sea_salt, category: 調味料, seasoning: 基礎調味, staple: true}  # 海鹽
+  - {concept: ing/seasoning_powder, category: 調味料, seasoning: 醬料, compound: true}  # 鮮味炒手
+  - {concept: ing/seaweed_powder, category: 調味料, seasoning: 醬料}  # 海苔粉
+  - {concept: ing/shacha_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 沙茶醬
+  - {concept: ing/sherry_vinegar, category: 調味料, seasoning: 酒醋}  # 雪莉酒醋
+  - {concept: ing/shiitake_powder, category: 調味料, seasoning: 基礎調味}  # 香菇粉
+  - {concept: ing/shrimp_oil, category: 調味料, seasoning: 醬料}  # 蝦油
+  - {concept: ing/shrimp_paste, category: 調味料, seasoning: 醬料, compound: true}  # 蝦醬
+  - {concept: ing/slab_sugar, category: 調味料, seasoning: 基礎調味}  # 黃片糖
+  - {concept: ing/soy_paste, category: 調味料, seasoning: 醬料, compound: true}  # 醬油膏
+  - {concept: ing/soy_salt, category: 調味料, seasoning: 醬料}  # 醬鹽
+  - {concept: ing/soy_sauce, category: 調味料, seasoning: 醬料, staple: true}  # 醬油
+  - {concept: ing/soy_sauce_dark, category: 調味料, seasoning: 醬料, staple: true}  # 蔭油
+  - {concept: ing/soy_sauce_light, category: 調味料, seasoning: 醬料, staple: true}  # 生抽
+  - {concept: ing/soybean_paste, category: 調味料, seasoning: 醬料, compound: true}  # 黃豆醬
+  - {concept: ing/soybean_paste_huangjiang, category: 調味料, seasoning: 醬料, compound: true}  # 黃醬
+  - {concept: ing/spicy_soybean_paste, category: 調味料, seasoning: 醬料, compound: true}  # 辣豆醬
+  - {concept: ing/ssamjang, category: 調味料, seasoning: 醬料, compound: true}  # 韓式包飯醬
+  - {concept: ing/steak_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 牛排醬
+  - {concept: ing/steamed_fish_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 蒸魚汁
+  - {concept: ing/sugar, category: 調味料, seasoning: 基礎調味, staple: true}  # 砂糖
+  - {concept: ing/sweet_bean_paste, category: 調味料, seasoning: 醬料, compound: true}  # 甜麵醬
+  - {concept: ing/sweet_chili_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 甜辣醬
+  - {concept: ing/sweet_sour_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 糖醋汁
+  - {concept: ing/sweet_vinegar, category: 調味料, seasoning: 酒醋}  # 添丁甜醋
+  - {concept: ing/three_cup_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 海鮮用三杯醬汁
+  - {concept: ing/tikka_masala_paste, category: 調味料, seasoning: 醬料, compound: true}  # 現成印度咖哩醬
+  - {concept: ing/tomato_pasta_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 番茄義大利麵醬
+  - {concept: ing/tomato_salsa, category: 調味料, seasoning: 醬料, compound: true}  # 蕃茄莎莎醬
+  - {concept: ing/usukuchi_soy, category: 調味料, seasoning: 醬料}  # 薄口醬油
+  - {concept: ing/vegetarian_braising_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 素肉臊滷汁
+  - {concept: ing/vinegar, category: 調味料, seasoning: 酒醋, staple: true}  # 醋
+  - {concept: ing/white_sesame_paste, category: 調味料, seasoning: 醬料}  # 白芝麻醬
+  - {concept: ing/white_sugar, category: 調味料, seasoning: 基礎調味, staple: true}  # 砂糖
+  - {concept: ing/white_vinegar, category: 調味料, seasoning: 酒醋, staple: true}  # 白醋
+  - {concept: ing/white_wine_vinegar, category: 調味料, seasoning: 酒醋}  # 白酒醋
+  - {concept: ing/worcestershire_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 梅林辣醬油
+  - {concept: ing/xo_sauce, category: 調味料, seasoning: 醬料, compound: true}  # 干貝辣醬
+  - {concept: ing/yellow_sugar, category: 調味料, seasoning: 基礎調味}  # 黃糖
+  - {concept: ing/zao_oil, category: 調味料, seasoning: 醬料}  # 糟油
+  - {concept: ing/zhenjiang_vinegar, category: 調味料, seasoning: 酒醋}  # 鎮江香醋
+  - {concept: ing/allspice, category: 香辛料, seasoning: 香料}  # 整粒多香果
+  - {concept: ing/ancho_chili, category: 香辛料, seasoning: 香料}  # 安喬辣椒
+  - {concept: ing/angelica_root, category: 香辛料, seasoning: 香料}  # 當歸
+  - {concept: ing/bai_zhi, category: 香辛料, seasoning: 香料}  # 白芷
+  - {concept: ing/bay_leaf, category: 香辛料, seasoning: 香料}  # 月桂葉
+  - {concept: ing/black_pepper, category: 香辛料, seasoning: 香料, staple: true}  # 黑胡椒
+  - {concept: ing/black_peppercorn, category: 香辛料, seasoning: 香料}  # 黑胡椒粒
+  - {concept: ing/braising_spice_pouch, category: 香辛料, seasoning: 香料, compound: true}  # 滷包
+  - {concept: ing/caoguo, category: 香辛料, seasoning: 香料}  # 草果
+  - {concept: ing/caraway_seed, category: 香辛料, seasoning: 香料}  # 葛縷子籽
+  - {concept: ing/cardamom, category: 香辛料, seasoning: 香料}  # 豆蔻
+  - {concept: ing/cassia_bark, category: 香辛料, seasoning: 香料}  # 肉桂
+  - {concept: ing/cassia_twig, category: 香辛料, seasoning: 香料}  # 桂枝
+  - {concept: ing/cayenne, category: 香辛料, seasoning: 香料}  # 卡宴辣椒粉
+  - {concept: ing/chili_flakes, category: 香辛料, seasoning: 香料}  # 辣椒碎
+  - {concept: ing/chili_powder, category: 香辛料, seasoning: 香料}  # 辣椒粉
+  - {concept: ing/chuanxiong_root, category: 香辛料, seasoning: 香料}  # 川芎
+  - {concept: ing/cinnamon_powder, category: 香辛料, seasoning: 香料}  # 肉桂粉
+  - {concept: ing/cinnamon_stick, category: 香辛料, seasoning: 香料}  # 肉桂棒
+  - {concept: ing/clove, category: 香辛料, seasoning: 香料}  # 丁香
+  - {concept: ing/coriander_seed, category: 香辛料, seasoning: 香料}  # 香菜籽
+  - {concept: ing/cumin_powder, category: 香辛料, seasoning: 香料}  # 孜然粉
+  - {concept: ing/cumin_seed, category: 香辛料, seasoning: 香料}  # 孜然粒
+  - {concept: ing/curry_powder, category: 香辛料, seasoning: 香料, compound: true}  # 咖哩粉
+  - {concept: ing/dried_basil, category: 香辛料, seasoning: 香料}  # 乾羅勒
+  - {concept: ing/dried_chili, category: 香辛料, seasoning: 香料}  # 乾辣椒
+  - {concept: ing/dried_chili_bullet, category: 香辛料, seasoning: 香料}  # 子彈頭乾辣椒
+  - {concept: ing/dried_chili_erjingtiao, category: 香辛料, seasoning: 香料}  # 二荊條乾辣椒
+  - {concept: ing/dried_chili_flakes, category: 香辛料, seasoning: 香料}  # 乾辣椒碎
+  - {concept: ing/dried_chili_lantern, category: 香辛料, seasoning: 香料}  # 燈籠椒乾辣椒
+  - {concept: ing/dried_ginger, category: 香辛料, seasoning: 香料}  # 乾薑
+  - {concept: ing/dried_oregano, category: 香辛料, seasoning: 香料}  # 乾奧勒岡
+  - {concept: ing/dried_tangerine_peel, category: 香辛料, seasoning: 香料}  # 陳皮
+  - {concept: ing/dried_thyme, category: 香辛料, seasoning: 香料}  # 乾百里香
+  - {concept: ing/fennel, category: 香辛料, seasoning: 香料}  # 茴香
+  - {concept: ing/fennel_seed, category: 香辛料, seasoning: 香料}  # 小茴香
+  - {concept: ing/file_powder, category: 香辛料, seasoning: 香料}  # 檫樹葉粉
+  - {concept: ing/five_spice_powder, category: 香辛料, seasoning: 香料, compound: true}  # 五香粉
+  - {concept: ing/galangal, category: 香辛料, seasoning: 香料}  # 南薑
+  - {concept: ing/garam_masala, category: 香辛料, seasoning: 香料, compound: true}  # 印度綜合香料粉
+  - {concept: ing/garlic_powder, category: 香辛料, seasoning: 香料}  # 蒜粉
+  - {concept: ing/green_cardamom, category: 香辛料, seasoning: 香料}  # 綠豆蔻
+  - {concept: ing/green_peppercorn, category: 香辛料, seasoning: 香料}  # 綠胡椒粒
+  - {concept: ing/ground_coriander, category: 香辛料, seasoning: 香料}  # 香菜籽粉
+  - {concept: ing/ground_turmeric, category: 香辛料, seasoning: 香料}  # 薑黃粉
+  - {concept: ing/guajillo_chili, category: 香辛料, seasoning: 香料}  # 瓜希約辣椒
+  - {concept: ing/herbal_soup_packet, category: 香辛料, seasoning: 香料, compound: true}  # 藥燉排骨藥包
+  - {concept: ing/italian_herb, category: 香辛料, seasoning: 香料, compound: true}  # 義大利香草
+  - {concept: ing/italian_seasoning, category: 香辛料, seasoning: 香料, compound: true}  # 義大利綜合香料
+  - {concept: ing/juniper_berry, category: 香辛料, seasoning: 香料}  # 杜松子
+  - {concept: ing/licorice, category: 香辛料, seasoning: 香料}  # 甘草
+  - {concept: ing/lu_spice_pack, category: 香辛料, seasoning: 香料, compound: true}  # 羊肉爐滷包
+  - {concept: ing/marjoram, category: 香辛料, seasoning: 香料}  # 乾馬鬱蘭
+  - {concept: ing/nutmeg, category: 香辛料, seasoning: 香料}  # 肉豆蔻
+  - {concept: ing/nutmeg_powder, category: 香辛料, seasoning: 香料}  # 肉荳蔻粉
+  - {concept: ing/onion_powder, category: 香辛料, seasoning: 香料}  # 洋蔥粉
+  - {concept: ing/oregano_powder, category: 香辛料, seasoning: 香料}  # 俄力岡粉
+  - {concept: ing/paprika, category: 香辛料, seasoning: 香料}  # 紅椒粉
+  - {concept: ing/pasilla_chili, category: 香辛料, seasoning: 香料}  # 帕西亞辣椒
+  - {concept: ing/pepper, category: 香辛料, seasoning: 香料, staple: true}  # 胡椒
+  - {concept: ing/prepared_rehmannia, category: 香辛料, seasoning: 香料}  # 熟地
+  - {concept: ing/rosemary, category: 香辛料, seasoning: 香料}  # 迷迭香
+  - {concept: ing/saffron, category: 香辛料, seasoning: 香料}  # 番紅花
+  - {concept: ing/sand_ginger, category: 香辛料, seasoning: 香料}  # 山奈
+  - {concept: ing/sannai, category: 香辛料, seasoning: 香料}  # 山柰
+  - {concept: ing/seafood_seasoning, category: 香辛料, seasoning: 香料, compound: true}  # 美式海鮮香料
+  - {concept: ing/shichimi, category: 香辛料, seasoning: 香料, compound: true}  # 七味粉
+  - {concept: ing/sichuan_pepper, category: 香辛料, seasoning: 香料}  # 花椒
+  - {concept: ing/sichuan_pepper_powder, category: 香辛料, seasoning: 香料}  # 花椒粉
+  - {concept: ing/spice_blend, category: 香辛料, seasoning: 香料, compound: true}  # 香料
+  - {concept: ing/spice_mix, category: 香辛料, seasoning: 香料, compound: true}  # 花椒、茴香
+  - {concept: ing/spice_pack, category: 香辛料, seasoning: 香料, compound: true}  # 燉肉料包
+  - {concept: ing/star_anise, category: 香辛料, seasoning: 香料}  # 八角
+  - {concept: ing/sweet_paprika, category: 香辛料, seasoning: 香料}  # 紅甜椒粉
+  - {concept: ing/thirteen_spice, category: 香辛料, seasoning: 香料, compound: true}  # 十三香
+  - {concept: ing/thyme_powder, category: 香辛料, seasoning: 香料}  # 百里香粉
+  - {concept: ing/white_cardamom, category: 香辛料, seasoning: 香料}  # 白豆蔻
+  - {concept: ing/white_pepper, category: 香辛料, seasoning: 香料, staple: true}  # 白胡椒
+  - {concept: ing/white_pepper_powder, category: 香辛料, seasoning: 香料, staple: true}  # 白胡椒粉
+  - {concept: ing/white_peppercorn, category: 香辛料, seasoning: 香料}  # 白胡椒粒
+  - {concept: ing/xiangteng_root, category: 香辛料, seasoning: 香料}  # 香藤根
+  - {concept: ing/beef_tallow, category: 油品, seasoning: 基礎調味}  # 牛油
+  - {concept: ing/black_sesame_oil, category: 油品, seasoning: 醬料}  # 麻油（黑麻油）
+  - {concept: ing/cooking_oil, category: 油品, seasoning: 基礎調味, staple: true}  # 食用油
+  - {concept: ing/evoo, category: 油品, seasoning: 基礎調味}  # 特級初榨橄欖油
+  - {concept: ing/grapeseed_oil, category: 油品, seasoning: 基礎調味}  # 葡萄籽油
+  - {concept: ing/lard, category: 油品, seasoning: 基礎調味}  # 豬油
+  - {concept: ing/litsea_pepper_oil, category: 油品, seasoning: 醬料}  # 山胡椒油
+  - {concept: ing/olive_oil, category: 油品, seasoning: 基礎調味}  # 橄欖油
+  - {concept: ing/peanut_oil, category: 油品, seasoning: 基礎調味}  # 花生油
+  - {concept: ing/rapeseed_oil, category: 油品, seasoning: 基礎調味}  # 菜籽油
+  - {concept: ing/scallion_oil, category: 油品, seasoning: 醬料}  # 蔥油
+  - {concept: ing/sesame_oil, category: 油品, seasoning: 醬料, staple: true}  # 芝麻油
+  - {concept: ing/shortening, category: 油品, seasoning: 基礎調味}  # 白油
+  - {concept: ing/sichuan_pepper_oil, category: 油品, seasoning: 醬料}  # 花椒油
+  - {concept: ing/tea_seed_oil, category: 油品, seasoning: 基礎調味}  # 苦茶油
+  - {concept: ing/baijiu, category: 酒與飲品, seasoning: 酒醋}  # 白酒
+  - {concept: ing/beer, category: 酒與飲品, seasoning: 酒醋}  # 啤酒
+  - {concept: ing/black_tea_bag, category: 酒與飲品, non_seasoning: true}  # 紅茶包
+  - {concept: ing/brandy, category: 酒與飲品, seasoning: 酒醋}  # 白蘭地
+  - {concept: ing/coconut_water, category: 酒與飲品, non_seasoning: true}  # 椰子水
+  - {concept: ing/cola, category: 酒與飲品, non_seasoning: true}  # 可樂
+  - {concept: ing/cooking_wine, category: 酒與飲品, seasoning: 酒醋, staple: true}  # 米酒
+  - {concept: ing/dry_white_wine, category: 酒與飲品, seasoning: 酒醋}  # 不甜的白葡萄酒
+  - {concept: ing/irish_stout, category: 酒與飲品, seasoning: 酒醋}  # 愛爾蘭黑啤酒
+  - {concept: ing/mirin, category: 酒與飲品, seasoning: 酒醋}  # 味醂
+  - {concept: ing/red_wine, category: 酒與飲品, seasoning: 酒醋}  # 紅酒
+  - {concept: ing/rice_wine, category: 酒與飲品, seasoning: 酒醋, staple: true}  # 米酒
+  - {concept: ing/rose_wine, category: 酒與飲品, seasoning: 酒醋}  # 玫瑰露酒
+  - {concept: ing/sake, category: 酒與飲品, seasoning: 酒醋}  # 清酒
+  - {concept: ing/shaoxing_wine, category: 酒與飲品, seasoning: 酒醋}  # 紹興酒
+  - {concept: ing/sorghum_liquor, category: 酒與飲品, seasoning: 酒醋}  # 高粱酒
+  - {concept: ing/sparkling_water, category: 酒與飲品, non_seasoning: true}  # 冰氣泡水
+  - {concept: ing/white_wine, category: 酒與飲品, seasoning: 酒醋}  # 白葡萄酒
+  - {concept: ing/wine_red_or_white, category: 酒與飲品, seasoning: 酒醋}  # 葡萄酒（紅或白）
+  - {concept: ing/beef_broth, category: 湯底與高湯}  # 牛清湯
+  - {concept: ing/braising_sauce, category: 湯底與高湯}  # 滷汁
+  - {concept: ing/chicken_broth, category: 湯底與高湯}  # 市售雞湯
+  - {concept: ing/chicken_stock, category: 湯底與高湯}  # 雞高湯
+  - {concept: ing/clam_juice, category: 湯底與高湯}  # 蛤蜊汁
+  - {concept: ing/dashi, category: 湯底與高湯}  # 柴魚汁
+  - {concept: ing/ginger_duck_broth, category: 湯底與高湯}  # 薑母鴨高湯
+  - {concept: ing/meat_or_veg_broth_light, category: 湯底與高湯}  # 清淡肉湯或蔬菜湯
+  - {concept: ing/milk_broth, category: 湯底與高湯}  # 奶湯
+  - {concept: ing/old_stock, category: 湯底與高湯}  # 老湯
+  - {concept: ing/pan_fond, category: 湯底與高湯}  # 鍋底（煎肉後留在鍋中的油脂與焦香）
+  - {concept: ing/pork_bone_stock, category: 湯底與高湯}  # 大骨湯
+  - {concept: ing/stock_light, category: 湯底與高湯}  # 高湯
+  - {concept: ing/boiling_water, category: 水}  # 沸水
+  - {concept: ing/cold_boiled_water, category: 水}  # 涼開水
+  - {concept: ing/hot_water, category: 水}  # 熱開水
+  - {concept: ing/ice_water, category: 水}  # 冰水
+  - {concept: ing/pasta_water, category: 水}  # 煮麵水
+  - {concept: ing/water, category: 水}  # 水
+  - {concept: ing/water_cold, category: 水}  # 冷水
+  - {concept: ing/water_hot, category: 水}  # 熱水
+  - {concept: ing/aluminum_foil, category: 耗材}  # 鋁箔紙
+  - {concept: ing/bamboo_skewer, category: 耗材}  # 竹籤
+  - {concept: ing/clay, category: 耗材}  # 黃泥
+  - {concept: ing/cling_film, category: 耗材}  # 保鮮膜
+  - {concept: ing/kitchen_twine, category: 耗材}  # 棉繩
+  - {concept: ing/parchment_paper, category: 耗材}  # 烤紙
+  - {concept: ing/teabag, category: 耗材}  # 茶包袋
