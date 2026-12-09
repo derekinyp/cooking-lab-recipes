@@ -54,6 +54,13 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
     meta = _load('ingredient_meta.yaml')
     conv = _load('unit_conv.yaml')
     cv = D.Conv(conv)
+    est = _load('unit_estimates.yaml') if (ROOT / 'vocab' / 'unit_estimates.yaml').exists() else {}
+    for e in est.get('per_ingredient') or []:          # 沒有重量的「1 把」「1 塊」：補每單位幾克（unit_conv 已有的不覆蓋）
+        cv.per[e['concept']].setdefault(e['unit'], float(e['g']))
+    disp = {}
+    for d in est.get('display') or []:                 # 新鮮香草以匙、杯量：清單顯示大匙，不轉毫升
+        for c in d['concepts']:
+            disp[c] = [d['word'], d['ml_per_unit'], d['small_word'], d['small_ml_per_unit']]
     mg = _load('shopping_merge.yaml') if (ROOT / 'vocab' / 'shopping_merge.yaml').exists() else {}
     cat_names = [c['name'] for c in meta['categories']]
     cat_idx = {n: k for k, n in enumerate(cat_names)}
@@ -89,6 +96,8 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
         e = {'k': c, 'n': vzh.get(c) or label_of.get(c) or c, 'c': cat_idx[it['category']], 's': 1 if it.get('staple') else 0}
         if b:
             e['b'] = b; e['w'] = w
+            if b == 'ml' and c in disp:
+                e['du'] = disp[c]
         con.append(e)
 
     def to_base(c, u, v):
@@ -181,6 +190,8 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                     nt = lines[-1][3]
                 elif q.get('qualitative'):
                     nt = str(q['qualitative'])
+                if ba is not None and u != g_['unit'] and not (g_['unit'] == 'g' and (u in D.MASS or u == 'liang')):
+                    lines[-1][2] |= 4          # 這一行是用常見重量換成購買單位的（不是食譜直接寫的單位）→ 合併後的量寫「約」
                 lines[-1] = lines[-1] + [form_of(mem_, label_), round(ba, 4) if ba is not None else None, nt]
         rec = search_record(m)
         sv = (m['r'].get('servings') or {}).get('value')

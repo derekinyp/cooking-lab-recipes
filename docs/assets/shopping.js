@@ -92,7 +92,7 @@
           delete b[ci];
         });
       });
-      var total = 0, hasNum = false;
+      var total = 0, hasNum = false, conv4 = false;
       slugs.forEach(function (s) {
         var d = bySlug[s]; if (!d) return;
         var fac = factorOf(d, n), byForm = {}, forms = [], dishHas = false, dishNum = false;
@@ -100,7 +100,7 @@
           if (g.m.indexOf(ln[0]) < 0 || ln.length < 5) return;
           dishHas = true;
           var form = ln[4], buy = ln[5], nt = ln.length > 6 ? ln[6] : null;
-          if (buy !== null && buy !== undefined) { byForm[form] = (byForm[form] || 0) + buy * fac; dishNum = true; }
+          if (buy !== null && buy !== undefined) { byForm[form] = (byForm[form] || 0) + buy * fac; dishNum = true; if (ln[2] & 4) conv4 = true; }
           var txt = form + (nt ? ' ' + scaleText(nt, fac) : '');
           if (forms.indexOf(txt) < 0) forms.push(txt);
         });
@@ -115,7 +115,7 @@
           total += dv; hasNum = true;
         }
       });
-      if (hasNum) { r.total = Math.round(total * 1e4) / 1e4; r.hasV = true; r.approx = Math.abs(total - Math.round(total)) > 1e-6 || g.u !== data.con[parent].b; }
+      if (hasNum) { r.total = Math.round(total * 1e4) / 1e4; r.hasV = true; r.approx = Math.abs(total - Math.round(total)) > 1e-6 || conv4; }
       bucket[parent] = r;
     });
   }
@@ -156,6 +156,10 @@
       if (smt) { parts.push(smt); r.extras.forEach(function (x) { parts.push(x); }); return parts.join(' ＋ '); }
       var q, unit;
       if (r.scaled && isCount(con)) { q = { n: Math.max(1, Math.ceil(r.total - 1e-9)), unit: null, changed: false }; unit = con.w; }
+      else if (con.du && con.b === 'ml') {   // 新鮮香草：大匙（不到 15 毫升用小匙），不轉毫升
+        var small = r.total < con.du[1];
+        q = roundAmt(r.total / (small ? con.du[3] : con.du[1]), 'tbsp'); unit = small ? con.du[2] : con.du[0];
+      }
       else { q = roundAmt(r.total, con.b); unit = q.unit || con.w; }
       parts.push(((r.approx || q.changed) ? '約 ' : '') + numText(q.n) + ' ' + unit);
     }

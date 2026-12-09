@@ -1,0 +1,45 @@
+# 買菜清單：「1 把」「1 塊」「1 包」這類沒有重量的量，補上一個照著買得到的重量（獨立對照檔；不改任何食譜、食材名稱或來源）。
+# 秘書 2026-12-09（F4-fix1）：頁面只顯示能用的量（例如「芹菜 約 100 公克」），不寫「估算」；依據只留在這份資料裡。
+# 只在買菜清單頁加總時用；各道菜自己的頁面照食譜原文寫的單位，不受影響。unit_conv.yaml 不動。
+#
+# per_ingredient：每 1 個該單位 ＝ 幾克（格式同 unit_conv.yaml 的 per_ingredient；unit_conv 已有的組合不覆蓋）
+#   precision: estimate（以常見大小估的）／usda（USDA 查得）；basis 只留在這裡
+# display：新鮮香草在食譜裡多半用匙、杯量（體積），清單不要轉成毫升（買菜、做菜都用不上），改顯示「大匙」
+#   concepts 列出的食材：基準是毫升時，數量以 ml 除以 ml_per_unit 後用 word 顯示（15 毫升＝1 大匙）；不到 15 毫升用小匙
+scheme: unit_estimates
+version: '1.0'
+updated: '2026-12-09'
+
+per_ingredient:
+  - {concept: ing/jinhua_ham, unit: cup, g: 135, precision: usda, basis: 火腿切丁 1 杯約 135 g（USDA 火腿丁）；金華火腿比較乾，取同值}
+  - {concept: ing/bird_chili, unit: piece, g: 1.5, precision: estimate, basis: 一條新鮮朝天椒約 1.5 g}
+  - {concept: ing/celery, unit: handful, g: 100, precision: estimate, basis: 芹菜 1 把約 2–3 支細芹菜（中國芹菜），約 100 g}
+  - {concept: ing/beef_tenderloin, unit: piece, g: 500, precision: estimate, basis: 牛里肌「一塊」＝一條牛菲力的一段，約 500 g（4 人份主菜）}
+  - {concept: ing/basil, unit: slice, g: 0.5, precision: estimate, basis: 新鮮羅勒 1 片葉子約 0.5 g（USDA 新鮮羅勒 5 片約 2.5 g）}
+  - {concept: ing/water_chestnut, unit: piece, g: 25, precision: usda, basis: 荸薺（馬蹄）1 顆去皮約 25 g（USDA）}
+  - {concept: ing/bamboo_shoot, unit: slice, g: 20, precision: estimate, basis: 竹筍 1 片約 20 g（1 支約 300 g，可切 15 片）}
+  - {concept: ing/a_choy, unit: piece, g: 100, precision: estimate, basis: A 菜心 1 根約 100 g}
+  - {concept: ing/beef, unit: piece, g: 600, precision: estimate, basis: 小牛肉 1 塊（德文 Stk.，Runder Mocken 小牛後腿肉）約 600 g（4 人份）}
+  - {concept: ing/bok_choy, unit: slice, g: 15, precision: estimate, basis: 青江菜 1 片葉約 15 g（1 棵約 50 g，約 3–4 片）}
+  - {concept: ing/abalone, unit: piece, g: 30, precision: estimate, basis: 南日鮑去殼淨肉每隻約 30 g}
+  - {concept: ing/bacon, unit: tsp, g: 2.5, precision: usda, basis: 培根碎 1 大匙約 7.5 g（USDA 培根碎）÷ 3}
+  - {concept: ing/scallion, unit: pack, g: 100, precision: estimate, basis: 市售蔥 1 包約 100 g（4 根）；同 shopping_merge.yaml 蔥那組的 pack 換算}
+  - {concept: ing/scallion, unit: handful, g: 50, precision: estimate, basis: 蔥 1 小把約 50 g（2 根）；同 shopping_merge.yaml 蔥那組的 handful 換算}
+  - {concept: ing/parsley, unit: handful, g: 30, precision: estimate, basis: 平葉巴西里 1 小把（small bunch）約 30 g（約 8 大匙切碎）}
+  - {concept: ing/chive, unit: tbsp, g: 3, precision: usda, basis: 細香蔥切碎 1 大匙約 3 g（USDA）；用來把公克換成大匙}
+  - {concept: ing/fresh_rosemary, unit: tbsp, g: 1.7, precision: usda, basis: 新鮮迷迭香 1 大匙約 1.7 g（USDA）}
+  - {concept: ing/fresh_rosemary, unit: stalk, g: 1, precision: estimate, basis: 迷迭香 1 枝取葉約 1 g}
+
+display:
+  - unit: tbsp
+    word: 大匙
+    ml_per_unit: 15
+    small_unit: tsp           # 不到 1 大匙（15 毫升）的量改用小匙（5 毫升），例如 1 小匙不要寫成 0.5 大匙
+    small_word: 小匙
+    small_ml_per_unit: 5
+    concepts: [ing/parsley, ing/italian_parsley, ing/chive, ing/fresh_rosemary, ing/night_fragrant_flower]
+    basis: 新鮮香草、葉菜在食譜裡用匙、杯量；清單轉成毫升沒人量得出來，改顯示大匙
+
+# 這次檢查過、但不換算、清單照食譜原文留文字的行
+left_as_text:
+  - {concept: ing/parsley, unit: piece, dish: wei_ye_na_niu_rou_tang_zhu_niu_rou, why: 歐芹根（根莖）被標成香草巴西里的概念，換成大匙會變成葉子；留「1 個」}

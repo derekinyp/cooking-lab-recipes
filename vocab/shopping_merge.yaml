@@ -60,6 +60,8 @@ groups:
     conv:
       - {unit: stalk, buy_per_unit: 1, basis: 蔥白、蔥綠是同一根蔥的兩段，買的是整根蔥}
       - {unit: piece, buy_per_unit: 1, basis: 一個＝一根}
+      - {unit: pack, buy_per_unit: 4, basis: 市售蔥 1 包約 100 公克（估計）÷ 25 公克 ＝ 4 根}
+      - {unit: handful, buy_per_unit: 2, basis: 蔥 1 小把約 50 公克（估計）÷ 25 公克 ＝ 2 根}
       - {unit: g, buy_per_unit: 0.04, basis: 青蔥 large 1 根＝25 公克（USDA）}
       - {unit: tbsp, buy_per_unit: 0.24, basis: 蔥 1 大匙（切碎）＝6 公克（USDA）÷ 25 公克}
       - {unit: tsp, buy_per_unit: 0.08, basis: 同上 ÷ 3}
