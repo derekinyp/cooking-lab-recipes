@@ -65,6 +65,8 @@
           // 數得出來的單位（隻、片、把…）：另外加總數量；只要有一行不是同一個數量字，就只寫重量
           if (ln.length > 8 && ln[7] !== null && ln[8]) { if (r.cw === undefined || r.cw === ln[8]) { r.cw = ln[8]; r.cn = (r.cn || 0) + ln[7] * fa; } else r.cmix = true; }
           else r.cmix = true;
+          // 食譜直接寫公克／公斤的行：另外加總公克數；只要有一行不是直接寫公克，就不直接寫公克
+          if (ln.length > 9 && ln[9] !== null) r.gd = (r.gd || 0) + ln[9] * fa; else r.gmix = true;
         }
         if (fa !== 1) r.scaled = true;
         if (n) r.ppl = true;
@@ -194,6 +196,7 @@
       if (smt) { parts.push(smt); r.extras.forEach(function (x) { parts.push(x); }); return parts.join(' ＋ '); }
       var q;
       if (r.scaled && isCount(con)) { q = { txt: Math.max(1, Math.ceil(r.total - 1e-9)) + ' ' + con.w, changed: false, exact: r.total < 1 }; }
+      else if (con.b === 'ml' && !(con.du && con.du.h) && r.gd !== undefined && !r.gmix) { q = amt(r.gd, 'g', '公克'); q = { txt: q.txt, changed: false, exact: true }; }   // 食譜直接寫公克：照寫，不加「約」
       else if (con.du && con.b === 'ml') { q = spoonAmt(con, r.total); }
       else if (con.b === 'g' && r.cw !== undefined && !r.cmix && r.cn > 0) {     // 數得出來的東西：4 隻（約 120 公克）
         var cq2 = amt(r.cn, 'count', r.cw);

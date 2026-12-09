@@ -152,9 +152,11 @@ def spoon_text(c, ml, approx):
     else: t = amt_t(ml / 15, 'tbsp', '大匙')
     return pre(approx, t)
 
-def fmt_total(c, total, approx, label, scaled=False, cn=None, cw=None):
+def fmt_total(c, total, approx, label, scaled=False, cn=None, cw=None, gd=None):
     b = BASE[c]
+    if b == 'ml' and c in LIQ and gd is not None: return amt_t(gd, 'g', '公克')[0]     # 液體但食譜直接寫公克：照寫公克
     if b == 'ml' and c not in LIQ:       # 粉類、醬料、香草：不顯示毫升
+        if c not in HERBS and gd is not None: return amt_t(gd, 'g', '公克')[0]     # 食譜直接寫公克：照寫，不加「約」
         return spoon_text(c, total, approx)
     if scaled and b not in ('g', 'ml') and label and label[0] in COUNTW:
         return ('約 ' if approx and total >= 1 else '') + f'{max(1, math.ceil(total - 1e-9))} {label}'
@@ -235,7 +237,7 @@ def expected(menu, staples_on=(), n=0):
         for c, i in lines_of(models[s]):
             it = item[c]
             if it.get('staple') and c not in staples_on: continue
-            r = rows.setdefault(c, {'cat': it['category'], 'tot': 0.0, 'has': False, 'apx': False, 'ex': [], 'opt': True, 'sc': False, 'cn': 0.0, 'cw': None, 'cmix': False})
+            r = rows.setdefault(c, {'cat': it['category'], 'tot': 0.0, 'has': False, 'apx': False, 'ex': [], 'opt': True, 'sc': False, 'cn': 0.0, 'cw': None, 'cmix': False, 'gd': 0.0, 'gmix': False})
             if fa != 1: r['sc'] = True
             v, u = qv(i)
             if not i.get('optional'): r['opt'] = False
@@ -252,6 +254,8 @@ def expected(menu, staples_on=(), n=0):
                 w = B.unit_word(u, i.get('label') or '') or {'whole_bird': '隻', 'can': '罐', 'bicchiere': '杯', 'cucchiaio': '匙'}.get(u, u)
                 r['ex'].append(scale_text(f'{round(v, 2):g} {w}', fa)); continue
             r['tot'] += round(nv, 3) * fa; r['has'] = True; r['apx'] = r['apx'] or ap
+            if BASE.get(c) == 'ml' and c not in HERBS and (u in D.MASS or u == 'liang'): r['gd'] += v * (cv.liang() if u == 'liang' else D.MASS[u]) * fa
+            else: r['gmix'] = True
             ci_ = count_info(c, i, u, v)
             if ci_ and r['cw'] in (None, ci_[1]): r['cw'] = ci_[1]; r['cn'] += ci_[0] * fa
             else: r['cmix'] = True
@@ -262,7 +266,7 @@ def expected(menu, staples_on=(), n=0):
             parts = []
             if r['has'] and r['tot'] > 0:
                 con = data['con'][CON[c]]
-                parts.append(fmt_total(c, r['tot'], r['apx'], con['w'], r['sc'], None if r['cmix'] else r['cn'], r['cw']))
+                parts.append(fmt_total(c, r['tot'], r['apx'], con['w'], r['sc'], None if r['cmix'] else r['cn'], r['cw'], None if r['gmix'] else r['gd']))
             parts += r['ex']
             txt = ' ＋ '.join(parts) or '適量'
         out[c] = (r['cat'], B.VZH.get(c) or c, txt, r['opt'], r['sc'])
@@ -364,7 +368,7 @@ MENUS = [
     ['sanbei_ji', 'chao_kongxincai', 'ganbian_sijidou', 'mapo_doufu', 'baicai_lu'],
     # 形態合併：檸檬（汁、皮、片、半顆）、雞蛋（整顆、只取蛋黃）、蒜、薑、鹹檸檬（有疑問，不合）
     ['xi_la_ning_meng_ji_tang', 'ningmeng_ya', 'tangcu_paigu', 'eggs_benedict'],
-    # 少許／1 小把：薑絲 3 公克、九層塔 3 公克（兩道加起來 6 公克就不是少許）、香菜 2 大匙、新鮮迷迭香（毫升）
+    # 少許／1 小把：薑絲 3 公克、九層塔 3 公克（兩道加起來 6 公克就不是少許）、香菜 2 大匙、迷迭香（毫升）
     ['si_gua_ge_li', 'xi_xi_li_qie_zi_dun_cai', 'yi_shi_suan_xiang_bai_jiu_ge_li_yi_da_li_mian', 'mi_lu_chao_niu_rou', 'ying_shi_mu_yang_ren_pai'],
     ['xi_xi_li_qie_zi_dun_cai'], ['si_gua_ge_li'], ['ying_shi_mu_yang_ren_pai'],
 ]
@@ -416,7 +420,7 @@ big = merge_cli(amb_dishes)
 big_items = [it for gp in big['groups'] for it in gp['items']]
 names = [it['name'].replace('（可省）', '') for it in big_items]
 dups = {n_ for n_, c_ in Counter(names).items() if c_ > 1}
-ok(dups <= {'番茄醬'}, f'清單有同名的兩行：{sorted(dups)}（番茄糊、番茄醬兩個概念同名是資料重複，不在這次合併範圍）')
+ok(dups <= {'番茄醬', '迷迭香'}, f'清單有同名的兩行：{sorted(dups)}（番茄糊、番茄醬、新鮮與乾燥迷迭香（分區不同），不在這次合併範圍）')
 for c in amb_here:
     nm = B.VZH.get(c) or c
     ok(nm in names or nm in {x['name'] for x in big['staples']}, f'有疑問的「{nm}」（{c}）沒有維持自己的一行')
@@ -617,8 +621,8 @@ print(f'  逐行掃描 {rows5} 行（不換算＋2 人份）、可複製文字 {
 print('== B6 迷迭香、歐芹根')
 ING = yaml.safe_load((ROOT / 'vocab/ingredients.yaml').read_text(encoding='utf-8'))
 ing_zh = {e_['id']: e_['zh'] for e_ in ING['concepts']}
-ok(ing_zh.get('ing/fresh_rosemary') == '新鮮迷迭香', f'新鮮迷迭香的名稱：{ing_zh.get("ing/fresh_rosemary")!r}')
-ok(B.VZH.get('ing/fresh_rosemary') == '新鮮迷迭香' and data['con'][CON['ing/fresh_rosemary']]['n'] == '新鮮迷迭香', '買菜清單上迷迭香的名稱')
+ok(ing_zh.get('ing/fresh_rosemary') == '迷迭香', f'迷迭香的名稱：{ing_zh.get("ing/fresh_rosemary")!r}')
+ok(B.VZH.get('ing/fresh_rosemary') == '迷迭香' and data['con'][CON['ing/fresh_rosemary']]['n'] == '迷迭香', '買菜清單上迷迭香的名稱')
 ok(ing_zh.get('ing/parsley_root') == '歐芹根' and ing_zh.get('ing/parsley') == '巴西里', '歐芹根是自己的食材，巴西里維持原名')
 ok(item.get('ing/parsley_root', {}).get('category') == '蔬菜', '歐芹根要有買菜分區（蔬菜）')
 bad_html = [p_.name for p_ in DOCS.rglob('*.html') if '迷迭月桂' in p_.read_text(encoding='utf-8')]
@@ -635,12 +639,53 @@ w2_ = merge_cli(['wei_ye_na_niu_rou_tang_zhu_niu_rou', 'xi_la_dou_tang'])
 w2d_ = {it['name']: it for gp in w2_['groups'] for it in gp['items']}
 ok(w2d_['巴西里']['amt'] == '約 8 大匙' and w2d_['巴西里']['dishes'] == ['希臘豆湯'] and w2d_['歐芹根']['amt'] == '1 個', f'兩道菜一起挑，歐芹根和巴西里各自一行：{w2d_["巴西里"]["amt"]!r} {w2d_["巴西里"]["dishes"]} {w2d_["歐芹根"]["amt"]!r}')
 # 迷迭香：英式牧羊人派、希臘烤羊排的清單行
-ok(flatten_result(merge_cli(['xi_la_kao_yang_pai']))[0].get('新鮮迷迭香', (0, ''))[1] == '約 1 大匙', '希臘烤羊排：新鮮迷迭香 2 枝 → 約 1 大匙')
-ok('新鮮迷迭香' in flatten_result(merge_cli(['ying_shi_mu_yang_ren_pai']))[0], '英式牧羊人派清單有新鮮迷迭香')
+ok(flatten_result(merge_cli(['xi_la_kao_yang_pai']))[0].get('迷迭香', (0, ''))[1] == '約 1 大匙', '希臘烤羊排：迷迭香 2 枝 → 約 1 大匙')
+ok('迷迭香' in flatten_result(merge_cli(['ying_shi_mu_yang_ren_pai']))[0], '英式牧羊人派清單有迷迭香')
 # 每道用到這兩樣食材的菜，頁面上的食材名稱（食譜寫的 label）還在
 for sl_, nm_ in (('wei_ye_na_niu_rou_tang_zhu_niu_rou', '歐芹根'), ('xi_la_kao_yang_pai', '迷迭香'), ('ying_shi_mu_yang_ren_pai', '迷迭香')):
     pg_ = DOCS / 'recipes' / f'{sl_}.html'
     ok(pg_.exists() and nm_ in pg_.read_text(encoding='utf-8'), f'{sl_} 頁面應有「{nm_}」')
+
+
+# ---------- B7 迷迭香兩個食材不合併；食譜直接寫公克不加「約」 ----------
+print('== B7 迷迭香分開、公克照寫')
+def rows_ci(menu, staples_on=(), n_=0):
+    r_ = merge_cli(menu, staples_on, n_)
+    out_ = []
+    for gp in r_['groups']:
+        for it in gp['items']:
+            out_.append((data['con'][it['ci']]['k'], gp['cat'], it['name'], it['amt']))
+    return out_
+rm_ = rows_ci(['xi_la_kao_yang_pai', 'ying_shi_mu_yang_ren_pai', 'pu_luo_wang_si_dun_cai', 'yi_shi_dun_niu_rou'])
+rs_ = [x for x in rm_ if x[0] in ('ing/fresh_rosemary', 'ing/rosemary')]
+ok(len(rs_) == 2 and {x[0] for x in rs_} == {'ing/fresh_rosemary', 'ing/rosemary'}, f'新鮮迷迭香與乾燥迷迭香應各自一行：{rs_}')
+ok(all(x[2] == '迷迭香' for x in rs_), f'兩行名稱都是「迷迭香」：{rs_}')
+ok({x[0]: x[1] for x in rs_} == {'ing/fresh_rosemary': '蔬菜', 'ing/rosemary': '香辛料'}, f'新鮮在蔬菜、乾燥在香辛料：{rs_}')
+ok(not any(g_['key'] in ('rosemary', 'fresh_rosemary') or any(m_['concept'] in ('ing/rosemary', 'ing/fresh_rosemary') for m_ in g_['members']) for g_ in MG['groups']), '迷迭香不該在形態合併組裡')
+# 食譜直接寫公克／公斤的行：清單照寫、不加「約」。從食譜原文判斷：列量分區、單位是公克／公斤、基準是毫升
+direct = []
+for m_ in models.values():
+    per_c = {}
+    for c_, i_ in lines_of(m_):
+        if cat_mode[item[c_]['category']] != '列量' or BASE.get(c_) != 'ml' or c_ in HERBS: continue
+        v_, u_ = qv(i_)
+        per_c.setdefault(c_, []).append(u_ if v_ is not None else None)
+    for c_, us_ in per_c.items():
+        if us_ and all(u_ in D.MASS or u_ == 'liang' for u_ in us_): direct.append((m_['slug'], c_))
+bad_g, n_g = [], 0
+for sl_, c_ in direct:
+    rr_ = [x for x in rows_ci([sl_]) if x[0] == c_]
+    for x in rr_:
+        n_g += 1
+        if x[3].startswith('約') or '公克' not in x[3] and '公斤' not in x[3]: bad_g.append((sl_, c_, x[3]))
+ok(direct and not bad_g, f'食譜直接寫公克的 {len(direct)} 行有 {len(bad_g)} 行寫了「約」或不是公克：{bad_g[:5]}')
+# 反例：食譜寫的是杯、匙（換算來的）就要寫「約」：太白粉 2 大匙
+ok(one('hezai_mianxian', '太白粉') == '2 大匙', '太白粉 2 大匙照寫')
+ok(one('an_qing_shan_fen_yuan_zi_shao_rou', '地瓜粉') == '300 公克', f'安慶山粉圓子燒肉：地瓜粉 300 公克照寫，不加約：{one("an_qing_shan_fen_yuan_zi_shao_rou", "地瓜粉")!r}')
+ok(one('yan_tai_men_zi', '地瓜粉') == '100 公克', '煙台燜子：地瓜粉 100 公克')
+g2_ = [x for x in rows_ci(['an_qing_shan_fen_yuan_zi_shao_rou'], [], 2) if x[0] == 'ing/sweet_potato_starch']
+sv_ = sv_of('an_qing_shan_fen_yuan_zi_shao_rou')
+print(f'  食譜直接寫公克的行 {len(direct)} 行；2 人份（食譜 {sv_} 人）地瓜粉 {g2_}')
 
 # ---------- B2 換算人數 ----------
 print('== B2 換算人數')

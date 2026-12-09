@@ -199,6 +199,9 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                 cw_ = (count_word.get(c) if u == 'piece' else None) or unit_word(u, i.get('label') or '') or UNIT_FALLBACK.get(u, u)
                 if len(cw_) == 1 and cw_ in COUNT_WORDS:
                     cinfo = [v, cw_]
+            gdirect = None     # 基準是毫升、但食譜直接寫公克／公斤：留下原本的公克數，清單直接寫公克、不加「約」
+            if len(lines) > n0 and v is not None and base.get(c) == 'ml' and (u in D.MASS or u == 'liang'):
+                gdirect = round(v * (cv.liang() if u == 'liang' else D.MASS[u]), 3)
             if c in grp_of and len(lines) > n0:
                 g_, mem_ = grp_of[c]
                 label_ = i.get('label') or ''
@@ -217,6 +220,9 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                 lines[-1] = lines[-1][:4] + [form_of(mem_, label_), round(ba, 4) if ba is not None else None, nt] + (cinfo or [])
             elif cinfo and base.get(c) == 'g' and len(lines) > n0:
                 lines[-1] = lines[-1] + [None, None, None] + cinfo
+            if gdirect is not None and len(lines) > n0:
+                while len(lines[-1]) < 9: lines[-1].append(None)
+                lines[-1].append(gdirect)
         rec = search_record(m)
         sv = (m['r'].get('servings') or {}).get('value')
         out_dishes.append({'s': m['slug'], 'n': m['name'], 'r': region_label(m), 'l': lines, 'q': rec,
