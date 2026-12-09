@@ -83,3 +83,47 @@ def draw(key):
 
 for key in ('with', 'no'):
     draw(key)
+
+# ---------- 手機版（直式）：調味料由上往下依加入順序，一列一種。長條＝這一步多出來的菜數；右側大字＝累計能做的菜數。
+# 圖寬固定 3.7 吋（740 px），在 390 寬的手機上約縮成 340 CSS px：字級 13pt ≈ 13px。
+MOBILE_STEPS = 15
+MW = 3.7
+PT = 14          # 主要文字
+
+def draw_mobile(key):
+    title, col, mk, ls, fn = SPECS[key]
+    v = D['variants'][key]; k = v['knee_step']
+    steps = [s for s in v['steps'] if s['n'] <= MOBILE_STEPS]
+    rows = [{'label': '起點 鹽糖油醬油', 'new': None, 'cum': v['start_cum'], 'n': 0}] + \
+           [{'label': f"{s['n']} {s['name']}", 'new': s['new'], 'cum': s['cum'], 'n': s['n']} for s in steps]
+    nr = len(rows)
+    fig = plt.figure(figsize=(MW, 0.40 * nr + 2.6))
+    ax = fig.add_axes([0.36, 0.13, 0.42, 0.70])          # 長條區
+    mx = max(s['new'] for s in steps)
+    for i, r in enumerate(rows):
+        knee = r['n'] == k
+        weight = 'bold' if knee else 'normal'
+        # 名稱（圖座標）
+        yy = 0.13 + 0.70 * (1 - (i + 0.5) / nr)
+        fig.text(0.025, yy, r['label'], va='center', ha='left', fontsize=PT + 1, fontweight=weight)
+        if r['new'] is not None:
+            ax.barh(i, r['new'], 0.64, color=col, edgecolor='black' if knee else 'white', linewidth=2.6 if knee else 0.8, zorder=3)
+            ax.text(r['new'] + mx * 0.05, i, f"+{r['new']}", va='center', ha='left', fontsize=PT, color=col, fontweight='bold')
+        fig.text(0.975, yy, f"{r['cum']} 道", va='center', ha='right', fontsize=PT + 1, fontweight='bold', color=col if r['n'] else '#444444')
+    ax.set_xlim(0, mx * 1.45); ax.set_ylim(nr - 0.5, -0.5)
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values(): sp.set_visible(False)
+    ax.axvline(0, color='#999999', lw=1, zorder=1)
+    # 欄標題
+    hy = 0.13 + 0.70 + 0.012
+    fig.text(0.025, hy, '依序加入', va='bottom', ha='left', fontsize=13, color='#333333', fontweight='bold')
+    fig.text(0.36, hy, '這一步多出來的菜', va='bottom', ha='left', fontsize=13, color='#333333', fontweight='bold')
+    fig.text(0.975, hy, '累計能做', va='bottom', ha='right', fontsize=13, color='#333333', fontweight='bold')
+    fig.text(0.025, 0.985, title.replace('：', '\n', 1), va='top', ha='left', fontsize=16, fontweight='bold', linespacing=1.3)
+    fig.text(0.025, 0.012, f"黑框＝轉折點（第 {k} 種：{steps[k-1]['name']}）\n◇ 常見家裡一組：鹽糖油醬油\n　＋米酒、醋、蠔油，只能做 {v['common_cum']} 道",
+             fontsize=13, ha='left', va='bottom', linespacing=1.35)
+    out = os.path.join(HERE, '..', 'static', 'report', f'f14-{fn}-mobile.png')
+    fig.savefig(out, dpi=DPI, facecolor='white'); plt.close(fig); print('畫好', out)
+
+for key in ('with', 'no'):
+    draw_mobile(key)

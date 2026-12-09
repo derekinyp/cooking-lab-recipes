@@ -99,11 +99,20 @@ def _png_size(path):
 def report_page(head, topbar, foot, E, asset_href, static_dir):
     fig_dir = Path(static_dir) / 'report'
 
-    def fig(name, alt, cap, title='', cls=''):
+    def fig(name, alt, cap, title='', cls='', mobile=None, mcap=''):
+        """mobile：手機（寬 760px 以下）改用的直式大字圖檔名（不含 .png）；mcap：手機圖的補充圖說。"""
         w, h = _png_size(fig_dir / f'{name}.png')
         t = f'<strong>{E(title)}</strong> ' if title else ''
-        return (f'<figure class="rep-fig card {cls}"><div class="rep-scroll"><img src="assets/report/{name}.png" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async"></div>'
-                f'<figcaption>{t}{E(cap)}</figcaption></figure>')
+        if mobile and mcap: t += f'<span class="rep-cap-d">{E(cap)}</span>'
+        img = f'<img src="assets/report/{name}.png" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">'
+        mc = ''
+        if mobile:
+            mw, mh = _png_size(fig_dir / f'{mobile}.png')
+            img = (f'<picture><source media="(max-width: 760px)" srcset="assets/report/{mobile}.png" width="{mw}" height="{mh}">'
+                   f'{img}</picture>')
+            if mcap: mc = f'<span class="rep-cap-m"> {E(mcap)}</span>'
+        return (f'<figure class="rep-fig card {cls}"><div class="rep-scroll">{img}</div>'
+                f'<figcaption>{t}{"" if (mobile and mcap) else E(cap)}{mc}</figcaption></figure>')
 
     def ul(items, cls='rep-list'):
         return f'<ul class="{cls}">' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul>'
@@ -214,7 +223,8 @@ def report_page(head, topbar, foot, E, asset_href, static_dir):
         + fig('f14-with-aromatics',
               f'含辛香料版：從鹽、糖、油、醬油開始，每多一種調味料後累計能做的菜數，以及每一步多出來的菜數。轉折點在第 {fw["knee_step"]} 種（{fw["steps"][fw["knee_step"]-1]["name"]}），累計能做 {fw["knee_cum"]} 道；常見家裡一組只能做 {fw["common_cum"]} 道',
               f'上圖：每多一種調味料後，累計能做的菜數；圓圈是轉折點。◇ 是常見家裡一組（鹽、糖、油、醬油＋米酒、醋、蠔油），只能做 {fw["common_cum"]} 道。下圖：每一步多出來能做的菜數，黑框長條是轉折點那一步。',
-              '含辛香料版：每多一種調味料，能多做幾道菜')
+              '含辛香料版：每多一種調味料，能多做幾道菜', mobile='f14-with-aromatics-mobile',
+              mcap='手機版：每一列是一種調味料，由上往下依加入順序；長條是這一步多出來的菜數，右邊是累計能做的菜數，黑框是轉折點。')
         + h3('蔥、薑、蒜、辣椒家裡本來就有')
         + ul([f'只有鹽、糖、油、醬油：能做 {fn["start_cum"]} 道。',
               f'常見家裡一組（鹽、糖、油、醬油＋米酒、醋、蠔油）：能做 {fn["common_cum"]} 道。',
@@ -223,7 +233,8 @@ def report_page(head, topbar, foot, E, asset_href, static_dir):
         + fig('f14-no-aromatics',
               f'不含辛香料版：蔥、薑、蒜、辣椒當作家裡本來就有，每多一種調味料後累計能做的菜數，以及每一步多出來的菜數。轉折點在第 {fn["knee_step"]} 種（{fn["steps"][fn["knee_step"]-1]["name"]}），累計能做 {fn["knee_cum"]} 道；常見家裡一組能做 {fn["common_cum"]} 道',
               f'畫法同上。轉折點在第 {fn["knee_step"]} 種（{fn["steps"][fn["knee_step"]-1]["name"]}），累計能做 {fn["knee_cum"]} 道；◇ 常見家裡一組能做 {fn["common_cum"]} 道。',
-              '不含辛香料版：每多一種調味料，能多做幾道菜')
+              '不含辛香料版：每多一種調味料，能多做幾道菜', mobile='f14-no-aromatics-mobile',
+              mcap='手機版畫法同上。')
     )
 
     toc = [('concl', '先講結論'), ('how', '閱讀前先知道'), ('cnwest', '中式與西方'), ('eight', '八大之內分不開的程度'),
