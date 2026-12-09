@@ -1,0 +1,182 @@
+# 買菜清單：同一樣要買的東西、不同形態合成一行（獨立對照檔；不改任何食譜、食材名稱或來源）。
+# 秘書 2026-12-09：例如「檸檬／檸檬片／現刨檸檬皮」三行 → 「檸檬 約 2 顆」，底下小字列出每道菜怎麼用。
+# 只收「有把握」的組；有疑問的組列在 ambiguous，不合。掃描結果：plans/extensions/later/shopping-merge-review.md
+#
+# groups：每一組
+#   buy        合併後那一行的名稱（要買的東西）
+#   unit       購買單位（recipe 的單位代號）  unit_word 顯示用的單位字
+#   within_dish 同一道菜裡同時用到幾種形態時：max＝同一顆／同一根可以同時供應（取最多的那一項）；sum＝另外多用的量（相加）
+#   members    這一組包含的食材概念
+#     form     這個概念預設的形態說法（寫在小字裡）
+#     forms    同一個概念底下，依食譜寫的名稱（label）再分形態：含有 contains 的字就用 form
+#   conv       1 個「食譜單位」＝ 幾個購買單位。concept 可省略＝這一組所有成員通用。basis＝依據（只留在資料裡）
+# small_amount：換算後未滿 5 公克的香草、香料，改顯示可以買的說法（「少許」；葉菜類香草「1 小把」）
+scheme: shopping_merge
+version: '1.0'
+updated: '2026-12-09'
+
+groups:
+  - key: lemon
+    buy: 檸檬
+    unit: piece
+    unit_word: 顆
+    within_dish: max
+    members:
+      - concept: ing/lemon
+        form: 檸檬
+        forms:
+          - {contains: 汁, form: 檸檬汁}
+          - {contains: 片, form: 檸檬片}
+      - {concept: ing/lemon_slice, form: 檸檬片}
+      - {concept: ing/lemon_zest, form: 檸檬皮}
+    conv:
+      - {unit: piece, buy_per_unit: 1, basis: 整顆檸檬}
+      - {concept: ing/lemon, unit: tbsp, buy_per_unit: 0.5, when_label_contains: 汁, basis: 秘書舉例：檸檬汁 1 大匙 ≈ 1/2 顆；中型檸檬約可榨 2–3 大匙汁}
+      - {concept: ing/lemon, unit: tsp, buy_per_unit: 0.1667, when_label_contains: 汁, basis: 同上 ÷ 3}
+      - {concept: ing/lemon, unit: g, buy_per_unit: 0.0329, when_label_contains: 汁, basis: 檸檬汁 1 大匙＝15.2 公克（USDA）≈ 1/2 顆 → 每公克 ≈ 0.0329 顆}
+      - {concept: ing/lemon, unit: slice, buy_per_unit: 0.0833, basis: USDA：檸檬 1 片＝7 公克，1 顆＝84 公克}
+      - {concept: ing/lemon_slice, unit: slice, buy_per_unit: 0.0833, basis: 同上}
+      - {concept: ing/lemon_zest, unit: tsp, buy_per_unit: 0.3333, basis: 1 顆檸檬約可刨 1 大匙＝3 小匙皮；USDA 檸檬皮 1 小匙＝2 公克}
+      - {concept: ing/lemon_zest, unit: g, buy_per_unit: 0.1667, basis: 同上：1 顆 ≈ 6 公克皮}
+
+  - key: scallion
+    buy: 蔥
+    unit: stalk
+    unit_word: 根
+    within_dish: max
+    members:
+      - concept: ing/scallion
+        form: 蔥
+        forms:
+          - {contains: 蔥花, form: 蔥花}
+          - {contains: 蔥段, form: 蔥段}
+          - {contains: 蔥末, form: 蔥末}
+          - {contains: 蔥絲, form: 蔥絲}
+          - {contains: 蔥結, form: 蔥結}
+          - {contains: 蔥白, form: 蔥白}
+          - {contains: 蔥綠, form: 蔥綠}
+      - {concept: ing/scallion_white, form: 蔥白}
+      - {concept: ing/scallion_green, form: 蔥綠}
+    conv:
+      - {unit: stalk, buy_per_unit: 1, basis: 蔥白、蔥綠是同一根蔥的兩段，買的是整根蔥}
+      - {unit: piece, buy_per_unit: 1, basis: 一個＝一根}
+      - {unit: g, buy_per_unit: 0.04, basis: 青蔥 large 1 根＝25 公克（USDA）}
+      - {unit: tbsp, buy_per_unit: 0.24, basis: 蔥 1 大匙（切碎）＝6 公克（USDA）÷ 25 公克}
+      - {unit: tsp, buy_per_unit: 0.08, basis: 同上 ÷ 3}
+      - {unit: cup, buy_per_unit: 3.84, basis: 蔥（切碎）1 杯＝96 公克（USDA）÷ 25 公克；蚵仔煎蔥花 2/3 杯}
+
+  - key: ginger
+    buy: 薑
+    unit: g
+    unit_word: 公克
+    within_dish: sum
+    members:
+      - concept: ing/ginger
+        form: 薑
+        forms:
+          - {contains: 薑片, form: 薑片}
+          - {contains: 薑絲, form: 薑絲}
+          - {contains: 薑末, form: 薑末}
+      - {concept: ing/ginger_slice, form: 薑片}
+      - {concept: ing/ginger_shred, form: 薑絲}
+    conv:
+      - {unit: g, buy_per_unit: 1, basis: 公克}
+      - {unit: slice, buy_per_unit: 2.2, basis: 薑 1 片＝2.2 公克（USDA）}
+      - {unit: piece, buy_per_unit: 20, basis: 薑一塊約拇指大小 20 公克（估計）}
+      - {unit: tsp, buy_per_unit: 2, basis: 薑 1 小匙＝2 公克（USDA）}
+      - {unit: tbsp, buy_per_unit: 6, basis: 同上 × 3}
+
+  - key: garlic
+    buy: 蒜
+    unit: clove
+    unit_word: 瓣
+    within_dish: sum
+    members:
+      - concept: ing/garlic
+        form: 蒜
+        forms:
+          - {contains: 蒜末, form: 蒜末}
+          - {contains: 蒜泥, form: 蒜泥}
+          - {contains: 蒜醬, form: 蒜泥}
+          - {contains: 蒜片, form: 蒜片}
+          - {contains: 切片, form: 蒜片}
+      - {concept: ing/garlic_minced, form: 蒜末}
+      - concept: ing/garlic_paste
+        form: 蒜泥
+        forms:
+          - {contains: 蒜末, form: 蒜末}
+    conv:
+      - {unit: clove, buy_per_unit: 1, basis: 瓣}
+      - {unit: g, buy_per_unit: 0.3333, basis: 蒜 1 瓣＝3 公克（USDA）}
+      - {unit: tsp, buy_per_unit: 0.9333, basis: 蒜 1 小匙＝2.8 公克（USDA）÷ 3 公克}
+      - {unit: tbsp, buy_per_unit: 2.8, basis: 同上 × 3}
+      - {unit: piece, buy_per_unit: 10, basis: 整顆蒜頭約 10 瓣（估計）}
+
+  - key: egg
+    buy: 雞蛋
+    unit: piece
+    unit_word: 顆
+    within_dish: sum
+    members:
+      - {concept: ing/egg, form: 雞蛋}
+      - {concept: ing/egg_yolk, form: 蛋黃}
+      - {concept: ing/egg_white, form: 蛋白}
+    conv:
+      - {unit: piece, buy_per_unit: 1, basis: 一個蛋黃或蛋白都要打一顆蛋}
+      - {unit: g, buy_per_unit: 0.02, basis: 雞蛋 large＝50 公克（USDA）}
+      - {concept: ing/egg, unit: tbsp, buy_per_unit: 0.304, basis: 蛋液 1 大匙＝15.2 公克（USDA）÷ 50 公克}
+      - {concept: ing/egg_white, unit: tbsp, buy_per_unit: 0.4606, basis: 蛋白 1 大匙＝15.2 公克、蛋白 1 個＝33 公克（USDA）}
+      - {concept: ing/egg_white, unit: tsp, buy_per_unit: 0.1545, basis: 同上 ÷ 3}
+
+  - key: cilantro
+    buy: 香菜
+    unit: g
+    unit_word: 公克
+    within_dish: sum
+    members:
+      - concept: ing/cilantro
+        form: 香菜
+        forms:
+          - {contains: 根, form: 香菜根}
+          - {contains: 末, form: 香菜末}
+      - {concept: ing/coriander, form: 香菜}
+    conv:
+      - {unit: g, buy_per_unit: 1, basis: 公克}
+      - {unit: stalk, buy_per_unit: 10, basis: 香菜一棵（整株）約 10 公克（估計）}
+      - {unit: piece, buy_per_unit: 10, basis: 同上}
+      - {unit: tbsp, buy_per_unit: 1, basis: 香菜 1 大匙＝1 公克（USDA 1/4 杯＝4 公克）}
+
+# 有疑問、先不合的組（只記錄，不影響清單）。concepts＝這些食材概念不併入任何合併組（測試會檢查）
+ambiguous:
+  - {what: 薑汁（含蔥薑汁）, concepts: [ing/ginger_juice], why: 可能是現榨或瓶裝；且歸在調味料，只列名稱不算份量}
+  - {what: 老薑、子薑、泡薑, concepts: [ing/old_ginger, ing/tender_ginger, ing/pickled_ginger], why: 老薑、嫩薑、醃薑在市場上常分開賣}
+  - {what: 鹹檸檬, concepts: [ing/pickled_lemon], why: 醃漬品，和新鮮檸檬不同}
+  - {what: 蒜粉、蒜酥, concepts: [ing/garlic_powder, ing/garlic_crisp], why: 乾燥粉、炸過的加工品}
+  - {what: 蔥薑、薑末與蔥末、蔥薑蒜, concepts: [ing/scallion_ginger, ing/ginger_scallion_mince, ing/aromatics], why: 一行裡有兩三種東西，拆不開}
+  - {what: 細香蔥, concepts: [ing/chive], why: 和青蔥不同，但有食譜寫「或青蔥」}
+  - {what: 水煮蛋、荷包蛋、滷蛋, concepts: [ing/boiled_egg, ing/poached_egg, ing/braised_egg], why: 可自己煮，也可買現成}
+  - {what: 番茄 vs 番茄罐頭, concepts: [ing/tomato, ing/canned_chopped_tomato, ing/canned_chopped_tomatoes, ing/canned_diced_tomato, ing/canned_whole_peeled_tomato, ing/tomato_passata], why: 不同商品；另有 2 道把罐頭寫在「番茄」概念底下，是資料標錯}
+  - {what: 洋蔥 vs 紫洋蔥、珍珠洋蔥, concepts: [ing/onion, ing/red_onion], why: 品種不同}
+  - {what: 新鮮辣椒的 4 個概念, concepts: [ing/chili_fresh, ing/red_chili, ing/chili, ing/bird_chili], why: 可能是不同品種；辣的事先不動}
+  - {what: 乾香菇 vs 冬菇、鮮香菇 vs 香菇, concepts: [ing/dried_shiitake, ing/shiitake_dried, ing/shiitake, ing/shiitake_fresh], why: 乾鮮不同；兩個乾香菇概念重複}
+  - {what: 豆干 vs 豆干絲、竹筍 vs 筍絲 vs 玉蘭片, concepts: [ing/bamboo_shoot, ing/bamboo_shoot_strips], why: 加工或品種不同}
+  - {what: 白胡椒 vs 白胡椒粉 vs 白胡椒粒、黑胡椒 vs 黑胡椒粒, concepts: [ing/white_pepper, ing/white_pepper_powder, ing/white_peppercorn, ing/black_pepper, ing/black_peppercorn], why: 粉和粒可能分開買}
+  - {what: 巴西里 vs 義大利香芹, concepts: [ing/parsley, ing/italian_parsley], why: 可能同一種，待確認}
+  - {what: 豬肉 vs 豬肉絲 vs 豬肉片, concepts: [ing/pork, ing/pork_strips, ing/pork_slice, ing/pork_sliced], why: 部位不明}
+
+small_amount:
+  under_g: 5
+  default_text: 少許
+  handful_text: 1 小把
+  handful:            # 葉菜類香草：未滿 5 公克顯示「1 小把」
+    - ing/thai_basil      # 九層塔
+    - ing/cilantro        # 香菜
+    - ing/coriander       # 香菜末
+    - ing/parsley         # 巴西里
+    - ing/italian_parsley # 義大利香芹
+    - ing/basil           # 新鮮羅勒葉
+    - ing/mint            # 新鮮薄荷葉
+  pinch:              # 辛香料：未滿 5 公克顯示「少許」
+    - ing/ginger
+    - ing/ginger_slice
+    - ing/ginger_shred

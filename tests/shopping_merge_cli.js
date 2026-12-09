@@ -6,9 +6,10 @@ const menu = JSON.parse(process.argv[3]);
 const on = {}; (JSON.parse(process.argv[4] || '[]')).forEach(ci => { on[ci] = true; });
 const people = +(process.argv[5] || 0);
 const res = Z.merge(data, menu, on, people);
+const item = r => ({ ci: r.ci, name: r.name, amt: Z.amountText(data, r), opt: r.opt, uses: Z.usesText(r) || '', dishes: r.dishes });
 console.log(JSON.stringify({
   n: res.dishes.length, scaled: res.scaled, people: res.n,
-  groups: res.groups.map(g => ({ cat: g.cat, items: g.items.map(r => ({ ci: r.ci, name: r.name, amt: Z.amountText(data, r), opt: r.opt })) })),
+  groups: res.groups.map(g => ({ cat: g.cat, items: g.items.map(item) })),
   staples: res.staples.map(r => ({ ci: r.ci, name: r.name })),
   text: Z.toText(data, res, {})
 }));

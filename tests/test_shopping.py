@@ -119,6 +119,67 @@ def fmt_total(c, total, approx, label, scaled=False):
         n = rnd(total) if total >= 5 else max(0.5, rnd(total * 2) / 2); unit = label; ch = abs(n - total) > 0.01
     return ('約 ' if (approx or ch) else '') + numtxt(n) + ' ' + unit
 
+
+# ---------- 形態合併與小量（vocab/shopping_merge.yaml）的獨立算法 ----------
+MG = yaml.safe_load((ROOT / 'vocab/shopping_merge.yaml').read_text(encoding='utf-8'))
+MGROUP = {}          # concept → group
+for _g in MG['groups']:
+    for _mem in _g['members']:
+        MGROUP[_mem['concept']] = (_g, _mem)
+SMALL = MG['small_amount']
+
+def m_form(mem, label):
+    for f in mem.get('forms') or []:
+        if f['contains'] in label:
+            return f['form']
+    return mem['form']
+
+def m_buy(g, c, u, v, label):
+    best = None
+    for e in g.get('conv') or []:
+        if e['unit'] != u: continue
+        if e.get('concept') and e['concept'] != c: continue
+        if e.get('when_label_contains') and e['when_label_contains'] not in label: continue
+        spec = (1 if e.get('concept') else 0) + (1 if e.get('when_label_contains') else 0)
+        if best is None or spec > best[0]: best = (spec, float(e['buy_per_unit']))
+    return v * best[1] if best else None
+
+def m_note(i, v, u):
+    q = i.get('qty') or {}
+    if v is not None:
+        w = B.unit_word(u, i.get('label') or '') or {'whole_bird': '隻', 'can': '罐'}.get(u, u)
+        return f'{round(v, 2):g} {w}'.strip()
+    if (q.get('min') is not None or q.get('max') is not None) and q.get('unit') and q['unit'] not in D.NOT_AMOUNT:
+        w = B.unit_word(q['unit'], i.get('label') or '') or {'whole_bird': '隻', 'can': '罐'}.get(q['unit'], q['unit'])
+        a, bb = q.get('min'), q.get('max')
+        return f'{a:g}–{bb:g} {w}' if a is not None and bb is not None else f'{(a if a is not None else bb):g} {w}'
+    if q.get('qualitative'):
+        return str(q['qualitative'])
+    return None
+
+def m_display(g, total):
+    """合併行的數量文字"""
+    if g['unit'] != 'g' and g['unit_word'] in COUNTW:
+        c = max(1, math.ceil(total - 1e-6))
+        return ('約 ' if abs(c - total) > 1e-6 else '') + f'{c} {g["unit_word"]}'
+    return fmt_total_unit(total, g['unit'], g['unit_word'])
+
+def fmt_total_unit(total, b, label):
+    if b in ('g', 'ml'):
+        if total >= 1000:
+            n = rnd(total / 100) / 10; unit = '公斤' if b == 'g' else '公升'; ch = abs(n * 1000 - total) > 0.5
+        else:
+            step = 0.5 if total < 10 else 5; n = rnd(total / step) * step or step; unit = label; ch = abs(n - total) > 0.05
+    else:
+        n = rnd(total) if total >= 5 else max(0.5, rnd(total * 2) / 2); unit = label; ch = abs(n - total) > 0.01
+    return ('約 ' if ch else '') + numtxt(n) + ' ' + unit
+
+def small_text(c, grams):
+    if not (grams and 0 < grams < SMALL['under_g']): return None
+    if c in SMALL.get('handful', []): return SMALL['handful_text']
+    if c in SMALL.get('pinch', []): return SMALL['default_text']
+    return None
+
 def expected(menu, staples_on=(), n=0):
     """回傳 {材料編號 → (分區, 名稱, 數量文字, 是否可省)}"""
     rows = {}
@@ -155,6 +216,55 @@ def expected(menu, staples_on=(), n=0):
             parts += r['ex']
             txt = ' ＋ '.join(parts) or '適量'
         out[c] = (r['cat'], B.VZH.get(c) or c, txt, r['opt'], r['sc'])
+    # 形態合併：成員合成一行，名稱用「要買的東西」
+    uses_by_parent = {}
+    for g in MG['groups']:
+        mems = [m['concept'] for m in g['members']]
+        present = [c for c in mems if c in out]
+        if not present: continue
+        parent = mems[0]
+        opt = all(out[c][3] for c in present); sc = any(out[c][4] for c in present)
+        ex = []
+        for c in present:
+            for x in rows[c]['ex']:
+                if x not in ex: ex.append(x)
+        total, has = 0.0, False; uses = []
+        for s_ in menu:
+            fa = factor(s_, n); byform = {}; forms = []; dish_has = False
+            for c, i in lines_of(models[s_]):
+                if c not in mems: continue
+                if item[c].get('staple') and c not in staples_on: continue
+                dish_has = True
+                v, u = qv(i); label = i.get('label') or ''
+                form = m_form(MGROUP[c][1], label)
+                if v is not None:
+                    b = m_buy(g, c, u, v, label)
+                    if b is not None: byform[form] = byform.get(form, 0) + b * fa
+                nt = m_note(i, v, u)
+                t = form + (' ' + scale_text(nt, fa) if nt else '')
+                if t not in forms: forms.append(t)
+            if dish_has:
+                uses.append((models[s_]['name'], forms))
+                vals = list(byform.values())
+                if vals:
+                    total += max(vals) if g.get('within_dish') == 'max' else sum(vals); has = True
+        for c in present: del out[c]
+        parts = []
+        if has and total > 0:
+            st = small_text(parent, total) if g['unit'] == 'g' else None
+            parts.append(st or m_display(g, total))
+        parts += ex
+        txt = ' ＋ '.join(parts) or '適量'
+        out[parent] = (item[parent]['category'], g['buy'], txt, opt, sc)
+        uses_by_parent[parent] = uses
+    # 小量：香草、香料未滿 5 公克 → 少許／1 小把
+    for c in list(out):
+        if c in uses_by_parent or c not in rows: continue
+        r = rows[c]
+        if BASE.get(c) == 'g' and r['has'] and not r['ex']:
+            st = small_text(c, r['tot'])
+            if st: out[c] = (out[c][0], out[c][1], st, out[c][3], out[c][4])
+    expected.uses = uses_by_parent
     return out
 
 def flatten_result(res):
@@ -260,7 +370,7 @@ for n_, (_, a0, _) in gr0.items():
         if not m2: continue
         v0, v2 = float(m0.group(1)), float(m2.group(1)) * (1000 if m2.group(2) in ('公斤', '公升') else 1)
         ok(abs(v2 - 2 * v0) <= (max(5, 0.06 * 2 * v0) if m0.group(2) in ('公克', '毫升') else 0.01), f'希臘檸檬雞湯 {n_}：1 人份 {a0} → 2 人份 {gr2[n_][1]} 不是兩倍'); chk += 1
-ok(chk >= 5, f'希臘檸檬雞湯抽查的項目太少 {chk}')
+ok(chk >= 3, f'希臘檸檬雞湯抽查的項目太少 {chk}')   # 檸檬汁、檸檬皮、檸檬片合成 1 行後，有數字的項目由 5 個變 3 個
 print(f'  換算比對 {sc_checked} 個項目；希臘檸檬雞湯抽查 {chk} 項')
 # 份量 3 → 2：每樣是原本的 2/3（舉三杯雞若份量為 3）
 for slug in [s for s in models if sv_of(s) == 3][:1]:
@@ -287,9 +397,9 @@ ok(g['新鮮辣椒'] == ('蔬菜', '適量', True), f'抽查1 新鮮辣椒「少
 # 抽查 2：兩道菜都用到同一種材料時要加總
 two = merge_cli(['sanbei_ji', 'chao_kongxincai'])
 tg, _ = flatten_result(two)
-ok(tg['蒜'][1].startswith('約 15'), f'抽查2 蒜 13⅓ 瓣＋2 瓣 ≈ 15 瓣：{tg["蒜"]}')
+ok(tg['蒜'][1] == '約 16 瓣', f'抽查2 蒜 13⅓ 瓣＋2 瓣 ≈ 15.3 瓣，購買單位「瓣」往上取整數 → 約 16 瓣：{tg["蒜"]}')
 one = flatten_result(merge_cli(['sanbei_ji']))[0]
-ok(one['蒜'][1].startswith('約 13'), f'抽查2 單獨三杯雞蒜 ≈ 13 瓣：{one["蒜"]}')
+ok(one['蒜'][1] == '約 14 瓣', f'抽查2 單獨三杯雞蒜 40 公克 ≈ 13.3 瓣，往上取整數 → 約 14 瓣：{one["蒜"]}')
 # 抽查 3：義大利麵三道，看有沒有把油、鹽、水、黑胡椒（常備）和水排除
 pg, _ = flatten_result(merge_cli(MENUS[1]))
 ok(not any(n in pg for n in ('水', '食用油', '鹽', '海鹽', '粗鹽', '黑胡椒')), f'抽查3 常備材料沒有排除：{[n for n in ("水", "食用油", "鹽", "海鹽", "粗鹽", "黑胡椒") if n in pg]}')

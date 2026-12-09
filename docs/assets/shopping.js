@@ -46,11 +46,13 @@
         var r = bucket[ci] || (bucket[ci] = { ci: ci, name: con.n, cat: con.c, total: 0, hasV: false, approx: false, extras: [], opt: true, dishes: [], scaled: false });
         if (v !== null && v !== undefined) { r.total += v * fa; r.hasV = true; if (f & 2) r.approx = true; }
         if (fa !== 1) r.scaled = true;
+        if (n) r.ppl = true;
         if (x) r.extras.push(scaleText(x, fa));
         if (!(f & 1)) r.opt = false;
         if (r.dishes.indexOf(d.n) < 0) r.dishes.push(d.n);
       });
     });
+    foldGroups(data, slugs, bySlug, rows, staples, staplesOn, n);
     var take = {};
     Object.keys(rows).forEach(function (k) { take[k] = rows[k]; });
     Object.keys(staples).forEach(function (k) { if (staplesOn[k]) take[k] = staples[k]; });
@@ -66,11 +68,91 @@
     };
   }
 
+  // 形態合併（vocab/shopping_merge.yaml）：同一樣要買的東西、不同形態（檸檬汁、檸檬皮、檸檬片）合成一行，
+  // 名稱用要買的東西，數量換成購買單位；同一道菜裡同時用到幾種形態時，依 within（max／sum）算，不同道菜再相加。
+  // 合併行底下的小字：每道菜用的形態與份量（照食譜寫的數字與單位，換算人數時按比例乘）。
+  function groupOf(data) {
+    var m = {};
+    (data.merge || []).forEach(function (g) { g.m.forEach(function (ci) { m[ci] = g; }); });
+    return m;
+  }
+  function foldGroups(data, slugs, bySlug, rows, staples, staplesOn, n) {
+    (data.merge || []).forEach(function (g) {
+      var present = g.m.filter(function (ci) { return rows[ci] || staples[ci]; });
+      if (!present.length) return;
+      var stapleGroup = present.some(function (ci) { return staples[ci]; });
+      var parent = g.p, bucket = stapleGroup ? staples : rows;
+      var r = { ci: parent, name: g.n, cat: data.con[parent].c, total: 0, hasV: false, approx: false, extras: [], opt: true, dishes: [], scaled: false,
+                grp: g, uses: [], unknown: false };
+      present.forEach(function (ci) {
+        [rows, staples].forEach(function (b) {
+          var o = b[ci]; if (!o) return;
+          if (!o.opt) r.opt = false;
+          o.extras.forEach(function (x) { if (r.extras.indexOf(x) < 0) r.extras.push(x); });
+          delete b[ci];
+        });
+      });
+      var total = 0, hasNum = false;
+      slugs.forEach(function (s) {
+        var d = bySlug[s]; if (!d) return;
+        var fac = factorOf(d, n), byForm = {}, forms = [], dishHas = false, dishNum = false;
+        d.l.forEach(function (ln) {
+          if (g.m.indexOf(ln[0]) < 0 || ln.length < 5) return;
+          dishHas = true;
+          var form = ln[4], buy = ln[5], nt = ln.length > 6 ? ln[6] : null;
+          if (buy !== null && buy !== undefined) { byForm[form] = (byForm[form] || 0) + buy * fac; dishNum = true; }
+          var txt = form + (nt ? ' ' + scaleText(nt, fac) : '');
+          if (forms.indexOf(txt) < 0) forms.push(txt);
+        });
+        if (!dishHas) return;
+        if (r.dishes.indexOf(d.n) < 0) r.dishes.push(d.n);
+        r.uses.push({ dish: d.n, forms: forms });
+        if (fac !== 1) r.scaled = true;
+        if (n) r.ppl = true;
+        var vals = Object.keys(byForm).map(function (k) { return byForm[k]; });
+        if (vals.length) {
+          var dv = g.within === 'max' ? Math.max.apply(null, vals) : vals.reduce(function (a, b) { return a + b; }, 0);
+          total += dv; hasNum = true;
+        }
+      });
+      if (hasNum) { r.total = Math.round(total * 1e4) / 1e4; r.hasV = true; r.approx = Math.abs(total - Math.round(total)) > 1e-6 || g.u !== data.con[parent].b; }
+      bucket[parent] = r;
+    });
+  }
+
+  // 小量：換算人數後未滿 5 公克的香草、香料 → 「少許」；葉菜類香草 → 「1 小把」
+  function smallText(data, r, grams) {
+    var sm = data.small; if (!sm) return '';
+    if (!(grams > 0 && grams < sm.g)) return '';
+    if (sm.handful.indexOf(r.ci) >= 0) return sm.hand;
+    if (sm.pinch.indexOf(r.ci) >= 0) return sm.few;
+    return '';
+  }
+
   // 一行材料右邊的數量文字
   function amountText(data, r) {
     if (r.mode === 1) return '';
     var con = data.con[r.ci], parts = [];
+    if (r.grp) {
+      var g = r.grp;
+      if (r.hasV && r.total > 0) {
+        var st = g.u === 'g' ? (r.extras.length ? '' : smallText(data, r, r.total)) : '';
+        if (st) parts.push(st);
+        else if (COUNT.indexOf(g.w) >= 0 && g.u !== 'g') {
+          var c = Math.max(1, Math.ceil(r.total - 1e-6));
+          parts.push((Math.abs(c - r.total) > 1e-6 ? '約 ' : '') + c + ' ' + g.w);
+        } else {
+          var q2 = roundAmt(r.total, g.u), u2 = q2.unit || g.w;
+          parts.push(((r.approx || q2.changed) ? '約 ' : '') + numText(q2.n) + ' ' + u2);
+        }
+      }
+      r.extras.forEach(function (x) { parts.push(x); });
+      var tg = parts.join(' ＋ ');
+      return tg || '適量';
+    }
     if (r.hasV && r.total > 0) {
+      var smt = con.b === 'g' ? (r.extras.length ? '' : smallText(data, r, r.total)) : '';
+      if (smt) { parts.push(smt); r.extras.forEach(function (x) { parts.push(x); }); return parts.join(' ＋ '); }
       var q, unit;
       if (r.scaled && isCount(con)) { q = { n: Math.max(1, Math.ceil(r.total - 1e-9)), unit: null, changed: false }; unit = con.w; }
       else { q = roundAmt(r.total, con.b); unit = q.unit || con.w; }
@@ -81,18 +163,27 @@
     return t || '適量';
   }
 
+  // 合併行底下的小字：「希臘檸檬雞湯：檸檬汁 24 公克、檸檬皮 10 公克、檸檬片 1 片；…」
+  function usesText(r) {
+    if (!r.grp || !r.uses || !r.uses.length) return '';
+    var plain = r.uses.every(function (u) { return u.forms.every(function (f) { return f.split(' ')[0] === r.name; }); });
+    if (plain) return '';   // 每道菜都只寫要買的東西本身（例如「雞蛋 2 顆」），沒有另外的形態，不重複列
+    return r.uses.map(function (u) { return u.dish + '：' + u.forms.join('、'); }).join('；');
+  }
+
   function toText(data, res, skip) {
     skip = skip || {};
     var lines = ['買菜清單（' + res.dishes.length + ' 道菜）：' + res.dishes.map(function (d) { return d.n; }).join('、')];
     if (res.scaled && res.n) lines.push('已換算成 ' + res.n + ' 人份');
     res.groups.forEach(function (g) {
       lines.push('', '【' + g.cat + '】');
-      g.items.forEach(function (r) { if (skip[r.ci]) return; var a = amountText(data, r); lines.push('□ ' + r.name + (r.opt ? '（可省）' : '') + (a ? '　' + a : '')); });
+      g.items.forEach(function (r) { if (skip[r.ci]) return; var a = amountText(data, r); lines.push('□ ' + r.name + (r.opt ? '（可省）' : '') + (a ? '　' + a : ''));
+        var u = usesText(r); if (u) lines.push('　・' + u); });
     });
     return lines.join('\n');
   }
 
-  return { roundAmt: roundAmt, scaleText: scaleText, factorOf: factorOf, merge: merge, amountText: amountText, toText: toText };
+  return { roundAmt: roundAmt, scaleText: scaleText, factorOf: factorOf, merge: merge, amountText: amountText, toText: toText, usesText: usesText };
 });
 
 (function () {
@@ -150,7 +241,9 @@
         cb.type = 'checkbox'; cb.dataset.ci = r.ci; cb.checked = !!bought[r.ci];
         cb.addEventListener('change', function () { bought[r.ci] = cb.checked; });
         var span = el('span', 'sl-name'); span.appendChild(el('span', 'sl-nm', r.name + (r.opt ? '（可省）' : '')));
-        span.appendChild(el('span', 'sl-for', '用在：' + r.dishes.join('、')));
+        var ut = Z.usesText(r);
+        if (ut) span.appendChild(el('span', 'sl-uses', ut));   // 小字已列出每道菜，不再重複「用在：…」
+        else span.appendChild(el('span', 'sl-for', '用在：' + r.dishes.join('、')));
         label.appendChild(cb); label.appendChild(span); li.appendChild(label);
         var a = Z.amountText(data, r); if (a) li.appendChild(el('span', 'ing-qty sl-amt', a));
         ul.appendChild(li);

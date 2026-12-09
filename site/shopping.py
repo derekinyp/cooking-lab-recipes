@@ -54,6 +54,7 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
     meta = _load('ingredient_meta.yaml')
     conv = _load('unit_conv.yaml')
     cv = D.Conv(conv)
+    mg = _load('shopping_merge.yaml') if (ROOT / 'vocab' / 'shopping_merge.yaml').exists() else {}
     cat_names = [c['name'] for c in meta['categories']]
     cat_idx = {n: k for k, n in enumerate(cat_names)}
     mode_of = {c['name']: c['list_mode'] for c in meta['categories']}
@@ -113,6 +114,29 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
         g = cv.grams(c, u, v); per_b = cv.per.get(c, {}).get(b)
         return (g / per_b, True) if g is not None and per_b else (None, None)
 
+    # 形態合併：成員概念 → 組；合併組成員的行多帶第 5、6 格 [形態說法, 換成購買單位的量]
+    grp_of = {}
+    for g in mg.get('groups') or []:
+        for mem in g['members']:
+            grp_of[mem['concept']] = (g, mem)
+
+    def form_of(mem, label):
+        for f in mem.get('forms') or []:
+            if f['contains'] in label:
+                return f['form']
+        return mem['form']
+
+    def buy_amount(g, c, u, v, label):
+        """把這一行換成這一組的購買單位；換不了回傳 None。挑「概念＋單位＋名稱條件」最明確的那一條換算。"""
+        best = None
+        for e in g.get('conv') or []:
+            if e['unit'] != u: continue
+            if e.get('concept') and e['concept'] != c: continue
+            if e.get('when_label_contains') and e['when_label_contains'] not in label: continue
+            spec = (1 if e.get('concept') else 0) + (1 if e.get('when_label_contains') else 0)
+            if best is None or spec > best[0]: best = (spec, float(e['buy_per_unit']))
+        return v * best[1] if best else None
+
     out_dishes = []
     for m, ls in per_dish:
         lines = []
@@ -120,6 +144,7 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
             ci = con_idx[c]
             q, v, u = _q(i)
             flags = 1 if i.get('optional') else 0
+            n0 = len(lines)
             is_list = mode_of.get(item[c]['category']) == '列量'
             if v is None:
                 mn, mx = q.get('min'), q.get('max')
@@ -130,24 +155,49 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                     lines.append([ci, None, flags, f'{a}–{b_} {w}'.strip() if a and b_ else f'{a or b_} {w}'.strip()])
                 else:
                     lines.append([ci, None, flags, None])        # 適量、少許、沒寫量：只列名稱
-                continue
-            if not is_list:
+            elif not is_list:
                 lines.append([ci, None, flags, None])            # 調味料、油、酒、湯底：只列名稱，不加總
-                continue
-            nv, approx = to_base(c, u, v)
-            if nv is None:
-                w = unit_word(u, i.get('label') or '') or UNIT_FALLBACK.get(u, u)
-                lines.append([ci, None, flags, ('{:g}'.format(round(v, 2)) + ' ' + w)])
-                continue
-            if approx:
-                flags |= 2
-            lines.append([ci, round(nv, 3), flags, None])
+            else:
+                nv, approx = to_base(c, u, v)
+                if nv is None:
+                    w = unit_word(u, i.get('label') or '') or UNIT_FALLBACK.get(u, u)
+                    lines.append([ci, None, flags, ('{:g}'.format(round(v, 2)) + ' ' + w)])
+                else:
+                    if approx:
+                        flags |= 2
+                    lines.append([ci, round(nv, 3), flags, None])
+            if c in grp_of and len(lines) > n0:
+                g_, mem_ = grp_of[c]
+                label_ = i.get('label') or ''
+                ba = buy_amount(g_, c, u, v, label_) if v is not None else None
+                # 第 7 格：小字裡「這道菜怎麼用」的份量（照食譜寫的數字與單位，換算人數時在網頁裡按比例乘）
+                nt = None
+                if v is not None:
+                    w_ = unit_word(u, label_) or UNIT_FALLBACK.get(u, u)
+                    vv_ = round(v, 2)
+                    vt_ = f'{vv_:g}'
+                    nt = f'{vt_} {w_}'.strip()
+                elif lines[-1][3]:
+                    nt = lines[-1][3]
+                elif q.get('qualitative'):
+                    nt = str(q['qualitative'])
+                lines[-1] = lines[-1] + [form_of(mem_, label_), round(ba, 4) if ba is not None else None, nt]
         rec = search_record(m)
         sv = (m['r'].get('servings') or {}).get('value')
         out_dishes.append({'s': m['slug'], 'n': m['name'], 'r': region_label(m), 'l': lines, 'q': rec,
                            'sv': (int(sv) if float(sv) == int(sv) else sv) if sv else None})
+    merge_out = []
+    for g in mg.get('groups') or []:
+        mem = [con_idx[x['concept']] for x in g['members'] if x['concept'] in con_idx]
+        if len(mem) < 2: continue
+        parent = con_idx.get(g['members'][0]['concept'])
+        merge_out.append({'k': g['key'], 'n': g['buy'], 'w': g['unit_word'], 'u': g['unit'], 'within': g.get('within_dish', 'sum'), 'p': parent, 'm': mem})
+    small = mg.get('small_amount') or {}
+    small_out = {'g': small.get('under_g', 5), 'few': small.get('default_text', '少許'), 'hand': small.get('handful_text', '1 小把'),
+                 'handful': [con_idx[c] for c in small.get('handful') or [] if c in con_idx],
+                 'pinch': [con_idx[c] for c in small.get('pinch') or [] if c in con_idx]}
     return {'cats': [{'n': c['name'], 'm': 0 if c['list_mode'] == '列量' else 1} for c in meta['categories']],
-            'con': con, 'dishes': out_dishes}
+            'con': con, 'dishes': out_dishes, 'merge': merge_out, 'small': small_out}
 
 
 def shopping_page(data, head, topbar, FOOT, E, asset_href, pick_html='', cards_html=''):
