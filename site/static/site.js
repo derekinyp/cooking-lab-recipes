@@ -75,7 +75,7 @@
     input.addEventListener('keydown',function(e){if(e.key==='Enter'){input.blur();}});
     clr.addEventListener('click',function(){input.value='';run();input.focus();});
     boxes.forEach(function(b){b.addEventListener('change',function(){syncTree(b);run();});});
-    go.addEventListener('click',function(){fd.querySelector('.fbox').open=false;(none.hidden?grid:none).scrollIntoView({behavior:'smooth',block:'start'});});
+    go.addEventListener('click',function(){fd.querySelector('.fbox').open=false;var sb=document.getElementById('sl-selbox');(none.hidden?(sb&&sb.querySelector('#sl-chips li')?sb:grid):none).scrollIntoView({behavior:'smooth',block:'start'});});
     fd.querySelector('.f-reset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;b.indeterminate=false;});run();});
     run();})();}
   var KEY=window.ZD_KEY; if(!KEY) return;

@@ -26,6 +26,7 @@ run test_filter_click.py    python3 tests/test_filter_click.py
 run test_report_page.py     python3 tests/test_report_page.py
 run test_ext_data.py        python3 tests/test_ext_data.py
 run test_shopping.py        python3 tests/test_shopping.py
+run test_shopping_cards.py  python3 tests/test_shopping_cards.py
 if [ -f /workspace/cooking-system/pipeline/tools/lint_recipe.py ]; then
   run "lint_recipe.py --published" python3 /workspace/cooking-system/pipeline/tools/lint_recipe.py --published --site "$ROOT"
 fi
