@@ -3,7 +3,19 @@ html{scroll-behavior:smooth}
 body.zd{line-height:var(--leading-body)}
 a{color:var(--color-text-link)}
 .top{position:sticky;top:0;z-index:5;background:var(--color-surface-canvas);border-bottom:2px solid var(--color-border-strong)}
-.top-in{max-width:960px;margin:0 auto;padding:var(--space-3) var(--space-5);display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap}
+.top-in{margin:0 auto;padding:var(--space-3) var(--space-5);display:flex;align-items:center;gap:var(--space-4);flex-wrap:nowrap}
+/* 導覽列：整個頁首寬度、單列；放不下時（手機或窄視窗）在導覽區內橫向捲動，右緣淡出提示還有更多（捲到底就消失） */
+.top-navwrap{position:relative;display:flex;min-width:0;flex:0 1 auto;timeline-scope:--topnav}
+.top-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-timeline:--topnav x}
+.top-nav::-webkit-scrollbar{display:none}
+.top-nav>a{flex:0 0 auto;white-space:nowrap}
+.top-nav>a:focus-visible{outline-offset:-5px}
+.top-in>.top-back,.top-in>.brand-lockup{flex:0 0 auto;white-space:nowrap}
+.top-navwrap::after{content:"";position:absolute;top:0;right:0;bottom:0;width:var(--space-7);pointer-events:none;opacity:0;background:linear-gradient(to right,transparent,var(--color-surface-canvas) 85%)}
+@keyframes topnav-fade{from{opacity:1}to{opacity:0}}
+@supports (animation-timeline:scroll()){.top-navwrap:not(.nav-js)::after{opacity:1;animation:topnav-fade linear both;animation-timeline:--topnav;animation-range:calc(100% - var(--space-6)) 100%}}
+.top-navwrap.nav-js[data-more="1"]::after{opacity:1}
+.top-conv[aria-current="page"]{background:var(--color-brand-tint)}
 .top-back,.top-conv{font-size:var(--zd-font-label);font-weight:var(--weight-bold);min-height:44px;display:inline-flex;align-items:center;padding:0 var(--space-3);border-radius:var(--radius-pill);border:2px solid var(--color-brand-default);color:var(--color-brand-default);background:var(--color-surface-default);text-decoration:none}
 
 /* 全站精簡品牌列：圖示＋名稱＋英文 ChenTa's Kitchen；配色用胡桃木／樺木 */
@@ -208,7 +220,9 @@ a{color:var(--color-text-link)}
 .dc-meta{color:var(--color-text-subtle);margin:0}
 .dish-card[hidden]{display:none}
 @media (max-width:760px){
-  .top-in{padding:var(--space-2) var(--space-3);gap:var(--space-2)}
+  .top-in{padding:var(--space-2) var(--space-3);gap:var(--space-2);flex-wrap:wrap}
+  .brand-lockup{min-height:44px}
+  .top-navwrap{flex:1 1 100%}
   .wrap{padding:var(--space-4) var(--space-3) var(--space-7)}
   .hero{padding:var(--space-5)}
   .meta{grid-template-columns:1fr 1fr}

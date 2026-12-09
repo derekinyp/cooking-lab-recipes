@@ -291,6 +291,51 @@ with sync_playwright() as p:
         ok(pg.locator('#fr-out .fr-dish-a').first.evaluate('e => e.getBoundingClientRect().height') >= 44, f'{label}: 菜名連結太矮')
         ok(not errs, f'{label}: 有錯誤訊息 {errs[:2]}')
         ctx.close()
+    # ---------- F 補充點擊：同義詞、只差 1 樣／2 樣要寫對缺什麼、清空 ----------
+    print('== F 補充點擊')
+    # 人工照食譜原文查過的缺料（手上有番茄、雞蛋）：馬鈴薯蛋餅主料是馬鈴薯＋雞蛋；班尼迪克蛋主料是英式瑪芬＋加拿大培根或火腿＋雞蛋；石鍋拌飯主料是米＋牛絞肉＋雞蛋
+    SPOT1 = {'tortilla_de_patatas': '還差：馬鈴薯'}
+    SPOT2 = {'eggs_benedict': '還差：英式瑪芬、加拿大培根或火腿', 'shi_guo_ban_fan': '還差：白米、牛絞肉'}
+    def dish_li(pg, slug): return pg.locator(f'#fr-out .fr-dish:has(a[href="recipes/{slug}.html"])')
+    for label, vw, vh in (('桌機 1280', 1280, 900), ('手機 390', 390, 844)):
+        ctx = b.new_context(viewport={'width': vw, 'height': vh}, locale='zh-TW'); pg = ctx.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.goto(URL); pg.wait_for_load_state('load')
+        seen = {}
+        for term in ('蕃茄', '番茄', '西紅柿'):
+            pg.fill('#fr-q', term)
+            sug = pg.locator('#fr-sug button').all_inner_texts()
+            ok(sug and sug[0] == '番茄', f'{label}: 打「{term}」第一個選項應是番茄，實際 {sug[:3]}')
+            pg.locator('#fr-sug button').first.click()
+            ok(pg.locator('#fr-chips li').count() == 1 and '番茄' in pg.locator('#fr-chips').inner_text(), f'{label}: 「{term}」加入後手邊有應是番茄')
+            seen[term] = [dishes_in(pg, k) for k in range(3)]
+            ok(seen[term][0] or seen[term][1], f'{label}: 「{term}」應有結果')
+            pg.locator('#fr-clear').click()
+            ok(pg.locator('#fr-chips li').count() == 0, f'{label}: 「{term}」測完應能清空')
+        ok(seen['蕃茄'] == seen['番茄'] == seen['西紅柿'], f'{label}: 蕃茄、番茄、西紅柿三種打法的結果應完全相同')
+        pg.locator('#fr-quick button', has_text='雞蛋').first.click()
+        pg.fill('#fr-q', '蕃茄'); pg.locator('#fr-sug button').first.click()
+        ok(pg.locator('#fr-chips li').count() == 2, f'{label}: 番茄＋雞蛋應有 2 個食材')
+        ok('5 道' in sec(pg, 0).locator('h2').inner_text() and '13 道' in sec(pg, 1).locator('h2').inner_text() and '7 道' in sec(pg, 2).locator('h2').inner_text(),
+           f'{label}: 三區標題數量應為 5／13／7 道：{[sec(pg, k).locator("h2").inner_text() for k in range(3)]}')
+        for slug, txt in SPOT1.items():
+            ok(dish_li(pg, slug).count() == 1 and sec(pg, 1).locator(f'.fr-dish:has(a[href="recipes/{slug}.html"])').count() == 1, f'{label}: {slug} 應在「只差 1 樣」')
+            ok(dish_li(pg, slug).locator('.fr-dish-m').inner_text() == txt, f'{label}: {slug} 缺的料應寫「{txt}」，實際 {dish_li(pg, slug).locator(".fr-dish-m").inner_text()!r}')
+        for slug, txt in SPOT2.items():
+            ok(sec(pg, 2).locator(f'.fr-dish:has(a[href="recipes/{slug}.html"])').count() == 1, f'{label}: {slug} 應在「只差 2 樣」')
+            ok(dish_li(pg, slug).locator('.fr-dish-m').inner_text() == txt, f'{label}: {slug} 缺的料應寫「{txt}」，實際 {dish_li(pg, slug).locator(".fr-dish-m").inner_text()!r}')
+        want = cli('match', json.dumps(['番茄', '雞蛋'], ensure_ascii=False))
+        for k in (1, 2):
+            ms = sec(pg, k).locator('.fr-dish').evaluate_all("els => els.map(e => [e.querySelector('.fr-dish-a').getAttribute('href').replace('recipes/', '').replace('.html', ''), (e.querySelector('.fr-dish-m') || {innerText: ''}).innerText])")
+            ok(len(ms) > 0 and all(m[1].startswith('還差：') and len(m[1][3:].split('、')) == k for m in ms), f'{label}: 「只差 {k} 樣」每道菜都應剛好列出 {k} 樣缺的料')
+            ok(all(dict(ms)[d['s']] == '還差：' + '、'.join(d['miss']) for d in want[k] if d['s'] in dict(ms)), f'{label}: 「只差 {k} 樣」畫面寫的缺料與演算結果不同')
+        ok(sec(pg, 0).locator('.fr-dish-m').count() == 0, f'{label}: 「現在就能做」不該有缺料')
+        # 清空
+        pg.locator('#fr-clear').click()
+        ok(pg.locator('#fr-chips li').count() == 0 and pg.locator('#fr-out .fr-sec').count() == 0 and '還沒加入食材' in pg.locator('#fr-haveempty').inner_text() and '#i=' not in pg.url, f'{label}: 清空後應回到空狀態')
+        ok(pg.locator('#fr-quick button[aria-pressed="true"]').count() == 0, f'{label}: 清空後常用食材不該還是選取狀態')
+        ok(not errs, f'{label}: 有錯誤訊息 {errs[:2]}')
+        ctx.close()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False, locale='zh-TW'); pg = ctx.new_page()
     pg.goto(URL); pg.wait_for_load_state('load')
     ok(not pg.locator('#fr-app').is_visible() and '互動功能' in pg.locator('main').inner_text(), '沒有互動功能時要顯示說明')

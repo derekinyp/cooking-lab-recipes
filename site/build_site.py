@@ -736,7 +736,7 @@ def topbar(depth='', back=True):
     rep = f'<a class="top-conv" href="{depth}{REPORT_HREF}">菜系分析</a>'
     shp = f'<a class="top-conv" href="{depth}{SHOPPING_HREF}">{SHOPPING_TITLE}</a>'
     frg = f'<a class="top-conv" href="{depth}{FRIDGE_HREF}">{FRIDGE_TITLE}</a>'
-    links = f'{nav}{wk}{shp}{frg}{sea}{conv}{rep}'
+    links = f'{nav}<div class="top-navwrap"><nav class="top-nav" aria-label="主選單">{wk}{shp}{frg}{sea}{conv}{rep}</nav></div><script src="{asset_href(depth, "nav.js")}" defer></script>'
     lockup = (
         f'<a class="brand-lockup" href="{depth}index.html">'
         f'{BRAND_MARK}'
@@ -1380,6 +1380,7 @@ def main():
     shutil.copy(SITE / 'static/report.js', OUT / 'assets/report.js')
     shutil.copy(SITE / 'static/shopping.js', OUT / 'assets/shopping.js')
     shutil.copy(SITE / 'static/fridge.js', OUT / 'assets/fridge.js')
+    shutil.copy(SITE / 'static/nav.js', OUT / 'assets/nav.js')
     if (SITE / 'static/report').exists(): shutil.copytree(SITE / 'static/report', OUT / 'assets/report')
     shutil.copy(SITE / 'vendor/fuse.min.js', OUT / 'assets/fuse.min.js')
     photos = SITE / 'static' / 'photos'
