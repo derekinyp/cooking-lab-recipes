@@ -148,26 +148,22 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
             'con': con, 'dishes': out_dishes}
 
 
-def shopping_page(data, head, topbar, FOOT, E, asset_href):
+def shopping_page(data, head, topbar, FOOT, E, asset_href, pick_html='', cards_html=''):
     """買菜清單頁。沒有 JavaScript 時只顯示說明，並引導到各道菜自己的購物清單。"""
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     n = len(data['dishes'])
     body = f'''{topbar('')}
-<main class="wrap">
+<main class="wrap sl-main">
 <header class="hero card"><p class="zd-kicker">買菜清單</p><h1 class="dish-name">挑幾道菜，一次買齊</h1>
 <p class="intro">把這幾天想做的菜選進來，相同的材料會合併成一張清單，照分區去買就不會漏。油、鹽、醬油這類家裡常備的先不列，需要再自己加。</p></header>
 <noscript><p class="card sl-card">這一頁需要瀏覽器的互動功能才能挑菜，目前好像被關掉了。改用各道菜的頁面也行，上面都有自己的購物清單。</p></noscript>
 <div id="sl-app" hidden>
-<section class="card sl-card" aria-labelledby="sl-pick-h">
-<h2 class="finder-h" id="sl-pick-h"><label for="sl-q">挑菜</label></h2>
-<div class="search-row"><input id="sl-q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="輸入菜名或食材，例如：三杯雞、高麗菜">
-<button type="button" class="search-clear" id="sl-qclear" hidden>清除</button></div>
-<p class="finder-tip" id="sl-tip">共 {n} 道菜可選。找到後按「加入」。</p>
-<ul class="sl-results" id="sl-results" aria-label="搜尋結果"></ul>
-</section>
-<section class="card sl-card" aria-labelledby="sl-sel-h">
+{pick_html}
+<p class="none-hit card" hidden>找不到相符的菜，試試少打幾個字，或清除篩選。</p>
+<ul class="dish-grid sl-grid" id="dish-grid">{cards_html}</ul>
+<section class="card sl-card" id="sl-selbox" aria-labelledby="sl-sel-h">
 <h2 class="finder-h" id="sl-sel-h">已選的菜<span class="sl-n" id="sl-seln"></span></h2>
-<p class="finder-tip" id="sl-selempty">還沒選菜。上面搜尋菜名或食材，按「加入」。</p>
+<p class="finder-tip" id="sl-selempty">還沒選菜。在上面搜尋或用分類找，按卡片上的「加入」。</p>
 <ul class="sl-chips" id="sl-chips" aria-label="已選的菜"></ul>
 <div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary" id="sl-clear" hidden>全部清空</button><span class="shop-msg" id="sl-status" role="status" aria-live="polite"></span></div>
 </section>
@@ -181,11 +177,13 @@ def shopping_page(data, head, topbar, FOOT, E, asset_href):
 <p class="zd-small">寫「約」的是用常見重量換算的，買的時候抓個大約就好。標「適量」「少許」的材料只列名稱，不加總。肉、魚請攤商或看包裝上的重量，不用秤。</p>
 </section>
 </div>
+<button type="button" class="zd-btn zd-btn--primary sl-fab" id="sl-fab" hidden>看清單（0 道）</button>
 </main>
 {FOOT}
 <script type="application/json" id="shop-data">{blob}</script>
 <script src="assets/fuse.min.js"></script>
 <script src="{asset_href('', 'find.js')}"></script>
+<script src="{asset_href('', 'site.js')}"></script>
 <script src="{asset_href('', 'shopping.js')}"></script>
 </body></html>'''
     return head('買菜清單｜振達廚房', '', page=SHOPPING_HREF) + body

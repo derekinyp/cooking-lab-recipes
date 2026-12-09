@@ -238,9 +238,12 @@ M1_EXP = {v[1]: v for v in expected(M1).values()}
 def rows(pg):
     return pg.evaluate("() => [...document.querySelectorAll('#sl-list .sl-row')].map(li => ({n: li.querySelector('.sl-nm').textContent, a: (li.querySelector('.sl-amt') || {}).textContent || '', g: li.closest('.shop-g').querySelector('h3').textContent}))")
 
+SLUG = {'三杯雞': 'sanbei_ji', '蒜炒空心菜': 'chao_kongxincai', '乾煸四季豆': 'ganbian_sijidou'}
+
 def search_add(pg, term, name):
-    pg.fill('#sl-q', term)
-    btn = pg.locator('#sl-results li', has_text=name).locator('.sl-add').first
+    """F4b：用首頁的找菜搜尋框找菜，再按卡片上的「加入」。"""
+    pg.fill('#q', term); pg.wait_for_timeout(300)
+    btn = pg.locator(f'#dish-grid li[data-slug="{SLUG[name]}"]:not([hidden]) .sl-pick')
     ok(btn.count() == 1, f'搜尋「{term}」找不到「{name}」')
     btn.click()
 
@@ -250,7 +253,7 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={'width': vw, 'height': vh}, locale='zh-TW', permissions=['clipboard-read', 'clipboard-write'])
         pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'pinyin' not in m.text and 'Failed to load resource' not in m.text else None)   # 直接開檔案時讀音表載不到是已知現象
         pg.goto(URL); pg.wait_for_load_state('load')
         ok(pg.locator('#sl-app').is_visible(), f'{label}: 有開啟互動功能時頁面要顯示')
         ok(not pg.locator('#sl-listbox').is_visible(), f'{label}: 沒選菜時不該有清單')
@@ -258,8 +261,8 @@ with sync_playwright() as p:
         # 搜尋與加入
         search_add(pg, '三杯雞', '三杯雞')
         ok(pg.locator('#sl-chips li').count() == 1 and '三杯雞' in pg.locator('#sl-chips').inner_text(), f'{label}: 加入後沒出現在已選的菜')
-        ok(pg.locator('#sl-results li', has_text='三杯雞').locator('.sl-add').is_disabled(), f'{label}: 已加入的菜按鈕要停用')
-        ok('已加入' in pg.locator('#sl-results li', has_text='三杯雞').locator('.sl-add').inner_text(), f'{label}: 已加入的菜按鈕文字')
+        cbtn = pg.locator('.sl-pick[data-s="sanbei_ji"]')
+        ok(cbtn.inner_text() == '已加入' and cbtn.get_attribute('aria-pressed') == 'true', f'{label}: 已加入的菜卡片按鈕應顯示「已加入」')
         ok(pg.locator('#sl-listbox').is_visible(), f'{label}: 選了菜要出現清單')
         n1 = len(rows(pg))
         search_add(pg, '空心菜', '蒜炒空心菜'); n2 = len(rows(pg))
@@ -309,11 +312,10 @@ with sync_playwright() as p:
         ok(pg.locator('#sl-chips li').count() == 2 and '四季豆' not in {r['n'] for r in rows(pg)}, f'{label}: 移除後清單沒更新')
         ok('已移除' in pg.locator('#sl-status').inner_text(), f'{label}: 移除後沒有提示')
         # 沒有結果
-        pg.fill('#sl-q', 'ㄅㄆㄇㄈ嗡嗡嗡'); ok('找不到' in pg.locator('#sl-results').inner_text(), f'{label}: 搜尋不到時沒有說明')
-        pg.locator('#sl-qclear').click(); ok(pg.locator('#sl-q').input_value() == '' and pg.locator('#sl-results li').count() == 0, f'{label}: 清除搜尋沒有清掉結果')
-        # Enter 直接加入第一筆
-        pg.fill('#sl-q', '白菜滷'); pg.press('#sl-q', 'Enter')
-        ok(pg.locator('#sl-chips li', has_text='白菜滷').count() == 1, f'{label}: 按 Enter 沒加入第一筆')
+        pg.fill('#q', 'ㄅㄆㄇㄈ嗡嗡嗡'); pg.wait_for_timeout(300)
+        ok(pg.locator('.none-hit').is_visible() and pg.locator('#dish-grid li:not([hidden])').count() == 0, f'{label}: 搜尋不到時沒有說明')
+        pg.locator('#finder .search-clear').click(); pg.wait_for_timeout(300)
+        ok(pg.locator('#q').input_value() == '' and pg.locator('#dish-grid li:not([hidden])').count() == 386, f'{label}: 清除搜尋沒有清掉結果')
         # 全部清空
         pg.locator('#sl-clear').click()
         ok(pg.locator('#sl-chips li').count() == 0 and not pg.locator('#sl-listbox').is_visible() and '#d=' not in pg.url, f'{label}: 全部清空沒清乾淨')
@@ -325,8 +327,7 @@ with sync_playwright() as p:
         ok(set(uig) == set(ew) and all(uig[n]['a'] == ew[n][2] for n in ew if n in uig), f'{label}: 網址帶入的清單和預期不同')
         # 版面
         ok(pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1'), f'{label}: 頁面橫向溢出')
-        pg.fill('#sl-q', '義大利麵')
-        hh = pg.locator('.sl-add').first.evaluate('e => e.getBoundingClientRect().height'); ok(hh >= 44, f'{label}: 加入按鈕高度 {hh}')
+        hh = pg.locator('.sl-pick').first.evaluate('e => e.getBoundingClientRect().height'); ok(hh >= 44, f'{label}: 加入按鈕高度 {hh}')
         ok(pg.locator('#sl-chips .sl-rm').first.evaluate('e => e.getBoundingClientRect().height') >= 40, f'{label}: 移除按鈕太小')
         ok(pg.locator('#sl-list .sl-row label').first.evaluate('e => e.getBoundingClientRect().height') >= 44, f'{label}: 清單列太矮')
         ok(not errs, f'{label}: 有錯誤訊息 {errs[:2]}')

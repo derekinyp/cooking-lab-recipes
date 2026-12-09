@@ -13,6 +13,25 @@ INDEX = (DOCS / 'index.html').resolve().as_uri()
 CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
 fails, checked = [], 0
 
+
+def local_file_missing(url):
+    """file:// 網址對應的本機檔案不存在（或不是檔案）就回 True；非 file:// 不判斷。"""
+    if not url.startswith('file:'):
+        return False
+    from urllib.parse import urlparse, unquote
+    return not Path(unquote(urlparse(url).path)).is_file()
+
+
+def on_failed(r, bad):
+    """只把真正的載入失敗算進 bad。
+    換頁時還沒載完就被取消的請求，瀏覽器回報 net::ERR_ABORTED；這種不算失敗，
+    但若該本機檔案其實不存在，仍然算失敗（缺檔不會被放過）。"""
+    if '/assets/icons/' in r.url:
+        return
+    if (r.failure or '') == 'net::ERR_ABORTED' and not local_file_missing(r.url):
+        return
+    bad.append(f'{r.failure} {r.url}')
+
 def ok(cond, msg):
     global checked
     checked += 1
@@ -53,7 +72,7 @@ with sync_playwright() as p:
         errs, bad = [], []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        pg.on('requestfailed', lambda r: bad.append(r.url) if '/assets/icons/' not in r.url else None)
+        pg.on('requestfailed', lambda r: on_failed(r, bad))
         pg.on('response', lambda r: bad.append(f'{r.status} {r.url}') if r.status >= 400 else None)
         pg.goto(INDEX); pg.wait_for_load_state('load')
         links = pg.locator('header.top a.top-conv', has_text='菜系分析')

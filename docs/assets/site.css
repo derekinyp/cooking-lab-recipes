@@ -346,6 +346,18 @@ a{color:var(--color-text-link)}
 .sl-staples .fbox-s::before{content:"＋"}
 .sl-staples .shop-list input:checked+span{text-decoration:none;color:inherit}
 .sl-card .shop-actions{flex-wrap:wrap}
+/* 買菜清單頁：卡片上的「加入／已加入」與手機浮動「看清單」 */
+.sl-grid .dish-card{display:flex;flex-direction:column}
+.sl-grid .dish-card>a{flex:1 1 auto;height:auto}
+.sl-pick{margin:0 var(--space-5) var(--space-5);min-height:48px}
+.sl-grid .dish-card.sl-on{outline:3px solid var(--color-brand-default);outline-offset:-3px}
+.sl-selbox,.sl-card{scroll-margin-top:calc(var(--space-9) + var(--space-6))}
+#sl-sel-h:focus{outline:none}
+.sl-fab{position:fixed;bottom:calc(var(--space-4) + env(safe-area-inset-bottom,0px));z-index:6;min-height:52px;padding:0 var(--space-6);border-radius:var(--radius-pill);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.sl-fab[hidden]{display:none}
+.sl-fab{left:auto;right:var(--space-4);transform:none}
+@media (max-width:760px){.sl-fab{right:var(--space-3)}}
+.sl-main{padding-bottom:calc(var(--space-9) + var(--space-9))}
 /* 冰箱找菜頁（fridge.html） */
 .fr-card{padding:var(--space-5);margin:0 0 var(--space-5)}
 #fr-app[hidden],.fr-card [hidden],.fr-card[hidden]{display:none}

@@ -76,14 +76,13 @@
 (function () {
   if (typeof document === 'undefined') return;
   var app = document.getElementById('sl-app'), blob = document.getElementById('shop-data');
-  if (!app || !blob || !window.ZDShop || !window.Fuse || !window.ZDFind) return;
+  if (!app || !blob || !window.ZDShop) return;
   var data = JSON.parse(blob.textContent), Z = window.ZDShop;
-  var recs = data.dishes.map(function (d) { return d.q; }), bySlug = {};
+  var bySlug = {};
   data.dishes.forEach(function (d) { bySlug[d.s] = d; });
-  var finder = ZDFind.create(Fuse, recs, null), pyState = 0;
   var sel = [], staplesOn = {}, bought = {};
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('sl-q'), qclear = $('sl-qclear'), results = $('sl-results'), chips = $('sl-chips'), status = $('sl-status');
+  var chips = $('sl-chips'), status = $('sl-status'), grid = document.getElementById('dish-grid');
   app.hidden = false;
 
   function say(t) { status.textContent = t; }
@@ -97,29 +96,6 @@
     m[1].split(',').forEach(function (s) { if (bySlug[s] && sel.indexOf(s) < 0) sel.push(s); });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-
-  function renderResults() {
-    results.textContent = '';
-    var term = q.value.trim(); qclear.hidden = !term;
-    if (!term) return;
-    if (!pyState && /[a-z]/i.test(term)) loadPy();
-    var hits = finder.search(term) || [];
-    if (!hits.length) { var li = el('li', 'sl-none', '找不到相符的菜，試試少打幾個字。'); results.appendChild(li); return; }
-    hits.slice(0, 12).forEach(function (h) {
-      var d = bySlug[h.slug], on = sel.indexOf(h.slug) >= 0, li = el('li', 'sl-res');
-      var t = el('span', 'sl-res-t'); t.appendChild(el('span', 'sl-res-n', d.n));
-      var why = finder.why(h), sub = [d.r, why].filter(Boolean).join('・');
-      if (sub) t.appendChild(el('span', 'sl-res-d', sub));
-      var b = el('button', 'zd-btn sl-add ' + (on ? 'zd-btn--secondary' : 'zd-btn--primary'), on ? '已加入' : '加入');
-      b.type = 'button'; b.dataset.s = h.slug; b.disabled = on; b.setAttribute('aria-label', (on ? '已加入 ' : '加入 ') + d.n);
-      li.appendChild(t); li.appendChild(b); results.appendChild(li);
-    });
-    if (hits.length > 12) results.appendChild(el('li', 'sl-none', '還有 ' + (hits.length - 12) + ' 道，多打幾個字可以縮小範圍。'));
-  }
-  function loadPy() {
-    pyState = 1;
-    fetch('assets/pinyin.json').then(function (r) { return r.json(); }).then(function (j) { finder = ZDFind.create(Fuse, recs, j); pyState = 2; renderResults(); }).catch(function () { pyState = 0; });
-  }
 
   function renderChips() {
     chips.textContent = '';
@@ -171,16 +147,43 @@
   }
   function restoreFocus(ci) { var e = document.querySelector('.sl-stap[data-ci="' + ci + '"]'); if (e) e.focus(); }
 
-  function renderAll() { renderChips(); renderList(); renderResults(); save(); }
+  // 卡片上的「加入／已加入」：和「已選的菜」標籤、清單同一份 sel
+  function renderCards() {
+    if (!grid) return;
+    [].slice.call(grid.querySelectorAll('.sl-pick')).forEach(function (b) {
+      var on = sel.indexOf(b.dataset.s) >= 0, card = b.closest('li');
+      b.textContent = on ? '已加入' : '加入';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', (on ? '已加入，再按一下移除 ' : '加入 ') + bySlug[b.dataset.s].n);
+      b.classList.toggle('zd-btn--primary', !on); b.classList.toggle('zd-btn--secondary', on);
+      if (card) card.classList.toggle('sl-on', on);
+    });
+  }
+  // 手機浮動「看清單（N 道）」：在卡片區、且清單不在畫面裡時才出現
+  var fab = $('sl-fab');
+  function renderFab() {
+    if (!fab) return;
+    var n = sel.length, cards = grid ? grid.getBoundingClientRect() : null, list = $('sl-selbox').getBoundingClientRect(), vh = window.innerHeight, fb = fab.getBoundingClientRect().height || 52;
+    var inCards = cards && cards.top < vh && cards.bottom > fb + 40;
+    var listVisible = list.top < vh - fb - 24;
+    fab.hidden = !(n > 0 && inCards && !listVisible);
+    fab.textContent = '看清單（' + n + ' 道）';
+  }
+
+  function renderAll() { renderChips(); renderList(); renderCards(); renderFab(); save(); }
+  function toggle(s) { if (sel.indexOf(s) >= 0) { remove(s); return; } add(s); }
   function add(s) { if (sel.indexOf(s) >= 0) return; sel.push(s); say('已加入 ' + bySlug[s].n + '，共 ' + sel.length + ' 道。'); renderAll(); }
   function remove(s) { var k = sel.indexOf(s); if (k < 0) return; sel.splice(k, 1); say('已移除 ' + bySlug[s].n + '，剩 ' + sel.length + ' 道。'); renderAll(); }
 
-  results.addEventListener('click', function (e) { var b = e.target.closest('.sl-add'); if (b && !b.disabled) add(b.dataset.s); });
   chips.addEventListener('click', function (e) { var b = e.target.closest('.sl-rm'); if (b) remove(b.dataset.s); });
+  if (grid) grid.addEventListener('click', function (e) { var b = e.target.closest('.sl-pick'); if (b) toggle(b.dataset.s); });
+  if (fab) fab.addEventListener('click', function () {
+    var t = $('sl-selbox'); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var h = $('sl-sel-h'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(function () { h.focus({ preventScroll: true }); }, 400); }
+  });
+  window.addEventListener('scroll', renderFab, { passive: true });
+  window.addEventListener('resize', renderFab);
   $('sl-clear').addEventListener('click', function () { sel = []; say('已全部清空。'); renderAll(); });
-  q.addEventListener('input', renderResults);
-  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var b = results.querySelector('.sl-add:not([disabled])'); if (b) add(b.dataset.s); e.preventDefault(); } });
-  qclear.addEventListener('click', function () { q.value = ''; renderResults(); q.focus(); });
   $('sl-staplist').addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.ci) restoreFocus(t.dataset.ci); });
   $('sl-copy').addEventListener('click', function () {
     var msg = $('sl-copymsg'), t = Z.toText(data, Z.merge(data, sel, staplesOn), bought);

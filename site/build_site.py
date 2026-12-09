@@ -1075,13 +1075,15 @@ def card_meta(m):
     t = total_min(m); spm = (m['ov'].get('spice') or {}).get('mode', 'none')
     return '・'.join(x for x in (f'約 {fmt_min(t)}' if t else '', servings_text(m), SPICE_LABEL[spm]) if x)
 
-def index_page(models, plan):
+def finder_block(models, plan, pick=False):
+    """首頁的「找菜」（搜尋＋用分類找）與菜餚卡片格。買菜清單頁（pick=True）沿用同一份，只在每張卡片多一個「加入／已加入」按鈕。"""
     al = load_aliases()
     cards, facets, recs = [], {}, []
     for m in models:
         ov = m['ov']; spm = (ov.get('spice') or {}).get('mode', 'none')
         fc = dish_facets(m, plan); facets[m['slug']] = fc
         recs.append(search_record(m, al))
+        btn = (f'<button type="button" class="zd-btn zd-btn--primary sl-pick" data-s="{m["slug"]}" aria-pressed="false" aria-label="加入 {E(m["name"])}">加入</button>' if pick else '')
         cuis = region_label(m, plan)
         data = ' '.join(f'data-{k}="{E("|".join(fc[k]))}"' for k, _ in FACET_GROUPS)
         photo = dish_photo(m['slug'])
@@ -1096,7 +1098,7 @@ def index_page(models, plan):
 <p class="dc-tag">{tag_badge(m['tag'])}</p>
 <p class="dc-intro">{E(pub_ok(ov.get('card'), m['rid'] + ' card') or pub_ok(m['clean'](m['r'].get('summary') or ''), m['rid'] + ' summary') or '')}</p>
 <p class="zd-small dc-meta">{E(card_meta(m))}</p>
-<p class="zd-small dc-hit" hidden></p></a></li>''')
+<p class="zd-small dc-hit" hidden></p></a>{btn}</li>''')
     groups = []
     def pill(key, v, shown=None):
         return (f'<label class="fopt"><input type="checkbox" name="{key}" value="{E(v)}"><span class="fopt-t">{E(shown or v)}</span>'
@@ -1126,6 +1128,10 @@ def index_page(models, plan):
 <p class="result-n" aria-live="polite">共 {len(models)} 道</p>
 </section>
 <script type="application/json" id="dish-index">{data}</script>'''
+    return finder, ''.join(cards)
+
+def index_page(models, plan):
+    finder, cards_html = finder_block(models, plan)
     body = f'''{topbar('', back=False)}
 <main class="wrap">
 <header class="hero card home-hero">
@@ -1135,7 +1141,7 @@ def index_page(models, plan):
 </header>
 {finder}
 <p class="none-hit card" hidden>找不到相符的菜，試試少打幾個字，或清除篩選。</p>
-<ul class="dish-grid" id="dish-grid">{''.join(cards)}</ul>
+<ul class="dish-grid" id="dish-grid">{cards_html}</ul>
 </main>
 {FOOT}
 <script src="assets/fuse.min.js"></script>
@@ -1343,7 +1349,8 @@ def main():
     plan = yaml.safe_load((SITE / 'plan.yaml').read_text(encoding='utf-8'))
     pages = {'index.html': index_page(dishes, plan), 'conversions.html': conversions_page(), 'seasonings.html': seasonings_page(), 'progress.html': redirect_page('index.html', '振達廚房・食譜')}
     pages['new.html'] = new_page(weeklies, by_slug)
-    pages[SHOPPING_HREF] = shopping_page(build_shopping_data(dishes, VZH, unit_word, lambda m, _al=load_aliases(): search_record(m, _al), lambda m: region_label(m, plan)), head, topbar, FOOT, E, asset_href)
+    _pf, _pc = finder_block(dishes, plan, pick=True)
+    pages[SHOPPING_HREF] = shopping_page(build_shopping_data(dishes, VZH, unit_word, lambda m, _al=load_aliases(): search_record(m, _al), lambda m: region_label(m, plan)), head, topbar, FOOT, E, asset_href, _pf, _pc)
     pages[FRIDGE_HREF] = fridge_page(build_fridge_data(dishes, VZH, VALT, _concepts, lambda m: region_label(m, plan), card_meta, s2t), head, topbar, FOOT, E, asset_href)
     pages[REPORT_HREF] = report_page(head, topbar, FOOT, E, asset_href, SITE / 'static')
     # 舊網址（每週頁、本週菜單頁）一律轉到最新食譜
