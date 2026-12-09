@@ -18,7 +18,7 @@ def ok(cond, msg):
     checked += 1
     if not cond: fails.append(msg)
 
-TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles']
+TOC = ['concl', 'how', 'cnwest', 'eight', 'profiles', 'seasoning']
 TABS = ['川', '魯', '粵', '蘇', '浙', '閩', '湘', '徽', '台式家常', '義大利', '法國', '美國']
 GONE = [
     '請你決定', '四條路', '外部語料', '維持不加菜', '只補樣本不足的四組', '再加強八大較弱各系', 'Kimi', 'Gemini',
@@ -136,7 +136,7 @@ with sync_playwright() as p:
         pg.evaluate("() => document.querySelectorAll('img[loading=lazy]').forEach(i => i.loading = 'eager')")
         pg.wait_for_timeout(1500)
         imgs = pg.evaluate("() => [...document.querySelectorAll('.rep img')].map(i => [i.getAttribute('src'), i.naturalWidth, i.alt.length])")
-        ok(len(imgs) == 12, f'{label}: 報告頁圖片應有 12 張，實際 {len(imgs)}')
+        ok(len(imgs) == 14, f'{label}: 報告頁圖片應有 14 張，實際 {len(imgs)}')
         for s, w, a in imgs:
             ok(w > 0, f'{label}: 圖沒載入 {s}'); ok(a > 10, f'{label}: 圖缺替代文字 {s}')
         # 三張倍率圖與對應圖說不能有顯著星號（刀工圖仍可有星號，不在此列）
@@ -152,6 +152,30 @@ with sync_playwright() as p:
             raw = png.read_bytes()
             ok('★'.encode('utf-8') not in raw and '星號'.encode('utf-8') not in raw,
                f'{label}: 圖檔 {name} 內嵌了顯著星號文字')
+
+        # 7 調味料要先備哪些（F14）：兩個版本各一張圖、註記、只加新區塊
+        import json as _json
+        f14 = _json.loads((ROOT / 'site' / 'report' / 'f14_seasoning.json').read_text(encoding='utf-8'))
+        sec14 = pg.locator('#seasoning')
+        ok(sec14.count() == 1, f'{label}: 應有一個「調味料要先備哪些」區塊')
+        s14 = sec14.inner_text()
+        ok('以目前上線的 386 道計' in s14, f'{label}: 新區塊應寫「以目前上線的 386 道計」')
+        ok(pg.locator('nav.jump a[href="#seasoning"]').count() == 1, f'{label}: 目錄應有「調味料要先備哪些」')
+        for name in ('f14-with-aromatics', 'f14-no-aromatics'):
+            loc = sec14.locator(f'img[src*="{name}.png"]')
+            ok(loc.count() == 1, f'{label}: 新區塊應有 {name} 圖 1 張')
+            ok((DOCS / 'assets' / 'report' / f'{name}.png').is_file(), f'{label}: 缺少圖檔 {name}')
+        ok(sec14.locator('img').count() == 2, f'{label}: 新區塊應剛好兩張圖（含／不含辛香料各一張）')
+        ok(sec14.locator('button, details, input, select').count() == 0, f'{label}: 新區塊不應有互動元件')
+        w, n = f14['variants']['with'], f14['variants']['no']
+        for must in (f"能做 {w['knee_cum']} 道", f"只能做 {w['common_cum']} 道", f"能做 {n['common_cum']} 道", f"能做 {n['knee_cum']} 道",
+                     f"手邊共 {w['knee_items']} 種", f"手邊共 {n['knee_items']} 種", '雞粉', '白醋'):
+            ok(must in s14, f'{label}: 新區塊缺「{must}」')
+        for bw in ('貪婪', '合併', '演算法', 'p 值', 'q 值', '信賴區間', '顯著', '★', '逐步加入一種能讓', '採買品項'):
+            ok(bw not in s14, f'{label}: 新區塊不應出現「{bw}」')
+        others = pg.evaluate("() => [...document.querySelectorAll('section.rep-sec')].filter(s => s.id !== 'seasoning').map(s => s.innerText).join('\\n')")
+        ok('386 道' not in others, f'{label}: 其他區塊不應改成 386 道')
+
         over = pg.evaluate('() => document.documentElement.scrollWidth - window.innerWidth')
         ok(over <= 1, f'{label}: 頁面橫向溢出 {over}px')
         pg.locator('a.brand-lockup').click(); pg.wait_for_load_state('load')
