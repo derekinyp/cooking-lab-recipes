@@ -62,7 +62,7 @@ components:
       ingredients:
         - {id: v_garlic, concept: ing/garlic, label: 蒜（加工成泥）, form: 泥, role: 調料, qty: {value: 15, unit: g, raw_text: "蒜泥 15", evidence: S1, status: sourced}, note: "15 g 是蒜泥的重量"}
         - {id: v_sesame, concept: ing/sesame_oil, label: 芝麻油, role: 調料, qty: {value: 2, unit: g, raw_text: "芝麻油 2", evidence: S1, status: sourced}}
-        - {id: v_hongyou, concept: ing/chili_oil, label: 辣椒油（紅油，用市售成品）, form: 市售成品, role: 調料, qty: {value: 35, unit: g, raw_text: "辣椒油 35", evidence: S1, status: sourced}, note: "2026-11-20 決定：紅油直接用市售辣椒油，不自製；35 g 是表 A.1 本菜用量。DB51/T 1728 只引用產品標準 DB51/T 492《辣椒油》，品牌不指定"}
+        - {id: v_hongyou, concept: ing/chili_oil, label: 辣椒油（紅油，用市售成品）, form: 市售成品, role: 調料, optional: true, qty: {value: 35, unit: g, raw_text: "辣椒油 35", evidence: S1, status: sourced}, note: "2026-11-20 決定：紅油直接用市售辣椒油，不自製；35 g 是表 A.1 本菜用量。DB51/T 1728 只引用產品標準 DB51/T 492《辣椒油》，品牌不指定"}
         - {id: v_msg, concept: ing/msg, label: 味精, role: 調料, optional: true, qty: {value: 0.5, unit: g, raw_text: "（味精） 0.5", evidence: S1, status: sourced}}
       components:
         - id: c_fuzhi
@@ -86,7 +86,7 @@ components:
               - {id: f_caoguo, concept: ing/caoguo, label: 草果, role: 香料, qty: {value: 3, unit: g, raw_text: "草果 3g", evidence: S1, status: sourced}}
               - {id: f_sannai, concept: ing/sannai, label: 山柰（又稱三奈）, role: 香料, qty: {value: 3, unit: g, raw_text: "三奈 3g", evidence: S1, status: sourced}}
               - {id: f_cassia, concept: ing/cassia_bark, label: 肉桂, role: 香料, qty: {value: 3, unit: g, raw_text: "桂皮 3g", evidence: S1, status: sourced}}
-              - {id: f_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, qty: {value: 1, unit: g, raw_text: "花椒 1g", evidence: S1, status: sourced}}
+              - {id: f_pepper, concept: ing/sichuan_pepper, label: 花椒, role: 香料, optional: true, qty: {value: 1, unit: g, raw_text: "花椒 1g", evidence: S1, status: sourced}}
               - {id: f_brown, concept: ing/brown_sugar, label: 黑糖, role: 調料, qty: {value: 50, unit: g, raw_text: "切细的红糖 50g", evidence: S1, status: sourced}}
               - {id: f_white, concept: ing/white_sugar, label: 砂糖, role: 調料, qty: {value: 100, unit: g, raw_text: "白糖 100g", evidence: S1, status: sourced}}
             actions:

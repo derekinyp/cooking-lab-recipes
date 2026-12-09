@@ -73,7 +73,7 @@ components:
         - {id: h_eggs, concept: ing/egg, label: 雞蛋（4 顆，只取蛋黃）, role: 主料, qty: {value: 4, unit: piece, raw_text: "4 eggs", evidence: L1, status: sourced}, note: "G2 建議為安全起見用巴氏殺菌蛋（對照，非 L1 要求）"}
         - {id: h_water, concept: ing/water, label: 水, role: 液體, qty: {value: 60, unit: ml, raw_text: "60 ml water", evidence: L1, status: sourced}}
         - {id: h_lemon, concept: ing/lemon, label: 檸檬（¼ 顆，取汁）, role: 調料, qty: {value: 0.25, unit: piece, raw_text: "¼ lemon", evidence: L1, status: sourced, note: "步驟寫 lemon juice to taste；擠汁量原文沒寫"}}
-        - {id: h_cayenne, concept: ing/cayenne, label: 卡宴辣椒粉, role: 香料, qty: {qualitative: 一撮, raw_text: "pinch cayenne pepper", evidence: L1, status: sourced}}
+        - {id: h_cayenne, concept: ing/cayenne, label: 卡宴辣椒粉, role: 香料, optional: true, qty: {qualitative: 一撮, raw_text: "pinch cayenne pepper", evidence: L1, status: sourced}}
         - {id: h_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {qualitative: 一撮, raw_text: "pinch salt", evidence: L1, status: sourced}}
         - {id: h_bath_water, concept: ing/water, label: 隔水加熱用的水, role: 液體, qty: {value: null, unit: ml, raw_text: null, status: missing, note: "水量原文沒寫"}}
       components:
