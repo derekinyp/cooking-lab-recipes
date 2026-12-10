@@ -79,3 +79,28 @@ npm run db:migrate:local
 python3 ../tools/sync_d1.py --d1-local --full
 npm run dev
 ```
+
+---
+
+## 菜系分析頁（`/analytics`，舊網址 `/cuisine-report` 也能開）
+
+- **重運算在同步時做完**：`tools/sync_d1.py` 每次同步都會呼叫 `tools/d1_analytics.py`，從全部上架食譜重算 8 組分析資料，寫進 D1 的 `analytics_snapshots` 表（`app/migrations/0002_analytics_snapshots.sql` 建立）：
+  - `overview`（先講結論）、`groups`（各菜系底層特徵）、`cnwest`（中式對西方）、`heatmap`（八大相似度）
+  - `profiles`（12 菜系剖面）、`f14`（調味料覆蓋率曲線，兩種模式）、`f13`（相近菜群組與常見組合）、`dishes`（菜名索引）
+- **只寫有變動的部分**：每組資料算雜湊，和上次同步一樣就不寫；太長的 JSON 切成多段（每段 ≤ 60 KB），避開 D1 單一 SQL 敘述 100 KB 的上限。結果與執行順序無關，重跑結果一樣。
+- **Worker 只讀不算**：`GET /api/analytics/snapshot`（可加 `?keys=overview,f14` 只拿部分），頁面載入只查一次表。
+- **調味料採買合併**：F14 用 `vocab/seasoning_purchase_groups.yaml`（同一樣要買的東西算一種）。
+- 推上 `main` 後，GitHub Actions 會先套用新 migration，再跑 `sync_d1.py`（含分析重算），不用另外設定。
+
+本地驗證：
+
+```bash
+# SQLite（npm test 與本地預覽用）：會依序套用 app/migrations/*.sql
+python3 tools/sync_d1.py --sqlite-db app/.sync-cache/test.sqlite --full
+cd app && npm run prepare:assets && npm test
+PORT=8799 node --experimental-strip-types scripts/local-preview.ts   # http://localhost:8799/analytics
+
+# 本地 D1（Wrangler）
+npm run db:migrate:local
+cd .. && python3 tools/sync_d1.py --d1-local --full && cd app && npx wrangler dev
+```

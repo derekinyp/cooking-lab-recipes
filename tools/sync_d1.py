@@ -4,9 +4,11 @@
 特色：
   1. 直接重用 site/build_site.py、site/shopping.py、site/fridge.py、site/weekly.py 的邏輯，
      確保動態網站與靜態站規則、文案、換算、流程圖 100% 一致。
-  2. 只寫入內容與分析表（recipes、dim_*、recipe_*、app_blobs、sync_meta），
+  2. 只寫入內容與分析表（recipes、dim_*、recipe_*、app_blobs、analytics_snapshots、sync_meta），
      絕不覆蓋或刪除任何使用者／家庭動態資料表（users、meal_plans、shopping_state、cook_logs 等）。
   3. 支援雜湊增量同步（--incremental），省下 Cloudflare D1 免費版每日 10 萬列寫入額度。
+  4. 每次同步都用 tools/d1_analytics.py 從全部上架食譜重算「菜系分析」快照（中西對比、八大相似度、
+     12 菜系剖面、調味料覆蓋率、相近菜群組），有變動才寫進 analytics_snapshots，頁面載入只讀快照。
 
 用法：
   python3 tools/sync_d1.py --out-dir app/.sync-cache/sql --full
@@ -34,6 +36,7 @@ sys.path.insert(0, str(SITE_DIR))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_site as BS  # noqa: E402
+import d1_analytics as AN  # noqa: E402
 import fridge as FR  # noqa: E402
 import shopping as SH  # noqa: E402
 import weekly as WK  # noqa: E402
@@ -598,15 +601,49 @@ def collect_dataset() -> dict:
         "redirects": redirects_raw,
     }
 
+    # 菜系分析快照（跨菜探勘重運算在同步時做完，Worker 只讀結果）
+    an_ctx = AN.Ctx(
+        BS,
+        WK,
+        ROOT,
+        plan,
+        canon_ing,
+        {c["id"]: BS.s2t(c.get("zh") or c["id"]) for c in ing_vocab.get("concepts") or []},
+        meta_by_c,
+        weekly_rows,
+        facets_by_slug,
+        {r["slug"]: r["cuisine_family"] for r in recipes_out},
+    )
+    analytics = AN.build_analytics(an_ctx, dishes, {r["slug"]: r["order_idx"] for r in recipes_out})
+
     return {
         "generated_at": ts,
         "repo_sha": git_sha(),
+        "analytics": analytics,
         "recipes": recipes_out,
         "dim_ingredients": dim_ingredients,
         "dim_techniques": dim_techniques,
         "dim_cuisines": dim_cuisines,
         "blobs": blobs,
     }
+
+
+SNAPSHOT_PART_BYTES = 60_000  # D1 單一 SQL 敘述上限 100 KB，快照每段留在 60 KB 內
+
+
+def split_utf8(s: str, max_bytes: int) -> list[str]:
+    """把字串切成每段 UTF-8 不超過 max_bytes 的片段（不切斷字元）。"""
+    out, cur, size = [], [], 0
+    for ch in s:
+        b = len(ch.encode("utf-8"))
+        if size + b > max_bytes and cur:
+            out.append("".join(cur))
+            cur, size = [], 0
+        cur.append(ch)
+        size += b
+    if cur or not out:
+        out.append("".join(cur))
+    return out
 
 
 def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int = 25) -> tuple[list[str], dict, dict]:
@@ -627,7 +664,7 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         ),
     }
 
-    stats = {"recipes_upserted": 0, "recipes_deleted": 0, "blobs_upserted": 0, "dims_updated": False}
+    stats = {"recipes_upserted": 0, "recipes_deleted": 0, "blobs_upserted": 0, "dims_updated": False, "analytics_upserted": 0}
     chunks: list[str] = []
 
     # 1. 刪除已下架食譜
@@ -781,7 +818,32 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
     if blob_stmts:
         chunks.append("\n".join(blob_stmts))
 
-    # 5. sync_meta
+    # 5. 菜系分析快照（依 key 比對雜湊，有變動才整組換掉；長 JSON 切成多段，避免單一 SQL 敘述超過 D1 上限）
+    prev_an = (prev_state or {}).get("analytics") or {}
+    new_state["analytics"] = {}
+    an_stmts = []
+    for k, v in (dataset.get("analytics") or {}).items():
+        h = sha256_obj(v)
+        new_state["analytics"][k] = h
+        if prev_an.get(k) == h:
+            continue
+        an_stmts.append(f"DELETE FROM analytics_snapshots WHERE key = {sql_val(k)};")
+        for part, piece in enumerate(split_utf8(json.dumps(v, ensure_ascii=False, separators=(",", ":")), SNAPSHOT_PART_BYTES)):
+            an_stmts.append(
+                "INSERT INTO analytics_snapshots (key, part, json, content_hash, repo_sha, generated_at) VALUES ("
+                + ", ".join(sql_val(x) for x in (k, part, piece, h, dataset["repo_sha"], dataset["generated_at"]))
+                + ");"
+            )
+        stats["analytics_upserted"] += 1
+    for k in sorted(set(prev_an) - set(new_state["analytics"])):
+        an_stmts.append(f"DELETE FROM analytics_snapshots WHERE key = {sql_val(k)};")
+    if an_stmts:
+        an_stmts.append(
+            f"INSERT OR REPLACE INTO sync_meta (key, value, updated_at) VALUES ('analytics_at', {sql_val(dataset['generated_at'])}, {sql_val(dataset['generated_at'])});"
+        )
+        chunks.append("\n".join(an_stmts))
+
+    # 6. sync_meta
     if chunks:
         meta_stmts = [
             f"INSERT OR REPLACE INTO sync_meta (key, value, updated_at) VALUES ('repo_sha', {sql_val(dataset['repo_sha'])}, {sql_val(dataset['generated_at'])});",
@@ -828,7 +890,8 @@ def main():
 
     print(
         f"[sync_d1] 上架食譜 {len(dataset['recipes'])} 道 | 本次更新：{stats['recipes_upserted']} 道食譜、"
-        f"刪除 {stats['recipes_deleted']} 道、更新 {stats['blobs_upserted']} 個共用設定、維度表更新={stats['dims_updated']} | "
+        f"刪除 {stats['recipes_deleted']} 道、更新 {stats['blobs_upserted']} 個共用設定、維度表更新={stats['dims_updated']}、"
+        f"分析快照更新 {stats['analytics_upserted']} 項 | "
         f"產生 {len(chunk_files)} 個 SQL 檔"
     )
 
@@ -837,8 +900,9 @@ def main():
         con = sqlite3.connect(str(args.sqlite_db))
         try:
             con.execute("PRAGMA synchronous = NORMAL;")
-            migration = APP_DIR / "migrations" / "0001_init.sql"
-            con.executescript(migration.read_text(encoding="utf-8"))
+            # 依序套用全部 migration（皆為 IF NOT EXISTS，可重複執行）
+            for migration in sorted((APP_DIR / "migrations").glob("*.sql")):
+                con.executescript(migration.read_text(encoding="utf-8"))
             for p in chunk_files:
                 con.executescript("BEGIN;\n" + p.read_text(encoding="utf-8") + "\nCOMMIT;\n")
             con.commit()
@@ -849,7 +913,7 @@ def main():
     if args.d1_local or args.d1_remote:
         flag = "--remote" if args.d1_remote else "--local"
         for p in chunk_files:
-            cmd = ["npx", "wrangler", "d1", "execute", args.db_name, flag, "--yes", f"--file={p}"]
+            cmd = ["npx", "wrangler", "d1", "execute", args.db_name, flag, "--yes", f"--file={p.resolve()}"]
             print(f"[sync_d1] 執行：{' '.join(cmd)}")
             subprocess.run(cmd, cwd=APP_DIR, check=True)
         print(f"[sync_d1] D1 同步完成（{flag}）")

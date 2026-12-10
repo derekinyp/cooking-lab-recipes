@@ -145,4 +145,42 @@ export function registerAnalyticsRoutes(router: Router): void {
       { 'cache-control': 'public, max-age=120' }
     );
   });
+  // 菜系分析快照：sync_d1.py 同步時已從全部上架食譜重算好，這裡只讀出來（頁面載入不做重運算）
+  router.get('/api/analytics/snapshot', async ({ env, url }) => {
+    const want = (url.searchParams.get('keys') || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const res = await env.DB.prepare(
+      'SELECT key, part, json, repo_sha, generated_at FROM analytics_snapshots ORDER BY key, part'
+    ).all<{ key: string; part: number; json: string; repo_sha: string; generated_at: string }>();
+    const rows = res.results || [];
+    if (!rows.length) {
+      return json({ error: '分析資料還沒準備好，請稍後再試。' }, 503);
+    }
+    const parts: Record<string, string[]> = {};
+    let generatedAt = '';
+    let repoSha = '';
+    for (const r of rows) {
+      if (want.length && !want.includes(r.key)) continue;
+      (parts[r.key] ||= []).push(r.json);
+      if (r.generated_at > generatedAt) {
+        generatedAt = r.generated_at;
+        repoSha = r.repo_sha;
+      }
+    }
+    const out: Record<string, unknown> = {};
+    for (const [k, list] of Object.entries(parts)) {
+      try {
+        out[k] = JSON.parse(list.join(''));
+      } catch {
+        return json({ error: '分析資料讀取失敗，請稍後再試。' }, 500);
+      }
+    }
+    return json(
+      { meta: { generated_at: generatedAt, repo_sha: repoSha, keys: Object.keys(out) }, ...out },
+      200,
+      { 'cache-control': 'public, max-age=300' }
+    );
+  });
 }

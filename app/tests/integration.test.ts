@@ -241,6 +241,72 @@ async function runTests() {
   assert.ok(Object.keys(an.json.topSeasonings).length >= 2);
   console.log('   即時菜系家族統計：', an.json.byFamily.map((f: any) => `${f.family} ${f.count} 道`).join('、'));
 
+  console.log('9) 測試菜系分析快照 API（同步時重算、Worker 只讀）...');
+  const snap = await req('GET', '/api/analytics/snapshot');
+  assert.equal(snap.status, 200);
+  const S = snap.json;
+  for (const k of ['overview', 'groups', 'cnwest', 'heatmap', 'profiles', 'f14', 'f13', 'dishes']) {
+    assert.ok(S[k], '快照缺少 ' + k);
+  }
+  const pubCount = (sqlite.prepare('SELECT COUNT(*) AS n FROM recipes WHERE is_published = 1 AND is_dish = 1').get() as { n: number }).n;
+  assert.equal(S.overview.total, pubCount, '快照總道數要等於資料庫上架道數');
+  assert.equal(Object.keys(S.dishes).length, pubCount);
+  assert.ok(S.overview.findings.length >= 5, '結論至少 5 條');
+  assert.ok(!JSON.stringify(S).match(/NaN|undefined|Infinity/), '快照不能有 NaN／undefined');
+  // 12 菜系剖面
+  const twelve = ['川菜', '魯菜', '粵菜', '蘇菜', '浙菜', '閩菜', '湘菜', '徽菜', '台灣家常', '義大利', '法國', '美洲'];
+  assert.deepEqual(Object.keys(S.profiles), twelve);
+  for (const k of twelve) {
+    const p = S.profiles[k];
+    assert.ok(p.n > 0 && p.reps.length > 0 && p.all.length === p.n, k + ' 剖面要有代表菜');
+    assert.equal(S.groups.stats[k].n, p.n);
+  }
+  // 八大熱力圖：8×8、對稱、分數 0–100
+  assert.equal(S.heatmap.cells.length, 64);
+  const hm: Record<string, number> = {};
+  for (const c of S.heatmap.cells) {
+    assert.ok(c.score >= 0 && c.score <= 100);
+    hm[c.a + '|' + c.b] = c.score;
+  }
+  for (const c of S.heatmap.cells) assert.equal(hm[c.b + '|' + c.a], c.score, '相似度要對稱');
+  // F14：兩種模式，累計數遞增、每步新增＝累計差、解鎖食譜數＝新增數
+  for (const key of ['with', 'no']) {
+    const v = S.f14.variants[key];
+    assert.ok(v.steps.length > 5);
+    for (let i = 1; i < v.steps.length; i++) {
+      assert.equal(v.steps[i].cum - v.steps[i - 1].cum, v.steps[i].new);
+      assert.equal(v.steps[i].slugs.length, v.steps[i].new);
+    }
+    assert.ok(v.knee_step > 0 && v.knee_cum === v.steps[v.knee_step].cum);
+  }
+  assert.ok(S.f14.variants.no.start_cum >= S.f14.variants.with.start_cum, '家裡本來就有蔥薑蒜辣椒時，起點能做的菜不會比較少');
+  // F13：每一群至少 4 道、矩陣加總＝總道數
+  assert.ok(S.f13.groups.length > 0 && S.f13.groups.every((g: any) => g.size >= 4 && g.slugs.length === g.size));
+  assert.equal(S.f13.matrix.reduce((a: number, m: any) => a + m.count, 0), pubCount);
+  // 快照裡出現的每一道菜都要在資料庫裡（點了才不會 404）
+  const allSlugs = new Set((sqlite.prepare('SELECT slug FROM recipes').all() as Array<{ slug: string }>).map((r) => r.slug));
+  const refd = new Set<string>();
+  const walk = (o: any) => {
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === 'object') {
+      for (const [k, v] of Object.entries(o)) {
+        if ((k === 'slugs' || k === 'reps' || k === 'all' || k === 'dishes_a' || k === 'dishes_b' || k === 'common_slugs') && Array.isArray(v)) v.forEach((s) => refd.add(String(s)));
+        else if ((k === 'a' || k === 'b') && typeof v === 'string' && allSlugs.has(v)) refd.add(v);
+        else walk(v);
+      }
+    }
+  };
+  walk({ ...S, dishes: null });
+  for (const s of refd) assert.ok(allSlugs.has(s), '快照引用了不存在的食譜：' + s);
+  const only = await req('GET', '/api/analytics/snapshot?keys=overview,f14');
+  assert.deepEqual(Object.keys(only.json).sort(), ['f14', 'meta', 'overview']);
+  for (const path of ['/analytics', '/cuisine-report']) {
+    const page = await req('GET', path);
+    assert.equal(page.status, 200);
+    assert.ok(page.text.includes('id="ax-app"') && page.text.includes('/app/analytics-app.js'));
+  }
+  console.log('   快照：' + S.overview.total + ' 道、' + S.f13.groups.length + ' 個相近群組、引用食譜 ' + refd.size + ' 道全部存在');
+
   console.log('\n✅ 全部端到端整合測試通過！');
 }
 

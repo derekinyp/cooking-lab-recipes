@@ -1,0 +1,169 @@
+# 採買層級合併對照（F14 分析專用，獨立對照檔；不改食譜庫、不改 vocab/ingredient_meta.yaml）
+# 2026-12-10 由 plans/extensions/f14/purchase_groups.yaml 原樣複製進食譜庫，讓 tools/d1_analytics.py 在 GitHub Actions 同步時也能重算「調味料要先備哪些」。
+#
+# 合併規則：只合併「買的時候是同一樣東西」，或「同一樣東西的切法／形態（末、泥、絲、片、粉、粒）」或「同一商品的等級」。
+# 不合併：真正不同的商品（不同瓶、不同風味、不同用途）。
+# 每個合併都寫了理由；下面「保留分開」列出考慮過但不合併的，方便核對。
+#
+# groups：group＝採買品項的代表代號（分析裡用它代表整組）；members＝併進這一組的代號
+# bundles：一個代號其實是好幾樣東西的組合（例：蔥薑蒜），分析時拆成各自的採買品項
+
+groups:
+  # ---------- 基本款 ----------
+  - group: ing/salt
+    name: 鹽
+    members:
+      - {code: ing/sea_salt, why: 海鹽，只是鹽的一種}
+      - {code: ing/coarse_salt, why: 粗鹽，只是顆粒大小不同}
+      - {code: ing/kosher_salt, why: 猶太鹽，只是鹽的一種}
+      - {code: ing/rose_salt, why: 玫瑰鹽，只是鹽的一種}
+      - {code: ing/iodized_salt, why: 精鹽，只是鹽的一種}
+  - group: ing/white_sugar
+    name: 砂糖
+    members:
+      - {code: ing/sugar, why: 詞表別名，同一樣東西}
+      - {code: ing/nisato_sugar, why: 二砂糖，砂糖的一種}
+      - {code: ing/yellow_sugar, why: 黃糖，砂糖的一種}
+  - group: ing/cooking_oil
+    name: 食用油
+    members:
+      - {code: ing/grapeseed_oil, why: 葡萄籽油，一般炒菜用油，家裡的「油」可以代替}
+      - {code: ing/rapeseed_oil, why: 菜籽油，一般炒菜用油}
+      - {code: ing/tea_seed_oil, why: 苦茶油，一般炒菜用油}
+      - {code: ing/shortening, why: 白油，一般油脂}
+  - group: ing/soy_sauce
+    name: 醬油
+    members:
+      - {code: ing/soy_sauce_light, why: 生抽，詞表別名，就是醬油}
+  - group: ing/cooking_wine
+    name: 米酒
+    members:
+      - {code: ing/rice_wine, why: 詞表別名，同一樣東西}
+
+  # ---------- 油品、香油 ----------
+  - group: ing/olive_oil
+    name: 橄欖油
+    members:
+      - {code: ing/evoo, why: 特級初榨只是橄欖油的等級；食譜標籤也互相寫成「橄欖油」「特級初榨橄欖油」}
+
+  # ---------- 胡椒 ----------
+  - group: ing/white_pepper
+    name: 白胡椒
+    members:
+      - {code: ing/white_pepper_powder, why: 白胡椒磨成粉，同一樣東西}
+      - {code: ing/white_peppercorn, why: 白胡椒粒，同一樣東西}
+  - group: ing/black_pepper
+    name: 黑胡椒
+    members:
+      - {code: ing/black_peppercorn, why: 黑胡椒粒，同一樣東西}
+
+  # ---------- 辛香料（蔥薑蒜辣椒）----------
+  - group: ing/garlic
+    name: 蒜
+    members:
+      - {code: ing/garlic_minced, why: 蒜末，蒜切碎}
+      - {code: ing/garlic_paste, why: 蒜泥，蒜搗成泥}
+  - group: ing/ginger
+    name: 薑
+    members:
+      - {code: ing/ginger_shred, why: 薑絲，薑切絲}
+      - {code: ing/ginger_slice, why: 薑片，薑切片}
+      - {code: ing/ginger_juice, why: 薑汁，薑磨出的汁}
+      - {code: ing/old_ginger, why: 老薑，薑的一種（成熟度不同）}
+      - {code: ing/tender_ginger, why: 子薑，薑的一種（嫩薑）}
+  - group: ing/scallion
+    name: 蔥
+    members:
+      - {code: ing/scallion_white, why: 蔥白，蔥的部位}
+      - {code: ing/scallion_green, why: 蔥綠，蔥的部位}
+      - {code: ing/scallion_shred, why: 蔥絲，蔥切絲}
+      - {code: ing/green_onion, why: 蔥花，蔥切碎}
+  - group: ing/chili_fresh
+    name: 新鮮辣椒
+    members:
+      - {code: ing/chili, why: 辣椒末，新鮮辣椒切碎（食譜標籤寫「辣椒」）}
+      - {code: ing/chili_pepper, why: 辣椒絲，新鮮辣椒切絲（食譜標籤寫「辣椒」）}
+      - {code: ing/red_chili, why: 紅椒／紅辣椒，食譜標籤寫「紅辣椒」，與新鮮辣椒同類}
+      - {code: ing/bird_chili, why: 朝天椒，新鮮辣椒的一種}
+
+  # ---------- 醋 ----------
+  - group: ing/white_vinegar
+    name: 白醋
+    members:
+      - {code: ing/distilled_vinegar, why: 白醋（蒸餾醋），就是白醋；ingredient_meta 把它的調味料類型誤標成「醬料」，待之後修}
+
+  # ---------- 酒 ----------
+  - group: ing/white_wine
+    name: 白葡萄酒
+    members:
+      - {code: ing/dry_white_wine, why: 不甜的白葡萄酒，同一種酒}
+  - group: ing/fermented_rice
+    name: 酒釀
+    members:
+      - {code: ing/fermented_rice_wine, why: 醪糟汁，酒釀的汁，同一樣東西}
+
+  # ---------- 香料（整粒與粉）----------
+  - group: ing/cassia_bark
+    name: 肉桂
+    members:
+      - {code: ing/cinnamon_stick, why: 肉桂棒，同一樣東西}
+      - {code: ing/cinnamon_powder, why: 肉桂粉，肉桂磨成粉}
+  - group: ing/nutmeg
+    name: 肉豆蔻
+    members:
+      - {code: ing/nutmeg_powder, why: 肉荳蔻粉，同一樣東西磨成粉}
+  - group: ing/cumin_seed
+    name: 孜然
+    members:
+      - {code: ing/cumin_powder, why: 孜然粉，孜然粒磨成粉}
+  - group: ing/coriander_seed
+    name: 香菜籽
+    members:
+      - {code: ing/ground_coriander, why: 香菜籽粉，同一樣東西磨成粉}
+  - group: ing/paprika
+    name: 紅椒粉
+    members:
+      - {code: ing/sweet_paprika, why: 紅甜椒粉，同一種紅椒粉}
+  - group: ing/sand_ginger
+    name: 山奈
+    members:
+      - {code: ing/sannai, why: 山柰，同一個字的不同寫法}
+
+  # ---------- 醬料 ----------
+  - group: ing/pixian_doubanjiang
+    name: 郫縣豆瓣
+    members:
+      - {code: ing/pixian_chili_bean_paste, why: 郫縣豆瓣醬，同一樣東西}
+  - group: ing/mayonnaise
+    name: 美乃滋
+    members:
+      - {code: ing/mayo, why: 沙拉醬，同一樣東西}
+      - {code: ing/japanese_mayonnaise, why: 日式美奶滋，同一種醬}
+  - group: ing/chicken_bouillon
+    name: 雞精
+    members:
+      - {code: ing/chicken_bouillon_powder, why: 雞精粉，同一樣東西}
+
+bundles:
+  - {code: ing/aromatics, expand_to: [ing/scallion, ing/ginger, ing/garlic], why: 蔥薑蒜＝蔥＋薑＋蒜}
+  - {code: ing/scallion_ginger, expand_to: [ing/scallion, ing/ginger], why: 蔥薑＝蔥＋薑}
+  - {code: ing/ginger_scallion_mince, expand_to: [ing/ginger, ing/scallion], why: 薑末與蔥末＝薑＋蔥}
+  - {code: ing/scallion_or_parsley, expand_to: [ing/scallion], why: 蔥花或巴西里碎，以蔥計}
+
+kept_separate:   # 考慮過，但不合併（不同商品／不同風味）
+  - 醋（ing/vinegar）與白醋：不合併。查了食譜標籤，代號「醋」底下寫的有「紅酒醋」「香醋」，也有只寫「醋」的，來源沒有說可以和白醋互換；所以「醋」維持獨立一項。常見家裡一組的「醋」指這一項。
+  - 白醋／烏醋／香醋／鎮江香醋／陳年醋／米醋／紅酒醋／白酒醋：不同的醋，各算一項。
+  - 黑胡椒 與 白胡椒：不同顏色、風味不同。
+  - 胡椒（ing/pepper，沒寫黑白）：來源只寫 pepper，無法判斷黑或白，保留獨立。
+  - 豬油、牛油 與 食用油：動物油，風味與用途不同。
+  - 花生油：有特殊香氣，保留獨立。
+  - 芝麻油（香油） 與 麻油（黑麻油）：三杯雞同時用兩種，保留獨立。
+  - 紹興酒 與 米酒：不同的酒。
+  - 醬油 與 醬油膏、蔭油（老抽、深色醬油）、薄口醬油：不同商品。
+  - 冰糖、黑糖、黃片糖、麥芽糖、蜂蜜 與 砂糖：不同的糖。
+  - 雞粉 與 雞精：食譜標籤互相混用，但商品不同，保留獨立。
+  - 蒜粉：乾燥粉末，與新鮮蒜不同。
+  - 乾薑：乾燥的薑，與新鮮薑不同。
+  - 紅蔥頭：與蔥不同。
+  - 乾辣椒、辣椒粉、辣椒醬、辣椒油、泡椒：與新鮮辣椒不同。
+  - 花椒 與 花椒粉：只有可省略的用法，不影響結果，未合併。

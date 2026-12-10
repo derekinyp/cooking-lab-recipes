@@ -1,7 +1,7 @@
 import { esc, fmtMin, parseJson, safeJsonForScript } from '../lib/escape.ts';
 import { renderPage } from '../lib/layout.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
-import type { Env } from '../types.ts';
+import type { AuthContext, Env } from '../types.ts';
 
 const TAG_BADGE: Record<string, [string, string]> = {
   quick: ['平日可做（30 分鐘內）', 'ok'],
@@ -475,43 +475,50 @@ ${cookLogPanel}
     );
   });
 
-  // 6. 動態菜系分析頁（直接查 D1 即時渲染互動圖表）
-  router.get('/cuisine-report', async ({ auth }) => {
-    const body = `<main class="wrap rep">
+  // 6. 動態菜系分析頁：數字全部來自同步時重算的分析資料（/api/analytics/snapshot），前端畫互動圖表
+  const analyticsPage = async ({ auth }: { auth: AuthContext | null }) => {
+    const body = `<main class="wrap rep ax" id="ax-app">
 <header class="hero card">
-  <p class="zd-kicker">即時資料庫分析</p>
-  <h1 class="dish-name">菜系資料探勘儀表板</h1>
-  <p class="intro">本頁直接即時查詢雲端資料庫（D1），每次新增或修改食譜都會自動更新統計與互動圖表。點擊菜系長條可直接跳轉篩選對應食譜。</p>
-  <p class="rep-asof" id="an-asof">正在查詢資料庫...</p>
+  <p class="zd-kicker">菜系分析</p>
+  <h1 class="dish-name">中西菜系怎麼不一樣</h1>
+  <p class="intro">用網站上全部的家常食譜來比：中式和西方差在哪、八大菜系有多像、各菜系的招牌做法與調味，以及調味料要先備哪些。食譜一有新增或修改，這頁的數字就會跟著重算。</p>
+  <p class="rep-asof" id="ax-asof">正在整理資料…</p>
+  <nav class="ax-toc" aria-label="本頁目錄">
+    <a href="#ax-concl">先講結論</a><a href="#an-mod-compare">中式與西方</a><a href="#an-mod-heatmap">八大相似度</a><a href="#an-mod-profiles">各菜系剖面</a><a href="#an-mod-f14">調味料要先備哪些</a><a href="#an-mod-f13">哪些菜彼此相近</a>
+  </nav>
 </header>
-<section class="block" id="an-kpis"></section>
-<section class="block" aria-labelledby="an-fam-h">
-  <h2 class="h2" id="an-fam-h">菜系與地區分布</h2>
-  <div class="card app-panel" id="an-region-chart"></div>
+<section class="block ax-mod" id="ax-concl" aria-labelledby="ax-concl-h" data-mod="concl">
+  <h2 class="h2" id="ax-concl-h">先講結論</h2>
+  <div id="ax-concl-body"><p class="zd-small">載入中…</p></div>
 </section>
-<section class="block" aria-labelledby="an-tech-h">
-  <h2 class="h2" id="an-tech-h">各菜系家族烹調技法占比</h2>
-  <div class="card app-panel">
-    <div class="rep-tabs" id="an-tech-tabs" role="tablist"></div>
-    <div id="an-tech-chart"></div>
-  </div>
+<section class="block ax-mod" id="an-mod-compare" aria-labelledby="ax-cmp-h" data-mod="compare">
+  <h2 class="h2" id="ax-cmp-h">中式與西方：底層做法對比</h2>
+  <p class="zd-small">預設是中式全體對歐美料理。也可以任選兩個菜系並排比較，下面的圖會馬上換。</p>
+  <div class="card app-panel" id="ax-cmp"></div>
+  <div class="card app-panel" id="ax-cnwest"></div>
 </section>
-<section class="block" aria-labelledby="an-sea-h">
-  <h2 class="h2" id="an-sea-h">各菜系家族 Top 10 常用調味料與香料</h2>
-  <div class="card app-panel">
-    <div class="rep-tabs" id="an-sea-tabs" role="tablist"></div>
-    <div id="an-sea-chart"></div>
-  </div>
+<section class="block ax-mod" id="an-mod-heatmap" aria-labelledby="ax-hm-h" data-mod="heatmap">
+  <h2 class="h2" id="ax-hm-h">八大菜系彼此有多像</h2>
+  <p class="zd-small">每一格是兩個菜系用到的食材與做法有多相近（100＝完全一樣），顏色越深越像。把滑鼠移到格子上看共通特徵，點一下看兩邊的代表菜。</p>
+  <div class="card app-panel" id="ax-hm"></div>
 </section>
-<section class="block" aria-labelledby="an-time-h">
-  <h2 class="h2" id="an-time-h">總時間分布與常用主料排行</h2>
-  <div class="app-two-col">
-    <div class="card app-panel" id="an-time-chart"></div>
-    <div class="card app-panel" id="an-ing-chart"></div>
-  </div>
+<section class="block ax-mod" id="an-mod-profiles" aria-labelledby="ax-pf-h" data-mod="profiles">
+  <h2 class="h2" id="ax-pf-h">12 個菜系與主要國家剖面</h2>
+  <p class="zd-small">點選菜系或國家，看它和同一大類其他菜比起來的招牌技法、調料、工序與代表菜。</p>
+  <div class="card app-panel" id="ax-pf"></div>
 </section>
+<section class="block ax-mod" id="an-mod-f14" aria-labelledby="ax-f14-h" data-mod="f14">
+  <h2 class="h2" id="ax-f14-h">調味料要先備哪些</h2>
+  <p class="zd-small">從鹽、糖、油、醬油開始，每次補一種「能多做最多道菜」的調味料。一道菜要備的調味料都有了，才算能做。點圖上的點，看補這一種能多做哪些菜。</p>
+  <div class="card app-panel" id="ax-f14"></div>
+</section>
+<section class="block ax-mod" id="an-mod-f13" aria-labelledby="ax-f13-h" data-mod="f13">
+  <h2 class="h2" id="ax-f13-h">哪些菜彼此相近</h2>
+  <p class="zd-small">做法相同、主料同類的菜放在同一群，換著做比較不會重複；也列出最常一起出現的調味料與做菜順序。</p>
+  <div class="card app-panel" id="ax-f13"></div>
+</section>
+<div class="ax-tip" id="ax-tip" role="tooltip" hidden></div>
 </main>`;
-
     return html(
       renderPage({
         title: '菜系分析｜振達廚房',
@@ -521,7 +528,9 @@ ${cookLogPanel}
         scripts: ['/app/analytics-app.js'],
       })
     );
-  });
+  };
+  router.get('/cuisine-report', analyticsPage);
+  router.get('/analytics', analyticsPage);
 
   // 7. 最新食譜頁
   router.get('/new', async ({ env, auth }) => {
