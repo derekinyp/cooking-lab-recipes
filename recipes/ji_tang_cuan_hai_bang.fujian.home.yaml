@@ -87,7 +87,7 @@ actions:
   - {observe: 蚌肉, target: 切片厚薄一致、蚌膜還在, method: 目測}
   note: 補寫依據：原文只寫切片、切開與洗淨，未指定器具，以菜刀與湯碗處理。
 - id: a2
-  technique: tech/blanch
+  technique: tech/steam
   term: 雞肉切塊、豬瘦肉切片，加清水與鹽，用電鍋蒸 2 小時成清湯
   inputs: [i_chicken, i_pork_lean, i_water, i_salt]
   outputs: [s_stock]

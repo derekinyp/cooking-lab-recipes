@@ -124,7 +124,7 @@ actions:
   - {observe: 豬肉與番茄泥, target: 豬肉全面變色、番茄泥均勻裹上呈紅色, method: 目測}
   note: 補寫依據：來源只寫翻炒至變色、加入番茄泥，未寫火力與時間，依炒的常識以中大火 60–300 秒。
 - id: a4
-  technique: tech/combine
+  technique: tech/men
   term: 加入清水、月桂葉、義式香料、鹽與黑胡椒，加蓋大火燒開後轉小火燜煮 20 分鐘。
   inputs: [s_pork_tomato, i_water, i_bay_leaf, i_italian_spice, i_salt, i_black_pepper]
   outputs: [s_stew]
@@ -136,7 +136,7 @@ actions:
   - {observe: 豬肉與湯汁, target: 筷子戳得穿豬肉、湯汁微滾略收, method: 目測與試吃}
   note: 補寫依據：燒開後轉小火燜煮，時間照來源 20 分鐘；以炒鍋加蓋燜煮，不另換湯鍋。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 放入瀝乾的罐頭白豆拌勻，加熱至湯汁微滾即可起鍋。
   inputs: [s_stew, i_beans]
   outputs: [s_final]

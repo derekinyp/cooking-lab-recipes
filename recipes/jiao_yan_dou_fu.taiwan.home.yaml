@@ -84,7 +84,7 @@ actions:
   completion: [{observe: 豆腐表面, target: 金黃酥脆、沒有蒸軟, method: 目測}]
   note: 補寫依據：來源寫這時就不用蓋鍋，減少蒸氣讓豆腐酥度維持。
 - id: a5
-  technique: tech/combine
+  technique: tech/season
   term: 把鹽、白胡椒粉與黑胡椒粒撒上，輕拌或甩鍋讓每塊豆腐都沾到
   inputs: [s_tofu_crisp, i_salt, i_white_pepper, i_black_pepper]
   outputs: [s_tofu_seasoned]

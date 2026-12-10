@@ -215,7 +215,7 @@ actions:
   - {observe: 魚塊, target: 每塊約兩指寬、切面整齊, method: 目測}
   note: 補寫依據：放稍涼再切避免散開，約 1.5–2.5 分鐘；來源只寫撈起後切成塊狀。
 - id: a11
-  technique: tech/combine
+  technique: tech/thicken
   term: 打芡淋在魚塊上
   inputs: [s_pieces, s_braise_liquid, i_starch_slurry]
   outputs: [s_final]

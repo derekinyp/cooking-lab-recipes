@@ -90,7 +90,7 @@ actions:
     completion: [{observe: 水, target: 燒至水滾後加入油、糖（M 原文「水滾後加入沙拉油、細砂糖」）, method: 目測、聽沸騰聲, evidence: M}]
     note: "家庭改法（推論）：M 未指明鍋具；家庭廚具無蒸籠，汆燙用湯鍋；補寫依據：一般家庭以大火燒 600 毫升水，約 5–8 分鐘至沸騰。"
   - id: a3
-    technique: tech/blanch
+    technique: tech/bai_zhuo
     term: 放入芥蘭菜翻動汆燙，水滾 10 秒後撈起盛盤
     inputs: [s_blanch_water, s_gailan_trimmed]
     outputs: [s_gailan_plated]

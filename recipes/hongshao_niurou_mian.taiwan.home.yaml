@@ -485,7 +485,7 @@ actions:
     method: 筷子測試
   note: 補寫依據：來源寫水加到蓋過食材約 2.5 公分，全程保持表面偶爾晃動，不讓湯大滾。
 - id: a6
-  technique: tech/combine
+  technique: tech/season
   term: 取出香料袋、肉桂棒與月桂葉，撇油後試味調整
   inputs:
   - s_braised_broth

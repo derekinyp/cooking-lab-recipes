@@ -135,6 +135,7 @@ actions:
     inputs: [s_tofu_cut, s_oil_210]
     outputs: [s_tofu_fried]
     tool: tool/frying_pan
+    params: {heat: {level: heat/medium}}
     completion:
       - {observe: 豆腐兩面, target: 兩面變黃（D.9.2.1）, method: 目測, evidence: S1}
       - {observe: 豆腐外皮, target: 皮酥、色金黃（表 4）, method: 目測, evidence: S1}

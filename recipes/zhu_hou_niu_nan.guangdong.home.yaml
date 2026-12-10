@@ -144,7 +144,7 @@ actions:
   - {observe: 牛腩與蘿蔔, target: 表面均勻沾裹醬色, method: 目測, evidence: null}
   note: 補寫依據：來源只寫「拌炒均勻」，未寫火力與時間，依炒的常識取中大火2–5分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入牛高湯與蠔油、醬油、糖、鹽、酒，煮開後移入湯鍋。
   inputs: [s_stir_fried, i_stock, i_oyster, i_soy, i_sugar, i_salt, i_wine]
   outputs: [s_in_pot]
@@ -168,7 +168,7 @@ actions:
   - {observe: 牛腩與蘿蔔, target: 筷子戳得穿牛腩，蘿蔔鬆軟入味，湯汁略收, method: 筷子測試與目測, evidence: null}
   note: 補寫依據：火力與時間依來源，完成條件依一般燉煮判斷補寫。
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 太白粉與水調勻成太白粉水，淋入鍋中勾芡，煮至湯汁略稠。
   inputs: [s_braised, i_slurry]
   outputs: [s_final]

@@ -189,7 +189,7 @@ actions:
   - {observe: 芋子包, target: 收口捏緊、皮沒有破洞、大小一致, method: 目測}
   note: 補寫依據：來源只寫「芋子包包好後」；包 10–15 分鐘，皮太黏可沾一點番薯粉
 - id: a7
-  technique: tech/blanch
+  technique: tech/steam
   term: 電鍋蒸熟
   inputs: [s_bao]
   outputs: [s_steamed]

@@ -101,7 +101,7 @@ actions:
   - {observe: 澱粉糊, target: 滑順無結塊、沒有雜質, method: 目測}
   note: 補寫依據：用細篩網過濾一次，口感較細緻。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 倒進湯鍋開中小火熬，從一進鍋就不停攪拌
   inputs: [s_batter]
   outputs: [s_cooked_paste]

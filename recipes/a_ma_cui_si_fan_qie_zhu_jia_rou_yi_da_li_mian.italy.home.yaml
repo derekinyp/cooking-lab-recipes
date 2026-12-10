@@ -103,7 +103,7 @@ actions:
   - {observe: 乾辣椒碎, target: 香氣出來、顏色變深但沒有焦黑, method: 目測與聞香}
   note: 補寫依據：來源未寫這一段的火力，沿用前一步的中小火；只炒 20 秒就下番茄，避免辣椒焦苦。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 加入壓碎的去皮番茄，中小火不加蓋煮成醬汁
   inputs: [s_chili_fat, i_tomato]
   outputs: [s_tomato_sauce]
@@ -115,7 +115,7 @@ actions:
   - {observe: 醬汁, target: 能薄薄裹住湯匙、但仍會流動, method: 目測}
   note: 補寫依據：來源寫太稀就多煮 3 分鐘，太稠就加 15 毫升水調開；豬頰肉與起司都偏鹹，先試味再決定要不要加鹽。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 三公升水加鹽煮滾，粗管麵煮到比包裝時間少約兩分鐘，瀝麵前留下煮麵水
   inputs: [i_bucatini, i_water, i_salt]
   outputs: [s_bucatini, s_pasta_water]
@@ -139,7 +139,7 @@ actions:
   - {observe: 麵與醬汁, target: 醬汁附著在管麵內外、鍋底沒有積水, method: 目測}
   note: 補寫依據：先加 100 毫升煮麵水；麵還沒好而醬汁已收乾，每次補 15 毫升煮麵水；鍋底仍有一灘液體就再翻拌 30 秒，過程持續翻動避免黏底。
 - id: a6
-  technique: tech/combine
+  technique: tech/emulsify
   term: 離火拌入佩科里諾起司，盛盤後撒上剩餘起司與酥脆豬頰肉
   inputs: [s_dressed_pasta, i_pecorino, s_reserved_guanciale]
   outputs: [s_final]

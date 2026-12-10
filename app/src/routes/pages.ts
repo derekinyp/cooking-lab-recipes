@@ -81,9 +81,12 @@ export function registerPageRoutes(router: Router): void {
   router.get('/', async ({ env, auth }) => {
     const facetsMeta = await getBlob<{ groups: FacetGroup[]; total: number }>(env, 'facets_meta', { groups: [], total: 0 });
     const firstPage = await env.DB.prepare(
-      `SELECT slug, name, region_label, card_text, card_meta, time_tag, has_photo, thumb_file
-       FROM recipes WHERE is_published = 1 AND is_dish = 1
-       ORDER BY order_idx ASC LIMIT 24`
+      `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.has_photo, r.thumb_file,
+              rt.course, rt.variant_count
+       FROM recipes r
+       LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
+       WHERE r.is_published = 1 AND r.is_dish = 1
+       ORDER BY r.order_idx ASC LIMIT 24`
     ).all<{
       slug: string;
       name: string;
@@ -93,6 +96,8 @@ export function registerPageRoutes(router: Router): void {
       time_tag: string;
       has_photo: number;
       thumb_file: string;
+      course: string | null;
+      variant_count: number | null;
     }>();
 
     const initialCards = (firstPage.results || [])
@@ -100,7 +105,9 @@ export function registerPageRoutes(router: Router): void {
         const thumb = r.thumb_file
           ? `<img class="dc-photo" src="/assets/photos/${esc(r.thumb_file)}" width="640" height="480" alt="${esc(r.name)}" decoding="async" loading="lazy">`
           : '';
-        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(r.region_label)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta)}</p><p class="zd-small dc-hit" hidden></p></a></li>`;
+        const kicker = [r.region_label, r.course || ''].filter(Boolean).join('・');
+        const varHint = r.variant_count && r.variant_count > 0 ? `・含 ${r.variant_count} 種變化做法` : '';
+        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(kicker)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></a></li>`;
       })
       .join('');
 
@@ -110,20 +117,21 @@ export function registerPageRoutes(router: Router): void {
 
     const body = `<main class="wrap">
 <header class="hero card home-hero">
-  <p class="zd-kicker">${facetsMeta.total} 道家常菜</p>
+  <p class="zd-kicker">${facetsMeta.total} 道代表菜</p>
   <h1 class="dish-name">今天做哪一道？</h1>
   <p class="intro">台灣家庭的日常菜，從白菜滷、三杯雞到義大利麵。每道都有材料、購物清單、流程圖、步驟計時與個人做菜筆記。</p>
 </header>
 <section class="finder card" id="dyn-finder" aria-label="找菜">
   <label class="finder-h" for="q">找菜</label>
   <div class="search-row">
-    <input id="q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="輸入菜名、別名、食材或拼音，例如：高麗菜、雞腿、luroufan">
+    <input id="q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="輸入菜名、別名、變化做法、食材或拼音，例如：高麗菜、可樂雞翅、luroufan">
     <button type="button" class="search-clear" id="q-clear" hidden>清除</button>
   </div>
   <div class="app-toolbar">
     <label class="app-sort">排序：
       <select id="f-sort" class="app-select">
         <option value="default">預設順序</option>
+        <option value="hands_asc">動手時間：短到長</option>
         <option value="time_asc">總時間：短到長</option>
         <option value="time_desc">總時間：長到短</option>
         ${auth ? '<option value="cooked">我最常煮</option>' : ''}
@@ -182,7 +190,7 @@ export function registerPageRoutes(router: Router): void {
     if (!row) {
       const redirects = await getBlob<Record<string, { to?: string; title?: string }>>(env, 'redirects', {});
       const rd = redirects[slug];
-      if (rd) return redirect(rd.to ? `/recipes/${rd.to}` : '/', 301);
+      if (rd) return redirect(rd.to ? `/recipes/${rd.to}#also-h` : '/', 301);
       return html(
         renderPage({
           title: '找不到這道食譜｜振達廚房',

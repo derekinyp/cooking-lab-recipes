@@ -97,7 +97,7 @@ actions:
   - {observe: 鍋中湯水, target: 大滾、聞得到蔥薑香氣, method: 目測}
   note: 補寫依據：來源只寫「煮沸」未給火力與時間，依常識表「煮」中火至中大火 180–900 秒，取中大火 4–7 分鐘；蔥薑用量小，煮到香氣出來即可。
 - id: a3
-  technique: tech/blanch
+  technique: tech/bai_zhuo
   term: 加入鹽與米酒，放入草蝦煮約 1 分半後撈起
   inputs: [s_broth, i_salt, i_rice_wine, s_shrimp]
   outputs: [s_cooked]

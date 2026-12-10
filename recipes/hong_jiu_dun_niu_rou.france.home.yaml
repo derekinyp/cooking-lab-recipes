@@ -157,7 +157,7 @@ actions:
   - {observe: 綠花椰菜梗, target: 轉翠綠、筷子戳得穿, method: 筷子測試}
   note: 補寫依據：來源未寫火候與時間，汆燙依常識表用大火20–180秒，牛肋條600公克取2–3分鐘；牛肋條不必沖洗，直接下滾水
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 熱鍋後放入奶油煮至融化
   inputs: [i_butter]
   outputs: [s_butter_melted]
@@ -205,7 +205,7 @@ actions:
   - {observe: 鍋內, target: 牛肋條與紅酒拌勻、酒氣燒散只剩果香, method: 目測與聞氣味}
   note: 補寫依據：來源未寫火候與時間，拌炒依常識表用中大火60–300秒，取1–1.5分鐘把酒氣燒掉
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 放入牛高湯，再放褐醬調色
   inputs: [s_wine_combined, i_beef_stock, i_brown_sauce]
   outputs: [s_liquid_ready]
@@ -254,7 +254,7 @@ actions:
   - {observe: 麵糊, target: 滑順無粉粒、呈淺褐色, method: 目測與攪動手感}
   note: 補寫依據：來源未寫火候與時間，炒依常識表60–300秒；奶油炒麵粉用中小火避免焦黑，取1–1.5分鐘
 - id: a11
-  technique: tech/combine
+  technique: tech/thicken
   term: 把麵糊倒入燉鍋勾芡，並加入鹽調味
   inputs: [s_stew_with_veg, s_roux, i_salt]
   outputs: [s_final]

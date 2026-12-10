@@ -159,7 +159,7 @@ actions:
   - {observe: 醬汁, target: 番茄散開、芹菜軟到能咬動，用鍋鏟在鍋底劃過能短暫看到鍋底、水不會馬上湧回來, method: 目測}
   note: 中途拌 1–2 次。水分多就揭蓋用稍弱的中火再煮 2–3 分鐘；快焦時補 15 毫升水。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 煮糖醋汁
   inputs: [s_sauce, i_wine_vinegar, i_sugar, i_tomato_paste]
   outputs: [s_sauce_sweet_sour]
@@ -171,7 +171,7 @@ actions:
   - {observe: 糖醋醬汁, target: 起泡、砂糖化開，醋刺鼻的氣味緩和但還留著酸香, method: 目測與聞味}
   note: 白葡萄酒醋、砂糖與濃縮番茄糊先在小碗裡拌勻再下鍋。改用其他醋時，一開始先放 20 毫升。不要把酸味全部揮發掉。
 - id: a6
-  technique: tech/combine
+  technique: tech/toss
   term: 關火拌入炸茄子
   inputs: [s_eggplant_fried, s_sauce_sweet_sour, i_basil, i_salt]
   outputs: [s_caponata]

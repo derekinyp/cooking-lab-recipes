@@ -293,7 +293,7 @@ concepts:
   - {id: ing/lotus_seed, zh: 蓮子, alt: [蓮子乾], note: "四神湯 2026-11-29"}
   - {id: ing/poria_cocos, zh: 茯苓, alt: [白茯苓], note: "四神湯 2026-11-29"}
   - {id: ing/garlic_crisp, zh: 蒜酥, alt: [炸蒜, 炸蒜酥], note: "香菇肉羹 2026-11-29"}
-  - {id: ing/tomato_paste, zh: 番茄醬, alt: [濃縮番茄泥, 番茄膏], note: "紅燒牛肉麵 2026-11-29；普通番茄醬／濃縮番茄泥，與雙倍濃縮番茄膏 ing/tomato_paste_double 不同"}
+  - {id: ing/tomato_paste, zh: 番茄糊, alt: [濃縮番茄泥, 番茄膏, 番茄醬], note: "紅燒牛肉麵 2026-11-29；普通番茄糊／濃縮番茄泥，與雙倍濃縮番茄膏 ing/tomato_paste_double 及美式番茄醬 ing/ketchup 不同"}
   - {id: ing/sugar, zh: 砂糖, alt: [糖, 白糖], alias_of: ing/white_sugar, broader: ing/white_sugar, note: "已併入 ing/white_sugar，保留此代號以免舊檔失效"}
 
   - {id: ing/dumpling_wrapper, zh: 水餃皮, alt: [餃子皮], note: "水餃 2026-11-30"}
@@ -360,6 +360,7 @@ concepts:
   - {id: ing/sea_cucumber, zh: 海參, note: "蔥燒海參 2026-12-02"}
   - {id: ing/chili, zh: 辣椒末, note: "白斬雞 2026-12-02"}
   - {id: ing/white_cut_chicken, zh: 白斬雞, note: "廣州文昌雞 2026-12-02"}
+  - {id: ing/soy_sauce_chicken, zh: 醬油雞, alt: [豉油雞], broader: ing/whole_chicken, note: "胡適一品鍋主料，原誤綁為 ing/soy_sauce"}
   - {id: ing/beef_brisket, zh: 牛腩塊, note: "柱侯牛腩 2026-12-02"}
   - {id: ing/chu_hou_sauce, zh: 柱侯醬, note: "柱侯牛腩 2026-12-02"}
   - {id: ing/bbq_sauce, zh: 烤肉醬, note: "客家鹽焗雞 2026-12-02"}

@@ -84,7 +84,7 @@ actions:
   - {observe: 馬鈴薯片厚度, target: 每片 2–3 公釐，厚薄一致, method: 目測}
   note: 不泡水是為了保留表面澱粉，讓層層黏合；大蒜切半先抹鍋壁，剩下的切末留給奶液
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 鮮奶油、牛奶、蒜末、鹽、白胡椒與肉荳蔻入湯鍋，中火加熱至鍋邊冒小泡後離火
   inputs: [i_heavy_cream, i_milk, i_garlic, i_salt, i_white_pepper, i_nutmeg]
   outputs: [s_cream_mixture]
@@ -96,7 +96,7 @@ actions:
   - {observe: 鍋邊, target: 冒出小泡、微滾但未大滾, method: 目測}
   note: 微滾就離火，大滾會讓鮮奶油油脂分離
 - id: a3
-  technique: tech/combine
+  technique: tech/assemble
   term: 馬鈴薯片像魚鱗般一層層排入鍋中，每排一層淋少許奶液，最後淋上剩餘奶液
   inputs: [s_potato_sliced, s_cream_mixture]
   outputs: [s_assembled]

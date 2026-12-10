@@ -108,7 +108,7 @@ actions:
   - {observe: 麵包, target: 兩面均勻沾上蒜油，邊緣微酥、中心仍軟, method: 目測}
   note: 補寫依據：來源未寫拌炒時間，以中火拌炒一到二分鐘，讓麵包片吸附蒜油而不焦
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入水與鹽，煮十五分鐘讓麵包吸湯
   inputs: [s_bread_in_oil, i_water, i_salt]
   outputs: [s_soup_base]
@@ -120,7 +120,7 @@ actions:
   - {observe: 麵包與湯, target: 麵包稜角仍在、湯略帶濃稠，湯匙壓麵包中心已經變軟, method: 目測與試吃}
   note: 補寫依據：煮的時間依來源為十五分鐘（15 分鐘）；火力來源未寫，以中火維持小滾，讓麵包鬆開而不散
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 雞蛋打散，慢慢淋進湯裡煮到蛋花凝固
   inputs: [s_soup_base, i_egg]
   outputs: [s_final]

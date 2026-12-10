@@ -150,7 +150,7 @@ actions:
   - {observe: 鱈魚絲, target: 魚絲與洋蔥拌勻、鍋裡沒有多餘水分, method: 目測}
   note: 補寫依據：來源未另寫火力，沿用前段中火；炒到水分收乾、魚絲鬆開即可。
 - id: a6
-  technique: tech/combine
+  technique: tech/toss
   term: 拌入一半的細馬鈴薯脆條。
   inputs: [s_cod_mixture, i_potato_sticks]
   outputs: [s_mixture_with_half_chips]
@@ -180,7 +180,7 @@ actions:
   - {observe: 蛋液, target: 蛋液還有流動感、約半熟, method: 目測}
   note: 補寫依據：來源只寫拌到半熟，未寫火力與時間；以中小火拌 1–2 分鐘，蛋液還濕潤就離火。
 - id: a9
-  technique: tech/combine
+  technique: tech/plate
   term: 拌入剩下的脆條，起鍋盛盤。
   inputs: [s_eggs_half_cooked, i_potato_sticks]
   outputs: [s_assembled]

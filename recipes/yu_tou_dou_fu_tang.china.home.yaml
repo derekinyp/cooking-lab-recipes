@@ -124,7 +124,7 @@ actions:
   - {observe: 魚頭表面, target: 雙面呈金黃色，辛香料香氣明顯, method: 目測與聞香}
   note: 補寫依據：原文未寫火力與時間，燒熱鍋、爆香到煎至雙面金黃，以中火約 6 分鐘估算。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 倒入清水，水量以蓋過魚頭為準，加蓋大火煮滾後轉中小火煮 15 分鐘，煮到湯色乳白。
   inputs: [s_fish_browned, i_water]
   outputs: [s_milk_broth]
@@ -136,7 +136,7 @@ actions:
   - {observe: 湯色, target: 由清轉為乳白, method: 目測}
   note: 水量依原文沒過魚頭的說法；火力與 15 分鐘照原文。
 - id: a4
-  technique: tech/combine
+  technique: tech/men
   term: 放入豆腐塊輕輕攪勻，煮滾後轉小火燜煮 5 分鐘。
   inputs: [s_milk_broth, i_tofu]
   outputs: [s_tofu_soup]
@@ -148,7 +148,7 @@ actions:
   - {observe: 豆腐與湯面, target: 豆腐完整不碎，湯面微微滾動, method: 目測}
   note: 豆腐在盒內先劃好再下鍋，入鍋後輕推不翻攪，避免碎裂；火力與 5 分鐘照原文。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 加鹽與雞粉拌勻，灑上香菜與蔥花，起鍋盛碗。
   inputs: [s_tofu_soup, i_salt, i_chicken_powder, i_cilantro, i_scallion]
   outputs: [s_final]

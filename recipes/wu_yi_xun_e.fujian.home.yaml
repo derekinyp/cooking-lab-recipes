@@ -204,7 +204,7 @@ actions:
   - {observe: 鴨皮, target: 轉金黃色、掀蓋有明顯燻香, method: 目測}
   note: 補寫依據：來源用竹墊墊高，家裡沒有竹墊，改用倒扣的小碗把鴨撐離糯米；燻的時候開抽油煙機並保持通風。
 - id: a8
-  technique: tech/combine
+  technique: tech/rest
   term: 離火後從鍋邊倒入白米酒，蓋回鍋蓋燜 1 分鐘再開蓋取出
   inputs: [s_goose_smoked, i_rice_wine]
   outputs: [s_goose_wine]

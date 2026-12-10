@@ -114,7 +114,7 @@ actions:
   - {observe: 蒜片, target: 聞到蒜香，邊緣微微金黃、沒有焦黑, method: 目測與嗅覺}
   note: 補寫依據：來源只寫加入蒜片翻炒 1 分鐘，未寫火力，沿用前一步的中火。
 - id: a3
-  technique: tech/combine
+  technique: tech/dun
   term: 下馬鈴薯、水與鹽，煮滾後轉小火燉
   inputs: [s_aromatics, i_potato, i_water, i_salt]
   outputs: [s_potato_soup]
@@ -156,7 +156,7 @@ actions:
   - {observe: 湯體, target: 湯體濃稠，馬鈴薯幾乎沒有整塊，只剩細碎顆粒, method: 目測}
   note: 補寫依據：來源直接以手持料理棒在鍋中打至順滑，約 1–2 分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 湯重新煮到微滾，下菜絲煮綠
   inputs: [s_puree, s_kale_shredded]
   outputs: [s_soup_kale]
@@ -168,7 +168,7 @@ actions:
   - {observe: 菜絲, target: 變軟、顏色轉為亮綠，湯維持微滾不狂滾, method: 目測}
   note: 補寫依據：來源寫湯重新煮至微沸後放菜絲煮約 5 分鐘至軟且呈鮮綠色。
 - id: a8
-  technique: tech/combine
+  technique: tech/toss
   term: 撒黑胡椒拌勻並試味道
   inputs: [s_soup_kale, i_black_pepper, i_salt]
   outputs: [s_seasoned]

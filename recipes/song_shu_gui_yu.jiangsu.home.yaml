@@ -186,7 +186,7 @@ actions:
   - {observe: 洋蔥, target: 呈透明、甜椒香氣出來, method: 目測}
   note: 補寫依據：來源只寫爆香，未寫火力與時間，依爆香常識以中火 1–2 分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/thicken
   term: 倒入白醋、糖、蕃茄醬與醬油煮到糖融化，再用太白粉水勾薄芡
   inputs: [s_aromatics, i_white_vinegar, i_white_sugar, i_ketchup, i_soy_sauce, i_starch_slurry]
   outputs: [s_sauce]

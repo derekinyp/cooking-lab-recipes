@@ -103,7 +103,7 @@ actions:
   - {observe: 魚身, target: 切碎的義大利芹均勻灑在魚上, method: 目測}
   note: 補寫依據：來源寫魚取出放在盤子上、灑上義大利芹備用，盛盤約 1 分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 原鍋煮褐色奶油，熄火加檸檬汁
   inputs: [i_butter, i_lemon]
   outputs: [s_brown_butter]
@@ -115,7 +115,7 @@ actions:
   - {observe: 鍋中奶油, target: 融成淺褐色、大泡泡轉成細小泡泡並散出核果香, method: 目測與聞香}
   note: 補寫依據：來源只寫小火熱鍋、奶油轉褐色後熄火，未給秒數，依一般家庭小火加熱奶油約 30～60 秒抓。
 - id: a5
-  technique: tech/combine
+  technique: tech/plate
   term: 淋上醬汁上桌
   inputs: [s_plated, s_brown_butter]
   outputs: [s_final]

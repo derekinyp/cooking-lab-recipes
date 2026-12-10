@@ -107,7 +107,7 @@ actions:
   - {observe: 番茄, target: 表皮捲起好剝、籽去除乾淨，塊與絲大小一致, method: 目測}
   note: 補寫依據：來源只寫去皮、去籽與切塊切絲，未寫火力與時間；番茄底部劃十字，以大火汆燙 30–60 秒，表皮捲起後泡冷水較好剝皮。
 - id: a3
-  technique: tech/combine
+  technique: tech/dun
   term: 蔬菜塊與番茄塊加水熬煮，濾出高湯
   inputs: [i_carrot, i_celery, i_green_garlic, i_onion, s_caramel_onion, s_tomato_cubes, i_bay_leaf, i_black_pepper, i_water]
   outputs: [s_stock]
@@ -131,7 +131,7 @@ actions:
   - {observe: 蔬菜絲, target: 顏色轉鮮亮、撈起仍挺脆, method: 目測}
   note: 補寫依據：來源未寫汆燙火力與時間；蔬菜絲以大火汆燙 30–60 秒，撈起瀝乾，保持脆度。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 蔬菜絲與番茄絲加入高湯續煮，以鹽調味
   inputs: [s_stock, s_blanched_veg, s_tomato_strips, i_salt]
   outputs: [s_final]

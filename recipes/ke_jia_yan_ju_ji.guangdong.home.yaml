@@ -112,7 +112,7 @@ actions:
   - {observe: 烤紙包覆, target: 雞腿完全包住、不露出雞肉, method: 目測}
   note: 補寫依據：包烤紙約需 2–5 分鐘。
 - id: a3
-  technique: tech/combine
+  technique: tech/assemble
   term: 平底鍋鋪鋁箔紙與粗鹽，擺入雞腿再覆蓋粗鹽
   inputs: [i_aluminum_foil, i_coarse_salt, i_sichuan_pepper, i_star_anise, i_bay_leaf, s_wrapped]
   outputs: [s_salted]

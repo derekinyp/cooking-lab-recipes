@@ -172,7 +172,7 @@ actions:
   - {observe: 豬絞肉, target: 完全變色、沒有血水, method: 目測}
   note: 補寫依據：來源未寫炒餡時間；爆香約30秒後下餡料，續炒3–5分鐘至豬肉全熟。
 - id: a6
-  technique: tech/combine
+  technique: tech/steam
   term: 餡料填入豆腐箱，蓋好後用電鍋蒸
   inputs: [s_tofu_box, s_filling]
   outputs: [s_steamed]

@@ -185,7 +185,7 @@ actions:
   - {observe: 油色與辣椒粉, target: 油色轉紅、辣椒香氣出來，辣椒粉沒有焦黑, method: 目測與聞香}
   note: 補寫依據：來源未寫火力與時間，辣椒粉易焦，取小火 30～60 秒。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 加水與鹽煮滾
   inputs: [s_chili_oil, i_water, i_salt]
   outputs: [s_broth]
@@ -197,7 +197,7 @@ actions:
   - {observe: 湯面與鹽, target: 湯面大滾、鹽完全化開, method: 目測與試味}
   note: 補寫依據：來源只寫加水、放兩勺鹽，未寫火力與時間，依煮湯常識取中大火 3～4 分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 蒜苗斜切，蒜白先下鍋入味
   inputs: [s_broth, i_garlic_leaves]
   outputs: [s_garlic_broth]
@@ -209,7 +209,7 @@ actions:
   - {observe: 蒜白, target: 蒜白略軟、蒜香融入湯中, method: 目測與聞香}
   note: 補寫依據：來源寫大蒜斜著切入味，未寫火力與時間，蒜白先下、蒜綠留到最後，取中火 60～90 秒。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 放入牛血煮透
   inputs: [s_garlic_broth, i_blood]
   outputs: [s_blood]
@@ -221,7 +221,7 @@ actions:
   - {observe: 牛血塊, target: 牛血邊角定型、顏色轉深，切面加熱透, method: 目測}
   note: 補寫依據：來源只寫放入牛血，未寫火力與時間；牛血為熟血塊，中火 90～120 秒加熱透即可。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 下牛百葉
   inputs: [s_blood, i_tripe]
   outputs: [s_tripe]
@@ -233,7 +233,7 @@ actions:
   - {observe: 牛百葉, target: 牛百葉受熱捲起、口感爽脆, method: 目測與試吃}
   note: 補寫依據：來源只寫牛肚子或牛百葉，未寫火力與時間；牛百葉久煮易老，取中火 60～90 秒。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 加牛肉
   inputs: [s_tripe, i_beef]
   outputs: [s_beef]
@@ -245,7 +245,7 @@ actions:
   - {observe: 牛肉片, target: 牛肉片由紅轉褐、看不到血色, method: 目測}
   note: 補寫依據：來源只寫加牛肉，未寫火力與時間，取中火 60～90 秒；以肉片完全轉褐、無血色為判斷。
 - id: a8
-  technique: tech/combine
+  technique: tech/season
   term: 加醬油調味
   inputs: [s_beef, i_soy]
   outputs: [s_soy]
@@ -254,7 +254,7 @@ actions:
   - {observe: 湯色與鹹味, target: 湯色轉深、鹹鮮味融入, method: 目測與試味}
   note: 補寫依據：來源只寫加味極鮮，未寫時間，拌勻約 30～60 秒即為調味完成。
 - id: a9
-  technique: tech/combine
+  technique: tech/season
   term: 加入白醋
   inputs: [s_soy, i_vinegar]
   outputs: [s_vinegar]
@@ -263,7 +263,7 @@ actions:
   - {observe: 湯的氣味, target: 酸香明顯但不刺鼻, method: 聞香與試味}
   note: 補寫依據：來源只寫加入白醋，未寫時間；醋後下可保留香氣，拌勻約 30～60 秒。
 - id: a10
-  technique: tech/combine
+  technique: tech/season
   term: 加入山胡椒油
   inputs: [s_vinegar, i_pepper_oil]
   outputs: [s_pepper]
@@ -272,7 +272,7 @@ actions:
   - {observe: 香氣, target: 帶柑橘與微麻的香氣浮出, method: 聞香}
   note: 補寫依據：來源只寫加山胡椒油，未寫時間；起鍋前下最能留住香氣，拌勻約 30～60 秒。
 - id: a11
-  technique: tech/combine
+  technique: tech/boil
   term: 加入蒜綠，煮五分鐘起鍋
   inputs: [s_pepper, i_garlic_leaves]
   outputs: [s_final]

@@ -68,7 +68,7 @@ states:
 - {id: s_final, label: 臘味煲仔飯, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/assemble
   term: 米淘洗兩次放入湯鍋，依一杯米對一杯半水的比例加入水，米粒鋪平。
   inputs: [i_rice, i_water]
   outputs: [s_pot_rice]
@@ -88,7 +88,7 @@ actions:
   - {observe: 臘腸, target: 表面乾爽，每根剖成兩條長條，沒有切成薄片, method: 目測}
   note: 補寫依據：頁面寫臘腸「洗好切對半」，依生肉擦乾不沖洗的原則改為擦乾，切法照頁面。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 湯鍋放上爐火，火不要開太大，邊煮邊攪拌，等飯呈現濃稠狀再轉小火，此時飯約半熟。
   inputs: [s_pot_rice]
   outputs: [s_rice_half]
@@ -100,7 +100,7 @@ actions:
   - {observe: 鍋中米飯, target: 水分明顯變少，攪拌時飯呈濃稠狀、米粒轉半透明, method: 目測}
   note: 補寫依據：頁面未寫時間，依煮的常識範圍（180–900 秒）取 300–600 秒；火力依頁面「火不要開太大」記為中火。
 - id: a4
-  technique: tech/combine
+  technique: tech/men
   term: 把剖半的臘腸排在半熟飯上，蓋上鍋蓋續煮，聽到米粒裂開的聲響、水分收乾即可。
   inputs: [s_rice_half, s_sausage_halved]
   outputs: [s_rice_sausage]
@@ -148,7 +148,7 @@ actions:
   - {observe: 青江菜, target: 葉片轉翠綠、菜梗變軟, method: 目測}
   note: 補寫依據：材料列有青江菜但作法未敘明，依一般家常做法汆燙；火力與時間依汆燙常識（大火 20–180 秒）取 20–60 秒。
 - id: a8
-  technique: tech/combine
+  technique: tech/plate
   term: 青江菜排在飯上，臘腸擺回飯面，連湯鍋一起上桌。
   inputs: [s_rested_rice, s_greens]
   outputs: [s_final]

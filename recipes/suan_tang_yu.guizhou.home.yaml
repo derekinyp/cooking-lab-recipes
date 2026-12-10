@@ -259,7 +259,7 @@ actions:
   - {observe: 番茄與鍋底, target: 番茄出水、邊緣化開，鍋底出現紅油, method: 目測}
   note: 補寫依據：這步原頁只寫炒的時間沒寫火力，沿用前一步的中火；番茄要壓一壓才會出汁。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 加水或高湯與砂糖、醬油、魚露，放大白菜煮到微軟
   inputs: [s_tomato_base, i_water, s_veg_prepared, i_sugar, i_soy_broth, i_fish_sauce, i_pepper]
   outputs: [s_soup_base]
@@ -271,7 +271,7 @@ actions:
   - {observe: 大白菜梗, target: 筷子戳得過去、葉片仍帶一點脆, method: 筷子測試}
   note: 補寫依據：湯滾後轉中火，水面維持小滾；白菜梗先下、葉片後下。
 - id: a8
-  technique: tech/combine
+  technique: tech/season
   term: 下烏醋與花椒，邊攪邊試味道
   inputs: [s_soup_base, i_vinegar, i_pepper_corn, i_salt]
   outputs: [s_soup_seasoned]
@@ -283,7 +283,7 @@ actions:
   - {observe: 湯, target: 入口先酸、尾韻帶番茄甜與微辣, method: 試吃}
   note: 補寫依據：來源沒寫這步的火力與時間，依一般家常做法以小火拌 2 分鐘；烏醋先下一半，試過再補，花椒可省略。
 - id: a9
-  technique: tech/combine
+  technique: tech/simmer
   term: 魚片一片片滑進湯裡，小火煮到剛好變白
   inputs: [s_soup_seasoned, s_fish_marinated]
   outputs: [s_fish_poached]

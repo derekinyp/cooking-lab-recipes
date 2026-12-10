@@ -132,7 +132,7 @@ actions:
   - {observe: 蒜末, target: 香氣出來、顏色還沒變深, method: 目測}
   note: 補寫依據：來源未寫火力，沿用前一步的中火。
 - id: a4
-  technique: tech/combine
+  technique: tech/reduce
   term: 倒入白酒，用木匙刮起鍋底焦渣，大火收汁至剩一半。
   inputs: [s_aromatics_garlic, i_wine]
   outputs: [s_wine_reduction]
@@ -144,7 +144,7 @@ actions:
   - {observe: 鍋中白酒, target: 湯汁收到剩一半, method: 目測}
   note: 補寫依據：來源只寫收至剩一半、未給時間，依煮的常識補為 3–5 分鐘。
 - id: a5
-  technique: tech/combine
+  technique: tech/toss
   term: 先拌入 2 大匙芥末醬，再倒入鮮奶油與百里香，攪拌成均勻醬汁。
   inputs: [s_wine_reduction, i_mustard, i_cream, i_thyme]
   outputs: [s_sauce]
@@ -164,7 +164,7 @@ actions:
   - {observe: 兔肉, target: 筷子戳得穿、肉能輕鬆離骨, method: 筷子戳}
   note: 補寫依據：家中沒有烤箱，改以厚底湯鍋在爐上燉，火力依燉滷常識補為小火。
 - id: a7
-  technique: tech/combine
+  technique: tech/plate
   term: 拌入剩餘 1 大匙芥末醬，試味道後調整鹹淡，盛盤上桌。
   inputs: [s_braised, i_mustard]
   outputs: [s_final]

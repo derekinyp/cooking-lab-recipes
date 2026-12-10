@@ -143,7 +143,7 @@ actions:
   - {observe: 洋菇, target: 略軟但顏色仍白，鍋中沒有大量出水, method: 目測}
   note: 補寫依據：來源提醒「不要炒太久，蘑菇會變黑」，未寫時間；依炒法取中火 1–1.5 分鐘。
 - id: a6
-  technique: tech/combine
+  technique: tech/reduce
   term: 倒入白葡萄酒收汁
   inputs: [s_mushroom_base, i_white_wine]
   outputs: [s_wine_reduced]
@@ -155,7 +155,7 @@ actions:
   - {observe: 鍋中湯汁, target: 收至約剩一半，聞起來沒有生酒味, method: 目測}
   note: 補寫依據：來源只寫「加入白酒收汁」，未寫火力與時間；依煮法取中大火 4–5 分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/dun
   term: 加入鮮奶油，小火燉煮
   inputs: [s_wine_reduced, i_cream]
   outputs: [s_cream_sauce]
@@ -167,7 +167,7 @@ actions:
   - {observe: 醬汁, target: 略為濃稠，能薄薄掛在匙背, method: 目測}
   note: 補寫依據：來源只寫「加入鮮奶油，燉煮一下」，未寫火力與時間；依燉滷取中小火 15–20 分鐘。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 肉片回鍋煮沸，取出月桂葉後起鍋
   inputs: [s_cream_sauce, s_seared]
   outputs: [s_final]

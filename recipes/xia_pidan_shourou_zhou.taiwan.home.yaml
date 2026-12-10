@@ -159,6 +159,7 @@ actions:
     outputs: [s_broth]
     tool: tool/stock_pot
     params:
+      heat: {level: heat/medium_high}
       duration: {min_s: 300, max_s: 300, raw: "煮5分鐘（僅影片轉述，抽影格未見此字幕；S2『加入熱水，約煮5分鐘』為獨立旁證）", is_guide: true, evidence: V, status: sourced}
     completion:
       - {observe: 湯, target: 煮滾後撈出蝦頭、蝦殼, method: 目測, evidence: S1}

@@ -184,7 +184,7 @@ actions:
   - {observe: 洋蔥與西芹, target: 透明變軟但沒有上色, method: 目測}
   note: 鍋子要夠大、不怕被殼刮，而且要有鍋蓋；炒到透明就好，出現焦色代表火太大或翻炒不夠快。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 下淡菜煮開
   inputs: [s_aromatics_fried, s_mussels_clean, i_wine, i_pepper]
   outputs: [s_mussels_cooked]

@@ -139,7 +139,7 @@ actions:
   - {observe: 牛肉表面, target: 每面呈金黃褐色，中心仍帶生, method: 目測}
   note: 補寫依據：來源只寫 sear on all sides，未寫火力與時間；依煎肉常識以中大火 60–300 秒，牛肉分兩批鋪平煎較易上色。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入牛高湯煮滾
   inputs: [s_browned_beef, i_stock]
   outputs: [s_stew_base]
@@ -187,7 +187,7 @@ actions:
   - {observe: 豌豆與湯汁, target: 豌豆熟透、湯汁略收濃且不糊, method: 目測與試吃}
   note: 補寫依據：來源明寫 10 分鐘；沿用前段小火，避免豌豆煮爛。
 - id: a8
-  technique: tech/combine
+  technique: tech/plate
   term: 試味道調整後盛盤
   inputs: [s_stewed, i_salt, i_pepper]
   outputs: [s_final]

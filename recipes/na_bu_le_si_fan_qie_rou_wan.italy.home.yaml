@@ -117,7 +117,7 @@ actions:
   - {observe: 洋蔥與蒜片, target: 洋蔥變透明、蒜香出來但沒有焦, method: 目測}
   note: 補寫依據：來源未寫火力與時間；奶油熔點低，用小火至中火炒 1–2 分鐘，避免蒜片焦苦。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 加入番茄醬、水與香草煮成醬汁
   inputs: [s_aromatics, i_sauce, i_water, i_herb]
   outputs: [s_sauce]

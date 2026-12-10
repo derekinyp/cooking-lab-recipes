@@ -129,7 +129,7 @@ actions:
   - {observe: 麵疙瘩, target: 全部浮到水面，邊緣略透明, method: 目測}
   note: 補寫依據：來源寫水滾後下鍋煮至浮起，未給火力與時間；依常識表汆燙大火 20–180 秒，取 2–3 分鐘。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 把起司切小塊，和鮮奶油一起放進平底鍋，小火加熱並持續攪拌。
   inputs: [i_gorgonzola, i_cream]
   outputs: [s_cheese_sauce]
@@ -144,7 +144,7 @@ actions:
   - {observe: 醬汁, target: 起司完全融化，醬汁滑順無顆粒、沒有焦痕, method: 目測}
   note: 補寫依據：來源明寫小火並需持續攪拌，未給時間；依融化起司的經驗估 3–5 分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 起司融化均勻後，放入煮好的麵疙瘩，小火輕輕拌到每塊都裹上醬汁就起鍋。
   inputs: [s_gnocchi_cooked, s_cheese_sauce]
   outputs: [s_final]

@@ -55,7 +55,7 @@ actions:
   term: 乾香菇切絲、蝦米切細碎、小白菜切段、芹菜切珠備用。
   inputs: [i_mushroom, i_shrimp, i_bok, i_celery, i_chive]
   outputs: [s_cut]
-  tool: tool/board
+  tool: tool/cutting_board
   completion: [{observe: 配料, target: 香菇切絲、蝦米切碎、蔬菜切好, method: 目測, evidence: S1}]
 - id: a3
   technique: tech/marinate
@@ -69,7 +69,7 @@ actions:
   term: 起鍋乾煸香菇絲、蝦米，炒香後加入紅蔥頭油，倒入豬肉絲翻炒入味，再放入小白菜梗段、芹菜珠與紅蔥酥，將高湯、香菇水、蝦米水倒入鍋中煨煮。
   inputs: [s_cut, s_pork, s_shallot_oil, i_stock]
   outputs: [s_soup]
-  tool: tool/pot
+  tool: tool/stock_pot
   params:
     heat: {level: heat/medium, raw: 煨煮, evidence: S1}
   completion: [{observe: 湯, target: 高湯與香菇水、蝦米水煨煮入味, method: 嗅聞, evidence: S1}]
@@ -78,7 +78,7 @@ actions:
   term: 起滾水鍋放入1茶匙鹽，將小湯圓入鍋煮至浮起後撈起，放入湯鍋中煨煮入味。
   inputs: [i_tangyuan, i_salt_water, s_soup]
   outputs: [s_tangyuan]
-  tool: tool/pot
+  tool: tool/stock_pot
   params:
     heat: {level: heat/high, raw: 起滾水鍋, evidence: S1}
   completion: [{observe: 湯圓, target: 煮至浮起後撈起，放入湯鍋, method: 目測, evidence: S1}]
@@ -87,7 +87,7 @@ actions:
   term: 最後加入鹽巴1茶匙、糖1茶匙、米酒1大匙、胡椒粉少許提味，接著放入小白菜葉、紅蔥酥、紅蔥油拌煮入味即完成。
   inputs: [s_tangyuan, i_salt, i_sugar, i_wine, i_pepper]
   outputs: [s_final]
-  tool: tool/pot
+  tool: tool/stock_pot
   params:
     heat: {level: heat/medium, raw: 拌煮入味, evidence: S1}
   completion: [{observe: 湯與青菜, target: 小白菜葉軟熟、湯味鹹香, method: 目測與試味, evidence: S1}]

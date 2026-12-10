@@ -71,7 +71,7 @@ components:
           tool: tool/frying_pan
           requires_state: ["父層 p4 完成：牛排已離鍋，鍋仍熱、留有鍋底"]
           params:
-            heat: {level: null, raw: "Turn down the heat（調降火力，未給檔位）", evidence: H1}
+            heat: {level: heat/low, raw: "Turn down the heat（調降火力，未給檔位）", evidence: H1}
             duration: {min_s: 15, max_s: 20, raw: "fry without colour for about 15-20 seconds", is_guide: true, evidence: H1, status: sourced}
           completion: [{observe: 紅蔥頭, target: 不上色（without colour）, method: 目測, evidence: H1}]
         - id: q2
@@ -80,7 +80,7 @@ components:
           inputs: [qs_shallot, q_brandy, q_wine]
           outputs: [qs_reduced]
           tool: tool/frying_pan
-          params: {heat: {level: null, raw: "boil（煮滾，未給檔位）", evidence: H1}, duration: {min_s: null, max_s: null, raw: "原文沒寫時間", status: missing}}
+          params: {heat: {level: heat/high, raw: "boil（煮滾，未給檔位）", evidence: H1}, duration: {min_s: null, max_s: null, raw: "原文沒寫時間", status: missing}}
           completion: [{observe: 液體量, target: 收到剩一半（reduces by half）, method: 目測, evidence: H1}]
           note: "原文沒寫點火燒酒（flambé）"
         - id: q3

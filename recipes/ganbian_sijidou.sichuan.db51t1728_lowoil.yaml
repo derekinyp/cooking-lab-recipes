@@ -106,7 +106,7 @@ components:
           inputs: [gs_pork_minced, g_oil_pork, g_salt_pork, g_wine, g_soy_pork]
           outputs: [s_pork_crumble]
           tool: tool/frying_pan
-          params: {heat: {level: null, raw: "原文沒寫火力"}, duration: {min_s: null, max_s: null, raw: "原文沒寫時間", status: missing}}
+          params: {heat: {level: heat/medium_high, raw: "原文沒寫火力"}, duration: {min_s: null, max_s: null, raw: "原文沒寫時間", status: missing}}
           completion: [{observe: 絞肉, target: 炒至酥香, method: null, evidence: S1, note: "檢測方法原文沒寫（推論：目測與聞香）"}]
 
 states:

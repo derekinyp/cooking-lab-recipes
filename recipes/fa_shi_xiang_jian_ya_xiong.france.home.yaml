@@ -138,7 +138,7 @@ actions:
   - {observe: 鴨皮, target: 表面金黃、輕壓有細微酥脆聲, method: 目測與聽聲}
   note: 補寫依據：來源寫回到煎盤鴨皮朝下小火 3 分鐘左右，是鴨皮酥脆的關鍵，火候與時間照來源。
 - id: a6
-  technique: tech/combine
+  technique: tech/reduce
   term: 柳橙一半榨汁、一半切果肉，加水與砂糖邊煮邊攪拌，收汁到濃稠如醬
   inputs: [i_orange, i_water, i_sugar]
   outputs: [s_orange_sauce]

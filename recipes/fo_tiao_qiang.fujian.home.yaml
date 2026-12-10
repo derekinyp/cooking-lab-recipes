@@ -160,7 +160,7 @@ actions:
   - {observe: 排骨, target: 外層金黃、邊緣微焦，筷子戳得穿。, method: 目測與筷子測試}
   note: 補寫依據：來源只寫醃漬沾粉的排骨下油鍋，未寫火力與時間，依一般家庭炸排骨中火 4–6 分鐘。
 - id: a5
-  technique: tech/combine
+  technique: tech/assemble
   term: 湯鍋中依序鋪入芋頭、白菜與筍片、豬腳、排骨、豬肚、香菇、鳥蛋、栗子、蒜頭與紅棗，海參放在最上層。
   inputs: [s_blanched_veg, s_fried_taro_garlic_egg, s_fried_rib, i_pork_trotter, i_pork_tripe, i_shiitake, i_chestnut, i_jujube, i_sea_cucumber]
   outputs: [s_assembled]

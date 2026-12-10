@@ -112,7 +112,7 @@ actions:
   - {observe: 蝦盤, target: 辛香料分布平均，調味料均勻淋在蝦身上，盤底沒有積太多湯水, method: 目測}
   note: 補寫依據：依來源作法 3，米酒沿蝦身淋、魚露與黑胡椒撒勻，檸檬汁最後淋上。
 - id: a4
-  technique: tech/blanch
+  technique: tech/steam
   term: 外鍋加一量杯水，按下開關蒸至跳起。
   inputs: [s_seasoned]
   outputs: [s_final]

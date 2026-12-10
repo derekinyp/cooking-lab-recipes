@@ -185,7 +185,7 @@ actions:
   - {observe: 鴨血與鴨肉, target: 鴨血由軟轉緊實、均勻裹在鴨肉表面，湯汁轉稠, method: 目測}
   note: 補寫依據：來源未寫拌炒時間；依炒的常識以大火快炒 1.5–2 分鐘，鴨血熟透且不碎裂。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 起鍋前淋香油、撒白胡椒，最後下子薑絲拌勻。
   inputs: [s_blood_coated, i_sesame_oil, i_white_pepper, i_tender_ginger]
   outputs: [s_final]

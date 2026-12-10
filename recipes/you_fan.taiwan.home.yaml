@@ -68,7 +68,7 @@ actions:
   completion: [{observe: 五花肉片, target: 厚度一致、約 1 公分大小, method: 目測}]
   note: 補寫依據：生肉以紙巾擦乾取代沖洗，避免水花污染檯面；切法與大小依來源。
 - id: a4
-  technique: tech/combine
+  technique: tech/steam
   term: 瀝乾的糯米放入電鍋內鍋，外鍋加 1 量米杯水後按下開關，蒸約 20 分鐘至無白芯，趁熱打散
   inputs: [s_rice_soaked]
   outputs: [s_steamed_rice]

@@ -125,7 +125,7 @@ actions:
   - {observe: 水, target: 大滾、鍋底氣泡不斷上升, method: 目測}
   note: 補寫依據：來源只寫「水開後」，未給火力與時間，依常識以中大火煮滾 7 杯水約 5 至 7 分鐘。
 - id: a4
-  technique: tech/blanch
+  technique: tech/simmer
   term: 轉中火，一手倒雞蓉糊、一手攪拌，煮至凝成豆花狀並再度沸騰。
   inputs: [s_batter, s_broth]
   outputs: [s_chicken_tofu]
@@ -137,7 +137,7 @@ actions:
   - {observe: 湯面, target: 雞蓉凝成雪白豆花狀浮起、湯面再次沸騰, method: 目測}
   note: 補寫依據：來源只寫「煮沸」未給時間，依常識以中火續煮 2 至 3 分鐘；維持小滾，滾得太猛豆花容易打散。
 - id: a5
-  technique: tech/blanch
+  technique: tech/boil
   term: 放入空心菜，煮約 1 分鐘至葉片轉翠綠。
   inputs: [s_chicken_tofu, i_watercress]
   outputs: [s_soup]

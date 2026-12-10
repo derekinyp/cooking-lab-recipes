@@ -49,7 +49,7 @@ actions:
   completion: [{observe: 雞腿肉, target: 表面均勻沾上醬油與清酒，洋蔥厚薄一致, method: 目測}]
   note: 補寫依據：來源只寫下味與切法，未給時間；切料與醃肉以一般家庭備料約 8～10 分鐘估算。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 平底鍋放入高湯、醬油、砂糖與味醂拌勻，開中火煮到滾
   inputs: [i_dashi, i_soy_sauce, i_sugar, i_mirin]
   outputs: [s_sauce]

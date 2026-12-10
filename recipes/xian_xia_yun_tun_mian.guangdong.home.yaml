@@ -184,7 +184,7 @@ actions:
   - {observe: 麵條, target: 麵條回溫、鍋中湯水再次冒滾, method: 目測}
   note: 補寫依據：來源未給回鍋加熱時間，回溫只需短暫受熱，取 30–60 秒。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 高湯加熱至滾，以魚露、胡椒粉、麻油、味精拌勻，倒入碗中，撒上蔥末、香菜末、韭黃末與扁魚乾末。
   inputs: [s_in_bowl, i_stock, i_fish_sauce, i_pepper, i_sesame_oil, i_msg, i_scallion, i_coriander, i_chive, s_fish_powder]
   outputs: [s_final]

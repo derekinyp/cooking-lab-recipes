@@ -135,7 +135,7 @@ actions:
   - {observe: 盤面, target: 青江菜鋪底、五花肉整塊置中, method: 目測}
   note: 補寫依據：來源為排放至盤上，盛盤容器以家中現有深盤操作。
 - id: a5
-  technique: tech/combine
+  technique: tech/thicken
   term: 燉肉湯汁煮滾，加入太白粉水勾芡，灑上香油，淋在五花肉上
   inputs: [s_braise_sauce, i_starch_slurry, i_sesame_oil, s_plated]
   outputs: [s_final]

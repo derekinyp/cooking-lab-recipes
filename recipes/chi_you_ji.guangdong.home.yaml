@@ -84,7 +84,7 @@ states:
 - {id: s_final, label: 豉油雞, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 深湯鍋裡放入醬油、蔭油、玫瑰露酒、黃片糖、冰糖、薑片、青蔥與水，開大火煮滾，邊攪拌讓糖融化
   inputs: [i_light_soy, i_dark_soy, i_rose_wine, i_slab_sugar, i_rock_sugar, i_ginger, i_scallion, i_water]
   outputs: [s_stock]

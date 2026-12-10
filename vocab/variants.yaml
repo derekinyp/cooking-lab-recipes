@@ -1,0 +1,1160 @@
+version: '2.0'
+note: 121 份未獨立上架食譜的結構化登錄：117 道併入代表菜頁底「也可以這樣做」的變化形（供動態站搜尋直達代表菜，且嚴格不計入菜系分析以避免重複失真）、3 道甜品封存、1 道待核草稿。
+variants:
+- slug: bai_zhou
+  recipe_id: bai_zhou.taiwan.home
+  name: 白粥
+  canonical_slug: xia_pidan_shourou_zhou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 白米
+  diff_note: 不放蝦、皮蛋、瘦肉，只留米和水，就是白粥基底，其餘照本頁做法。
+- slug: bo_cai_chao_dan
+  recipe_id: bo_cai_chao_dan.taiwan.home
+  name: 菠菜炒蛋
+  canonical_slug: fanqie_chaodan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 菠菜
+  - 雞蛋
+  diff_note: 番茄換成菠菜，其餘照本頁做法。
+- slug: cai_jiao_niu_rou
+  recipe_id: cai_jiao_niu_rou.taiwan.home
+  name: 彩椒牛肉
+  canonical_slug: congbao_niurou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛霜降肉片
+  - 青椒
+  - 黃甜椒
+  - 紅甜椒
+  diff_note: 蔥換成彩椒，其餘照本頁做法。
+- slug: caipu_jitang
+  recipe_id: caipu_jitang.taiwan.home
+  name: 菜脯雞湯
+  canonical_slug: xianggu_jitang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 老菜脯
+  - 土雞
+  diff_note: 香菇換成菜脯，其餘照本頁做法。
+- slug: cha_wan_zheng
+  recipe_id: cha_wan_zheng.taiwan.home
+  name: 茶碗蒸
+  canonical_slug: gela_zhengdan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蛋
+  diff_note: 日式茶碗蒸：蛋液用柴魚高湯調，配料換雞肉、香菇。
+- slug: chao_hua_ye_cai
+  recipe_id: chao_hua_ye_cai.taiwan.home
+  name: 炒花椰菜
+  canonical_slug: chao_kongxincai
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 花椰菜
+  diff_note: 空心菜換成花椰菜，其餘照本頁做法。
+- slug: chao_jiao_bai_sun
+  recipe_id: chao_jiao_bai_sun.taiwan.home
+  name: 炒茭白筍
+  canonical_slug: chao_kongxincai
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 茭白筍
+  diff_note: 空心菜換成茭白筍，其餘照本頁做法。
+- slug: chao_mian
+  recipe_id: chao_mian.taiwan.home
+  name: 台式炒麵
+  canonical_slug: chao_mifen
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 油麵
+  - 豬肉絲
+  diff_note: 米粉換成油麵，其餘照本頁做法。
+- slug: cong_hua_dan_chao_fan
+  recipe_id: cong_hua_dan_chao_fan.taiwan.home
+  name: 蔥花蛋炒飯
+  canonical_slug: danchao_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 白飯
+  - 雞蛋
+  diff_note: 蛋炒飯多加蔥花，其餘照本頁做法。
+- slug: cong_shao_dou_fu
+  recipe_id: cong_shao_dou_fu.taiwan.home
+  name: 蔥燒豆腐
+  canonical_slug: jiachang_doufu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 黑豆腐
+  diff_note: 豆腐煎後改用蔥燒，其餘照本頁做法。
+- slug: congyou_ji
+  recipe_id: congyou_ji.taiwan.home
+  name: 蔥油雞
+  canonical_slug: bai_zhan_ji
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 全雞
+  diff_note: 沾醬改蔥油（粵式近親，原清單已註記），其餘照本頁做法。
+- slug: da_lu_mian
+  recipe_id: da_lu_mian.taiwan.home
+  name: 大滷麵
+  canonical_slug: xianggu_rougeng
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 五花肉片
+  - 熟麵條
+  diff_note: 肉羹勾芡後加麵條，變成滷麵，其餘照本頁做法。
+- slug: dang_gui_ya
+  recipe_id: dang_gui_ya.taiwan.home
+  name: 當歸鴨
+  canonical_slug: yang_rou_lu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 土番鴨
+  diff_note: 羊肉換成鴨肉，湯底同為當歸藥膳，其餘照本頁做法。
+- slug: dong_gua_ge_li_tang
+  recipe_id: dong_gua_ge_li_tang.taiwan.home
+  name: 冬瓜蛤蜊湯
+  canonical_slug: jiangsi_geli_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬小排
+  - 冬瓜
+  - 蛤蜊
+  diff_note: 加冬瓜，其餘照本頁做法。
+- slug: donggua_paigu_tang
+  recipe_id: donggua_paigu_tang.taiwan.home
+  name: 冬瓜排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  - 冬瓜
+  diff_note: 白蘿蔔換成冬瓜，其餘照本頁做法。
+- slug: dou_fu_jian_dan
+  recipe_id: dou_fu_jian_dan.taiwan.home
+  name: 豆腐煎蛋
+  canonical_slug: caipu_dan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 板豆腐
+  - 蛋
+  diff_note: 菜脯換成豆腐，其餘照本頁做法。
+- slug: douchi_zheng_paigu
+  recipe_id: douchi_zheng_paigu.taiwan.home
+  name: 豆豉蒸排骨
+  canonical_slug: chi_zhi_pai_gu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 小排骨
+  diff_note: 豆豉蒸排骨，與豉汁排骨相同做法，其餘照本頁做法。
+- slug: dougan_chao_jiucai
+  recipe_id: dougan_chao_jiucai.taiwan.home
+  name: 豆乾炒韭菜
+  canonical_slug: kejia_xiaochao
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 黃豆乾
+  - 韭菜
+  diff_note: 配料換成豆乾加韭菜，其餘照本頁做法。
+- slug: dougan_rousi
+  recipe_id: dougan_rousi.taiwan.home
+  name: 豆干肉絲
+  canonical_slug: kejia_xiaochao
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬肉絲
+  - 豆乾
+  diff_note: 不放魷魚，只用豆乾和五花肉，兩樣都切成細絲，調味和炒法照原來的做。肉絲熟得快，炒的時間比小炒少一點，最後一樣在鍋邊嗆烏醋。
+- slug: ezai_tang
+  recipe_id: ezai_tang.taiwan.home
+  name: 蚵仔湯
+  canonical_slug: jiangsi_geli_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 新鮮蚵仔
+  diff_note: 蛤蜊換成蚵仔，其餘照本頁做法。
+- slug: fan_qie_dan_hua_tang
+  recipe_id: fan_qie_dan_hua_tang.taiwan.home
+  name: 番茄蛋花湯
+  canonical_slug: yumi_dandan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛番茄
+  - 雞蛋
+  diff_note: 玉米換成番茄，其餘照本頁做法。
+- slug: fan_qie_dun_niu_rou
+  recipe_id: fan_qie_dun_niu_rou.taiwan.home
+  name: 蕃茄燉牛肉
+  canonical_slug: hongshao_niurou_mian
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛肋條
+  diff_note: 紅燒改番茄燉，不加麵，其餘照本頁做法。
+- slug: fanqie_niurou_tang
+  recipe_id: fanqie_niurou_tang.taiwan.home
+  name: 蕃茄牛肉湯
+  canonical_slug: hongshao_niurou_mian
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛肉
+  - 牛蕃茄
+  diff_note: 紅燒改番茄，湯多一點，不加麵，其餘照本頁做法。
+- slug: ge_li_ji_tang
+  recipe_id: ge_li_ji_tang.taiwan.home
+  name: 蛤蜊雞湯
+  canonical_slug: xianggu_jitang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 土雞骨腿切塊
+  - 文蛤
+  diff_note: 香菇換成蛤蜊，其餘照本頁做法。
+- slug: gong_wan_tang
+  recipe_id: gong_wan_tang.taiwan.home
+  name: 貢丸湯
+  canonical_slug: dong_gua_wan_zi_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 貢丸
+  diff_note: 丸子換成貢丸，不放冬瓜，其餘照本頁做法。
+- slug: guo_tie
+  recipe_id: guo_tie.taiwan.home
+  name: 鍋貼
+  canonical_slug: shui_jiao
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蛋
+  - 青江菜
+  - 香菇
+  - 竹筍
+  - 油豆包
+  - 冬粉
+  diff_note: 水餃改成煎的。
+- slug: hai_dai_pai_gu_tang
+  recipe_id: hai_dai_pai_gu_tang.taiwan.home
+  name: 海帶排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  - 海帶
+  diff_note: 白蘿蔔換成海帶，其餘照本頁做法。
+- slug: han_shi_pao_cai_jian_bing
+  recipe_id: han_shi_pao_cai_jian_bing.kr.home
+  name: 韓式泡菜煎餅
+  canonical_slug: han_shi_hai_xian_jian_bing
+  status: merged_variant
+  cuisine_id: cuisine/korean
+  key_ingredients:
+  - 中筋麵粉
+  - 肉片
+  - 泡菜段
+  diff_note: 海鮮換成泡菜，其餘照本頁做法。
+- slug: han_shi_zha_ji
+  recipe_id: han_shi_zha_ji.kr.home
+  name: 韓式炸雞
+  canonical_slug: taishi_zha_paigu
+  status: merged_variant
+  cuisine_id: cuisine/korean
+  key_ingredients:
+  - 雞全翅
+  diff_note: 豬排換成雞翅，淋韓式甜辣醬，其餘照本頁做法。
+- slug: hao_you_niu_rou
+  recipe_id: hao_you_niu_rou.taiwan.home
+  name: 蠔油牛肉
+  canonical_slug: congbao_niurou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛肉
+  diff_note: 調味改蠔油為主（廣式），其餘照本頁做法。
+- slug: hong_dou_tang
+  recipe_id: hong_dou_tang.taiwan.home
+  name: 紅豆湯
+  canonical_slug: null
+  status: archived_dessert
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 紅豆
+  diff_note: 甜品／甜湯依收錄規範不入鹹菜主庫。
+- slug: hong_shao_ji_tui
+  recipe_id: hong_shao_ji_tui.taiwan.home
+  name: 紅燒雞腿
+  canonical_slug: lu_jitui
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 大雞腿
+  diff_note: 滷改紅燒收汁。
+- slug: hong_shao_niu_nan
+  recipe_id: hong_shao_niu_nan.taiwan.home
+  name: 紅燒牛腩
+  canonical_slug: hongshao_niurou_mian
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛腩
+  - 白蘿蔔
+  - 紅蘿蔔
+  diff_note: 不加麵，改牛腩加白蘿蔔，其餘照本頁做法。
+- slug: hong_shao_pai_gu
+  recipe_id: hong_shao_pai_gu.taiwan.home
+  name: 紅燒排骨
+  canonical_slug: sungan_kongrou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 子排
+  diff_note: 五花換成排骨，不加筍乾，其餘照本頁做法。
+- slug: hong_shao_wu_guo_yu
+  recipe_id: hong_shao_wu_guo_yu.taiwan.home
+  name: 紅燒吳郭魚
+  canonical_slug: hongshao_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 吳郭魚
+  diff_note: 魚種換成吳郭魚，其餘照本頁做法。
+- slug: hongshao_doufu
+  recipe_id: hongshao_doufu.taiwan.home
+  name: 紅燒豆腐
+  canonical_slug: jiachang_doufu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 嫩豆腐
+  diff_note: 豆腐改用醬油紅燒，其餘照本頁做法。
+- slug: jian_gui_yu
+  recipe_id: jian_gui_yu.taiwan.home
+  name: 煎鮭魚
+  canonical_slug: gan_jian_bai_dai_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 鮭魚
+  diff_note: 白帶魚換成鮭魚，其餘照本頁做法。
+- slug: jiang_bao_ji_ding
+  recipe_id: jiang_bao_ji_ding.taiwan.home
+  name: 醬爆雞丁
+  canonical_slug: jing_jiang_rou_si
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 無骨雞胸肉
+  diff_note: 豬肉絲換成雞丁，同為甜麵醬，其餘照本頁做法。
+- slug: jiang_mu_ya
+  recipe_id: jiang_mu_ya.taiwan.home
+  name: 薑母鴨
+  canonical_slug: mayou_ji
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 紅面番鴨
+  diff_note: 雞換成鴨，加老薑，其餘照本頁做法。
+- slug: jiangsi_chao_dahuanggua
+  recipe_id: jiangsi_chao_dahuanggua.taiwan.home
+  name: 薑絲炒大黃瓜
+  canonical_slug: chao_kongxincai
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 大黃瓜
+  diff_note: 空心菜換成大黃瓜，蒜換薑絲，其餘照本頁做法。
+- slug: jiao_yan_you_yu
+  recipe_id: jiao_yan_you_yu.taiwan.home
+  name: 椒鹽魷魚
+  canonical_slug: jiao_yan_dou_fu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 魷魚
+  diff_note: 豆腐換成魷魚，同椒鹽，其餘照本頁做法。
+- slug: jin_zhen_pai_gu_tang
+  recipe_id: jin_zhen_pai_gu_tang.taiwan.home
+  name: 金針排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  - 乾金針
+  diff_note: 白蘿蔔換成金針，其餘照本頁做法。
+- slug: jiu_ceng_ta_chao_ge_li
+  recipe_id: jiu_ceng_ta_chao_ge_li.taiwan.home
+  name: 九層塔炒蛤蜊
+  canonical_slug: si_gua_ge_li
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蛤蜊
+  diff_note: 絲瓜換成九層塔，其餘照本頁做法。
+- slug: jiu_ceng_ta_jian_dan
+  recipe_id: jiu_ceng_ta_jian_dan.taiwan.home
+  name: 九層塔煎蛋
+  canonical_slug: caipu_dan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞蛋
+  - 九層塔
+  diff_note: 菜脯換成九層塔，其餘照本頁做法。
+- slug: jiucai_chaodan
+  recipe_id: jiucai_chaodan.taiwan.home
+  name: 韭菜炒蛋
+  canonical_slug: fanqie_chaodan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 韭菜
+  - 雞蛋
+  diff_note: 番茄換成韭菜，其餘照本頁做法。
+- slug: ka_li_niu_rou
+  recipe_id: ka_li_niu_rou.taiwan.home
+  name: 咖哩牛肉
+  canonical_slug: tai_shi_ka_li_ji
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛臀肉
+  diff_note: 雞換成牛肉，其餘照本頁做法。
+- slug: kele_jichi
+  recipe_id: kele_jichi.taiwan.home
+  name: 可樂雞翅
+  canonical_slug: lu_jitui
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞翅
+  diff_note: 雞腿換成雞翅，滷汁改可樂，其餘照本頁做法。
+- slug: ku_gua_chao_dan
+  recipe_id: ku_gua_chao_dan.taiwan.home
+  name: 苦瓜炒蛋
+  canonical_slug: fanqie_chaodan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 翠綠苦瓜
+  - 雞蛋
+  diff_note: 番茄換成苦瓜，其餘照本頁做法。
+- slug: ku_gua_pai_gu_tang
+  recipe_id: ku_gua_pai_gu_tang.taiwan.home
+  name: 苦瓜排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 白苦瓜
+  - 排骨
+  diff_note: 白蘿蔔換成苦瓜，其餘照本頁做法。
+- slug: ku_gua_xiang_rou
+  recipe_id: ku_gua_xiang_rou.taiwan.home
+  name: 苦瓜鑲肉
+  canonical_slug: guazai_rou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬絞肉
+  - 苦瓜
+  diff_note: 肉餡鑲在苦瓜裡蒸，其餘照本頁做法。
+- slug: liang_ban_qie_zi
+  recipe_id: liang_ban_qie_zi.taiwan.home
+  name: 涼拌茄子
+  canonical_slug: liangban_xiaohuanggua
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 茄子
+  diff_note: 小黃瓜換成蒸熟的茄子，其餘照本頁做法。
+- slug: lu_dan
+  recipe_id: lu_dan.taiwan.home
+  name: 滷蛋
+  canonical_slug: chaye_dan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞蛋
+  diff_note: 同一鍋滷汁，煮蛋不敲殼，其餘照本頁做法。
+- slug: lu_dougan
+  recipe_id: lu_dougan.taiwan.home
+  name: 滷豆乾
+  canonical_slug: chaye_dan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豆乾
+  diff_note: 同一鍋滷汁，換成豆乾，其餘照本頁做法。
+- slug: lu_hai_dai
+  recipe_id: lu_hai_dai.taiwan.home
+  name: 滷海帶
+  canonical_slug: chaye_dan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 海帶片
+  diff_note: 同一鍋滷汁，換成海帶，其餘照本頁做法。
+- slug: lu_hua_sheng
+  recipe_id: lu_hua_sheng.taiwan.home
+  name: 滷花生
+  canonical_slug: chaye_dan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 花生
+  diff_note: 同一鍋滷汁，換成花生，其餘照本頁做法。
+- slug: lu_ji_chi
+  recipe_id: lu_ji_chi.taiwan.home
+  name: 滷雞翅
+  canonical_slug: lu_jitui
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞翅
+  diff_note: 雞腿換成雞翅，其餘照本頁做法。
+- slug: lu_niu_jian
+  recipe_id: lu_niu_jian.taiwan.home
+  name: 滷牛腱
+  canonical_slug: hongshao_niurou_mian
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛腱
+  diff_note: 牛腱滷後切片，不做麵，其餘照本頁做法。
+- slug: lu_pai_gu
+  recipe_id: lu_pai_gu.taiwan.home
+  name: 滷排骨
+  canonical_slug: sungan_kongrou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬大排
+  diff_note: 五花換成大排，滷，其餘照本頁做法。
+- slug: lu_wu_hua_rou
+  recipe_id: lu_wu_hua_rou.taiwan.home
+  name: 滷五花肉
+  canonical_slug: lurou_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 五花肉
+  diff_note: 滷五花肉不切丁，單吃，其餘照本頁做法。
+- slug: lu_zhu_jiao
+  recipe_id: lu_zhu_jiao.taiwan.home
+  name: 滷豬腳
+  canonical_slug: sungan_kongrou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬腳
+  diff_note: 五花換成豬腳，其餘照本頁做法。
+- slug: luo_bo_tang
+  recipe_id: luo_bo_tang.taiwan.home
+  name: 蘿蔔湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 白蘿蔔
+  - 甜不辣
+  diff_note: 不放排骨，改放甜不辣，其餘照本頁做法。
+- slug: luobogao_tang
+  recipe_id: luobogao_tang.taiwan.home
+  name: 蘿蔔糕湯
+  canonical_slug: luo_bo_gao
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蘿蔔糕
+  diff_note: 蘿蔔糕煮成湯，其餘照本頁做法。
+- slug: lv_dou_tang
+  recipe_id: lv_dou_tang.taiwan.home
+  name: 綠豆湯
+  canonical_slug: null
+  status: archived_dessert
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 綠豆
+  diff_note: 甜品／甜湯依收錄規範不入鹹菜主庫。
+- slug: mei_shi_song_bing
+  recipe_id: mei_shi_song_bing.usa.home
+  name: 美式鬆餅
+  canonical_slug: null
+  status: archived_dessert
+  cuisine_id: cuisine/american
+  key_ingredients:
+  - 低筋麵粉
+  - 雞蛋
+  diff_note: 甜品／甜湯依收錄規範不入鹹菜主庫。
+- slug: mizhi_jichi
+  recipe_id: mizhi_jichi.taiwan.home
+  name: 蜜汁雞翅
+  canonical_slug: lu_jitui
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞翅
+  diff_note: 雞腿換成雞翅，醬汁改蜜汁，其餘照本頁做法。
+- slug: muer_chao_rousi
+  recipe_id: muer_chao_rousi.taiwan.home
+  name: 木耳炒肉絲
+  canonical_slug: mu_xu_rou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬肉片
+  diff_note: 木須肉去掉蛋，其餘照本頁做法。
+- slug: nai_you_pei_gen_yi_da_li_mian
+  recipe_id: nai_you_pei_gen_yi_da_li_mian.italy.home
+  name: 奶油培根義大利麵
+  canonical_slug: pasta_bianca
+  status: merged_variant
+  cuisine_id: cuisine/italian
+  key_ingredients:
+  - 義大利麵
+  - 培根片
+  diff_note: 白醬換成奶油加培根，其餘照本頁做法。
+- slug: nan_gua_zhou
+  recipe_id: nan_gua_zhou.taiwan.home
+  name: 南瓜粥
+  canonical_slug: xia_pidan_shourou_zhou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 南瓜
+  diff_note: 蝦、皮蛋換成南瓜，其餘照本頁做法。
+- slug: pao_cai_chao_fan
+  recipe_id: pao_cai_chao_fan.kr.home
+  name: 泡菜炒飯
+  canonical_slug: danchao_fan
+  status: merged_variant
+  cuisine_id: cuisine/korean
+  key_ingredients:
+  - 大白菜泡菜
+  - 豬肉絲
+  - 白飯
+  diff_note: 加泡菜和肉絲（韓式），其餘照本頁做法。
+- slug: pobuzi_zhengyu
+  recipe_id: pobuzi_zhengyu.taiwan.home
+  name: 破布子蒸魚
+  canonical_slug: qingzheng_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 鹹水吳郭魚
+  diff_note: 清蒸加破布子，其餘照本頁做法。
+- slug: qian_jian_zheng_yu
+  recipe_id: qian_jian_zheng_yu.taiwan.home
+  name: 乾煎鯖魚
+  canonical_slug: gan_jian_bai_dai_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 挪威鯖魚
+  diff_note: 白帶魚換成鯖魚，其餘照本頁做法。
+- slug: qiao_mai_liang_mian
+  recipe_id: qiao_mai_liang_mian.jp.home
+  name: 日式蕎麥涼麵
+  canonical_slug: ma_jiang_mian
+  status: merged_variant
+  cuisine_id: cuisine/japanese
+  key_ingredients:
+  - 蕎麥麵
+  - 白蝦
+  diff_note: 麻醬換成日式沾醬，麵換成蕎麥麵，其餘照本頁做法。
+- slug: qincai_chao_huazhi
+  recipe_id: qincai_chao_huazhi.taiwan.home
+  name: 芹菜炒花枝
+  canonical_slug: qincai_chao_zhongjuan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 花枝
+  - 芹菜
+  diff_note: 中卷換成花枝，其餘照本頁做法。
+- slug: qing_mu_gua_pai_gu_tang
+  recipe_id: qing_mu_gua_pai_gu_tang.taiwan.home
+  name: 青木瓜排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬肉骨
+  - 青木瓜
+  diff_note: 白蘿蔔換成青木瓜，其餘照本頁做法。
+- slug: qing_zheng_xue_yu
+  recipe_id: qing_zheng_xue_yu.taiwan.home
+  name: 清蒸鱈魚
+  canonical_slug: qingzheng_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 鱈魚
+  diff_note: 魚換成鱈魚，其餘照本頁做法。
+- slug: ri_shi_chao_wu_long_mian
+  recipe_id: ri_shi_chao_wu_long_mian.jp.home
+  name: 日式炒烏龍麵
+  canonical_slug: chao_mifen
+  status: merged_variant
+  cuisine_id: cuisine/japanese
+  key_ingredients:
+  - 烏龍麵
+  - 梅花豬肉片
+  diff_note: 米粉換成烏龍麵，調味改日式醬油，其餘照本頁做法。
+- slug: rou_si_chao_fan
+  recipe_id: rou_si_chao_fan.taiwan.home
+  name: 肉絲炒飯
+  canonical_slug: danchao_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 瘦肉
+  - 白飯
+  diff_note: 加肉絲，其餘照本頁做法。
+- slug: rou_zao_fan
+  recipe_id: rou_zao_fan.taiwan.home
+  name: 肉燥飯
+  canonical_slug: lurou_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬皮
+  - 胛心絞肉
+  - 白飯
+  diff_note: 同一鍋肉燥，淋在白飯上（台式肉燥基底），其餘照本頁做法。
+- slug: roumo_zhengdan
+  recipe_id: roumo_zhengdan.taiwan.home
+  name: 絞肉蒸蛋
+  canonical_slug: gela_zhengdan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬絞肉
+  - 雞蛋
+  diff_note: 蛤蜊換成豬絞肉，其餘照本頁做法。
+- slug: sanbei_xingbaogu
+  recipe_id: sanbei_xingbaogu.taiwan.home
+  name: 三杯杏鮑菇
+  canonical_slug: sanbei_ji
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 杏鮑菇
+  - 地瓜
+  diff_note: 雞換成杏鮑菇，其餘照本頁做法。
+- slug: shan_yao_pai_gu_tang
+  recipe_id: shan_yao_pai_gu_tang.taiwan.home
+  name: 山藥排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  - 山藥
+  diff_note: 白蘿蔔換成山藥，其餘照本頁做法。
+- slug: shimuyu_du_tang
+  recipe_id: shimuyu_du_tang.taiwan.home
+  name: 蝨目魚肚湯
+  canonical_slug: jiangsi_geli_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蝨目魚肚
+  diff_note: 原清單已降為變體：蛤蜊換成虱目魚肚，其餘照本頁做法。
+- slug: si_gua_chao_dan
+  recipe_id: si_gua_chao_dan.taiwan.home
+  name: 絲瓜炒蛋
+  canonical_slug: fanqie_chaodan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 絲瓜
+  - 雞蛋
+  diff_note: 番茄換成絲瓜，其餘照本頁做法。
+- slug: si_gua_dan_hua_tang
+  recipe_id: si_gua_dan_hua_tang.taiwan.home
+  name: 絲瓜蛋花湯
+  canonical_slug: yumi_dandan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 絲瓜
+  - 雞蛋
+  diff_note: 玉米換成絲瓜，其餘照本頁做法。
+- slug: sigua_mianxian
+  recipe_id: sigua_mianxian.taiwan.home
+  name: 絲瓜麵線
+  canonical_slug: hezai_mianxian
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 絲瓜
+  - 麵線
+  diff_note: 蚵仔換成絲瓜，其餘照本頁做法。
+- slug: sijidou_chao_rousi
+  recipe_id: sijidou_chao_rousi.taiwan.home
+  name: 四季豆炒肉絲
+  canonical_slug: kejia_xiaochao
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 四季豆
+  - 豬肉絲
+  diff_note: 配料換成四季豆，其餘照本頁做法。
+- slug: suan_chao_long_xu_cai
+  recipe_id: suan_chao_long_xu_cai.taiwan.home
+  name: 蒜炒龍鬚菜
+  canonical_slug: chao_kongxincai
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 龍鬚菜
+  diff_note: 空心菜換成龍鬚菜，其餘照本頁做法。
+- slug: suan_chao_qing_hua_cai
+  recipe_id: suan_chao_qing_hua_cai.taiwan.home
+  name: 蒜炒青花菜
+  canonical_slug: chao_kongxincai
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 冷凍綠花椰菜
+  diff_note: 空心菜換成青花菜，其餘照本頁做法。
+- slug: suanchao_gaolicai
+  recipe_id: suanchao_gaolicai.taiwan.home
+  name: 蒜炒高麗菜
+  canonical_slug: chao_kongxincai
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 高麗菜
+  diff_note: 空心菜換成高麗菜，其餘照本頁做法。
+- slug: suanrong_zhengxia
+  recipe_id: suanrong_zhengxia.taiwan.home
+  name: 蒜末蒸蝦
+  canonical_slug: mi_jiu_zheng_xia
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 草蝦
+  diff_note: 米酒換成蒜末，其餘照本頁做法。
+- slug: tang_cu_ji_ding
+  recipe_id: tang_cu_ji_ding.taiwan.home
+  name: 糖醋雞丁
+  canonical_slug: tangcu_paigu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞胸肉
+  diff_note: 排骨換成雞丁，同糖醋汁，其餘照本頁做法。
+- slug: tang_cu_yu
+  recipe_id: tang_cu_yu.taiwan.home
+  name: 糖醋魚
+  canonical_slug: wu_liu_zhi_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 吳郭魚
+  diff_note: 同糖醋汁，魚塊炸後淋汁，其餘照本頁做法。
+- slug: tangcu_liji
+  recipe_id: tangcu_liji.taiwan.home
+  name: 糖醋里肌
+  canonical_slug: tangcu_paigu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 里肌肉
+  diff_note: 排骨換成里肌，其餘照本頁做法。
+- slug: tong_zai_mi_gao
+  recipe_id: tong_zai_mi_gao.taiwan.home
+  name: 筒仔米糕
+  canonical_slug: you_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 梅花肉
+  - 長糯米
+  diff_note: 同為糯米飯，米糕裝筒蒸，其餘照本頁做法。
+- slug: xia_ren_chao_fan
+  recipe_id: xia_ren_chao_fan.taiwan.home
+  name: 蝦仁炒飯
+  canonical_slug: danchao_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蝦仁
+  - 蛋
+  - 白飯
+  diff_note: 加蝦仁，其餘照本頁做法。
+- slug: xia_ren_zheng_dan
+  recipe_id: xia_ren_zheng_dan.taiwan.home
+  name: 蝦仁蒸蛋
+  canonical_slug: gela_zhengdan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 蛋
+  - 蝦仁
+  diff_note: 蛤蜊換成蝦仁，其餘照本頁做法。
+- slug: xian_dan_zheng_rou_bing
+  recipe_id: xian_dan_zheng_rou_bing.taiwan.home
+  name: 鹹蛋蒸肉餅
+  canonical_slug: guazai_rou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬絞肉
+  - 鹹蛋
+  diff_note: 醬瓜換成鹹蛋，其餘照本頁做法。
+- slug: xian_xia_zhou
+  recipe_id: xian_xia_zhou.taiwan.home
+  name: 鮮蝦粥
+  canonical_slug: xia_pidan_shourou_zhou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 白飯
+  - 鮮蝦
+  diff_note: 不放皮蛋和瘦肉，只放鮮蝦，其餘照本頁做法。
+- slug: xiandan_chao_sigua
+  recipe_id: xiandan_chao_sigua.taiwan.home
+  name: 鹹蛋炒絲瓜
+  canonical_slug: xiandan_kugua
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 熟鹹蛋
+  - 澎湖絲瓜
+  diff_note: 苦瓜換成絲瓜，其餘照本頁做法。
+- slug: xiandonggua_zhengyu
+  recipe_id: xiandonggua_zhengyu.taiwan.home
+  name: 鹹冬瓜蒸魚
+  canonical_slug: qingzheng_yu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 鱸魚
+  diff_note: 清蒸加鹹冬瓜，其餘照本頁做法。
+- slug: xiang_gu_shao_ji
+  recipe_id: xiang_gu_shao_ji.taiwan.home
+  name: 香菇燒雞
+  canonical_slug: lu_jitui
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 文昌雞
+  diff_note: 加香菇，改燒，其餘照本頁做法。
+- slug: xianggu_lurou_fan
+  recipe_id: xianggu_lurou_fan.taiwan.home
+  name: 香菇滷肉飯
+  canonical_slug: lurou_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 五花肉
+  diff_note: 多加香菇，其餘照本頁做法。
+- slug: xianxia_fensi_bao
+  recipe_id: xianxia_fensi_bao.taiwan.home
+  name: 鮮蝦冬粉煮
+  canonical_slug: suan_mo_dong_fen_shan_bei
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 白蝦
+  - 冬粉
+  diff_note: 扇貝換成蝦，改煮，其餘照本頁做法。
+- slug: yan_su_ji
+  recipe_id: yan_su_ji.taiwan.home
+  name: 鹽酥雞
+  canonical_slug: taishi_zha_paigu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞胸肉
+  diff_note: 豬排換成雞胸肉，改胡椒鹽、九層塔，其餘照本頁做法。
+- slug: yang_chun_mian
+  recipe_id: yang_chun_mian.taiwan.home
+  name: 陽春麵
+  canonical_slug: cong_you_ban_mian
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 粗陽春麵
+  diff_note: 拌麵改湯麵，其餘照本頁做法。
+- slug: yang_cong_chao_niu_rou
+  recipe_id: yang_cong_chao_niu_rou.taiwan.home
+  name: 洋蔥炒牛肉
+  canonical_slug: congbao_niurou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 牛肉
+  diff_note: 蔥換成洋蔥，其餘照本頁做法。
+- slug: yang_cong_zhu_pai
+  recipe_id: yang_cong_zhu_pai.taiwan.home
+  name: 洋蔥豬排
+  canonical_slug: taishi_zha_paigu
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬里肌
+  diff_note: 炸改煎，淋洋蔥醬汁。
+- slug: yangcong_chaodan
+  recipe_id: yangcong_chaodan.taiwan.home
+  name: 洋蔥炒蛋
+  canonical_slug: fanqie_chaodan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 洋蔥
+  - 雞蛋
+  diff_note: 番茄換成洋蔥，其餘照本頁做法。
+- slug: yao_dun_pai_gu
+  recipe_id: yao_dun_pai_gu.taiwan.home
+  name: 藥燉排骨
+  canonical_slug: sishen_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  diff_note: 四神藥材換成當歸、川芎等中藥燉排骨，其餘照本頁做法。
+- slug: yao_guo_ji_ding
+  recipe_id: yao_guo_ji_ding.taiwan.home
+  name: 腰果雞丁
+  canonical_slug: xiaohuanggua_chao_jiding
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 去骨雞腿肉
+  diff_note: 小黃瓜換成腰果，其餘照本頁做法。
+- slug: yi_bao
+  recipe_id: yi_bao.taiwan.home
+  name: 刈包
+  canonical_slug: lurou_fan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 饅頭
+  - 五花肉
+  diff_note: 滷肉夾進饅頭做刈包，其餘照本頁做法。
+- slug: yingua_zheng_rou_bing
+  recipe_id: yingua_zheng_rou_bing.taiwan.home
+  name: 蔭瓜蒸肉餅
+  canonical_slug: guazai_rou
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 豬瘦肉
+  diff_note: 醬瓜換成蔭瓜，其餘照本頁做法。
+- slug: yu_mi_nong_tang
+  recipe_id: yu_mi_nong_tang.usa.home
+  name: 玉米濃湯
+  canonical_slug: mo_gu_nong_tang
+  status: merged_variant
+  cuisine_id: cuisine/american
+  key_ingredients:
+  - 玉米醬
+  diff_note: 洋菇換成玉米，其餘照本頁做法。
+- slug: yu_mi_pai_gu_tang
+  recipe_id: yu_mi_pai_gu_tang.taiwan.home
+  name: 玉米排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  - 玉米
+  diff_note: 白蘿蔔換成玉米，其餘照本頁做法。
+- slug: yu_tou_mi_fen_tang
+  recipe_id: yu_tou_mi_fen_tang.taiwan.home
+  name: 芋頭米粉湯
+  canonical_slug: chang_yu_mi_fen
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 芋頭
+  - 米粉
+  diff_note: 鯧魚換成芋頭，其餘照本頁做法。
+- slug: yu_wan_tang
+  recipe_id: yu_wan_tang.taiwan.home
+  name: 魚丸湯
+  canonical_slug: dong_gua_wan_zi_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 魚丸
+  diff_note: 丸子換成魚丸，不放冬瓜，其餘照本頁做法。
+- slug: yu_xiang_qie_zi
+  recipe_id: yu_xiang_qie_zi.taiwan.home
+  name: 魚香茄子
+  canonical_slug: yuxiang_rousi
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 茄子
+  - 豬絞肉
+  diff_note: 豬肉絲換成茄子，同魚香醬，其餘照本頁做法。
+- slug: yu_zi_shao
+  recipe_id: yu_zi_shao.jp.home
+  name: 玉子燒
+  canonical_slug: caipu_dan
+  status: merged_variant
+  cuisine_id: cuisine/japanese
+  key_ingredients:
+  - 雞蛋
+  diff_note: 日式甜味蛋捲，捲著煎，其餘照本頁做法。
+- slug: zhacai_rousi_tang
+  recipe_id: zhacai_rousi_tang.sichuan.home
+  name: 榨菜肉絲湯
+  canonical_slug: null
+  status: unverified_draft
+  cuisine_id: cuisine/chuan
+  key_ingredients:
+  - 豬里肌肉
+  - 榨菜
+  diff_note: 待核草稿（來源尚待核實），暫未上架。
+- slug: zhu_sun_pai_gu_tang
+  recipe_id: zhu_sun_pai_gu_tang.taiwan.home
+  name: 竹筍排骨湯
+  canonical_slug: luobo_paigu_tang
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 排骨
+  - 竹筍
+  diff_note: 白蘿蔔換成竹筍，其餘照本頁做法。
+- slug: zi_cai_dan_hua_tang
+  recipe_id: zi_cai_dan_hua_tang.taiwan.home
+  name: 紫菜蛋花湯
+  canonical_slug: yumi_dandan
+  status: merged_variant
+  cuisine_id: cuisine/taiwanese.home
+  key_ingredients:
+  - 雞蛋
+  - 紫菜
+  diff_note: 玉米換成紫菜，其餘照本頁做法。

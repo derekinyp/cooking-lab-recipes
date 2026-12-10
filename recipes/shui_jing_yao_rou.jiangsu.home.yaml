@@ -113,7 +113,7 @@ actions:
   - {observe: 瘦肉, target: 鹽粒化開、肉色轉為深紅, method: 目測}
   note: 補寫依據：來源寫明冷藏醃兩天並中途翻面，時間與鹽量照來源；紮孔是讓鹽吃進瘦肉。
 - id: a2
-  technique: tech/combine
+  technique: tech/wash_soak
   term: 冷水浸泡兩小時，刮淨豬皮上的毛與汙物
   inputs: [s_marinated]
   outputs: [s_soaked]

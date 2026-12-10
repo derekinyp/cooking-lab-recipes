@@ -167,7 +167,7 @@ actions:
   - {observe: 豬肉與醬汁, target: 竹籤能順利扎透且醬汁紅濃裹在肉上, method: 竹籤穿刺與目測}
   note: 補寫依據：湯汁變少、看得到鍋底時加一點水維持醬汁量；家中沒有厚底鍋，以炒鍋小火加蓋代替。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 加鹽調味後下蛤蜊加蓋煮至開口，再拌入炸馬鈴薯與香菜，盛盤撒黑橄欖和醃菜
   inputs: [s_pork_braised, s_potato_fried, i_clam, i_salt_season, i_coriander, i_olive, i_pickle]
   outputs: [s_final]

@@ -176,7 +176,7 @@ actions:
   - {observe: 番茄湯底, target: 水分收乾、像果醬一樣濃稠，鍋邊微微出油, method: 目測}
   note: 補寫依據：火力與時間依來源；要做不辣的那份，此步省略辣椒碎。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 倒白葡萄酒煮到酒氣散掉，加熱魚高湯大火煮開，下米轉中小火煮到米心略硬
   inputs: [s_tomato_base, i_white_wine, i_fish_stock, i_rice]
   outputs: [s_rice]
@@ -188,7 +188,7 @@ actions:
   - {observe: 米粒, target: 中心還帶一點硬心，湯汁仍在流動, method: 試吃}
   note: 補寫依據：來源寫酒煮 1 分鐘、米不蓋蓋子煮 10 分鐘，合計 11 分鐘；過程要不時攪拌防黏底。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 蛤蜊與淡菜鋪在米上，蓋蓋中火煮到開殼
   inputs: [s_rice, s_bivalves]
   outputs: [s_shellfish]
@@ -200,7 +200,7 @@ actions:
   - {observe: 蛤蜊與淡菜, target: 殼張開；一直不開的要挑掉, method: 目測}
   note: 補寫依據：火力與時間依來源；未開殼的貝類不供食用。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 蝦按進湯裡，蓋蓋煮到整隻變粉紅並彎曲
   inputs: [s_shellfish, s_shrimp_raw]
   outputs: [s_shrimp]
@@ -212,7 +212,7 @@ actions:
   - {observe: 帶殼蝦, target: 整體轉粉紅色、蝦身彎曲, method: 目測}
   note: 補寫依據：火力與時間依來源；蝦變色彎曲即熟，再煮會變硬。
 - id: a9
-  technique: tech/combine
+  technique: tech/rest
   term: 關火加鹽調味，撒上粗切香菜、取出月桂葉，蓋蓋燜一下
   inputs: [s_shrimp, i_salt, i_cilantro, i_bay_leaf]
   outputs: [s_final]

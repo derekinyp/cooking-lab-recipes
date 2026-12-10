@@ -481,6 +481,42 @@ async function runTests() {
   const shPage = await req('GET', '/shopping', { cookie: cookieA });
   for (const id of ['sl-skipbox', 'sl-restock-btn']) assert.ok(shPage.text.includes('id="' + id + '"'), '買菜清單頁缺 ' + id);
 
+  console.log('11) 測試 Taxonomy v2 六軸篩選、變化形直達搜尋與分析零失真隔離...');
+  // 獨立的鴨鵝與羊肉大類、消滅無故「其他」、真實菜系（麻婆豆腐回歸川菜、醃篤鮮回歸中式地方菜/上海本幫菜）
+  const duckRes = await req('GET', '/api/recipes?ing=鴨鵝&pageSize=60');
+  assert.equal(duckRes.status, 200);
+  assert.ok(duckRes.json.total >= 12, `鴨鵝獨立大類應至少 12 道，實得 ${duckRes.json.total}`);
+  const lambRes = await req('GET', '/api/recipes?ing=羊肉&pageSize=60');
+  assert.ok(lambRes.json.total >= 5, `羊肉獨立大類應至少 5 道，實得 ${lambRes.json.total}`);
+  const chuanRes = await req('GET', '/api/recipes?grp=中華八大菜系/川菜&pageSize=60');
+  assert.ok(chuanRes.json.items.some((x: any) => x.slug === 'mapo_doufu'), '麻婆豆腐應回歸川菜');
+  assert.ok(chuanRes.json.items.some((x: any) => x.slug === 'gongbao_jiding'), '宮保雞丁應回歸川菜');
+  const localRes = await req('GET', '/api/recipes?grp=中式地方菜/上海本幫菜&pageSize=60');
+  assert.ok(localRes.json.items.some((x: any) => x.slug === 'yanduxian'), '醃篤鮮應歸屬中式地方菜/上海本幫菜');
+  // 菜型與風味篩選 + 動手時間排序
+  const soupRes = await req('GET', '/api/recipes?course=湯品&pageSize=60');
+  assert.ok(soupRes.json.total >= 40, `湯品應至少 40 道，實得 ${soupRes.json.total}`);
+  const flavorRes = await req('GET', '/api/recipes?flavor=紅燒醬香&sort=hands_asc&pageSize=24');
+  assert.ok(flavorRes.json.total >= 20, `紅燒醬香風味應至少 20 道，實得 ${flavorRes.json.total}`);
+  // 變化形搜尋直達代表菜（且不重複出現在分析中）
+  for (const [varQ, parentSlug] of [['豆干肉絲', 'kejia_xiaochao'], ['菜脯雞湯', 'xianggu_jitang'], ['可樂雞翅', 'lu_jitui']]) {
+    const vr = await req('GET', `/api/recipes?q=${encodeURIComponent(varQ)}`);
+    assert.equal(vr.status, 200);
+    const hit = vr.json.items.find((x: any) => x.slug === parentSlug);
+    assert.ok(hit, `搜尋變化形「${varQ}」應找到代表菜 ${parentSlug}`);
+    assert.ok(hit.why.includes('變化形'), `搜尋變化形「${varQ}」應標示變化形來源：${hit.why}`);
+  }
+  const rdVar = await req('GET', '/recipes/kele_jichi');
+  assert.equal(rdVar.status, 301);
+  assert.equal(rdVar.headers.get('location'), '/recipes/lu_jitui#also-h', '變化形舊網址應導向代表菜頁底 #also-h');
+  // 確認菜系分析嚴格維持 386 道代表菜、零變化形重複計入，且做法「其他」為 0 道
+  const snapRes = await req('GET', '/api/analytics/snapshot');
+  assert.equal(snapRes.status, 200);
+  assert.equal(snapRes.json.overview.total, 386, '分析總數嚴格維持 386 道代表菜');
+  assert.equal(snapRes.json.overview.variants.merged, 117, '總覽標明 117 道歸併變化形不重複計入');
+  const cnMainOther = (snapRes.json.groups.stats['中式全體'].main || []).find((x: any) => x.name === '其他');
+  assert.equal(cnMainOther?.count ?? 0, 0, '中式全體主做法「其他」應降為 0 道');
+
   console.log('\n✅ 全部端到端整合測試通過！');
 }
 

@@ -95,7 +95,7 @@ actions:
   - {observe: 馬鈴薯片厚度, target: 每片約 0.7–0.8 公分、大小相近, method: 目測}
   note: 補寫依據：原文未寫備料時間，依一般家庭削皮、切片與切末約 8 分鐘補寫
 - id: a2
-  technique: tech/combine
+  technique: tech/steam
   term: 馬鈴薯片放入電鍋，外鍋加水蒸 30 分鐘
   inputs: [s_potato_sliced]
   outputs: [s_potato_steamed]
@@ -143,7 +143,7 @@ actions:
   - {observe: 馬鈴薯片, target: 表面略微上色、片狀完整不破碎, method: 目測}
   note: 補寫依據：原文未寫火力與時間，依炒的常識 60–300 秒；馬鈴薯已蒸熟，以中火 4 分鐘煎上色即可，輕甩鍋取代鍋鏟翻動
 - id: a6
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 加入日式美奶滋，翻炒均勻
   inputs: [s_potato_fried, i_mayo]
   outputs: [s_mixed]
@@ -155,7 +155,7 @@ actions:
   - {observe: 馬鈴薯片, target: 每片均勻裹上美奶滋、鍋底沒有白色塊狀, method: 目測}
   note: 補寫依據：原文未寫火力與時間，美奶滋不耐久煮，以中小火 1 分鐘拌勻即起鍋
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 試味道微調，撒巴西里拌一下起鍋，盛盤後撒培根碎
   inputs: [s_mixed, s_bacon_crisp, i_herb]
   outputs: [s_final]

@@ -137,7 +137,7 @@ actions:
   - {observe: 油面香氣, target: 聞得到明顯蔥香, method: 聞}
   note: 補寫依據：來源只寫小火、未寫時間；兩大把蔥段小火慢煸約5至8分鐘才會金黃，火大會焦苦。
 - id: a3
-  technique: tech/combine
+  technique: tech/dun
   term: 金黃蔥段放入清雞湯，熬出香味後撈出蔥段
   inputs: [s_scallion_fried, i_chicken_stock]
   outputs: [s_scallion_stock]

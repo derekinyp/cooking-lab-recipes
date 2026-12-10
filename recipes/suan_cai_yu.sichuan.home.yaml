@@ -125,7 +125,7 @@ actions:
   - {observe: 酸白菜, target: 邊緣略透、酸香明顯，鍋裡沒有多餘水氣, method: 目測}
   note: 補寫依據：來源未寫火力與時間；麻油不耐大火，以中火拌炒 2–5 分鐘，砂糖同鍋下鍋讓酸白菜轉脆。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入 1 碗水，煮成酸白菜湯底。
   inputs: [s_cabbage, i_water]
   outputs: [s_broth]
@@ -137,7 +137,7 @@ actions:
   - {observe: 湯汁, target: 湯面滾沸冒泡，酸香隨蒸氣散出, method: 目測}
   note: 補寫依據：來源未寫火力與時間，依煮 2–5 分鐘常識補寫；水量 1 碗照來源。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 魚片下鍋，以中火煮到魚肉變白。
   inputs: [s_broth, s_fish_sliced]
   outputs: [s_fish_cooked]
@@ -149,7 +149,7 @@ actions:
   - {observe: 魚片, target: 由半透明轉為白色，輕壓會分開但整片不散, method: 目測}
   note: 補寫依據：來源未寫時間，1 公分厚魚片以中火煮 3–5 分鐘至變白。
 - id: a6
-  technique: tech/combine
+  technique: tech/dun
   term: 撒白胡椒粉、淋料理米酒，以鹽巴調整鹹度，略煨煮後起鍋。
   inputs: [s_fish_cooked, i_white_pepper, i_wine, i_salt]
   outputs: [s_final]

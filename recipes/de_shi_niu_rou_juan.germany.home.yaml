@@ -194,7 +194,7 @@ actions:
   - {observe: 洋蔥與紅蘿蔔, target: 洋蔥呈半透明、紅蘿蔔邊緣按下去變軟, method: 目測}
   note: 補寫依據：時間與火力照來源；洋蔥與紅蘿蔔下鍋後要拌一下，避免沾底。
 - id: a5
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 加番茄糊拌炒到顏色轉深、開始沾鍋，撒麵粉拌勻，倒紅酒刮起鍋底焦渣，再加牛肉高湯煮滾。
   inputs: [s_vegetables, i_tomato_paste, i_flour, i_red_wine, i_beef_stock]
   outputs: [s_sauce_base]
@@ -218,7 +218,7 @@ actions:
   - {observe: 牛肉捲中心, target: 小刀插入後輕輕一提，肉就順著刀滑落、幾乎離鍋, method: 目測}
   note: 補寫依據：來源寫至少 1 小時，抓 60–75 分鐘；以刀尖插入一提、肉馬上滑落為準，不夠軟就繼續蓋鍋燉。
 - id: a7
-  technique: tech/combine
+  technique: tech/reduce
   term: 取出牛肉捲，開中大火把醬汁收濃，拌入奶油與酸小黃瓜汁，試味道後淋回肉捲。
   inputs: [s_braised, i_butter, i_brine]
   outputs: [s_final]

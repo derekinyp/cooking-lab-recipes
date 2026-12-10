@@ -210,7 +210,7 @@ actions:
     method: 目測
   note: 溫開水要分次少量加入，一邊加一邊攪，一次倒完容易油水分離、結成小塊。
 - id: a5
-  technique: tech/blanch
+  technique: tech/boil
   term: 煮一鍋水，水滾後放入白麵條或陽春麵，依粗細煮約 5–8 分鐘，煮到麵心熟透即可撈起。
   inputs:
   - i_noodle

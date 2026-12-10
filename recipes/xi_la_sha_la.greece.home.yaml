@@ -87,7 +87,7 @@ states:
 - {id: s_final, label: 希臘沙拉, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/liangban
   term: 蔬菜與橄欖拌盆
   inputs: [i_tomato, i_cucumber, i_green_pepper, i_red_onion, i_olives, i_salt]
   outputs: [s_vegetables]

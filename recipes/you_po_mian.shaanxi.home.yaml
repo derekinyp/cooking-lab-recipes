@@ -164,7 +164,7 @@ actions:
   - {observe: 麵片, target: 拉長甩開後厚薄均勻、中間不破, method: 目測}
   note: 補寫依據：來源未寫扯麵時間，依八片現扯現下鍋約需4至6分鐘。
 - id: a6
-  technique: tech/blanch
+  technique: tech/boil
   term: 水滾後下麵片，燙到浮起
   inputs: [s_noodles_raw, i_water_boil]
   outputs: [s_noodles_cooked]

@@ -189,7 +189,7 @@ actions:
   - {observe: 辛香料, target: 香氣明顯、邊緣略透而不焦黑, method: 目測}
   note: 補寫依據：來源只寫「爆香」，未給火力與時間；依常識表爆香為小火至中火 30–120 秒，這裡取中火 30–120 秒。
 - id: a8
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 倒入糖醋汁拌炒，煮到湯汁滾沸。
   inputs: [s_aromatics, i_sweet_sour_sauce]
   outputs: [s_sauce_base]

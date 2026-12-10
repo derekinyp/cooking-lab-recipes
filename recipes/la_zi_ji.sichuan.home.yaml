@@ -200,7 +200,7 @@ actions:
   - {observe: 雞丁與小黃瓜, target: 雞丁熟透、切面全白，小黃瓜略軟、湯汁略收, method: 目測與試吃}
   note: 補寫依據：來源寫「拌炒均勻」，未寫火力與時間；依炒法常識用中大火拌炒約3分鐘，雞丁須熟透（後台參考禽肉中心溫度74°C），對外以肉色全白、汁液清澈判斷。
 - id: a8
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 加熟花生與鹽拌炒後盛盤
   inputs: [s_mixed, i_peanut, i_salt]
   outputs: [s_final]

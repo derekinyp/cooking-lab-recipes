@@ -113,7 +113,7 @@ actions:
   - {observe: 沾醬, target: 鹽與糖完全溶解、味道均勻, method: 試吃}
   note: 補寫依據：來源寫所有調味料混合成魚汁，未寫拌法；依一般家庭做法在碗中拌到看不見顆粒。
 - id: a4
-  technique: tech/blanch
+  technique: tech/bai_zhuo
   term: 中卷下鍋汆燙至熟
   inputs: [s_squid_cut]
   outputs: [s_squid_blanched]

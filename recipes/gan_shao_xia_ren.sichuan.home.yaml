@@ -180,7 +180,7 @@ actions:
   - {observe: 醬汁, target: 由稀轉稠、紅亮且均勻裹在蝦仁上, method: 目測}
   note: 補寫依據：來源寫「快火炒勻」但未寫時間，依炒的常識以60–120秒；調味料A先調勻可避免下鍋結塊，太白粉水為太白粉加冷水調開，起鍋前淋香油。
 - id: a6
-  technique: tech/combine
+  technique: tech/plate
   term: 不辣的一份先盛出，鍋中續下辣椒醬快速拌勻後起鍋
   inputs: [s_glazed, i_chili_sauce]
   outputs: [s_final]

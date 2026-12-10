@@ -184,7 +184,7 @@ actions:
   - {observe: 醬汁, target: 收至略稠、能掛在魚皮上, method: 目測}
   note: 補寫依據：燒時魚皮面朝下，中途用湯勺舀醬汁淋面，盡量不翻動，避免魚尾散開。
 - id: a7
-  technique: tech/combine
+  technique: tech/thicken
   term: 以太白粉水勾薄芡，下烏醋與香油拌勻起鍋
   inputs: [s_braised_fish, i_starch_slurry, i_black_vinegar, i_sesame_oil]
   outputs: [s_final]

@@ -157,7 +157,7 @@ actions:
   - {observe: 米粉口感, target: 咬起來滑順、沒有硬芯, method: 試吃}
   note: 補寫依據：時間照來源 10 分鐘；火力來源未寫，煮米粉湯依常識用中火
 - id: a6
-  technique: tech/combine
+  technique: tech/men
   term: 放上煎好的魚塊，撒蒜苗綠末與芹菜末，加鹽、白胡椒與油蔥酥，蓋鍋 1 分鐘後起鍋
   inputs: [s_noodle_base, s_fish_fried, i_salt, i_pepper, i_crisp_shallot]
   outputs: [s_final]

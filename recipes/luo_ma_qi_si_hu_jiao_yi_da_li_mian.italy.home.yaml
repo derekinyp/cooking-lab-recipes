@@ -76,7 +76,7 @@ actions:
   completion:
   - {observe: 胡椒粒, target: 壓成大小不一的粗粒，仍看得到顆粒, method: 目測}
 - id: a3
-  technique: tech/combine
+  technique: tech/shao
   term: 燒開煮麵水
   inputs: [i_water, i_salt]
   outputs: [s_boiling_water]
@@ -118,7 +118,7 @@ actions:
   - {observe: 起司糊, target: 濃稠滑順、看不見顆粒，像軟質的瑞可塔起司, method: 目測}
   note: 煮麵水先放涼 1 分鐘再用，滾燙的水會讓起司縮成橡皮狀一團
 - id: a7
-  technique: tech/combine
+  technique: tech/reduce
   term: 拌麵收汁盛盤
   inputs: [s_pasta_cooked, s_pepper_base, s_cheese_paste, s_pepper_crushed]
   outputs: [s_final]

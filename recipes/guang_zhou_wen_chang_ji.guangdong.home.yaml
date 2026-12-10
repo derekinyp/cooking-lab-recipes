@@ -118,7 +118,7 @@ actions:
   - {observe: 辛香料末, target: 切成粗細相近的細末, method: 目測}
   note: 補寫依據：S1 寫「全部洗淨切末」，未寫時間；五種辛香料切成細末約需5分鐘，切得越細醬汁越均勻。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 把辛香料末與所有調味料一起煮勻，煮成文昌醬
   inputs: [s_aromatics_minced, i_salt, i_chicken_powder, i_sugar, i_vinegar, i_water, i_sesame_oil]
   outputs: [s_wenchang_sauce]

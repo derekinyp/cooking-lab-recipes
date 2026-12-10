@@ -91,7 +91,7 @@ actions:
   - {observe: 麵條熟度, target: 外層已軟、麵心仍留一點硬，咬得到彈性, method: 試吃}
   note: 補寫依據：來源只說煮一鍋水，未寫火力；煮麵需維持大滾，故以大火煮 4～5 分鐘。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 拌蛋黃鮮奶油、切蒜末、汆燙培根後切片
   inputs: [i_egg_yolk, i_cream, i_garlic, i_bacon]
   outputs: [s_egg_cream, s_prep]
@@ -130,7 +130,7 @@ actions:
   - {observe: 麵條, target: 每根都沾上蒜香與培根油、沒有白麵心, method: 試吃}
   note: 補寫依據：來源未寫此段火力，依炒的常識表中火 60～300 秒，取 2～5 分鐘收汁；湯汁收乾即關火。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 關火後利用餘溫拌入蛋黃鮮奶油，撒黑胡椒起鍋
   inputs: [s_pasta_bacon, s_egg_cream, i_black_pepper]
   outputs: [s_final]

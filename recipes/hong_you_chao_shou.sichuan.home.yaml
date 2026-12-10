@@ -188,7 +188,7 @@ actions:
   - {observe: 抄手接縫, target: 兩角交叉黏合、捏緊不開口，拿起不會散開, method: 目測}
   note: 補寫依據：收尾包合與整批包完約 5–7 分鐘估算；包好的抄手排在盤上不要疊壓。
 - id: a6
-  technique: tech/blanch
+  technique: tech/boil
   term: 水滾後放入抄手，以小火煮約 3 分鐘撈起裝碗
   inputs: [s_wrapped, i_boiling_water]
   outputs: [s_cooked_wonton]

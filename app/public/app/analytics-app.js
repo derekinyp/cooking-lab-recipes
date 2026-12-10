@@ -90,8 +90,10 @@
   function renderConcl() {
     var ov = S.overview, box = $('ax-concl-body');
     var fam = {}; (ov.family || []).forEach(function (f) { fam[f.name] = f.n; });
+    var vInfo = ov.variants || {};
+    var varSub = vInfo.merged ? '（另 ' + vInfo.merged + ' 變化形不重複計）' : '';
     var kpi = '<div class="an-kpi-grid ax-kpis">' +
-      '<div class="card an-kpi"><div class="an-kpi-val" data-k="total">' + ov.total + '</div><div class="an-kpi-lab">上線食譜（道）</div></div>' +
+      '<div class="card an-kpi"><div class="an-kpi-val" data-k="total">' + ov.total + '</div><div class="an-kpi-lab">分析代表菜（道）' + E(varSub) + '</div></div>' +
       '<div class="card an-kpi"><div class="an-kpi-val">' + (fam['中式'] || 0) + '</div><div class="an-kpi-lab">中式（道）</div></div>' +
       '<div class="card an-kpi"><div class="an-kpi-val">' + (fam['歐美經典'] || 0) + '</div><div class="an-kpi-lab">歐美（道）</div></div>' +
       '<div class="card an-kpi"><div class="an-kpi-val">' + num(ov.accuracy.cnwest) + '%</div><div class="an-kpi-lab">只看食材猜中西，猜對比例</div></div>' +

@@ -330,7 +330,7 @@ actions:
   - {observe: 醬汁, target: 酒精味散去、湯汁略收, method: 聞與目測}
   note: 補寫依據：先以大火煮滾讓酒精揮發，再下高湯續煮；啤酒倒入時順手刮起鍋底焦香。
 - id: a8
-  technique: tech/combine
+  technique: tech/simmer
   term: 加青豆仁與紅蘿蔔丁煮入味
   inputs: [s_meat_simmered, i_peas, i_carrot]
   outputs: [s_meat_sauce]
@@ -342,7 +342,7 @@ actions:
   - {observe: 肉醬, target: 紅蘿蔔丁筷子可穿透、青豆熟透、醬汁濃稠可附著, method: 筷子戳與目測}
   note: 補寫依據：起鍋前以鹽及研磨胡椒調整味道，醬汁太稀可再小火收一下。
 - id: a9
-  technique: tech/combine
+  technique: tech/assemble
   term: 肉醬鋪底
   inputs: [s_meat_sauce]
   outputs: [s_filled]

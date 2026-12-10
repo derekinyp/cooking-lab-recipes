@@ -31,7 +31,7 @@ ingredients:
   role: 液體
   qty: {value: 200, unit: g, raw_text: 雞湯 1/2罐（200克）, evidence: S1, status: sourced}
 - id: i_soy_chicken
-  concept: ing/soy_sauce
+  concept: ing/soy_sauce_chicken
   label: 醬油雞
   role: 主料
   qty: {value: 0.5, unit: whole_bird, raw_text: 醬油雞 半個, evidence: S1, status: sourced}
@@ -211,7 +211,7 @@ actions:
   - {observe: 薑片與蔥段, target: 薑片薄、蔥段長短一致, method: 目測}
   note: 蔥留一小段另外切成蔥花，最後撒面用。
 - id: a12
-  technique: tech/combine
+  technique: tech/assemble
   term: 湯鍋底部先鋪上幾片薑與蔥段，再鋪上大白菜。
   inputs: [s_aromatics, s_cabbage]
   outputs: [s_pot_base]
@@ -248,7 +248,7 @@ actions:
   - {observe: 湯面, target: 持續小滾、香氣明顯, method: 目測}
   note: 火力與時間依來源；維持小滾不翻騰，湯才清。
 - id: a16
-  technique: tech/combine
+  technique: tech/plate
   term: 起鍋前撒上蔥花，即可上桌。
   inputs: [s_cooked, i_scallion]
   outputs: [s_final]

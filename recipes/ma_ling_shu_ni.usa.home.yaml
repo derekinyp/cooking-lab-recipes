@@ -93,7 +93,7 @@ actions:
   - {observe: 馬鈴薯, target: 整顆完整、水面高過馬鈴薯約一個指節, method: 目測}
   note: 補寫依據：來源只寫洗淨入鍋加水，未給時間，依一般備鍋洗淨約 1–2 分鐘估算。
 - id: a2
-  technique: tech/combine
+  technique: tech/simmer
   term: 先以大火煮開，再轉小火煮約20分鐘，至馬鈴薯熟軟
   inputs: [s_potato_soaked]
   outputs: [s_potato_cooked]

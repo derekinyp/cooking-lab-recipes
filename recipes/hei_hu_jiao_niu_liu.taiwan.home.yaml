@@ -214,7 +214,7 @@ actions:
   - {observe: 醬汁與牛肉條, target: 醬汁收乾裹在牛肉上、鍋底只剩油, method: 目測}
   note: 補寫依據：來源只寫大火快炒至收汁，沒寫秒數，依快炒常識抓 2 至 3 分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 下青椒絲、黃椒絲拌炒均勻，先盛出不辣的那份，再下辣椒絲略拌
   inputs: [s_sauce_beef, s_veggie_peppers, i_chili]
   outputs: [s_final]

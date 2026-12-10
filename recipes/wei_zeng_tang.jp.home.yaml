@@ -178,7 +178,7 @@ actions:
     method: 目測
   note: 補寫依據：來源只寫「燙熟」，未寫火力與時間；依汆燙常識以大火 60–120 秒補寫。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 湯鍋加入高湯、味噌、米酒與味霖拌勻，中火煮至沸騰
   inputs:
   - i_stock
@@ -205,7 +205,7 @@ actions:
     method: 目測
   note: 補寫依據：來源寫明中火但未給時間，依煮湯常識以中火 4–6 分鐘補寫。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 加入燙好的豆腐丁、鴻喜菇與海帶芽、蔥花，再煮至沸騰後起鍋
   inputs:
   - s_soup_base

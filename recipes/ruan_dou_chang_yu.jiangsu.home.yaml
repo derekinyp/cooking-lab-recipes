@@ -191,7 +191,7 @@ actions:
   - {observe: 紫洋蔥絲, target: 變軟、邊緣略透明, method: 目測}
   note: 補寫依據：來源只寫鍋熱放洋蔥，未給火力與時間；以中火炒軟，可與煮鱔魚同時進行
 - id: a8
-  technique: tech/combine
+  technique: tech/thicken
   term: 煮好的鱔魚倒入湯鍋，分兩次淋太白粉水勾芡
   inputs: [s_eel_braised, s_onion_base, i_starch_slurry]
   outputs: [s_eel_thickened]

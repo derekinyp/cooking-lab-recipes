@@ -176,7 +176,7 @@ actions:
   - {observe: 醬料, target: 蕃茄糊與絞肉拌成均勻紅褐色、無乾粉塊, method: 目測}
   note: 補寫依據：來源只寫拌炒均勻未寫火力與時間，依炒的常識表 60～300 秒取中火 60～120 秒。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 加入紅酒拌勻
   inputs: [s_tomato_mix, i_red_wine]
   outputs: [s_wine_mix]
@@ -200,7 +200,7 @@ actions:
   - {observe: 肉醬, target: 醬汁略收、表面冒小泡、試吃有酒香而無酒味, method: 目測與試吃}
   note: 補寫依據：來源在燉煮最後才下鹽與黑胡椒調味，故鹽與黑胡椒粉列在本步驟。
 - id: a8
-  technique: tech/combine
+  technique: tech/melt_butter
   term: 小火融化無鹽奶油
   inputs: [i_butter]
   outputs: [s_butter_melted]
@@ -224,7 +224,7 @@ actions:
   - {observe: 麵糊, target: 麵粉與奶油結合均勻、看不見乾粉、顏色淺黃, method: 目測}
   note: 補寫依據：來源只寫拌炒均勻成麵糊未給時間，依炒的常識表取 60～120 秒，火力依來源維持爐心火。
 - id: a10
-  technique: tech/combine
+  technique: tech/boil
   term: 分次加牛奶煮成白醬
   inputs: [s_roux, i_milk]
   outputs: [s_white_sauce]
@@ -236,7 +236,7 @@ actions:
   - {observe: 白醬, target: 濃稠如濃湯、舀起會緩慢流下、沒有麵糊塊, method: 目測}
   note: 補寫依據：來源寫煮至濃湯的濃稠度就熄火但未給時間，依煮的常識表 180～900 秒取 180～300 秒。
 - id: a11
-  technique: tech/combine
+  technique: tech/assemble
   term: 平底鍋底層抹一層白醬
   inputs: [s_white_sauce]
   outputs: [s_pan_base]
@@ -268,7 +268,7 @@ actions:
   - {observe: 起士絲, target: 撒滿一層、看不見底下的紅醬, method: 目測}
   note: 補寫依據：起士分層使用，份量中留一小把到最後撒面。
 - id: a15
-  technique: tech/combine
+  technique: tech/assemble
   term: 重複白醬、麵皮、紅醬、起士的順序疊到麵皮用完
   inputs: [s_cheese_layer, s_white_sauce, i_lasagna_sheet, s_red_sauce, i_pizza_cheese]
   outputs: [s_assembled]
@@ -291,7 +291,7 @@ actions:
   - {observe: 麵皮, target: 筷子可輕鬆戳穿、鍋邊冒出蒸氣、醬汁在鍋緣冒小泡, method: 目測與筷子測試}
   note: 補寫依據：家中沒有烤箱，改以加蓋小火燜煮，讓免煮麵皮在醬汁中熟透；時間依燉滷常識表小火 900～5400 秒取 25～30 分鐘，中途可轉動鍋子使受熱均勻。
 - id: a17
-  technique: tech/combine
+  technique: tech/men
   term: 表面撒起士蓋鍋融化
   inputs: [s_simmered, i_pizza_cheese]
   outputs: [s_final]

@@ -144,7 +144,7 @@ actions:
   - {observe: 洋蔥與紅蘿蔔, target: 洋蔥變透明、紅蘿蔔邊緣微軟，鍋裡有甜香味, method: 目測與嗅覺}
   note: 補寫依據：蔬菜切約 3 公分塊，中火炒 2 至 3 分鐘炒出甜味
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 放回牛尾，加月桂葉、義式香料、粗黑胡椒粒、醬油、赤藻糖醇、番茄罐頭與醃汁，加水煮滾
   inputs: [s_seared, s_veg, i_bay_leaf, i_italian_herb, i_black_pepper, i_soy_sauce, i_erythritol, i_canned_tomato, i_red_wine, i_water]
   outputs: [s_assembled]
@@ -180,7 +180,7 @@ actions:
   - {observe: 牛肉丸, target: 熱透、切開中心溫熱不冰, method: 切開目測}
   note: 補寫依據：牛肉丸是預熟的市售品，來源與所有材料同時入鍋；家中改在最後 15 分鐘下鍋，熱透又不會散開
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 試味道後分次加鹽調整鹹淡，盛盤上桌
   inputs: [s_stewed, i_salt]
   outputs: [s_final]

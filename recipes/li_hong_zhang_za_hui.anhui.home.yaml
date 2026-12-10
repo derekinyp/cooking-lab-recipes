@@ -166,7 +166,7 @@ actions:
   - {observe: 鴿蛋, target: 蛋白凝固、剝殼後表面完整, method: 目測}
   note: 補寫依據：水量蓋過蛋，冷水起煮，水滾後轉中大火煮4–7分鐘（240–420秒），撈出泡冷水再剝殼。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 下鍋燒燴：材料、雞湯與調味料同燒，揀去蔥薑
   inputs: [s_cut, s_quail_eggs, i_shiitake, i_scallop, i_scallion, i_ginger, i_stock, i_salt, i_shaoxing]
   outputs: [s_braised]
@@ -178,7 +178,7 @@ actions:
   - {observe: 湯汁與食材, target: 湯汁略收、食材吸到味道，蔥薑已揀除, method: 試吃}
   note: 補寫依據：雞湯250毫升對近1公斤材料，家庭炒鍋以中火燒燴5–10分鐘（300–600秒）至湯汁略收；干貝連泡發的水一同下鍋。
 - id: a4
-  technique: tech/combine
+  technique: tech/steam
   term: 碼碗後以電鍋蒸透
   inputs: [s_braised]
   outputs: [s_steamed]
@@ -199,7 +199,7 @@ actions:
   - {observe: 扣碗與擺盤, target: 香菇朝上、鴿蛋圍成一圈、火腿絲與雞肉絲交叉放在香菇四周, method: 目測}
   note: 補寫依據：原湯先潷到鍋中留著勾芡；倒扣動作要快，避免湯汁灑出。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 原湯燒開，勾米湯芡，淋入熟豬油
   inputs: [s_steamed, i_lard]
   outputs: [s_sauce]

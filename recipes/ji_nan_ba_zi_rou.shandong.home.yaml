@@ -174,7 +174,7 @@ actions:
   - {observe: 鹹淡, target: 鹹香適口、不死鹹, method: 試吃}
   note: 補寫依據：來源寫加蓋慢慢收汁至芡狀，未給時間；依燉滷常識補小火 15–25 分鐘，期間翻動以免黏底。
 - id: a7
-  technique: tech/combine
+  technique: tech/plate
   term: 起鍋盛盤，撒上蔥花就完成了。
   inputs: [s_simmered, i_scallion]
   outputs: [s_final]

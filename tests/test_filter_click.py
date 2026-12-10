@@ -103,7 +103,7 @@ def expected_facet(pg, name, value):
     """這項自己的菜，且通過其他欄已勾選項（同欄勾選不影響）。"""
     return pg.evaluate(
         """([name, value]) => {
-          const keys = ['ing','grp','tech','time'];
+          const keys = ['ing','course','grp','tech','flavor','time'];
           const sel = {}; keys.forEach(k => sel[k] = []);
           document.querySelectorAll('#finder input[type=checkbox]').forEach(i => {
             if (!sel[i.name]) sel[i.name] = [];

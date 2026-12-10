@@ -147,7 +147,7 @@ actions:
   - {observe: 肉泥, target: 呈粉色、非常黏手, method: 目測與手觸}
   note: 補寫依據：來源寫拌約 10 分鐘，地瓜粉量較多，拌到看不見粉粒為止，取 10 至 15 分鐘。
 - id: a4
-  technique: tech/blanch
+  technique: tech/boil
   term: 煮開一小鍋水，肉泥放菜刀或平盤上，筷子沾熱水後一條一條刮進鍋裡，煮到浮起。
   inputs: [s_dough]
   outputs: [s_slices]

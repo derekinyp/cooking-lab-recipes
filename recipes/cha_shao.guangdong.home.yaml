@@ -108,7 +108,7 @@ actions:
   - {observe: 肉塊中心, target: 筷子可輕鬆戳穿、流出汁液清澈不帶血水, method: 筷子戳刺}
   note: 補寫依據：豬肉整塊熟度以筷子戳穿與汁液清澈判斷，不以溫度計量測。
 - id: a4
-  technique: tech/combine
+  technique: tech/reduce
   term: 開蓋轉中大火收汁，收至醬汁濃稠
   inputs: [s_cooked]
   outputs: [s_glazed]

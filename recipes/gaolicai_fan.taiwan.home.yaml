@@ -163,7 +163,7 @@ actions:
         evidence: null
         status: inferred
   - id: a9
-    technique: tech/combine
+    technique: tech/toss
     term: 倒入調好的醬汁，翻拌均勻
     inputs: [s_mixed, s_sauce]
     outputs: [s_sauced]

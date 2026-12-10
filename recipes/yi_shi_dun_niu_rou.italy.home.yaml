@@ -219,7 +219,7 @@ actions:
   - {observe: 牛腩, target: 筷子戳得穿、肉纖維鬆開, method: 試戳}
   note: 補寫依據：來源未寫時間，外鍋二杯水約 30 分鐘跳起，再加一杯水約 20–30 分鐘，合計 40–60 分鐘。
 - id: a9
-  technique: tech/combine
+  technique: tech/plate
   term: 起鍋後加黑胡椒、鹽與糖調味
   inputs: [s_stew_cooked, i_black_pepper, i_salt, i_sugar]
   outputs: [s_final]

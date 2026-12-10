@@ -62,7 +62,7 @@ actions:
   - {observe: 薑塊, target: 表面乾爽、邊緣微焦並飄出薑香, method: 目測與嗅聞}
   note: 補寫依據：來源未寫煎薑時間，依小火慢煎至乾香抓 5–10 分鐘（300–600 秒）。
 - id: a2
-  technique: tech/combine
+  technique: tech/simmer
   term: 甜醋倒進湯鍋，中大火煮滾後放入薑，再滾轉小火煮 10 分鐘，熄火放涼，裝進乾淨容器冷藏浸泡數天更入味。
   inputs: [s_fried_ginger, i_vinegar]
   outputs: [s_ginger_vinegar]
@@ -85,7 +85,7 @@ actions:
   completion:
   - {observe: 豬腳表面, target: 血沫不再大量冒出、表皮轉白, method: 目測}
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 雞蛋與冷水一起下鍋，水要蓋過雞蛋，中火煮滾後轉小火續煮 5 分鐘，撈起立刻泡冷水到冷卻，剝殼備用。
   inputs: [i_egg]
   outputs: [s_boiled_eggs]
@@ -109,7 +109,7 @@ actions:
   - {observe: 豬腳皮層, target: 筷子戳得穿、皮肉交界處軟糯, method: 筷子戳測試}
   note: 補寫依據：來源寫小火炆煮約 1½ 小時，換算 90 分鐘（5400 秒）；坐月子版本煮滾後關火浸泡，不在此列。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 把水煮蛋放入薑醋中，再滾後熄火，浸泡 3 小時至蛋外表上色，食用前再加熱回暖。
   inputs: [s_pork_in_vinegar, s_boiled_eggs]
   outputs: [s_final]

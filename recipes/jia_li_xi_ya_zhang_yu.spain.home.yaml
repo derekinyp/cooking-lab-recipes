@@ -87,7 +87,7 @@ actions:
   - {observe: 鍋中水, target: 大滾並飄出月桂葉香氣, method: 目測}
   note: 補寫依據：一般家庭以大火煮滾一鍋水約 5–10 分鐘，取 300–600 秒。
 - id: a2
-  technique: tech/blanch
+  technique: tech/boil
   term: 放入小章魚汆燙後撈起
   inputs: [i_octopus, s_bay_water]
   outputs: [s_octopus_blanched]
@@ -110,7 +110,7 @@ actions:
   - {observe: 小章魚, target: 完全涼透、表面乾爽不滴水, method: 觸摸}
   note: 補寫依據：沖涼至完全降溫並瀝乾，約 1–2 分鐘，可避免餘熱繼續加熱。
 - id: a4
-  technique: tech/blanch
+  technique: tech/boil
   term: 同一鍋水放入去皮馬鈴薯塊煮至熟
   inputs: [i_potato, s_bay_water]
   outputs: [s_potato_cooked]

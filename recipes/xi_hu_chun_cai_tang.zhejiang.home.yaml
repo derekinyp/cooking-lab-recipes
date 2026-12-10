@@ -103,7 +103,7 @@ actions:
   - {observe: 火腿與雞胸, target: 切成粗細相近的細絲，大約跟筷子一樣粗, method: 目測}
   note: 補寫依據：兩種料都切成同粗細的細絲約需 4–5 分鐘，粗细一致才好同時煮熟。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 高湯煮滾下火腿雞絲調鹽
   inputs: [i_chicken_stock, s_ham_chicken, i_salt]
   outputs: [s_stock]
@@ -115,7 +115,7 @@ actions:
   - {observe: 湯面與火腿雞絲, target: 湯面微滾冒小泡、火腿與雞絲浮起並散出香氣, method: 目測}
   note: 補寫依據：先以大火把高湯煮滾，再轉中火維持微滾，避免大滾把湯煮濁。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 下蓴菜短暫加熱
   inputs: [s_stock, s_chuncai_blanched]
   outputs: [s_soup]
@@ -127,7 +127,7 @@ actions:
   - {observe: 蓴菜與湯色, target: 葉片舒展開、湯色轉為帶膠質的微白, method: 目測}
   note: 蓴菜下鍋只煮 1 分鐘，煮久葉片會變硬、膠質也會散掉。
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 勾薄芡淋香油起鍋
   inputs: [s_soup, i_starch_slurry, i_sesame_oil]
   outputs: [s_final]

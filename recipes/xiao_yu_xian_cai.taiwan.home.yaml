@@ -133,7 +133,7 @@ actions:
   - {observe: 莧菜, target: 葉片塌軟、顏色轉深綠、鍋底開始出水, method: 目測, evidence: S1}
   note: 補寫依據：來源只寫拌炒、未寫火力與時間；依常識表炒為中大火至大火 60–300 秒，葉菜取中大火 90–180 秒。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 加入吻仔魚與水煮至沸騰
   inputs: [s_amaranth_cooked, s_whitebait, i_water]
   outputs: [s_simmered]
@@ -145,7 +145,7 @@ actions:
   - {observe: 湯汁, target: 表面大滾、莧菜莖用筷子一夾就斷, method: 目測, evidence: S1}
   note: 補寫依據：來源寫「煮至沸騰」未寫火力與時間；依常識表煮為中火至中大火 180–900 秒，葉菜湯取中火 180–300 秒。
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 調味並以太白粉水勾薄芡
   inputs: [s_simmered, i_salt, i_rice_wine, i_sesame_oil, i_starch_water]
   outputs: [s_final]

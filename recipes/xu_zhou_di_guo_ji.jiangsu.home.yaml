@@ -290,7 +290,7 @@ actions:
   - {observe: 麵團, target: 吸飽水、拉得開, method: 手觸}
   note: 補寫依據：來源只寫繼續醒面，依貼餅前所需約 10–15 分鐘。
 - id: a13
-  technique: tech/combine
+  technique: tech/season
   term: 加鹽與胡椒粉調味
   inputs: [s_chicken_veg, i_salt, i_pepper]
   outputs: [s_seasoned]
@@ -299,7 +299,7 @@ actions:
   - {observe: 湯汁, target: 鹹淡適中、胡椒香氣出來, method: 試吃}
   note: 補寫依據：鹽與胡椒粉在貼餅前調味，拌勻即可。
 - id: a14
-  technique: tech/combine
+  technique: tech/wash_soak
   term: 取泡水麵團抻長拉寬成橢圓形麵餅，一張挨一張貼在鍋邊，一半貼鍋邊、一半浮在湯上
   inputs: [s_dough_rested]
   outputs: [s_pancakes_stuck]
@@ -322,7 +322,7 @@ actions:
   - {observe: 麵餅與湯汁, target: 麵餅熟透、湯汁收濃, method: 目測與試吃}
   note: 補寫依據：來源未寫火力，貼餅後採中小火。
 - id: a16
-  technique: tech/combine
+  technique: tech/season
   term: 關火後撒上紅辣椒與蔥花點綴
   inputs: [s_cooked, i_red_chili, i_scallion]
   outputs: [s_final]

@@ -137,7 +137,7 @@ actions:
   - {observe: 肉片表面, target: 兩面都沾到粉、沒有濕亮沒沾粉的地方, method: 目測}
   note: 補寫依據：來源未寫裹粉時間，依一般家庭操作估 1–2 分鐘；沾粉後輕壓一下，蒸好才不會整片掉粉。
 - id: a5
-  technique: tech/lu
+  technique: tech/steam
   term: 用電鍋蒸熟
   inputs: [s_coated_pork]
   outputs: [s_final]

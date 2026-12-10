@@ -137,7 +137,7 @@ actions:
   completion:
   - {observe: 地瓜塊, target: 切成約 3 公分、大小一致的塊狀, method: 目測}
 - id: a5
-  technique: tech/combine
+  technique: tech/steam
   term: 電鍋內鍋鋪上荷葉，排骨放中央，地瓜沿邊排入，再把荷葉包起
   inputs: [s_lotus_ready, s_coated, s_sweet_potato]
   outputs: [s_arranged]
@@ -145,7 +145,7 @@ actions:
   completion:
   - {observe: 鋪排, target: 排骨集中在中間、地瓜沿著肉邊排成一圈，荷葉包覆不外露, method: 目測}
 - id: a6
-  technique: tech/lu
+  technique: tech/steam
   term: 放入電鍋，外鍋加水，蒸到排骨軟透
   inputs: [s_arranged]
   outputs: [s_steamed]

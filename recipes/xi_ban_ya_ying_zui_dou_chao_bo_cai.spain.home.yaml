@@ -124,7 +124,7 @@ actions:
   - {observe: 菠菜, target: 葉片塌軟、體積縮小，鍋底開始有湯汁, method: 目測}
   note: 補寫依據：來源未寫這段的火力與時間，依炒菜常識以中大火炒 2–4 分鐘至菠菜出水；鹽先下七成，起鍋前再試味道補足。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 下鷹嘴豆同煮約 10 分鐘，太乾時分次加入煮豆水。
   inputs: [s_spinach_wilted, s_chickpeas_cooked, s_chickpea_water]
   outputs: [s_dish]

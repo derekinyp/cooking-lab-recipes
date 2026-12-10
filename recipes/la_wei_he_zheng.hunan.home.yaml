@@ -123,7 +123,7 @@ actions:
   - {observe: 鋪排, target: 臘味在下、馬鈴薯在上，豆豉與薑片分布均勻, method: 目測}
   note: 補寫依據：來源將臘味鋪碗後再鋪馬鈴薯片、豆豉、薑片、乾辣椒並加料酒；砂糖只列在材料中、未寫下鍋時機，於鋪碗時一併撒上；乾辣椒改放小碟同蒸，方便不吃辣的人略過。
 - id: a4
-  technique: tech/combine
+  technique: tech/steam
   term: 大碗反扣在盤上，整盤移入電鍋，外鍋加水蒸 40 分鐘
   inputs: [s_assembled]
   outputs: [s_final]

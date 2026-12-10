@@ -70,13 +70,18 @@
     });
   }
 
+  var FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time'];
+
   function buildParams() {
     var p = new URLSearchParams();
     var q = qIn.value.trim();
     if (q) p.set('q', q);
     if (sortSel && sortSel.value && sortSel.value !== 'default') p.set('sort', sortSel.value);
     if (favBox && favBox.checked) p.set('fav', '1');
-    var groups = { ing: [], grp: [], tech: [], time: [] };
+    var groups = {};
+    FACET_KEYS.forEach(function (k) {
+      groups[k] = [];
+    });
     boxes.forEach(function (b) {
       if (b.checked && groups[b.name]) groups[b.name].push(b.value);
     });
@@ -93,7 +98,7 @@
     if (p.get('q')) qIn.value = p.get('q');
     if (sortSel && p.get('sort')) sortSel.value = p.get('sort');
     if (favBox && p.get('fav') === '1') favBox.checked = true;
-    ['ing', 'grp', 'tech', 'time'].forEach(function (k) {
+    FACET_KEYS.forEach(function (k) {
       var vals = (p.get(k) || '').split(',').filter(Boolean);
       vals.forEach(function (v) {
         var b = boxOf(k, v);
@@ -113,15 +118,17 @@
     var badges = '';
     if (d.is_favorite) badges += ' ★';
     if (d.cook_count > 0) badges += ' ・煮過 ' + d.cook_count + ' 次';
+    var kicker = d.region_label + (d.course ? '・' + d.course : '') + badges;
+    var meta = d.card_meta + (d.variant_count > 0 ? '・含 ' + d.variant_count + ' 種變化做法' : '');
     return (
       '<li class="dish-card card' + (d.has_photo ? ' has-photo' : '') + '" data-slug="' + ZDApp.esc(d.slug) + '">' +
       '<a href="/recipes/' + ZDApp.esc(d.slug) + '">' +
       thumb +
-      '<p class="zd-kicker">' + ZDApp.esc(d.region_label) + ZDApp.esc(badges) + '</p>' +
+      '<p class="zd-kicker">' + ZDApp.esc(kicker) + '</p>' +
       '<h2 class="h2 dc-name">' + ZDApp.esc(d.name) + '</h2>' +
       '<p class="dc-tag">' + ZDApp.tagHtml(d.time_tag) + '</p>' +
       '<p class="dc-intro">' + ZDApp.esc(d.card_text) + '</p>' +
-      '<p class="zd-small dc-meta">' + ZDApp.esc(d.card_meta) + '</p>' +
+      '<p class="zd-small dc-meta">' + ZDApp.esc(meta) + '</p>' +
       '<p class="zd-small dc-hit"' + (d.why ? '' : ' hidden') + '>' + ZDApp.esc(d.why || '') + '</p>' +
       '</a></li>'
     );

@@ -7,6 +7,8 @@ import hashlib, html, json, math, os, re, shutil, sys
 from pathlib import Path
 import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
+import taxonomy as TX
 from report_page import report_page, REPORT_HREF
 from shopping import shopping_page, build_shopping_data, SHOPPING_HREF, SHOPPING_TITLE
 from fridge import fridge_page, build_fridge_data, FRIDGE_HREF, FRIDGE_TITLE
@@ -865,7 +867,10 @@ def write_dish_og(slug, dest_dir):
     src = SITE / 'static' / 'photos' / f'{slug}.webp'
     if not src.exists():
         return
-    from PIL import Image
+    try:
+        from PIL import Image
+    except ImportError:
+        return
     im = Image.open(src).convert('RGB')
     W, H = 1200, 630
     canvas = Image.new('RGB', (W, H), CANVAS_RGB)
@@ -890,7 +895,18 @@ def recipe_page(m):
     tmin = total_min(m)
     prep_ahead = pub_ok((m['d'].get('notes') or {}).get('prep_ahead'), m['rid'] + ' prep_ahead')
     spm = (ov.get('spice') or {}).get('mode', 'none')
-    meta = [(k, v) for k, v in (('份量', servings_text(m)), ('總時間', '約 ' + fmt_min(tmin) if tmin else ''), ('辣度', SPICE_LABEL[spm])) if v]
+    store = TX.get_store(ROOT)
+    crs = store.dish_course(m['slug'], m['name'])
+    flavors = '・'.join(store.derive_flavors(m, _concepts))
+    adapted = store.adapted_from(m['slug'], m['name'])
+    adapted_note = f'原為{adapted}，家庭版改少油煎' if adapted == '炸' else ''
+    meta = [(k, v) for k, v in (
+        ('菜型', crs),
+        ('風味', flavors),
+        ('份量', servings_text(m)),
+        ('總時間', '約 ' + fmt_min(tmin) if tmin else ''),
+        ('辣度', SPICE_LABEL[spm]),
+    ) if v]
     nsteps = len(m['order'])
     photo = dish_photo(m['slug'])
     photo_html = ''
@@ -906,7 +922,7 @@ def recipe_page(m):
 {photo_html}<header class="hero card">
   <p class="zd-kicker">{E(cuis)}</p>
   <h1 class="dish-name">{E(m['name'])}</h1>
-  <p class="tagline">{tag_badge(m['tag'])}{f'<span class="variant">{E(variant)}</span>' if variant else ''}</p>
+  <p class="tagline">{tag_badge(m['tag'])}{f'<span class="variant">{E(variant)}</span>' if variant else ''}{f'<span class="variant">{E(adapted_note)}</span>' if adapted_note else ''}</p>
   <p class="intro">{E(intro)}</p>
   {f'<p class="prep"><b>先準備：</b>{E(prep_ahead)}</p>' if prep_ahead else ''}
   <ul class="meta">{''.join(f'<li><span class="meta-k">{k}</span><span class="meta-v">{E(v)}</span></li>' for k, v in meta)}</ul>
@@ -941,7 +957,7 @@ def recipe_page(m):
     og = f'assets/photos/{m["slug"]}.og.jpg' if photo else None
     return head(f'{m["name"]}｜振達廚房', '../', description=desc, page=f'recipes/{m["slug"]}.html', image=og, image_alt=m['name']) + body
 
-# ------------------------------------------------------------------ 首頁找菜：分類與搜尋資料
+# ------------------------------------------------------------------ 首頁找菜：分類與搜尋資料（Taxonomy v2）
 FACETS = yaml.safe_load((SITE / 'facets.yaml').read_text(encoding='utf-8'))
 FACET_WARN = []
 def _chain(cid):
@@ -951,10 +967,10 @@ def _chain(cid):
     return seen
 
 def ing_group(concept):
-    for g in FACETS['ingredient_groups']:
-        if any(concept == x or concept.startswith(x) for x in g['match']): return g['name']
-    FACET_WARN.append(f'材料「{VZH.get(concept, concept)}」還沒歸到主要材料分類（site/facets.yaml）')
-    return '其他'
+    l1, _ = TX.get_store(ROOT).ing_taxon(concept)
+    if l1 == '其他' and concept != 'ing/rabbit':
+        FACET_WARN.append(f'材料「{VZH.get(concept, concept)}」還沒歸到主要材料分類（vocab/ingredient_meta.yaml taxon_l1）')
+    return l1
 
 def tech_group(t):
     for c in _chain(t):
@@ -980,7 +996,8 @@ def _concepts(i):
 CUIS_N, CUIS_WEST = {}, {}
 LINE_HOME, LINE_WEST = '中式家常', '歐美經典'
 def dish_facets(m, plan):
-    """一道菜的分類（全部從食譜檔與白話說明檔算出來）。"""
+    """一道菜的分類（Taxonomy v2：全部從單一真相來源算出來）。"""
+    store = TX.get_store(ROOT)
     comp_ok = set(FACETS['component_groups'])
     ings = []
     for i in m['flat']['ings']:
@@ -991,19 +1008,31 @@ def dish_facets(m, plan):
             ings.append(g)
     techs = [tech_group(a['technique']) for a in m['flat']['actions']
              if a.get('technique') and (VFACET.get(a['technique']) or {}).get('phase') in ('cook', 'finish')]
+    tech_list = list(dict.fromkeys(t for t in techs if t))
     cuis = [FACETS.get('cuisine_labels', {}).get(VZH[c['id']], VZH[c['id']]) for c in m['r'].get('cuisine') or [] if c['id'].startswith('cuisine/') and VZH.get(c['id'])]
     for c in cuis:
         CUIS_N[c] = CUIS_N.get(c, 0) + 1; CUIS_WEST[c] = int(is_west(m, plan))
-    return {'line': [LINE_WEST if is_west(m, plan) else LINE_HOME], 'ing': list(dict.fromkeys(ings)),
-            'tech': list(dict.fromkeys(t for t in techs if t)), 'cuis': list(dict.fromkeys(cuis)) or ['其他'],
-            'grp': region_group(m, plan, cuis), 'time': [TAGS[m['tag']][0]]}
+    crs = store.dish_course(m['slug'], m['name'], set(ings), set(tech_list))
+    flavors = store.derive_flavors(m, _concepts)
+    cols = store.collection_tags(m['slug'])
+    return {'line': [LINE_WEST if is_west(m, plan) else LINE_HOME],
+            'ing': list(dict.fromkeys(ings)),
+            'course': [crs],
+            'tech': tech_list,
+            'flavor': flavors,
+            'col': cols,
+            'cuis': list(dict.fromkeys(cuis)) or ['其他'],
+            'grp': region_group(m, plan, cuis),
+            'time': [TAGS[m['tag']][0]]}
 
-# 「菜系或地區」篩選：固定五組。分組看總菜單的階段（site/phases.yaml，由 tools/sync_phases.py 產生），不看菜目前掛的菜系標籤。
-#   ① 台灣家常（不細分） ② 中華八大菜系（細分川粵魯蘇浙閩湘徽） ③ 歐美料理（細分各國，或合併為其他歐洲） ④ 日式料理、韓國料理（各自一組）
-# 組名依 2026-12-04 05:28 振達原話：「文字要優化：中華八大菜系、日式料理、韓國料理、歐美料理」。
-GRP_HOME, GRP_EIGHT, GRP_JP, GRP_KR, GRP_WEST = '台灣家常', '中華八大菜系', '日式料理', '韓國料理', '歐美料理'
-GRP_TOP = [GRP_HOME, GRP_EIGHT, GRP_JP, GRP_KR, GRP_WEST]
-EIGHT = ['川菜', '粵菜', '魯菜', '蘇菜', '浙菜', '閩菜', '湘菜', '徽菜']
+# 「菜系或地區」篩選（Taxonomy v2）：直接依 recipes/*.yaml 的 recipe.cuisine 與 vocab/cuisines.yaml 階層，
+# 不再用收錄階段 phases.yaml 覆蓋真實菜系（41 道川／粵／本幫／東北等名菜回歸原菜系）。
+GRP_HOME, GRP_EIGHT, GRP_LOCAL, GRP_JP, GRP_KR, GRP_WEST = (
+    TX.GRP_HOME, TX.GRP_EIGHT, TX.GRP_LOCAL, TX.GRP_JP, TX.GRP_KR, TX.GRP_WEST
+)
+GRP_TOP = list(TX.GRP_TOP)
+EIGHT = list(TX.EIGHT)
+LOCAL_SUBS = list(TX.LOCAL_SUB_ORDER)
 PHASES = yaml.safe_load((SITE / 'phases.yaml').read_text(encoding='utf-8')) if (SITE / 'phases.yaml').exists() else {}
 PHASE_WARN = []
 GRP_SUBS = {}   # 組 → {細分: 道數}
@@ -1014,25 +1043,8 @@ WEST_AMERICAS_NAME = FACETS.get('west_americas_name') or '美洲'
 WEST_AMERICAS = set(FACETS.get('west_americas') or [])
 def _nocai(x): return x[:-1] if x.endswith('菜') and len(x) > 2 else x
 def region_parts(m, plan=None, labels=None):
-    """回傳 (組名, 細分或 None)。不計數。分組看總菜單階段；歐美料理的「其他歐洲」合併由 site/facets.yaml 的 merge_west_other_europe 開關；美國與秘魯併為「美洲」。"""
-    ph = PHASES.get(m['slug'])
-    if ph:
-        st, sub = ph['階段'], (ph.get('細分') or '').strip()
-    else:
-        PHASE_WARN.append(f"{m['slug']}（{m['name']}）")
-        lab = (labels or [''])[0]
-        st = '③' if is_west(m, plan) else '④' if lab in ('日本', '韓國') else '②' if lab in EIGHT else '①'
-        sub = lab if st in '②③④' else ''
-    if st == '①': return GRP_HOME, None
-    if st == '④': return (GRP_JP if sub.startswith('日本') else GRP_KR), None
-    if st == '②':
-        sub = sub if sub.endswith('菜') else sub + '菜'
-        if sub not in EIGHT: PHASE_WARN.append(f"{m['slug']}：中華八大菜系的細分「{sub}」不在八個之中")
-        return GRP_EIGHT, sub
-    sub = _nocai(sub) or '其他'
-    if MERGE_WEST_OTHER and sub in WEST_OTHER: sub = WEST_OTHER_NAME
-    if sub in WEST_AMERICAS: sub = WEST_AMERICAS_NAME
-    return GRP_WEST, sub
+    """回傳 (組名, 細分或 None)。唯一來源為 recipes/*.yaml 的 recipe.cuisine 與 vocab/cuisines.yaml。"""
+    return TX.get_store(ROOT).resolve_cuisine(m['r'])
 def region_group(m, plan, labels):
     """回傳篩選用的標記：組名，和（有細分的組）『組名/細分』。"""
     g, sub = region_parts(m, plan, labels)
@@ -1040,14 +1052,23 @@ def region_group(m, plan, labels):
     GRP_SUBS.setdefault(g, {})[sub] = GRP_SUBS.get(g, {}).get(sub, 0) + 1
     return [g, f'{g}/{sub}']
 def region_label(m, plan=None, labels=None):
-    """卡片與食譜頁抬頭：①台灣家常；②顯示菜系（川菜）；④日式料理或韓國料理；③顯示國家，或合併後的「其他歐洲」「美洲」。"""
+    """卡片與食譜頁抬頭：台灣家常／川菜／上海本幫菜／日式料理／義大利／其他歐洲／美洲。"""
     g, sub = region_parts(m, plan, labels)
     return sub or g
 
-FACET_GROUPS = [('ing', '主要食材'), ('grp', '菜系或地區'), ('tech', '做法'), ('time', '要花多少時間')]
+FACET_GROUPS = [
+    ('ing', '主要食材'),
+    ('course', '菜型'),
+    ('grp', '菜系或地區'),
+    ('tech', '做法'),
+    ('flavor', '風味'),
+    ('time', '要花多少時間'),
+]
 def facet_order(key, values):
     if key == 'ing': pref = [g['name'] for g in FACETS['ingredient_groups']] + ['其他']
+    elif key == 'course': pref = list(FACETS.get('course_order') or TX.COURSE_ORDER)
     elif key == 'tech': pref = [g['name'] for g in FACETS['technique_groups']]
+    elif key == 'flavor': pref = list(FACETS.get('flavor_order') or TX.FLAVOR_ORDER)
     elif key == 'time': pref = [TAGS[k][0] for k in TAGS]
     else: pref = []
     if key == 'cuis':  # 中式在前、歐美在後，各自依道數多到少
@@ -1130,9 +1151,15 @@ def finder_block(models, plan, pick=False):
                 f'<span class="fopt-n">{sum(1 for fc in facets.values() if v in fc[key])}</span></label>')
     for key, label in FACET_GROUPS:
         if key == 'grp':
-            subs = {GRP_EIGHT: EIGHT, GRP_WEST: sorted(GRP_SUBS.get(GRP_WEST, {}), key=lambda c: (-GRP_SUBS[GRP_WEST][c], c))}
+            local_present = [c for c in LOCAL_SUBS if GRP_SUBS.get(GRP_LOCAL, {}).get(c)]
+            subs = {
+                GRP_EIGHT: EIGHT,
+                GRP_LOCAL: local_present,
+                GRP_WEST: sorted(GRP_SUBS.get(GRP_WEST, {}), key=lambda c: (-GRP_SUBS[GRP_WEST][c], c)),
+            }
             body = '<div class="fopts">' + ''.join(pill(key, g) for g in GRP_TOP) + '</div>'
-            for g in (GRP_EIGHT, GRP_WEST):
+            for g in (GRP_EIGHT, GRP_LOCAL, GRP_WEST):
+                if not subs[g]: continue
                 body += (f'<details class="fsub"><summary class="fsub-s">{E(g)}：展開細分</summary><div class="fopts">'
                          + ''.join(pill(key, f'{g}/{c}', c) for c in subs[g]) + '</div></details>')
             groups.append(f'<fieldset class="fgroup"><legend class="fgroup-h">{E(label)}</legend>{body}</fieldset>')
@@ -1394,6 +1421,11 @@ def main():
             if key in pages: continue
             if r.get('to') and f'recipes/{r["to"]}.html' not in pages: continue
             pages[key] = redirect_page(f'{r["to"]}.html' if r.get('to') else '../index.html', r['title'])
+    existing_ogs = {}
+    og_src_dir = OUT / 'assets' / 'photos'
+    if og_src_dir.exists():
+        for og in og_src_dir.glob('*.og.jpg'):
+            existing_ogs[og.name] = og.read_bytes()
     if OUT.exists(): shutil.rmtree(OUT)
     (OUT / 'recipes').mkdir(parents=True)
     vend = SITE / 'assets' / ASSET_VER
@@ -1416,6 +1448,8 @@ def main():
     photos = SITE / 'static' / 'photos'
     if photos.exists():
         shutil.copytree(photos, OUT / 'assets' / 'photos')
+        for og_name, og_bytes in existing_ogs.items():
+            (OUT / 'assets' / 'photos' / og_name).write_bytes(og_bytes)
         for webp in photos.glob('*.webp'):
             if webp.name.endswith('.thumb.webp'):
                 continue

@@ -136,7 +136,7 @@ actions:
   - {observe: 雞肉與湯面, target: 筷子戳得穿雞肉，湯面維持小滾不翻騰, method: 目測與筷子測試}
   note: 火力依原文大火煮開後轉小火；15分鐘為原文數字，未改。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 加入雞粉、冰糖、鹽與米酒，撈除湯面浮沫，下蔥段再煮2分鐘，盛碗。
   inputs: [s_braised, i_chicken_powder, i_sugar, i_salt, i_wine, s_scallion_segments]
   outputs: [s_final]

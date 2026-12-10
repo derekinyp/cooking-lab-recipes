@@ -142,7 +142,7 @@ actions:
   - {observe: 肉丸表面與中心, target: 表面金黃上色、筷子戳得穿、戳出的肉汁清澈, method: 目測與筷子測試, evidence: S1}
   note: 補寫依據：來源寫「小火煎熟至上色」未寫時間，300 公克絞肉做成一口大小肉丸，小火約 10 分鐘；絞肉中心須達 71°C，全程小火避免外焦內生。
 - id: a4
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 麵粉小火炒香後加高湯煮濃，淋上肉丸並撒巴西里
   inputs: [i_flour, i_stock, i_salt_gravy, i_pepper_gravy, i_parsley, s_meatballs_pan_fried]
   outputs: [s_final]

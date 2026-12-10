@@ -81,7 +81,7 @@ actions:
   - {observe: 薑蔥汁, target: 薑與蔥成細末、汁液拌勻成稠狀, method: 目測}
   note: 補寫依據：原文只寫「共剁為汁」，未寫時間，依一般剁末拌汁約 3 分鐘；另取約 2 大匙煮滾的水與香油一起澆入拌成汁。
 - id: a2
-  technique: tech/combine
+  technique: tech/simmer
   term: 整雞擦乾放入湯鍋、注水淹過雞身，文火慢煮並適時翻面至皮黃肉嫩
   inputs: [i_chicken, i_water]
   outputs: [s_poached_chicken]

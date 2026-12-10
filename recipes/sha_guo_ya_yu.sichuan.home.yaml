@@ -126,7 +126,7 @@ states:
 - {id: s_final, label: 砂鍋雅魚, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/dun
   term: 土雞塊與豬肚加水，小火熬成高湯
   inputs: [i_stock_chicken, i_stock_pork, i_water]
   outputs: [s_stock]
@@ -162,7 +162,7 @@ actions:
   - {observe: 魚身, target: 表面金黃、魚皮完整不破, method: 目測}
   note: 補寫依據：來源未寫煎魚火力，依煎魚常識用中大火；魚下鍋前先擦乾，避免噴油與破皮。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 把煎好的魚連同薑蔥移入湯鍋，倒入高湯煮滾
   inputs: [s_fish, s_stock]
   outputs: [s_soup]
@@ -174,7 +174,7 @@ actions:
   - {observe: 湯面, target: 大滾、氣泡持續往上冒, method: 目測}
   note: 補寫依據：來源寫加入高湯煮沸，未寫時間；2000 毫升高湯以中大火煮滾約 5–10 分鐘。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 下肚條、舌條、心條、肉丸子、雞塊、竹蓀、筍、洋菇與豆腐，煮到料熟
   inputs: [s_soup, i_pork_stomach, i_pork_tongue, i_pork_heart, i_meatball, i_chicken, i_bamboo_fungus, i_bamboo_shoot, i_mushroom, i_tofu]
   outputs: [s_soup_ing]
@@ -187,7 +187,7 @@ actions:
   - {observe: 筍片與豆腐, target: 筍片筷子可輕鬆穿透，豆腐完整不散, method: 筷子戳測}
   note: 補寫依據：來源未寫下配料後的火力與時間，以中火煮 5–10 分鐘讓雞塊與丸子熟透。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 加鹽調味，轉文火熬十分鐘後上桌
   inputs: [s_soup_ing, i_salt]
   outputs: [s_final]

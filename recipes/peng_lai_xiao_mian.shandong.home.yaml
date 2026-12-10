@@ -133,7 +133,7 @@ actions:
   - {observe: 木耳, target: 整片泡開、摸起來柔軟有彈性, method: 目測與手觸}
   note: 補寫依據：木耳以冷水泡發約20至30分鐘，可與醃魚同時進行，切料只需數十秒。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 魚入湯鍋，加半鍋水、蔥段薑片、八角與米酒，大火燒開後轉小火熬20分鐘
   inputs: [s_fish_salted, i_water, s_scallion_ginger, i_star_anise, i_cooking_wine]
   outputs: [s_fish_stock, s_fish_cooked]
@@ -156,7 +156,7 @@ actions:
   - {observe: 魚肉丁, target: 大小約一口丁、挑不出明顯魚刺, method: 目測}
   note: 補寫依據：趁魚溫熱時剔肉較好操作，約3至5分鐘，注意剔除細刺。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 魚湯放回湯鍋，加木耳、蔥薑末、醬油與剩下的鹽，煮滾拌勻
   inputs: [s_fish_stock, s_wood_ear, s_scallion_ginger_minced, i_soy_sauce, i_salt]
   outputs: [s_seasoned_stock]
@@ -168,7 +168,7 @@ actions:
   - {observe: 湯面與木耳, target: 湯汁滾沸、木耳軟透, method: 目測}
   note: 補寫依據：煮滾後續煮3至5分鐘讓木耳入味，火候維持中火不滾溢。
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 保持中火，邊倒邊攪淋太白粉水煮到濃稠，再淋蛋液、滴麻油
   inputs: [s_seasoned_stock, i_starch_slurry, i_egg, i_sesame_oil]
   outputs: [s_thickened_soup]

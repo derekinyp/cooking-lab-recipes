@@ -8,6 +8,9 @@ on:
       - 'site/**'
       - 'vocab/**'
       - 'tools/sync_d1.py'
+      - 'tools/taxonomy.py'
+      - 'tools/d1_analytics.py'
+      - 'tools/lint_taxonomy.py'
       - 'app/**'
       - '.github/workflows/deploy-cloudflare.yml'
   workflow_dispatch:
@@ -40,6 +43,9 @@ jobs:
 
       - name: Install Python dependencies
         run: pip install pyyaml opencc-python-reimplemented
+
+      - name: Run Taxonomy v2 quality gate
+        run: python3 tools/lint_taxonomy.py
 
       - name: Install app dependencies
         working-directory: app

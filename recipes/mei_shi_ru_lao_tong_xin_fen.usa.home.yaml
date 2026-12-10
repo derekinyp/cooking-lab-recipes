@@ -144,7 +144,7 @@ actions:
   - {observe: 蛋奶液, target: 蛋液與奶類完全融合、看不見蛋塊, method: 目測}
   note: 補寫依據：此為下鍋前的拌合，不需火力與時間。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 厚底鍋抹一層奶油，放奶油乳酪與美式加工起司，倒入蛋奶液，小火加熱 3–4 分鐘並持續攪拌，再分次加入莫札瑞拉與一半的切達、科比傑克，拌到滑順。
   inputs: [s_dairy, i_butter, i_cream_cheese, i_american, i_mozzarella, i_cheddar, i_colby]
   outputs: [s_cheese_sauce]
@@ -156,7 +156,7 @@ actions:
   - {observe: 起司醬, target: 起司完全融化、醬汁滑順能裹住湯匙背面, method: 目測}
   note: 補寫依據：來源未寫火力與時間，依煮醬常識以小火 3 至 4 分鐘補寫，火太大起司容易油水分離。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 把瀝乾的通心粉倒入起司醬拌勻，小火加熱 2–3 分鐘至每根都裹上醬。
   inputs: [s_pasta, s_cheese_sauce]
   outputs: [s_coated]
@@ -168,7 +168,7 @@ actions:
   - {observe: 通心粉與醬汁, target: 每根通心粉都裹上醬、鍋底冒出小泡, method: 目測}
   note: 補寫依據：來源未寫火力與時間，依拌麵常識以小火 2 至 3 分鐘補寫。
 - id: a5
-  technique: tech/combine
+  technique: tech/men
   term: 剩下的一半切達與科比傑克鋪在表面，撒上煙燻紅椒粉，蓋鍋蓋小火燜 1 分鐘至起司融化。
   inputs: [s_coated, i_cheddar, i_colby, i_paprika]
   outputs: [s_final]

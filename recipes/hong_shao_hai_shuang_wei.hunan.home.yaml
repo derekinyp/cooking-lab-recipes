@@ -194,7 +194,7 @@ actions:
   - {observe: 海參, target: 筷子戳得穿、表面軟透, method: 筷子戳}
   note: 補寫依據：火力與時間照來源，成品以湯汁高度與筷子戳穿判斷。
 - id: a8
-  technique: tech/combine
+  technique: tech/thicken
   term: 淋太白粉水勾薄芡，推勻至湯汁包住食材
   inputs: [s_braised, i_starch_slurry]
   outputs: [s_thickened]
@@ -206,7 +206,7 @@ actions:
   - {observe: 湯汁, target: 包住食材、表面油亮不流散, method: 目測}
   note: 補寫依據：來源只寫勾芡裝盤，火力與時間依勾芡常識抓中小火 45–90 秒。
 - id: a9
-  technique: tech/combine
+  technique: tech/plate
   term: 盛盤，花椒水淋在要吃麻的那份
   inputs: [s_thickened, s_pepper_water]
   outputs: [s_final]

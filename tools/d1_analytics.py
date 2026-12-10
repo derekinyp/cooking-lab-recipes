@@ -32,7 +32,7 @@ TOOLS = [("wok", "炒鍋"), ("pan", "平底鍋"), ("pot", "湯鍋"), ("cooker", 
 HEAT = [("heat/high", "大火"), ("heat/medium_high", "中大火"), ("heat/medium", "中火"), ("heat/medium_low", "中小火"), ("heat/low", "小火")]
 HIGH_HEAT = {"heat/high", "heat/medium_high"}
 EXCLUDE_ING = {"ing/water", "ing/salt", "ing/cooking_oil"}
-MAIN_CLASS_ORDER = ["豬肉", "雞肉", "牛肉", "魚蝦海鮮", "蛋", "豆腐豆乾", "蔬菜", "米飯", "麵食麵包"]
+MAIN_CLASS_ORDER = ["豬肉", "雞肉", "鴨鵝", "牛肉", "羊肉", "魚蝦海鮮", "蛋", "豆腐豆乾", "蔬菜", "米飯", "麵食麵包", "起司乳品"]
 PREP_FEATURES = [("tech/marinate", "醃漬"), ("tech/coat_slurry", "上漿"), ("tech/batter", "掛糊"), ("tech/dredge", "拍粉"),
                  ("tech/blanch", "汆燙"), ("tech/pass_through_oil", "過油"), ("tech/wash_soak", "浸泡")]
 TIME_BUCKETS = [(20, "20 分鐘內"), (30, "21–30 分鐘"), (60, "31–60 分鐘"), (120, "1–2 小時"), (10 ** 9, "2 小時以上")]
@@ -264,6 +264,8 @@ def dish_features(ctx: Ctx, m) -> dict:
     fc = ctx.facets_by_slug.get(slug) or {}
     cls_vals = [v for v in MAIN_CLASS_ORDER if v in (fc.get("ing") or [])]
     main_class = cls_vals[0] if cls_vals else "其他"
+    course = (fc.get("course") or ["主菜"])[0]
+    flavors = list(fc.get("flavor") or ["清鮮原味"])
     return {
         "slug": slug, "name": m["name"], "grp": g, "sub": sub or "", "key12": key12,
         "family": ctx.family_by_slug.get(slug, "中式"),
@@ -273,6 +275,7 @@ def dish_features(ctx: Ctx, m) -> dict:
         "spicy_any": bool(any_sp or mode == "separate"), "spicy_req": bool(req_sp),
         "numb_any": bool(any_nb), "numb_req": bool(req_nb),
         "total": BS.total_min(m), "hands": wr.get("h"), "main_class": main_class,
+        "course": course, "flavors": flavors,
     }
 
 
@@ -281,6 +284,7 @@ def group_defs(D):
     defs = [
         ("中式全體", "中式全體", [d for d in D if d["family"] == "中式"]),
         ("中華八大菜系", "中華八大菜系", [d for d in D if d["grp"] == "中華八大菜系"]),
+        ("中式地方菜", "中式地方菜", [d for d in D if d["grp"] == "中式地方菜"]),
         ("歐美料理", "歐美料理", [d for d in D if d["family"] == "歐美經典"]),
     ]
     for k in GROUP12:
@@ -312,6 +316,8 @@ def group_stats(ctx, mem):
     stages = [len(d["seq"]) for d in mem if d["seq"]]
     ing_c = collections.Counter(c for d in mem for c in d["ings"] if c not in d["seas"])
     sea_c = collections.Counter(c for d in mem for c in d["seas"])
+    course_c = collections.Counter(d["course"] for d in mem)
+    flavor_c = collections.Counter(fl for d in mem for fl in d["flavors"])
     totals = [d["total"] for d in mem if d["total"]]
     buckets = collections.Counter()
     for t in totals:
@@ -325,6 +331,8 @@ def group_stats(ctx, mem):
         "n": n,
         "main": [{"name": k, "count": main.get(k, 0), "pct": pct(main.get(k, 0), n)} for k in METHODS + [OTHER_METHOD]],
         "methods_any": [{"name": k, "count": anym.get(k, 0), "pct": pct(anym.get(k, 0), n)} for k in METHODS],
+        "courses": top_counts(course_c, n, 8),
+        "flavors": top_counts(flavor_c, n, 10),
         "tools": [{"name": zh, "count": tools.get(k, 0), "pct": pct(tools.get(k, 0), n)} for k, zh in TOOLS],
         "heat": {
             "high_median_pct": round(median(hshare) * 100) if hshare else None,
@@ -690,10 +698,18 @@ def build_overview(ctx, D, stats_by, cnwest, heat, f14, f13, acc):
     g12 = [{"key": k, "n": stats_by[k]["n"]} for k in GROUP12 if k in stats_by]
     cnn, wn = fam.get("中式", 0), fam.get("歐美經典", 0)
     sc, sw = stats_by.get("中式全體"), stats_by.get("歐美料理")
+    var_path = ctx.root / "vocab" / "variants.yaml"
+    var_doc = yaml.safe_load(var_path.read_text(encoding="utf-8")) if var_path.exists() else {}
+    var_list = (var_doc or {}).get("variants") or []
+    n_merged = sum(1 for v in var_list if v.get("status") == "merged_variant")
+    n_dessert = sum(1 for v in var_list if v.get("status") == "archived_dessert")
+    n_draft = sum(1 for v in var_list if v.get("status") == "unverified_draft")
+    local_n = stats_by.get("中式地方菜", {}).get("n", 0)
     findings = []
-    findings.append({"id": "total", "title": f"目前上線 {N} 道",
-                     "text": f"中式 {cnn} 道、歐美 {wn} 道、日本 {fam.get('日本', 0)} 道、韓國 {fam.get('韓國', 0)} 道。八大菜系各 "
-                             f"{min(stats_by[k]['n'] for k in EIGHT)} 到 {max(stats_by[k]['n'] for k in EIGHT)} 道，台灣家常 {stats_by.get('台灣家常', {}).get('n', 0)} 道。",
+    findings.append({"id": "total", "title": f"目前分析 {N} 道代表菜（另有 {n_merged} 道變化形不重複計入）",
+                     "text": f"中式 {cnn} 道（八大菜系各 {min(stats_by[k]['n'] for k in EIGHT)} 到 {max(stats_by[k]['n'] for k in EIGHT)} 道、台灣家常 {stats_by.get('台灣家常', {}).get('n', 0)} 道、中式地方菜 {local_n} 道）、"
+                             f"歐美 {wn} 道、日本 {fam.get('日本', 0)} 道、韓國 {fam.get('韓國', 0)} 道。"
+                             f"高度重複的 {n_merged} 道變化形歸併至代表菜頁底「也可以這樣做」，可搜尋直達但不列入統計，避免菜系與食材比例失真。",
                      "href": "#an-mod-compare"})
     if cnwest["more_a"] and cnwest["more_b"]:
         a1, b1 = cnwest["more_a"][0], cnwest["more_b"][0]
@@ -726,8 +742,19 @@ def build_overview(ctx, D, stats_by, cnwest, heat, f14, f13, acc):
                          "text": f"做法相同、主料同類的菜共分成 {len(f13['groups'])} 群；同一群的菜換著做，口感和流程最接近。"
                                  + (f"還沒有菜的組合例如：{'、'.join(x['cls'] + '×' + x['method'] for x in f13['gaps'][:3])}。" if f13["gaps"] else ""),
                          "href": "#an-mod-f13"})
-    return {"total": N, "family": [{"name": k, "n": v} for k, v in sorted(fam.items(), key=lambda kv: (-kv[1], kv[0]))], "groups12": g12,
-            "accuracy": acc, "findings": findings}
+    return {
+        "total": N,
+        "family": [{"name": k, "n": v} for k, v in sorted(fam.items(), key=lambda kv: (-kv[1], kv[0]))],
+        "groups12": g12,
+        "variants": {
+            "canonical": N,
+            "merged": n_merged,
+            "archived_dessert": n_dessert,
+            "unverified_draft": n_draft,
+        },
+        "accuracy": acc,
+        "findings": findings,
+    }
 
 
 # ───────────────────────── 入口 ─────────────────────────

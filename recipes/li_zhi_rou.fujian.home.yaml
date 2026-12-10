@@ -164,7 +164,7 @@ actions:
   - {observe: 蒜末與薑末, target: 香氣出來、顏色微金黃不焦, method: 聞與目測}
   note: 補寫依據：來源作法未寫爆香，蒜頭為材料表所列，家中先以中火炒香蒜末與薑末；依常識表爆香小火至中火 30–120 秒，取 60–120 秒。
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 煮開醬汁並勾芡
   inputs: [s_sauce, s_aromatics, i_slurry]
   outputs: [s_thickened_sauce]

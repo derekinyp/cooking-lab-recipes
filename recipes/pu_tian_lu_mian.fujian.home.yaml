@@ -225,7 +225,7 @@ actions:
   - {observe: 麵條, target: 麵條散開、夾起能彎，湯汁轉濃並掛在麵上, method: 試吃}
   note: 補寫依據：來源寫「水滾放蚵仔及白麵」，未寫火力與時間，以中火 3–5 分鐘（180–300 秒）補寫，麵條軟硬度以試吃判斷。
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 起鍋前放入青菜與蔥綠，拌一下即起鍋。
   inputs: [s_noodle_soup, i_green_vegetable, i_scallion_green]
   outputs: [s_final]

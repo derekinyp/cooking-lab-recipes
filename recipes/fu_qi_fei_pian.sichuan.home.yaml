@@ -139,7 +139,7 @@ actions:
   - {observe: 牛舌表面, target: 厚膜能整片剝下, method: 手剝}
   note: 補寫依據：滾水下牛舌後轉小火，煮好趁熱剝膜，可用紙巾墊手避免燙手。
 - id: a3
-  technique: tech/combine
+  technique: tech/lu
   term: 煮滷汁
   inputs: [i_soy_sauce, i_water, i_sugar_braise, i_ginger, i_cooking_wine]
   outputs: [s_braise_liquid]

@@ -161,7 +161,7 @@ actions:
   - {observe: 五花肉, target: 兩面金黃、邊緣微焦，醬油與酒下鍋後香氣出來, method: 目測與嗅覺}
   note: 補寫依據：原文只寫煎至兩面金黃，未寫火力與時間，以中大火每面約 2–3 分鐘、共 3–5 分鐘。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 加水與砂糖煮滾
   inputs: [s_pork, i_water, i_sugar]
   outputs: [s_liquid]
@@ -173,7 +173,7 @@ actions:
   - {observe: 湯汁, target: 大滾、水面均勻冒泡、醬色散開, method: 目測}
   note: 補寫依據：原文寫倒入適量水，未寫水量與時間，先加約 500 毫升，中大火煮滾約 3–5 分鐘；砂糖列在用料但未寫下鍋時機，這裡隨水加入。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 捏圓子下鍋，補水與鹽再煮滾
   inputs: [s_dough, s_liquid, i_water, i_salt]
   outputs: [s_balls_in_liquid]

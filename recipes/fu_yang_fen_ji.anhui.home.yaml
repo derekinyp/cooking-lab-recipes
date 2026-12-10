@@ -161,7 +161,7 @@ actions:
   - {observe: 雞肉, target: 剔成粗絲、粗細一致, method: 目測}
   note: 補寫依據：來源寫剔肉，未寫粗細，切成約一指粗的長條較好入口。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 雞骨架加水與蔥、薑煮成雞高湯
   inputs: [s_frame, i_water, i_ginger, i_scallion]
   outputs: [s_broth]
@@ -203,7 +203,7 @@ actions:
   - {observe: 菇體, target: 完全軟化、按下去有彈性, method: 觸摸}
   note: 補寫依據：來源寫泡發過的姬松茸，未寫泡法；以冷水泡到軟透再擠乾，泡菇水沉澱後可留著添進湯裡。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 湯鍋倒入雞高湯煮開，下粉雞與姬松茸，再放小白菜、蛋黃並調味起鍋
   inputs: [s_broth, s_cooked, s_agaricus, i_bok_choy, i_egg, i_salt, i_pepper, i_sesame_oil, i_coriander]
   outputs: [s_final]

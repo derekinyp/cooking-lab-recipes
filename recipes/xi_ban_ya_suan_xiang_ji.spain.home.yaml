@@ -155,7 +155,7 @@ actions:
   - {observe: 雞肉, target: 筷子戳得穿、切面無血色, method: 筷子戳測試}
   note: 補寫依據：禽肉中心應達 74°C，家用以外觀、汁液清澈與筷子戳測試判斷。
 - id: a6
-  technique: tech/combine
+  technique: tech/toss
   term: 撒上巴西里拌勻裹汁
   inputs: [s_braised_chicken, i_parsley]
   outputs: [s_final]

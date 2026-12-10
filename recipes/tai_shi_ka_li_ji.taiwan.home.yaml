@@ -116,7 +116,7 @@ actions:
   - {observe: 雞腿肉塊, target: 表面由粉紅轉白、邊緣微微上色, method: 目測}
   note: 補寫依據：來源寫「拌炒3分鐘」但沒寫火力，依炒法常識以中大火補；沿用同一只炒鍋。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 鍋中加入馬鈴薯丁、紅蘿蔔丁、市售高湯、鹽與糖，以中火煮約十分鐘。
   inputs: [s_seared_chicken, s_veg_dices, i_stock, i_salt, i_sugar]
   outputs: [s_simmered]
@@ -129,7 +129,7 @@ actions:
   - {observe: 雞腿肉, target: 最厚處切開呈白色、汁液清澈不帶血水, method: 目測}
   note: 補寫依據：來源寫「煮約十分鐘」沒寫火力，依煮法常識以中火補、湯面維持微滾；禽肉中心需達 74°C（食安常識），家中以筷子戳穿與汁液清澈判斷。
 - id: a5
-  technique: tech/combine
+  technique: tech/thicken
   term: 以太白粉水（太白粉與水一比一調勻）勾薄芡，湯汁略稠就起鍋。
   inputs: [s_simmered, i_slurry]
   outputs: [s_final]

@@ -99,7 +99,7 @@ actions:
   - {observe: 碗裡的老蟶, target: 每隻立起、殼口朝上，湯汁留在碗裡, method: 目測}
   note: 補寫依據：來源寫「插入碗裡，放入少許鹽」「倒入 30g 老酒」，未給時間，排碗約 4 分鐘估算；薑絲鋪碗底再插蟶。
 - id: a4
-  technique: tech/combine
+  technique: tech/steam
   term: 整碗放入電鍋，外鍋加半杯水蒸 10 分鐘
   inputs: [s_arranged]
   outputs: [s_steamed]
