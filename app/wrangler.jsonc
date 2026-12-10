@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "cooking-lab-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "1c120aef-fe4d-48b0-a457-89bc71038405",
       "migrations_dir": "migrations"
     }
   ],
