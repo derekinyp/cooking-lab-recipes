@@ -219,7 +219,7 @@ actions:
   - {observe: 蟹肉, target: 剝成絲、沒有碎殼, method: 手指撥開}
   note: 補寫依據：來源寫冷凍蝦與蟹味棒退冰、鮮蝦去殼去腸泥，未給時間，按退冰與處理約 2–5 分鐘
 - id: a8
-  technique: tech/combine
+  technique: tech/men
   term: 高湯與水煮滾，下八樣配料與冬瓜肉，轉小火加蓋煮成湯底
   inputs: [i_stock, i_water, s_mushroom, s_scallop, s_pork, s_duck, s_ham, i_lotus, s_seafood, i_melon_flesh, i_salt]
   outputs: [s_soup]
@@ -244,7 +244,7 @@ actions:
   - {observe: 夜香花, target: 花朵完整、花梗全部摘除, method: 目測}
   note: 補寫依據：來源只寫摘花去梗，未給時間，按揀花約 1–2 分鐘
 - id: a10
-  technique: tech/combine
+  technique: tech/steam
   term: 湯舀進冬瓜盅，隔水加熱到盅壁軟透，撒夜香花上桌
   inputs: [s_tureen, s_soup, s_flower]
   outputs: [s_final]

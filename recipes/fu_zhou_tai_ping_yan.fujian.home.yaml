@@ -182,7 +182,7 @@ actions:
   - {observe: 外形, target: 半月形、兩角攏成元寶狀、收口捏緊不開, method: 目測}
   note: 補寫依據：來源未寫時間，取 4 人份全部包完的 15～20 分鐘；餡量以一小團為度。
 - id: a7
-  technique: tech/blanch
+  technique: tech/boil
   term: 鴨蛋冷水下鍋煮 8 分鐘，過涼水剝殼，每個切成兩半
   inputs: [i_duck_egg]
   outputs: [s_boiled_egg]
@@ -194,7 +194,7 @@ actions:
   - {observe: 蛋黃, target: 凝固全熟、蛋白切面平整不流動, method: 切開目測}
   note: 補寫依據：來源未寫火力，冷水起煮以中火維持沸騰；時間依 S1「煮 8 分鐘」；全熟以蛋黃凝固為準，不以溫度計量測。
 - id: a8
-  technique: tech/blanch
+  technique: tech/boil
   term: 水燒開後轉小火，肉燕下鍋煮至浮起
   inputs: [s_raw_yan]
   outputs: [s_cooked_yan]

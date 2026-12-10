@@ -159,7 +159,7 @@ actions:
   - {observe: 肉片, target: 切面平整、肥瘦相連不散, method: 目測}
   note: 補寫依據：來源寫晾涼後切塊、清除香料袋及蔥薑，未給時間，取 10–15 分鐘。
 - id: a6
-  technique: tech/combine
+  technique: tech/lu
   term: 鱔魚原湯鍋裡加入約兩成的滷汁，把鱔魚骨與滷包裝進布袋綁緊放進去，大火燒滾，加少許明礬把湯吊清，放味精後轉小火保溫，就是白湯。
   inputs: [s_eel_broth, s_pork_lu_clear, s_eel_bone, i_spice, i_alum, i_msg]
   outputs: [s_white_broth]

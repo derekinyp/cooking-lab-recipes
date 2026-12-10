@@ -301,7 +301,7 @@ actions:
   - {observe: 主食盤, target: 三樣分開放置、不混在一起, method: 目測}
   note: 補寫依據：來源寫粉絲、火鍋麵與魚丸分別裝盤，未寫容器。
 - id: a13
-  technique: tech/combine
+  technique: tech/plate
   term: 湯鍋連肉帶湯上桌，撒上蔥花與香菜，蔬菜盤、豆皮捲、熟蝦、主食與水烙饃一起擺上
   inputs: [s_meat_pot, s_veggie_platter, s_tofu_rolls, s_shrimp_cooked, s_staples_platter, i_scallion, i_cilantro, i_pancake]
   outputs: [s_final]

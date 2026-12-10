@@ -177,7 +177,7 @@ actions:
   - {observe: 辛香料, target: 香味出來、邊緣不焦黑, method: 目測與聞香}
   note: 補寫依據：來源寫「滷鍋少許油，小火煸南薑、蒜、蔥結、香茅、陳皮 2 分鐘」，家中無滷鍋以湯鍋代替。
 - id: a5
-  technique: tech/combine
+  technique: tech/lu
   term: 下調味料煮成滷水
   inputs: [s_aromatics, i_soy_sauce, i_dark_soy_sauce, i_fish_sauce, i_rock_sugar, i_cooking_wine, i_star_anise, i_cinnamon_stick, i_water]
   outputs: [s_lu_liquid]

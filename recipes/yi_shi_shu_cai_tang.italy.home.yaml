@@ -105,7 +105,7 @@ actions:
   - {observe: 切好的蔬菜大小, target: 番茄、洋蔥、紅蘿蔔成約一口小丁，高麗菜與甜椒成小塊, method: 目測}
   note: 補寫依據：來源只寫切丁、切小塊，未給大小，依一般家庭湯品切成約 1 公分大小、受熱一致。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 蔬菜料與高湯下鍋煮至沸騰
   inputs: [s_prepped_veg, i_stock]
   outputs: [s_soup_base]
@@ -117,7 +117,7 @@ actions:
   - {observe: 湯面, target: 全面滾沸、蔬菜浮起且邊緣略透, method: 目測}
   note: 補寫依據：來源只寫「煮至沸騰」，未給火力與時間，依煮湯常識以中火 9–10 分鐘煮滾。
 - id: a4
-  technique: tech/combine
+  technique: tech/toss
   term: 加入鹽、番茄醬與胡椒粉拌勻
   inputs: [s_soup_base, i_salt, i_ketchup, i_pepper_powder]
   outputs: [s_final]

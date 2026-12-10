@@ -135,7 +135,7 @@ actions:
   - {observe: 枸杞, target: 吸水膨脹、變軟, method: 目測}
   note: 補寫依據：來源只寫泡水備用，未寫時間，以泡到材料回軟為準，約 10 分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 高湯與水加熱至滾
   inputs: [i_stock, i_water]
   outputs: [s_hot_stock]
@@ -185,7 +185,7 @@ actions:
   - {observe: 豬肚絲, target: 邊緣略微收縮、與雞塊拌勻, method: 目測}
   note: 補寫依據：來源只寫略炒，未寫火力與時間，依炒的常識以中大火 1–2 分鐘。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 加入枸杞紅棗與高湯煮至滾
   inputs: [s_chicken_pork, s_goji_jujube, i_white_pepper_powder, s_hot_stock]
   outputs: [s_soup_boiling]

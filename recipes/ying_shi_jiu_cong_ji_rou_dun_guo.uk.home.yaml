@@ -147,7 +147,7 @@ actions:
   - {observe: 香料高湯, target: 湯汁滾起、洋蔥邊緣變透明、聞得到香料與胡椒香, method: 目測}
   note: 補寫依據：來源未寫火力與時間，以中火煮滾再轉小火維持微滾煮 10 分鐘，時間取常識表煮 3–15 分鐘的中段
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 下雞胸肉、韭蔥與紅蘿蔔，中小火煮 15 分鐘
   inputs: [s_aromatic_stock, s_chicken, s_leek, s_carrot]
   outputs: [s_filling]
@@ -171,7 +171,7 @@ actions:
   - {observe: 白醬, target: 醬汁滑順沒有粉粒，舀起來能薄薄附在湯匙上, method: 目測}
   note: 補寫依據：來源只列白醬材料，未寫作法與時間，依一般白醬做法以中小火炒麵粉、分次加牛奶煮 4–6 分鐘補寫
 - id: a5
-  technique: tech/combine
+  technique: tech/reduce
   term: 把白醬倒回湯鍋拌勻，中小火拌煮 4 分鐘收濃
   inputs: [s_filling, s_white_sauce]
   outputs: [s_final]

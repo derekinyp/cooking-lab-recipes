@@ -139,7 +139,7 @@ actions:
   - {observe: 湯底, target: 麵粉均勻裹住蔬菜、沒有結塊, method: 目測}
   note: 高湯一勺一勺倒入，每倒一次就攪勻，湯才不會結塊。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 放入馬鈴薯煮到鬆軟
   inputs: [s_potato_ready, s_roux_soup]
   outputs: [s_potato_cooked]
@@ -151,7 +151,7 @@ actions:
   - {observe: 馬鈴薯, target: 刀尖能輕鬆插入, method: 用刀尖戳}
   note: 先中大火煮滾，再轉中小火續煮，馬鈴薯才不會散開。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入鮮奶油加熱並調味
   inputs: [i_cream, s_potato_cooked, i_salt, i_white_pepper]
   outputs: [s_cream_soup]
@@ -163,7 +163,7 @@ actions:
   - {observe: 湯, target: 冒熱氣但不大滾、鹹淡適口, method: 目測與試吃}
   note: 味道偏淡就再加一點鹽；鮮奶油不要大火滾煮，避免油水分離。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 小火輕煮白肉魚、鮭魚，最後放蝦仁
   inputs: [s_fish_ready, s_cream_soup]
   outputs: [s_soup_fish]
@@ -175,7 +175,7 @@ actions:
   - {observe: 魚肉, target: 完全變得不透明、輕按就成片散開, method: 目測與輕按}
   note: 魚肉中心 63℃ 是來源標示的熟度參考，家戶以目測與輕按判斷。
 - id: a7
-  technique: tech/combine
+  technique: tech/season
   term: 關火撒蔥花並盛入溫熱的碗
   inputs: [s_soup_fish, i_chives]
   outputs: [s_final]

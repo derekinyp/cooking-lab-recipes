@@ -138,7 +138,7 @@ actions:
   - {observe: 每顆扇貝, target: 殼裡有冬粉與貝肉，蒜末醬平均淋在貝肉上, method: 目測}
   note: 補寫依據：來源未寫擺盤時間，估 2–3 分鐘。
 - id: a6
-  technique: tech/blanch
+  technique: tech/steam
   term: 整盤放入電鍋，外鍋加 1/2 杯水蒸 5 分鐘，開關跳起後撒上蔥花
   inputs: [s_assembled, i_scallion]
   outputs: [s_final]

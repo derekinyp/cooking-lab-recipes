@@ -170,7 +170,7 @@ actions:
   - {observe: 蝦皮與蔥末, target: 香氣冒出、蝦皮轉金黃, method: 目測／聞香}
   note: 補寫依據：來源只寫中火煸到香氣出來、蝦皮轉金黃，未寫秒數；依爆香小火至中火 30 至 120 秒補寫。
 - id: a4
-  technique: tech/blanch
+  technique: tech/boil
   term: 擠丸子下鍋
   inputs: [s_filling, s_broth]
   outputs: [s_meatballs]
@@ -182,7 +182,7 @@ actions:
   - {observe: 丸子, target: 表面定型、整顆浮起，湯面維持微滾, method: 目測}
   note: 補寫依據：來源未寫擠丸子的時間，一邊擠一邊下約需 3 至 5 分鐘；丸子浮起即定型。
 - id: a5
-  technique: tech/blanch
+  technique: tech/boil
   term: 下冬瓜煮軟
   inputs: [s_meatballs, s_winter_melon]
   outputs: [s_simmered]
@@ -194,7 +194,7 @@ actions:
   - {observe: 冬瓜, target: 由白轉透明、筷子一戳就透, method: 目測／筷子戳}
   note: 補充說明：喜歡入口即化可再多煮一兩分鐘，想保留口感就取短時間。
 - id: a6
-  technique: tech/blanch
+  technique: tech/boil
   term: 下冬粉
   inputs: [s_simmered, s_noodles]
   outputs: [s_noodles_in_soup]
@@ -206,7 +206,7 @@ actions:
   - {observe: 冬粉, target: 軟透但仍帶彈性, method: 目測／試吃}
   note: 補寫依據：來源只寫不蓋蓋續煮 1 分鐘就關火，未再寫火力；沿用前段中火補寫。
 - id: a7
-  technique: tech/combine
+  technique: tech/plate
   term: 調味與起鍋
   inputs: [s_noodles_in_soup, i_salt_soup, i_pepper_soup, i_sesame_oil, i_cilantro]
   outputs: [s_final]

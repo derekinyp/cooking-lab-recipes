@@ -68,7 +68,7 @@ actions:
   completion: [{observe: "豆干絲的氣味與軟硬", target: "豆腥味消失、摸起來變軟但不爛", method: 試吃}]
   note: "補寫依據：來源寫汆燙一下、未給秒數，依汆燙常識取 20–40 秒，避免久燙變軟。"
 - id: a4
-  technique: tech/combine
+  technique: tech/liangban
   term: "取一個大碗，放入燙好的豆干絲、蔬菜、蒜末、鹽、雞粉、細砂糖、白醋與香油，拌勻。"
   inputs: [s_tofu_blanched, s_veg_blanched, i_garlic, i_salt, i_chicken_powder, i_sugar, i_vinegar, i_sesame_oil]
   outputs: [s_seasoned]

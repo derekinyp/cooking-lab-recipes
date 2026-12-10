@@ -202,7 +202,7 @@ actions:
   - {observe: 餡料與湯汁, target: 湯汁收掉約一半、三丁顏色轉深且入味, method: 目測與試吃}
   note: 補寫依據：原文只寫「大火煮沸，中火煮至上色入味」，未寫時間；依常識表煮 中火至中大火 180–900 秒，取 5–10 分鐘。
 - id: a8
-  technique: tech/combine
+  technique: tech/thicken
   term: 改大火淋太白粉水勾琉璃芡，翻動到三丁吸飽滷汁，盛出放涼
   inputs: [s_filling_braised, i_starch]
   outputs: [s_filling]
@@ -237,7 +237,7 @@ actions:
   - {observe: 包子, target: 收口成小嘴、皺褶均勻、餡心沒有外露, method: 目測}
   note: 補寫依據：原文寫「刮上涼透的餡心…捏出 32 個皺褶」；原文未寫盛器與時間，取大碗盛生坯、包餡約 8 分鐘。
 - id: a11
-  technique: tech/combine
+  technique: tech/steam
   term: 電鍋內鍋抹一層薄油，包子排好蓋上鍋蓋，醒發到體積略脹
   inputs: [s_buns_raw]
   outputs: [s_buns_proofed]
@@ -248,7 +248,7 @@ actions:
   - {observe: 包子, target: 體積略脹、手指輕按會慢慢回彈, method: 手指輕按}
   note: 補寫依據：原文只寫「醒一會兒」，未寫時間；依一般包子常溫醒發 10–15 分鐘。醒發不加熱，故不寫火力。
 - id: a12
-  technique: tech/combine
+  technique: tech/steam
   term: 電鍋外鍋加 1 杯水，按下開關蒸 12 分鐘，跳起後燜 2 分鐘再開蓋
   inputs: [s_buns_proofed]
   outputs: [s_buns]

@@ -153,7 +153,7 @@ actions:
   - {observe: 肉排中心, target: 不帶粉色、肉汁清澈，筷子戳得穿, method: 筷子戳}
   note: 補寫依據：來源寫倒入 3 大匙水或高湯後加蓋，水量取材料標示的下限。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 原鍋煮醬汁
   inputs: [s_patty_cooked, i_ketchup, i_worcestershire, i_water]
   outputs: [s_patty_sauced]
@@ -165,7 +165,7 @@ actions:
   - {observe: 醬汁, target: 微稠、能附著在肉排上, method: 目測}
   note: 補寫依據：來源只寫煮到微稠，未寫火力與時間；以中小火煮 3～4 分鐘收稠，時間落在煮製技法下限，避免醬汁燒焦。
 - id: a6
-  technique: tech/combine
+  technique: tech/emulsify
   term: 鋪焦糖洋蔥與起司片
   inputs: [s_patty_sauced, s_onion_caramel, i_cheese]
   outputs: [s_final]

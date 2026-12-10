@@ -182,7 +182,7 @@ actions:
   - {observe: 鍋中辛香料與番茄, target: 香氣出來、番茄略軟出水, method: 目測與嗅覺}
   note: 補寫依據：來源未給爆香時間；辣椒片先不下鍋，留到最後拌進辣的那份
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 燴煮魚片
   inputs: [s_fish_fried, s_sauce_base, i_ketchup, i_season_sesame, i_season_wine, i_season_salt, i_season_pepper]
   outputs: [s_stewed]
@@ -194,7 +194,7 @@ actions:
   - {observe: 醬汁與魚片, target: 醬汁略收、魚片均勻裹上茄汁, method: 目測}
   note: 補寫依據：來源未寫火力，以中火燴煮；魚片下鍋後用鍋鏟輕推、不要翻攪，魚片才不會散開
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 勾薄芡
   inputs: [s_stewed, i_slurry]
   outputs: [s_thickened]

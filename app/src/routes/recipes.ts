@@ -18,6 +18,11 @@ interface RecipeListRow {
   facets_json: string;
   search_json: string;
   search_blob: string;
+  course: string | null;
+  primary_method: string | null;
+  adapted_from: string | null;
+  hands_on_min: number | null;
+  variant_count: number | null;
 }
 
 interface SearchRec {
@@ -27,6 +32,7 @@ interface SearchRec {
   ax?: string[];
   z?: string[];
   zt?: string[];
+  v?: Array<{ s: string; n: string; d?: string }>;
   i?: string[];
   ia?: string[];
   iz?: string[];
@@ -34,6 +40,8 @@ interface SearchRec {
   p?: string[];
   pi?: string[];
 }
+
+const FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time'] as const;
 
 function splitParam(url: URL, key: string): string[] {
   const out: string[] = [];
@@ -47,7 +55,7 @@ function splitParam(url: URL, key: string): string[] {
 }
 
 function matchFacet(facets: Record<string, string[]>, sel: Record<string, string[]>, skip?: string): boolean {
-  for (const k of ['ing', 'grp', 'tech', 'time']) {
+  for (const k of FACET_KEYS) {
     if (k === skip || !sel[k]?.length) continue;
     const vals = facets[k] || [];
     if (!sel[k].some((x) => vals.includes(x))) return false;
@@ -61,6 +69,12 @@ function scoreMatch(rec: SearchRec, qRaw: string): { tier: number; why: string }
   const nameL = rec.n.toLowerCase();
   if (nameL.includes(q)) return { tier: 0, why: '' };
 
+  // 變化形直達代表菜（117 道高度相近的菜併入頁底「也可以這樣做」，可搜到但不獨立計入分析）
+  for (const v of rec.v || []) {
+    if (v.n.toLowerCase().includes(q)) {
+      return { tier: 1, why: `變化形「${v.n}」（見頁底「也可以這樣做」）` };
+    }
+  }
   for (let k = 0; k < (rec.z || []).length; k++) {
     if (rec.z![k].toLowerCase().includes(q)) {
       const orig = rec.zt?.[k] || rec.n;
@@ -97,38 +111,40 @@ function scoreMatch(rec: SearchRec, qRaw: string): { tier: number; why: string }
       return { tier: 3, why: ing ? `材料讀音相近：${ing}` : '' };
     }
   }
+  // 簡體或拼音命中變化形（SQL search_blob 已命中但繁體原字沒對上時）
+  if ((rec.v || []).length > 0) {
+    return { tier: 2, why: `含相關變化做法（見頁底「也可以這樣做」）` };
+  }
   return null;
 }
 
 export function registerRecipeRoutes(router: Router): void {
-  // 動態首頁找菜 API（支援關鍵字、別名、簡體、拼音、多維篩選、排序、收藏篩選與分頁）
+  // 動態首頁找菜 API（支援關鍵字、別名、變化形、簡體、拼音、六軸篩選、排序、收藏篩選與分頁）
   router.get('/api/recipes', async ({ url, env, auth }) => {
     const q = (url.searchParams.get('q') || '').trim();
-    const sel: Record<string, string[]> = {
-      ing: splitParam(url, 'ing'),
-      grp: splitParam(url, 'grp'),
-      tech: splitParam(url, 'tech'),
-      time: splitParam(url, 'time'),
-    };
+    const sel: Record<string, string[]> = {};
+    for (const k of FACET_KEYS) sel[k] = splitParam(url, k);
     const favOnly = url.searchParams.get('fav') === '1';
     const sort = url.searchParams.get('sort') || 'default';
     const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
     const pageSize = Math.min(60, Math.max(6, Number(url.searchParams.get('pageSize') || 24) || 24));
 
-    const whereParts = ['is_published = 1', 'is_dish = 1'];
+    const whereParts = ['r.is_published = 1', 'r.is_dish = 1'];
     const binds: unknown[] = [];
 
     if (q) {
       const qNoSpace = q.toLowerCase().replace(/\s+/g, '');
-      whereParts.push('(LOWER(name) LIKE ? OR search_blob LIKE ?)');
+      whereParts.push('(LOWER(r.name) LIKE ? OR r.search_blob LIKE ?)');
       binds.push(`%${qNoSpace}%`, `%${qNoSpace}%`);
     }
 
-    const sql = `SELECT slug, name, region_label, card_text, card_meta, time_tag, total_min, servings,
-                        spice_mode, has_photo, thumb_file, order_idx, facets_json, search_json, search_blob
-                 FROM recipes
+    const sql = `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.total_min, r.servings,
+                        r.spice_mode, r.has_photo, r.thumb_file, r.order_idx, r.facets_json, r.search_json, r.search_blob,
+                        rt.course, rt.primary_method, rt.adapted_from, rt.hands_on_min, rt.variant_count
+                 FROM recipes r
+                 LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
                  WHERE ${whereParts.join(' AND ')}
-                 ORDER BY order_idx ASC`;
+                 ORDER BY r.order_idx ASC`;
 
     const res = await env.DB.prepare(sql).bind(...binds).all<RecipeListRow>();
     const allRows = res.results || [];
@@ -162,8 +178,9 @@ export function registerRecipeRoutes(router: Router): void {
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
     // 動態計算各分類選項的即時件數（電商式 cross-facet counts）
-    const facetCounts: Record<string, Record<string, number>> = { ing: {}, grp: {}, tech: {}, time: {} };
-    for (const k of ['ing', 'grp', 'tech', 'time']) {
+    const facetCounts: Record<string, Record<string, number>> = {};
+    for (const k of FACET_KEYS) facetCounts[k] = {};
+    for (const k of FACET_KEYS) {
       for (const item of parsed) {
         if (!matchFacet(item.facets, sel, k)) continue;
         for (const v of item.facets[k] || []) {
@@ -176,6 +193,10 @@ export function registerRecipeRoutes(router: Router): void {
 
     if (q) {
       filtered.sort((a, b) => a.hit.tier - b.hit.tier || a.r.order_idx - b.r.order_idx);
+    } else if (sort === 'hands_asc') {
+      filtered.sort(
+        (a, b) => (a.r.hands_on_min ?? a.r.total_min ?? 9999) - (b.r.hands_on_min ?? b.r.total_min ?? 9999) || a.r.order_idx - b.r.order_idx
+      );
     } else if (sort === 'time_asc') {
       filtered.sort((a, b) => (a.r.total_min ?? 9999) - (b.r.total_min ?? 9999) || a.r.order_idx - b.r.order_idx);
     } else if (sort === 'time_desc') {
@@ -192,6 +213,11 @@ export function registerRecipeRoutes(router: Router): void {
       slug: r.slug,
       name: r.name,
       region_label: r.region_label,
+      course: r.course || '',
+      primary_method: r.primary_method || '',
+      adapted_from: r.adapted_from || '',
+      hands_on_min: r.hands_on_min,
+      variant_count: r.variant_count || 0,
       card_text: r.card_text,
       card_meta: r.card_meta,
       time_tag: r.time_tag,

@@ -157,7 +157,7 @@ actions:
   - {observe: 魚骨表面, target: 變色、血水浮沫浮起, method: 目測}
   note: 補寫依據：汆燙火力與時間依常識表「汆燙 大火 20–180 秒」，取家庭去腥常用的一至兩分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/dun
   term: 汆燙過的魚骨加水熬成高湯
   inputs: [s_blanched_frame]
   outputs: [s_broth]
@@ -179,7 +179,7 @@ actions:
   - {observe: 筍丁與香菇丁, target: 大小約一公分見方的小丁, method: 目測}
   note: 補寫依據：切丁大小以入口一匙為準；香菇去蒂後再切，乾香菇需先泡軟。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 魚骨湯濾掉魚骨，加清水與筍丁、香菇丁煮滾，下米酒、鹽與胡椒粉拌勻
   inputs: [s_broth, s_diced_veg, i_stock, i_wine, i_salt, i_pepper]
   outputs: [s_soup_base]
@@ -204,7 +204,7 @@ actions:
   - {observe: 魚片, target: 由半透明轉成白色、邊緣微捲, method: 目測}
   note: 補寫依據：魚片薄，下鍋後以中大火泡熟一至兩分鐘，時間依常識表「汆燙 20–180 秒」取中段。
 - id: a8
-  technique: tech/combine
+  technique: tech/thicken
   term: 以太白粉水勾芡拌勻後關火，淋上蛋液與香油，撒上蔥花
   inputs: [s_fish_cooked, i_starch, i_egg, i_sesame_oil, i_scallion]
   outputs: [s_thickened]

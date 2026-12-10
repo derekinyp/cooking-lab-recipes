@@ -118,7 +118,7 @@ states:
 - {id: s_final, label: 荷蘭豌豆濃湯, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 豌豆瓣沖洗後與水、豬肉、月桂葉一起大火煮開，沸騰前撈除浮沫
   inputs: [i_peas, i_water, i_pork, i_bay]
   outputs: [s_peas_stock]
@@ -130,7 +130,7 @@ actions:
   - {observe: 湯面, target: 大滾、表面浮起一層灰色浮沫, method: 目測}
   note: 補寫依據：來源寫用 3 L 的鍋，家中以湯鍋代替；豌豆瓣用流水沖到水變清，不需浸泡
 - id: a2
-  technique: tech/combine
+  technique: tech/dun
   term: 轉小火加入濃湯塊，鍋蓋留一條縫慢燉 45 分鐘
   inputs: [s_peas_stock, i_bouillon]
   outputs: [s_peas_stewed]
@@ -153,7 +153,7 @@ actions:
   - {observe: 蔬菜丁, target: 大小相近、韭蔥圈裡沒有夾泥沙, method: 目測}
   note: 補寫依據：來源寫這一步與燉煮「同時」進行，切料約 8 到 10 分鐘，不另計入總時間；韭蔥切圈後放冷水中晃洗掉泥沙
 - id: a4
-  technique: tech/combine
+  technique: tech/dun
   term: 蔬菜全部下鍋，小火再燉 40 分鐘
   inputs: [s_peas_stewed, s_vegetables_diced]
   outputs: [s_soup_veg]
@@ -165,7 +165,7 @@ actions:
   - {observe: 馬鈴薯與紅蘿蔔, target: 筷子戳得穿、豌豆瓣已化開, method: 目測}
   note: 補寫依據：來源寫「經常攪拌；如果太稠攪不動，就少量加水」，加水以能攪動為準，不另計
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 撈出豬肉與月桂葉，豬肉放涼切小丁；香腸整根下鍋小火加熱 10 分鐘再切片
   inputs: [s_soup_veg, i_sausage]
   outputs: [s_pork_diced, s_sausage_sliced]
@@ -188,7 +188,7 @@ actions:
   - {observe: 湯裡, target: 看不到完整的豌豆瓣、質地像濃粥, method: 目測}
   note: 補寫依據：來源未寫時間，依一般家庭搗拌約 3 到 5 分鐘；湯很燙，操作時小心蒸氣
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 放回豬肉丁、香腸片與芹菜葉，用鹽和黑胡椒調味，小火加熱 2 分鐘
   inputs: [s_soup_mashed, s_pork_diced, s_sausage_sliced, i_celery, i_salt, i_pepper]
   outputs: [s_final]

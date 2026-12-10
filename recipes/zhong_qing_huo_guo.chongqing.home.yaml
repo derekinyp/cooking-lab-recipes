@@ -225,7 +225,7 @@ actions:
   - {observe: 香氣, target: 花椒的麻香與香料香氣一起釋出、滿屋飄香, method: 嗅聞}
   note: 補寫依據：花椒 2 分鐘、香料包 2 至 3 分鐘，依主來源給出範圍。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入高湯大火煮滾，轉中火滾出味，調味後撈掉蔥薑蒜渣
   inputs: [s_base, i_stock, i_salt]
   outputs: [s_spicy_pot]

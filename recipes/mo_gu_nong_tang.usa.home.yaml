@@ -92,7 +92,7 @@ actions:
   - {observe: 洋蔥與洋菇, target: 洋蔥邊緣轉透明、香氣出來，馬鈴薯塊表面均勻沾油, method: 目測與嗅覺}
   note: 補寫依據：來源只寫炒香未寫火力與時間，依爆香常識取小火至中火、30至120秒，家庭炒鍋操作取中火60至120秒。
 - id: a2
-  technique: tech/combine
+  technique: tech/dun
   term: 倒入高湯煮沸後轉小火熬煮
   inputs: [s_sauteed, i_stock]
   outputs: [s_simmered]
@@ -115,7 +115,7 @@ actions:
   - {observe: 湯泥, target: 看不到明顯顆粒、質地均勻濃稠, method: 目測}
   note: 補寫依據：來源用果汁機攪打；家中無果汁機，改用湯勺壓泥，依經驗補120至180秒。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 倒回鍋中煮沸並加鹽調味
   inputs: [s_puree, i_salt]
   outputs: [s_final]

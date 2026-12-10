@@ -6,7 +6,7 @@
     fd.hidden=false;
     var recs=JSON.parse(document.getElementById('dish-index').textContent);
     var order=[].slice.call(grid.children),cardBy={};order.forEach(function(c){cardBy[c.dataset.slug]=c;});
-    var KEYS=['ing','grp','tech','time'];
+    var KEYS=['ing','course','grp','tech','flavor','time'];
     var input=fd.querySelector('.search-in'),clr=fd.querySelector('.search-clear'),resN=fd.querySelector('.result-n'),
         selN=fd.querySelector('.fbox-n'),none=document.querySelector('.none-hit'),go=fd.querySelector('.f-go');
     var boxes=[].slice.call(fd.querySelectorAll('input[type=checkbox]'));

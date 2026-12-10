@@ -82,7 +82,7 @@ actions:
   completion: [{observe: 糖醋水, target: 砂糖完全溶化，嚐起來酸一點、甜一點, method: 目測與試吃}]
   note: 補寫依據：主來源預設是在罐子裡加冷開水拌溶，不必開火。若覺醋味太嗆，可依來源改用少許水加醋，小火煮開 1–2 分鐘再放涼使用。
 - id: a5
-  technique: tech/combine
+  technique: tech/liangban
   term: 把擠乾的菜、蒜頭與辣椒裝罐，倒入糖醋水拌勻，讓湯汁淹過高麗菜
   inputs: [s_veg_drained, s_brine, i_garlic, i_chili]
   outputs: [s_paocai_jar]

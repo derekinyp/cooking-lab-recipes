@@ -154,7 +154,7 @@ actions:
   - {observe: 雪菜與筍片, target: 雪菜油亮散開、筍片略透仍帶脆, method: 目測}
   note: 補寫依據：來源寫明拌炒 1 分鐘，時間照原文；火力來源未寫，依炒法常識用中大火。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入高湯煮滾，以鹽與砂糖調味
   inputs: [s_topping, i_stock, i_salt, i_sugar]
   outputs: [s_broth]

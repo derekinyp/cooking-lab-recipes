@@ -56,7 +56,7 @@ actions:
   tool: tool/knife
   completion: [{observe: 雞, target: 開口已固定，米不會漏出, method: 目測}]
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 把雞、高湯、剩下的蒜頭、紅棗和人蔘放進電鍋內鍋
   inputs: [s_tied, i_stock, i_garlic, i_jujube, i_ginseng]
   outputs: [s_pot]

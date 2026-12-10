@@ -164,7 +164,7 @@ actions:
     inputs: [s_pork_cooked]
     outputs: [s_pork_warm]
     tool: tool/stock_pot
-    params: {duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}}
+    params: {heat: {level: heat/low}, duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}}
     completion: [{observe: 豬肉, target: 浸泡至溫熱, method: null, evidence: S1, note: "檢測方法原文沒寫；『使其吸收水分，便於刀工處理』是表 1 的目的說明，不是完成條件"}]
     note: "家庭安排（推論）：浸泡可關火，不佔爐口；原文只寫浸泡；補寫依據：煮熟豬肉浸在原湯中至溫熱，依一般家庭放置湯中回溫約 5～10 分鐘。"
   - id: w3

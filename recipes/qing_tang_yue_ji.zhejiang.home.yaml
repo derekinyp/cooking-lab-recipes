@@ -131,7 +131,7 @@ actions:
   - {observe: 雞腿最厚處與湯汁, target: 筷子戳得穿、湯汁清澈, method: 筷子戳}
   note: 補寫依據：來源未寫熟度判斷，以筷子戳穿與湯色清澈作為完成條件；禽肉中心應達 74 度。
 - id: a5
-  technique: tech/combine
+  technique: tech/steam
   term: 雞背朝下放入電鍋內鍋，倒入原汁，火腿片、筍片、香菇片鋪在雞身上，加鹽、紹興酒、味精，外鍋加水按下開關蒸約 30 分鐘。
   inputs: [s_stewed, s_prepped, i_salt, i_shaoxing_wine, i_msg]
   outputs: [s_steamed]

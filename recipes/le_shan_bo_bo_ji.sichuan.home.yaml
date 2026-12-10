@@ -158,7 +158,7 @@ states:
 - {id: s_final, label: 樂山缽缽雞, role: final}
 actions:
 - id: a1
-  technique: tech/blanch
+  technique: tech/boil
   term: 鍋中加水蓋過雞肉、雞胗與雞爪，放青蔥、薑片、米酒與花椒煮滾；雞腿約煮15分鐘先撈起，雞爪續煮到約25分鐘，雞胗煮到筷子戳得穿。撈出備用，高湯留著。
   inputs: [i_chicken_leg, i_gizzard, i_chicken_feet, i_scallion, i_ginger_boil, i_rice_wine, i_peppercorn]
   outputs: [s_cooked_chicken, s_broth]
@@ -253,7 +253,7 @@ actions:
   - {observe: 不辣湯料, target: 湯色清澈、沒有辣油, method: 目測}
   note: 補寫依據：家中一份不辣，紅油與花椒粉只加辣盆；不辣盆不接觸辣椒與花椒。
 - id: a9
-  technique: tech/marinate
+  technique: tech/liangban
   term: 串好的食材分放兩盆，冷藏浸泡2小時以上，過夜最入味。
   inputs: [s_skewers, s_spicy_broth, s_plain_broth]
   outputs: [s_final]

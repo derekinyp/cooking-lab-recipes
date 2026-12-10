@@ -195,7 +195,7 @@ actions:
   completion:
   - {observe: 香料, target: 香味明顯、粉末均勻沾上蔬菜, method: 嗅覺}
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入罐裝番茄丁、長粒米、雞高湯與剩下的半小匙鹽拌勻，開大火煮 4 分鐘至大滾。
   inputs: [s_spiced, i_canned_tomato, i_rice, i_stock, i_salt]
   outputs: [s_boiling]
@@ -217,7 +217,7 @@ actions:
   completion:
   - {observe: 米飯, target: 掀蓋時湯汁幾乎收乾、表面出現小孔洞, method: 目測}
 - id: a8
-  technique: tech/combine
+  technique: tech/men
   term: 開蓋把蝦仁平鋪在飯面，加蓋小火燜 5 分鐘，至蝦仁轉粉紅、不再透明、米粒變軟。
   inputs: [s_simmered, i_shrimp]
   outputs: [s_shrimp_set]
@@ -228,7 +228,7 @@ actions:
   completion:
   - {observe: 蝦仁, target: 轉粉紅、不再透明；米粒軟透, method: 目測}
 - id: a9
-  technique: tech/combine
+  technique: tech/men
   term: 關火，蓋著鍋蓋再燜 5 分鐘。
   inputs: [s_shrimp_set]
   outputs: [s_rested]
@@ -240,7 +240,7 @@ actions:
   - {observe: 米飯, target: 米粒飽滿、鍋邊不再冒氣泡, method: 目測}
   note: 補寫依據：來源寫關火後加蓋再燜，無火力，以餘溫燜熟，火力記為小火。
 - id: a10
-  technique: tech/combine
+  technique: tech/season
   term: 挑出月桂葉，用叉子輕輕撥鬆米飯，撒上蔥花，辣椒汁依個人口味添加。
   inputs: [s_rested, i_scallion, i_chili_sauce]
   outputs: [s_final]

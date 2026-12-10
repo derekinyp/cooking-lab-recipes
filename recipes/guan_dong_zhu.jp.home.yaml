@@ -89,7 +89,7 @@ actions:
   - {observe: 雞翅, target: 雞皮由粉紅轉白、表面金黃、鍋底沒有血水, method: 目測}
   note: 補寫依據：來源只寫煎至表面變色，沒給火力和時間；依煎的常識表用中火 3 至 4 分鐘。雞翅先用廚房紙巾擦乾再下鍋，不要沖洗。禽肉中心須達 74°C（美國農業部建議），只寫在這則內部備註；對外以筷子戳最厚處、流出湯汁清澈不帶血水判斷。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 水與高湯粉煮滾，加入味醂、薄口醬油與鹽調味
   inputs: [i_water, i_dashi, i_mirin, i_soy, i_salt]
   outputs: [s_broth]

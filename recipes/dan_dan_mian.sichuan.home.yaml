@@ -148,7 +148,7 @@ actions:
   - {observe: 湯汁, target: 湯汁略為收乾、絞肉呈醬色, method: 目測}
   note: 補寫依據：來源寫「加入調味料1，改小火煮約20分鐘，至湯汁略為收乾」；海山醬改在肉燥煮好後拌入，方便分出不吃辣的一份。
 - id: a4
-  technique: tech/combine
+  technique: tech/toss
   term: 熄火後加入白胡椒粉拌勻
   inputs: [s_braised_meat, i_white_pepper]
   outputs: [s_meat_sauce]

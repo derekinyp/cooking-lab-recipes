@@ -74,7 +74,7 @@ states:
 - {id: s_final, label: 羊肉爐, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/wash_soak
   term: 滷包、水1500毫升與米酒放入湯鍋，先浸泡30分鐘備用。
   inputs: [i_lu_pack, i_water, i_wine]
   outputs: [s_lu_liquid]
@@ -134,7 +134,7 @@ actions:
   - {observe: 湯汁, target: 顏色轉深、表面油亮, method: 目測}
   note: 補寫依據：時間90分鐘與「改小火」皆依來源原文；來源只寫小火，故以低火對應。
 - id: a6
-  technique: tech/combine
+  technique: tech/plate
   term: 起鍋前淋上幾滴米酒，拌勻即可上桌。
   inputs: [s_braised, i_wine]
   outputs: [s_final]

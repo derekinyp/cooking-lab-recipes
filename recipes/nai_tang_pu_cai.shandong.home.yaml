@@ -148,7 +148,7 @@ actions:
   - {observe: 蒲菜與菜心的顏色, target: 轉翠綠、摸起來略軟但仍挺, method: 目測與手觸}
   note: 補寫依據：來源只寫「分別放人焯一下」，未給時間，依汆燙常識每樣 20–60 秒，三樣合計 1–3 分鐘。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 炒鍋放蔥油，中火燒到四成熱，倒入奶湯燒開，下蒲菜、菜心、冬菇、精鹽、薑汁，滴入蔥椒紹酒與味精，再滾就盛進湯碗，撒上火腿片。
   inputs: [s_blanched, s_congjiao, s_ham, i_naitang, i_congyou, i_jingyan, i_jiangzhi, i_weijing]
   outputs: [s_final]

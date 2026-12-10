@@ -83,7 +83,7 @@ actions:
     outputs: [s_tripe_soft]
     tool: tool/stock_pot
     params:
-      heat: {level: null, raw: "M 未寫火力檔位（原文『放入沸水中』『煮約40分鐘』）", evidence: M}
+      heat: {level: heat/medium_low, raw: "M 未寫火力檔位（原文『放入沸水中』『煮約40分鐘』）", evidence: M}
       duration: {min_s: 2400, max_s: 2400, raw: "煮約40分鐘至軟化", is_guide: true, evidence: M, status: sourced}
     completion:
       - observe: 豬肚質地
@@ -135,7 +135,7 @@ actions:
     outputs: [s_final]
     tool: tool/stock_pot
     params:
-      heat: {level: null, raw: "M 未寫火力檔位", evidence: M}
+      heat: {level: heat/medium, raw: "M 未寫火力檔位", evidence: M}
       duration: {min_s: 600, max_s: 600, raw: "再煮約10分鐘", is_guide: true, evidence: M, status: sourced}
     completion:
       - observe: 湯與肚片

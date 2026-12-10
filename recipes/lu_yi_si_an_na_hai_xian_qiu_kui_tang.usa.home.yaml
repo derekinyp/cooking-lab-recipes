@@ -134,7 +134,7 @@ states:
 - {id: s_final, label: 路易斯安那海鮮秋葵湯, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 長粒米洗淨後放進電鍋煮熟，備著配湯上桌
   inputs: [i_rice]
   outputs: [s_rice]
@@ -155,7 +155,7 @@ actions:
   - {observe: 蝦肉, target: 表面乾爽、沒有殘留蝦殼, method: 目測}
   note: 補寫依據：生蝦用紙巾擦乾、不沖洗；蝦殼挑出留用，不要丟掉。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 蝦殼與水小火煮成簡易高湯，煮好濾掉蝦殼
   inputs: [s_shells, i_water]
   outputs: [s_shrimp_stock]
@@ -203,7 +203,7 @@ actions:
   - {observe: 秋葵, target: 顏色轉深、邊緣變軟並開始釋出黏液, method: 目測}
   note: 補寫依據：蒜末容易焦，維持中火、翻炒不停。
 - id: a7
-  technique: tech/combine
+  technique: tech/dun
   term: 分次倒入溫熱高湯，加月桂葉、百里香與蟹塊，小火慢燉
   inputs: [s_veg_okra, s_shrimp_stock, i_bay_leaf, i_thyme, i_crab]
   outputs: [s_gumbo_base]
@@ -215,7 +215,7 @@ actions:
   - {observe: 湯面與蟹殼, target: 浮油撇淨、蟹殼轉紅、湯汁略收濃, method: 目測}
   note: 高湯要溫熱著慢慢加、邊加邊攪，麵糊才不會結塊。補寫依據：來源在此下卡宴辣椒粉；為了辣可省，改到盛碗時再依口味撒。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 加入蝦肉煮到變紅
   inputs: [s_gumbo_base, s_shrimp_meat]
   outputs: [s_gumbo_shrimp]
@@ -227,7 +227,7 @@ actions:
   - {observe: 蝦身, target: 整尾變紅、捲曲, method: 目測}
   note: 補寫依據：蝦下鍋後保持中火，湯面微滾即可，久煮會變硬。
 - id: a9
-  technique: tech/combine
+  technique: tech/boil
   term: 加入牡蠣與汁水，煮到牡蠣邊緣捲起
   inputs: [s_gumbo_shrimp, i_oyster]
   outputs: [s_gumbo_seafood]
@@ -239,7 +239,7 @@ actions:
   - {observe: 牡蠣, target: 牡蠣鼓起、邊緣捲起、整顆熱透, method: 目測}
   note: 補寫依據：牡蠣下鍋後保持中火，鼓起、邊緣捲起、整顆熱透就離火，煮久會縮成硬塊。
 - id: a10
-  technique: tech/combine
+  technique: tech/toss
   term: 離火，拌入檫樹葉粉與蔥段
   inputs: [s_gumbo_seafood, i_file, i_scallion]
   outputs: [s_gumbo_finished]

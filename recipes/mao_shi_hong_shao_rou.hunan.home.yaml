@@ -205,7 +205,7 @@ actions:
   - {observe: 鍋中香氣, target: 肉香與香料香混合, method: 嗅覺}
   note: 補寫依據：來源未寫火力與時間，以中火翻炒 1.5–3 分鐘，讓肉塊均勻吸附香料。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 淋糖色與米酒，加熱水煮滾
   inputs: [s_pork_spiced, s_caramel, i_wine, i_water]
   outputs: [s_braise_liquid]

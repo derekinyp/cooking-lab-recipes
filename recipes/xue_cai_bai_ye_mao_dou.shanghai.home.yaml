@@ -94,7 +94,7 @@ actions:
   completion: [{observe: 雪菜, target: '體積縮小、顏色轉深綠、香氣出來', method: 目測}]
   note: '補寫依據：來源未給炒雪菜的火力與時間，火力沿用前一步的中火，時間依炒菜常識補 1–2 分鐘'
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 加水煮滾成湯底
   inputs: [s_xuecai_fried, i_water]
   outputs: [s_soup_base]
@@ -105,7 +105,7 @@ actions:
   completion: [{observe: 鍋中湯水, target: '整鍋大滾、湯面明顯翻滾冒泡', method: 目測}]
   note: '補寫依據：來源只寫加入 1 杯冷水燒至沸騰，未給時間，依煮滾常識補 3–5 分鐘，火力沿用中火'
 - id: a7
-  technique: tech/combine
+  technique: tech/men
   term: 下毛豆、百頁絲與調味料拌勻，加蓋燜煮
   inputs: [s_soup_base, s_maodou_blanched, s_baiye_shredded, i_salt, i_sugar, i_pepper]
   outputs: [s_dish_simmered]
@@ -116,7 +116,7 @@ actions:
   completion: [{observe: 湯汁與百頁, target: '湯汁略收、百頁軟而吸汁、毛豆咬起來鬆軟', method: 目測與試吃}]
   note: '補寫依據：來源未寫燜煮火力，依短時間加蓋燜煮常識以中火進行，下料拌勻的時間未另計'
 - id: a8
-  technique: tech/combine
+  technique: tech/simmer
   term: 淋芝麻香油拌勻後盛盤
   inputs: [s_dish_simmered, i_sesame_oil]
   outputs: [s_final]

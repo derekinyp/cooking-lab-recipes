@@ -191,7 +191,7 @@ actions:
   - {observe: 醬汁, target: 酒氣散掉、醬香與酒香融合, method: 嗅聞}
   note: 補寫依據：沿用上一步的大火，酒與醬油下鍋炒 30–60 秒讓香氣出來。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入熱水，放鹽、砂糖、胡椒粉，大火將湯汁燒開
   inputs: [s_sauce_base, i_water, i_salt, i_sugar, i_pepper]
   outputs: [s_braising_liquid]
@@ -239,7 +239,7 @@ actions:
   - {observe: 鍋中湯汁, target: 湯汁收成濃稠、表面油亮，魚身完整, method: 目測}
   note: 補寫依據：翻面後以中小火續燒 3–5 分鐘收汁；湯汁快收乾時多晃鍋，避免魚皮黏鍋。
 - id: a11
-  technique: tech/combine
+  technique: tech/boil
   term: 鍋中湯汁大火燒開，澆在魚身上
   inputs: [s_fish_done, s_pan_sauce]
   outputs: [s_final]

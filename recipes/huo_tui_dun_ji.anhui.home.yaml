@@ -149,7 +149,7 @@ actions:
   - {observe: 雞皮顏色, target: 表面轉白、血沫浮出, method: 目測}
   note: 補寫依據：整隻土雞以大火汆燙，約 2–3 分鐘，撈起後把雞身內外擦乾，不再沖洗。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 土雞與火腿放進湯鍋，加水、米酒、蔥、薑煮滾
   inputs: [s_blanched, s_aromatics, i_water, i_cooking_wine]
   outputs: [s_boiled]
@@ -185,7 +185,7 @@ actions:
   - {observe: 紅棗與湯汁, target: 紅棗膨脹、湯汁略收、雞肉輕碰就散, method: 目測}
   note: 補寫依據：火力沿用前一段的小火，紅棗後放才不會燉到散開。
 - id: a6
-  technique: tech/combine
+  technique: tech/plate
   term: 起鍋前加鹽調味，撒枸杞、青菜或蔥花點綴
   inputs: [s_jujube_stewed, i_salt, i_goji, i_greens, i_scallion]
   outputs: [s_final]

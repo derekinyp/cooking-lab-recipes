@@ -68,7 +68,7 @@ actions:
   completion: [{observe: 豆腐, target: "豆腐完整、盤底沒有積水", method: 目測}]
   note: "S2 寫豆腐拆盒後倒掉多餘的水，倒扣在盤子上；S1 寫市售涼拌豆腐一盒。"
 - id: a5
-  technique: tech/combine
+  technique: tech/liangban
   term: "豆腐上擺皮蛋塊，淋一遍蒜末醬，撒柴魚片、白芝麻和蔥花，再淋一遍蒜末醬"
   inputs: [s_tofu, s_egg, s_sauce, i_bonito, i_sesame, s_scallion]
   outputs: [s_final]

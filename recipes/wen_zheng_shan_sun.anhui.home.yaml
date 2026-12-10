@@ -85,7 +85,7 @@ actions:
   - {observe: 筍塊與配料, target: 筍塊大小相近、梳齒花刀深淺一致，火腿與香腸片厚薄均勻, method: 目測}
   note: 補寫依據：切筍、剞梳子花刀與切片的處理時間，依一般家庭刀工估 8–12 分鐘；此步不動火。
 - id: a2
-  technique: tech/combine
+  technique: tech/assemble
   term: 相間擺入湯鍋
   inputs: [s_cut]
   outputs: [s_arranged]
@@ -96,7 +96,7 @@ actions:
   - {observe: 鍋中排法, target: 筍塊、火腿片、香腸片、香菇片一層層相間鋪滿, method: 目測}
   note: 補寫依據：來源用砂鍋，家中改用湯鍋；相間鋪排的時間依一般家庭操作估 2–3 分鐘，此步不動火。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 加高湯調味並燒開
   inputs: [s_arranged, i_stock, i_wine, i_salt, i_sugar]
   outputs: [s_boiling]

@@ -168,7 +168,7 @@ actions:
   - {observe: 湯汁, target: 湯色橙紅、香料味明顯，魚骨輕推就散, method: 目測與聞香}
   note: 補寫依據：40 分鐘與火力轉換照來源；嗆鍋後再加熱水，湯面保持小滾不要大滾。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 濾出高湯，丟棄魚骨與蔬菜渣，湯汁重新煮滾。
   inputs: [s_stock]
   outputs: [s_strained]
@@ -180,7 +180,7 @@ actions:
   - {observe: 湯汁, target: 濾過後沒有渣，重新滾起, method: 目測}
   note: 補寫依據：來源未寫時間，重新煮滾約需大火 2–4 分鐘；濾湯用細篩或紗布，渣不要壓太用力以免湯濁。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 將石斑魚與鱸魚的魚片放入湯中，加鹽與黑胡椒調味，煮至熟透。
   inputs: [s_strained, i_grouper, i_seabass, i_salt, i_black_pepper]
   outputs: [s_soup]

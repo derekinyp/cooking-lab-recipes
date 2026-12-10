@@ -200,7 +200,7 @@ actions:
   - {observe: 珍珠洋蔥與洋菇, target: 珍珠洋蔥邊緣微焦、洋菇炒軟且出水收乾, method: 目測, evidence: S1}
   note: 補寫依據：珍珠洋蔥炒到微焦的時間來源未寫，與蘑菇合計約 5 分鐘；蘑菇分批下鍋才炒得香。
 - id: a7
-  technique: tech/combine
+  technique: tech/boil
   term: 珍珠洋蔥、洋菇與火腿丁下鍋同煮，讓醬汁收合入味
   inputs: [s_braised, s_onion_mushroom, s_ham_rendered]
   outputs: [s_final]

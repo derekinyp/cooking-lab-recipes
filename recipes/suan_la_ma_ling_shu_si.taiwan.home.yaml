@@ -49,7 +49,7 @@ actions:
   term: 馬鈴薯去皮後切薄片再切細絲。
   inputs: [i_potato]
   outputs: [s_potato_cut]
-  tool: tool/board
+  tool: tool/cutting_board
   completion: [{observe: 馬鈴薯絲, target: 粗細均勻的細絲, method: 目測, evidence: S1}]
 - id: a2
   technique: tech/wash_soak
@@ -63,7 +63,7 @@ actions:
   term: 將馬鈴薯放入一鍋滾水中汆燙，撈起泡入冷水。
   inputs: [s_potato_soaked]
   outputs: [s_potato_blanched]
-  tool: tool/pot
+  tool: tool/stock_pot
   params:
     heat: {level: heat/high, raw: 一鍋滾水, evidence: S1}
     duration: {min_s: 30, max_s: 30, raw: 焯煮約30秒, is_guide: false, status: sourced, evidence: S1}

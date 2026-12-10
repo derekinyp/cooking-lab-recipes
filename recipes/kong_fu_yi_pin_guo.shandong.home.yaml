@@ -216,7 +216,7 @@ actions:
   - {observe: 山藥熟度, target: 筷子穿得過最厚處、冬粉透軟不夾生, method: 目測}
   note: 補寫依據：來源寫山藥、白菜墩、龍鬚粉「蒸熟備用」，未給時間與火力；電鍋外鍋加水，整根山藥約 25–30 分鐘，粉絲與白菜同鍋上層蒸製。家裡沒有蒸籠，一律用電鍋。
 - id: a9
-  technique: tech/combine
+  technique: tech/steam
   term: 分層擺入電鍋內鍋
   inputs: [s_noodles_ready, s_cabbage_ready, s_yam_ready, s_meat_prepared, s_seafood_sliced, s_squid_ready, i_egg_pouch]
   outputs: [s_assembled]
@@ -239,7 +239,7 @@ actions:
   - {observe: 湯汁與食材軟度, target: 湯面油亮、湯色轉濃，筷子輕鬆穿過雞肉與山藥, method: 目測}
   note: 補寫依據：火候與時間依來源原文「旺火隔水蒸制約2小時」；以電鍋隔水蒸，外鍋水乾了要補水，蒸氣不能斷，湯汁加到食材三分之二高。
 - id: a11
-  technique: tech/combine
+  technique: tech/steam
   term: 撒上豌豆苗上桌
   inputs: [s_steamed, s_pea_ready]
   outputs: [s_final]

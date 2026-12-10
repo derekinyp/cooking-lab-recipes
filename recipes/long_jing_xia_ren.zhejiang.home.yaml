@@ -179,7 +179,7 @@ actions:
   - {observe: 湯汁, target: 滾起、蝦仁均勻沾上茶湯顏色, method: 目測}
   note: 補寫依據：來源未寫時間，依常識表炒60–300秒取60–90秒，湯汁滾起拌勻即可
 - id: a7
-  technique: tech/combine
+  technique: tech/thicken
   term: 勾芡並灑上茶葉、香油與蔥花
   inputs: [s_shrimp_seasoned, s_tea, i_starch_slurry, i_sesame_oil, i_scallion]
   outputs: [s_final]

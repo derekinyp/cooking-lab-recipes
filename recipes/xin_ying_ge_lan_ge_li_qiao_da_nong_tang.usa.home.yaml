@@ -171,7 +171,7 @@ actions:
   - {observe: 蛤蜊, target: 殼全部張開就馬上撈出放進冰水, method: 目測, evidence: S1, note: null}
   note: 補寫依據：來源只寫煮到蛤蜊都張口，未寫時間；依一般家庭煮蛤蜊約 5–7 分鐘補寫，開口後立刻起鍋避免肉質變硬。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 加熱蛤蜊湯蒸發水分
   inputs: [s_cooked_clams]
   outputs: [s_clam_broth]
@@ -228,7 +228,7 @@ actions:
   - {observe: 奶油與蒜蔥, target: 奶油全部融化，蒜香與蔥香出來，蔬菜均勻裹上油脂, method: 目測, evidence: null, note: null}
   note: 補寫依據：來源寫加入黃油、蒜頭和青蔥與蔬菜一起繼續翻炒，未寫火力與時間；以中小火 1–2 分鐘補寫。
 - id: a8
-  technique: tech/combine
+  technique: tech/make_roux
   term: 撒麵粉炒成蔬菜麵糊
   inputs: [s_base_aromatic, i_flour]
   outputs: [s_roux_base]
@@ -240,7 +240,7 @@ actions:
   - {observe: 麵粉, target: 看不見乾粉，蔬菜均勻沾上麵糊, method: 目測, evidence: S1, note: null}
   note: 補寫依據：來源寫小火把麵粉充分沾上黃油，未寫時間；以 1–2 分鐘炒到無乾粉補寫。
 - id: a9
-  technique: tech/combine
+  technique: tech/simmer
   term: 分次加入蛤蜊汁與蛤蜊罐頭
   inputs: [s_roux_base, s_clam_broth, i_clam_juice, i_canned_clam]
   outputs: [s_liquid_base]
@@ -252,7 +252,7 @@ actions:
   - {observe: 湯汁, target: 沒有麵粉顆粒，湯汁滑順略稠, method: 目測, evidence: S1, note: null}
   note: 補寫依據：來源寫緩慢分次加入蛤蜊罐頭和蛤蜊汁，一邊加入一邊翻炒，直到沒有麵粉顆粒；火力與時間依中火邊倒邊攪約 3–5 分鐘補寫。
 - id: a10
-  technique: tech/combine
+  technique: tech/simmer
   term: 分次加入鮮奶油與牛奶
   inputs: [s_liquid_base, i_cream, i_milk]
   outputs: [s_creamy_soup]
@@ -273,7 +273,7 @@ actions:
   - {observe: 湯體, target: 蔬菜顆粒變細，濃稠度均勻, method: 目測, evidence: null, note: null}
   note: 補寫依據：來源用均質機把濃湯攪拌打細；家中沒有均質機，改用湯勺在鍋裡把蔬菜壓碎並攪勻，成品口感略粗但一樣濃稠。
 - id: a12
-  technique: tech/combine
+  technique: tech/dun
   term: 加入蛤蜊肉、馬鈴薯與香料小火燉煮
   inputs: [s_smooth_soup, s_clam_meat, s_potato_cubes, s_bouquet, i_salt, i_black_pepper, i_thyme, i_old_bay]
   outputs: [s_simmered_soup]

@@ -95,7 +95,7 @@ actions:
   - {observe: 雞腿, target: 綁成直筒狀、棉繩勒緊不鬆脫, method: 目測}
   note: 補寫依據：拍鬆與綑綁屬前置備料，不另計火力；生肉以紙巾擦乾，不沖洗。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 湯鍋放入熱開水與八角、蔥、薑、鹽，大火煮滾
   inputs: [i_hot_water, i_star_anise, i_scallion, i_ginger, i_salt]
   outputs: [s_aromatic_water]

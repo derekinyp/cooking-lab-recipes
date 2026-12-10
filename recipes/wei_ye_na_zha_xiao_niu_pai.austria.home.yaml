@@ -137,7 +137,7 @@ actions:
   completion:
   - {observe: 肉排外衣, target: 深金黃、鼓起成波浪狀, method: 目測, evidence: S1, note: null}
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 馬鈴薯鍋加入奶油與巴西里，用小火晃鍋 1 分鐘，讓馬鈴薯裹上一層亮澤，再用鹽調味。
   inputs: [s_potato_cooked, i_butter, i_parsley, i_salt_potato]
   outputs: [s_potato_buttered]

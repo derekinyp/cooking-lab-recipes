@@ -219,7 +219,7 @@ actions:
   - {observe: 雞雜顏色, target: 由粉紅轉白、邊緣帶點焦香, method: 目測}
   note: 補寫依據：來源未寫火力與時間；雞雜量少，以大火快炒 1 至 2 分鐘，久炒會變硬出水。
 - id: a6
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 加入醬油、米酒、白胡椒粉與醪糟汁，拌炒均勻
   inputs: [s_offal_seared, i_soy, i_wine, i_white_pepper, i_fermented_rice]
   outputs: [s_seasoned]
@@ -243,7 +243,7 @@ actions:
   - {observe: 湯汁與雞胗, target: 湯汁幾乎收乾、筷子能戳穿雞胗且沒有血水, method: 目測與筷子測試}
   note: 補寫依據：來源未寫火力與時間；以中大火炒 2 至 3 分鐘至湯汁將乾。
 - id: a8
-  technique: tech/combine
+  technique: tech/assemble
   term: 湯鍋底鋪上大白菜，把炒好的雞雜連汁盛入
   inputs: [s_cooked, s_vegetables_cut]
   outputs: [s_assembled]

@@ -136,7 +136,7 @@ actions:
   - {observe: 生魚丸, target: 每顆大小相近、表面光滑，餡料包在中央沒有露出, method: 目測}
   note: 補寫依據：來源未寫捏製時間，這份魚漿約可捏 6–8 顆，約 3–5 分鐘。
 - id: a6
-  technique: tech/blanch
+  technique: tech/poach
   term: 鍋中水煮滾後馬上轉小火，把生魚丸連同盆裡的冷水一起滑入，維持鍋邊冒泡、水面不翻滾，燙到魚丸熟透。
   inputs: [s_fish_balls]
   outputs: [s_final]

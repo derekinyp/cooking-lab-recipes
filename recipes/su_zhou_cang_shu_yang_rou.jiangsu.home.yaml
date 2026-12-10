@@ -202,7 +202,7 @@ actions:
   - {observe: 白菜與湯, target: 白菜梗變軟透、湯再次滾起, method: 目測}
   note: 補寫依據：來源未給時間，依煮 180–900 秒常識取下限 180–300 秒。
 - id: a11
-  technique: tech/combine
+  technique: tech/plate
   term: 關火後把羊肉片鋪在湯上，加入冬粉，利用湯溫泡熟即可上桌
   inputs: [s_soup_with_vegetables, s_vermicelli_soaked, s_mutton_sliced]
   outputs: [s_final]

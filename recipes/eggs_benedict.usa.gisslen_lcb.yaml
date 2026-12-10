@@ -117,7 +117,7 @@ components:
           outputs: [hs_sabayon]
           tool: tool/bain_marie
           params:
-            heat: {level: null, raw: "the water in the bain marie is simmering, not boiling", evidence: L1}
+            heat: {level: heat/low, raw: "the water in the bain marie is simmering, not boiling", evidence: L1}
             temperature: {target: liquid, min_c: null, max_c: null, raw: "微滾、不可大滾（原文沒給度數）", evidence: L1}
             agitation: {mode: 用打蛋器持續攪打, continuous: true}
           completion:
@@ -168,6 +168,7 @@ components:
           inputs: [e_water, e_salt, e_vinegar]
           outputs: [es_simmer]
           tool: tool/saucepan
+          params: {heat: {level: heat/medium_low}}
           completion: [{observe: 水, target: 微滾（不可大滾：大滾會讓蛋變老、被水流沖散；不夠熱蛋會散開）, method: 目測, evidence: G1}]
         - id: e2
           technique: tech/poach
@@ -175,7 +176,7 @@ components:
           inputs: [es_simmer, e_egg]
           outputs: [es_poached]
           tool: tool/saucepan
-          params: {duration: {min_s: 180, max_s: 300, raw: "Simmer 3–5 minutes", is_guide: true, evidence: G1, status: sourced}}
+          params: {heat: {level: heat/low}, duration: {min_s: 180, max_s: 300, raw: "Simmer 3–5 minutes", is_guide: true, evidence: G1, status: sourced}}
           completion:
             - {observe: 蛋白, target: 凝固、結實但軟嫩, method: 目測, evidence: G1}
             - {observe: 蛋黃, target: 仍軟、溫熱流動, method: 目測／輕按, evidence: G1}
@@ -210,6 +211,7 @@ actions:
         evidence: null
     can_overlap: [e1, e2]
     params:
+      heat: {level: heat/medium_low}
       duration:
         min_s: 120
         max_s: 180

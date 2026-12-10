@@ -87,7 +87,7 @@ components:
           inputs: [s_beef_mince, m_salt_beef, m_wine]
           outputs: [s_beef_cooked]
           tool: tool/wok
-          params: {agitation: {mode: 炒散}, heat: {level: null, raw: "原文沒寫火力"}}
+          params: {agitation: {mode: 炒散}, heat: {level: heat/medium_high, raw: "原文沒寫火力"}}
           completion: [{observe: 牛絞肉, target: 炒散、炒酥香, method: null, evidence: S1, note: "檢測方法原文沒寫（推論：目測與聞香）"}]
           note: "原文沒寫這一步用不用油；表 D.8 食用油 70 g 是總量，分配原文沒寫"
 

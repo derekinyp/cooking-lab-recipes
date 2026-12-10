@@ -306,7 +306,7 @@ actions:
   - {observe: 調味汁, target: 糖與鹽攪散、汁液均勻, method: 目測}
   note: 補寫依據：來源寫把混合後的湯料倒入鍋內，未寫調法，補為醋、醬油、糖、鹽、高粱酒與啤酒先在小碗拌勻。
 - id: a9
-  technique: tech/combine
+  technique: tech/assemble
   term: 分層鋪鍋
   inputs: [s_cabbage, s_trotter, s_kelp, s_lotus, s_tofu, s_pork, s_fish, i_quail_egg, i_scallion, i_ginger, i_star_anise, s_seasoning]
   outputs: [s_assembled]

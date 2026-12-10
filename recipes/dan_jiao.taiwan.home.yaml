@@ -83,7 +83,7 @@ actions:
   term: 蛋餃內餡還沒熟，一定要再下鍋煮熟才能吃。
   inputs: [s_shaped]
   outputs: [s_final]
-  tool: tool/pot
+  tool: tool/stock_pot
   params:
     heat: {level: heat/medium, raw: null, evidence: null}
   completion: [{observe: 肉餡, target: 完全熟透、切開沒有粉紅色, method: 目測, evidence: S1}]

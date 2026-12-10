@@ -93,7 +93,7 @@ actions:
   - {observe: 切口與壓痕, target: 12 份寬度一致，每份中間壓出一道到底的深痕、層次翻開, method: 目測}
   note: 補寫依據：來源只寫切成 12 等份並以筷子壓下，未寫時間，家庭操作約 3 至 4 分鐘可完成。
 - id: a4
-  technique: tech/combine
+  technique: tech/steam
   term: 排入鋪了烘焙紙的深盤，放進電鍋內蓋上鍋蓋（不按開關），靜置發酵
   inputs: [s_shaped]
   outputs: [s_proofed]
@@ -104,7 +104,7 @@ actions:
   - {observe: 麵體的體積與手感, target: 略為膨大，輕按會慢慢回彈, method: 觸摸}
   note: 補寫依據：來源為靜置發酵約 10 分鐘，於室溫進行；家中沒有蒸籠，改用電鍋，先不插電、不按開關。
 - id: a5
-  technique: tech/combine
+  technique: tech/steam
   term: 電鍋外鍋加 1 杯水，按下開關蒸，跳起後再燜 3 分鐘
   inputs: [s_proofed]
   outputs: [s_final]

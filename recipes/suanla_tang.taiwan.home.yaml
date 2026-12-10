@@ -94,7 +94,7 @@ actions:
   - {observe: "肉絲與紅蘿蔔", target: "肉絲變白、紅蘿蔔略軟，鍋裡有炒香氣", method: "目測與嗅覺"}
   note: "補寫依據：來源只寫翻炒、未寫火力時間，依常識表炒法中大火 60 至 300 秒，取 2 至 3 分鐘"
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: "倒入高湯煮滾，放豆腐與豬血再煮 5 分鐘"
   inputs: [i_stock, s_base, s_tofu_blood_ready]
   outputs: [s_soup]
@@ -106,7 +106,7 @@ actions:
   - {observe: "湯與豆腐、豬血", target: "湯大滾，豆腐與豬血邊角完整、沒有碎散", method: "目測"}
   note: "補寫依據：炒鍋較淺，炒香後換湯鍋煮；火力未寫，以中大火先煮滾再維持小滾；豬肉要熟透（整塊豬肉中心 63°C，USDA），目測肉絲變白、沒有血水"
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: "加入醬油、鹽與砂糖調味"
   inputs: [i_soy_soup, i_salt, i_sugar, s_soup]
   outputs: [s_seasoned]
@@ -118,7 +118,7 @@ actions:
   - {observe: "湯的味道", target: "鹹淡適中、湯色比剛才深一點，喝起來有鮮味", method: "試吃"}
   note: "補寫依據：來源未寫火候與時間，調味時保持小滾，約 1 分鐘拌勻"
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: "太白粉加水調勻，一邊倒一邊攪拌，勾成薄芡"
   inputs: [i_starch_slurry, i_water, s_seasoned]
   outputs: [s_thickened]
@@ -131,7 +131,7 @@ actions:
   - {observe: "湯的稠度", target: "湯汁輕輕掛在勺背上，流下時是一條細線而不是水柱", method: "目測"}
   note: "補寫依據：來源只寫勾成薄芡、未寫火候時間，維持微滾約 1 分鐘；太白粉水倒之前再攪一次"
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: "轉小火，蛋液繞圈淋入，等 10 秒再輕輕推開成蛋花"
   inputs: [s_thickened, s_egg_liq]
   outputs: [s_egg_done]
@@ -143,7 +143,7 @@ actions:
   - {observe: "蛋液", target: "蛋花成片狀絲帶、湯不混濁", method: "目測"}
   note: "補寫依據：淋蛋時火要小、不要立刻攪拌，蛋花才會成絲"
 - id: a8
-  technique: tech/combine
+  technique: tech/season
   term: "關火後加入烏醋、白胡椒粉和香油，撒上蔥花"
   inputs: [s_egg_done, i_black_vinegar, i_white_pepper, i_sesame_oil, i_scallion]
   outputs: [s_final]

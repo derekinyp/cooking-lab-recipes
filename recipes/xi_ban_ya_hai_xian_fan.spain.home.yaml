@@ -175,7 +175,7 @@ actions:
   - {observe: 鍋底, target: 幾乎沒有水分、聞不到酒氣, method: 目測與聞氣味}
   note: 補寫依據：來源寫「待水份收乾」但未給火力與時間，依收乾白酒的中大火 1–2 分鐘補寫。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 加入雞湯、鹽與胡椒拌勻，煮到湯汁大滾，再把米粒集中攤平在鍋底。
   inputs: [s_wine_reduced, i_chicken_stock, i_salt, i_pepper]
   outputs: [s_stock_boiling]
@@ -188,7 +188,7 @@ actions:
   - {observe: 米粒, target: 均勻攤平在鍋底、厚度一致, method: 目測}
   note: 補寫依據：來源未寫火力與時間，依煮滾湯汁的中大火 3–5 分鐘補寫。
 - id: a5
-  technique: tech/combine
+  technique: tech/men
   term: 把鮮魚、貽貝、海瓜子、花枝、草蝦與干貝平均鋪在米上，加蓋後以中小火燜 15 分鐘。
   inputs: [s_stock_boiling, i_fish, i_mussel, i_clam, i_squid, i_shrimp, i_scallop]
   outputs: [s_seafood_steamed]
@@ -202,7 +202,7 @@ actions:
   - {observe: 魚肉與花枝, target: 筷子戳得穿、中心不透明, method: 筷子戳}
   note: 補寫依據：火力與時間依來源「以中小火燜煮15分鐘」；魚、蝦、花枝中心須達後台食安值 63°C，蛤蜊未開口者挑掉。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 開蓋後加入蕃茄丁、青豆仁與蝦夷蔥，輕輕拌勻後即可起鍋。
   inputs: [s_seafood_steamed, i_tomato, i_peas, i_chives]
   outputs: [s_final]

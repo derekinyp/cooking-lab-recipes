@@ -172,7 +172,7 @@ actions:
   - {observe: 水面與豆子, target: 浮沫浮起、豆子外皮略起皺, method: 目測}
   note: 補寫依據：蓋過豆面 5 公分、大火 5 分鐘與撈浮沫皆為來源所述；家庭湯鍋依豆量加水即可，不必量測。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 豆子放回湯鍋，加 2 公升冷水煮滾後轉小火，先不加鹽煮 30 分鐘。
   inputs: [s_beans_blanched]
   outputs: [s_beans_simmered]
@@ -211,7 +211,7 @@ actions:
   - {observe: 蒜末, target: 聞到蒜香、邊緣微微金黃, method: 目測與聞}
   note: 補寫依據：來源只寫蒜末再炒 1 分鐘，未寫火力，沿用前一鍋的小火，避免蒜末焦黑。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 把炒好的蔬菜連同月桂葉、奧勒岡加入豆鍋，續煮 30 分鐘。
   inputs: [s_beans_simmered, s_veggies_garlic, i_bay_leaf, i_dried_oregano]
   outputs: [s_bean_soup]
@@ -223,7 +223,7 @@ actions:
   - {observe: 豆子與蔬菜, target: 豆子更軟、蔬菜甜味融進湯裡, method: 試吃}
   note: 補寫依據：續煮 30 分鐘為來源所述；蔬菜入鍋後維持微滾，湯面不要大滾以免豆子碎散。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 豆子軟了以後，拌入切丁番茄、番茄糊與辣椒碎，用鹽、黑胡椒調味。
   inputs: [s_bean_soup, i_canned_tomato, i_tomato_paste, i_chilli_flakes, i_salt, i_black_pepper]
   outputs: [s_seasoned_soup]
@@ -235,7 +235,7 @@ actions:
   - {observe: 湯色與味道, target: 番茄融入湯中、湯色轉橙紅，鹹淡順口, method: 目測與試吃}
   note: 補寫依據：來源只寫拌入番茄、番茄糊與辣椒碎並下鹽胡椒，未寫火力與時間；依常識表補中火 1～2 分鐘讓番茄滾起。辣椒碎可整份省略，不辣的那份先盛起。
 - id: a7
-  technique: tech/combine
+  technique: tech/reduce
   term: 轉小火再煮 25 至 30 分鐘，直到湯汁收濃、味道融合。
   inputs: [s_seasoned_soup]
   outputs: [s_thickened_soup]
@@ -256,7 +256,7 @@ actions:
   - {observe: 湯汁與味道, target: 湯明顯變濃稠、鹹淡剛好, method: 目測與試吃}
   note: 補寫依據：壓碎一勺豆子回鍋增稠為來源所述；豆子量依湯的濃稠度自行加減，覺得太稀可再多壓一勺。
 - id: a9
-  technique: tech/combine
+  technique: tech/plate
   term: 離火拌入巴西里與剩下的橄欖油，靜置 10 分鐘再上桌。
   inputs: [s_soup_mashed, i_parsley, i_olive_oil]
   outputs: [s_final]

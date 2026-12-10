@@ -364,7 +364,7 @@ actions:
     target: 琉璃芡
     evidence: S1
 - id: a7
-  technique: tech/combine
+  technique: tech/season
   tool: tool/stock_pot
   term: 放入大腸與蚵仔，盛碗後依喜好加烏醋、香菜和胡椒粉。
   inputs:

@@ -149,7 +149,7 @@ actions:
   - {observe: 酒液, target: 冒熱氣、鍋邊冒小泡，不要大滾, method: 目測}
   note: 補寫依據：蒜切半擦鍋、想蒜味重可切碎留鍋依來源；酒液只加熱到冒熱氣，不煮滾。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 起司一把一把下鍋，畫八字攪拌至完全融化
   inputs: [s_wine_base, s_cheese]
   outputs: [s_fondue_melted]
@@ -161,7 +161,7 @@ actions:
   - {observe: 起司糊, target: 完全化開、滑順無顆粒，木鏟劃過鍋底會留下痕跡, method: 目測}
   note: 補寫依據：一把一把加、前一把化開再加下一把、以木鏟畫八字攪拌皆依來源；全程不可煮沸，以免分離成油與顆粒。
 - id: a6
-  technique: tech/combine
+  technique: tech/thicken
   term: 玉米粉用櫻桃白蘭地調開下鍋勾芡，再調味
   inputs: [s_fondue_melted, i_cornstarch, i_kirsch, i_nutmeg, i_pepper]
   outputs: [s_fondue]
@@ -173,7 +173,7 @@ actions:
   - {observe: 起司醬, target: 濃稠滑順、能均勻掛在木鏟上，鍋面微微冒泡, method: 目測}
   note: 補寫依據：玉米粉先用櫻桃白蘭地在小杯調勻再下鍋依來源；起司本身夠鹹，不再加鹽。
 - id: a7
-  technique: tech/combine
+  technique: tech/plate
   term: 整鍋上桌，配麵包、馬鈴薯與酸小黃瓜沾食
   inputs: [s_fondue, s_bread, s_potato, i_pickle]
   outputs: [s_dish]

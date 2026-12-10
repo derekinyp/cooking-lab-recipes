@@ -196,7 +196,7 @@ actions:
     method: 目測
   note: 補寫依據：主來源只寫切法沒寫時間，依一般備料速度補 1–2 分鐘。
 - id: a3
-  technique: tech/combine
+  technique: tech/boil
   term: 鍋中放水、薑片、一半的味噌、醬油與味醂，開中火煮滾
   inputs:
   - i_water
@@ -249,7 +249,7 @@ actions:
     method: 目測
   note: 沒有鍋內蓋可用鋁箔紙中間戳幾個洞蓋住；湯汁收到剩一半就好，不要煮到乾。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 用鍋中熱汁把剩下的味噌化開，倒回鍋裡拌勻後關火
   inputs:
   - s_mackerel_braised

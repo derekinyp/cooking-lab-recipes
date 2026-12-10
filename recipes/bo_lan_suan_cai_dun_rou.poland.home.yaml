@@ -183,7 +183,7 @@ actions:
   - {observe: 番茄膏, target: 顏色轉深、炒出香氣，鍋底焦香被紅酒刮淨, method: 目測}
   note: 補寫依據：來源未寫炒番茄膏的火力，依常識表炒類採中大火並縮短拌炒時間，避免番茄膏焦苦。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 放入酸菜、高麗菜、切碎的菌與泡菌水、西梅、月桂葉、多香果，以及用刀背輕壓裂的杜松子，拌勻後用中大火加熱 6 分鐘至沸騰。
   inputs: [s_base, i_sauerkraut, i_cabbage, s_mushroom_soaked, i_prune, i_bay_leaf, i_allspice, i_juniper]
   outputs: [s_boiling]
@@ -216,7 +216,7 @@ actions:
   completion:
   - {observe: 整鍋, target: 高麗菜軟爛、呈油亮褐色，湯汁幾乎收乾，豬肉一撥即散, method: 目測與試吃}
 - id: a9
-  technique: tech/combine
+  technique: tech/boil
   term: 放涼後冷藏一夜，再用中小火邊攪邊加熱 10 分鐘，直到裡外都滾燙。
   inputs: [s_stewed]
   outputs: [s_final]

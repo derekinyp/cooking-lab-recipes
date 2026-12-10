@@ -47,7 +47,7 @@ states:
 - {id: s_final, label: 石鍋拌飯, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 米洗到水變清，用電鍋加 3 杯水煮成白飯
   inputs: [i_rice, i_water_rice]
   outputs: [s_rice]

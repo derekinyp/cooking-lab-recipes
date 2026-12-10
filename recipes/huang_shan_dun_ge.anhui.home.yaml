@@ -119,7 +119,7 @@ actions:
   tool: tool/stock_pot
   note: 補寫依據：來源用燉盅，家中沒有砂鍋與燉盅，改用湯鍋。
 - id: a5
-  technique: tech/combine
+  technique: tech/assemble
   term: 放入山藥片與汆燙過的乳鴿。
   inputs: [s_yam_sliced, s_blanched_pigeon, s_seasoned_pot]
   outputs: [s_pot_filled]
@@ -157,7 +157,7 @@ actions:
   - {observe: 青菜, target: 葉片轉翠綠、菜梗略軟仍挺, method: 目測}
   note: 補寫依據：來源未寫時間，依常識表汆燙大火 20–180 秒取 30–60 秒；來源小訣竅提到水中加點鹽，青菜顏色更翠綠。
 - id: a9
-  technique: tech/combine
+  technique: tech/season
   term: 取出湯鍋，加鹽調味，放入燙好的青菜即完成。
   inputs: [s_steamed_soup, i_salt, s_blanched_greens]
   outputs: [s_final]

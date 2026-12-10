@@ -149,7 +149,7 @@ actions:
   - {observe: 淡菜殼, target: 殼張開、貝肉不透明, method: 目測}
   note: 補寫依據：技法歸為加液體加蓋的紅燒式悶煮；一開口就掀蓋，煮過頭貝肉會縮、口感變硬。
 - id: a6
-  technique: tech/combine
+  technique: tech/melt_butter
   term: 加入剩下的巴西里、羅勒與奶油，拌到奶油融化
   inputs: [s_mussels_cooked, i_parsley, i_basil, i_butter]
   outputs: [s_butter_glazed]

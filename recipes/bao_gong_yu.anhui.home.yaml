@@ -123,7 +123,7 @@ actions:
   - {observe: 魚身, target: 表面沾附醬色、聞得到酒香, method: 目測與嗅聞}
   note: 補寫依據：來源第1步寫加醬油75克、黃酒、蔥段10克、薑片10克醃漬30分鐘；醬油總量以調料列100公克登錄，分兩次使用。
 - id: a4
-  technique: tech/combine
+  technique: tech/assemble
   term: 鍋底鋪豬肋排，依序鋪藕片、薑片、蔥段，鯽魚頭朝鍋邊圍成一圈
   inputs: [s_lotus_sliced, s_carp_marinated, i_pork_ribs, i_ginger, i_scallion]
   outputs: [s_pot_assembled]

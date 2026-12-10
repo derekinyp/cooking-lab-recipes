@@ -133,7 +133,7 @@ actions:
   - {observe: 洋蔥, target: 呈接近金黃色、蒜末香氣出來, method: 目測}
   note: 補寫依據：來源只寫炒到接近金黃色、加蒜末爆香，未寫火力與時間；以中火炒 4–6 分鐘。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 牛肉回鍋，下鹽、黑胡椒、紅椒粉與牛高湯
   inputs: [s_beef_seared, s_arom_base, i_salt, i_pepper, i_paprika, i_stock]
   outputs: [s_stew_before_braise]
@@ -156,7 +156,7 @@ actions:
   completion:
   - {observe: 牛肉, target: 筷子可輕鬆戳透、肉塊軟爛, method: 筷子戳}
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 關火拌入法式酸奶油
   inputs: [s_braised, i_sourcream]
   outputs: [s_final]

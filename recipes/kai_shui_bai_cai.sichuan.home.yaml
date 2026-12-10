@@ -93,7 +93,7 @@ states:
 - {id: s_final, label: 開水白菜, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 雞、鴨、排骨、乾貝與雲腿冷水下鍋，煮滾後撈除浮沫
   inputs: [i_chicken, i_duck, i_ribs, i_scallop, i_ham, i_water]
   outputs: [s_stock_boiling]
@@ -126,7 +126,7 @@ actions:
   - {observe: 湯渣, target: 湯裡沒有骨渣與碎料, method: 目測}
   note: 補寫依據：來源寫熬好的湯需過濾去渣、未指定器具；家中以細篩加紗布濾入湯鍋。
 - id: a4
-  technique: tech/combine
+  technique: tech/simmer
   term: 雞茸加少許冷水調散，倒入微滾的湯中同方向輕攪，雜質凝結浮起後撈除
   inputs: [s_stock_strained, i_chicken_mince]
   outputs: [s_stock_clear]
@@ -170,7 +170,7 @@ actions:
   - {observe: 菜心溫度與手感, target: 菜心冰涼、吸飽湯汁而仍挺立, method: 目測}
   note: 補寫依據：來源寫冷水泡涼、裝盅內用冷清湯浸泡 20 分鐘後將清湯倒出；此步不開火，泡過的清湯倒回湯鍋一起燒開。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 清湯燒開，加鹽與味精調味
   inputs: [s_stock_clear, i_salt, i_msg]
   outputs: [s_soup_seasoned]
@@ -182,7 +182,7 @@ actions:
   - {observe: 湯面與味道, target: 湯面大滾、鹹淡適口且尾韻清鮮, method: 試吃}
   note: 補寫依據：來源寫清湯燒開調好味後倒入盅內；鹽分兩次加，先下一半再試味。
 - id: a9
-  technique: tech/combine
+  technique: tech/steam
   term: 白菜心排進大湯碗，注入滾熱清湯，移入電鍋蒸 15 分鐘
   inputs: [s_cabbage_soaked, s_soup_seasoned]
   outputs: [s_final]

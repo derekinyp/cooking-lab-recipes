@@ -152,7 +152,7 @@ actions:
   completion:
   - {observe: 醬汁與豆腐卜, target: 醬汁略收濃、豆腐卜表面油亮且筷子戳得穿, method: 目測與筷子測試}
 - id: a7
-  technique: tech/combine
+  technique: tech/plate
   term: 灑上蔥花，連同醬汁一起盛盤。
   inputs: [s_cooked, i_scallion]
   outputs: [s_final]

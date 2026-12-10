@@ -168,7 +168,7 @@ actions:
   - {observe: 湯汁與雞肉, target: 湯汁收到剩薄薄一層、筷子戳得穿雞肉, method: 目測與筷子測試}
   note: 補寫依據：來源寫燜煮至水剩 1/6，未寫火力與時間，依燉滷常識表小火至中小火 5 至 7 分鐘；鍋蓋留一點縫，避免醬汁燒焦。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 淋紹興酒、下蔥綠拌勻熄火
   inputs: [s_simmered, i_shaoxing, s_aromatics]
   outputs: [s_final]

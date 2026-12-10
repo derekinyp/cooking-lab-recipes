@@ -140,7 +140,7 @@ actions:
   - {observe: 蔬菜與番茄醬, target: 蔬菜略軟、番茄醬均勻裹上，鍋底轉紅, method: 目測}
   note: 補寫依據：來源寫再放入其餘材料及調味料A拌炒均勻，未寫秒數；依炒蔬菜常識抓 2 至 3 分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 加水與鹽、月桂葉煮至滾
   inputs: [s_base, i_water, i_salt, i_bay_leaf]
   outputs: [s_boiling]

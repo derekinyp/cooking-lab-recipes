@@ -175,7 +175,7 @@ actions:
   - {observe: 雞肉, target: 筷子能戳穿最厚處、流出清澈汁液, method: 筷子測試}
   note: 補寫依據：來源未寫火力與秒數，依快炒常規以中大火90–120秒；太白粉水最後淋入並快速翻拌，避免結塊。
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 起鍋前拌入蔥絲
   inputs: [s_seasoned, i_scallion]
   outputs: [s_final]

@@ -166,7 +166,7 @@ actions:
   - {observe: 雞肉表面, target: 變白且微微上色, method: 目測}
   note: 補寫依據：這一步只下調味料的一半，另一半留到燉煮時再下
 - id: a4
-  technique: tech/combine
+  technique: tech/plate
   term: 關火拌入甜紅椒粉，再倒清水刮起鍋底
   inputs: [s_browned_chicken, i_sweet_paprika, i_water_stew]
   outputs: [s_paprika_base]
@@ -201,7 +201,7 @@ actions:
   - {observe: 麵疙瘩, target: 全部浮起，咬開中心沒有太白粉味, method: 目測與試吃}
   note: 補寫依據：麵糊用木匙攪到順滑黏稠、能從匙上慢慢滑落；麵疙瘩浮起後再煮 2 分鐘撈起拌奶油保溫，量多時分批煮
 - id: a7
-  technique: tech/combine
+  technique: tech/thicken
   term: 酸奶油拌麵粉回溫後倒回鍋中收稠
   inputs: [s_stewed_chicken, i_sour_cream, i_flour_sauce]
   outputs: [s_stew_with_cream]

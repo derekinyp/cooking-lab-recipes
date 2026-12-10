@@ -189,7 +189,7 @@ actions:
   - {observe: 湯汁, target: 呈棗紅色、水面微微冒泡不滾騰, method: 目測}
   note: 補寫依據：糖色另取少許砂糖入乾鍋小火加熱融化，冒煙轉深紅褐色時加1大匙熱水拌勻即成；湯量需蓋過鴨身大半，中途翻面一次。
 - id: a6
-  technique: tech/combine
+  technique: tech/steam
   term: 以電鍋蒸透
   inputs: [s_duck_braised]
   outputs: [s_duck_steamed]
@@ -202,7 +202,7 @@ actions:
   - {observe: 鴨身, target: 皮肉略收縮、形狀完整不散, method: 目測}
   note: 補寫依據：家中無蒸籠，改用電鍋，外鍋加2杯水，鴨連同燉汁移入深碗，開關跳起後燜5分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/thicken
   term: 原汁勾芡
   inputs: [s_duck_steamed, i_starch, i_sesame_oil]
   outputs: [s_sauce]

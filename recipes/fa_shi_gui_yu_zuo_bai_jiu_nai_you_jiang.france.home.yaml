@@ -127,7 +127,7 @@ actions:
   - {observe: 鍋中湯汁, target: 收成原來約四分之一，洋蔥呈透明軟化, method: 目測}
   note: 補寫依據：來源有火力中小火與收汁程度剩下原本的 1/4，未寫時間，依煮的常識表 180 至 900 秒取 5 至 9 分鐘；家中無砂鍋，以湯鍋代替。
 - id: a5
-  technique: tech/combine
+  technique: tech/emulsify
   term: 轉最小火，慢慢放入奶油，每次 1-2 小塊，完全溶化後再放入新的奶油
   inputs: [s_wine_reduced, s_butter_cubes]
   outputs: [s_butter_sauce]
@@ -139,7 +139,7 @@ actions:
   - {observe: 醬汁, target: 奶油完全融合，醬汁滑順且不見油水分離, method: 目測}
   note: 補寫依據：來源寫轉最小火並分次加奶油，未寫時間，依乳化做法每批約 10 至 20 秒、全程 2 至 5 分鐘。
 - id: a6
-  technique: tech/combine
+  technique: tech/simmer
   term: 放入少許鹽、糖以及香菜末拌勻，完成後放在旁邊備用
   inputs: [s_butter_sauce, s_cilantro_minced, i_salt, i_sugar]
   outputs: [s_sauce_final]

@@ -155,7 +155,7 @@ actions:
   - {observe: 湯碗, target: 肚片鋪在一側、髮菜放在另一側，兩者不混在一起, method: 目測}
   note: 補寫依據：分置兩側是為了沖湯後仍能分別夾取，肚片盡量攤平不要疊厚。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 雞高湯燒開調味，沖入碗中並淋香油
   inputs: [i_chicken_stock, i_white_soy_sauce, i_msg, s_assembled, i_sesame_oil]
   outputs: [s_final]

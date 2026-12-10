@@ -152,7 +152,7 @@ actions:
   - {observe: 蒜末, target: 邊緣微金黃、聞到明顯蒜香, method: 目測}
   note: 補寫依據：來源未寫火力與時間，爆香依常識表以小火至中火 30–120 秒，此處蒜末量少取 60–120 秒，避免焦黑。
 - id: a6
-  technique: tech/combine
+  technique: tech/boil
   term: 倒入調好的糖醋醬汁，煮到整鍋滾起、糖醋香氣出來。
   inputs: [s_garlic_oil, s_sauce]
   outputs: [s_sauce_boiled]
@@ -177,7 +177,7 @@ actions:
   - {observe: 蝦, target: 酸甜鹹度剛好、蝦肉熟透, method: 試吃}
   note: 補寫依據：來源寫「以中火拌炒至醬汁收汁」但未給時間，依一般收汁約 2–4 分鐘。
 - id: a8
-  technique: tech/combine
+  technique: tech/plate
   term: 盛盤，撒上蔥花；紅辣椒絲另外放小碟，要吃辣的自己加。
   inputs: [s_shrimp_glazed, i_scallion, i_chili]
   outputs: [s_final]

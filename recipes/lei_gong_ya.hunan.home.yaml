@@ -145,7 +145,7 @@ actions:
   - {observe: 湯汁, target: 收到鴨塊一半高度、表面油亮, method: 目測}
   note: 補寫依據：來源寫放鹽、味精、鬍子酒後收汁，未給時間，依煮的常識取中火 5–8 分鐘；湯汁不要收到全乾，留著蒸才不會柴。
 - id: a4
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 起鍋前下雞精、白胡椒粉、陳醋、麥芽粉與蠔油，快速翻炒讓鴨塊裹勻
   inputs: [s_reduced, i_chicken_powder, i_white_pepper, i_vinegar, i_malt_powder, i_oyster_sauce]
   outputs: [s_coated]

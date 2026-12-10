@@ -39,6 +39,7 @@ import build_site as BS  # noqa: E402
 import d1_analytics as AN  # noqa: E402
 import fridge as FR  # noqa: E402
 import shopping as SH  # noqa: E402
+import taxonomy as TX  # noqa: E402
 import weekly as WK  # noqa: E402
 
 
@@ -248,6 +249,7 @@ def collect_dataset() -> dict:
     waits = WK.load_waits()
     weekly_rows, weekly_fams = build_all_weekly_rows(dishes, plan, rules, waits)
 
+    tx_store = TX.get_store(ROOT)
     # 統計 facets 結構
     BS.GRP_SUBS.clear()
     BS.CUIS_N.clear()
@@ -259,8 +261,10 @@ def collect_dataset() -> dict:
     facet_groups = []
     for key, label in BS.FACET_GROUPS:
         if key == "grp":
+            local_present = [c for c in BS.LOCAL_SUBS if BS.GRP_SUBS.get(BS.GRP_LOCAL, {}).get(c)]
             subs = {
                 BS.GRP_EIGHT: BS.EIGHT,
+                BS.GRP_LOCAL: local_present,
                 BS.GRP_WEST: sorted(
                     BS.GRP_SUBS.get(BS.GRP_WEST, {}), key=lambda c: (-BS.GRP_SUBS[BS.GRP_WEST][c], c)
                 ),
@@ -282,7 +286,8 @@ def collect_dataset() -> dict:
                             }
                             for c in subs[g]
                         ]
-                        for g in (BS.GRP_EIGHT, BS.GRP_WEST)
+                        for g in (BS.GRP_EIGHT, BS.GRP_LOCAL, BS.GRP_WEST)
+                        if subs[g]
                     },
                 }
             )
@@ -326,12 +331,31 @@ def collect_dataset() -> dict:
         sv = (r.get("servings") or {}).get("value")
         spm = (ov.get("spice") or {}).get("mode", "none")
 
-        # 組合可快速 SQL LIKE 搜尋的文字欄（繁體、簡體、別名、大陸別名、食材、食材別名、拼音）
+        # 併入此代表菜的變化形（供動態站搜尋直達代表菜頁底「也可以這樣做」，嚴格不獨立建菜、不污染分析）
+        merged_vars = tx_store.variants_by_canonical.get(slug, [])
+        if merged_vars:
+            rec["v"] = [{"s": v["slug"], "n": v["name"], "d": v.get("diff_note") or ""} for v in merged_vars]
+            var_tokens = []
+            for v in merged_vars:
+                vn = v["name"]
+                var_tokens.append(vn)
+                vz = BS._t2s(vn)
+                if vz != vn:
+                    var_tokens.append(vz)
+                vpy = BS.to_py(vn)
+                if vpy:
+                    var_tokens.append(vpy)
+                    var_tokens.append(vpy.replace(" ", ""))
+        else:
+            var_tokens = []
+
+        # 組合可快速 SQL LIKE 搜尋的文字欄（繁體、簡體、別名、大陸別名、變化形、食材、食材別名、拼音）
         blob_tokens = (
             [rec["n"]]
             + rec.get("a", [])
             + rec.get("ax", [])
             + rec.get("z", [])
+            + var_tokens
             + rec.get("i", [])
             + rec.get("ia", [])
             + rec.get("mi", [])
@@ -339,6 +363,21 @@ def collect_dataset() -> dict:
             + rec.get("pi", [])
         )
         search_blob = " ".join(dict.fromkeys(str(x).lower() for x in blob_tokens if x))
+
+        # Taxonomy v2 結構化屬性（菜型、核心做法、家庭改法、風味輪廓、三段時間、變化形數量）
+        tb = tx_store.time_breakdown(m, waits, rules, WK.profile)
+        norm_tax = {
+            "course": (fc.get("course") or ["主菜"])[0],
+            "primary_method": tx_store.primary_method(m, BS.tech_group, BS.VFACET),
+            "adapted_from": tx_store.adapted_from(slug, m["name"], set(fc.get("tech") or [])),
+            "flavor_tags_json": json.dumps(fc.get("flavor") or ["清鮮原味"], ensure_ascii=False, separators=(",", ":")),
+            "collection_tags_json": json.dumps(fc.get("col") or [], ensure_ascii=False, separators=(",", ":")),
+            "active_prep_min": tb["active_prep_min"],
+            "active_cook_min": tb["active_cook_min"],
+            "passive_wait_min": tb["passive_wait_min"],
+            "hands_on_min": tb["hands_on_min"],
+            "variant_count": len(merged_vars),
+        }
 
         # 抽出食譜步驟計時中繼資料
         steps_meta = []
@@ -475,6 +514,7 @@ def collect_dataset() -> dict:
             "norm_ings": norm_ings,
             "norm_steps": norm_steps,
             "norm_cuis": norm_cuis,
+            "norm_tax": norm_tax,
         }
         row_core["content_hash"] = sha256_obj(row_core)
         row_core["updated_at"] = ts
@@ -482,10 +522,12 @@ def collect_dataset() -> dict:
 
     # 維度表資料
     dim_ingredients = []
+    dim_ingredients_taxonomy = []
     for c in ing_vocab.get("concepts") or []:
         cid = c["id"]
         mt = meta_by_c.get(cid) or {}
         cat = mt.get("category") or ""
+        l1, l2 = tx_store.ing_taxon(cid)
         dim_ingredients.append(
             {
                 "id": cid,
@@ -496,6 +538,40 @@ def collect_dataset() -> dict:
                 "category": cat,
                 "list_mode": cat_mode.get(cat, ""),
                 "is_staple": 1 if mt.get("staple") else 0,
+            }
+        )
+        dim_ingredients_taxonomy.append(
+            {
+                "ingredient_id": cid,
+                "taxon_l1": l1,
+                "taxon_l2": l2,
+            }
+        )
+
+    # 121 道未上架食譜（117 變化形 + 3 甜品封存 + 1 待核草稿）
+    recipe_variants = []
+    for v in tx_store.variants:
+        vn = v["name"]
+        vt = [vn]
+        vz = BS._t2s(vn)
+        if vz != vn:
+            vt.append(vz)
+        vpy = BS.to_py(vn)
+        if vpy:
+            vt.append(vpy)
+            vt.append(vpy.replace(" ", ""))
+        vt.extend(v.get("key_ingredients") or [])
+        recipe_variants.append(
+            {
+                "slug": v["slug"],
+                "recipe_id": v["recipe_id"],
+                "name": vn,
+                "canonical_slug": v.get("canonical_slug"),
+                "status": v.get("status") or "merged_variant",
+                "cuisine_id": v.get("cuisine_id") or "",
+                "diff_note": v.get("diff_note") or "",
+                "key_ingredients_json": json.dumps(v.get("key_ingredients") or [], ensure_ascii=False, separators=(",", ":")),
+                "search_blob": " ".join(dict.fromkeys(str(x).lower() for x in vt if x)),
             }
         )
 
@@ -622,6 +698,8 @@ def collect_dataset() -> dict:
         "analytics": analytics,
         "recipes": recipes_out,
         "dim_ingredients": dim_ingredients,
+        "dim_ingredients_taxonomy": dim_ingredients_taxonomy,
+        "recipe_variants": recipe_variants,
         "dim_techniques": dim_techniques,
         "dim_cuisines": dim_cuisines,
         "blobs": blobs,
@@ -658,6 +736,8 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         "dims_hash": sha256_obj(
             {
                 "i": dataset["dim_ingredients"],
+                "it": dataset["dim_ingredients_taxonomy"],
+                "v": dataset["recipe_variants"],
                 "t": dataset["dim_techniques"],
                 "c": dataset["dim_cuisines"],
             }
@@ -673,6 +753,7 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
     if removed:
         stmts = []
         for s in removed:
+            stmts.append(f"DELETE FROM recipe_taxonomy WHERE recipe_slug = {sql_val(s)};")
             stmts.append(f"DELETE FROM recipe_ingredients WHERE recipe_slug = {sql_val(s)};")
             stmts.append(f"DELETE FROM recipe_steps WHERE recipe_slug = {sql_val(s)};")
             stmts.append(f"DELETE FROM recipe_cuisines WHERE recipe_slug = {sql_val(s)};")
@@ -680,16 +761,48 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         chunks.append("\n".join(stmts))
         stats["recipes_deleted"] = len(removed)
 
-    # 2. 維度表（有變動才更新）
+    # 2. 維度表與變化形表（有變動才更新）
     if new_state["dims_hash"] != prev_dims_hash:
         stats["dims_updated"] = True
-        dim_stmts = ["DELETE FROM dim_ingredients;", "DELETE FROM dim_techniques;", "DELETE FROM dim_cuisines;"]
+        ts = dataset["generated_at"]
+        dim_stmts = [
+            "DELETE FROM dim_ingredients;",
+            "DELETE FROM dim_ingredients_taxonomy;",
+            "DELETE FROM recipe_variants;",
+            "DELETE FROM dim_techniques;",
+            "DELETE FROM dim_cuisines;",
+        ]
         for d in dataset["dim_ingredients"]:
             dim_stmts.append(
                 "INSERT INTO dim_ingredients (id, zh, alt_json, broader, alias_of, category, list_mode, is_staple) VALUES ("
                 + ", ".join(
                     sql_val(d[k])
                     for k in ("id", "zh", "alt_json", "broader", "alias_of", "category", "list_mode", "is_staple")
+                )
+                + ");"
+            )
+        for d in dataset["dim_ingredients_taxonomy"]:
+            dim_stmts.append(
+                "INSERT INTO dim_ingredients_taxonomy (ingredient_id, taxon_l1, taxon_l2, updated_at) VALUES ("
+                + ", ".join([sql_val(d["ingredient_id"]), sql_val(d["taxon_l1"]), sql_val(d["taxon_l2"]), sql_val(ts)])
+                + ");"
+            )
+        for v in dataset["recipe_variants"]:
+            dim_stmts.append(
+                "INSERT INTO recipe_variants (slug, recipe_id, name, canonical_slug, status, cuisine_id, diff_note, key_ingredients_json, search_blob, updated_at) VALUES ("
+                + ", ".join(
+                    [
+                        sql_val(v["slug"]),
+                        sql_val(v["recipe_id"]),
+                        sql_val(v["name"]),
+                        sql_val(v["canonical_slug"]),
+                        sql_val(v["status"]),
+                        sql_val(v["cuisine_id"]),
+                        sql_val(v["diff_note"]),
+                        sql_val(v["key_ingredients_json"]),
+                        sql_val(v["search_blob"]),
+                        sql_val(ts),
+                    ]
                 )
                 + ");"
             )
@@ -755,6 +868,29 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         for r in batch:
             vals = ", ".join(sql_val(r[c]) for c in recipe_cols)
             stmts.append(f"INSERT OR REPLACE INTO recipes ({cols_sql}) VALUES ({vals});")
+            tx = r["norm_tax"]
+            stmts.append(
+                "INSERT OR REPLACE INTO recipe_taxonomy "
+                "(recipe_slug, course, primary_method, adapted_from, flavor_tags_json, collection_tags_json, "
+                "active_prep_min, active_cook_min, passive_wait_min, hands_on_min, variant_count, updated_at) VALUES ("
+                + ", ".join(
+                    [
+                        sql_val(r["slug"]),
+                        sql_val(tx["course"]),
+                        sql_val(tx["primary_method"]),
+                        sql_val(tx["adapted_from"]),
+                        sql_val(tx["flavor_tags_json"]),
+                        sql_val(tx["collection_tags_json"]),
+                        sql_val(tx["active_prep_min"]),
+                        sql_val(tx["active_cook_min"]),
+                        sql_val(tx["passive_wait_min"]),
+                        sql_val(tx["hands_on_min"]),
+                        sql_val(tx["variant_count"]),
+                        sql_val(r["updated_at"]),
+                    ]
+                )
+                + ");"
+            )
             stmts.append(f"DELETE FROM recipe_ingredients WHERE recipe_slug = {sql_val(r['slug'])};")
             for ing in r["norm_ings"]:
                 stmts.append(

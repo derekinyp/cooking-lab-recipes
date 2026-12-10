@@ -80,7 +80,7 @@ states:
 - {id: s_final, label: 洋菇燉飯, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 煮高湯備用
   inputs: [i_stock]
   outputs: [s_stock]
@@ -116,7 +116,7 @@ actions:
   - {observe: 紅蔥頭與蒜頭, target: 香味出來、呈淡金黃，米粒均勻沾到油, method: 目測與聞香}
   note: 補寫依據：來源只寫炒到出香味，未寫火力與時間；依爆香常識（小火至中火 30–120 秒）取中火 90–120 秒，避免蒜末焦苦。
 - id: a4
-  technique: tech/combine
+  technique: tech/reduce
   term: 分次加高湯、邊加邊攪拌至收乾
   inputs: [s_rice_base, s_stock]
   outputs: [s_risotto]
@@ -128,7 +128,7 @@ actions:
   - {observe: 米粒, target: 米心熟透、外層柔軟仍帶一點咬勁，湯汁幾乎收乾, method: 試吃與目測}
   note: 補寫依據：來源只寫反覆加高湯至燉飯收乾，未寫火力與時間；依煮的常識（中火至中大火 180–900 秒）取上限 13–15 分鐘，每次加一勺高湯、收乾再加。
 - id: a5
-  technique: tech/combine
+  technique: tech/emulsify
   term: 拌入洋菇、奶油與帕瑪森起司後起鍋
   inputs: [s_risotto, s_mushroom, i_butter, i_parmesan]
   outputs: [s_final]

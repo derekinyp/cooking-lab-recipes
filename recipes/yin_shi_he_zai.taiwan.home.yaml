@@ -22,7 +22,7 @@ ingredients:
 - {id: i_ginger, concept: ing/ginger, label: 薑, role: 香料, qty: {value: 10, unit: g, raw_text: 薑末10公克, evidence: S1, status: sourced}}
 - {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 8, unit: g, raw_text: 蒜末8公克, evidence: S1, status: sourced}}
 - {id: i_chili, concept: ing/chili_fresh, label: 辣椒, role: 香料, optional: true, qty: {value: 10, unit: g, raw_text: 辣椒末10公克, evidence: S1, status: sourced}, note: 來源預設與蒜末一起爆香；家常預設不辣，改為可另加。}
-- {id: i_douchi, concept: ing/douchi, label: 豆豉, role: 主料, qty: {value: 20, unit: g, raw_text: 豆豉20公克, evidence: S1, status: sourced}}
+- {id: i_douchi, concept: ing/douchi, label: 豆豉, role: 調料, qty: {value: 20, unit: g, raw_text: 豆豉20公克, evidence: S1, status: sourced}}
 - {id: i_scallion, concept: ing/scallion, label: 蔥花, role: 輔料, qty: {value: 30, unit: g, raw_text: 蔥花30公克, evidence: S1, status: sourced}}
 - {id: i_oil, concept: ing/cooking_oil, label: 食用油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 熱鍋下1大匙油, evidence: S1, status: sourced}}
 - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tsp, raw_text: 米酒1茶匙, evidence: S1, status: sourced}}
@@ -43,14 +43,14 @@ actions:
   term: 蚵仔洗淨後瀝乾，豆腐切丁，備用。
   inputs: [i_oyster, i_tofu, i_ginger, i_garlic, i_scallion, i_douchi]
   outputs: [s_prep]
-  tool: tool/board
+  tool: tool/cutting_board
   completion: [{observe: 蚵仔與豆腐, target: 蚵仔瀝乾、豆腐切丁, method: 目測, evidence: S1}]
 - id: a2
   technique: tech/blanch
   term: 蚵仔用開水汆燙約5秒後撈出瀝乾。
   inputs: [s_prep]
   outputs: [s_blanched]
-  tool: tool/pot
+  tool: tool/stock_pot
   params:
     heat: {level: heat/high, raw: 開水, evidence: S1}
     duration: {min_s: 5, max_s: 5, raw: 汆燙約5秒, is_guide: false, status: sourced, evidence: S1}

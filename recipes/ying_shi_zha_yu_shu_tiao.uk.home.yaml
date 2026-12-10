@@ -140,7 +140,7 @@ actions:
   - {observe: 馬鈴薯條, target: 外層略軟、筷子戳得進去但中心還帶硬, method: 筷子戳與目測}
   note: 補寫依據：來源只寫滾水，火力依常識表汆燙用大火至大火 20–180 秒；煮 2 分鐘依來源
 - id: a4
-  technique: tech/combine
+  technique: tech/deep_fry
   term: 水份瀝乾後，先以180度炸熟
   inputs: [s_potato_sticks]
   outputs: [s_potato_first_fry]
@@ -153,7 +153,7 @@ actions:
   - {observe: 馬鈴薯條, target: 邊緣轉金黃、筷子戳得穿，撈起時聲音轉小, method: 目測與筷子戳}
   note: 補寫依據：來源寫 180 度炸熟但沒寫時間，依常識表中大火炸至熟成約 3–4 分鐘；火力以中大火對應 180 度油溫
 - id: a5
-  technique: tech/combine
+  technique: tech/deep_fry
   term: 再以210度炸至酥脆
   inputs: [s_potato_first_fry]
   outputs: [s_fries]
@@ -166,7 +166,7 @@ actions:
   - {observe: 馬鈴薯條, target: 表面金黃酥脆、敲起來有清脆聲音, method: 目測與聽聲音}
   note: 補寫依據：來源只寫 210 度炸至酥脆，時間依常識表以大火短時間搶酥約 1–2 分鐘
 - id: a6
-  technique: tech/combine
+  technique: tech/deep_fry
   term: 魚片裹上麵糊，180度炸熟瀝油備用
   inputs: [s_marinated_fish, s_batter]
   outputs: [s_fried_fish]

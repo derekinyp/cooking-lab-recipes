@@ -108,7 +108,7 @@ components:
                 inputs: [y_shallot, y_oil]
                 outputs: [s_youliao]
                 tool: tool/wok
-                params: {heat: {level: null, raw: "原文未寫火力；S3 提醒『切記一定要用小火慢慢炸』"}, agitation: {mode: 炸炒}}
+                params: {heat: {level: heat/low, raw: "原文未寫火力；S3 提醒『切記一定要用小火慢慢炸』"}, agitation: {mode: 炸炒}}
                 completion:
                   - {observe: 紅蔥頭片, target: 全部呈金黃色, method: 目測, evidence: S1}
                   - {observe: 香氣, target: 香味溢出, method: 嗅覺, evidence: S1}
@@ -164,7 +164,7 @@ components:
           inputs: [ls_pork_strips, ls_skin_diced]
           outputs: [ls_pork_mix]
           tool: tool/wok
-          params: {heat: {level: null, raw: 原文未寫火力}, agitation: {mode: 翻炒}}
+          params: {heat: {level: heat/medium, raw: 原文未寫火力}, agitation: {mode: 翻炒}}
           completion: [{observe: 五花肉, target: 變白, method: 目測, evidence: S1}]
           requires_state: [s_youliao]
           note: "利用炸油蔥酥後的原鍋餘油（S1 作法 5『利用原鍋中餘油』），所以要在 y1 炸好撈出之後才做"
@@ -174,7 +174,7 @@ components:
           inputs: [ls_pork_mix, m_5spice, m_cinnamon, m_wpepper]
           outputs: [ls_spiced]
           tool: tool/wok
-          params: {heat: {level: null, raw: 原文未寫火力}, agitation: {mode: 拌炒}}
+          params: {heat: {level: heat/medium_low, raw: 原文未寫火力}, agitation: {mode: 拌炒}}
           completion: [{observe: 香氣, target: 炒至香味溢出, method: 嗅覺, evidence: S1}]
         - id: lr7
           technique: tech/stir_fry
@@ -182,7 +182,7 @@ components:
           inputs: [ls_spiced, m_sugar, m_soy, m_soy_paste, m_wine]
           outputs: [ls_seasoned]
           tool: tool/wok
-          params: {heat: {level: null, raw: 原文未寫火力}, duration: {min_s: 180, max_s: 180, raw: 略燒煮3分鐘, is_guide: true, evidence: S1, status: sourced}, agitation: {mode: 炒勻}}
+          params: {heat: {level: heat/medium, raw: 原文未寫火力}, duration: {min_s: 180, max_s: 180, raw: 略燒煮3分鐘, is_guide: true, evidence: S1, status: sourced}, agitation: {mode: 炒勻}}
           completion: [{observe: 香氣, target: 炒勻至香味溢出, method: 嗅覺, evidence: S1}]
         - id: lr8
           technique: tech/simmer_covered

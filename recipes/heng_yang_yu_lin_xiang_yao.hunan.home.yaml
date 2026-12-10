@@ -175,7 +175,7 @@ actions:
   - {observe: 芋頭片, target: 表面金黃、邊緣微脆、筷子夾起不散, method: 目測}
   note: 補寫依據：來源寫炸至金黃色撈出，未給時間，以中高油溫炸3至5分鐘為一般家庭做法；來源的醃10分鐘已寫入步驟。
 - id: a2
-  technique: tech/combine
+  technique: tech/steam
   term: 五花肉切7公分長、0.7公分厚長方片，加醬油5公克、紹興酒25公克、鹽0.1公克拌勻醃2分鐘，放電鍋蒸熟，連原汁整齊排在芋頭上。
   inputs: [i_pork_belly, i_soy, i_shaoxing, i_salt, s_l1]
   outputs: [s_l2]
@@ -223,7 +223,7 @@ actions:
   - {observe: 蛋皮, target: 蛋液凝固不流動、邊緣可離鍋，整片不破, method: 目測}
   note: 補寫依據：來源未給煎蛋皮的火力與時間，蛋皮以小火煎約1分鐘至凝固，連同剁餡、抹平、捲製約8至12分鐘。
 - id: a6
-  technique: tech/combine
+  technique: tech/steam
   term: 蛋卷盛盤放入電鍋蒸熟，取出放涼後斜刀切成12片，整齊排在黃雀肉上。
   inputs: [s_l4, s_egg_roll]
   outputs: [s_l5]
@@ -246,7 +246,7 @@ actions:
   - {observe: 魚茸, target: 拌出黏性、看不見顆粒，刮成橄欖形不塌, method: 手觸}
   note: 補寫依據：來源未給剁茸拌餡時間，剁細與拌打出黏性約10至15分鐘。
 - id: a8
-  technique: tech/combine
+  technique: tech/steam
   term: 魚丸放盤入電鍋蒸熟，取出後整齊排在蛋卷上。
   inputs: [s_l5, s_fish_ball]
   outputs: [s_l6]
@@ -258,7 +258,7 @@ actions:
   - {observe: 魚丸, target: 按壓有彈性、中心轉白不透生, method: 手觸}
   note: 補寫依據：來源只寫上籠蒸熟，家中以電鍋外鍋加水一杯蒸8至12分鐘。
 - id: a9
-  technique: tech/combine
+  technique: tech/boil
   term: 炒鍋放豬油50公克燒熱，加高湯300公克、醬油10公克、鹽0.5公克、味精1公克煮開，澆在六層料上。
   inputs: [i_lard, i_stock, i_soy, i_salt, i_msg, s_l6]
   outputs: [s_broth]
@@ -270,7 +270,7 @@ actions:
   - {observe: 湯汁, target: 湯面滾起冒泡、調味拌勻, method: 目測}
   note: 補寫依據：來源未寫火力與時間，湯汁以中大火煮3至5分鐘至滾開為一般家庭做法。
 - id: a10
-  technique: tech/combine
+  technique: tech/steam
   term: 大碗封上保鮮膜或蓋上盤子，放入電鍋，外鍋加足水，蒸約1小時後取出。
   inputs: [s_broth]
   outputs: [s_l7]

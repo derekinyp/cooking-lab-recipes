@@ -132,7 +132,7 @@ actions:
   - {observe: 洋蔥絲, target: 質地軟透、顏色轉深褐, method: 目測}
   note: 補寫依據：原文只寫炒至透明後加砂糖續炒至變褐色，未寫火力與時間；補為中小火 10–15 分鐘，火太大容易焦苦。
 - id: a2
-  technique: tech/combine
+  technique: tech/simmer
   term: 馬鈴薯削皮切丁，放入湯鍋加水蓋過，開大火煮軟
   inputs: [i_potato]
   outputs: [s_potato_cooked]
@@ -156,7 +156,7 @@ actions:
   - {observe: 麵粉與奶油, target: 拌成均勻糊狀、沒有生麵粉味, method: 目測與聞香}
   note: 補寫依據：原文寫奶油融化後加麵粉翻炒約 1 分鐘、避免黏底，時間照原文；火力原文未寫，補為中小火。
 - id: a4
-  technique: tech/combine
+  technique: tech/dun
   term: 倒入牛肉高湯，加伍斯特醬與百里香，小火慢燉至醬汁略稠
   inputs: [s_onion_roux, i_stock, i_worcestershire, i_thyme]
   outputs: [s_gravy]
@@ -204,7 +204,7 @@ actions:
   - {observe: 青豆, target: 顏色轉翠綠、咬下仍帶脆度, method: 目測與試吃}
   note: 補寫依據：原文只寫川燙一下，未寫火力與時間；補為大火 1–2 分鐘，燙久會失去脆度。
 - id: a8
-  technique: tech/combine
+  technique: tech/simmer
   term: 香腸、馬鈴薯泥與青豆盛盤，淋上洋蔥肉醬
   inputs: [s_mash, s_sausages, s_peas, s_gravy]
   outputs: [s_final]

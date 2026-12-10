@@ -188,7 +188,7 @@ actions:
   - {observe: 蒜片與辣椒, target: 蒜片邊緣微金黃、辣椒香氣出來且沒有焦黑, method: 目測}
   note: 補寫依據：來源未寫火力與時間，依爆香常識表中火 1–2 分鐘補寫。
 - id: a8
-  technique: tech/combine
+  technique: tech/simmer
   term: 加入水、番茄醬、砂糖與小黃瓜拌勻。
   inputs: [s_chili_base, i_water, i_ketchup, i_sugar, s_cucumber_dice]
   outputs: [s_sauce]

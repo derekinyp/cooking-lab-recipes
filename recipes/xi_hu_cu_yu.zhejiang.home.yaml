@@ -166,7 +166,7 @@ actions:
   - {observe: 湯水, target: 再次大滾、聞得到酒香與蔥薑香, method: 目測與聞氣味}
   note: 補寫依據：加入配料後重新煮滾，依汆燙火候常識取 3–5 分鐘。
 - id: a6
-  technique: tech/blanch
+  technique: tech/poach
   term: 魚片下鍋轉小火煮熟
   inputs: [s_fish_fillet, s_poaching_liquid]
   outputs: [s_fish_poached]
@@ -190,7 +190,7 @@ actions:
   - {observe: 薑末, target: 邊緣微金黃、香氣明顯但沒有焦黑, method: 目測與聞氣味}
   note: 補寫依據：來源寫「炒香薑末」未給火力與時間，依爆香常識取小火至中火 30–120 秒，這裡用中小火 30–90 秒。
 - id: a8
-  technique: tech/combine
+  technique: tech/thicken
   term: 醬汁下鍋微滾並勾芡
   inputs: [s_sauce_raw, s_ginger_oil, i_starch_slurry]
   outputs: [s_sauce_thickened]

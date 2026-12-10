@@ -186,7 +186,7 @@ actions:
   - {observe: 紅蔥頭與蒜頭, target: 邊緣微微發黃、香味沖出, method: 目測與聞香}
   note: 補寫依據：火力與時間取來源的中小火 5 分鐘；火不能大，蒜一焦整鍋滷水就帶苦底。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 炒好的料連油倒進湯鍋，加清水與香料袋，大火燒開後轉小火，湯面保持微冒泡。
   inputs: [s_fried_aromatics, s_spice_bag, i_water]
   outputs: [s_lu_base]

@@ -82,7 +82,7 @@ actions:
   - {observe: 蔥段顏色, target: 金黃、邊緣略帶焦色，鍋中飄出蔥香, method: 目測與聞香}
   note: 補寫依據：來源只寫小火煸至金黃焦香，未給時間；四支蔥段以小火慢煸，一般家庭約需 5–8 分鐘，先下蔥白、後下蔥綠較不易焦黑，蔥段撈起備用，鍋中留蔥油。
 - id: a2
-  technique: tech/combine
+  technique: tech/simmer
   term: 蔥油中加入蠔油、醬油、糖，以小火煮勻
   inputs: [s_scallion_oil, i_oyster_sauce, i_soy_sauce, i_sugar]
   outputs: [s_scallion_sauce]
@@ -94,7 +94,7 @@ actions:
   - {observe: 醬汁, target: 砂糖融化、醬汁拌勻並冒小泡, method: 目測}
   note: 補寫依據：來源未給煮醬時間，小火煮到糖融化、醬汁拌勻約 1–2 分鐘即可，火太大砂糖容易焦苦。
 - id: a3
-  technique: tech/combine
+  technique: tech/toss
   term: 關火，放入熟麵條拌勻
   inputs: [s_scallion_sauce, i_noodles]
   outputs: [s_dressed_noodles]
@@ -104,7 +104,7 @@ actions:
   - {observe: 麵條, target: 每根麵條都均勻裹上醬色、鍋底不留湯汁, method: 目測}
   note: 補寫依據：來源寫關火後才下麵拌，先關火可避免醬汁收乾燒焦；麵條下鍋前要徹底瀝乾，水分太多會稀釋醬汁。
 - id: a4
-  technique: tech/combine
+  technique: tech/toss
   term: 加入炸香的蔥段即可完成
   inputs: [s_dressed_noodles, s_fried_scallion]
   outputs: [s_final]

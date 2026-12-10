@@ -116,7 +116,7 @@ actions:
   - {observe: 麵糊, target: 牛油和麵粉結成滑順糊狀，看不見乾粉, method: 目測}
   note: 補寫依據：火力沿用來源的中火；家中沒有厚底小鍋，改用湯鍋。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 分次倒入啤酒，一邊倒一邊攪拌至滑順
   inputs: [s_roux, i_beer]
   outputs: [s_beer_sauce]
@@ -128,7 +128,7 @@ actions:
   - {observe: 醬汁, target: 看不見麵粉顆粒，醬面滑順略稠, method: 目測}
   note: 補寫依據：來源只寫慢慢加入啤酒不停攪拌，未給火力與時間，續用中火、分次倒入約 1-2 分鐘拌至滑順。
 - id: a4
-  technique: tech/combine
+  technique: tech/emulsify
   term: 轉小火，切達起司一把一把加入，攪拌至完全融化
   inputs: [s_beer_sauce, i_cheddar]
   outputs: [s_cheese_sauce]
@@ -140,7 +140,7 @@ actions:
   - {observe: 起司醬, target: 起司完全融化，醬面滑順沒有顆粒, method: 目測}
   note: 補寫依據：來源只寫轉小火分次加起司，未給時間，依一般家庭做法約 2-3 分鐘融至滑順。
 - id: a5
-  technique: tech/combine
+  technique: tech/toss
   term: 離火拌入蛋黃、英式芥末與伍斯特醬，先盛出一份不辣的，再撒辣椒粉並以黑胡椒調味
   inputs: [s_cheese_sauce, i_egg_yolk, i_mustard, i_wors, i_cayenne, i_pepper]
   outputs: [s_cheese_sauce_finished]

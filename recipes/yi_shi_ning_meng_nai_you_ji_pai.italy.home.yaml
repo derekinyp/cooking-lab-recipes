@@ -127,7 +127,7 @@ actions:
   - {observe: 醬汁質地, target: 離火拌入奶油後滑順、表面泛亮不分離, method: 目測}
   note: 補寫依據：奶油要在關火後才放入並搖晃鍋子拌勻，火上加奶油容易油水分離；酸豆沒準備可省略，醬汁酸香仍靠檸檬汁。
 - id: a4
-  technique: tech/combine
+  technique: tech/plate
   term: 雞胸回鍋沾醬，盛盤後放檸檬片與巴西里
   inputs: [s_seared_chicken, s_lemon_butter_sauce, i_lemon, i_parsley]
   outputs: [s_final]

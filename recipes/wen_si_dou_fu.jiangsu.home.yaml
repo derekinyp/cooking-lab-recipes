@@ -83,7 +83,7 @@ actions:
   - {observe: 筍絲、紅蘿蔔絲與豆腐絲, target: 粗細接近，豆腐絲泡水後完整不碎, method: 目測}
   note: 補寫依據：來源只寫切絲與泡水，未給時間；此步驟為備料，不設火力與時間。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 雞湯煮滾後下筍絲與紅蘿蔔絲，轉小火
   inputs: [i_broth, i_salt, i_sesame_oil, s_veg_prepped]
   outputs: [s_simmered]
@@ -95,7 +95,7 @@ actions:
   - {observe: 筍絲與紅蘿蔔絲, target: 湯汁滾起，筍絲與紅蘿蔔絲變軟但仍保有形狀, method: 目測與試吃}
   note: 補寫依據：來源寫雞湯煮滾後以小火煮滾，未給時間；先將雞湯煮滾，再轉小火煮 4–6 分鐘，讓筍絲與紅蘿蔔絲熟透。
 - id: a3
-  technique: tech/combine
+  technique: tech/thicken
   term: 勾芡後拌入豆腐絲
   inputs: [s_simmered, s_tofu_prepped, i_slurry]
   outputs: [s_final]

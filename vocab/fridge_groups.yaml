@@ -9,12 +9,15 @@ groups:
   - ing/pork
   - ing/pork_lean
   members:
+  - ing/pancetta_fresh
   - ing/pork
   - ing/pork_belly
   - ing/pork_belly_slice
   - ing/pork_chop
   - ing/pork_fat
+  - ing/pork_ground
   - ing/pork_hard_rib
+  - ing/pork_hind_leg_skin_on
   - ing/pork_hock
   - ing/pork_lean
   - ing/pork_leg
@@ -26,6 +29,7 @@ groups:
   - ing/pork_shoulder
   - ing/pork_shoulder_butt
   - ing/pork_sliced
+  - ing/pork_spare_rib
   - ing/pork_spare_ribs
   - ing/pork_strips
   - ing/pork_tenderloin
@@ -65,6 +69,7 @@ groups:
   - ing/chicken_thigh_breast
   - ing/chicken_wing
   - ing/old_chicken
+  - ing/soy_sauce_chicken
   - ing/wenchang_chicken
   - ing/white_cut_chicken
   - ing/whole_chicken
@@ -95,6 +100,7 @@ groups:
   generic:
   - ing/shrimp
   members:
+  - ing/crayfish
   - ing/large_shrimp
   - ing/river_shrimp
   - ing/shrimp
@@ -112,8 +118,10 @@ groups:
   - ing/belt_fish
   - ing/cod
   - ing/crucian_carp
+  - ing/cured_fish
   - ing/dace
   - ing/dace_flesh
+  - ing/eel
   - ing/fish
   - ing/fish_whole
   - ing/flounder
@@ -124,6 +132,7 @@ groups:
   - ing/mandarin_fish
   - ing/salmon
   - ing/salmon_fillet
+  - ing/salted_cod
   - ing/sea_bass
   - ing/sea_bream
   - ing/seabass
@@ -156,6 +165,15 @@ groups:
   - ing/razor_clam
   - ing/scallop
   - ing/sea_clam
+- name: 頭足類
+  category: 海鮮
+  generic:
+  - ing/squid
+  members:
+  - ing/dried_squid
+  - ing/octopus
+  - ing/squid
+  - ing/squid_roll
 - name: 雞蛋
   category: 蛋與乳製品
   generic:
@@ -170,6 +188,7 @@ groups:
   - ing/tofu
   members:
   - ing/firm_tofu
+  - ing/grilled_tofu
   - ing/silken_tofu
   - ing/tofu
   - ing/tofu_gypsum
@@ -198,12 +217,24 @@ groups:
   members:
   - ing/baby_oyster_mushroom
   - ing/button_mushroom
+  - ing/dried_shiitake
   - ing/enoki
   - ing/king_oyster_mushroom
   - ing/shiitake
   - ing/shiitake_fresh
   - ing/shimeji
   - ing/straw_mushroom
+- name: 米
+  category: 米麵與澱粉
+  generic:
+  - ing/rice_raw
+  members:
+  - ing/glutinous_rice
+  - ing/long_grain_rice
+  - ing/medium_grain_rice
+  - ing/rice_raw
+  - ing/risotto_rice
+  - ing/steamed_rice
 - name: 義大利麵
   category: 米麵與澱粉
   generic:

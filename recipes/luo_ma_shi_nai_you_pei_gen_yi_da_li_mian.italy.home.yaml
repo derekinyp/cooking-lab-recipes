@@ -86,7 +86,7 @@ states:
 - {id: s_final, label: 羅馬式奶油培根義大利麵, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 煮滾鹽水
   inputs: [i_water, i_salt]
   outputs: [s_salted_water]
@@ -133,7 +133,7 @@ actions:
   - {observe: 培根, target: 表面金黃、油脂釋出, method: 目測}
   note: 補寫依據：來源寫培根切塊、少許橄欖油中火煎到金黃出油，未寫時間，約 5–7 分鐘；油太多就用廚房紙巾吸掉一些。
 - id: a5
-  technique: tech/combine
+  technique: tech/toss
   term: 麵與培根拌勻降溫
   inputs: [s_pasta_cooked, s_bacon_fried]
   outputs: [s_pasta_bacon]
@@ -144,7 +144,7 @@ actions:
   - {observe: 麵條, target: 每根都裹上培根油、鍋子不再冒煙, method: 目測}
   note: 補寫依據：來源寫麵放進培根鍋拌勻並稍微降溫，未寫時間，約 0.5–1 分鐘；這一步先離火。
 - id: a6
-  technique: tech/combine
+  technique: tech/toss
   term: 離火淋醬拌勻
   inputs: [s_pasta_bacon, s_egg_sauce]
   outputs: [s_final]

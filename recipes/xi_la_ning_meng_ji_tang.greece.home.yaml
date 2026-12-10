@@ -80,7 +80,7 @@ states:
 - {id: s_final, label: 希臘檸檬雞湯, role: final}
 actions:
 - id: a1
-  technique: tech/combine
+  technique: tech/boil
   term: 雞高湯加白飯，大火煮滾，轉中小火再滾3分鐘，轉小火
   inputs: [i_stock, i_rice]
   outputs: [s_stock_rice]
@@ -114,7 +114,7 @@ actions:
   - {observe: 蛋液, target: 摸起來溫熱、沒有結成蛋塊, method: 目測}
   note: 補寫依據：分次舀入 30 公克熱湯拌勻約 1 分鐘，讓蛋液慢慢回溫；此步不開火，故不設火力。
 - id: a4
-  technique: tech/combine
+  technique: tech/simmer
   term: 把打勻之檸檬蛋倒回鍋中拌勻，小火再加熟30秒
   inputs: [s_tempered, s_stock_rice]
   outputs: [s_soup]

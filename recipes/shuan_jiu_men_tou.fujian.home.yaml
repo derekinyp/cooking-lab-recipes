@@ -179,7 +179,7 @@ actions:
   - {observe: 湯色與牛肉, target: 湯色轉深褐、聞得到牛肉與香料味，牛肉塊用筷子戳得穿, method: 目測與試戳}
   note: 補寫依據：香料裝紗布包再下鍋，湯滾後轉微火慢燉，中途不加水；牛肉先切大塊再燉，湯較清。
 - id: a3
-  technique: tech/combine
+  technique: tech/season
   term: 過濾湯汁並調味
   inputs: [s_broth_base, i_salt, i_msg, i_shaoxing_wine]
   outputs: [s_broth]

@@ -106,7 +106,7 @@ actions:
   - {observe: 麵包表面, target: 兩面金黃酥脆，邊緣微焦, method: 目測}
   note: 補寫依據：來源只寫把麵包烤上，未寫火力與時間；家用平底鍋以中火乾烙，每面約 30–60 秒，兩面共 60–120 秒。
 - id: a2
-  technique: tech/combine
+  technique: tech/melt_butter
   term: 融化奶油
   inputs: [i_butter]
   outputs: [s_melted_butter]

@@ -104,7 +104,7 @@ actions:
     duration: {min_s: 600, max_s: 600, raw: "braise about 10 minutes", is_guide: true, status: sourced}
   completion: [{observe: 大白菜梗與腐竹, target: 菜梗轉透明，筷子可戳穿腐竹, method: 目測與筷子測試}]
 - id: a7
-  technique: tech/combine
+  technique: tech/reduce
   term: 拌入冬粉收汁
   inputs: [s_braised, i_noodles]
   outputs: [s_final]

@@ -109,7 +109,7 @@ actions:
   completion: [{observe: 絞肉, target: '完全變色、沒有粉紅生肉、汁液清澈', method: 目測}]
   note: '補寫依據：來源只寫絞肉炒至變色後加豆干與調味炒香，未寫火力與時間；依炒法常識抓中大火 3～4 分鐘。食安上絞肉中心需達 71°C（USDA），家中沒有溫度計，以完全變色、汁液清澈、無粉紅生肉判斷。'
 - id: a7
-  technique: tech/combine
+  technique: tech/toss
   term: '熄火後放入蛋碎、冬粉、韭菜、蝦米，加白胡椒與麻油拌勻並試味道'
   inputs: [s_pork_mix, s_egg, i_noodle, i_chive, i_shrimp, i_pepper, i_sesame_oil]
   outputs: [s_filling]

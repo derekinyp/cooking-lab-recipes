@@ -132,7 +132,7 @@ actions:
   - {observe: 肉塊表面, target: 肉色轉白、浮沫浮起, method: 目測}
   note: 補寫依據：來源只寫大火煮滾後撈出，未給時間；依常識表汆燙大火 20–180 秒，冷水下鍋至滾沸取 1–3 分鐘。撈出後以紙巾擦乾，不再沖洗。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 肉塊放回乾淨湯鍋，加入洋蔥、紅蘿蔔、西洋芹、月桂葉、百里香與白胡椒粒，加水蓋過食材約 3 公分後大火煮滾
   inputs: [s_blanched_veal, i_onion, i_carrot, i_celery, i_bay, i_thyme, i_white_pepper]
   outputs: [s_skimmed_pot]
@@ -180,7 +180,7 @@ actions:
   - {observe: 珍珠洋蔥, target: 表面微黃、邊緣略透, method: 目測}
   note: 來源作法第 2 段第 3 步，火力沿用同鍋中火。
 - id: a6
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 小湯鍋中火融化奶油 40 公克，加入麵粉不停攪拌 2 分鐘成白色麵糊，不要炒到變色
   inputs: [i_butter, i_flour]
   outputs: [s_roux]
@@ -192,7 +192,7 @@ actions:
   - {observe: 麵糊, target: 顏色乳白、沒有顆粒, method: 目測}
   note: 來源作法第 3 段第 1–2 步；家中沒有小醬汁鍋，改用湯鍋。
 - id: a7
-  technique: tech/combine
+  technique: tech/simmer
   term: 分次加入 500 毫升高湯，邊加邊攪拌避免結塊，小火煮 10 分鐘至醬汁濃稠滑順
   inputs: [s_roux, s_veal_stock]
   outputs: [s_sauce_base]
@@ -204,7 +204,7 @@ actions:
   - {observe: 醬汁, target: 濃稠滑順、能附著湯匙, method: 目測}
   note: 來源作法第 3 段第 3–4 步。
 - id: a8
-  technique: tech/combine
+  technique: tech/boil
   term: 碗中拌勻蛋黃與鮮奶油，先取 2 大匙熱醬汁慢慢拌入調溫，再倒回鍋中續煮 2 分鐘，離火加入檸檬汁並試味調鹽
   inputs: [s_sauce_base, i_yolk, i_cream, i_lemon, i_salt]
   outputs: [s_sauce_finished]
@@ -216,7 +216,7 @@ actions:
   - {observe: 醬汁, target: 滑順不結粒、鍋邊不冒大泡, method: 目測}
   note: 全程不可煮滾，避免蛋黃凝結。來源作法第 3 段第 5–8 步。
 - id: a9
-  technique: tech/combine
+  technique: tech/boil
   term: 肉塊、洋菇與珍珠洋蔥放回鍋中，倒入醬汁輕輕翻拌，小火加熱 3 分鐘後試味調整
   inputs: [s_cooked_veal, s_mushroom_onion, s_sauce_finished, i_salt]
   outputs: [s_final]

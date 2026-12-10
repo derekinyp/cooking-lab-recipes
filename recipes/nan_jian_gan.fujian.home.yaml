@@ -172,7 +172,7 @@ actions:
   - {observe: 豬肝與醬汁, target: 醬汁均勻裹上豬肝，豬肝沒有縮乾變硬, method: 目測}
   note: 補寫依據：來源只寫翻炒兩下、迅速翻炒，未給秒數，依常識表炒 60–300 秒取較短的 30–60 秒，避免豬肝變老。
 - id: a8
-  technique: tech/combine
+  technique: tech/season
   term: 熄火淋麻油
   inputs: [s_fried, i_sesame_oil]
   outputs: [s_final]

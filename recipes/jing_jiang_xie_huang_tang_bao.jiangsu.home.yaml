@@ -136,7 +136,7 @@ actions:
   - {observe: 湯汁, target: 舀起掛在匙上一層、摸起來黏手, method: 目測}
   note: 補寫依據：豬皮先刮掉肥油與殘毛、切小塊再下鍋；上限定為 70 分鐘，湯更稠就提前關火。
 - id: a3
-  technique: tech/combine
+  technique: tech/season
   term: 撇去浮油，加鹽調味，濾掉渣料
   inputs: [s_stock_collagen, i_salt_stock]
   outputs: [s_stock_seasoned]

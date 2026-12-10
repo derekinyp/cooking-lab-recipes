@@ -273,7 +273,7 @@ actions:
   - {observe: 大白菜, target: 菜梗用筷子戳得穿、葉片轉軟, method: 筷子測試}
   note: 補寫依據：來源只寫「大白菜水煮至熟」未給火力與時間；300 公克大白菜以大火汆燙 2–3 分鐘。
 - id: a7
-  technique: tech/combine
+  technique: tech/assemble
   term: 分層排入鍋中
   inputs: [s_cabbage_blanched, s_braised_goods, s_meat_cuts, s_shrimp_seared, i_meatball]
   outputs: [s_assembled]

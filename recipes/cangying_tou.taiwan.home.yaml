@@ -102,7 +102,7 @@ actions:
     outputs: [s_aromatic]
     tool: tool/wok
     params:
-      heat: {level: null, raw: "步驟2 原文未寫火力檔位"}
+      heat: {level: heat/medium, raw: "步驟2 原文未寫火力檔位"}
       agitation: {mode: "翻炒（是否全程持續原文沒寫）"}
       duration:
         min_s: 30

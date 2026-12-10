@@ -72,7 +72,7 @@ actions:
   completion: [{observe: 醬汁, target: "糖拌到看不見顆粒", method: 目測}]
   note: "來源 S1：醬油、香油、烏醋、糖比例大致 1:1:1:1，可依口味調整；S2 的量為醬油、醋、糖各 1 大匙。"
 - id: a5
-  technique: tech/combine
+  technique: tech/liangban
   term: "擠乾的小黃瓜倒入醬汁拌勻，放進保鮮盒冷藏入味"
   inputs: [s_salted, s_sauce]
   outputs: [s_final]

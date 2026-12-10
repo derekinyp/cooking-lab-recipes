@@ -139,7 +139,7 @@ actions:
   - {observe: 蒜末與洋蔥, target: 聞到蒜香、洋蔥轉透明, method: 目測與嗅聞}
   note: 補寫依據：來源未寫爆香時間，依常識表以小火至中火爆香30–120秒，蒜末上色前就要下蛤蜊。
 - id: a4
-  technique: tech/combine
+  technique: tech/simmer
   term: 加入蛤蜊與白酒拌勻，讓酒氣散出
   inputs: [s_aromatics, s_prep, i_wine]
   outputs: [s_clams_wine]
@@ -163,7 +163,7 @@ actions:
   - {observe: 蛤蜊殼與湯汁, target: 蛤蜊殼張開、湯汁略收並附著麵條, method: 目測}
   note: 補寫依據：來源未寫炒的時間，依常識表中火拌炒2–3分鐘；沒開殼的蛤蜊挑出不用。
 - id: a6
-  technique: tech/combine
+  technique: tech/stir_fry
   term: 最後加入九層塔炒勻後起鍋
   inputs: [s_seasoned, i_basil]
   outputs: [s_final]

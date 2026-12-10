@@ -112,7 +112,7 @@ actions:
   - {observe: 豬血表面, target: 由暗紅轉為均勻深褐色，切口不再冒出血水, method: 目測}
   note: 補寫依據：來源只寫「汆燙一下」，依汆燙常識補為大火 1–2 分鐘，燙太久會變硬。
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 高湯煮滾後下豬血，再次滾起後加入鹽、雞粉、冰糖與白胡椒粉煮入味
   inputs: [i_stock, s_blanched, i_salt, i_chicken_powder, i_rock_sugar, i_pepper]
   outputs: [s_soup]
@@ -124,7 +124,7 @@ actions:
   - {observe: 豬血, target: 筷子戳得穿、裡外顏色一致，湯嚐起來有鹹香, method: 筷子與試吃}
   note: 補寫依據：來源只寫「煮至入味」未寫時間，依煮湯常識補為中大火 5–6 分鐘；豬血不是禽肉或絞肉，不用溫度計判斷，以筷子與試吃為準。
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 放入酸菜絲、韭菜段、油蔥酥與沙茶醬，再滾一下即起鍋
   inputs: [s_soup, s_side, i_fried_shallot, i_shacha]
   outputs: [s_final]

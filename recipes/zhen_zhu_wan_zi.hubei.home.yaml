@@ -138,7 +138,7 @@ actions:
   completion: [{observe: 丸子, target: 每顆約 2 公分、表面糯米黏牢不鬆散, method: 目測}]
   note: 補寫依據：來源未給捏丸時間，8 顆逐一沾米約 8–10 分鐘；手與小匙沾水可防沾黏。
 - id: a4
-  technique: tech/combine
+  technique: tech/steam
   term: 丸子排在鋪了烘焙紙的盤上，放入電鍋蒸架，外鍋一杯水，按下開關蒸到跳起。
   inputs: [s_balls]
   outputs: [s_final]

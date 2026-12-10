@@ -99,7 +99,7 @@ actions:
   - {observe: 鍋中番茄糊, target: 濃稠、份量剩下約一半, method: 目測}
   note: 補寫依據：來源寫不加蓋小火燉煮至剩約一半，未給時間，依常識表燉滷小火至中小火 900–5400 秒取 40–50 分鐘
 - id: a3
-  technique: tech/combine
+  technique: tech/toss
   term: 放入新鮮羅勒葉，熄火，拌勻。
   inputs: [s_sauce, i_basil]
   outputs: [s_sauce_basil]
@@ -122,7 +122,7 @@ actions:
   - {observe: 麵條, target: 浮起、咬下中心沒有硬芯, method: 試吃}
   note: 補寫依據：來源只寫加蓋中火煮至浮起，並說市售麵要比包裝指示少煮 1 分鐘，未給分鐘數，依常識表煮 180–900 秒取 7–9 分鐘；煮麵水記得加鹽
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 取 1 杯紅醬在炒鍋裡加熱，撈起麵條放進醬中，小火翻拌到麵條均勻沾附醬汁、多餘水分蒸發，盛盤後擺上新鮮羅勒葉。
   inputs: [s_pasta, s_sauce_basil, i_basil]
   outputs: [s_final]

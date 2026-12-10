@@ -161,7 +161,7 @@ actions:
   completion:
   - {observe: 雞身, target: 均勻沾附醃料, method: 目測}
 - id: a3
-  technique: tech/combine
+  technique: tech/steam
   term: 糯米洗淨，加水略淹過米面，放入電鍋內鍋，外鍋加 1 杯水，蒸 20 至 25 分鐘至米粒熟透。
   inputs: [i_glutinous_rice]
   outputs: [s_rice_cooked]
@@ -173,7 +173,7 @@ actions:
   - {observe: 糯米, target: 米粒熟透、沒有硬芯, method: 試吃}
   note: 補寫依據：糯米洗淨後加水略淹過米面，外鍋 1 杯水蒸 20 至 25 分鐘。
 - id: a4
-  technique: tech/combine
+  technique: tech/simmer
   term: 雞胗放入湯鍋，加水淹過，煮滾後轉中小火煮 10 分鐘，撈出切丁。
   inputs: [s_giblet]
   outputs: [s_giblet_cooked]
@@ -219,7 +219,7 @@ actions:
   - {observe: 雞皮, target: 收緊、表面微亮, method: 目測}
   note: 補寫依據：整雞入滾水汆燙 1 至 2 分鐘，雞皮收緊即可。
 - id: a8
-  technique: tech/combine
+  technique: tech/steam
   term: 雞放入電鍋內鍋，淋上紹興酒，放上蔥結與薑片，外鍋加 2 杯水，蒸 40 分鐘至筷子能戳穿雞腿最厚處。
   inputs: [s_chicken_scalded, i_shaoxing_wine, i_scallion_knot, i_ginger]
   outputs: [s_chicken_steamed]

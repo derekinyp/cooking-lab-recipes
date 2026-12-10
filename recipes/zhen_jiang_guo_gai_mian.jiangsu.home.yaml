@@ -111,7 +111,7 @@ actions:
   - {observe: 麵條, target: 麵心透、筷子夾得斷就撈起瀝乾, method: 試吃}
   note: 補寫依據：原頁只寫麵條煮好後撈出、未給時間，依煮麵常識補 3–5 分鐘，水滾後下麵並蓋上小鍋蓋
 - id: a4
-  technique: tech/combine
+  technique: tech/boil
   term: 煮醬油豬油湯汁
   inputs: [i_sugar, i_lard, i_soy, i_salt]
   outputs: [s_sauce]

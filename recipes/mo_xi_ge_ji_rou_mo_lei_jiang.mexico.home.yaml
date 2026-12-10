@@ -250,7 +250,7 @@ actions:
   - {observe: 雞肉, target: 表面裹上深色醬汁，中心熱透, method: 目測}
   note: 補寫依據：來源寫雞肉放回去再熱 10 分鐘，未寫火力，沿用前一段的小火。
 - id: a10
-  technique: tech/combine
+  technique: tech/plate
   term: 調味盛盤
   inputs: [s_braised, i_salt, i_sesame]
   outputs: [s_final]

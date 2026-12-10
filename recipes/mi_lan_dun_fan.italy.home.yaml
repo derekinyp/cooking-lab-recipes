@@ -109,7 +109,7 @@ actions:
   - {observe: 米粒, target: 表層有點透明，中心仍白，聞起來有堅果香, method: 目測}
   note: 補寫依據：來源只說炒至表層有點透明，未寫火力與時間；依炒米常識補中大火2至3分鐘
 - id: a3
-  technique: tech/combine
+  technique: tech/simmer
   term: 嗆入白葡萄酒並拌入番紅花水
   inputs: [s_rice, i_wine, i_saffron, i_hot_water]
   outputs: [s_saffron_rice]
@@ -121,7 +121,7 @@ actions:
   - {observe: 鍋中液體, target: 白葡萄酒與番紅花水幾乎收乾，米粒均勻染成金黃，鍋底不黏, method: 目測}
   note: 補寫依據：來源未寫白葡萄酒蒸發與番紅花水拌入的火力與時間，依一般家庭做法補中火1分半至2分半
 - id: a4
-  technique: tech/combine
+  technique: tech/simmer
   term: 分次加高湯，持續攪拌20至25分鐘
   inputs: [s_saffron_rice, i_stock, i_salt]
   outputs: [s_risotto]
@@ -133,7 +133,7 @@ actions:
   - {observe: 米粒與醬汁, target: 米粒外軟、中心略硬，攪拌時鍋底留痕慢慢合攏, method: 試吃與目測}
   note: 補寫依據：來源寫20至25分鐘與持續攪拌，未寫火力；依燉飯做法補中小火，讓鍋中維持微滾
 - id: a5
-  technique: tech/combine
+  technique: tech/simmer
   term: 起鍋前拌入帕瑪森乳酪
   inputs: [s_risotto, i_cheese]
   outputs: [s_final]

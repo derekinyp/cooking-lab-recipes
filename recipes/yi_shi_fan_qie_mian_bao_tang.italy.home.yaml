@@ -126,7 +126,7 @@ actions:
   - {observe: 麵包, target: 吸飽湯汁、按壓會軟陷, method: 手觸}
   note: 補寫依據：來源只寫把撕碎或切一口大小的麵包浸泡在熱高湯中軟化，未寫時間；撕成一口大小後泡 3–4 分鐘。
 - id: a5
-  technique: tech/combine
+  technique: tech/boil
   term: 麵包加入番茄醬續煮並放羅勒
   inputs: [s_tomato_sauce, s_bread_soaked, i_basil]
   outputs: [s_final]

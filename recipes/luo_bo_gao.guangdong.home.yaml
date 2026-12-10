@@ -160,7 +160,7 @@ actions:
   - {observe: 香菇與蝦米, target: 中心軟透、捏得下去, method: 手捏}
   note: 補寫依據：來源只寫泡軟瀝乾與切丁，未寫泡軟時間；依一般家庭做法以溫水泡 20 分鐘。
 - id: a2
-  technique: tech/combine
+  technique: tech/boil
   term: 蘿蔔絲放湯鍋，煮到透明、鍋底只剩少量水；太乾時加一點水
   inputs: [s_daikon_shredded]
   outputs: [s_turnip_cooked]
@@ -193,7 +193,7 @@ actions:
   - {observe: 粉漿, target: 沒有粉粒、鏟子劃過會緩慢合攏, method: 目測}
   note: 補寫依據：來源把 XO 醬列在調味料拌入粉漿，為留一份不辣改為最後淋上；150 毫升水的下鍋時機來源未寫，於拌粉時分次加入。
 - id: a5
-  technique: tech/combine
+  technique: tech/steam
   term: 粉漿倒進抹過薄油的模型抹平，放入電鍋，外鍋加水蒸 1 小時
   inputs: [s_batter]
   outputs: [s_cake_steamed]
