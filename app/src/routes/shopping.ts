@@ -1,0 +1,258 @@
+import { randomId } from '../lib/auth.ts';
+import { nowIso, parseJson } from '../lib/escape.ts';
+import { json, readBody, type Router } from '../lib/router.ts';
+import type { Env } from '../types.ts';
+
+async function loadShoppingDishes(env: Env, slugs: string[]): Promise<unknown[]> {
+  if (!slugs.length) return [];
+  const clean = Array.from(new Set(slugs.filter((s) => typeof s === 'string' && s.length > 0))).slice(0, 80);
+  if (!clean.length) return [];
+  const placeholders = clean.map(() => '?').join(',');
+  const res = await env.DB.prepare(
+    `SELECT slug, shopping_json FROM recipes WHERE is_published = 1 AND shopping_json IS NOT NULL AND slug IN (${placeholders})`
+  )
+    .bind(...clean)
+    .all<{ slug: string; shopping_json: string }>();
+  const bySlug = new Map<string, unknown>();
+  for (const r of res.results || []) {
+    bySlug.set(r.slug, parseJson(r.shopping_json, null));
+  }
+  return clean.map((s) => bySlug.get(s)).filter(Boolean);
+}
+
+export function registerShoppingRoutes(router: Router): void {
+  // 買菜共用字典（cats, con, merge, small；不含全部 386 道菜，大幅縮減載入體積）
+  router.get('/api/shopping/meta', async ({ env }) => {
+    const row = await env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'shopping_meta'").first<{ json: string }>();
+    if (!row) return json({ error: '尚未同步買菜清單資料。' }, 503);
+    return new Response(row.json, {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'public, max-age=300',
+      },
+    });
+  });
+
+  // 依指定 slugs 取得買菜清單所需的單菜資料（供未登入模式或動態加入新菜時即時抓單筆）
+  router.get('/api/shopping/dishes', async ({ url, env }) => {
+    const slugs = (url.searchParams.get('slugs') || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const dishes = await loadShoppingDishes(env, slugs);
+    return json({ dishes });
+  });
+
+  // 取得家庭共享買菜清單狀態 + 對應已選食譜資料 + 手動新增日用品
+  router.get('/api/shopping/state', async ({ env, auth }) => {
+    if (!auth) {
+      return json({
+        authenticated: false,
+        state: { selected_slugs: [], people: 2, staples_on: {}, bought: {}, version: 0 },
+        dishes: [],
+        custom_items: [],
+      });
+    }
+
+    const [st, customRes] = await Promise.all([
+      env.DB.prepare(
+        'SELECT selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at FROM shopping_state WHERE household_id = ?'
+      )
+        .bind(auth.household.id)
+        .first<{
+          selected_slugs_json: string;
+          people: number;
+          staples_on_json: string;
+          bought_json: string;
+          version: number;
+          updated_by: string | null;
+          updated_at: string;
+        }>(),
+      env.DB.prepare(
+        'SELECT id, name, category, qty, checked, added_by, updated_at FROM shopping_custom_items WHERE household_id = ? ORDER BY checked ASC, created_at ASC'
+      )
+        .bind(auth.household.id)
+        .all(),
+    ]);
+
+    const selected = parseJson<string[]>(st?.selected_slugs_json, []);
+    const dishes = await loadShoppingDishes(env, selected);
+
+    return json({
+      authenticated: true,
+      household: { id: auth.household.id, name: auth.household.name },
+      state: {
+        selected_slugs: selected,
+        people: st?.people ?? 2,
+        staples_on: parseJson<Record<string, boolean>>(st?.staples_on_json, {}),
+        bought: parseJson<Record<string, boolean>>(st?.bought_json, {}),
+        version: st?.version ?? 1,
+        updated_by: st?.updated_by || '',
+        updated_at: st?.updated_at || '',
+      },
+      dishes,
+      custom_items: customRes.results || [],
+    });
+  });
+
+  // 更新家庭共享買菜清單狀態
+  router.put('/api/shopping/state', async ({ request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入以同步家庭買菜清單。' }, 401);
+    const body = await readBody<{
+      selected_slugs?: string[];
+      people?: number;
+      staples_on?: Record<string, boolean>;
+      bought?: Record<string, boolean>;
+    }>(request);
+
+    const cur = await env.DB.prepare(
+      'SELECT selected_slugs_json, people, staples_on_json, bought_json, version FROM shopping_state WHERE household_id = ?'
+    )
+      .bind(auth.household.id)
+      .first<{
+        selected_slugs_json: string;
+        people: number;
+        staples_on_json: string;
+        bought_json: string;
+        version: number;
+      }>();
+
+    const selected = Array.isArray(body.selected_slugs)
+      ? Array.from(new Set(body.selected_slugs.map(String).filter(Boolean))).slice(0, 60)
+      : parseJson<string[]>(cur?.selected_slugs_json, []);
+    const people =
+      typeof body.people === 'number' && body.people >= 0 && body.people <= 12 ? Math.round(body.people) : cur?.people ?? 2;
+    const staplesOn =
+      body.staples_on && typeof body.staples_on === 'object'
+        ? body.staples_on
+        : parseJson<Record<string, boolean>>(cur?.staples_on_json, {});
+    const bought =
+      body.bought && typeof body.bought === 'object'
+        ? body.bought
+        : parseJson<Record<string, boolean>>(cur?.bought_json, {});
+    const nextVer = (cur?.version || 0) + 1;
+    const now = nowIso();
+
+    await env.DB.prepare(
+      `INSERT INTO shopping_state (household_id, selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(household_id) DO UPDATE SET
+         selected_slugs_json = excluded.selected_slugs_json,
+         people = excluded.people,
+         staples_on_json = excluded.staples_on_json,
+         bought_json = excluded.bought_json,
+         version = excluded.version,
+         updated_by = excluded.updated_by,
+         updated_at = excluded.updated_at`
+    )
+      .bind(
+        auth.household.id,
+        JSON.stringify(selected),
+        people,
+        JSON.stringify(staplesOn),
+        JSON.stringify(bought),
+        nextVer,
+        auth.user.display_name,
+        now
+      )
+      .run();
+
+    const dishes = await loadShoppingDishes(env, selected);
+    return json({
+      ok: true,
+      state: {
+        selected_slugs: selected,
+        people,
+        staples_on: staplesOn,
+        bought,
+        version: nextVer,
+        updated_by: auth.user.display_name,
+        updated_at: now,
+      },
+      dishes,
+    });
+  });
+
+  // 手動新增非食譜採買項目（牛奶、水果、衛生紙等）
+  router.post('/api/shopping/custom', async ({ request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入。' }, 401);
+    const body = await readBody<{ name?: string; qty?: string; category?: string }>(request);
+    const name = String(body.name || '').trim().slice(0, 80);
+    if (!name) return json({ error: '請輸入要買的項目名稱。' }, 400);
+    const qty = String(body.qty || '').trim().slice(0, 40);
+    const category = String(body.category || '').trim().slice(0, 30) || '其他日用品';
+    const id = randomId(12);
+    const now = nowIso();
+
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO shopping_custom_items (id, household_id, name, category, qty, checked, added_by, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)`
+      ).bind(id, auth.household.id, name, category, qty, auth.user.display_name, now, now),
+      env.DB.prepare('UPDATE shopping_state SET version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?').bind(
+        auth.user.display_name,
+        now,
+        auth.household.id
+      ),
+    ]);
+
+    return json({ ok: true, item: { id, name, category, qty, checked: 0, added_by: auth.user.display_name, updated_at: now } }, 201);
+  });
+
+  router.patch('/api/shopping/custom/:id', async ({ params, request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入。' }, 401);
+    const body = await readBody<{ checked?: boolean; name?: string; qty?: string }>(request);
+    const cur = await env.DB.prepare('SELECT id, name, qty, checked FROM shopping_custom_items WHERE id = ? AND household_id = ?')
+      .bind(params.id, auth.household.id)
+      .first<{ id: string; name: string; qty: string; checked: number }>();
+    if (!cur) return json({ error: '找不到這個項目。' }, 404);
+
+    const checked = typeof body.checked === 'boolean' ? (body.checked ? 1 : 0) : cur.checked;
+    const name = typeof body.name === 'string' && body.name.trim() ? body.name.trim().slice(0, 80) : cur.name;
+    const qty = typeof body.qty === 'string' ? body.qty.trim().slice(0, 40) : cur.qty;
+    const now = nowIso();
+
+    await env.DB.batch([
+      env.DB.prepare(
+        'UPDATE shopping_custom_items SET name = ?, qty = ?, checked = ?, updated_at = ? WHERE id = ? AND household_id = ?'
+      ).bind(name, qty, checked, now, params.id, auth.household.id),
+      env.DB.prepare('UPDATE shopping_state SET version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?').bind(
+        auth.user.display_name,
+        now,
+        auth.household.id
+      ),
+    ]);
+
+    return json({ ok: true, item: { id: params.id, name, qty, checked, updated_at: now } });
+  });
+
+  router.delete('/api/shopping/custom/:id', async ({ params, env, auth }) => {
+    if (!auth) return json({ error: '請先登入。' }, 401);
+    const now = nowIso();
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM shopping_custom_items WHERE id = ? AND household_id = ?').bind(
+        params.id,
+        auth.household.id
+      ),
+      env.DB.prepare('UPDATE shopping_state SET version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?').bind(
+        auth.user.display_name,
+        now,
+        auth.household.id
+      ),
+    ]);
+    return json({ ok: true });
+  });
+
+  // 一鍵清除已買的自訂項目與已勾選標記
+  router.post('/api/shopping/clear-bought', async ({ env, auth }) => {
+    if (!auth) return json({ error: '請先登入。' }, 401);
+    const now = nowIso();
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM shopping_custom_items WHERE household_id = ? AND checked = 1').bind(auth.household.id),
+      env.DB.prepare(
+        "UPDATE shopping_state SET bought_json = '{}', version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?"
+      ).bind(auth.user.display_name, now, auth.household.id),
+    ]);
+    return json({ ok: true });
+  });
+}

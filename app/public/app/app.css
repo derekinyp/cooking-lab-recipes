@@ -1,0 +1,377 @@
+/* 振達廚房 Plan A 動態功能補充樣式（沿用 zd-1.2.1 semantic tokens） */
+
+.top-acct {
+  border: 1px solid var(--color-border-default);
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  font-weight: 700;
+}
+.top-acct.is-in {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-default);
+  color: var(--color-brand-default);
+}
+
+.zd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 900;
+  background: var(--color-text-default);
+  color: var(--color-surface-default);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  box-shadow: 0 6px 20px rgba(42, 33, 26, 0.25);
+  max-width: min(92vw, 460px);
+  text-align: center;
+}
+
+.app-toolbar,
+.app-between,
+.app-row,
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.app-between {
+  justify-content: space-between;
+}
+.app-toolbar {
+  margin: 10px 0 6px;
+}
+.app-wrap {
+  gap: 12px;
+}
+.app-stack {
+  display: grid;
+  gap: 16px;
+}
+.app-panel {
+  padding: 20px;
+}
+.app-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.app-sort,
+.app-toggle,
+.app-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.app-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  min-width: 140px;
+  flex: 1 1 150px;
+}
+.app-input,
+.app-select,
+.app-textarea {
+  font: inherit;
+  color: var(--color-text-default);
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 40px;
+}
+.app-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 68px;
+}
+.app-input-sm {
+  max-width: 140px;
+}
+.app-form-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.app-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.app-inline-form .app-input:first-child {
+  flex: 1 1 200px;
+}
+.app-hr {
+  border: 0;
+  border-top: 1px solid var(--color-border-grid);
+  margin: 16px 0;
+}
+.app-checks {
+  padding: 4px 0;
+}
+
+/* 分頁列 */
+.app-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 10px;
+}
+.app-pager button {
+  min-width: 40px;
+  min-height: 40px;
+}
+.app-pager .is-cur {
+  background: var(--color-brand-default);
+  color: var(--color-text-on-brand);
+  border-color: var(--color-brand-default);
+}
+
+/* 食譜頁：廚房互動工具列與步驟計時器 */
+.app-kitchen-bar {
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.app-kb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.app-sync-hint {
+  margin-left: auto;
+  color: var(--color-text-subtle);
+}
+.app-kitchen-bar button[aria-pressed="true"] {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-default);
+  color: var(--color-brand-default);
+}
+
+.step-timer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  font-size: var(--text-sm);
+}
+.step-timer.is-running {
+  background: var(--color-signal-watch-bg);
+  border-color: var(--color-signal-watch-solid);
+}
+.step-timer.is-done {
+  background: var(--color-signal-ok-bg);
+  border-color: var(--color-signal-ok-solid);
+}
+.step-timer-clock {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  min-width: 58px;
+}
+.step-timer button {
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  cursor: pointer;
+}
+
+/* 做菜日誌 */
+.app-log-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.app-log-item {
+  padding: 12px 14px;
+  background: var(--color-surface-zebra);
+  border: 1px solid var(--color-border-grid);
+  border-radius: 10px;
+}
+.app-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.app-stars {
+  color: var(--color-signal-watch-solid);
+  letter-spacing: 1px;
+}
+.app-log-body {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+/* 買菜清單：自訂日用品與卡片狀態 */
+.app-custom-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-grid);
+}
+.app-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.app-custom-row.is-checked .sl-nm {
+  text-decoration: line-through;
+  color: var(--color-text-subtle);
+}
+.app-del-btn {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: var(--text-sm);
+}
+.app-del-btn:hover {
+  color: var(--color-signal-off-text);
+}
+
+/* 一週菜單：鎖定與設定面板 */
+.app-settings {
+  padding: 14px 18px;
+}
+.wk-day-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wk-lock-btn {
+  font-size: var(--text-sm);
+  padding: 5px 12px;
+  min-height: 36px;
+}
+.wk-lock-btn[aria-pressed="true"] {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-default);
+  color: var(--color-brand-default);
+}
+.wk-recent-badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-signal-watch-bg);
+  color: var(--color-signal-watch-text);
+  margin-left: 6px;
+}
+
+/* 動態菜系分析圖表 */
+.an-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.an-kpi {
+  padding: 16px;
+  text-align: center;
+}
+.an-kpi-val {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-brand-default);
+  line-height: 1.2;
+}
+.an-kpi-lab {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+.an-bars {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.an-bar-row {
+  display: grid;
+  grid-template-columns: 112px 1fr 76px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: inherit;
+}
+.an-bar-row:hover .an-bar-fill {
+  filter: brightness(0.92);
+}
+.an-bar-track {
+  height: 20px;
+  background: var(--color-surface-sunken);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.an-bar-fill {
+  height: 100%;
+  background: var(--color-chart-series-1);
+  border-radius: 6px;
+  transition: width 0.25s ease;
+}
+.an-bar-fill.c2 { background: var(--color-chart-series-2); }
+.an-bar-fill.c3 { background: var(--color-chart-series-3); }
+.an-bar-fill.c4 { background: var(--color-chart-series-4); }
+.an-bar-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* 帳號管理 */
+.app-invite-code {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 8px 14px;
+  background: var(--color-brand-tint);
+  color: var(--color-brand-default);
+  border-radius: 8px;
+  display: inline-block;
+}
+.app-member-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.app-member-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--color-surface-zebra);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+}
+.app-err {
+  color: var(--color-signal-off-text);
+  font-size: var(--text-sm);
+}
+.app-ok {
+  color: var(--color-signal-ok-text);
+  font-size: var(--text-sm);
+}

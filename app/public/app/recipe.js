@@ -1,0 +1,453 @@
+(function () {
+  var KEY = window.ZD_KEY;
+  if (!KEY || !window.ZDApp) return;
+
+  var store = {
+    get: function (k) {
+      try {
+        return localStorage.getItem(k);
+      } catch (e) {
+        return null;
+      }
+    },
+    set: function (k, v) {
+      try {
+        localStorage.setItem(k, v);
+      } catch (e) {}
+    },
+  };
+
+  // ---------------- 份量倍數換算（沿用原站精準邏輯） ----------------
+  var FR = [
+    [0, ''],
+    [1 / 6, '⅙'],
+    [1 / 4, '¼'],
+    [1 / 3, '⅓'],
+    [1 / 2, '½'],
+    [2 / 3, '⅔'],
+    [3 / 4, '¾'],
+    [5 / 6, '⅚'],
+  ];
+  var SP = { piece: 1, clove: 1, slice: 1, stalk: 1, bicchiere: 1, cucchiaio: 1, tbsp: 1, tsp: 1, cup: 1, pack: 1 };
+  function fmt(v, u) {
+    if (SP[u]) {
+      var w = Math.floor(v + 1e-9),
+        r = v - w;
+      for (var i = 0; i < FR.length; i++) {
+        if (Math.abs(r - FR[i][0]) < 0.02) return w && FR[i][1] ? w + FR[i][1] : FR[i][1] || String(w);
+      }
+      if (Math.abs(r - 1) < 0.02) return String(w + 1);
+      var q = Math.round(v * 4) / 4;
+      return '約 ' + fmt(q, u);
+    }
+    if (v >= 10) return String(Math.round(v));
+    return String(Math.round(v * 10) / 10);
+  }
+  function conv(g, k) {
+    var c = (window.ZD_CONV || [])[k];
+    if (!c) return '';
+    if (c[1]) {
+      var n = g / c[1];
+      n = n < 20 ? Math.round(n * 2) / 2 : Math.round(n);
+      return '約 ' + fmt(Math.max(n, 0.5), 'piece') + ' ' + c[2];
+    }
+    var tb = g / c[0];
+    if (tb >= 8) {
+      var cup = Math.round((tb / 16) * 4) / 4;
+      if (cup >= 0.25) return '約 ' + fmt(cup, 'cup') + ' 杯（量杯）';
+    }
+    if (tb >= 1) return '約 ' + fmt(Math.round(tb * 2) / 2, 'tbsp') + ' 大匙';
+    var t = tb * 3;
+    if (t >= 0.249) return '約 ' + fmt(Math.max(Math.round(t * 4) / 4, 0.25), 'tsp') + ' 小匙';
+    return '不到 ¼ 小匙';
+  }
+
+  var curScale = 1;
+  var isFav = false;
+  var saveTimer = null;
+
+  function applyScale(s, persist) {
+    curScale = s;
+    document.querySelectorAll('.q').forEach(function (e) {
+      e.textContent = (fmt(parseFloat(e.dataset.v) * s, e.dataset.u) + ' ' + e.dataset.w).trim();
+    });
+    document.querySelectorAll('.cv').forEach(function (e) {
+      e.textContent = conv(parseFloat(e.dataset.g) * s, +e.dataset.k);
+    });
+    document.querySelectorAll('.scale-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(+b.dataset.s === s));
+    });
+    store.set('zd-scale-' + KEY, String(s));
+    if (persist) queueSyncState();
+  }
+  document.querySelectorAll('.scale-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyScale(+b.dataset.s, true);
+    });
+  });
+
+  // ---------------- 步驟勾選 ----------------
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-check input'));
+  function getCheckedSteps() {
+    return boxes
+      .filter(function (b) {
+        return b.checked;
+      })
+      .map(function (b) {
+        return Number(b.dataset.step);
+      });
+  }
+  function refreshSteps() {
+    var n = 0;
+    boxes.forEach(function (b) {
+      if (b.checked) n++;
+      var st = b.closest('.step');
+      if (st) st.classList.toggle('is-done', b.checked);
+    });
+    var p = document.querySelector('.progress');
+    if (p) p.textContent = '已完成 ' + n + ' / ' + boxes.length;
+  }
+  boxes.forEach(function (b) {
+    b.checked = store.get('zd-step-' + KEY + '-' + b.dataset.step) === '1';
+    b.addEventListener('change', function () {
+      store.set('zd-step-' + KEY + '-' + b.dataset.step, b.checked ? '1' : '0');
+      refreshSteps();
+      queueSyncState();
+    });
+  });
+  refreshSteps();
+
+  var rs = document.querySelector('.reset');
+  if (rs) {
+    rs.addEventListener('click', function () {
+      boxes.forEach(function (b) {
+        b.checked = false;
+        store.set('zd-step-' + KEY + '-' + b.dataset.step, '0');
+      });
+      refreshSteps();
+      queueSyncState();
+    });
+  }
+
+  // ---------------- 步驟倒數計時器（依 steps_meta_json 自動掛載） ----------------
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      [0, 0.22, 0.44].forEach(function (off) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = 880;
+        g.gain.setValueAtTime(0.18, ctx.currentTime + off);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + off + 0.18);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(ctx.currentTime + off);
+        o.stop(ctx.currentTime + off + 0.18);
+      });
+    } catch (e) {}
+  }
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    var mm = String(m).padStart(2, '0');
+    var ss = String(s).padStart(2, '0');
+    return h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss;
+  }
+
+  (window.ZD_STEPS_META || []).forEach(function (meta) {
+    var secInit = Math.round(meta.min_s != null ? meta.min_s : meta.max_s || 0);
+    if (secInit < 10) return;
+    var stepLi = document.getElementById('s' + meta.step);
+    if (!stepLi) return;
+    var body = stepLi.querySelector('.step-body');
+    if (!body) return;
+
+    var rem = secInit;
+    var timerId = null;
+    var wrap = document.createElement('div');
+    wrap.className = 'step-timer';
+    wrap.innerHTML =
+      '<span>⏱ 計時</span>' +
+      '<span class="step-timer-clock">' + fmtClock(rem) + '</span>' +
+      '<button type="button" data-act="toggle">開始</button>' +
+      '<button type="button" data-act="reset">重設</button>';
+
+    var clk = wrap.querySelector('.step-timer-clock');
+    var tgl = wrap.querySelector('[data-act="toggle"]');
+    var rst = wrap.querySelector('[data-act="reset"]');
+
+    function stop() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      wrap.classList.remove('is-running');
+      tgl.textContent = '開始';
+    }
+
+    tgl.addEventListener('click', function () {
+      if (timerId) {
+        stop();
+        return;
+      }
+      if (rem <= 0) rem = secInit;
+      wrap.classList.remove('is-done');
+      wrap.classList.add('is-running');
+      tgl.textContent = '暫停';
+      var endAt = Date.now() + rem * 1000;
+      timerId = setInterval(function () {
+        rem = Math.max(0, (endAt - Date.now()) / 1000);
+        clk.textContent = fmtClock(rem);
+        if (rem <= 0) {
+          stop();
+          wrap.classList.add('is-done');
+          beep();
+          ZDApp.toast('第 ' + meta.step + ' 步「' + meta.title + '」計時完成！');
+        }
+      }, 250);
+    });
+
+    rst.addEventListener('click', function () {
+      stop();
+      rem = secInit;
+      wrap.classList.remove('is-done');
+      clk.textContent = fmtClock(rem);
+    });
+
+    body.appendChild(wrap);
+  });
+
+  // ---------------- 保持螢幕恆亮（Wake Lock API） ----------------
+  var wakeLock = null;
+  var wakeBtn = document.getElementById('btn-wakelock');
+  if (wakeBtn) {
+    if (!('wakeLock' in navigator)) {
+      wakeBtn.hidden = true;
+    } else {
+      wakeBtn.addEventListener('click', async function () {
+        try {
+          if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+            wakeBtn.setAttribute('aria-pressed', 'false');
+            wakeBtn.textContent = '保持螢幕恆亮';
+            ZDApp.toast('已關閉螢幕恆亮');
+          } else {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeBtn.setAttribute('aria-pressed', 'true');
+            wakeBtn.textContent = '螢幕恆亮中';
+            ZDApp.toast('廚房模式：螢幕將保持恆亮');
+            wakeLock.addEventListener('release', function () {
+              wakeLock = null;
+              wakeBtn.setAttribute('aria-pressed', 'false');
+              wakeBtn.textContent = '保持螢幕恆亮';
+            });
+          }
+        } catch (e) {
+          ZDApp.toast('此裝置目前無法啟用螢幕恆亮');
+        }
+      });
+    }
+  }
+
+  // ---------------- 複製單道菜購物清單 ----------------
+  var cp = document.querySelector('.copy-shop');
+  if (cp) {
+    cp.addEventListener('click', function () {
+      var lines = [document.querySelector('.dish-name').textContent + ' 購物清單'];
+      document.querySelectorAll('.shop-list li').forEach(function (li) {
+        var inp = li.querySelector('input');
+        if (inp && !inp.checked) {
+          lines.push('□ ' + li.querySelector('label span').textContent + '　' + li.querySelector('.ing-qty').textContent);
+        }
+      });
+      var msg = document.querySelector('.shop-msg');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(lines.join('\n')).then(function () {
+          if (msg) msg.textContent = '已複製，可以貼到備忘錄或傳給家人。';
+        });
+      }
+    });
+  }
+
+  // ---------------- 加入家庭買菜清單 ----------------
+  var addShopBtn = document.getElementById('btn-add-shop');
+  if (addShopBtn) {
+    addShopBtn.addEventListener('click', async function () {
+      if (!ZDApp.isLoggedIn()) {
+        location.href = '/shopping#d=' + encodeURIComponent(KEY);
+        return;
+      }
+      try {
+        await ZDApp.api('/api/weekly/push-shopping', { method: 'POST', body: { slugs: [KEY], merge: true } });
+        ZDApp.toast('已加入家庭共享買菜清單！');
+      } catch (e) {
+        ZDApp.toast(e.message);
+      }
+    });
+  }
+
+  // ---------------- 雲端個人狀態同步、收藏與做菜日誌 ----------------
+  var favBtn = document.getElementById('btn-fav');
+  var noteEl = document.getElementById('personal-note');
+  var saveNoteBtn = document.getElementById('btn-save-note');
+  var noteStatus = document.getElementById('note-status');
+  var logForm = document.getElementById('cook-log-form');
+  var logList = document.getElementById('cook-log-list');
+  var logDate = document.getElementById('log-date');
+
+  if (logDate) {
+    logDate.value = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  function renderFav() {
+    if (!favBtn) return;
+    favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    favBtn.textContent = isFav ? '★ 已收藏' : '☆ 收藏這道菜';
+  }
+
+  function queueSyncState() {
+    if (!ZDApp.isLoggedIn()) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async function () {
+      try {
+        await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/state', {
+          method: 'PUT',
+          body: {
+            scale: curScale,
+            checked_steps: getCheckedSteps(),
+            is_favorite: isFav,
+          },
+        });
+      } catch (e) {}
+    }, 350);
+  }
+
+  if (favBtn) {
+    favBtn.addEventListener('click', function () {
+      if (!ZDApp.isLoggedIn()) {
+        ZDApp.toast('請先登入以收藏食譜');
+        return;
+      }
+      isFav = !isFav;
+      renderFav();
+      queueSyncState();
+      ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
+    });
+  }
+
+  if (saveNoteBtn && noteEl) {
+    saveNoteBtn.addEventListener('click', async function () {
+      try {
+        await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/state', {
+          method: 'PUT',
+          body: { personal_note: noteEl.value },
+        });
+        if (noteStatus) noteStatus.textContent = '已儲存';
+        ZDApp.toast('個人備註已儲存');
+      } catch (e) {
+        ZDApp.toast(e.message);
+      }
+    });
+  }
+
+  function renderLogs(logs) {
+    if (!logList) return;
+    if (!logs || !logs.length) {
+      logList.innerHTML = '<p class="zd-small">還沒有做菜紀錄，煮完記得留個心得！</p>';
+      return;
+    }
+    logList.innerHTML = logs
+      .map(function (l) {
+        var stars = l.rating ? '<span class="app-stars">' + '★'.repeat(l.rating) + '☆'.repeat(5 - l.rating) + '</span>' : '';
+        var sv = l.servings_used ? '・' + l.servings_used + ' 倍份量' : '';
+        return (
+          '<article class="app-log-item">' +
+          '<div class="app-log-head"><span>' + ZDApp.esc(l.cooked_date) + sv + ' ' + stars + '</span>' +
+          '<button type="button" class="app-del-btn" data-del-log="' + ZDApp.esc(l.id) + '">刪除</button></div>' +
+          (l.notes ? '<p class="app-log-body">' + ZDApp.esc(l.notes) + '</p>' : '') +
+          '</article>'
+        );
+      })
+      .join('');
+  }
+
+  var cachedLogs = [];
+  if (logForm) {
+    logForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var ratingVal = document.getElementById('log-rating').value;
+      var svVal = document.getElementById('log-servings').value;
+      var notesVal = document.getElementById('log-notes').value;
+      try {
+        var res = await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/logs', {
+          method: 'POST',
+          body: {
+            cooked_date: logDate.value,
+            rating: ratingVal ? Number(ratingVal) : null,
+            servings_used: svVal ? Number(svVal) : null,
+            notes: notesVal,
+          },
+        });
+        cachedLogs.unshift(res.log);
+        renderLogs(cachedLogs);
+        document.getElementById('log-notes').value = '';
+        ZDApp.toast('已新增一筆做菜紀錄！');
+      } catch (err) {
+        ZDApp.toast(err.message);
+      }
+    });
+  }
+
+  if (logList) {
+    logList.addEventListener('click', async function (e) {
+      var btn = e.target.closest('[data-del-log]');
+      if (!btn) return;
+      var id = btn.dataset.delLog;
+      try {
+        await ZDApp.api('/api/cook-logs/' + encodeURIComponent(id), { method: 'DELETE' });
+        cachedLogs = cachedLogs.filter(function (x) {
+          return x.id !== id;
+        });
+        renderLogs(cachedLogs);
+        ZDApp.toast('已刪除紀錄');
+      } catch (err) {
+        ZDApp.toast(err.message);
+      }
+    });
+  }
+
+  async function initState() {
+    var localScale = parseFloat(store.get('zd-scale-' + KEY) || '1');
+    if (localScale !== 1) applyScale(localScale, false);
+
+    if (!ZDApp.isLoggedIn()) return;
+    try {
+      var res = await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/state');
+      if (res.state) {
+        if (res.state.scale && res.state.scale !== curScale) applyScale(res.state.scale, false);
+        var set = {};
+        (res.state.checked_steps || []).forEach(function (n) {
+          set[n] = true;
+        });
+        boxes.forEach(function (b) {
+          b.checked = !!set[Number(b.dataset.step)];
+        });
+        refreshSteps();
+        isFav = !!res.state.is_favorite;
+        renderFav();
+        if (noteEl) noteEl.value = res.state.personal_note || '';
+      }
+      cachedLogs = res.logs || [];
+      renderLogs(cachedLogs);
+    } catch (e) {}
+  }
+
+  initState();
+})();

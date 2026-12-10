@@ -1,0 +1,344 @@
+import { randomId } from '../lib/auth.ts';
+import { nowIso, parseJson } from '../lib/escape.ts';
+import { json, readBody, type Router } from '../lib/router.ts';
+
+interface RecipeListRow {
+  slug: string;
+  name: string;
+  region_label: string;
+  card_text: string;
+  card_meta: string;
+  time_tag: string;
+  total_min: number | null;
+  servings: number | null;
+  spice_mode: string;
+  has_photo: number;
+  thumb_file: string;
+  order_idx: number;
+  facets_json: string;
+  search_json: string;
+  search_blob: string;
+}
+
+interface SearchRec {
+  s: string;
+  n: string;
+  a?: string[];
+  ax?: string[];
+  z?: string[];
+  zt?: string[];
+  i?: string[];
+  ia?: string[];
+  iz?: string[];
+  mi?: string[];
+  p?: string[];
+  pi?: string[];
+}
+
+function splitParam(url: URL, key: string): string[] {
+  const out: string[] = [];
+  for (const raw of url.searchParams.getAll(key)) {
+    for (const part of raw.split(',')) {
+      const t = part.trim();
+      if (t) out.push(t);
+    }
+  }
+  return Array.from(new Set(out));
+}
+
+function matchFacet(facets: Record<string, string[]>, sel: Record<string, string[]>, skip?: string): boolean {
+  for (const k of ['ing', 'grp', 'tech', 'time']) {
+    if (k === skip || !sel[k]?.length) continue;
+    const vals = facets[k] || [];
+    if (!sel[k].some((x) => vals.includes(x))) return false;
+  }
+  return true;
+}
+
+function scoreMatch(rec: SearchRec, qRaw: string): { tier: number; why: string } | null {
+  const q = qRaw.trim().toLowerCase().replace(/\s+/g, '');
+  if (!q) return { tier: 0, why: '' };
+  const nameL = rec.n.toLowerCase();
+  if (nameL.includes(q)) return { tier: 0, why: '' };
+
+  for (let k = 0; k < (rec.z || []).length; k++) {
+    if (rec.z![k].toLowerCase().includes(q)) {
+      const orig = rec.zt?.[k] || rec.n;
+      const isName = orig === rec.n || rec.n.startsWith(orig);
+      return { tier: isName ? 0 : 1, why: isName || !(rec.a || []).includes(orig) ? '' : `也叫「${orig}」` };
+    }
+  }
+  for (const a of rec.a || []) {
+    if (a.toLowerCase().includes(q)) {
+      return { tier: 1, why: a === rec.n || rec.n.startsWith(a) ? '' : `也叫「${a}」` };
+    }
+  }
+  for (const ax of rec.ax || []) {
+    if (ax.toLowerCase().includes(q)) return { tier: 1, why: '' }; // 大陸說法可搜到但不顯示
+  }
+  for (const mi of rec.mi || []) {
+    if (mi.toLowerCase().includes(q)) return { tier: 1, why: `主要材料有「${mi}」` };
+  }
+  for (const ing of rec.i || []) {
+    if (ing.toLowerCase().includes(q)) return { tier: 3, why: `材料有「${ing}」` };
+  }
+  for (let k = 0; k < (rec.ia || []).length; k++) {
+    if (rec.ia![k].toLowerCase().includes(q)) {
+      const tw = rec.iz?.[k] || '';
+      return { tier: 3, why: tw ? `材料有「${tw}」` : '' };
+    }
+  }
+  for (const p of rec.p || []) {
+    if (p.toLowerCase().includes(q)) return { tier: 2, why: `讀音相近：${rec.n}` };
+  }
+  for (let k = 0; k < (rec.pi || []).length; k++) {
+    if (rec.pi![k].toLowerCase().includes(q)) {
+      const ing = rec.i?.[k] || '';
+      return { tier: 3, why: ing ? `材料讀音相近：${ing}` : '' };
+    }
+  }
+  return null;
+}
+
+export function registerRecipeRoutes(router: Router): void {
+  // 動態首頁找菜 API（支援關鍵字、別名、簡體、拼音、多維篩選、排序、收藏篩選與分頁）
+  router.get('/api/recipes', async ({ url, env, auth }) => {
+    const q = (url.searchParams.get('q') || '').trim();
+    const sel: Record<string, string[]> = {
+      ing: splitParam(url, 'ing'),
+      grp: splitParam(url, 'grp'),
+      tech: splitParam(url, 'tech'),
+      time: splitParam(url, 'time'),
+    };
+    const favOnly = url.searchParams.get('fav') === '1';
+    const sort = url.searchParams.get('sort') || 'default';
+    const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
+    const pageSize = Math.min(60, Math.max(6, Number(url.searchParams.get('pageSize') || 24) || 24));
+
+    const whereParts = ['is_published = 1', 'is_dish = 1'];
+    const binds: unknown[] = [];
+
+    if (q) {
+      const qNoSpace = q.toLowerCase().replace(/\s+/g, '');
+      whereParts.push('(LOWER(name) LIKE ? OR search_blob LIKE ?)');
+      binds.push(`%${qNoSpace}%`, `%${qNoSpace}%`);
+    }
+
+    const sql = `SELECT slug, name, region_label, card_text, card_meta, time_tag, total_min, servings,
+                        spice_mode, has_photo, thumb_file, order_idx, facets_json, search_json, search_blob
+                 FROM recipes
+                 WHERE ${whereParts.join(' AND ')}
+                 ORDER BY order_idx ASC`;
+
+    const res = await env.DB.prepare(sql).bind(...binds).all<RecipeListRow>();
+    const allRows = res.results || [];
+
+    // 載入個人收藏與煮過次數（若有登入）
+    const favSet = new Set<string>();
+    const cookCounts = new Map<string, number>();
+    if (auth) {
+      const [favRes, logRes] = await Promise.all([
+        env.DB.prepare('SELECT recipe_slug FROM user_recipe_state WHERE user_id = ? AND is_favorite = 1')
+          .bind(auth.user.id)
+          .all<{ recipe_slug: string }>(),
+        env.DB.prepare('SELECT recipe_slug, COUNT(*) AS cnt FROM cook_logs WHERE user_id = ? GROUP BY recipe_slug')
+          .bind(auth.user.id)
+          .all<{ recipe_slug: string; cnt: number }>(),
+      ]);
+      for (const r of favRes.results || []) favSet.add(r.recipe_slug);
+      for (const r of logRes.results || []) cookCounts.set(r.recipe_slug, r.cnt);
+    }
+
+    // 計算每個項目的搜尋分層與 facets
+    const parsed = allRows
+      .map((r) => {
+        const facets = parseJson<Record<string, string[]>>(r.facets_json, {});
+        const rec = parseJson<SearchRec>(r.search_json, { s: r.slug, n: r.name });
+        const hit = q ? scoreMatch(rec, q) : { tier: 0, why: '' };
+        if (q && !hit) return null;
+        if (favOnly && !favSet.has(r.slug)) return null;
+        return { r, facets, hit: hit! };
+      })
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+
+    // 動態計算各分類選項的即時件數（電商式 cross-facet counts）
+    const facetCounts: Record<string, Record<string, number>> = { ing: {}, grp: {}, tech: {}, time: {} };
+    for (const k of ['ing', 'grp', 'tech', 'time']) {
+      for (const item of parsed) {
+        if (!matchFacet(item.facets, sel, k)) continue;
+        for (const v of item.facets[k] || []) {
+          facetCounts[k][v] = (facetCounts[k][v] || 0) + 1;
+        }
+      }
+    }
+
+    const filtered = parsed.filter((item) => matchFacet(item.facets, sel));
+
+    if (q) {
+      filtered.sort((a, b) => a.hit.tier - b.hit.tier || a.r.order_idx - b.r.order_idx);
+    } else if (sort === 'time_asc') {
+      filtered.sort((a, b) => (a.r.total_min ?? 9999) - (b.r.total_min ?? 9999) || a.r.order_idx - b.r.order_idx);
+    } else if (sort === 'time_desc') {
+      filtered.sort((a, b) => (b.r.total_min ?? 0) - (a.r.total_min ?? 0) || a.r.order_idx - b.r.order_idx);
+    } else if (sort === 'cooked') {
+      filtered.sort((a, b) => (cookCounts.get(b.r.slug) || 0) - (cookCounts.get(a.r.slug) || 0) || a.r.order_idx - b.r.order_idx);
+    }
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const safePage = Math.min(page, totalPages);
+    const start = (safePage - 1) * pageSize;
+    const items = filtered.slice(start, start + pageSize).map(({ r, hit }) => ({
+      slug: r.slug,
+      name: r.name,
+      region_label: r.region_label,
+      card_text: r.card_text,
+      card_meta: r.card_meta,
+      time_tag: r.time_tag,
+      total_min: r.total_min,
+      servings: r.servings,
+      spice_mode: r.spice_mode,
+      has_photo: Boolean(r.has_photo),
+      thumb_url: r.thumb_file ? `/assets/photos/${r.thumb_file}` : '',
+      why: hit.why,
+      is_favorite: favSet.has(r.slug),
+      cook_count: cookCounts.get(r.slug) || 0,
+    }));
+
+    return json({
+      total,
+      page: safePage,
+      pageSize,
+      totalPages,
+      items,
+      facetCounts,
+    });
+  });
+
+  // 取得個人在某道食譜的狀態與做菜紀錄（個人私密，依 user_id 隔離）
+  router.get('/api/recipes/:slug/state', async ({ params, env, auth }) => {
+    if (!auth) {
+      return json({ authenticated: false, state: null, logs: [] });
+    }
+    const slug = params.slug;
+    const [st, logsRes] = await Promise.all([
+      env.DB.prepare(
+        'SELECT scale, checked_steps_json, personal_note, is_favorite, updated_at FROM user_recipe_state WHERE user_id = ? AND recipe_slug = ?'
+      )
+        .bind(auth.user.id, slug)
+        .first<{
+          scale: number;
+          checked_steps_json: string;
+          personal_note: string;
+          is_favorite: number;
+          updated_at: string;
+        }>(),
+      env.DB.prepare(
+        'SELECT id, cooked_date, rating, notes, servings_used, created_at FROM cook_logs WHERE user_id = ? AND recipe_slug = ? ORDER BY cooked_date DESC, created_at DESC LIMIT 30'
+      )
+        .bind(auth.user.id, slug)
+        .all(),
+    ]);
+
+    return json({
+      authenticated: true,
+      state: st
+        ? {
+            scale: st.scale,
+            checked_steps: parseJson<number[]>(st.checked_steps_json, []),
+            personal_note: st.personal_note || '',
+            is_favorite: Boolean(st.is_favorite),
+            updated_at: st.updated_at,
+          }
+        : { scale: 1, checked_steps: [], personal_note: '', is_favorite: false },
+      logs: logsRes.results || [],
+    });
+  });
+
+  // 儲存個人食譜狀態（份量、步驟勾選、個人常駐備註、收藏）
+  router.put('/api/recipes/:slug/state', async ({ params, request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入以跨裝置同步個人食譜狀態。' }, 401);
+    const slug = params.slug;
+    const body = await readBody<{
+      scale?: number;
+      checked_steps?: number[];
+      personal_note?: string;
+      is_favorite?: boolean;
+    }>(request);
+
+    const existing = await env.DB.prepare(
+      'SELECT scale, checked_steps_json, personal_note, is_favorite FROM user_recipe_state WHERE user_id = ? AND recipe_slug = ?'
+    )
+      .bind(auth.user.id, slug)
+      .first<{ scale: number; checked_steps_json: string; personal_note: string; is_favorite: number }>();
+
+    const scale = typeof body.scale === 'number' && body.scale > 0 && body.scale <= 10 ? body.scale : existing?.scale ?? 1;
+    const checkedSteps = Array.isArray(body.checked_steps)
+      ? body.checked_steps.map(Number).filter((n) => Number.isFinite(n))
+      : parseJson<number[]>(existing?.checked_steps_json, []);
+    const personalNote =
+      typeof body.personal_note === 'string' ? body.personal_note.slice(0, 2000) : existing?.personal_note ?? '';
+    const isFav =
+      typeof body.is_favorite === 'boolean' ? (body.is_favorite ? 1 : 0) : existing?.is_favorite ?? 0;
+    const now = nowIso();
+
+    await env.DB.prepare(
+      `INSERT INTO user_recipe_state (user_id, recipe_slug, scale, checked_steps_json, personal_note, is_favorite, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(user_id, recipe_slug) DO UPDATE SET
+         scale = excluded.scale,
+         checked_steps_json = excluded.checked_steps_json,
+         personal_note = excluded.personal_note,
+         is_favorite = excluded.is_favorite,
+         updated_at = excluded.updated_at`
+    )
+      .bind(auth.user.id, slug, scale, JSON.stringify(checkedSteps), personalNote, isFav, now)
+      .run();
+
+    return json({
+      ok: true,
+      state: { scale, checked_steps: checkedSteps, personal_note: personalNote, is_favorite: Boolean(isFav), updated_at: now },
+    });
+  });
+
+  // 新增個人做菜紀錄
+  router.post('/api/recipes/:slug/logs', async ({ params, request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入以記錄個人做菜日誌。' }, 401);
+    const slug = params.slug;
+    const body = await readBody<{
+      cooked_date?: string;
+      rating?: number | null;
+      notes?: string;
+      servings_used?: number | null;
+    }>(request);
+
+    const id = randomId(12);
+    const cookedDate =
+      typeof body.cooked_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.cooked_date)
+        ? body.cooked_date
+        : new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    const rating =
+      typeof body.rating === 'number' && body.rating >= 1 && body.rating <= 5 ? Math.round(body.rating) : null;
+    const notes = String(body.notes || '').trim().slice(0, 2000);
+    const servingsUsed =
+      typeof body.servings_used === 'number' && body.servings_used > 0 ? body.servings_used : null;
+    const now = nowIso();
+
+    await env.DB.prepare(
+      `INSERT INTO cook_logs (id, user_id, recipe_slug, cooked_date, rating, notes, servings_used, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(id, auth.user.id, slug, cookedDate, rating, notes, servingsUsed, now, now)
+      .run();
+
+    return json({ ok: true, log: { id, cooked_date: cookedDate, rating, notes, servings_used: servingsUsed, created_at: now } }, 201);
+  });
+
+  router.delete('/api/cook-logs/:id', async ({ params, env, auth }) => {
+    if (!auth) return json({ error: '請先登入。' }, 401);
+    await env.DB.prepare('DELETE FROM cook_logs WHERE id = ? AND user_id = ?')
+      .bind(params.id, auth.user.id)
+      .run();
+    return json({ ok: true });
+  });
+}
