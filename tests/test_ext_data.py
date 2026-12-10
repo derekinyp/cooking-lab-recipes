@@ -26,7 +26,7 @@ def digest(paths):
     return h.hexdigest()
 
 watch = list((ROOT / 'recipes').glob('*.yaml')) + [ROOT / 'vocab/ingredients.yaml', ROOT / 'vocab/units.yaml', ROOT / 'site/conversions.yaml']
-docs_before = sorted((str(p.relative_to(ROOT)), p.stat().st_size, p.stat().st_mtime_ns) for p in (ROOT / 'docs').rglob('*') if p.is_file()) if (ROOT / 'docs').exists() else []
+docs_before = sorted((str(p.relative_to(ROOT)), p.stat().st_size, p.stat().st_mtime_ns) for p in (ROOT / 'build' / 'static-site').rglob('*') if p.is_file()) if (ROOT / 'build' / 'static-site').exists() else []
 before = digest(watch)
 
 r = X.analyse()
@@ -120,9 +120,9 @@ for f in ('vocab/ingredient_meta.yaml', 'vocab/unit_conv.yaml'):
     hits = []; walk(yaml.safe_load((ROOT / f).read_text(encoding='utf-8')), hits)
     ok(not hits, f'{f} 沒有會被詞表掃描誤認的詞條')
 
-# 唯讀：跑完檢查後，食譜、詞表、網頁換算表都沒變，docs 也沒動
+# 唯讀：跑完檢查後，食譜、詞表、網頁換算表都沒變，build/static-site 也沒動
 ok(digest(watch) == before, '檢查前後 recipes／ingredients／units／conversions 內容完全相同')
-docs_after = sorted((str(p.relative_to(ROOT)), p.stat().st_size, p.stat().st_mtime_ns) for p in (ROOT / 'docs').rglob('*') if p.is_file()) if (ROOT / 'docs').exists() else []
+docs_after = sorted((str(p.relative_to(ROOT)), p.stat().st_size, p.stat().st_mtime_ns) for p in (ROOT / 'build' / 'static-site').rglob('*') if p.is_file()) if (ROOT / 'build' / 'static-site').exists() else []
 ok(docs_before == docs_after, '檢查前後 docs 沒有任何檔案變動')
 
 if fails:

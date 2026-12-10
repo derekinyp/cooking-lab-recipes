@@ -13,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 URL = (DOCS / 'shopping.html').resolve().as_uri()
 HOME = (DOCS / 'index.html').resolve().as_uri()
 CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'

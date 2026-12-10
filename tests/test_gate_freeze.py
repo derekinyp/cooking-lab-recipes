@@ -45,7 +45,7 @@ tail_ = sh[sh.index('\nif [ -f /workspace/cooking-system/pipeline/tools/lint_rec
 a = tail_.index('\nif [ -f /workspace/cooking-system/pipeline/tools/lint_recipe.py ]; then')
 b = tail_.index('\nfi\n', a) + len('\nfi\n')
 tail_ = tail_[:a] + tail_[b:]
-head = sh[:sh.index('\nrun test_search.js')]
+head = sh[:sh.index('\nrun ')]  # 真正的 run.sh 前段：到第一個 run 為止
 FREEZE = 'now=$(date +%s); echo "$((now-1)).0 $((now+60)).0 30.0" >> "$FREEZE_LOG"\n'
 
 def run_scenario(d, body):

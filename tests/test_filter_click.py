@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT = (ROOT / 'docs' / 'index.html').resolve().as_uri()
+DEFAULT = (ROOT / 'build' / 'static-site' / 'index.html').resolve().as_uri()
 URL = os.environ.get('FILTER_TEST_URL') or DEFAULT
 CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
 fails = []

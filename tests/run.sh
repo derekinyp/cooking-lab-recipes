@@ -47,6 +47,8 @@ run() {
   echo "失敗  $name（結束代碼 $c）"
   status=1
 }
+run build_site.py          python3 site/build_site.py
+run lint_taxonomy.py       python3 tools/lint_taxonomy.py
 run test_search.js          node tests/test_search.js
 run test_public_text.py     python3 tests/test_public_text.py
 run test_published_pages.py python3 tests/test_published_pages.py

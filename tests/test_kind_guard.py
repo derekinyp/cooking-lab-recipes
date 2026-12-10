@@ -13,11 +13,11 @@ def build(repo):
     p = subprocess.run([sys.executable, 'site/build_site.py'], cwd=repo, capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr
 def info(repo):
-    idx = (repo / 'docs/index.html').read_text(encoding='utf-8')
+    idx = (repo / 'build/static-site/index.html').read_text(encoding='utf-8')
     recs = json.loads(re.search(r'<script type="application/json" id="dish-index">([\s\S]*?)</script>', idx).group(1))
     return int(re.search(r'共 (\d+) 道', idx).group(1)), int(re.search(r'(\d+) 道家常菜', idx).group(1)), {r['s'] for r in recs}
 tmp = Path(tempfile.mkdtemp()); repo = tmp / 'repo'
-shutil.copytree(ROOT, repo, ignore=shutil.ignore_patterns('.git', 'docs', '__pycache__'))
+shutil.copytree(ROOT, repo, ignore=shutil.ignore_patterns('.git', 'build', 'node_modules', '__pycache__'))
 try:
     rc, out = build(repo); ok(rc == 0, '基準建置成功')
     n0, k0, s0 = info(repo)
@@ -32,7 +32,7 @@ try:
     n1, k1, s1 = info(repo)
     ok((n1, k1) == (n0, k0), f'基底不計入菜數（首頁「共 N 道」{n0}→{n1}、「N 道家常菜」{k0}→{k1}）')
     ok(s1 == s0 and 'lurou_shouqie' not in s1, '基底不在搜尋資料（dish-index）裡')
-    ok((repo / 'docs/recipes/lurou_shouqie.html').exists() and 'lurou_shouqie' not in (repo / 'docs/index.html').read_text(encoding='utf-8'), '基底頁面仍會產生，但首頁沒有任何連結指向它')
+    ok((repo / 'build/static-site/recipes/lurou_shouqie.html').exists() and 'lurou_shouqie' not in (repo / 'build/static-site/index.html').read_text(encoding='utf-8'), '基底頁面仍會產生，但首頁沒有任何連結指向它')
     # 反向：同一份檔改成 kind: dish 就會計入（確認測試真的在量這個開關）
     base['recipe']['kind'] = 'dish'; (repo / 'recipes/lurou_shouqie.ytower2020.yaml').write_text(dump(base), encoding='utf-8')
     rc, out = build(repo); n2, k2, s2 = info(repo)

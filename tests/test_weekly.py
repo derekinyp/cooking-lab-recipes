@@ -23,7 +23,7 @@ import yaml
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
 sys.path.insert(0, str(ROOT / 'site'))
 import build_site as B

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""食譜網站產生器：recipes/*.yaml（數字唯一來源）＋ site/content/*.yaml（白話說明，不含新數字）→ docs/ 靜態網站。
-用法：python3 site/build_site.py            # 產生 docs/
+"""食譜網站產生器：recipes/*.yaml（數字唯一來源）＋ site/content/*.yaml（白話說明，不含新數字）→ build/static-site/ 靜態網站（本機測試用）。
+用法：python3 site/build_site.py            # 產生 build/static-site/
       python3 site/build_site.py --fonts    # 另外重做字型子集（需要設計規範原始字型）
 """
 import hashlib, html, json, math, os, re, shutil, sys
@@ -16,7 +16,7 @@ from weekly import week_page, build_weekly_data, WEEK_HREF, WEEK_TITLE
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
-OUT = ROOT / 'docs'
+OUT = ROOT / 'build' / 'static-site'  # 舊靜態網站只供本機測試用（不進 git、不發布）；線上是 app/ 的 Cloudflare 動態版
 ASSET_VER = 'zd-1.2.1'
 E = lambda s: html.escape(str(s), quote=True)
 
@@ -1422,7 +1422,7 @@ def main():
             if r.get('to') and f'recipes/{r["to"]}.html' not in pages: continue
             pages[key] = redirect_page(f'{r["to"]}.html' if r.get('to') else '../index.html', r['title'])
     existing_ogs = {}
-    og_src_dir = OUT / 'assets' / 'photos'
+    og_src_dir = SITE / 'static' / 'photos'
     if og_src_dir.exists():
         for og in og_src_dir.glob('*.og.jpg'):
             existing_ogs[og.name] = og.read_bytes()

@@ -14,7 +14,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
 CAP = {1280: 70, 900: 70, 390: 114}
 fails = []; checked = 0
@@ -46,7 +46,7 @@ for f in allp:
     ok('top-back' not in nav, f'{nm}: 返回鍵不該在可捲動的導覽區裡')
     ok(re.search(r'<script src="(\.\./)?assets/nav\.js\?v=[0-9a-f]{10}" defer></script>', hdr) is not None, f'{nm}: 沒載入 nav.js')
 ok(n_hdr >= 380, f'有頁首的頁面只有 {n_hdr} 頁')
-ok((DOCS / 'assets/nav.js').exists(), 'docs/assets/nav.js 不存在')
+ok((DOCS / 'assets/nav.js').exists(), 'build/static-site/assets/nav.js 不存在')
 
 # ---------- 共用量測 ----------
 JS_INFO = """() => {

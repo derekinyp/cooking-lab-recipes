@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""掃描已建置網站（docs/*.html）上讀者看得到的字，擋下不該出現的廚具、溫度、補寫說明與家庭口吻。
+"""掃描已建置網站（build/static-site/*.html）上讀者看得到的字，擋下不該出現的廚具、溫度、補寫說明與家庭口吻。
 參考食譜的原題（src-list）不計。結束代碼：0 通過、1 失敗。"""
 import html, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 SKIP = re.compile(r'<(script|style)[^>]*>.*?</\1>|<ol class="(?:card )?src-list">.*?</ol>', re.S)
 EQUIP = re.compile(r'烤箱|氣炸鍋|蒸籠|上屜|溫度計|tabletop burner')
 # 「秤」只在叫人去用秤時算；「不用秤」「沒有秤也能」「無秤」是核准寫法

@@ -54,15 +54,10 @@ for (const f of staticFiles) {
 // Fuse.js
 total += copyRecursive(path.join(ROOT_DIR, 'site', 'vendor', 'fuse.min.js'), path.join(DEST, 'fuse.min.js'));
 
-// 圖示與食譜照片（直接用 WebP 原圖與縮圖，免 R2、免綁信用卡）
+// 圖示與食譜照片（WebP 原圖、縮圖與 LINE 分享用 .og.jpg 都在 site/static/photos，免 R2、免綁信用卡）
 total += copyRecursive(path.join(ROOT_DIR, 'site', 'static', 'icons'), path.join(DEST, 'icons'));
 total += copyRecursive(path.join(ROOT_DIR, 'site', 'static', 'photos'), path.join(DEST, 'photos'));
 
-// 若 docs/assets/photos 有 OG 圖也一併帶上（LINE 分享縮圖）
-const docsPhotos = path.join(ROOT_DIR, 'docs', 'assets', 'photos');
-if (fs.existsSync(docsPhotos)) {
-  total += copyRecursive(docsPhotos, path.join(DEST, 'photos'), (p) => p.endsWith('.og.jpg'));
-}
 
 console.log(`[prepare-assets] Copied ${total} static asset files -> ${path.relative(ROOT_DIR, DEST)}`);
 if (total > 19000) {

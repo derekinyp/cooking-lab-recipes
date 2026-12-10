@@ -4,7 +4,7 @@
 import html, json, re, sys, yaml
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 TW = yaml.safe_load((ROOT / 'vocab' / 'tw_terms.yaml').read_text(encoding='utf-8'))
 SKIP = re.compile(r'<(script|style)[^>]*>.*?</\1>|<ol class="(?:card )?src-list">.*?</ol>', re.S)
 CN_CELL = re.compile(r'<td class="cn-eq">.*?</td>', re.S)

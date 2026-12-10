@@ -1,7 +1,7 @@
-// 實際跑首頁的搜尋：用產生好的 docs/ 裡的搜尋資料、讀音表與 Fuse.js，確認常見打法都找得到對的菜。
+// 實際跑首頁的搜尋：用產生好的 build/static-site/ 裡的搜尋資料、讀音表與 Fuse.js，確認常見打法都找得到對的菜。
 // 用法：node tests/test_search.js   （先跑 python3 site/build_site.py）
 const fs = require('fs'), path = require('path');
-const D = path.join(__dirname, '..', 'docs');
+const D = path.join(__dirname, '..', 'build', 'static-site');
 const Fuse = require(path.join(D, 'assets', 'fuse.min.js'));
 const ZDFind = require(path.join(D, 'assets', 'find.js'));
 const html = fs.readFileSync(path.join(D, 'index.html'), 'utf8');

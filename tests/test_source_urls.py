@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """來源網址檢查（2026-12-04 19:11 改為「逐字相符」；19:40 去掉例外檔）：
 - 清單上的來源（catalog.yaml 的 sources；沒有就用各批菜單 runs-b*/menu-batch-*.yaml 的 sources）是唯一來源。
-  已上架的食譜檔（recipes/*.yaml）與頁面（docs/recipes/*.html）列的來源網址集合，必須與清單**完全相同**：
+  已上架的食譜檔（recipes/*.yaml）與頁面（build/static-site/recipes/*.html）列的來源網址集合，必須與清單**完全相同**：
   不可多、不可少、不可換。
 - 一律拒絕 shturl.cc 這類假短網址。
 結束代碼：0 通過、1 失敗。"""
@@ -9,7 +9,7 @@ import glob, os, re, sys, yaml
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 CATALOG = Path(os.environ.get('RECIPE_CATALOG') or '/workspace/cooking-system/plans/recipe-batches/catalog.yaml')
 BAD_HOSTS = {'shturl.cc', 'www.shturl.cc'}
 fails = []

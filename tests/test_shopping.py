@@ -16,7 +16,7 @@ import yaml
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 sys.path.insert(0, str(ROOT / 'site')); sys.path.insert(0, str(ROOT / 'tools'))
 import ext_data_check as D
 import build_site as B

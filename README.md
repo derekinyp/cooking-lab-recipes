@@ -21,7 +21,7 @@
 - `tools/backfill_*.py`、`vocab/backfill_defaults.yaml`：補寫缺漏資料的工具與常識表（外部模型出草稿，程式驗證才寫入：不覆蓋來源數字、火候必須在詞表、食安數字只能用 USDA 表）。
 - `tests/test_public_text.py`：建置後掃描所有頁面使用者看得到的字，過程用語、大陸用語、Notion 一律必須是 0 筆；也檢查卡片格式與時間、辣度標籤。
 - `tests/test_tw_and_backfill.py`：用語表與補寫驗證器的單元測試。
-- `docs/`：產生好的網頁，GitHub Pages 直接發布這個資料夾。
+- `build/static-site/`：site/build_site.py 產生的舊版靜態網頁，只給本機 tests/run.sh 測試用，不進 git、不發布（線上是 app/ 的 Cloudflare 動態版）。
 
 ## 重新產生網頁
 

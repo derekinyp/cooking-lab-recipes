@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """「你可能也想做」（F13 上網站）測試。
 一、規則檢查（不開瀏覽器）：
-  - 每一筆推薦都指向網站上有的食譜頁（docs/recipes/<slug>.html）；不推薦自己；最多 5 道；不重複。
+  - 每一筆推薦都指向網站上有的食譜頁（build/static-site/recipes/<slug>.html）；不推薦自己；最多 5 道；不重複。
   - 不推薦甲魚、田雞、蟲類。
   - 總菜單 120 道裡有相近菜的菜（主要層）：每筆推薦相似度 ≥ 4（做法 3＋味型 2＋主料 2），推薦的也在總菜單裡。
   - 總菜單裡單獨一格的 22 道（沒有任何 ≥4 分的相近菜），和其他已上架的菜（補充層）：每筆推薦和這道菜在補充層同一群、補充層相似度 ≥ 0.30；推薦可以是總菜單裡的菜（跨層）。
@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 F13 = Path('/workspace/cooking-system/plans/extensions/f13')
-DOCS = ROOT / 'docs'
+DOCS = ROOT / 'build' / 'static-site'
 CHROME = os.environ.get('CHROME_BIN') or '/usr/bin/google-chrome'
 FORBIDDEN = ('甲魚', '鱉', '田雞', '青蛙', '蟲', '蠶蛹', '蟬', '蝗')
 fails, checked = [], 0
