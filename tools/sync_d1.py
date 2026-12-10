@@ -1,0 +1,862 @@
+#!/usr/bin/env python3
+"""振達廚房 Plan A：Git YAML → Cloudflare D1 (SQLite) 增量同步工具。
+
+特色：
+  1. 直接重用 site/build_site.py、site/shopping.py、site/fridge.py、site/weekly.py 的邏輯，
+     確保動態網站與靜態站規則、文案、換算、流程圖 100% 一致。
+  2. 只寫入內容與分析表（recipes、dim_*、recipe_*、app_blobs、sync_meta），
+     絕不覆蓋或刪除任何使用者／家庭動態資料表（users、meal_plans、shopping_state、cook_logs 等）。
+  3. 支援雜湊增量同步（--incremental），省下 Cloudflare D1 免費版每日 10 萬列寫入額度。
+
+用法：
+  python3 tools/sync_d1.py --out-dir app/.sync-cache/sql --full
+  python3 tools/sync_d1.py --sqlite-db app/.sync-cache/local.sqlite --full
+  python3 tools/sync_d1.py --d1-remote --incremental
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = ROOT / "site"
+APP_DIR = ROOT / "app"
+sys.path.insert(0, str(SITE_DIR))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import build_site as BS  # noqa: E402
+import fridge as FR  # noqa: E402
+import shopping as SH  # noqa: E402
+import weekly as WK  # noqa: E402
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def git_sha() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+    except Exception:
+        return "local"
+
+
+def sql_val(v) -> str:
+    if v is None:
+        return "NULL"
+    if isinstance(v, bool):
+        return "1" if v else "0"
+    if isinstance(v, (int, float)):
+        return str(v)
+    s = str(v).replace("'", "''")
+    return f"'{s}'"
+
+
+def sha256_obj(obj) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
+
+
+def rewrite_detail_html(full_html: str) -> str:
+    """從 build_site.recipe_page() 抽出 <main>...</main> 內容並轉成動態路由路徑。"""
+    m = re.search(r"<main\b[^>]*>(.*)</main>", full_html, re.S)
+    body = m.group(1).strip() if m else full_html
+    # 路徑正規化：../assets/ -> /assets/、../conversions.html -> /conversions、recipes/xxx.html -> /recipes/xxx
+    body = body.replace('src="../assets/', 'src="/assets/')
+    body = body.replace('href="../assets/', 'href="/assets/')
+    body = body.replace('href="../conversions.html"', 'href="/conversions"')
+    body = body.replace('href="../seasonings.html"', 'href="/seasonings"')
+    body = body.replace('href="../index.html"', 'href="/"')
+    body = re.sub(r'href="(?:\.\./)?recipes/([A-Za-z0-9_-]+)\.html"', r'href="/recipes/\1"', body)
+    return body
+
+
+def resolve_cuisine_family(m: dict, plan: dict, cuisines_by_id: dict) -> str:
+    west = set(plan.get("west_cuisines") or [])
+    cuis = [
+        c["id"]
+        for c in (m["r"].get("cuisine") or [])
+        if isinstance(c, dict) and str(c.get("id", "")).startswith("cuisine/")
+    ]
+    cid = cuis[0] if cuis else None
+    if not cid:
+        return "中式"
+    cur = cid
+    seen = set()
+    while cur and cur not in seen:
+        seen.add(cur)
+        entry = cuisines_by_id.get(cur) or {}
+        if cur in west or entry.get("group") == "西菜":
+            return "歐美經典"
+        if cur.startswith("cuisine/japanese"):
+            return "日本"
+        if cur.startswith("cuisine/korean"):
+            return "韓國"
+        cur = entry.get("broader")
+    return "中式"
+
+
+def build_all_weekly_rows(dishes, plan, rules, waits):
+    """為每一道上架菜建立完整排菜中繼資料（包含辣度／廚具標記，讓家庭設定面板可動態覆蓋規則）。"""
+    V = FR.Vocab()
+    fams: dict[str, int] = {}
+    rows: dict[str, dict] = {}
+    fav_default = set(rules.get("favorites") or [])
+    eqmap = rules["equipment_class"]
+    att = [WK.EQ.index(x) for x in rules["attended_equipment"]]
+    forbidden_terms = rules["forbidden_name_terms"]
+
+    for m in dishes:
+        fk = WK.main_families(m, V, BS._concepts)
+        for k in fk:
+            fams.setdefault(k, len(fams))
+        t = WK.total_min_of(m)
+        if t is None:
+            continue
+        pf = WK.profile(m, rules, waits)
+        soup = WK.is_soup(m, rules)
+        staple = any(term in m["name"] for term in rules["staple_name_terms"])
+        sp_mode = WK.spice_mode(m)
+        heat_hits = WK.heat_hits(m, V, rules, BS._concepts)
+        sp_nature = WK.spicy_by_nature(m, V, rules, BS._concepts)
+        text = m["name"] + "".join((i.get("label") or "") for i in m["flat"]["ings"])
+        is_forbidden = any(term in text for term in forbidden_terms)
+
+        used_tools = set()
+        used_eq = set()
+        for a in m["flat"]["actions"]:
+            tl = a.get("tool")
+            for x in (tl if isinstance(tl, list) else [tl]):
+                if x:
+                    used_tools.add(x)
+                    if x in eqmap:
+                        used_eq.add(eqmap[x])
+        allowed_set = set(rules["allowed_tools"])
+        disallowed_tools = sorted(used_tools - allowed_set)
+
+        heat = sum(x for _, x in pf["g"])
+        sv = (m["r"].get("servings") or {}).get("value")
+        rows[m["slug"]] = {
+            "s": m["slug"],
+            "n": m["name"],
+            "t": t,
+            "f": sorted(fams[k] for k in fk),
+            "r": BS.region_label(m, plan),
+            "fav": 1 if m["slug"] in fav_default else 0,
+            "k": "s" if soup else "d",
+            "p": pf["p"],
+            "g": pf["g"],
+            "st": 1 if (staple and not soup) else 0,
+            "wb": pf["wb"],
+            "wa": pf["wa"],
+            "wbl": pf["wbl"],
+            "wal": pf["wal"],
+            "sv": (int(sv) if sv and float(sv) == int(sv) else sv) if sv else None,
+            "q": 1 if (soup and (any(e == 3 for e, _ in pf["g"]) or heat <= rules["soup_quick_heat_min"])) else 0,
+            "h": pf["p"] + sum(x for e, x in pf["g"] if e in att),
+            "rc": 1 if (soup and any(e == 3 for e, _ in pf["g"])) else 0,
+            "ec": 1 if (soup and pf["g"] and all(e == 3 for e, _ in pf["g"])) else 0,
+            # 動態規則覆蓋用欄位
+            "sp": sp_mode,
+            "sh": 1 if heat_hits else 0,
+            "sn": 1 if sp_nature else 0,
+            "fb": 1 if is_forbidden else 0,
+            "dt": disallowed_tools,
+            "eq": sorted(used_eq),
+            "th": (BS.dish_photo(m["slug"]) or {}).get("thumb", ""),
+            "cm": BS.card_meta(m),
+            "tag": m["tag"],
+        }
+
+    fam_list = [k for k, _ in sorted(fams.items(), key=lambda kv: kv[1])]
+    return rows, fam_list
+
+
+def collect_dataset() -> dict:
+    """讀取全站 YAML 並整理成準備寫入 D1 的結構化資料集。"""
+    order_pref = yaml.safe_load((SITE_DIR / "order.yaml").read_text(encoding="utf-8")) or []
+    plan = yaml.safe_load((SITE_DIR / "plan.yaml").read_text(encoding="utf-8")) or {}
+    al = BS.load_aliases()
+    weeklies = BS.load_weekly()
+
+    # 載入詞表原檔做維度表
+    ing_vocab = yaml.safe_load((ROOT / "vocab" / "ingredients.yaml").read_text(encoding="utf-8")) or {}
+    tech_vocab = yaml.safe_load((ROOT / "vocab" / "techniques.yaml").read_text(encoding="utf-8")) or {}
+    cuis_vocab = yaml.safe_load((ROOT / "vocab" / "cuisines.yaml").read_text(encoding="utf-8")) or {}
+    ing_meta = yaml.safe_load((ROOT / "vocab" / "ingredient_meta.yaml").read_text(encoding="utf-8")) or {}
+    meta_by_c = {i["concept"]: i for i in ing_meta.get("items") or []}
+    cat_mode = {c["name"]: c["list_mode"] for c in ing_meta.get("categories") or []}
+
+    ing_by_id = {c["id"]: c for c in ing_vocab.get("concepts") or []}
+    trad_concepts = (cuis_vocab.get("tradition") or {}).get("concepts") or []
+    reg_concepts = (cuis_vocab.get("region") or {}).get("concepts") or []
+    cuis_by_id = {c["id"]: c for c in trad_concepts + reg_concepts}
+
+    def canon_ing(cid: str | None) -> str | None:
+        if not cid:
+            return None
+        cur, seen = cid, set()
+        while cur and cur not in seen:
+            seen.add(cur)
+            nxt = (ing_by_id.get(cur) or {}).get("alias_of")
+            if not nxt or nxt == cur:
+                return cur
+            cur = nxt
+        return cid
+
+    # 建置所有上架食譜模型（與 build_site.py 完全一致）
+    paths = [p for p in sorted((ROOT / "recipes").glob("*.yaml")) if p.name.split(".")[0] in order_pref]
+    models = [BS.build_model(p) for p in paths]
+    models.sort(key=lambda m: (order_pref.index(m["slug"]) if m["slug"] in order_pref else 9999, m["slug"]))
+    dishes = [m for m in models if (m["r"].get("kind") or "dish") == "dish"]
+    by_slug = {m["slug"]: m for m in dishes}
+
+    # 填入 ALSO_LIKE_MODELS 讓 recipe_page() 正確輸出「你可能也想做」
+    BS.ALSO_LIKE_MODELS.clear()
+    BS.ALSO_LIKE_MODELS.update(by_slug)
+    BS.ALSO_LIKE_PLAN.clear()
+    BS.ALSO_LIKE_PLAN.update(plan)
+    if weeklies:
+        BS.WEEKLY_HREF = "new.html"
+
+    # 重用現有模組算出買菜清單、冰箱找菜、一週菜單資料
+    shop_data = SH.build_shopping_data(
+        dishes, BS.VZH, BS.unit_word, lambda m: BS.search_record(m, al), lambda m: BS.region_label(m, plan)
+    )
+    shop_by_slug = {d["s"]: d for d in shop_data["dishes"]}
+
+    fridge_data = FR.build_fridge_data(
+        dishes, BS.VZH, BS.VALT, BS._concepts, lambda m: BS.region_label(m, plan), BS.card_meta, BS.s2t
+    )
+    fridge_by_slug = {d["s"]: d for d in fridge_data["dishes"]}
+
+    rules = WK.load_rules()
+    waits = WK.load_waits()
+    weekly_rows, weekly_fams = build_all_weekly_rows(dishes, plan, rules, waits)
+
+    # 統計 facets 結構
+    BS.GRP_SUBS.clear()
+    BS.CUIS_N.clear()
+    BS.CUIS_WEST.clear()
+    facets_by_slug = {}
+    for m in dishes:
+        facets_by_slug[m["slug"]] = BS.dish_facets(m, plan)
+
+    facet_groups = []
+    for key, label in BS.FACET_GROUPS:
+        if key == "grp":
+            subs = {
+                BS.GRP_EIGHT: BS.EIGHT,
+                BS.GRP_WEST: sorted(
+                    BS.GRP_SUBS.get(BS.GRP_WEST, {}), key=lambda c: (-BS.GRP_SUBS[BS.GRP_WEST][c], c)
+                ),
+            }
+            facet_groups.append(
+                {
+                    "key": key,
+                    "label": label,
+                    "top": [
+                        {"value": g, "label": g, "count": sum(1 for fc in facets_by_slug.values() if g in fc[key])}
+                        for g in BS.GRP_TOP
+                    ],
+                    "subs": {
+                        g: [
+                            {
+                                "value": f"{g}/{c}",
+                                "label": c,
+                                "count": sum(1 for fc in facets_by_slug.values() if f"{g}/{c}" in fc[key]),
+                            }
+                            for c in subs[g]
+                        ]
+                        for g in (BS.GRP_EIGHT, BS.GRP_WEST)
+                    },
+                }
+            )
+        else:
+            vals = BS.facet_order(key, {v for fc in facets_by_slug.values() for v in fc[key]})
+            facet_groups.append(
+                {
+                    "key": key,
+                    "label": label,
+                    "options": [
+                        {"value": v, "label": v, "count": sum(1 for fc in facets_by_slug.values() if v in fc[key])}
+                        for v in vals
+                    ],
+                }
+            )
+
+    ts = now_iso()
+    recipes_out = []
+
+    for idx, m in enumerate(dishes):
+        slug = m["slug"]
+        fc = facets_by_slug[slug]
+        rec = BS.search_record(m, al)
+        g_name, g_sub = BS.region_parts(m, plan)
+        photo = BS.dish_photo(slug)
+        ov = m["ov"]
+        r = m["r"]
+        card_text = (
+            BS.pub_ok(ov.get("card"), m["rid"] + " card")
+            or BS.pub_ok(m["clean"](r.get("summary") or ""), m["rid"] + " summary")
+            or ""
+        )
+        intro = (
+            BS.pub_ok(ov.get("intro"), m["rid"] + " intro")
+            or BS.pub_ok(m["clean"](r.get("summary") or ""), m["rid"] + " summary")
+            or ""
+        )
+        variant = BS.pub_ok(ov.get("variant"), m["rid"] + " variant") or (
+            BS.pub_ok(m["clean"](r.get("variant")), m["rid"] + " variant") if r.get("variant") else ""
+        )
+        sv = (r.get("servings") or {}).get("value")
+        spm = (ov.get("spice") or {}).get("mode", "none")
+
+        # 組合可快速 SQL LIKE 搜尋的文字欄（繁體、簡體、別名、大陸別名、食材、食材別名、拼音）
+        blob_tokens = (
+            [rec["n"]]
+            + rec.get("a", [])
+            + rec.get("ax", [])
+            + rec.get("z", [])
+            + rec.get("i", [])
+            + rec.get("ia", [])
+            + rec.get("mi", [])
+            + rec.get("p", [])
+            + rec.get("pi", [])
+        )
+        search_blob = " ".join(dict.fromkeys(str(x).lower() for x in blob_tokens if x))
+
+        # 抽出食譜步驟計時中繼資料
+        steps_meta = []
+        for a in m["order"]:
+            aid = a["id"]
+            step_no = m["num"][aid]
+            du = (a.get("params") or {}).get("duration") or {}
+            min_s = du.get("min_s")
+            max_s = du.get("max_s")
+            if min_s is not None or max_s is not None:
+                steps_meta.append(
+                    {
+                        "step": step_no,
+                        "actionId": aid,
+                        "title": BS.step_title(a, m),
+                        "min_s": min_s,
+                        "max_s": max_s,
+                        "raw": du.get("raw") or BS.fmt_dur(du) or "",
+                    }
+                )
+
+        # 你可能也想做清單
+        also_like = []
+        for al_item in (BS.ALSO_LIKE.get(slug) or {}).get("recs") or []:
+            rm = by_slug.get(al_item["slug"])
+            if not rm or rm["slug"] == slug:
+                continue
+            also_like.append(
+                {
+                    "slug": rm["slug"],
+                    "name": rm["name"],
+                    "region": BS.region_label(rm, plan),
+                    "meta": BS.card_meta(rm),
+                    "tag": rm["tag"],
+                    "thumb": (BS.dish_photo(rm["slug"]) or {}).get("thumb", ""),
+                }
+            )
+
+        # 完整食譜頁 <main> HTML（重用 build_site.recipe_page，確保白話、SVG 流程圖、時間安排完全一致）
+        detail_html = rewrite_detail_html(BS.recipe_page(m))
+
+        # 正規化食材與步驟（供動態菜系分析與 SQL 查詢）
+        norm_ings = []
+        for ing in m["flat"]["ings"]:
+            cs = BS._concepts(ing)
+            primary_c = cs[0] if cs else None
+            q = ing.get("qty") or {}
+            val = q.get("value")
+            if isinstance(val, bool) or not isinstance(val, (int, float)):
+                val = None
+            norm_ings.append(
+                {
+                    "concept_id": primary_c,
+                    "concept_canonical": canon_ing(primary_c),
+                    "label": BS.s2t(ing.get("label") or ""),
+                    "role": ing.get("role") or "",
+                    "optional": 1 if ing.get("optional") else 0,
+                    "qty_value": val,
+                    "qty_unit": q.get("unit"),
+                    "qty_qualitative": q.get("qualitative"),
+                }
+            )
+
+        norm_steps = []
+        for seq_i, a in enumerate(m["order"], start=1):
+            tid = a.get("technique")
+            tg = BS.tech_group(tid) if tid and (BS.VFACET.get(tid) or {}).get("phase") in ("cook", "finish") else None
+            p = a.get("params") or {}
+            du = p.get("duration") or {}
+            tl = a.get("tool")
+            tool_id = tl[0] if isinstance(tl, list) and tl else (tl if isinstance(tl, str) else None)
+            norm_steps.append(
+                {
+                    "action_id": a["id"],
+                    "seq": seq_i,
+                    "technique_id": tid,
+                    "tech_group": tg,
+                    "tool_id": tool_id,
+                    "heat_level": (p.get("heat") or {}).get("level"),
+                    "duration_min_s": du.get("min_s"),
+                    "duration_max_s": du.get("max_s"),
+                }
+            )
+
+        norm_cuis = []
+        for c in r.get("cuisine") or []:
+            if isinstance(c, dict) and c.get("id"):
+                norm_cuis.append(
+                    {
+                        "cuisine_id": c["id"],
+                        "is_primary": 1 if c.get("claim") == "primary" else 0,
+                    }
+                )
+
+        row_core = {
+            "slug": slug,
+            "recipe_id": m["rid"],
+            "name": m["name"],
+            "variant": variant or "",
+            "summary": BS.pub_ok(m["clean"](r.get("summary") or ""), m["rid"] + " summary") or "",
+            "card_text": card_text,
+            "intro": intro,
+            "region_label": BS.region_label(m, plan),
+            "region_group": g_name,
+            "region_sub": g_sub or "",
+            "cuisine_family": resolve_cuisine_family(m, plan, cuis_by_id),
+            "time_tag": m["tag"],
+            "total_min": BS.total_min(m),
+            "servings": float(sv) if sv is not None else None,
+            "servings_text": BS.servings_text(m),
+            "spice_mode": spm,
+            "card_meta": BS.card_meta(m),
+            "has_photo": 1 if photo else 0,
+            "thumb_file": photo["thumb"] if photo else "",
+            "photo_file": photo["full"] if photo else "",
+            "order_idx": idx,
+            "is_published": 1,
+            "is_dish": 1,
+            "facets_json": json.dumps(fc, ensure_ascii=False, separators=(",", ":")),
+            "search_json": json.dumps(rec, ensure_ascii=False, separators=(",", ":")),
+            "search_blob": search_blob,
+            "shopping_json": json.dumps(shop_by_slug[slug], ensure_ascii=False, separators=(",", ":"))
+            if slug in shop_by_slug
+            else None,
+            "fridge_json": json.dumps(fridge_by_slug[slug], ensure_ascii=False, separators=(",", ":"))
+            if slug in fridge_by_slug
+            else None,
+            "weekly_json": json.dumps(weekly_rows[slug], ensure_ascii=False, separators=(",", ":"))
+            if slug in weekly_rows
+            else None,
+            "detail_html": detail_html,
+            "steps_meta_json": json.dumps(steps_meta, ensure_ascii=False, separators=(",", ":")),
+            "also_like_json": json.dumps(also_like, ensure_ascii=False, separators=(",", ":")),
+            "norm_ings": norm_ings,
+            "norm_steps": norm_steps,
+            "norm_cuis": norm_cuis,
+        }
+        row_core["content_hash"] = sha256_obj(row_core)
+        row_core["updated_at"] = ts
+        recipes_out.append(row_core)
+
+    # 維度表資料
+    dim_ingredients = []
+    for c in ing_vocab.get("concepts") or []:
+        cid = c["id"]
+        mt = meta_by_c.get(cid) or {}
+        cat = mt.get("category") or ""
+        dim_ingredients.append(
+            {
+                "id": cid,
+                "zh": BS.s2t(c.get("zh") or cid),
+                "alt_json": json.dumps([BS.s2t(x) for x in (c.get("alt") or [])], ensure_ascii=False),
+                "broader": c.get("broader"),
+                "alias_of": c.get("alias_of"),
+                "category": cat,
+                "list_mode": cat_mode.get(cat, ""),
+                "is_staple": 1 if mt.get("staple") else 0,
+            }
+        )
+
+    dim_techniques = []
+    for c in tech_vocab.get("concepts") or []:
+        cid = c["id"]
+        phase = (c.get("facets") or {}).get("phase") or ""
+        tg = BS.tech_group(cid) if phase in ("cook", "finish") else ""
+        dim_techniques.append(
+            {
+                "id": cid,
+                "zh": BS.s2t(c.get("zh") or cid),
+                "broader": c.get("broader"),
+                "phase": phase,
+                "tech_group": tg or "",
+            }
+        )
+
+    dim_cuisines = []
+    for c in trad_concepts:
+        dim_cuisines.append(
+            {"id": c["id"], "zh": BS.s2t(c.get("zh") or c["id"]), "axis": "tradition", "cuisine_group": c.get("group") or ""}
+        )
+    for c in reg_concepts:
+        dim_cuisines.append(
+            {"id": c["id"], "zh": BS.s2t(c.get("zh") or c["id"]), "axis": "region", "cuisine_group": c.get("group") or ""}
+        )
+
+    # 最新食譜分組
+    new_groups = []
+    for stem, wk in reversed(weeklies):
+        items = []
+        for it in list(wk.get("dishes") or []) + list(wk.get("west") or []):
+            m = by_slug.get(it["slug"])
+            if not m:
+                continue
+            items.append(
+                {
+                    "slug": m["slug"],
+                    "name": m["name"],
+                    "total_min": BS.total_min(m),
+                    "tag": m["tag"],
+                    "region": BS.region_label(m, plan),
+                }
+            )
+        if items:
+            new_groups.append({"stem": stem, "label": "最新加入" if not new_groups else "先前加入", "items": items})
+
+    redirects_raw = (
+        yaml.safe_load((SITE_DIR / "redirects.yaml").read_text(encoding="utf-8")) or {}
+        if (SITE_DIR / "redirects.yaml").exists()
+        else {}
+    )
+
+    # 共用查表 blobs（與食譜本體分離，讓 Worker 1 次查詢拿完共用字典）
+    blobs = {
+        "facets_meta": {"groups": facet_groups, "total": len(recipes_out), "tags": BS.TAGS},
+        "shopping_meta": {
+            "cats": shop_data["cats"],
+            "con": shop_data["con"],
+            "merge": shop_data["merge"],
+            "small": shop_data["small"],
+        },
+        "fridge_data": fridge_data,
+        "weekly_meta": {
+            "fam": weekly_fams,
+            "defaults": {
+                "days": rules["days"],
+                "weekend": [rules["days"].index(d) for d in rules["weekend_days"]],
+                "weeknight_dishes": int(rules["weeknight_dishes"]),
+                "weeknight_soups": int(rules["weeknight_soups"]),
+                "weekend_dishes": int(rules["weekend_dishes"]),
+                "weekend_soups": int(rules["weekend_soups"]),
+                "weekday_max_min": int(rules["weekday_max_min"]),
+                "weeknight_total_max_min": int(rules["weeknight_total_max_min"]),
+                "weekend_max_min": int(rules["weekend_max_min"]),
+                "weekend_night_hands_max_min": int(rules["weekend_night_hands_max_min"]),
+                "dinner_time": str(rules["dinner_time"]),
+                "earliest_start": str(rules["earliest_start"]),
+                "weekend_earliest_start": str(rules["weekend_earliest_start"]),
+                "menu_servings": int(rules["menu_servings"]),
+                "rice_mode": rules["rice_mode"],
+                "rice_cooker_min": int(rules["rice_cooker_min"]),
+                "burners": int(rules["burners"]),
+                "one_wok_per_night": bool(rules["one_wok_per_night"]),
+                "early_cooker_soup": bool(rules["early_cooker_soup"]),
+                "early_cooker_hands_max_min": int(rules["early_cooker_hands_max_min"]),
+                "weekend_prefer_long": bool(rules["weekend_prefer_long"]),
+                "favorite_boost": rules["favorite_boost"],
+                "weekend_long_boost": rules["weekend_long_boost"],
+                "soup_quick_boost": rules["soup_quick_boost"],
+                "staple_weight": rules["staple_weight"],
+                "attended": [WK.EQ.index(x) for x in rules["attended_equipment"]],
+                "eq": ["炒鍋", "平底鍋", "湯鍋", "電鍋"],
+                "favorites": list(rules.get("favorites") or []),
+                "wkExclude": sorted(rules.get("weeknight_exclude_slugs") or []),
+            },
+        },
+        "conversions": BS.CONV,
+        "conv_client": [[it.get("g_per_tbsp"), it.get("g_per_piece"), it.get("piece")] for it in BS.CONV["items"]],
+        "seasonings": BS.SEASONINGS,
+        "new_recipes": {"total": len(recipes_out), "groups": new_groups},
+        "redirects": redirects_raw,
+    }
+
+    return {
+        "generated_at": ts,
+        "repo_sha": git_sha(),
+        "recipes": recipes_out,
+        "dim_ingredients": dim_ingredients,
+        "dim_techniques": dim_techniques,
+        "dim_cuisines": dim_cuisines,
+        "blobs": blobs,
+    }
+
+
+def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int = 25) -> tuple[list[str], dict, dict]:
+    """產生 D1 SQL（可為全量或依 content_hash 增量），絕不碰使用者資料表。"""
+    prev_recipes = (prev_state or {}).get("recipes") or {}
+    prev_blobs = (prev_state or {}).get("blobs") or {}
+    prev_dims_hash = (prev_state or {}).get("dims_hash") or ""
+
+    new_state = {
+        "recipes": {r["slug"]: r["content_hash"] for r in dataset["recipes"]},
+        "blobs": {},
+        "dims_hash": sha256_obj(
+            {
+                "i": dataset["dim_ingredients"],
+                "t": dataset["dim_techniques"],
+                "c": dataset["dim_cuisines"],
+            }
+        ),
+    }
+
+    stats = {"recipes_upserted": 0, "recipes_deleted": 0, "blobs_upserted": 0, "dims_updated": False}
+    chunks: list[str] = []
+
+    # 1. 刪除已下架食譜
+    cur_slugs = set(new_state["recipes"].keys())
+    removed = sorted(set(prev_recipes.keys()) - cur_slugs)
+    if removed:
+        stmts = []
+        for s in removed:
+            stmts.append(f"DELETE FROM recipe_ingredients WHERE recipe_slug = {sql_val(s)};")
+            stmts.append(f"DELETE FROM recipe_steps WHERE recipe_slug = {sql_val(s)};")
+            stmts.append(f"DELETE FROM recipe_cuisines WHERE recipe_slug = {sql_val(s)};")
+            stmts.append(f"DELETE FROM recipes WHERE slug = {sql_val(s)};")
+        chunks.append("\n".join(stmts))
+        stats["recipes_deleted"] = len(removed)
+
+    # 2. 維度表（有變動才更新）
+    if new_state["dims_hash"] != prev_dims_hash:
+        stats["dims_updated"] = True
+        dim_stmts = ["DELETE FROM dim_ingredients;", "DELETE FROM dim_techniques;", "DELETE FROM dim_cuisines;"]
+        for d in dataset["dim_ingredients"]:
+            dim_stmts.append(
+                "INSERT INTO dim_ingredients (id, zh, alt_json, broader, alias_of, category, list_mode, is_staple) VALUES ("
+                + ", ".join(
+                    sql_val(d[k])
+                    for k in ("id", "zh", "alt_json", "broader", "alias_of", "category", "list_mode", "is_staple")
+                )
+                + ");"
+            )
+        for d in dataset["dim_techniques"]:
+            dim_stmts.append(
+                "INSERT INTO dim_techniques (id, zh, broader, phase, tech_group) VALUES ("
+                + ", ".join(sql_val(d[k]) for k in ("id", "zh", "broader", "phase", "tech_group"))
+                + ");"
+            )
+        for d in dataset["dim_cuisines"]:
+            dim_stmts.append(
+                "INSERT INTO dim_cuisines (id, zh, axis, cuisine_group) VALUES ("
+                + ", ".join(sql_val(d[k]) for k in ("id", "zh", "axis", "cuisine_group"))
+                + ");"
+            )
+        # 切塊避免單一 SQL 檔過大（D1 單檔建議 < 1MB）
+        for i in range(0, len(dim_stmts), 250):
+            chunks.append("\n".join(dim_stmts[i : i + 250]))
+
+    # 3. 變更的食譜（分塊每塊 chunk_size 道，避免超過 D1 單次請求大小限制）
+    changed_recipes = [r for r in dataset["recipes"] if prev_recipes.get(r["slug"]) != r["content_hash"]]
+    recipe_cols = (
+        "slug",
+        "recipe_id",
+        "name",
+        "variant",
+        "summary",
+        "card_text",
+        "intro",
+        "region_label",
+        "region_group",
+        "region_sub",
+        "cuisine_family",
+        "time_tag",
+        "total_min",
+        "servings",
+        "servings_text",
+        "spice_mode",
+        "card_meta",
+        "has_photo",
+        "thumb_file",
+        "photo_file",
+        "order_idx",
+        "is_published",
+        "is_dish",
+        "facets_json",
+        "search_json",
+        "search_blob",
+        "shopping_json",
+        "fridge_json",
+        "weekly_json",
+        "detail_html",
+        "steps_meta_json",
+        "also_like_json",
+        "content_hash",
+        "updated_at",
+    )
+    cols_sql = ", ".join(recipe_cols)
+
+    for i in range(0, len(changed_recipes), chunk_size):
+        batch = changed_recipes[i : i + chunk_size]
+        stmts = []
+        for r in batch:
+            vals = ", ".join(sql_val(r[c]) for c in recipe_cols)
+            stmts.append(f"INSERT OR REPLACE INTO recipes ({cols_sql}) VALUES ({vals});")
+            stmts.append(f"DELETE FROM recipe_ingredients WHERE recipe_slug = {sql_val(r['slug'])};")
+            for ing in r["norm_ings"]:
+                stmts.append(
+                    "INSERT INTO recipe_ingredients (recipe_slug, concept_id, concept_canonical, label, role, optional, qty_value, qty_unit, qty_qualitative) VALUES ("
+                    + ", ".join(
+                        [
+                            sql_val(r["slug"]),
+                            sql_val(ing["concept_id"]),
+                            sql_val(ing["concept_canonical"]),
+                            sql_val(ing["label"]),
+                            sql_val(ing["role"]),
+                            sql_val(ing["optional"]),
+                            sql_val(ing["qty_value"]),
+                            sql_val(ing["qty_unit"]),
+                            sql_val(ing["qty_qualitative"]),
+                        ]
+                    )
+                    + ");"
+                )
+            stmts.append(f"DELETE FROM recipe_steps WHERE recipe_slug = {sql_val(r['slug'])};")
+            for st in r["norm_steps"]:
+                stmts.append(
+                    "INSERT INTO recipe_steps (recipe_slug, action_id, seq, technique_id, tech_group, tool_id, heat_level, duration_min_s, duration_max_s) VALUES ("
+                    + ", ".join(
+                        [
+                            sql_val(r["slug"]),
+                            sql_val(st["action_id"]),
+                            sql_val(st["seq"]),
+                            sql_val(st["technique_id"]),
+                            sql_val(st["tech_group"]),
+                            sql_val(st["tool_id"]),
+                            sql_val(st["heat_level"]),
+                            sql_val(st["duration_min_s"]),
+                            sql_val(st["duration_max_s"]),
+                        ]
+                    )
+                    + ");"
+                )
+            stmts.append(f"DELETE FROM recipe_cuisines WHERE recipe_slug = {sql_val(r['slug'])};")
+            for cu in r["norm_cuis"]:
+                stmts.append(
+                    "INSERT INTO recipe_cuisines (recipe_slug, cuisine_id, is_primary) VALUES ("
+                    + ", ".join([sql_val(r["slug"]), sql_val(cu["cuisine_id"]), sql_val(cu["is_primary"])])
+                    + ");"
+                )
+        chunks.append("\n".join(stmts))
+        stats["recipes_upserted"] += len(batch)
+
+    # 4. 共用查表 blobs
+    blob_stmts = []
+    for k, v in dataset["blobs"].items():
+        h = sha256_obj(v)
+        new_state["blobs"][k] = h
+        if prev_blobs.get(k) != h:
+            j = json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+            blob_stmts.append(
+                f"INSERT OR REPLACE INTO app_blobs (key, json, content_hash, updated_at) VALUES "
+                f"({sql_val(k)}, {sql_val(j)}, {sql_val(h)}, {sql_val(dataset['generated_at'])});"
+            )
+            stats["blobs_upserted"] += 1
+    if blob_stmts:
+        chunks.append("\n".join(blob_stmts))
+
+    # 5. sync_meta
+    if chunks:
+        meta_stmts = [
+            f"INSERT OR REPLACE INTO sync_meta (key, value, updated_at) VALUES ('repo_sha', {sql_val(dataset['repo_sha'])}, {sql_val(dataset['generated_at'])});",
+            f"INSERT OR REPLACE INTO sync_meta (key, value, updated_at) VALUES ('published_count', {sql_val(str(len(dataset['recipes'])))}, {sql_val(dataset['generated_at'])});",
+            f"INSERT OR REPLACE INTO sync_meta (key, value, updated_at) VALUES ('last_sync_at', {sql_val(dataset['generated_at'])}, {sql_val(dataset['generated_at'])});",
+        ]
+        chunks.append("\n".join(meta_stmts))
+
+    return chunks, new_state, stats
+
+
+def main():
+    ap = argparse.ArgumentParser(description="將 Git YAML 食譜與詞表增量同步至 Cloudflare D1 / SQLite")
+    ap.add_argument("--out-dir", type=Path, default=APP_DIR / ".sync-cache" / "sql", help="輸出 SQL 檔目錄")
+    ap.add_argument("--state-file", type=Path, default=APP_DIR / ".sync-cache" / "sync_state.json", help="增量雜湊快取檔")
+    ap.add_argument("--full", action="store_true", help="忽略快取，輸出全量同步 SQL")
+    ap.add_argument("--chunk-size", type=int, default=20, help="每個 SQL 檔最多包含幾道食譜（預設 20）")
+    ap.add_argument("--sqlite-db", type=Path, help="直接套用至本地 SQLite 資料庫檔（測試用）")
+    ap.add_argument("--d1-local", action="store_true", help="透過 wrangler d1 execute --local 套用至本地 D1")
+    ap.add_argument("--d1-remote", action="store_true", help="透過 wrangler d1 execute --remote 套用至線上 D1")
+    ap.add_argument("--db-name", default="cooking-lab-db", help="Cloudflare D1 資料庫名稱")
+    args = ap.parse_args()
+
+    prev_state = None
+    if not args.full and args.state_file.exists():
+        try:
+            prev_state = json.loads(args.state_file.read_text(encoding="utf-8"))
+        except Exception:
+            prev_state = None
+
+    print("[sync_d1] 正在讀取 recipes/*.yaml、site/content/*.yaml 與 vocab/*.yaml...")
+    dataset = collect_dataset()
+    chunks, new_state, stats = generate_sql_chunks(dataset, prev_state, chunk_size=args.chunk_size)
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    for old in args.out_dir.glob("chunk_*.sql"):
+        old.unlink()
+
+    chunk_files: list[Path] = []
+    for idx, sql in enumerate(chunks, start=1):
+        p = args.out_dir / f"chunk_{idx:03d}.sql"
+        p.write_text(sql + "\n", encoding="utf-8")
+        chunk_files.append(p)
+
+    print(
+        f"[sync_d1] 上架食譜 {len(dataset['recipes'])} 道 | 本次更新：{stats['recipes_upserted']} 道食譜、"
+        f"刪除 {stats['recipes_deleted']} 道、更新 {stats['blobs_upserted']} 個共用設定、維度表更新={stats['dims_updated']} | "
+        f"產生 {len(chunk_files)} 個 SQL 檔"
+    )
+
+    if args.sqlite_db:
+        args.sqlite_db.parent.mkdir(parents=True, exist_ok=True)
+        con = sqlite3.connect(str(args.sqlite_db))
+        try:
+            con.execute("PRAGMA synchronous = NORMAL;")
+            migration = APP_DIR / "migrations" / "0001_init.sql"
+            con.executescript(migration.read_text(encoding="utf-8"))
+            for p in chunk_files:
+                con.executescript("BEGIN;\n" + p.read_text(encoding="utf-8") + "\nCOMMIT;\n")
+            con.commit()
+        finally:
+            con.close()
+        print(f"[sync_d1] 已套用至本地 SQLite：{args.sqlite_db}")
+
+    if args.d1_local or args.d1_remote:
+        flag = "--remote" if args.d1_remote else "--local"
+        for p in chunk_files:
+            cmd = ["npx", "wrangler", "d1", "execute", args.db_name, flag, "--yes", f"--file={p}"]
+            print(f"[sync_d1] 執行：{' '.join(cmd)}")
+            subprocess.run(cmd, cwd=APP_DIR, check=True)
+        print(f"[sync_d1] D1 同步完成（{flag}）")
+
+    args.state_file.parent.mkdir(parents=True, exist_ok=True)
+    args.state_file.write_text(json.dumps(new_state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

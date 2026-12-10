@@ -1,0 +1,88 @@
+name: Deploy Dynamic Site to Cloudflare (Plan A)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'recipes/**'
+      - 'site/**'
+      - 'vocab/**'
+      - 'tools/sync_d1.py'
+      - 'app/**'
+      - '.github/workflows/deploy-cloudflare.yml'
+  workflow_dispatch:
+    inputs:
+      full_sync:
+        description: '是否執行全量資料庫同步（預設為增量同步）'
+        type: boolean
+        default: false
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Python dependencies
+        run: pip install pyyaml opencc-python-reimplemented
+
+      - name: Install app dependencies
+        working-directory: app
+        run: npm install --no-audit --no-fund
+
+      - name: Run TypeScript typecheck
+        working-directory: app
+        run: npm run typecheck
+
+      - name: Apply Cloudflare D1 migrations
+        working-directory: app
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply cooking-lab-db --remote
+
+      - name: Restore incremental sync hash cache
+        if: ${{ !inputs.full_sync }}
+        uses: actions/cache@v4
+        with:
+          path: app/.sync-cache/sync_state.json
+          key: d1-sync-state-${{ github.run_id }}
+          restore-keys: |
+            d1-sync-state-
+
+      - name: Sync Git YAML to Cloudflare D1 (incremental)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "${{ inputs.full_sync }}" = "true" ]; then
+            python3 tools/sync_d1.py --d1-remote --full
+          else
+            python3 tools/sync_d1.py --d1-remote
+          fi
+
+      - name: Stage static assets (design system, fonts, photos)
+        working-directory: app
+        run: npm run prepare:assets
+
+      - name: Deploy Cloudflare Worker + Static Assets
+        working-directory: app
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
