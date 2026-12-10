@@ -7,7 +7,10 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import vm from 'node:vm';
 import { handleRequest } from '../src/index.ts';
+import { dishPeopleFromPlan, normalizeDayMeta } from '../src/routes/weekly.ts';
 import type { D1Database, D1PreparedStatement, Env } from '../src/types.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -68,6 +71,8 @@ const sqlite = new DatabaseSync(DB_PATH);
 // 清除先前測試留下的使用者與動態測試資料（絕不碰同步進來的食譜內容）
 for (const tbl of [
   'cook_logs',
+  'meal_plan_days',
+  'shopping_state_ext',
   'user_recipe_state',
   'fridge_items',
   'shopping_custom_items',
@@ -112,10 +117,21 @@ function extractCookie(headers: Headers): string {
 
 async function runTests() {
   console.log('1) 測試所有動態頁面 SSR 與 noindex...');
-  for (const p of ['/', '/shopping', '/week-menu', '/fridge', '/cuisine-report', '/new', '/seasonings', '/conversions', '/account']) {
+  for (const p of ['/', '/shopping', '/week-menu', '/fridge', '/cuisine-report', '/seasonings', '/conversions', '/account']) {
     const r = await req('GET', p);
     assert.equal(r.status, 200, `頁面 ${p} 應回傳 200`);
     assert.ok(r.text.includes('name="robots" content="noindex,nofollow"'), `頁面 ${p} 必須含 noindex`);
+  }
+  // 「最新食譜」已移除：舊網址轉回首頁、導覽列不再出現
+  for (const p of ['/new', '/new.html']) {
+    const r = await req('GET', p);
+    assert.equal(r.status, 301, p + ' 應轉回首頁');
+    assert.equal(r.headers.get('location'), '/');
+  }
+  for (const p of ['/', '/week-menu', '/recipes/baicai_lu']) {
+    const r = await req('GET', p);
+    assert.ok(!/href="\/new(\.html)?"/.test(r.text), p + ' 不應再有 /new 連結');
+    assert.ok(!r.text.includes('最新食譜'), p + ' 不應再出現「最新食譜」');
   }
   const robots = await req('GET', '/robots.txt');
   assert.ok(robots.text.includes('Disallow: /'));
@@ -306,6 +322,164 @@ async function runTests() {
     assert.ok(page.text.includes('id="ax-app"') && page.text.includes('/app/analytics-app.js'));
   }
   console.log('   快照：' + S.overview.total + ' 道、' + S.f13.groups.length + ' 個相近群組、引用食譜 ' + refd.size + ' 道全部存在');
+
+  console.log('10) 測試 v2：一週菜單單日留空／加菜／單日人數、買菜清單比對冰箱、採買回補、食譜頁插隊...');
+  // migration 0003 可重跑
+  const mig3 = fs.readFileSync(path.resolve(__dirname, '..', 'migrations', '0003_weekly_day_flex.sql'), 'utf8');
+  sqlite.exec(mig3);
+  sqlite.exec(mig3);
+  // 單日設定整理
+  const nm = normalizeDayMeta([{ off: 1 }, { people: '4' }, { people: 99, extra: ['ok_slug', 'BAD SLUG', 'ok_slug'] }]);
+  assert.equal(nm.length, 7);
+  assert.deepEqual(nm[0], { off: true, people: null, extra: [] });
+  assert.equal(nm[1].people, 4);
+  assert.equal(nm[2].people, 20, '人數上限 20');
+  assert.deepEqual(nm[2].extra, ['ok_slug'], '加菜去重、擋掉不合法代號');
+  // 每道菜人數：留空的日子不算、各天人數加總
+  const dp = dishPeopleFromPlan(
+    [['a', 'b'], ['c'], ['a'], [], [], ['d'], []],
+    normalizeDayMeta([{}, { off: true }, { people: 6, extra: ['e'] }, {}, {}, { people: 4 }, {}]),
+    2
+  );
+  assert.deepEqual(dp, { a: 8, b: 2, e: 6, d: 4 });
+
+  const W2 = '2026-W52';
+  const v2plan = await req('PUT', '/api/weekly/plan', {
+    cookie: cookieA,
+    body: {
+      week_key: W2,
+      days: [['sanbei_ji', 'baicai_lu'], ['caipu_dan'], [], ['ganbian_sijidou'], [], ['yanduxian'], []],
+      locked: {},
+      servings: 2,
+      day_meta: [{ extra: ['mapo_doufu'] }, { off: true }, {}, {}, {}, { people: 6 }, {}],
+    },
+  });
+  assert.equal(v2plan.status, 200);
+  const again = await req('PUT', '/api/weekly/plan', {
+    cookie: cookieA,
+    body: {
+      week_key: W2,
+      days: [['sanbei_ji', 'baicai_lu'], ['caipu_dan'], [], ['ganbian_sijidou'], [], ['yanduxian'], []],
+      locked: {},
+      servings: 2,
+      day_meta: [{ extra: ['mapo_doufu'] }, { off: true }, {}, {}, {}, { people: 6 }, {}],
+    },
+  });
+  assert.equal(again.status, 200);
+  const nRows = (sqlite.prepare('SELECT COUNT(*) AS n FROM meal_plan_days WHERE week_key = ?').get(W2) as { n: number }).n;
+  assert.equal(nRows, 3, '只存非預設的日子，重存不會重複');
+  const v2view = await req('GET', '/api/weekly/state?week=' + W2, { cookie: cookieB });
+  const meta = v2view.json.plan.day_meta;
+  assert.deepEqual(meta[0].extra, ['mapo_doufu'], '家人看得到加的菜');
+  assert.equal(meta[1].off, true, '留空的日子要保存');
+  assert.equal(meta[5].people, 6, '單日人數要保存');
+  assert.equal(meta[2].people, null);
+  const poolHasMapo = v2view.json.data.dishes.some((d: any) => d.s === 'mapo_doufu');
+  if (!poolHasMapo) assert.ok(v2view.json.extra_dishes.some((d: any) => d.s === 'mapo_doufu'), '不在菜池的加菜要另外附資料');
+
+  // 排進本週某一天（食譜頁）：加在留空的日子會改回要煮；重複加不會多一道
+  const ins = await req('POST', '/api/weekly/add-dish', { cookie: cookieB, body: { slug: 'tomato_egg_xx_not_exist', day: 1, week_key: W2 } });
+  assert.equal(ins.status, 404);
+  const ins1 = await req('POST', '/api/weekly/add-dish', { cookie: cookieB, body: { slug: 'caipu_dan', day: 1, week_key: W2 } });
+  assert.equal(ins1.status, 200);
+  assert.equal(ins1.json.already, true, '那天已經排了');
+  assert.equal(ins1.json.was_off, true);
+  const ins2 = await req('POST', '/api/weekly/add-dish', { cookie: cookieB, body: { slug: 'sanbei_ji', day: 6, week_key: W2 } });
+  assert.equal(ins2.json.already, false);
+  const afterIns = await req('GET', '/api/weekly/state?week=' + W2, { cookie: cookieA });
+  assert.equal(afterIns.json.plan.day_meta[1].off, false, '插隊後那天改回要煮');
+  assert.deepEqual(afterIns.json.plan.day_meta[6].extra, ['sanbei_ji']);
+  assert.deepEqual(afterIns.json.plan.days[0], ['sanbei_ji', 'baicai_lu'], '原本排的菜不動');
+  assert.equal((await req('POST', '/api/weekly/add-dish', { body: { slug: 'sanbei_ji', day: 0 } })).status, 401);
+  const freshWeek = await req('POST', '/api/weekly/add-dish', { cookie: cookieA, body: { slug: 'baicai_lu', day: 3, week_key: '2027-W02' } });
+  assert.equal(freshWeek.status, 200);
+  const fw = await req('GET', '/api/weekly/state?week=2027-W02', { cookie: cookieA });
+  assert.ok(fw.json.plan.days.every((l: string[]) => l.length === 0), '沒排過的週只先記下加的菜');
+  assert.deepEqual(fw.json.plan.day_meta[3].extra, ['baicai_lu']);
+  const look = await req('GET', '/api/weekly/dishes?slugs=mapo_doufu,baicai_lu');
+  assert.equal(look.json.dishes.length, 2);
+
+  // 送進買菜清單：各道人數＋比對冰箱先不買的材料
+  const push = await req('POST', '/api/weekly/push-shopping', {
+    cookie: cookieA,
+    body: {
+      slugs: ['sanbei_ji', 'yanduxian'],
+      dish_people: { sanbei_ji: 2, yanduxian: 6, not_selected: 3 },
+      people: 2,
+      merge: false,
+      skip: ['ing/egg'],
+      staples_on: { '12': true },
+    },
+  });
+  assert.equal(push.status, 200);
+  const shop2 = await req('GET', '/api/shopping/state', { cookie: cookieB });
+  assert.deepEqual(shop2.json.state.selected_slugs, ['sanbei_ji', 'yanduxian']);
+  assert.deepEqual(shop2.json.state.dish_people, { sanbei_ji: 2, yanduxian: 6 });
+  assert.deepEqual(shop2.json.state.skip, { 'ing/egg': true });
+  assert.equal(shop2.json.state.staples_on['12'], true);
+  assert.deepEqual(shop2.json.state.bought, {}, '取代清單時已買勾選歸零');
+  // 食譜頁「加入買菜清單」（合併）不會改掉人數設定
+  await req('POST', '/api/weekly/push-shopping', { cookie: cookieA, body: { slugs: ['baicai_lu'], merge: true } });
+  const shop3 = await req('GET', '/api/shopping/state', { cookie: cookieA });
+  assert.deepEqual(shop3.json.state.selected_slugs, ['sanbei_ji', 'yanduxian', 'baicai_lu']);
+  assert.deepEqual(shop3.json.state.dish_people, { sanbei_ji: 2, yanduxian: 6 });
+  assert.equal(shop3.json.state.people, 2);
+  // 清單頁移除一道菜：那道菜的人數一起清掉
+  const put3 = await req('PUT', '/api/shopping/state', { cookie: cookieA, body: { selected_slugs: ['yanduxian', 'baicai_lu'] } });
+  assert.deepEqual(put3.json.state.dish_people, { yanduxian: 6 });
+  assert.deepEqual(put3.json.state.skip, { 'ing/egg': true });
+
+  // 每道菜各自人數的換算＝單獨用那個人數換算
+  const ctx: any = { window: {} };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'common.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'public', 'assets', 'shopping.js'), 'utf8'), ctx);
+  const Z = ctx.ZDShop, ZA = ctx.ZDApp;
+  assert.ok(Z && ZA && ZA.shopMerge, '買菜清單規則載入');
+  const smeta = (await req('GET', '/api/shopping/meta')).json;
+  const sd = (await req('GET', '/api/shopping/dishes?slugs=yanduxian,sanbei_ji')).json.dishes;
+  const amounts = (data: any, res: any) =>
+    res.groups.flatMap((g: any) => g.items.map((r: any) => r.name + '=' + Z.amountText(data, r))).sort().join('|');
+  for (const [slug, n] of [['yanduxian', 6], ['yanduxian', 4], ['sanbei_ji', 3]] as Array<[string, number]>) {
+    const one = sd.filter((d: any) => d.s === slug);
+    const d1 = Object.assign({}, smeta, { dishes: one });
+    const want = amounts(d1, Z.merge(d1, [slug], {}, n));
+    const got = ZA.shopMerge(Z, smeta, one, [slug], {}, 0, { [slug]: n });
+    assert.equal(amounts(got.data, got.res), want, slug + ' ' + n + ' 人份換算要一致');
+  }
+  // 兩道菜不同人數＝各自換算後再合併：醃篤鮮 6 人＋三杯雞照原食譜
+  const mix = ZA.shopMerge(Z, smeta, sd, ['yanduxian', 'sanbei_ji'], {}, 0, { yanduxian: 6 });
+  const bamboo = mix.res.groups.flatMap((g: any) => g.items).find((r: any) => r.dishes.includes('醃篤鮮') && !r.dishes.includes('三杯雞'));
+  const ydOnly = sd.find((d: any) => d.s === 'yanduxian');
+  const ln = ydOnly.l.find((x: any) => x[0] === bamboo.ci);
+  if (ln && ln[1] && ydOnly.sv) assert.ok(Math.abs(bamboo.total - (ln[1] * 6) / ydOnly.sv) < 1e-6, '醃篤鮮材料要乘 6/' + ydOnly.sv);
+
+  // 冰箱：採買回補、做完回扣、食譜頁查冰箱
+  const fd = JSON.parse((sqlite.prepare("SELECT json FROM app_blobs WHERE key = 'fridge_data'").get() as { json: string }).json);
+  await req('PUT', '/api/fridge/state', { cookie: cookieA, body: { items: ['雞肉'] } });
+  const tomatoEntry = fd.entries.find((e: any) => e.n === '番茄');
+  assert.ok(tomatoEntry, '冰箱食材要有番茄');
+  const tomatoKey = fd.con[tomatoEntry.cv[0]].k;
+  const rs = await req('POST', '/api/fridge/restock', { cookie: cookieB, body: { keys: [tomatoKey, 'ing/chicken_thigh_not_real', tomatoKey] } });
+  assert.equal(rs.status, 200);
+  assert.deepEqual(rs.json.items.slice(0, 1), ['雞肉']);
+  assert.equal(rs.json.added.length, 1, '同一樣只加一次、對不到的略過');
+  const rs2 = await req('POST', '/api/fridge/restock', { cookie: cookieB, body: { keys: [tomatoKey] } });
+  assert.equal(rs2.json.added.length, 0, '已經在冰箱的不重複加');
+  const forRecipe = await req('GET', '/api/fridge/for-recipe/sanbei_ji', { cookie: cookieA });
+  assert.deepEqual(forRecipe.json.items, ['雞肉'], '三杯雞用到冰箱裡的雞肉');
+  const rm = await req('POST', '/api/fridge/remove', { cookie: cookieA, body: { items: ['雞肉'] } });
+  assert.deepEqual(rm.json.removed, ['雞肉']);
+  assert.ok(!rm.json.items.includes('雞肉') && rm.json.items.length === 1);
+  assert.equal((await req('POST', '/api/fridge/restock', { body: { keys: [tomatoKey] } })).status, 401);
+  // 頁面上的新按鈕
+  const wkPage = await req('GET', '/week-menu', { cookie: cookieA });
+  for (const id of ['wk-cmp-open', 'wk-push-shop', 'wk-use-fridge', 'wk-picker', 'wk-cmp-ok']) assert.ok(wkPage.text.includes('id="' + id + '"'), '一週菜單頁缺 ' + id);
+  const recPage = await req('GET', '/recipes/sanbei_ji', { cookie: cookieA });
+  for (const id of ['btn-add-week', 'add-week-day', 'log-fridge-used']) assert.ok(recPage.text.includes('id="' + id + '"'), '食譜頁缺 ' + id);
+  const shPage = await req('GET', '/shopping', { cookie: cookieA });
+  for (const id of ['sl-skipbox', 'sl-restock-btn']) assert.ok(shPage.text.includes('id="' + id + '"'), '買菜清單頁缺 ' + id);
 
   console.log('\n✅ 全部端到端整合測試通過！');
 }

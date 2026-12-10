@@ -71,7 +71,9 @@ export function registerPageRoutes(router: Router): void {
   router.get('/week-menu.html', () => redirect('/week-menu', 301));
   router.get('/fridge.html', () => redirect('/fridge', 301));
   router.get('/cuisine-report.html', () => redirect('/cuisine-report', 301));
-  router.get('/new.html', () => redirect('/new', 301));
+  // 「最新食譜」已移除：舊網址一律轉回首頁
+  router.get('/new.html', () => redirect('/', 301));
+  router.get('/new', () => redirect('/', 301));
   router.get('/seasonings.html', () => redirect('/seasonings', 301));
   router.get('/conversions.html', () => redirect('/conversions', 301));
 
@@ -198,8 +200,18 @@ export function registerPageRoutes(router: Router): void {
   <div class="app-kb-row">
     <button type="button" class="zd-btn zd-btn--secondary" id="btn-wakelock" aria-pressed="false">保持螢幕恆亮</button>
     <button type="button" class="zd-btn zd-btn--secondary" id="btn-add-shop">加入買菜清單</button>
+    <button type="button" class="zd-btn zd-btn--secondary" id="btn-add-week" aria-expanded="false" aria-controls="add-week-box">排進本週某一天</button>
     <button type="button" class="zd-btn zd-btn--secondary" id="btn-fav" aria-pressed="false">☆ 收藏這道菜</button>
     <span class="zd-small app-sync-hint" id="recipe-sync-hint">${auth ? '已連線個人雲端同步' : '未登入：目前僅存於本機，登入後可跨裝置同步與記錄筆記'}</span>
+  </div>
+  <div class="app-kb-row app-add-week" id="add-week-box" hidden>
+    <label class="app-sort">排在本週：
+      <select id="add-week-day" class="app-select">
+        <option value="0">週一</option><option value="1">週二</option><option value="2">週三</option><option value="3">週四</option><option value="4">週五</option><option value="5">週六</option><option value="6">週日</option>
+      </select>
+    </label>
+    <button type="button" class="zd-btn zd-btn--primary" id="btn-add-week-go">排進去</button>
+    <a class="zd-small" href="/week-menu" id="add-week-link">看一週菜單</a>
   </div>
 </section>`;
 
@@ -231,6 +243,7 @@ export function registerPageRoutes(router: Router): void {
         <label class="app-field"><span>份數倍數</span><input type="number" step="0.5" min="0.5" max="10" id="log-servings" class="app-input" placeholder="1"></label>
       </div>
       <label class="app-field"><span>本次實作心得</span><textarea id="log-notes" class="app-textarea" rows="2" placeholder="火候、調味、家人反應..."></textarea></label>
+      <label class="app-toggle app-log-fridge" id="log-fridge-row" hidden><input type="checkbox" id="log-fridge-used"> <span>這道菜的主料用完了，從冰箱移除（<span id="log-fridge-items"></span>）</span></label>
       <div class="app-actions"><button type="submit" class="zd-btn zd-btn--primary">記錄這次做菜</button></div>
     </form>
     <div id="cook-log-list" class="app-log-list"></div>`
@@ -319,6 +332,17 @@ ${cookLogPanel}
     <ul class="shop-list" id="sl-staplist"></ul>
   </details>
 
+  <details class="sl-staples" id="sl-skipbox" hidden>
+    <summary class="fbox-s"><span>冰箱已經有，先不買</span><span class="fbox-n" id="sl-skipn"></span></summary>
+    <p class="finder-tip">比對冰箱時發現家裡已經有的材料。份量不夠的話，勾起來就會加回上面的清單。</p>
+    <ul class="shop-list" id="sl-skiplist"></ul>
+  </details>
+
+  <div class="sl-restock" id="sl-restock" hidden>
+    <p class="finder-tip" id="sl-restock-msg"></p>
+    <button type="button" class="zd-btn zd-btn--primary" id="sl-restock-btn">買好了，把生鮮放進冰箱</button>
+  </div>
+
   <div class="shop-actions">
     <button type="button" class="zd-btn zd-btn--secondary" id="sl-copy">複製未買清單</button>
     <button type="button" class="zd-btn zd-btn--secondary" id="sl-clear-bought">清除已買勾選</button>
@@ -350,12 +374,20 @@ ${cookLogPanel}
   });
 
   // 4. 持久化一週菜單 + 線上家庭設定面板
-  router.get('/week-menu', async ({ auth }) => {
+  router.get('/week-menu', async ({ env, auth }) => {
+    const facetsMeta = await getBlob<{ groups: FacetGroup[]; total: number }>(env, 'facets_meta', { groups: [], total: 0 });
+    const optHtml = (key: string) => {
+      const g = facetsMeta.groups.find((x) => x.key === key);
+      const list = (g && (g.top || g.options)) || [];
+      return list.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}（${o.count}）</option>`).join('');
+    };
+    const pickGrpOpts = optHtml('grp');
+    const pickTimeOpts = optHtml('time');
     const body = `<main class="wrap">
 <header class="hero card">
   <p class="zd-kicker">一週菜單${auth ? `・${esc(auth.household.name)}共享` : ''}</p>
   <h1 class="dish-name">這週晚餐吃什麼？</h1>
-  <p class="intro" id="wk-intro">幫你排好一週七天的晚餐，並依家中爐具與電鍋自動排定開工鐘點。你可以鎖定喜歡的幾天、自動避開上週吃過的菜，還能直接在下方調整家庭排菜規則。</p>
+  <p class="intro" id="wk-intro">幫你排好一週七天的晚餐，並依家中爐具與電鍋自動排定開工鐘點。哪天不開火就設成留空、請客就改那天的人數、想多煮一道就加菜；排好後可以比對冰箱，只把缺的送進買菜清單。</p>
 </header>
 
 <section class="card wk-card" aria-label="週次與操作">
@@ -367,10 +399,66 @@ ${cookLogPanel}
       <button type="button" class="zd-btn zd-btn--primary" id="wk-reroll">重排未鎖定天數</button>
       <button type="button" class="zd-btn zd-btn--secondary" id="wk-save" ${auth ? '' : 'disabled title="登入後可雲端存檔"'}>儲存本週菜單</button>
     </div>
-    <button type="button" class="zd-btn zd-btn--secondary" id="wk-push-shop">全部加入家庭買菜清單<span id="wk-shopn"></span></button>
+    <label class="app-toggle wk-fridge-opt"><input type="checkbox" id="wk-use-fridge"> <span>優先用掉冰箱現有的食材（排在週一到週三）</span></label>
   </div>
   <p class="finder-tip" id="wk-status" role="status" aria-live="polite">正在載入排菜資料...</p>
+  <p class="zd-small wk-fridge-note" id="wk-fridge-note" hidden></p>
 </section>
+
+<section class="card wk-card wk-shopbox" aria-labelledby="wk-shop-h">
+  <h2 class="finder-h" id="wk-shop-h">送進買菜清單<span class="zd-small" id="wk-shopn"></span></h2>
+  <p class="zd-small">只算有排菜的日子；份量依每天的人數換算。</p>
+  <div class="app-row app-wrap wk-shop-acts">
+    <span class="wk-merge-opt" role="radiogroup" aria-label="加入方式">
+      <label class="app-toggle"><input type="radio" name="wk-merge" value="0" checked> <span>取代目前的清單</span></label>
+      <label class="app-toggle"><input type="radio" name="wk-merge" value="1"> <span>和目前的清單合併</span></label>
+    </span>
+  </div>
+  <div class="app-row app-wrap wk-shop-acts">
+    <button type="button" class="zd-btn zd-btn--secondary" id="wk-push-shop">整週直接加入買菜清單</button>
+    <button type="button" class="zd-btn zd-btn--primary" id="wk-cmp-open">比對冰箱，只加缺的</button>
+  </div>
+  <div class="wk-cmp" id="wk-cmp" hidden>
+    <p class="finder-tip" id="wk-cmp-sum"></p>
+    <div class="wk-cmp-cols">
+      <section class="wk-cmp-col" aria-labelledby="wk-cmp-miss-h">
+        <h3 class="ing-h" id="wk-cmp-miss-h">冰箱沒有（要買）<span class="zd-small" id="wk-cmp-missn"></span></h3>
+        <ul class="shop-list" id="wk-cmp-miss"></ul>
+      </section>
+      <section class="wk-cmp-col" aria-labelledby="wk-cmp-have-h">
+        <h3 class="ing-h" id="wk-cmp-have-h">冰箱已經有（先不買）<span class="zd-small" id="wk-cmp-haven"></span></h3>
+        <p class="zd-small">份量不夠的話，勾起來就會一起買。</p>
+        <ul class="shop-list" id="wk-cmp-have"></ul>
+      </section>
+    </div>
+    <div class="app-actions">
+      <button type="button" class="zd-btn zd-btn--primary" id="wk-cmp-ok">確認加入買菜清單</button>
+      <button type="button" class="zd-btn zd-btn--secondary" id="wk-cmp-cancel">先不要</button>
+    </div>
+  </div>
+</section>
+
+<div class="wk-picker card" id="wk-picker" role="dialog" aria-modal="false" aria-labelledby="wk-pick-h" hidden>
+  <div class="app-between">
+    <h2 class="finder-h" id="wk-pick-h">幫<span id="wk-pick-day"></span>加菜</h2>
+    <button type="button" class="zd-btn zd-btn--secondary" id="wk-pick-close">關閉</button>
+  </div>
+  <div class="search-row">
+    <input id="wk-pick-q" class="search-in" type="search" autocomplete="off" placeholder="搜尋菜名、食材或拼音，例如：番茄、雞腿">
+  </div>
+  <div class="app-row app-wrap">
+    <label class="app-sort">分類：
+      <select id="wk-pick-grp" class="app-select"><option value="">全部菜系</option>${pickGrpOpts}</select>
+    </label>
+    <label class="app-sort">時間：
+      <select id="wk-pick-time" class="app-select"><option value="">不限</option>${pickTimeOpts}</select>
+    </label>
+    ${auth ? '<label class="app-toggle"><input type="checkbox" id="wk-pick-fav"> <span>只看我的收藏</span></label>' : ''}
+  </div>
+  <p class="result-n" id="wk-pick-n"></p>
+  <ul class="wk-pick-list" id="wk-pick-list"></ul>
+  <nav class="app-pager" id="wk-pick-pager"></nav>
+</div>
 
 <details class="card wk-card app-settings" id="wk-settings">
   <summary class="fbox-s"><span>⚙ 家庭排菜與廚房規則設定</span><span class="zd-small" id="wk-pref-summary"></span></summary>
@@ -427,7 +515,7 @@ ${cookLogPanel}
         activePath: '/week-menu',
         auth,
         body,
-        scripts: ['/assets/weekly.js', '/app/weekly-app.js'],
+        scripts: ['/assets/weekly.js', '/assets/shopping.js', '/app/weekly-app.js'],
       })
     );
   });
@@ -458,7 +546,7 @@ ${cookLogPanel}
     <h2 class="finder-h" id="fr-have-h">手邊有<span class="fr-n" id="fr-haven"></span></h2>
     <p class="finder-tip" id="fr-haveempty">還沒加入食材。</p>
     <ul class="fr-chiplist" id="fr-chips" aria-label="手邊有的食材"></ul>
-    <div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary" id="fr-clear" hidden>全部清空</button></div>
+    <div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary" id="fr-clear" hidden>全部清空</button><a class="zd-btn zd-btn--secondary" id="fr-to-week" href="/week-menu#fridge">用這些食材排一週菜單</a></div>
   </section>
   <section id="fr-out" aria-live="polite"></section>
 </div>
@@ -532,37 +620,7 @@ ${cookLogPanel}
   router.get('/cuisine-report', analyticsPage);
   router.get('/analytics', analyticsPage);
 
-  // 7. 最新食譜頁
-  router.get('/new', async ({ env, auth }) => {
-    const data = await getBlob<{
-      total: number;
-      groups: Array<{ stem: string; label: string; items: Array<{ slug: string; name: string; total_min: number | null; tag: string }> }>;
-    }>(env, 'new_recipes', { total: 0, groups: [] });
-
-    const sections = data.groups
-      .map(
-        (g) => `<section class="block"><h2 class="h2">${esc(g.label)}・${g.items.length} 道</h2>
-<div class="zd-table-wrap card"><table class="zd-table"><thead><tr><th>菜名</th><th>總時間</th><th>適合什麼時候做</th></tr></thead><tbody>
-${g.items
-  .map(
-    (it) =>
-      `<tr><td><a href="/recipes/${esc(it.slug)}">${esc(it.name)}</a></td><td>${esc(it.total_min ? '約 ' + fmtMin(it.total_min) : '')}</td><td>${tagBadgeHtml(it.tag)}</td></tr>`
-  )
-  .join('')}
-</tbody></table></div></section>`
-      )
-      .join('');
-
-    const body = `<main class="wrap">
-<header class="hero card"><p class="zd-kicker">最新食譜</p><h1 class="dish-name">最近新增的菜</h1>
-<p class="zd-small">新菜同步上架後會出現在最上面，目前收錄 ${data.total} 道食譜。想找其他菜，回到<a href="/">全部菜色</a>用搜尋或分類。</p></header>
-${sections}
-</main>`;
-
-    return html(renderPage({ title: '最新食譜｜振達廚房', activePath: '/new', auth, body }));
-  });
-
-  // 8. 調味料頁
+  // 7. 調味料頁
   router.get('/seasonings', async ({ env, auth }) => {
     const data = await getBlob<{
       intro?: string;
@@ -603,7 +661,7 @@ ${data.note ? `<p class="zd-small">${esc(data.note)}</p>` : ''}
     return html(renderPage({ title: '常用與各國調味料｜振達廚房', activePath: '/seasonings', auth, body }));
   });
 
-  // 9. 量匙換算頁
+  // 8. 量匙換算頁
   router.get('/conversions', async ({ env, auth }) => {
     const conv = await getBlob<{
       items?: Array<{ name: string; g_per_tbsp?: number; g_per_piece?: number; piece?: string; fdc: string | number }>;
@@ -635,7 +693,7 @@ ${
     return html(renderPage({ title: '湯匙與目測換算表｜振達廚房', activePath: '/conversions', auth, body }));
   });
 
-  // 10. 帳號與家庭群組管理頁
+  // 9. 帳號與家庭群組管理頁
   router.get('/account', async ({ auth }) => {
     const body = `<main class="wrap">
 <header class="hero card">

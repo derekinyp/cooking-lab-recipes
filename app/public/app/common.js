@@ -52,5 +52,34 @@
     return document.body && document.body.dataset.loggedIn === '1';
   }
 
-  root.ZDApp = { toast: toast, api: api, esc: esc, tagHtml: tagHtml, isLoggedIn: isLoggedIn };
+  // 買菜清單合併：每道菜可以有自己的人數（一週菜單各天人數加總）。
+  // 做法：把那道菜的「食譜份量」換成「食譜份量 ÷ 要做的人數」，再用 1 人份去換算，比例就剛好是「要做的人數 ÷ 食譜份量」。
+  // 沒有指定人數的菜照清單上選的人數（選「照原食譜份量」就不換算）。
+  function shopMerge(Z, meta, dishes, slugs, staplesOn, people, dishPeople) {
+    var dp = dishPeople || {};
+    var perDish = slugs.some(function (s) { return dp[s]; });
+    if (!perDish) {
+      var d0 = Object.assign({}, meta, { dishes: dishes });
+      return { data: d0, res: Z.merge(d0, slugs, staplesOn, people || 0), perDish: false };
+    }
+    var cl = dishes.map(function (d) {
+      if (!d.sv) return d;
+      var p = dp[d.s] || people || 0;
+      return Object.assign({}, d, { sv: p ? d.sv / p : 1 });
+    });
+    var data = Object.assign({}, meta, { dishes: cl });
+    var res = Z.merge(data, slugs, staplesOn, 1);
+    res.n = 0;
+    res.scaled = true;
+    return { data: data, res: res, perDish: true };
+  }
+
+  // 一列材料對應的材料鍵（合併行把每一種形態的鍵都算進來，例如蔥、蔥白、蔥綠）
+  function rowKeys(data, r) {
+    var keys = [data.con[r.ci].k];
+    if (r.grp) r.grp.m.forEach(function (ci) { if (data.con[ci] && keys.indexOf(data.con[ci].k) < 0) keys.push(data.con[ci].k); });
+    return keys;
+  }
+
+  root.ZDApp = { toast: toast, api: api, esc: esc, tagHtml: tagHtml, isLoggedIn: isLoggedIn, shopMerge: shopMerge, rowKeys: rowKeys };
 })(window);

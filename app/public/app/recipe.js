@@ -293,6 +293,35 @@
     });
   }
 
+  // ---------------- 排進本週某一天 ----------------
+  var addWeekBtn = document.getElementById('btn-add-week');
+  var addWeekBox = document.getElementById('add-week-box');
+  if (addWeekBtn && addWeekBox) {
+    var daySel = document.getElementById('add-week-day');
+    // 預設選今天（台灣時間；週一＝0）
+    var twDay = new Date(Date.now() + 8 * 3600 * 1000).getUTCDay();
+    if (daySel) daySel.value = String((twDay + 6) % 7);
+    addWeekBtn.addEventListener('click', function () {
+      if (!ZDApp.isLoggedIn()) {
+        ZDApp.toast('請先登入，才能把菜排進家庭的一週菜單');
+        return;
+      }
+      addWeekBox.hidden = !addWeekBox.hidden;
+      addWeekBtn.setAttribute('aria-expanded', addWeekBox.hidden ? 'false' : 'true');
+    });
+    document.getElementById('btn-add-week-go').addEventListener('click', async function () {
+      try {
+        var res = await ZDApp.api('/api/weekly/add-dish', { method: 'POST', body: { slug: KEY, day: Number(daySel.value) } });
+        var dayName = daySel.options[daySel.selectedIndex].text;
+        ZDApp.toast(res.already ? '這道菜本週' + dayName + '已經排了' : '已排進本週' + dayName + (res.was_off ? '（那天改回要煮）' : ''));
+        var link = document.getElementById('add-week-link');
+        if (link) link.textContent = '看一週菜單（已排在' + dayName + '）';
+      } catch (e) {
+        ZDApp.toast(e.message);
+      }
+    });
+  }
+
   // ---------------- 雲端個人狀態同步、收藏與做菜日誌 ----------------
   var favBtn = document.getElementById('btn-fav');
   var noteEl = document.getElementById('personal-note');
@@ -379,6 +408,20 @@
   }
 
   var cachedLogs = [];
+  // 這道菜的主料裡冰箱現在有哪幾樣：做完可以一鍵從冰箱移除
+  var fridgeUsed = [];
+  async function loadFridgeUsed() {
+    var row = document.getElementById('log-fridge-row');
+    if (!row || !ZDApp.isLoggedIn()) return;
+    try {
+      var res = await ZDApp.api('/api/fridge/for-recipe/' + encodeURIComponent(KEY));
+      fridgeUsed = res.items || [];
+    } catch (e) {
+      fridgeUsed = [];
+    }
+    row.hidden = fridgeUsed.length === 0;
+    document.getElementById('log-fridge-items').textContent = fridgeUsed.join('、');
+  }
   if (logForm) {
     logForm.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -398,7 +441,15 @@
         cachedLogs.unshift(res.log);
         renderLogs(cachedLogs);
         document.getElementById('log-notes').value = '';
-        ZDApp.toast('已新增一筆做菜紀錄！');
+        var used = document.getElementById('log-fridge-used');
+        if (used && used.checked && fridgeUsed.length) {
+          var rm = await ZDApp.api('/api/fridge/remove', { method: 'POST', body: { items: fridgeUsed } });
+          ZDApp.toast('已記錄，並從冰箱移除：' + (rm.removed || []).join('、'));
+          used.checked = false;
+          loadFridgeUsed();
+        } else {
+          ZDApp.toast('已新增一筆做菜紀錄！');
+        }
       } catch (err) {
         ZDApp.toast(err.message);
       }
@@ -450,4 +501,5 @@
   }
 
   initState();
+  loadFridgeUsed();
 })();

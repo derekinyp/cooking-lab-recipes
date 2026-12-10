@@ -1,5 +1,65 @@
 import { nowIso, parseJson } from '../lib/escape.ts';
 import { json, readBody, type Router } from '../lib/router.ts';
+import type { AuthContext, Env } from '../types.ts';
+
+interface FridgeData {
+  con: Array<{ k: string; n: string }>;
+  needs: Array<{ c: number[]; l: string }>;
+  entries: Array<{ n: string; a: string[]; cv: number[]; p: number }>;
+  dishes: Array<{ s: string; n: string; N: number[] }>;
+}
+
+async function loadFridgeData(env: Env): Promise<FridgeData | null> {
+  const row = await env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'fridge_data'").first<{ json: string }>();
+  return row ? parseJson<FridgeData | null>(row.json, null) : null;
+}
+
+async function loadItems(env: Env, householdId: string): Promise<string[]> {
+  const res = await env.DB.prepare('SELECT entry_name FROM fridge_items WHERE household_id = ? ORDER BY added_at ASC, rowid ASC')
+    .bind(householdId)
+    .all<{ entry_name: string }>();
+  return (res.results || []).map((r) => r.entry_name);
+}
+
+async function saveItems(env: Env, auth: AuthContext, items: string[]) {
+  const baseMs = Date.now();
+  const stmts = [env.DB.prepare('DELETE FROM fridge_items WHERE household_id = ?').bind(auth.household.id)];
+  items.forEach((name, idx) => {
+    stmts.push(
+      env.DB.prepare('INSERT INTO fridge_items (household_id, entry_name, added_by, added_at) VALUES (?, ?, ?, ?)').bind(
+        auth.household.id,
+        name,
+        auth.user.display_name,
+        new Date(baseMs + idx).toISOString()
+      )
+    );
+  });
+  await env.DB.batch(stmts);
+}
+
+// 材料鍵（例如 ing/beef）→ 冰箱找菜的食材選項名稱：名稱完全相同的優先，否則選涵蓋範圍最小（最具體）的那一項
+export function entryForKey(data: FridgeData, key: string): string | null {
+  const ci = data.con.findIndex((c) => c.k === key);
+  if (ci < 0) return null;
+  const cands = data.entries.filter((e) => e.cv.includes(ci));
+  if (!cands.length) return null;
+  const exact = cands.find((e) => e.n === data.con[ci].n);
+  if (exact) return exact.n;
+  cands.sort((a, b) => a.cv.length - b.cv.length || b.p - a.p);
+  return cands[0].n;
+}
+
+// 這道菜的主料裡，家裡冰箱已經有的那幾樣（做完可以一鍵從冰箱移除）
+export function fridgeItemsUsedBy(data: FridgeData, slug: string, items: string[]): string[] {
+  const dish = data.dishes.find((d) => d.s === slug);
+  if (!dish) return [];
+  const need = new Set<number>();
+  for (const ni of dish.N) for (const c of data.needs[ni]?.c || []) need.add(c);
+  return items.filter((name) => {
+    const e = data.entries.find((x) => x.n === name);
+    return Boolean(e && e.cv.some((c) => need.has(c)));
+  });
+}
 
 export function registerFridgeRoutes(router: Router): void {
   router.get('/api/fridge/state', async ({ env, auth }) => {
@@ -41,5 +101,44 @@ export function registerFridgeRoutes(router: Router): void {
     });
     await env.DB.batch(stmts);
     return json({ ok: true, items, updated_at: now });
+  });
+
+  // 採買回補：把這次買到的生鮮主料（材料鍵）加進家庭冰箱，已經有的不重複
+  router.post('/api/fridge/restock', async ({ request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。' }, 401);
+    const body = await readBody<{ keys?: string[] }>(request);
+    const keys = Array.isArray(body.keys) ? body.keys.map(String).slice(0, 200) : [];
+    const data = await loadFridgeData(env);
+    if (!data) return json({ error: '尚未同步冰箱找菜資料。' }, 503);
+    const items = await loadItems(env, auth.household.id);
+    const added: string[] = [];
+    for (const k of keys) {
+      const name = entryForKey(data, k);
+      if (name && !items.includes(name) && !added.includes(name)) added.push(name);
+    }
+    const next = [...items, ...added].slice(0, 80);
+    if (added.length) await saveItems(env, auth, next);
+    return json({ ok: true, added, items: next });
+  });
+
+  // 做完菜：把用完的主料從冰箱移除
+  router.post('/api/fridge/remove', async ({ request, env, auth }) => {
+    if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。' }, 401);
+    const body = await readBody<{ items?: string[] }>(request);
+    const drop = new Set(Array.isArray(body.items) ? body.items.map(String) : []);
+    const items = await loadItems(env, auth.household.id);
+    const next = items.filter((x) => !drop.has(x));
+    const removed = items.filter((x) => drop.has(x));
+    if (removed.length) await saveItems(env, auth, next);
+    return json({ ok: true, removed, items: next });
+  });
+
+  // 食譜頁用：這道菜的主料裡，冰箱現在有哪幾樣
+  router.get('/api/fridge/for-recipe/:slug', async ({ params, env, auth }) => {
+    if (!auth) return json({ authenticated: false, items: [] });
+    const data = await loadFridgeData(env);
+    if (!data) return json({ authenticated: true, items: [] });
+    const items = await loadItems(env, auth.household.id);
+    return json({ authenticated: true, items: fridgeItemsUsedBy(data, params.slug, items) });
   });
 }

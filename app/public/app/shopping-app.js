@@ -4,8 +4,11 @@
 
   var meta = null;
   var dishCache = {};
-  var state = { selected_slugs: [], people: 2, staples_on: {}, bought: {}, version: 0, updated_by: '', updated_at: '' };
+  var state = { selected_slugs: [], people: 2, staples_on: {}, bought: {}, dish_people: {}, skip: {}, version: 0, updated_by: '', updated_at: '' };
+  // 買好可以放進冰箱的類別（冰箱只收主料；對不到冰箱食材的會自動略過）
+  var FRESH = { '蔬菜': 1, '水果': 1, '肉品': 1, '海鮮': 1, '蛋與乳製品': 1, '豆製品': 1, '米麵與澱粉': 1, '冷凍': 1 };
   var customItems = [];
+  var restockKeys = [];
   var pickPage = 1;
   var pickTimer = null;
   var syncing = false;
@@ -27,6 +30,14 @@
     var dishes = state.selected_slugs.map(function (s) { return dishCache[s]; }).filter(Boolean);
     return Object.assign({}, meta, { dishes: dishes });
   }
+  // 合併（每道菜可以有自己的人數）：回傳 { data, res, perDish }
+  function mergeNow() {
+    var dishes = state.selected_slugs.map(function (s) { return dishCache[s]; }).filter(Boolean);
+    return ZDApp.shopMerge(Z, meta, dishes, state.selected_slugs, state.staples_on, state.people || 0, state.dish_people || {});
+  }
+  function skipped(data, r) {
+    return !!(state.skip && state.skip[ZDApp.rowKeys(data, r)[0]]);
+  }
 
   function renderChips() {
     chipsEl.innerHTML = '';
@@ -35,8 +46,9 @@
       var name = d ? d.n : s;
       var li = document.createElement('li');
       li.className = 'sl-chip';
+      var dp = state.dish_people && state.dish_people[s];
       li.innerHTML =
-        '<span class="sl-chip-n">' + ZDApp.esc(name) + '</span>' +
+        '<span class="sl-chip-n">' + ZDApp.esc(name) + (dp ? '<span class="sl-chip-p">・' + dp + ' 人份</span>' : '') + '</span>' +
         '<button type="button" class="sl-rm" data-s="' + ZDApp.esc(s) + '">移除</button>';
       chipsEl.appendChild(li);
     });
@@ -53,16 +65,27 @@
       $('sl-listn').textContent = '';
       $('sl-scale').hidden = true;
       $('sl-stapbox').hidden = true;
+      $('sl-skipbox').hidden = true;
+      $('sl-restock').hidden = true;
       listEl.innerHTML = '<p class="finder-tip">目前還沒選擇食譜，可在下方挑選或直接新增日用品。</p>';
       return;
     }
-    var res = Z.merge(data, state.selected_slugs, state.staples_on, state.people || 0);
+    var mg = mergeNow();
+    var res = mg.res;
+    data = mg.data;
     var sc = $('sl-scale');
     sc.hidden = !res.scaled;
-    sc.textContent = '已換算成 ' + state.people + ' 人份';
+    sc.textContent = mg.perDish ? '份量依一週菜單每天的人數換算（每道菜旁邊有人數）' : '已換算成 ' + state.people + ' 人份';
 
-    var count = 0;
+    var count = 0, skipRows = [], boughtFresh = [];
     res.groups.forEach(function (g) {
+      var keep = g.items.filter(function (r) {
+        if (skipped(data, r)) { skipRows.push(r); return false; }
+        if (state.bought[String(r.ci)] && FRESH[g.cat]) boughtFresh.push(r);
+        return true;
+      });
+      if (!keep.length) return;
+      g = { cat: g.cat, items: keep };
       var wrap = document.createElement('div');
       wrap.className = 'shop-g';
       wrap.innerHTML = '<h3 class="ing-h">' + ZDApp.esc(g.cat) + '</h3>';
@@ -88,6 +111,32 @@
       listEl.appendChild(wrap);
     });
     $('sl-listn').textContent = '（' + count + ' 種）';
+
+    // 冰箱已經有、先不買
+    var kb = $('sl-skipbox');
+    kb.hidden = skipRows.length === 0;
+    $('sl-skipn').textContent = skipRows.length ? '（' + skipRows.length + ' 樣）' : '';
+    $('sl-skiplist').innerHTML = skipRows
+      .map(function (r) {
+        var amt = Z.amountText(data, r);
+        return (
+          '<li class="sl-row"><label><input type="checkbox" class="sl-unskip" data-key="' + ZDApp.esc(ZDApp.rowKeys(data, r)[0]) + '">' +
+          '<span class="sl-name"><span class="sl-nm">' + ZDApp.esc(r.name) + '</span>' +
+          '<span class="sl-for">用在：' + ZDApp.esc(r.dishes.join('、')) + '</span></span></label>' +
+          (amt ? '<span class="ing-qty sl-amt">' + ZDApp.esc(amt) + '</span>' : '') + '</li>'
+        );
+      })
+      .join('');
+
+    // 採買回補冰箱
+    var rb = $('sl-restock');
+    restockKeys = [];
+    boughtFresh.forEach(function (r) { ZDApp.rowKeys(data, r).forEach(function (k) { if (restockKeys.indexOf(k) < 0) restockKeys.push(k); }); });
+    rb.hidden = !ZDApp.isLoggedIn() || boughtFresh.length === 0;
+    $('sl-restock-msg').textContent = boughtFresh.length
+      ? '已買的生鮮 ' + boughtFresh.length + ' 樣：' + boughtFresh.slice(0, 8).map(function (r) { return r.name; }).join('、') + (boughtFresh.length > 8 ? ' 等' : '') +
+        '。買好後按一下，肉、魚、蛋、豆腐和主要蔬菜會放進家裡的冰箱清單。'
+      : '';
 
     var sb = $('sl-stapbox');
     var sl = $('sl-staplist');
@@ -150,7 +199,11 @@
 
   async function persistState() {
     if (!ZDApp.isLoggedIn()) {
-      var h = state.selected_slugs.length ? '#d=' + state.selected_slugs.join(',') + (state.people ? '&n=' + state.people : '') : '';
+      var dpk = Object.keys(state.dish_people || {}).filter(function (s) { return state.selected_slugs.indexOf(s) >= 0; });
+      var h = state.selected_slugs.length
+        ? '#d=' + state.selected_slugs.join(',') + (state.people ? '&n=' + state.people : '') +
+          (dpk.length ? '&pp=' + dpk.map(function (s) { return s + ':' + state.dish_people[s]; }).join(',') : '')
+        : '';
       try { history.replaceState(null, '', location.pathname + h); } catch (e) {}
       return;
     }
@@ -163,6 +216,8 @@
           people: state.people,
           staples_on: state.staples_on,
           bought: state.bought,
+          dish_people: state.dish_people || {},
+          skip: state.skip || {},
         },
       });
       (res.dishes || []).forEach(function (d) { dishCache[d.s] = d; });
@@ -185,6 +240,7 @@
     var idx = state.selected_slugs.indexOf(slug);
     if (idx >= 0) {
       state.selected_slugs.splice(idx, 1);
+      if (state.dish_people) delete state.dish_people[slug];
       statusEl.textContent = '已移除一道菜。';
     } else {
       await ensureDishLoaded(slug);
@@ -264,12 +320,15 @@
   });
   peopleSel.addEventListener('change', function () {
     state.people = Number(peopleSel.value) || 0;
+    state.dish_people = {};
     renderAll();
     persistState();
   });
   $('sl-clear').addEventListener('click', function () {
     state.selected_slugs = [];
     state.bought = {};
+    state.dish_people = {};
+    state.skip = {};
     renderAll();
     persistState();
   });
@@ -278,7 +337,27 @@
     if (!cb) return;
     if (cb.checked) state.bought[cb.dataset.ci] = true;
     else delete state.bought[cb.dataset.ci];
+    renderList();
     persistState();
+  });
+  $('sl-skiplist').addEventListener('change', function (e) {
+    var cb = e.target.closest('.sl-unskip');
+    if (!cb || !cb.checked) return;
+    delete state.skip[cb.dataset.key];
+    statusEl.textContent = '已加回要買的清單。';
+    renderAll();
+    persistState();
+  });
+  $('sl-restock-btn').addEventListener('click', async function () {
+    if (!restockKeys.length) return;
+    try {
+      var res = await ZDApp.api('/api/fridge/restock', { method: 'POST', body: { keys: restockKeys } });
+      var msg = res.added && res.added.length ? '已放進冰箱：' + res.added.join('、') : '這些食材冰箱清單裡都已經有了';
+      $('sl-restock-msg').textContent = msg + '。';
+      ZDApp.toast(msg);
+    } catch (err) {
+      ZDApp.toast(err.message);
+    }
   });
   $('sl-staplist').addEventListener('change', function (e) {
     var cb = e.target.closest('.sl-stap');
@@ -358,8 +437,12 @@
     var data = makeShopData();
     var lines = [];
     if (data.dishes.length) {
-      var res = Z.merge(data, state.selected_slugs, state.staples_on, state.people || 0);
-      lines.push(Z.toText(data, res, state.bought));
+      var mg = mergeNow();
+      var hide = Object.assign({}, state.bought);
+      mg.res.groups.forEach(function (g) { g.items.forEach(function (r) { if (skipped(mg.data, r)) hide[r.ci] = true; }); });
+      var txt = Z.toText(mg.data, mg.res, hide);
+      if (mg.perDish) txt = txt.replace(/\n/, '\n份量依一週菜單每天的人數換算\n');
+      lines.push(txt);
     }
     var unboughtCustom = customItems.filter(function (x) { return !x.checked; });
     if (unboughtCustom.length) {
@@ -404,6 +487,8 @@
         // 離線 hash 支援（從食譜頁或一週菜單帶入）
         var pn = /[#&]n=(\d+)/.exec(location.hash || '');
         if (pn) state.people = Number(pn[1]) || 0;
+        var pp = /[#&]pp=([^&]*)/.exec(location.hash || '');
+        if (pp) pp[1].split(',').forEach(function (x) { var kv = x.split(':'); if (kv[0] && Number(kv[1]) >= 1) state.dish_people[kv[0]] = Number(kv[1]); });
         var m = /[#&]d=([^&]*)/.exec(location.hash || '');
         if (m) {
           state.selected_slugs = m[1].split(',').filter(Boolean);

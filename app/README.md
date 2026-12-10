@@ -104,3 +104,18 @@ PORT=8799 node --experimental-strip-types scripts/local-preview.ts   # http://lo
 npm run db:migrate:local
 cd .. && python3 tools/sync_d1.py --d1-local --full && cd app && npx wrangler dev
 ```
+
+---
+
+## 一週菜單 ↔ 冰箱 ↔ 買菜清單 ↔ 食譜頁（v2）
+
+- **新資料表**（`app/migrations/0003_weekly_day_flex.sql`，只新增表、全部 `IF NOT EXISTS`，可重跑）：
+  - `meal_plan_days`：一週菜單每一天的「不開火（留空）」、單日人數（空值＝沿用全週）、單日加菜；只存和預設不同的日子。
+  - `shopping_state_ext`：買菜清單每道菜的人數（依各天人數加總）、比對冰箱後「先不買」的材料。
+- **新 API**：
+  - `PUT /api/weekly/plan` 多收 `day_meta`（7 天的 `{off, people, extra}`）；`GET /api/weekly/state` 會帶回 `plan.day_meta` 與不在菜池的加菜資料 `extra_dishes`。
+  - `POST /api/weekly/add-dish`（食譜頁「排進本週某一天」）、`GET /api/weekly/dishes?slugs=`（加菜時補抓排菜資料）。
+  - `POST /api/weekly/push-shopping` 多收 `dish_people`、`skip`、`staples_on`；`merge=false` 取代清單、`true` 合併。
+  - `POST /api/fridge/restock`（買好的生鮮放進冰箱）、`POST /api/fridge/remove`（做完把主料從冰箱移除）、`GET /api/fridge/for-recipe/:slug`。
+- **「最新食譜」已移除**：`/new`、`/new.html` 轉回首頁（301）。
+- 測試：`npm test` 第 10 段涵蓋留空日跳過、單日人數換算、比對冰箱先不買、採買回補、食譜頁插隊；瀏覽器點擊實測腳本在 `/workspace/cooking-system/plans/dynamic-v2/tools/click_test_v2.py`。

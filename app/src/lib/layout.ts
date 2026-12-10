@@ -32,7 +32,6 @@ export interface PageOptions {
 }
 
 const NAV_ITEMS = [
-  { href: '/new', label: '最新食譜' },
   { href: '/week-menu', label: '一週菜單' },
   { href: '/shopping', label: '買菜清單' },
   { href: '/fridge', label: '冰箱找菜' },

@@ -3,6 +3,33 @@ import { nowIso, parseJson } from '../lib/escape.ts';
 import { json, readBody, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
 
+async function loadExt(env: Env, householdId: string) {
+  const row = await env.DB.prepare('SELECT dish_people_json, skip_json FROM shopping_state_ext WHERE household_id = ?')
+    .bind(householdId)
+    .first<{ dish_people_json: string; skip_json: string }>();
+  return {
+    dish_people: parseJson<Record<string, number>>(row?.dish_people_json, {}),
+    skip: parseJson<Record<string, boolean>>(row?.skip_json, {}),
+  };
+}
+
+function cleanDishPeople(raw: unknown, selected: string[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [s, n] of Object.entries(raw as Record<string, unknown>)) {
+    const v = Number(n);
+    if (selected.includes(s) && Number.isFinite(v) && v >= 1) out[s] = Math.min(60, Math.round(v));
+  }
+  return out;
+}
+
+function cleanFlags(raw: unknown): Record<string, boolean> {
+  const out: Record<string, boolean> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>).slice(0, 300)) if (v) out[String(k).slice(0, 80)] = true;
+  return out;
+}
+
 async function loadShoppingDishes(env: Env, slugs: string[]): Promise<unknown[]> {
   if (!slugs.length) return [];
   const clean = Array.from(new Set(slugs.filter((s) => typeof s === 'string' && s.length > 0))).slice(0, 80);
@@ -48,13 +75,13 @@ export function registerShoppingRoutes(router: Router): void {
     if (!auth) {
       return json({
         authenticated: false,
-        state: { selected_slugs: [], people: 2, staples_on: {}, bought: {}, version: 0 },
+        state: { selected_slugs: [], people: 2, staples_on: {}, bought: {}, dish_people: {}, skip: {}, version: 0 },
         dishes: [],
         custom_items: [],
       });
     }
 
-    const [st, customRes] = await Promise.all([
+    const [st, customRes, ext] = await Promise.all([
       env.DB.prepare(
         'SELECT selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at FROM shopping_state WHERE household_id = ?'
       )
@@ -73,6 +100,7 @@ export function registerShoppingRoutes(router: Router): void {
       )
         .bind(auth.household.id)
         .all(),
+      loadExt(env, auth.household.id),
     ]);
 
     const selected = parseJson<string[]>(st?.selected_slugs_json, []);
@@ -86,6 +114,8 @@ export function registerShoppingRoutes(router: Router): void {
         people: st?.people ?? 2,
         staples_on: parseJson<Record<string, boolean>>(st?.staples_on_json, {}),
         bought: parseJson<Record<string, boolean>>(st?.bought_json, {}),
+        dish_people: ext.dish_people,
+        skip: ext.skip,
         version: st?.version ?? 1,
         updated_by: st?.updated_by || '',
         updated_at: st?.updated_at || '',
@@ -103,6 +133,8 @@ export function registerShoppingRoutes(router: Router): void {
       people?: number;
       staples_on?: Record<string, boolean>;
       bought?: Record<string, boolean>;
+      dish_people?: Record<string, number>;
+      skip?: Record<string, boolean>;
     }>(request);
 
     const cur = await env.DB.prepare(
@@ -132,6 +164,19 @@ export function registerShoppingRoutes(router: Router): void {
         : parseJson<Record<string, boolean>>(cur?.bought_json, {});
     const nextVer = (cur?.version || 0) + 1;
     const now = nowIso();
+    const ext = await loadExt(env, auth.household.id);
+    const dishPeople = cleanDishPeople(body.dish_people !== undefined ? body.dish_people : ext.dish_people, selected);
+    const skip = body.skip !== undefined ? cleanFlags(body.skip) : ext.skip;
+
+    await env.DB.prepare(
+      `INSERT INTO shopping_state_ext (household_id, dish_people_json, skip_json, updated_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT(household_id) DO UPDATE SET
+         dish_people_json = excluded.dish_people_json,
+         skip_json = excluded.skip_json,
+         updated_at = excluded.updated_at`
+    )
+      .bind(auth.household.id, JSON.stringify(dishPeople), JSON.stringify(skip), now)
+      .run();
 
     await env.DB.prepare(
       `INSERT INTO shopping_state (household_id, selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at)
@@ -165,6 +210,8 @@ export function registerShoppingRoutes(router: Router): void {
         people,
         staples_on: staplesOn,
         bought,
+        dish_people: dishPeople,
+        skip,
         version: nextVer,
         updated_by: auth.user.display_name,
         updated_at: now,

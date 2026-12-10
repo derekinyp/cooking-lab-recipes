@@ -495,3 +495,223 @@
   .ax-mx td{min-width:38px}
   .ax-mx-btn{min-width:38px}
 }
+
+/* ───────── 動態網站 v2：一週菜單單日彈性、加菜、比對冰箱 ───────── */
+.wk-day-head-row {
+  flex-wrap: wrap;
+}
+.wk-day-ctrls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.wk-ppl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.wk-ppl-b {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.wk-ppl-b:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wk-ppl-v {
+  min-width: 44px;
+  text-align: center;
+  font-weight: 700;
+}
+.wk-ppl-reset {
+  border: 0;
+  background: none;
+  color: var(--color-text-link);
+  text-decoration: underline;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  padding: 4px;
+}
+.wk-off-btn {
+  font-size: var(--text-sm);
+  padding: 5px 12px;
+  min-height: 36px;
+}
+.wk-off-btn[aria-pressed="true"] {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-default);
+  color: var(--color-brand-default);
+}
+.wk-day.is-off {
+  background: var(--color-surface-sunken);
+  opacity: 0.85;
+}
+.wk-day.is-off .wk-dayh {
+  color: var(--color-text-subtle);
+}
+.wk-off-badge,
+.wk-fr-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.wk-off-badge {
+  background: var(--color-signal-na-bg);
+  color: var(--color-signal-na-text);
+}
+.wk-fr-badge {
+  background: var(--color-signal-ok-bg);
+  color: var(--color-signal-ok-text);
+  margin-left: 6px;
+}
+.wk-off-note {
+  margin: 6px 0 0;
+  color: var(--color-text-subtle);
+}
+.wk-card-acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 var(--space-5) var(--space-5);
+}
+.wk-card-acts .zd-btn {
+  flex: 1 1 0;
+  margin: 0;
+  min-height: 48px;
+}
+.wk-extra {
+  border-style: dashed;
+}
+.wk-add-row {
+  margin: 10px 0 4px;
+}
+.wk-picker {
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 2px solid var(--color-brand-default);
+}
+.wk-picker .app-row {
+  margin: 8px 0;
+}
+.wk-pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wk-pick-i {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.wk-pick-t {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wk-pick-t a {
+  font-weight: 700;
+}
+.wk-pick-add {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.wk-shopbox .wk-shop-acts {
+  margin: 8px 0;
+  gap: 8px;
+}
+.wk-merge-opt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.wk-cmp {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-default);
+}
+.wk-cmp-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.wk-cmp-why {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+  background: var(--color-signal-ok-bg);
+  color: var(--color-signal-ok-text);
+}
+.wk-fridge-opt {
+  margin: 6px 0;
+}
+.wk-fridge-note {
+  margin: 4px 0 0;
+}
+.sl-chip-p {
+  font-weight: 400;
+  font-size: var(--text-sm);
+}
+.sl-restock {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--color-signal-ok-bg);
+}
+.sl-restock .finder-tip {
+  margin-top: 0;
+}
+.app-add-week {
+  margin-top: 10px;
+}
+.app-log-fridge {
+  margin: 6px 0;
+}
+@media (max-width: 520px) {
+  .wk-day-head-row {
+    align-items: flex-start;
+  }
+  .wk-day-ctrls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .wk-cmp-cols {
+    grid-template-columns: 1fr;
+  }
+  .wk-pick-i {
+    flex-wrap: wrap;
+  }
+}
+/* 有 display 設定的元件，hidden 時一律不顯示 */
+.app-log-fridge[hidden],
+.app-add-week[hidden],
+.wk-picker[hidden],
+.wk-cmp[hidden],
+.sl-restock[hidden],
+.wk-fridge-note[hidden] {
+  display: none !important;
+}
+/* 比對冰箱面板：打勾代表「要買」，不畫刪除線 */
+.wk-cmp .shop-list input:checked + span {
+  text-decoration: none;
+  color: inherit;
+}
