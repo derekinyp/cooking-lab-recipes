@@ -715,3 +715,11 @@
   text-decoration: none;
   color: inherit;
 }
+
+/* 家常精選：卡片與食譜頁標籤晶片（胡桃木淡底），首頁篩選晶片 */
+.dc-tag{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.zd-signal.tag-pick{color:var(--color-brand-default);background:var(--color-brand-tint)}
+.zd-signal.tag-pick::before{content:"★";content:"★" / "";color:var(--color-brand-default)}
+a.tag-pick-link{text-decoration:none;border:1px solid transparent}
+a.tag-pick-link:hover,a.tag-pick-link:focus-visible{border-color:var(--color-brand-default);text-decoration:underline}
+.fopt-pick{font-weight:var(--weight-bold)}
