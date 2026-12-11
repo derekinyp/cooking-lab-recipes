@@ -209,7 +209,8 @@ a = cli('match', json.dumps(['番茄'], ensure_ascii=False))
 for syn in ('蕃茄', '西紅柿'):
     nm = cli('suggest', syn)[0]
     ok(cli('match', json.dumps([nm], ensure_ascii=False)) == a, f'「{syn}」和「番茄」的結果應完全相同')
-ok(all(cli('suggest', t) == [] for t in ('花椒', '醬油', '鹽', '米酒', '太白粉')), '花椒、醬油、鹽、米酒、太白粉不是要輸入的主料，不該有選項')
+_seasoning_inputs = ('花椒', '醬油', '鹽', '米酒', '太白粉')
+ok(all(q not in cli('suggest', q) for q in _seasoning_inputs), '輸入花椒、醬油、鹽、米酒、太白粉時，選項不得出現這些調味料本身（Taxonomy v2 歸為肉品主料的「醬油雞」可以出現）')
 ok(cli('suggest', '') == [], '空字串沒有選項')
 
 # ---------- E 點擊 ----------
