@@ -76,8 +76,8 @@
 
   // 一列材料對應的材料鍵（合併行把每一種形態的鍵都算進來，例如蔥、蔥白、蔥綠）
   function rowKeys(data, r) {
-    var keys = [data.con[r.ci].k];
-    if (r.grp) r.grp.m.forEach(function (ci) { if (data.con[ci] && keys.indexOf(data.con[ci].k) < 0) keys.push(data.con[ci].k); });
+    var keys = [r.ci];          // r.ci 就是穩定的食材代號（ing/xxx）
+    if (r.grp) r.grp.m.forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
     return keys;
   }
 

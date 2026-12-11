@@ -48,7 +48,19 @@
             .replace(/(\d+(?: \d+\/\d+)?|\d+\/\d+)–\1(?![\d/])/g, '$1');
   }
 
-  // 合併：slugs 是選了哪幾道菜；staplesOn 是使用者打勾要買的常備材料（以材料編號 ci 為鍵）。
+  // 材料一律用穩定的食材代號（ing/xxx）當鍵；data.con 是依分區、名稱排好的清單，只拿來查名稱與排順序。
+  function conIndex(data) {
+    if (!data.__ck || data.__ck.src !== data.con) {
+      var m = {}, p = {};
+      (data.con || []).forEach(function (c, i) { m[c.k] = c; p[c.k] = i; });
+      Object.defineProperty(data, '__ck', { value: { src: data.con, m: m, p: p }, enumerable: false, configurable: true, writable: true });
+    }
+    return data.__ck;
+  }
+  function conOf(data, k) { return conIndex(data).m[k]; }
+  function byConOrder(data) { var p = conIndex(data).p; return function (a, b) { return (p[a] === undefined ? 1e9 : p[a]) - (p[b] === undefined ? 1e9 : p[b]) || (a < b ? -1 : a > b ? 1 : 0); }; }
+
+  // 合併：slugs 是選了哪幾道菜；staplesOn 是使用者打勾要買的常備材料（以食材代號 ci＝ing/xxx 為鍵）。
   function merge(data, slugs, staplesOn, n) {
     staplesOn = staplesOn || {};
     var bySlug = {}; data.dishes.forEach(function (d) { bySlug[d.s] = d; });
@@ -57,7 +69,7 @@
       var d = bySlug[s]; if (!d) return; picked.push(d);
       var fac = factorOf(d, n); if (fac !== 1) scaledAny = true;
       d.l.forEach(function (ln) {
-        var fa = fac, ci = ln[0], v = ln[1], f = ln[2], x = ln[3], con = data.con[ci];
+        var fa = fac, ci = ln[0], v = ln[1], f = ln[2], x = ln[3], con = conOf(data, ci);
         var bucket = con.s ? staples : rows;
         var r = bucket[ci] || (bucket[ci] = { ci: ci, name: con.n, cat: con.c, total: 0, hasV: false, approx: false, extras: [], opt: true, dishes: [], scaled: false });
         if (v !== null && v !== undefined) {
@@ -80,14 +92,14 @@
     Object.keys(rows).forEach(function (k) { take[k] = rows[k]; });
     Object.keys(staples).forEach(function (k) { if (staplesOn[k]) take[k] = staples[k]; });
     var groups = data.cats.map(function (c, i) { return { cat: c.n, mode: c.m, items: [] }; });
-    Object.keys(take).map(Number).sort(function (a, b) { return a - b; }).forEach(function (ci) {
+    Object.keys(take).sort(byConOrder(data)).forEach(function (ci) {
       var r = take[ci]; r.mode = data.cats[r.cat].m; groups[r.cat].items.push(r);
     });
     return {
       scaled: scaledAny, n: n || 0,
       dishes: picked,
       groups: groups.filter(function (g) { return g.items.length; }),
-      staples: Object.keys(staples).map(Number).sort(function (a, b) { return a - b; }).map(function (ci) { return staples[ci]; })
+      staples: Object.keys(staples).sort(byConOrder(data)).map(function (ci) { return staples[ci]; })
     };
   }
 
@@ -105,7 +117,7 @@
       if (!present.length) return;
       var stapleGroup = present.some(function (ci) { return staples[ci]; });
       var parent = g.p, bucket = stapleGroup ? staples : rows;
-      var r = { ci: parent, name: g.n, cat: data.con[parent].c, total: 0, hasV: false, approx: false, extras: [], opt: true, dishes: [], scaled: false,
+      var r = { ci: parent, name: g.n, cat: conOf(data, parent).c, total: 0, hasV: false, approx: false, extras: [], opt: true, dishes: [], scaled: false,
                 grp: g, uses: [], unknown: false };
       present.forEach(function (ci) {
         [rows, staples].forEach(function (b) {
@@ -170,7 +182,7 @@
   // 一行材料右邊的數量文字
   function amountText(data, r) {
     if (r.mode === 1) return '';
-    var con = data.con[r.ci], parts = [];
+    var con = conOf(data, r.ci), parts = [];
     if (r.grp) {
       var g = r.grp;
       if (r.hasV && r.total > 0) {
@@ -231,7 +243,7 @@
     return lines.join('\n');
   }
 
-  return { amt: amt, scaleText: scaleText, factorOf: factorOf, merge: merge, amountText: amountText, toText: toText, usesText: usesText };
+  return { conOf: conOf, amt: amt, scaleText: scaleText, factorOf: factorOf, merge: merge, amountText: amountText, toText: toText, usesText: usesText };
 });
 
 (function () {

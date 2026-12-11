@@ -6,7 +6,11 @@
      確保動態網站與靜態站規則、文案、換算、流程圖 100% 一致。
   2. 只寫入內容與分析表（recipes、dim_*、recipe_*、app_blobs、analytics_snapshots、sync_meta），
      絕不覆蓋或刪除任何使用者／家庭動態資料表（users、meal_plans、shopping_state、cook_logs 等）。
-  3. 支援雜湊增量同步（--incremental），省下 Cloudflare D1 免費版每日 10 萬列寫入額度。
+  3. 支援雜湊增量同步（預設；--full 才全量），省下 Cloudflare D1 免費版每日 10 萬列寫入額度：
+     - 食譜：content_hash 沒變就不寫；買菜／冰箱／一週菜單 JSON 一律用穩定食材代號（ing/xxx）與名稱鍵，
+       詞表新增一個食材時只有用到它的菜會重寫（2026-12-12 修正：先前用排序位置編號，新增一個食材 386 道全變）。
+     - 維度表（dim_*、recipe_variants）：逐列雜湊差異更新，只寫新增／變更的列、只刪消失的列。
+     - 每次印出 SQL 寫入語句數與維度表逐表寫入列數；套用本地 SQLite 時另印實際寫入列數。
   4. 每次同步都用 tools/d1_analytics.py 從全部上架食譜重算「菜系分析」快照（中西對比、八大相似度、
      12 菜系剖面、調味料覆蓋率、相近菜群組），有變動才寫進 analytics_snapshots，頁面載入只讀快照。
 
@@ -50,7 +54,7 @@ def now_iso() -> str:
 def git_sha() -> str:
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
         ).strip()
     except Exception:
         return "local"
@@ -155,7 +159,7 @@ def build_all_weekly_rows(dishes, plan, rules, waits):
             "s": m["slug"],
             "n": m["name"],
             "t": t,
-            "f": sorted(fams[k] for k in fk),
+            "f": list(fk),  # 主料家族用名稱當穩定鍵（不用出現順序編號，新增食材不牽動其他菜）
             "r": BS.region_label(m, plan),
             "fav": 1 if m["slug"] in fav_default else 0,
             "k": "s" if soup else "d",
@@ -724,27 +728,64 @@ def split_utf8(s: str, max_bytes: int) -> list[str]:
     return out
 
 
+# 維度表：資料集鍵、主鍵、欄位（依序寫入）、有沒有 updated_at 欄
+DIM_TABLES = [
+    {"key": "dim_ingredients", "table": "dim_ingredients", "pk": "id",
+     "cols": ["id", "zh", "alt_json", "broader", "alias_of", "category", "list_mode", "is_staple"], "ts": False},
+    {"key": "dim_ingredients_taxonomy", "table": "dim_ingredients_taxonomy", "pk": "ingredient_id",
+     "cols": ["ingredient_id", "taxon_l1", "taxon_l2"], "ts": True},
+    {"key": "recipe_variants", "table": "recipe_variants", "pk": "slug",
+     "cols": ["slug", "recipe_id", "name", "canonical_slug", "status", "cuisine_id", "diff_note", "key_ingredients_json", "search_blob"], "ts": True},
+    {"key": "dim_techniques", "table": "dim_techniques", "pk": "id",
+     "cols": ["id", "zh", "broader", "phase", "tech_group"], "ts": False},
+    {"key": "dim_cuisines", "table": "dim_cuisines", "pk": "id",
+     "cols": ["id", "zh", "axis", "cuisine_group"], "ts": False},
+]
+
+
+def count_writes(chunks: list[str]) -> dict:
+    """數一數 SQL 寫入語句：INSERT／UPDATE 各寫 1 列；DELETE … WHERE 以主鍵刪 1 列、子表刪除列數依現況（另計）。"""
+    out = {"statements": 0, "insert": 0, "delete": 0, "delete_all": 0}
+    for ch in chunks:
+        buf = ""
+        for line in ch.split("\n"):
+            buf = buf + "\n" + line if buf else line
+            if not sqlite3.complete_statement(buf):      # 字串值裡可能有換行（例如食譜頁 HTML），湊滿一句再算
+                continue
+            s, buf = buf.strip(), ""
+            if not s or s in ("BEGIN;", "COMMIT;"):
+                continue
+            out["statements"] += 1
+            if s.startswith("INSERT") or s.startswith("UPDATE"):
+                out["insert"] += 1
+            elif s.startswith("DELETE"):
+                out["delete"] += 1
+                if " WHERE " not in s:
+                    out["delete_all"] += 1
+    return out
+
+
 def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int = 25) -> tuple[list[str], dict, dict]:
     """產生 D1 SQL（可為全量或依 content_hash 增量），絕不碰使用者資料表。"""
     prev_recipes = (prev_state or {}).get("recipes") or {}
     prev_blobs = (prev_state or {}).get("blobs") or {}
-    prev_dims_hash = (prev_state or {}).get("dims_hash") or ""
 
     new_state = {
         "recipes": {r["slug"]: r["content_hash"] for r in dataset["recipes"]},
         "blobs": {},
-        "dims_hash": sha256_obj(
-            {
-                "i": dataset["dim_ingredients"],
-                "it": dataset["dim_ingredients_taxonomy"],
-                "v": dataset["recipe_variants"],
-                "t": dataset["dim_techniques"],
-                "c": dataset["dim_cuisines"],
-            }
-        ),
+        "dims": {},
     }
 
-    stats = {"recipes_upserted": 0, "recipes_deleted": 0, "blobs_upserted": 0, "dims_updated": False, "analytics_upserted": 0}
+    stats = {
+        "recipes_upserted": 0,
+        "recipes_deleted": 0,
+        "blobs_upserted": 0,
+        "dims_updated": False,
+        "dims_mode": "none",
+        "dim_rows_upserted": {},
+        "dim_rows_deleted": {},
+        "analytics_upserted": 0,
+    }
     chunks: list[str] = []
 
     # 1. 刪除已下架食譜
@@ -761,63 +802,39 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         chunks.append("\n".join(stmts))
         stats["recipes_deleted"] = len(removed)
 
-    # 2. 維度表與變化形表（有變動才更新）
-    if new_state["dims_hash"] != prev_dims_hash:
+    # 2. 維度表與變化形表：逐列差異更新（振達 2026-12-12 裁決）
+    #    每列依主鍵記一個內容雜湊（不含 updated_at），只對新增／內容變了的列 INSERT OR REPLACE、只對消失的列 DELETE，
+    #    沒變的列完全不寫。舊版快取沒有逐列雜湊（或 --full）時才整表重寫一次。
+    ts = dataset["generated_at"]
+    prev_dims = (prev_state or {}).get("dims")
+    dim_full = not isinstance(prev_dims, dict)
+    dim_stmts = []
+    for spec in DIM_TABLES:
+        table, pk, cols = spec["table"], spec["pk"], spec["cols"]
+        rows = dataset[spec["key"]]
+        cur = {str(d[pk]): sha256_obj({c: d.get(c) for c in cols}) for d in rows}
+        new_state["dims"][table] = cur
+        old = {} if dim_full else (prev_dims.get(table) or {})
+        if dim_full:
+            dim_stmts.append(f"DELETE FROM {table};")
+            stats["dim_rows_deleted"][table] = -1          # 整表清空（列數依資料庫現況）
+        changed = [d for d in rows if old.get(str(d[pk])) != cur[str(d[pk])]]
+        gone = sorted(set(old) - set(cur))
+        all_cols = cols + (["updated_at"] if spec["ts"] else [])
+        for d in changed:
+            vals = [d.get(c) for c in cols] + ([ts] if spec["ts"] else [])
+            verb = "INSERT" if dim_full else "INSERT OR REPLACE"
+            dim_stmts.append(
+                f"{verb} INTO {table} ({', '.join(all_cols)}) VALUES (" + ", ".join(sql_val(v) for v in vals) + ");"
+            )
+        for k in gone:
+            dim_stmts.append(f"DELETE FROM {table} WHERE {pk} = {sql_val(k)};")
+        stats["dim_rows_upserted"][table] = len(changed)
+        if not dim_full:
+            stats["dim_rows_deleted"][table] = len(gone)
+    if dim_stmts:
         stats["dims_updated"] = True
-        ts = dataset["generated_at"]
-        dim_stmts = [
-            "DELETE FROM dim_ingredients;",
-            "DELETE FROM dim_ingredients_taxonomy;",
-            "DELETE FROM recipe_variants;",
-            "DELETE FROM dim_techniques;",
-            "DELETE FROM dim_cuisines;",
-        ]
-        for d in dataset["dim_ingredients"]:
-            dim_stmts.append(
-                "INSERT INTO dim_ingredients (id, zh, alt_json, broader, alias_of, category, list_mode, is_staple) VALUES ("
-                + ", ".join(
-                    sql_val(d[k])
-                    for k in ("id", "zh", "alt_json", "broader", "alias_of", "category", "list_mode", "is_staple")
-                )
-                + ");"
-            )
-        for d in dataset["dim_ingredients_taxonomy"]:
-            dim_stmts.append(
-                "INSERT INTO dim_ingredients_taxonomy (ingredient_id, taxon_l1, taxon_l2, updated_at) VALUES ("
-                + ", ".join([sql_val(d["ingredient_id"]), sql_val(d["taxon_l1"]), sql_val(d["taxon_l2"]), sql_val(ts)])
-                + ");"
-            )
-        for v in dataset["recipe_variants"]:
-            dim_stmts.append(
-                "INSERT INTO recipe_variants (slug, recipe_id, name, canonical_slug, status, cuisine_id, diff_note, key_ingredients_json, search_blob, updated_at) VALUES ("
-                + ", ".join(
-                    [
-                        sql_val(v["slug"]),
-                        sql_val(v["recipe_id"]),
-                        sql_val(v["name"]),
-                        sql_val(v["canonical_slug"]),
-                        sql_val(v["status"]),
-                        sql_val(v["cuisine_id"]),
-                        sql_val(v["diff_note"]),
-                        sql_val(v["key_ingredients_json"]),
-                        sql_val(v["search_blob"]),
-                        sql_val(ts),
-                    ]
-                )
-                + ");"
-            )
-        for d in dataset["dim_techniques"]:
-            dim_stmts.append(
-                "INSERT INTO dim_techniques (id, zh, broader, phase, tech_group) VALUES ("
-                + ", ".join(sql_val(d[k]) for k in ("id", "zh", "broader", "phase", "tech_group"))
-                + ");"
-            )
-        for d in dataset["dim_cuisines"]:
-            dim_stmts.append(
-                "INSERT INTO dim_cuisines (id, zh, axis, cuisine_group) VALUES ("
-                + ", ".join(sql_val(d[k]) for k in ("id", "zh", "axis", "cuisine_group"))
-                + ");"
-            )
+        stats["dims_mode"] = "full" if dim_full else "diff"
         # 切塊避免單一 SQL 檔過大（D1 單檔建議 < 1MB）
         for i in range(0, len(dim_stmts), 250):
             chunks.append("\n".join(dim_stmts[i : i + 250]))
@@ -1024,11 +1041,24 @@ def main():
         p.write_text(sql + "\n", encoding="utf-8")
         chunk_files.append(p)
 
+    wc = count_writes(chunks)
+    dim_up = sum(stats["dim_rows_upserted"].values())
+    dim_del = sum(v for v in stats["dim_rows_deleted"].values() if v > 0)
     print(
         f"[sync_d1] 上架食譜 {len(dataset['recipes'])} 道 | 本次更新：{stats['recipes_upserted']} 道食譜、"
-        f"刪除 {stats['recipes_deleted']} 道、更新 {stats['blobs_upserted']} 個共用設定、維度表更新={stats['dims_updated']}、"
+        f"刪除 {stats['recipes_deleted']} 道、更新 {stats['blobs_upserted']} 個共用設定、維度表更新={stats['dims_updated']}"
+        f"（{stats['dims_mode']}：寫入 {dim_up} 列、刪除 {dim_del} 列）、"
         f"分析快照更新 {stats['analytics_upserted']} 項 | "
         f"產生 {len(chunk_files)} 個 SQL 檔"
+    )
+    detail = "、".join(
+        f"{k} +{stats['dim_rows_upserted'][k]}/-{('全表' if stats['dim_rows_deleted'].get(k) == -1 else stats['dim_rows_deleted'].get(k, 0))}"
+        for k in stats["dim_rows_upserted"]
+        if stats["dim_rows_upserted"][k] or stats["dim_rows_deleted"].get(k)
+    )
+    print(
+        f"[sync_d1] 寫入量：SQL 語句 {wc['statements']} 句（INSERT/UPDATE {wc['insert']}、DELETE {wc['delete']}，其中整表 DELETE {wc['delete_all']}）"
+        + (f" | 維度表逐表：{detail}" if detail else "")
     )
 
     if args.sqlite_db:
@@ -1039,12 +1069,14 @@ def main():
             # 依序套用全部 migration（皆為 IF NOT EXISTS，可重複執行）
             for migration in sorted((APP_DIR / "migrations").glob("*.sql")):
                 con.executescript(migration.read_text(encoding="utf-8"))
+            before = con.total_changes
             for p in chunk_files:
                 con.executescript("BEGIN;\n" + p.read_text(encoding="utf-8") + "\nCOMMIT;\n")
             con.commit()
+            rows_written = con.total_changes - before
         finally:
             con.close()
-        print(f"[sync_d1] 已套用至本地 SQLite：{args.sqlite_db}")
+        print(f"[sync_d1] 已套用至本地 SQLite：{args.sqlite_db}（實際寫入／刪除 {rows_written} 列，近似 D1 rows_written）")
 
     if args.d1_local or args.d1_remote:
         flag = "--remote" if args.d1_remote else "--local"

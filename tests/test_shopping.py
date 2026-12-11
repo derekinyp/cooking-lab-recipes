@@ -343,7 +343,7 @@ ok(len(data['dishes']) == len(models), f'菜數不一致：頁面 {len(data["dis
 bad_a = 0
 for d in data['dishes']:
     want = {c for c, _ in lines_of(models[d['s']])}
-    got = {data['con'][l[0]]['k'] for l in d['l']}
+    got = {l[0] for l in d['l']}
     if want != got:
         bad_a += 1; print('  不一致', d['s'], sorted(want ^ got)[:5])
 ok(bad_a == 0, f'有 {bad_a} 道菜的材料沒有完整進買菜資料')
@@ -375,7 +375,7 @@ MENUS = [
 ok(all(s in models for m in MENUS for s in m), '測試菜單裡有不存在的菜')
 for k, menu in enumerate(MENUS, 1):
     for on_names in ((), ('ing/soy_sauce', 'ing/salt')):
-        on = [CON[c] for c in on_names if c in CON]
+        on = [c for c in on_names if c in CON]
         exp = expected(menu, set(on_names))
         res = merge_cli(menu, on)
         got, cats = flatten_result(res)
@@ -414,7 +414,7 @@ ok(bases and not any(b_ in html for b_ in bases), '換算依據不該出現在�
 ok('估算' not in html and '依據' not in html and 'buy_per_unit' not in html, '買菜頁不該有「估算」「依據」等字眼')
 # 有疑問不合：每個有疑問的概念（網站上有的）在清單上維持自己的一行，名稱不變，不出現在任何合併行的小字裡
 amb_here = [c for c in amb_all if c in CON]
-amb_dishes = [d['s'] for d in data['dishes'] if any(data['con'][l[0]]['k'] in amb_all for l in d['l'])]
+amb_dishes = [d['s'] for d in data['dishes'] if any(l[0] in amb_all for l in d['l'])]
 ok(len(amb_here) >= 10 and len(amb_dishes) >= 20, f'有疑問的概念太少，測不出東西：{len(amb_here)} 個概念、{len(amb_dishes)} 道菜')
 big = merge_cli(amb_dishes)
 big_items = [it for gp in big['groups'] for it in gp['items']]
@@ -459,7 +459,7 @@ ok(sx in ('少許', '1 小把'), f'換算成 2 人份後九層塔不到 5 公克
 def with_ginger(g_amount):
     d2 = json.loads(json.dumps(data))
     dd = next(x for x in d2['dishes'] if x['s'] == 'si_gua_ge_li')
-    ln = next(l for l in dd['l'] if d2['con'][l[0]]['k'] == 'ing/ginger')
+    ln = next(l for l in dd['l'] if l[0] == 'ing/ginger')
     ln[1] = g_amount
     if len(ln) > 5: ln[5] = g_amount
     f = Path('/tmp/zd_shop_data_edge.json'); f.write_text(json.dumps(d2, ensure_ascii=False), encoding='utf-8')
@@ -507,7 +507,7 @@ for m_ in models.values():
 ok(still == LEFT, f'換不了的行應該剛好是 left_as_text 列的：多出 {sorted(still - LEFT)}、列了但其實換得了 {sorted(LEFT - still)}')
 for sl_, c_ in ESTIMATED:
     dd_ = next(x for x in data['dishes'] if x['s'] == sl_)
-    lns = [l for l in dd_['l'] if data['con'][l[0]]['k'] == c_]
+    lns = [l for l in dd_['l'] if l[0] == c_]
     if (sl_, c_) in LEFT:
         ok(lns and all(l[1] is None and l[3] for l in lns), f'{sl_} {c_}：應留文字不加總：{lns}')
     else:
@@ -564,7 +564,7 @@ ok(not bad_ml, f'粉類、醬料、香草等不是液體的材料出現毫升／
 ok(not bad_zero, f'出現「0 個」之類不到 1 的數量：{bad_zero[:6]}')
 # 全部菜一起挑（含勾選常備），含換算 2、3 人份：也沒有小數、非液體沒有毫升
 allslugs = [d['s'] for d in data['dishes']]
-stap_all = [i_ for i_, c_ in enumerate(data['con']) if c_['s']]
+stap_all = [c_['k'] for c_ in data['con'] if c_['s']]
 for ppl_ in (0, 2, 3):
     rr_ = merge_cli(allslugs, stap_all, ppl_)
     its_ = [it for gp in rr_['groups'] for it in gp['items']]
@@ -584,7 +584,7 @@ for c_ in LIQ:
 def with_amount(slug, conc, new_amount, menu=None, people=0):
     d2 = json.loads(json.dumps(data))
     dd = next(x for x in d2['dishes'] if x['s'] == slug)
-    ln = next(l for l in dd['l'] if d2['con'][l[0]]['k'] == conc)
+    ln = next(l for l in dd['l'] if l[0] == conc)
     ln[1] = new_amount
     f = Path('/tmp/zd_shop_data_edge2.json'); f.write_text(json.dumps(d2, ensure_ascii=False), encoding='utf-8')
     o = subprocess.run(['node', str(ROOT / 'tests/shopping_merge_cli.js'), str(f), json.dumps(menu or [slug]), '[]', str(people)], capture_output=True, text=True)
@@ -654,7 +654,7 @@ def rows_ci(menu, staples_on=(), n_=0):
     out_ = []
     for gp in r_['groups']:
         for it in gp['items']:
-            out_.append((data['con'][it['ci']]['k'], gp['cat'], it['name'], it['amt']))
+            out_.append((it['ci'], gp['cat'], it['name'], it['amt']))
     return out_
 rm_ = rows_ci(['xi_la_kao_yang_pai', 'ying_shi_mu_yang_ren_pai', 'pu_luo_wang_si_dun_cai', 'yi_shi_dun_niu_rou'])
 rs_ = [x for x in rm_ if x[0] in ('ing/fresh_rosemary', 'ing/rosemary')]

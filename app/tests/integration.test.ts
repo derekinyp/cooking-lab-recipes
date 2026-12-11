@@ -408,7 +408,7 @@ async function runTests() {
       people: 2,
       merge: false,
       skip: ['ing/egg'],
-      staples_on: { '12': true },
+      staples_on: { 'ing/soy_sauce': true },
     },
   });
   assert.equal(push.status, 200);
@@ -416,7 +416,7 @@ async function runTests() {
   assert.deepEqual(shop2.json.state.selected_slugs, ['sanbei_ji', 'yanduxian']);
   assert.deepEqual(shop2.json.state.dish_people, { sanbei_ji: 2, yanduxian: 6 });
   assert.deepEqual(shop2.json.state.skip, { 'ing/egg': true });
-  assert.equal(shop2.json.state.staples_on['12'], true);
+  assert.equal(shop2.json.state.staples_on['ing/soy_sauce'], true);
   assert.deepEqual(shop2.json.state.bought, {}, '取代清單時已買勾選歸零');
   // 食譜頁「加入買菜清單」（合併）不會改掉人數設定
   await req('POST', '/api/weekly/push-shopping', { cookie: cookieA, body: { slugs: ['baicai_lu'], merge: true } });
@@ -460,7 +460,7 @@ async function runTests() {
   await req('PUT', '/api/fridge/state', { cookie: cookieA, body: { items: ['雞肉'] } });
   const tomatoEntry = fd.entries.find((e: any) => e.n === '番茄');
   assert.ok(tomatoEntry, '冰箱食材要有番茄');
-  const tomatoKey = fd.con[tomatoEntry.cv[0]].k;
+  const tomatoKey = tomatoEntry.cv[0];   // 冰箱選項涵蓋的就是食材代號（ing/xxx）
   const rs = await req('POST', '/api/fridge/restock', { cookie: cookieB, body: { keys: [tomatoKey, 'ing/chicken_thigh_not_real', tomatoKey] } });
   assert.equal(rs.status, 200);
   assert.deepEqual(rs.json.items.slice(0, 1), ['雞肉']);

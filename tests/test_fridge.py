@@ -116,7 +116,7 @@ has = {s for s, n in exp_needs.items() if n}
 ok({d['s'] for d in data['dishes']} == has, f'有主料的菜不一致：缺 {sorted(has - {d["s"] for d in data["dishes"]})[:3]}')
 bad = 0
 for d in data['dishes']:
-    got = {frozenset(data['con'][c]['k'] for c in data['needs'][ni]['c']) for ni in d['N']}
+    got = {frozenset(data['needs'][ni]['c']) for ni in d['N']}
     if got != exp_needs[d['s']]:
         bad += 1; print('  不一致', d['s'])
 ok(bad == 0, f'{bad} 道菜的必備主料和食譜原文不同')
