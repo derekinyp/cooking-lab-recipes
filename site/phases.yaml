@@ -389,8 +389,8 @@ fanqie_niurou_tang:
   細分: ''
   階段: ①
 fen_zheng_pai_gu:
-  依據: 批次清單
-  細分: 湘菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 川菜
   階段: ②
 fen_zheng_rou:
   依據: 總菜單
@@ -417,8 +417,8 @@ fu_qi_fei_pian:
   細分: 川菜
   階段: ②
 fu_ru_shao_rou:
-  依據: 批次清單
-  細分: 徽菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 各地家常
   階段: ②
 fu_yang_fen_ji:
   依據: 總菜單
@@ -601,8 +601,8 @@ hong_shao_hai_shuang_wei:
   細分: 湘菜
   階段: ②
 hong_shao_hua_shui:
-  依據: 總菜單
-  細分: 徽菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 上海本幫菜
   階段: ②
 hong_shao_ji_tui:
   依據: 批次清單
@@ -657,8 +657,8 @@ hu_zhou_qian_zhang_bao_zi:
   細分: 浙菜
   階段: ②
 hua_chao_li_ji_rou_si:
-  依據: 總菜單
-  細分: 魯菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 各地家常
   階段: ②
 hua_gu_wu_huang_dan:
   依據: 總菜單
@@ -697,8 +697,8 @@ huo_shan_feng_qian_yang:
   細分: 徽菜
   階段: ②
 huo_tui_dun_ji:
-  依據: 批次清單
-  細分: 徽菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 浙菜
   階段: ②
 ji_dou_hua:
   依據: 總菜單
@@ -1693,8 +1693,8 @@ xia_ren_chao_fan:
   細分: ''
   階段: ①
 xia_ren_wei_mian:
-  依據: 批次清單
-  細分: 徽菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 各地家常
   階段: ②
 xia_ren_zheng_dan:
   依據: 批次清單
@@ -1793,8 +1793,8 @@ xue_cai_sun_si_da_tang_huang_yu:
   細分: 浙菜
   階段: ②
 xue_dong_shao_bai:
-  依據: 總菜單
-  細分: 徽菜
+  依據: 振達 2026-12-12 核准改標
+  細分: 浙菜
   階段: ②
 yan_jian_rou:
   依據: 批次清單

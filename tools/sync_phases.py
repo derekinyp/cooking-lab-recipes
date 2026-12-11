@@ -44,8 +44,11 @@ def main():
     # 要處理的菜：已上線的頁面（site/order.yaml）加上批次清單裡所有菜
     slugs = list(yaml.safe_load((ROOT / 'site/order.yaml').read_text(encoding='utf-8')))
     slugs += [s for s in cat if s not in slugs]
+    # 振達核准的改標（依據含「核准改標」）保留，不被總菜單覆蓋
+    old = yaml.safe_load((ROOT / 'site/phases.yaml').read_text(encoding='utf-8')) if (ROOT / 'site/phases.yaml').exists() else {}
     out, unk = {}, []
     for s in slugs:
+        if '核准改標' in str(((old or {}).get(s) or {}).get('依據', '')): out[s] = old[s]; continue
         e = cat.get(s)
         name = (e or {}).get('name')
         if name in master or norm(name) in master: st, sub = master.get(name) or master[norm(name)]; src = '總菜單'

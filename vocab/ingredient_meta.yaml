@@ -278,6 +278,7 @@ items:
   - {concept: ing/sausage, category: 肉品, taxon_l1: 豬肉, taxon_l2: 加工豬肉}  # 香腸
   - {concept: ing/smoked_bacon, category: 肉品, taxon_l1: 豬肉, taxon_l2: 加工豬肉}  # 煙燻培根
   - {concept: ing/squab, category: 肉品, taxon_l1: 鴨鵝, taxon_l2: 鴨鵝與禽類}  # 乳鴿
+  - {concept: ing/veal, category: 肉品, taxon_l1: 牛肉, taxon_l2: 牛肉切塊與絞肉}  # 小牛肉
   - {concept: ing/veal_cutlet, category: 肉品, taxon_l1: 牛肉, taxon_l2: 牛肉切塊與絞肉}  # 帶骨小牛肉
   - {concept: ing/veal_shank, category: 肉品, taxon_l1: 牛肉, taxon_l2: 牛肉切塊與絞肉}  # 帶骨小牛膝
   - {concept: ing/veal_shoulder, category: 肉品, taxon_l1: 牛肉, taxon_l2: 牛肉切塊與絞肉}  # 小牛肩肉或胸肉

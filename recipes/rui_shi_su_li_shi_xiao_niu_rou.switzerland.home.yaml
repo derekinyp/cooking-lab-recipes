@@ -4,9 +4,9 @@ recipe:
   version: '1.0'
   kind: dish
   dish_concept: dish/rui_shi_su_li_shi_xiao_niu_rou
-  name: {zh_hant: 瑞士蘇黎世小牛肉, zh_hans: 瑞士苏黎世小牛肉, en: Zurich-Style Sliced Pork in Cream Sauce}
+  name: {zh_hant: 瑞士蘇黎世小牛肉, zh_hans: 瑞士苏黎世小牛肉, en: Zurich-Style Veal in Cream Sauce}
   variant: 家常版
-  summary: 豬里肌片以咖哩粉與紅椒粉略醃，和洋蔥、白洋菇、白葡萄酒、鮮奶油煮成濃稠奶醬，肉嫩醬滑。
+  summary: 小牛肉片以咖哩粉與紅椒粉略醃，和洋蔥、白洋菇、白葡萄酒、鮮奶油煮成濃稠奶醬，肉嫩醬滑。
   cuisine:
   - {id: cuisine/swiss, basis: 蘇黎世小牛肉（Zürcher Geschnetzeltes）是瑞士蘇黎世的代表家常菜，來源以此為名, claim: primary, evidence: S1}
   - {id: region/switzerland, basis: 菜名所指的蘇黎世位於瑞士, claim: primary, evidence: S1}
@@ -19,14 +19,14 @@ recipe:
     level: C
     type: web
     accessed: '2026-12-04'
-    note: 主來源摘要：材料含豬里肌、白蘑菇、洋蔥、月桂葉、白酒、鮮奶油與醃肉香料，做法七個步驟完整。
+    note: 主來源摘要：材料含牛肉／豬肉／雞肉（擇一）、白蘑菇、洋蔥、月桂葉、白酒、鮮奶油與醃肉香料，做法七個步驟完整。
   extracted_by: [doubao]
 ingredients:
 - id: i_veal
-  concept: ing/pork_tenderloin
-  label: 豬里肌
+  concept: ing/veal
+  label: 小牛肉
   role: 主料
-  qty: {value: 300, unit: g, raw_text: 牛肉/豬肉/雞肉（擇一） 300 g, evidence: S1, status: sourced, note: 道地做法用小牛肉，台灣不好買，依清單改用豬里肌；來源也寫牛肉、豬肉、雞肉擇一 300 公克}
+  qty: {value: 300, unit: g, raw_text: 牛肉/豬肉/雞肉（擇一） 300 g, evidence: S1, status: sourced, note: 依道地做法用小牛肉 300 公克（來源寫牛肉、豬肉、雞肉擇一 300 公克）；先前改用豬里肌，依振達 2026-12-12 核准改回小牛肉，買不到時可用等量豬里肌替代}
 - id: i_mushroom
   concept: ing/button_mushroom
   label: 白洋菇
@@ -73,11 +73,11 @@ ingredients:
   role: 油脂
   qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: 橄欖油一些, evidence: S1, status: inferred, note: 補寫依據：來源只寫「一些」，以 1 大匙作為家用基準。}
 states:
-- {id: s_meat_raw, label: 切好的豬里肌片, role: intermediate}
+- {id: s_meat_raw, label: 切好的小牛肉片, role: intermediate}
 - {id: s_onion_cut, label: 洋蔥絲, role: intermediate}
 - {id: s_mushroom_cut, label: 洋菇片, role: intermediate}
-- {id: s_marinated, label: 醃好的豬里肌片, role: intermediate}
-- {id: s_seared, label: 煎過的豬里肌片, role: intermediate}
+- {id: s_marinated, label: 醃好的小牛肉片, role: intermediate}
+- {id: s_seared, label: 煎過的小牛肉片, role: intermediate}
 - {id: s_onion_base, label: 洋蔥月桂葉底, role: intermediate}
 - {id: s_mushroom_base, label: 洋菇洋蔥底, role: intermediate}
 - {id: s_wine_reduced, label: 白酒收汁底, role: intermediate}
@@ -86,7 +86,7 @@ states:
 actions:
 - id: a1
   technique: tech/cut
-  term: 豬里肌逆紋切片，洋蔥切絲，洋菇切片
+  term: 小牛肉逆紋切片，洋蔥切絲，洋菇切片
   inputs: [i_veal, i_onion, i_mushroom]
   outputs: [s_meat_raw, s_onion_cut, s_mushroom_cut]
   tool: tool/knife
@@ -181,5 +181,5 @@ actions:
 serving:
   completion:
   - {observe: 上桌溫度與時限, target: 起鍋後趁熱上桌，醬汁降溫前吃完, method: null, evidence: null, note: 補寫依據：奶醬冷卻後會結皮、風味變鈍，建議起鍋後 10 分鐘內上桌。}
-  sensory_target: {color: 醬汁淡金黃帶紅椒的暖色, taste: 奶香濃、牛肉鮮甜，尾韻有咖哩與紅椒的香氣, texture: 肉片軟嫩、洋菇仍帶脆度、醬汁滑順能裹住肉片}
+  sensory_target: {color: 醬汁淡金黃帶紅椒的暖色, taste: 奶香濃、小牛肉鮮甜，尾韻有咖哩與紅椒的香氣, texture: 肉片軟嫩、洋菇仍帶脆度、醬汁滑順能裹住肉片}
 notes: {total_min: '66', time_basis: 補寫依據：切料 10 分鐘、醃肉 30 分鐘，加上煎炒、收汁與燉煮各步驟約 26 分鐘，合計約 66 分鐘；超過 20 分鐘，屬於週末菜。}

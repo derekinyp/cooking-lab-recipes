@@ -599,6 +599,7 @@ concepts:
   - {id: ing/rosemary, zh: 迷迭香, note: "普羅旺斯燉菜 2026-12-02"}
   - {id: ing/italian_parsley, zh: 義大利香芹, note: "普羅旺斯燉菜 2026-12-02"}
   - {id: ing/veal_steak, zh: 小牛後腿肉排, note: "維也納炸小牛排 2026-12-02"}
+  - {id: ing/veal, zh: 小牛肉, alt: [小牛里肌, 小牛腿肉], note: "瑞士蘇黎世小牛肉 2026-12-12（振達核准由豬里肌改回小牛肉）"}
   - {id: ing/breadcrumbs, zh: 細麵包粉, note: "維也納炸小牛排 2026-12-02"}
   - {id: ing/beef_blood, zh: 牛血, note: "新化三合湯 2026-12-02"}
   - {id: ing/litsea_pepper_oil, zh: 山胡椒油, note: "新化三合湯 2026-12-02"}
