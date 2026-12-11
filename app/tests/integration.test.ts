@@ -517,6 +517,65 @@ async function runTests() {
   const cnMainOther = (snapRes.json.groups.stats['中式全體'].main || []).find((x: any) => x.name === '其他');
   assert.equal(cnMainOther?.count ?? 0, 0, '中式全體主做法「其他」應降為 0 道');
 
+  console.log('12) 測試「家常精選」標籤：篩選 API、首頁篩選晶片與卡片標示、食譜頁標籤...');
+  const pickQ = encodeURIComponent('家常精選');
+  const pickAll = await req('GET', '/api/recipes?collection=' + pickQ + '&pageSize=60');
+  assert.equal(pickAll.status, 200);
+  assert.equal(pickAll.json.total, 123, '家常精選應為 123 道，實得 ' + pickAll.json.total);
+  const pickSlugs = new Set<string>();
+  for (let pg = 1; pg <= pickAll.json.totalPages; pg++) {
+    const rr = await req('GET', '/api/recipes?collection=' + pickQ + '&pageSize=60&page=' + pg);
+    for (const it of rr.json.items) {
+      assert.ok(it.collections.includes('家常精選'), it.slug + ' 的卡片資料應帶「家常精選」');
+      pickSlugs.add(it.slug);
+    }
+  }
+  assert.equal(pickSlugs.size, 123);
+  for (const s of ['hong_shao_hua_shui', 'fu_ru_shao_rou', 'hua_chao_li_ji_rou_si', 'xia_ren_wei_mian', 'sanbei_ji']) {
+    assert.ok(pickSlugs.has(s), '家常精選應包含 ' + s);
+  }
+  assert.ok(!pickSlugs.has('xue_dong_shao_bai'), '家常精選不應包含 xue_dong_shao_bai');
+  // 與菜系、關鍵字連動（交集）
+  const pickSh = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + encodeURIComponent('中式地方菜/上海本幫菜') + '&pageSize=60');
+  const shOnly = await req('GET', '/api/recipes?grp=' + encodeURIComponent('中式地方菜/上海本幫菜') + '&pageSize=60');
+  assert.ok(pickSh.json.total > 0 && pickSh.json.total <= shOnly.json.total, '家常精選 ∩ 上海本幫菜應為上海本幫菜的子集');
+  const twQ = encodeURIComponent('台灣家常');
+  const pickTw = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + twQ + '&pageSize=60');
+  const twOnly = await req('GET', '/api/recipes?grp=' + twQ + '&pageSize=60');
+  assert.ok(pickTw.json.total > 0 && pickTw.json.total < twOnly.json.total, '家常精選 ∩ 台灣家常應小於台灣家常全部（有 1 道不是家常精選）');
+  assert.ok(pickTw.json.items.every((x: any) => x.collections.includes('家常精選')));
+  // 歐美料理沒有家常精選：交集為 0
+  const pickWest = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + encodeURIComponent('歐美料理'));
+  assert.equal(pickWest.status, 200);
+  assert.equal(pickWest.json.total, 0, '家常精選 ∩ 歐美料理應為 0');
+  assert.ok(pickSh.json.items.every((x: any) => x.collections.includes('家常精選')));
+  assert.ok(pickSh.json.items.some((x: any) => x.slug === 'hong_shao_hua_shui'));
+  assert.ok(!pickSh.json.items.some((x: any) => x.slug === 'xue_dong_shao_bai'));
+  assert.equal(pickSh.json.facetCounts.col['家常精選'], pickSh.json.total, '計數應等於交集數量');
+  const pickQ2 = await req('GET', '/api/recipes?collection=' + pickQ + '&q=' + encodeURIComponent('三杯'));
+  assert.ok(pickQ2.json.items.some((x: any) => x.slug === 'sanbei_ji'));
+  assert.ok(pickQ2.json.items.every((x: any) => x.collections.includes('家常精選')));
+  // 未篩選時：計數 123、所有卡片都帶 collections 陣列
+  assert.equal(all.json.facetCounts.col['家常精選'], 123);
+  assert.ok(all.json.items.every((x: any) => Array.isArray(x.collections)));
+  // 首頁：篩選晶片（含 123 道）、第一頁伺服器端卡片標示、前端程式支援網址還原
+  const home2 = await req('GET', '/');
+  assert.ok(/id="f-pick"[^>]*><input type="checkbox" name="col" value="家常精選"> <span class="fopt-t">家常精選<\/span><span class="fopt-n">123<\/span>/.test(home2.text), '首頁缺「家常精選」篩選晶片');
+  assert.ok(home2.text.includes('tag tag-pick">家常精選</span>'), '首頁第一頁卡片應有家常精選標示');
+  const homeJs = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'home.js'), 'utf8');
+  assert.ok(homeJs.includes("col: 'collection'") && homeJs.includes('tag-pick'), 'home.js 應支援 collection 網址參數與卡片標示');
+  // 食譜頁標籤：有標籤的顯示（並可點回首頁篩選），沒有的不顯示
+  for (const s of ['hong_shao_hua_shui', 'sanbei_ji', 'fu_ru_shao_rou', 'hua_chao_li_ji_rou_si', 'xia_ren_wei_mian']) {
+    const rp = await req('GET', '/recipes/' + s);
+    assert.equal(rp.status, 200);
+    assert.equal((rp.text.match(/tag-pick-link/g) || []).length, 1, s + ' 食譜頁應剛好有一個家常精選標籤');
+    assert.ok(rp.text.includes('href="/?collection=%E5%AE%B6%E5%B8%B8%E7%B2%BE%E9%81%B8"'), s + ' 標籤應連回家常精選篩選');
+    assert.ok(/<p class="tagline">\s*<span class="zd-signal[^>]*>[^<]*<\/span><a class="zd-signal tag tag-pick/.test(rp.text), s + ' 標籤應接在時間標籤之後');
+  }
+  const noPick = await req('GET', '/recipes/xue_dong_shao_bai');
+  assert.equal(noPick.status, 200);
+  assert.ok(!noPick.text.includes('tag-pick-link') && !noPick.text.includes('>家常精選<'), 'xue_dong_shao_bai 不應顯示家常精選');
+
   console.log('\n✅ 全部端到端整合測試通過！');
 }
 

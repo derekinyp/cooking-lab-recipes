@@ -70,7 +70,9 @@
     });
   }
 
-  var FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time'];
+  var FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time', 'col'];
+  // 網址參數：收錄標籤對外叫 collection（例如 /?collection=家常精選）
+  var PARAM = { col: 'collection' };
 
   function buildParams() {
     var p = new URLSearchParams();
@@ -86,7 +88,7 @@
       if (b.checked && groups[b.name]) groups[b.name].push(b.value);
     });
     Object.keys(groups).forEach(function (k) {
-      if (groups[k].length) p.set(k, groups[k].join(','));
+      if (groups[k].length) p.set(PARAM[k] || k, groups[k].join(','));
     });
     if (state.page > 1) p.set('page', String(state.page));
     p.set('pageSize', '24');
@@ -99,7 +101,7 @@
     if (sortSel && p.get('sort')) sortSel.value = p.get('sort');
     if (favBox && p.get('fav') === '1') favBox.checked = true;
     FACET_KEYS.forEach(function (k) {
-      var vals = (p.get(k) || '').split(',').filter(Boolean);
+      var vals = (p.get(PARAM[k] || k) || '').split(',').filter(Boolean);
       vals.forEach(function (v) {
         var b = boxOf(k, v);
         if (b) {
@@ -117,6 +119,7 @@
       : '';
     var badges = '';
     if (d.is_favorite) badges += ' ★';
+    var pick = (d.collections || []).indexOf('家常精選') >= 0 ? '<span class="zd-signal tag tag-pick">家常精選</span>' : '';
     if (d.cook_count > 0) badges += ' ・煮過 ' + d.cook_count + ' 次';
     var kicker = d.region_label + (d.course ? '・' + d.course : '') + badges;
     var meta = d.card_meta + (d.variant_count > 0 ? '・含 ' + d.variant_count + ' 種變化做法' : '');
@@ -126,7 +129,7 @@
       thumb +
       '<p class="zd-kicker">' + ZDApp.esc(kicker) + '</p>' +
       '<h2 class="h2 dc-name">' + ZDApp.esc(d.name) + '</h2>' +
-      '<p class="dc-tag">' + ZDApp.tagHtml(d.time_tag) + '</p>' +
+      '<p class="dc-tag">' + ZDApp.tagHtml(d.time_tag) + pick + '</p>' +
       '<p class="dc-intro">' + ZDApp.esc(d.card_text) + '</p>' +
       '<p class="zd-small dc-meta">' + ZDApp.esc(meta) + '</p>' +
       '<p class="zd-small dc-hit"' + (d.why ? '' : ' hidden') + '>' + ZDApp.esc(d.why || '') + '</p>' +
@@ -172,7 +175,7 @@
       noneEl.hidden = data.total > 0;
       resN.textContent = '找到 ' + data.total + ' 道（第 ' + data.page + ' / ' + data.totalPages + ' 頁）';
       var nSel = boxes.filter(function (b) {
-        return b.checked;
+        return b.checked && b.name !== 'col';
       }).length;
       fboxN.textContent = nSel ? '已選 ' + nSel + ' 項，剩 ' + data.total + ' 道' : '';
       if (goBtn) goBtn.textContent = '看結果（' + data.total + ' 道）';

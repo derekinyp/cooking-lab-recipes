@@ -14,6 +14,19 @@ function tagBadgeHtml(tag: string): string {
   return `<span class="zd-signal zd-signal--${cls} tag">${esc(label)}</span>`;
 }
 
+const PICK_TAG = '家常精選';
+
+// 「家常精選」標籤晶片（卡片與食譜頁共用；link=true 時點了回首頁並只看家常精選）
+function pickChipHtml(link: boolean): string {
+  return link
+    ? '<a class="zd-signal tag tag-pick tag-pick-link" href="/?collection=' + encodeURIComponent(PICK_TAG) + '" title="看全部家常精選">' + PICK_TAG + '</a>'
+    : '<span class="zd-signal tag tag-pick">' + PICK_TAG + '</span>';
+}
+
+function hasPick(collectionJson: string | null | undefined): boolean {
+  return parseJson<string[]>(collectionJson, []).includes(PICK_TAG);
+}
+
 async function getBlob<T>(env: Env, key: string, fallback: T): Promise<T> {
   const row = await env.DB.prepare('SELECT json FROM app_blobs WHERE key = ?').bind(key).first<{ json: string }>();
   return parseJson<T>(row?.json, fallback);
@@ -82,7 +95,7 @@ export function registerPageRoutes(router: Router): void {
     const facetsMeta = await getBlob<{ groups: FacetGroup[]; total: number }>(env, 'facets_meta', { groups: [], total: 0 });
     const firstPage = await env.DB.prepare(
       `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.has_photo, r.thumb_file,
-              rt.course, rt.variant_count
+              rt.course, rt.variant_count, rt.collection_tags_json
        FROM recipes r
        LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
        WHERE r.is_published = 1 AND r.is_dish = 1
@@ -98,6 +111,7 @@ export function registerPageRoutes(router: Router): void {
       thumb_file: string;
       course: string | null;
       variant_count: number | null;
+      collection_tags_json: string | null;
     }>();
 
     const initialCards = (firstPage.results || [])
@@ -107,9 +121,23 @@ export function registerPageRoutes(router: Router): void {
           : '';
         const kicker = [r.region_label, r.course || ''].filter(Boolean).join('・');
         const varHint = r.variant_count && r.variant_count > 0 ? `・含 ${r.variant_count} 種變化做法` : '';
-        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(kicker)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></a></li>`;
+        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(kicker)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}${hasPick(r.collection_tags_json) ? pickChipHtml(false) : ''}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></a></li>`;
       })
       .join('');
+
+    const pickRow = await env.DB.prepare(
+      'SELECT COUNT(*) AS n FROM recipe_taxonomy rt JOIN recipes r ON r.slug = rt.recipe_slug WHERE r.is_published = 1 AND r.is_dish = 1 AND rt.collection_tags_json LIKE ?'
+    )
+      .bind('%"' + PICK_TAG + '"%')
+      .first<{ n: number }>();
+    const pickChip =
+      '<label class="fopt fopt-pick" id="f-pick" title="日常最常做、家裡就能上桌的菜"><input type="checkbox" name="col" value="' +
+      PICK_TAG +
+      '"> <span class="fopt-t">' +
+      PICK_TAG +
+      '</span><span class="fopt-n">' +
+      (pickRow?.n ?? 0) +
+      '</span></label>';
 
     const favFilterBtn = auth
       ? '<label class="app-toggle"><input type="checkbox" id="f-fav"> <span>只看我的收藏</span></label>'
@@ -137,6 +165,7 @@ export function registerPageRoutes(router: Router): void {
         ${auth ? '<option value="cooked">我最常煮</option>' : ''}
       </select>
     </label>
+    ${pickChip}
     ${favFilterBtn}
   </div>
   <details class="fbox" id="fbox"><summary class="fbox-s"><span>用分類找</span><span class="fbox-n" id="fbox-n"></span></summary>
@@ -201,6 +230,15 @@ export function registerPageRoutes(router: Router): void {
       );
     }
 
+    const taxRow = await env.DB.prepare('SELECT collection_tags_json FROM recipe_taxonomy WHERE recipe_slug = ?')
+      .bind(row.slug)
+      .first<{ collection_tags_json: string | null }>();
+    let detailHtml = row.detail_html;
+    if (hasPick(taxRow?.collection_tags_json)) {
+      // 標籤列（時間標籤後面）加上「家常精選」晶片；找不到標籤列就維持原樣
+      detailHtml = detailHtml.replace(/(<p class="tagline">\s*(?:<span class="zd-signal[^>]*>[^<]*<\/span>)?)/, (m) => m + pickChipHtml(true));
+    }
+
     const convClient = await getBlob<unknown[]>(env, 'conv_client', []);
     const stepsMeta = parseJson<unknown[]>(row.steps_meta_json, []);
 
@@ -263,7 +301,7 @@ export function registerPageRoutes(router: Router): void {
 
     const body = `<main class="wrap" data-slug="${esc(row.slug)}">
 ${kitchenBar}
-${row.detail_html}
+${detailHtml}
 ${cookLogPanel}
 </main>
 <script>window.ZD_CONV=${safeJsonForScript(convClient)};window.ZD_KEY=${safeJsonForScript(row.slug)};window.ZD_STEPS_META=${safeJsonForScript(stepsMeta)};</script>`;

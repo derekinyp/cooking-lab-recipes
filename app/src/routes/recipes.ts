@@ -41,7 +41,10 @@ interface SearchRec {
   pi?: string[];
 }
 
-const FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time'] as const;
+const FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time', 'col'] as const;
+
+// 網址參數名稱：收錄標籤（col）對外叫 collection，例如 /api/recipes?collection=家常精選
+const FACET_PARAM: Record<string, string> = { col: 'collection' };
 
 function splitParam(url: URL, key: string): string[] {
   const out: string[] = [];
@@ -123,7 +126,7 @@ export function registerRecipeRoutes(router: Router): void {
   router.get('/api/recipes', async ({ url, env, auth }) => {
     const q = (url.searchParams.get('q') || '').trim();
     const sel: Record<string, string[]> = {};
-    for (const k of FACET_KEYS) sel[k] = splitParam(url, k);
+    for (const k of FACET_KEYS) sel[k] = splitParam(url, FACET_PARAM[k] || k);
     const favOnly = url.searchParams.get('fav') === '1';
     const sort = url.searchParams.get('sort') || 'default';
     const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
@@ -209,7 +212,7 @@ export function registerRecipeRoutes(router: Router): void {
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     const safePage = Math.min(page, totalPages);
     const start = (safePage - 1) * pageSize;
-    const items = filtered.slice(start, start + pageSize).map(({ r, hit }) => ({
+    const items = filtered.slice(start, start + pageSize).map(({ r, hit, facets }) => ({
       slug: r.slug,
       name: r.name,
       region_label: r.region_label,
@@ -227,6 +230,7 @@ export function registerRecipeRoutes(router: Router): void {
       has_photo: Boolean(r.has_photo),
       thumb_url: r.thumb_file ? `/assets/photos/${r.thumb_file}` : '',
       why: hit.why,
+      collections: facets.col || [],
       is_favorite: favSet.has(r.slug),
       cook_count: cookCounts.get(r.slug) || 0,
     }));
