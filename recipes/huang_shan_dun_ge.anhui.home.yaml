@@ -69,7 +69,7 @@ ingredients:
   concept: ing/cooking_wine
   label: 米酒
   role: 調料
-  qty: {value: 15, unit: g, raw_text: 料酒：15克, evidence: S1, status: sourced, note: 補寫依據：來源「料酒」即台灣米酒。}
+  qty: {value: 15, unit: g, raw_text: 料酒：15克, evidence: S1, status: sourced, note: 補寫依據：來源「料酒」即米酒。}
 states:
 - {id: s_yam_sliced, label: 去皮切片的山藥, role: intermediate}
 - {id: s_aromatics, label: 切好的蔥段與薑片, role: intermediate}

@@ -7,12 +7,11 @@ recipe:
   name:
     zh_hant: 滑炒里肌肉絲
     zh_hans: 滑炒里肌肉絲
-    en: "Silky Stir-Fried Pork Shreds, Shandong Home Style"
-  variant: 魯式家常版
+    en: "Silky Stir-Fried Pork Shreds, Home Style"
+  variant: 家常版
   summary: 里肌肉絲以醬油、蛋白與太白粉抓醃，大火滑炒至肉色轉白，再與炒軟的洋蔥、醬油膏同炒，起鍋前勾一層薄芡，肉絲滑嫩、醬汁薄亮。
   cuisine:
-  - {id: cuisine/lu, basis: 魯菜擅長滑炒：肉絲上漿後以大火滑炒，再回鍋與配料同炒並勾芡，成菜滑嫩不乾柴。, claim: primary, evidence: S1}
-  - {id: region/shandong, basis: 山東家常的洋蔥炒肉絲做法，以里肌肉絲為主料、洋蔥為配料，屬魯式家常版本。, claim: primary, evidence: S1}
+  - {id: cuisine/zhongguo_gedi, basis: 全國通用的滑炒家常菜（來源為洋蔥炒肉絲），不專屬魯菜；依振達 2026-12-12 核准由「魯」改歸「各地」。, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：肉絲 200 公克，依每人 100 公克生重計約 2 人份；洋蔥 180 公克亦約 2 人份的蔬菜量。}
   status: cross_checked
   sources:

@@ -7,12 +7,13 @@ recipe:
   name:
     zh_hant: 粉蒸排骨
     zh_hans: 粉蒸排骨
-    en: "Steamed Spare Ribs with Rice Powder, Hunan Style"
-  variant: 湘式家常版
+    en: "Steamed Spare Ribs with Rice Powder, Sichuan Style"
+  variant: 川式家常版
   summary: 小排骨以辣豆瓣醬醃足入味，裹上蒸肉粉，墊著荷葉與地瓜用電鍋蒸到軟嫩。
   cuisine:
-  - {id: cuisine/xiang, basis: 以辣豆瓣醬醃漬、裹蒸肉粉同蒸，是湘菜常見的家常蒸菜做法, claim: primary, evidence: S1}
-  - {id: region/hunan, basis: 蒸肉粉蒸菜為湖南家常菜色，常見於湘式家常餐桌, claim: primary, evidence: S1}
+  - {id: cuisine/chuan, basis: 以辣豆瓣醬醃漬、裹蒸肉粉同蒸，屬川式粉蒸菜；原標湘菜依據薄弱，依振達 2026-12-12 核准由「湘」改歸「川」。, claim: primary, evidence: S1}
+  - {id: cuisine/e, basis: 粉蒸菜也是湖北家常主流做法。, claim: secondary, evidence: S1}
+  - {id: region/sichuan, basis: 川式粉蒸排骨，豆瓣醬與蒸肉粉為四川家常用料。, claim: primary, evidence: S1}
   servings: {value: 5, status: inferred, note: 補寫依據：主料小排骨 1 台斤（600 公克），以每人份肉類生重 100–120 公克估算，約 5 人份。}
   status: cross_checked
   sources:

@@ -11,8 +11,9 @@ recipe:
   variant: 家常版
   summary: 砂糖炒出糖色，五花肉先慢燒至軟，再下雪菜續燒，成菜醬色紅褐、鹹香帶甘，肥而不膩。
   cuisine:
-  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
-  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  - {id: cuisine/zhe, basis: 雪菜（雪裡蕻）燒五花肉屬江浙家常燒法；原標徽菜依據薄弱，依振達 2026-12-12 核准由「徽」改歸「浙」。, claim: primary, evidence: S1}
+  - {id: cuisine/chuan, basis: 「燒白」是川菜對燒（蒸）五花肉的叫法。, claim: secondary, evidence: S1}
+  - {id: region/zhejiang, basis: 雪菜為江浙特產醃菜。, claim: primary, evidence: S1}
   servings: {value: 4, status: inferred, note: 補寫依據：五花肉 500 公克，以每人 100–120 公克生重估算，約 4 人份。}
   status: cross_checked
   sources:

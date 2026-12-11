@@ -11,8 +11,10 @@ recipe:
   variant: 家常版
   summary: 土雞與火腿小火慢燉，湯色清亮、滋味鮮甜，雞肉軟嫩，紅棗回甘，起鍋前撒上枸杞與青菜，是暖胃的家常主湯。
   cuisine:
-  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
-  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  - {id: cuisine/zhe, basis: 火腿燉雞以金華火腿入湯最為通行，屬浙系燉品；徽菜依據薄弱，依振達 2026-12-12 核准改標浙徽共有、以浙為主。, claim: primary, evidence: S1}
+  - {id: cuisine/hui, basis: 徽州一帶也有以徽州火腿燉雞的做法，清單原歸徽菜。, claim: secondary, evidence: S1}
+  - {id: region/zhejiang, basis: 金華火腿產地浙江。, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 清單原歸類的地區：安徽。, claim: secondary, evidence: S1}
   servings: {value: 6, status: inferred, note: 補寫依據：以整隻土雞與一大鍋湯計，每人約一碗湯，約 6 人份}
   status: cross_checked
   sources:

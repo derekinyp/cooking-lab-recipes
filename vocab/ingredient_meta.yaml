@@ -709,6 +709,7 @@ items:
   - {concept: ing/xo_sauce, category: 調味料, seasoning: 醬料, compound: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 干貝辣醬
   - {concept: ing/yellow_sugar, category: 調味料, seasoning: 基礎調味, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 黃糖
   - {concept: ing/zao_oil, category: 調味料, seasoning: 醬料, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 糟油
+  - {concept: ing/xiang_zao, category: 調味料, seasoning: 醬料, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 香糟
   - {concept: ing/zhenjiang_vinegar, category: 調味料, seasoning: 酒醋, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 鎮江香醋
   - {concept: ing/allspice, category: 香辛料, seasoning: 香料, taxon_l1: 調味與其他, taxon_l2: 香辛料}  # 整粒多香果
   - {concept: ing/ancho_chili, category: 香辛料, seasoning: 香料, taxon_l1: 調味與其他, taxon_l2: 香辛料}  # 安喬辣椒

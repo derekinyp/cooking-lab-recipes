@@ -11,8 +11,9 @@ recipe:
   variant: 家常版
   summary: 整塊五花肉汆燙後與紅腐乳、醬油、紹興酒小火慢燉，肉軟醬香，鋪在汆燙青江菜上淋芡汁上桌。
   cuisine:
-  - {id: cuisine/hui, basis: 依清單歸為安徽菜, claim: primary, evidence: S1}
-  - {id: region/anhui, basis: 依清單歸類的地區：安徽, claim: primary, evidence: S1}
+  - {id: cuisine/zhongguo_gedi, basis: 跨菜系家常菜：粵式南乳燒肉、滬式腐乳肉都常見，非徽菜專屬；依振達 2026-12-12 核准由「徽」改歸「各地」。, claim: primary, evidence: S1}
+  - {id: cuisine/yue, basis: 粵式南乳（紅腐乳）燒肉一路。, claim: secondary, evidence: S1}
+  - {id: cuisine/hu, basis: 滬式腐乳燒肉一路。, claim: secondary, evidence: S1}
   servings: {value: 3, status: inferred, note: 補寫依據：主料五花肉400公克，依肉類主菜每人100–120公克生重估算約3人份。}
   status: cross_checked
   sources:

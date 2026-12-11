@@ -7,12 +7,13 @@ recipe:
   name:
     zh_hant: 紅燒划水
     zh_hans: 红烧划水
-    en: "Braised Fish Tail, Anhui Home Style"
-  variant: 徽式家常版
+    en: "Braised Fish Tail, Shanghai Home Style"
+  variant: 本幫家常版
   summary: 魚尾沾地瓜粉炸至金黃，再用醬油、砂糖與烏醋燒入味，起鍋前勾薄芡、淋香油。
   cuisine:
-  - {id: cuisine/hui, basis: 以魚尾整塊紅燒，醬油與糖定味、起鍋前烏醋提香，屬徽菜家常燒法。, claim: primary, evidence: S1}
-  - {id: region/anhui, basis: 划水是徽州一帶對魚尾段的叫法，家常紅燒成菜。, claim: primary, evidence: S1}
+  - {id: cuisine/hu, basis: 紅燒划水是上海本幫名菜，以魚尾整塊紅燒、濃油赤醬；原標徽菜依據不足，依振達 2026-12-12 核准改歸本幫菜。, claim: primary, evidence: S1}
+  - {id: cuisine/zhe, basis: 江浙一帶同樣常見的紅燒魚尾家常菜。, claim: secondary, evidence: S1}
+  - {id: region/shanghai, basis: 本幫菜發源地上海，划水是江浙滬對魚尾段的叫法。, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：來源為魚划水 1 片，一尾魚的尾段燒成一盤，約 2 人配飯共享。}
   status: cross_checked
   sources:

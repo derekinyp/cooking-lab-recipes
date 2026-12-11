@@ -9,11 +9,11 @@ recipe:
     zh_hans: 武夷熏鹅
     en: "Wuyi Smoked Goose, Fujian Home Style"
   variant: 閩式家常版
-  summary: 全鴨以白滷水滷至剛熟，抹鹽入味後鋪在糯米上乾燻，外皮金黃、肉質緊實，香辣醇厚。
+  summary: 全鵝以白滷水滷至剛熟，抹鹽入味後鋪在糯米上乾燻，外皮金黃、肉質緊實，香辣醇厚。
   cuisine:
   - {id: cuisine/min, basis: 福建閩菜的白滷與乾燻家常做法，鹹香帶辣，冷盤熱食都合宜, claim: primary, evidence: S1}
-  - {id: region/fujian, basis: 南平武夷山一帶的燻鴨作法，見福建省商務廳閩菜食譜收錄, claim: primary, evidence: S1}
-  servings: {value: 8, status: inferred, note: 補寫依據：原文一隻 2500 公克的鴨做一盤，帶骨肉以每人約 300 公克估算約 8 人份}
+  - {id: region/fujian, basis: 南平武夷山一帶的燻鵝作法，見福建省商務廳閩菜食譜收錄, claim: primary, evidence: S1}
+  servings: {value: 8, status: inferred, note: 補寫依據：原文一隻 2500 公克的鵝做一盤，帶骨肉以每人約 300 公克估算約 8 人份}
   status: cross_checked
   sources:
   - id: S1
@@ -26,10 +26,10 @@ recipe:
   extracted_by: [doubao]
 ingredients:
 - id: i_goose
-  concept: ing/duck
-  label: 全鴨
+  concept: ing/goose
+  label: 全鵝
   role: 主料
-  qty: {value: 2500, unit: g, raw_text: 大白鹅2500克, evidence: S1, status: inferred, note: 補寫依據：台灣鵝不好買，依清單改用鴨，取和原文大白鵝相同的 2500 公克（約一隻大番鴨），其他材料照原文}
+  qty: {value: 2500, unit: g, raw_text: 大白鹅2500克, evidence: S1, status: sourced, note: 依原文用大白鵝 2500 公克；先前誤寫成鴨，依振達 2026-12-12 核准改回鵝}
 - id: i_glutinous_rice
   concept: ing/glutinous_rice
   label: 糯米
@@ -103,7 +103,7 @@ ingredients:
   qty: {value: 40, unit: g, raw_text: 米酒 40 克, evidence: S1, status: sourced}
 - id: i_salt_coat
   concept: ing/salt
-  label: 鹽（抹鴨用）
+  label: 鹽（抹鵝用）
   role: 調料
   qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: 里外均匀涂抹上适量精盐, evidence: S1, status: inferred, note: 補寫依據：來源只寫「適量精鹽」，以 1 大匙為起手量，抹得勻就好，不必用完。}
 - id: i_water
@@ -119,12 +119,12 @@ ingredients:
 states:
 - {id: s_aromatics, label: 拍鬆的辛香料, role: intermediate}
 - {id: s_lub_water, label: 白滷水, role: intermediate}
-- {id: s_goose_blanched, label: 汆燙鴨, role: intermediate}
-- {id: s_goose_lub, label: 白滷鴨, role: intermediate}
-- {id: s_goose_salted, label: 抹鹽鴨, role: intermediate}
-- {id: s_goose_chili, label: 撒粉鴨, role: intermediate}
-- {id: s_goose_smoked, label: 燻鴨, role: intermediate}
-- {id: s_goose_wine, label: 淋酒燻鴨, role: intermediate}
+- {id: s_goose_blanched, label: 汆燙鵝, role: intermediate}
+- {id: s_goose_lub, label: 白滷鵝, role: intermediate}
+- {id: s_goose_salted, label: 抹鹽鵝, role: intermediate}
+- {id: s_goose_chili, label: 撒粉鵝, role: intermediate}
+- {id: s_goose_smoked, label: 燻鵝, role: intermediate}
+- {id: s_goose_wine, label: 淋酒燻鵝, role: intermediate}
 - {id: s_dish, label: 武夷燻鵝, role: final}
 actions:
 - id: a1
@@ -150,7 +150,7 @@ actions:
   note: 補寫依據：來源只寫「鍋中上火」，未給火力與時間，依煮滷水常識以中火煮 5–8 分鐘。
 - id: a3
   technique: tech/blanch
-  term: 另起一鍋水煮滾，放入全鴨汆燙，撈起沖去表面浮沫後瀝乾
+  term: 另起一鍋水煮滾，放入全鵝汆燙，撈起沖去表面浮沫後瀝乾
   inputs: [i_goose, i_water_blanch]
   outputs: [s_goose_blanched]
   tool: tool/wok
@@ -158,11 +158,11 @@ actions:
     heat: {level: heat/high, raw: null, evidence: null}
     duration: {min_s: 60, max_s: 180, raw: null, is_guide: true, status: inferred}
   completion:
-  - {observe: 鴨皮, target: 表皮收緊、水面浮出雜質與血沫, method: 目測}
+  - {observe: 鵝皮, target: 表皮收緊、水面浮出雜質與血沫, method: 目測}
   note: 補寫依據：來源寫「焯水洗淨」未給火力與時間，依汆燙常識大火 1–3 分鐘。
 - id: a4
   technique: tech/lu
-  term: 把汆燙好的鴨放入白滷水，小火滷到筷子能插進鴨腿最厚處
+  term: 把汆燙好的鵝放入白滷水，小火滷到筷子能插進鵝腿最厚處
   inputs: [s_goose_blanched, s_lub_water]
   outputs: [s_goose_lub]
   tool: tool/stock_pot
@@ -170,30 +170,30 @@ actions:
     heat: {level: heat/low, raw: 小火, evidence: S1}
     duration: {min_s: 2700, max_s: 5400, raw: null, is_guide: true, status: inferred}
   completion:
-  - {observe: 鴨腿最厚處, target: 筷子插得進去、抽出沒有血水, method: 手觸}
-  note: 補寫依據：來源寫「小火滷至剛熟（以筷子能插進鴨肉為度）」未給時間，全鴨約需 45–90 分鐘。
+  - {observe: 鵝腿最厚處, target: 筷子插得進去、抽出沒有血水, method: 手觸}
+  note: 補寫依據：來源寫「小火滷至剛熟（以筷子能插進鵝肉為度）」未給時間，全鵝約需 45–90 分鐘。
 - id: a5
   technique: tech/marinate
-  term: 鴨撈出放涼到還有餘溫時，裡外均勻抹上鹽，靜置 30 分鐘
+  term: 鵝撈出放涼到還有餘溫時，裡外均勻抹上鹽，靜置 30 分鐘
   inputs: [s_goose_lub, i_salt_coat]
   outputs: [s_goose_salted]
   tool: tool/bowl
   params:
     duration: {min_s: 1800, max_s: 1800, raw: 醃製 30 分鐘, is_guide: false, status: sourced}
   completion:
-  - {observe: 鴨皮, target: 鹽粒融化、表面摸起來微微黏手, method: 手觸}
+  - {observe: 鵝皮, target: 鹽粒融化、表面摸起來微微黏手, method: 手觸}
   note: 趁餘溫抹鹽較容易附著；靜置期間可以先擦乾燻鍋、備好糯米。
 - id: a6
   technique: tech/combine
-  term: 鴨分成兩份，要辣的一份均勻撒上辣椒粉，不辣的一份不撒
+  term: 鵝分成兩份，要辣的一份均勻撒上辣椒粉，不辣的一份不撒
   inputs: [s_goose_salted, i_chili_powder]
   outputs: [s_goose_chili]
   completion:
-  - {observe: 鴨皮, target: 辣椒粉附著均勻、沒有整坨堆積, method: 目測}
-  note: 補寫依據：來源在整隻鴨上撒辣椒粉，家裡要留一份不辣，改成先分成兩份再撒，辣椒粉只用在其中一份。
+  - {observe: 鵝皮, target: 辣椒粉附著均勻、沒有整坨堆積, method: 目測}
+  note: 補寫依據：來源在整隻鵝上撒辣椒粉，家裡要留一份不辣，改成先分成兩份再撒，辣椒粉只用在其中一份。
 - id: a7
   technique: tech/lu
-  term: 炒鍋鍋底鋪糯米與茶葉，中間放一個倒扣的小碗墊高，兩份鴨並排放上，蓋鍋蓋小火燻約 9 分鐘至外皮金黃
+  term: 炒鍋鍋底鋪糯米與茶葉，中間放一個倒扣的小碗墊高，兩份鵝並排放上，蓋鍋蓋小火燻約 9 分鐘至外皮金黃
   inputs: [s_goose_chili, i_glutinous_rice, i_tea]
   outputs: [s_goose_smoked]
   tool: tool/wok
@@ -201,8 +201,8 @@ actions:
     heat: {level: heat/low, raw: 小火, evidence: S1}
     duration: {min_s: 540, max_s: 540, raw: 小火薰約9分鐘, is_guide: true, status: sourced}
   completion:
-  - {observe: 鴨皮, target: 轉金黃色、掀蓋有明顯燻香, method: 目測}
-  note: 補寫依據：來源用竹墊墊高，家裡沒有竹墊，改用倒扣的小碗把鴨撐離糯米；燻的時候開抽油煙機並保持通風。
+  - {observe: 鵝皮, target: 轉金黃色、掀蓋有明顯燻香, method: 目測}
+  note: 補寫依據：來源用竹墊墊高，家裡沒有竹墊，改用倒扣的小碗把鵝撐離糯米；燻的時候開抽油煙機並保持通風。
 - id: a8
   technique: tech/rest
   term: 離火後從鍋邊倒入白米酒，蓋回鍋蓋燜 1 分鐘再開蓋取出
@@ -213,17 +213,17 @@ actions:
     duration: {min_s: 60, max_s: 60, raw: 從鍋邊倒入白米酒1分鐘後開蓋取出, is_guide: false, status: sourced}
   completion:
   - {observe: 鍋內, target: 酒氣衝出、鍋邊湯汁滾一下, method: 目測}
-  note: 米酒沿鍋邊倒入，不要直接淋在鴨皮上，免得皮面濕軟；倒完馬上蓋回鍋蓋。
+  note: 米酒沿鍋邊倒入，不要直接淋在鵝皮上，免得皮面濕軟；倒完馬上蓋回鍋蓋。
 - id: a9
   technique: tech/cut
-  term: 鴨取出剁成大小一致的塊，盛盤上桌
+  term: 鵝取出剁成大小一致的塊，盛盤上桌
   inputs: [s_goose_wine]
   outputs: [s_dish]
   tool: tool/knife
   completion:
-  - {observe: 鴨塊, target: 每塊帶皮帶肉、大小相近, method: 目測}
+  - {observe: 鵝塊, target: 每塊帶皮帶肉、大小相近, method: 目測}
 serving:
   completion:
-  - {observe: 上桌溫度與時限, target: 趁溫熱上桌，放涼後也可當冷盤, method: null, evidence: null, note: 補寫依據：燻鴨溫熱時香氣最好，放涼後皮更緊實；室溫下 2 小時內吃完。}
+  - {observe: 上桌溫度與時限, target: 趁溫熱上桌，放涼後也可當冷盤, method: null, evidence: null, note: 補寫依據：燻鵝溫熱時香氣最好，放涼後皮更緊實；室溫下 2 小時內吃完。}
   sensory_target: {color: 外皮金黃帶燻色, taste: 鹹香帶辣、回味厚實, texture: 皮薄肉緊、咬下帶汁}
 notes: {total_min: '120', time_basis: 補寫依據：備料約 5 分鐘＋煮滷水 7 分鐘＋汆燙 2 分鐘＋滷 60 分鐘＋醃 30 分鐘＋分份撒粉 1 分鐘＋燻 9 分鐘＋淋酒 1 分鐘＋切盤 5 分鐘，約 120 分鐘，屬週末菜。}

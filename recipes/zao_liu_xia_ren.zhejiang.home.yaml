@@ -35,10 +35,10 @@ ingredients:
   role: 主料
   qty: {value: 250, unit: g, raw_text: 蝦仁250克, evidence: S1, status: sourced}
 - id: i_zao
-  concept: ing/fermented_rice_wine_lees
-  label: 紅糟
+  concept: ing/xiang_zao
+  label: 香糟
   role: 調料
-  qty: {value: 50, unit: g, raw_text: 紅糟50克, evidence: S1, status: sourced}
+  qty: {value: 50, unit: g, raw_text: 紅糟50克, evidence: S1, status: sourced, note: 來源寫紅糟（閩菜用料）屬筆誤；紹興糟溜用的是香糟（S2），份量照 S1，依振達 2026-12-12 核准改為香糟。}
 - id: i_stock
   concept: ing/stock_light
   label: 高湯

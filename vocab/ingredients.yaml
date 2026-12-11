@@ -11,7 +11,7 @@ concepts:
   - {id: ing/garlic, zh: 蒜}
   - {id: ing/scallion, zh: 蔥}
   - {id: ing/salt, zh: 鹽}
-  - {id: ing/cooking_wine, zh: 米酒, alt: [料酒, 台灣米酒]}
+  - {id: ing/cooking_wine, zh: 米酒, alt: [料酒]}
   - {id: ing/starch_slurry_1to1, zh: 太白粉水（太白粉:水 1:1）, alt: [水澱粉, 太白粉水]}
   - {id: ing/cooking_oil, zh: 食用油}
   - {id: ing/white_sugar, zh: 砂糖, alt: [白糖, 白砂糖]}
@@ -87,7 +87,7 @@ concepts:
   - {id: ing/pork_skin, zh: 豬皮, alt: [], broader: ing/pork, note: "P3 滷肉飯"}
   - {id: ing/soy_paste, zh: 醬油膏, alt: [], broader: ing/soy_sauce, note: "P3 滷肉飯、三杯雞"}
   - {id: ing/rock_sugar, zh: 冰糖, alt: [], note: "P3 滷肉飯、三杯雞"}
-  - {id: ing/rice_wine, zh: 米酒, alt: [台灣米酒], alias_of: ing/cooking_wine, broader: ing/cooking_wine, note: "已併入 ing/cooking_wine，保留此代號以免舊檔失效。原註：P3 三杯雞"}
+  - {id: ing/rice_wine, zh: 米酒, alt: [], alias_of: ing/cooking_wine, broader: ing/cooking_wine, note: "已併入 ing/cooking_wine，保留此代號以免舊檔失效。原註：P3 三杯雞"}
   - {id: ing/five_spice_powder, zh: 五香粉, alt: [], note: "P3 滷肉飯"}
   - {id: ing/cinnamon_powder, zh: 肉桂粉, alt: [], note: "P3 滷肉飯"}
   - {id: ing/white_pepper_powder, zh: 白胡椒粉, alt: [胡椒粉], note: "P3 滷肉飯、菜脯蛋"}
@@ -538,7 +538,7 @@ concepts:
   - {id: ing/risotto_rice, zh: 義大利燉飯米, note: "米蘭燉飯 2026-12-02"}
   - {id: ing/saffron, zh: 番紅花, note: "米蘭燉飯 2026-12-02"}
   - {id: ing/parmesan, zh: 帕瑪森乳酪, note: "米蘭燉飯 2026-12-02"}
-  - {id: ing/fermented_rice_wine_lees, zh: 紅糟, note: "糟溜蝦仁 2026-12-02"}
+  - {id: ing/fermented_rice_wine_lees, zh: 紅糟, note: "閩菜紅糟：淡糟蝦仁、福州紅糟雞、荔枝肉（糟溜蝦仁 2026-12-12 改用 ing/xiang_zao）"}
   - {id: ing/pork_kidney, zh: 豬腰, note: "爆炒腰花 2026-12-02"}
   - {id: ing/peanut_oil, zh: 花生油, note: "爆炒腰花 2026-12-02"}
   - {id: ing/potato_sticks, zh: 細馬鈴薯脆條, note: "葡式鹹鱈魚炒蛋 2026-12-02"}
@@ -575,6 +575,7 @@ concepts:
   - {id: ing/goose, zh: 全鵝, note: "武夷燻鵝 2026-12-02"}
   - {id: ing/white_cardamom, zh: 白豆蔻, note: "武夷燻鵝 2026-12-02"}
   - {id: ing/zao_oil, zh: 糟油, note: "爛糊鱔絲 2026-12-02"}
+  - {id: ing/xiang_zao, zh: 香糟, alt: [香糟泥, 紹興香糟], note: "浙菜（紹興）用的黃酒糟，與閩菜紅糟不同；糟溜蝦仁 2026-12-12"}
   - {id: ing/toast, zh: 吐司, note: "凱薩沙拉 2026-12-02"}
   - {id: ing/grated_cheese, zh: 起司粉, note: "凱薩沙拉 2026-12-02"}
   - {id: ing/caesar_dressing, zh: 凱薩醬, note: "凱薩沙拉 2026-12-02"}

@@ -11,8 +11,9 @@ recipe:
   variant: 家常版
   summary: 蔥花與蝦仁爆香成湯，掛麵小火燜進湯汁，鮮香軟滑的一碗家常麵。
   cuisine:
-  - {id: cuisine/hui, basis: 清單歸徽菜，替換蕪湖蝦籽麵的徽式煨麵, claim: primary, evidence: S1}
-  - {id: region/anhui, basis: 徽式麵食，源自安徽, claim: primary, evidence: S1}
+  - {id: cuisine/zhongguo_gedi, basis: 蝦仁湯麵是各地通用的家常湯麵，徽菜依據薄弱；依振達 2026-12-12 核准改標跨菜系共有、以「各地」為主。, claim: primary, evidence: S1}
+  - {id: cuisine/hui, basis: 清單原以徽式煨麵替換蕪湖蝦籽麵。, claim: secondary, evidence: S1}
+  - {id: region/anhui, basis: 清單原歸類的地區：安徽。, claim: secondary, evidence: S1}
   servings: {value: 1, status: inferred, note: 補寫依據：主料掛麵 50 公克、蝦仁 10 隻，換算約一人份。}
   status: cross_checked
   sources:

@@ -12,6 +12,7 @@ recipe:
   summary: 雞肉與馬鈴薯、紅蘿蔔以豆瓣醬和香料燉煮，鍋邊貼上一圈吸飽湯汁的麵餅，鹹香濃郁。
   cuisine:
   - {id: cuisine/su, basis: 地鍋雞是江蘇徐州的地方家常菜, claim: primary, evidence: S1}
+  - {id: cuisine/lu, basis: 徐州屬淮海飲食圈、口味近魯菜，為蘇魯邊界菜；依振達 2026-12-12 核准標為蘇魯共有。, claim: secondary, evidence: S1}
   - {id: region/jiangsu, basis: 源自江蘇徐州, claim: primary, evidence: S1}
   servings: {value: 6, status: inferred, note: 補寫依據：以一隻雞、馬鈴薯 3 個與胡蘿蔔 1 個估算，約 6 人份。}
   status: cross_checked

@@ -12,6 +12,7 @@ recipe:
   summary: 花椰菜掰小朵鹽水泡過徹底擦乾，五花肉煸出油脂，先炒辣豆瓣出紅油，再爆香辣椒、花椒、蒜、薑，最大火乾煸花椰菜至邊緣微焦、口感脆嫩，最後下醬油、蔭油、糖與蔥段裹勻。
   cuisine:
     - {id: cuisine/xiang, basis: "H1 標題與內文自稱 Hunan / Xiang cuisine 湘菜", claim: primary, evidence: H1}
+    - {id: cuisine/chuan, basis: "乾鍋屬川湘共有的做法（W1 為川式乾鍋花菜）；依振達 2026-12-12 核准標為川湘共有", claim: secondary, evidence: W1}
     - {id: region/hunan, basis: "H1 為湖南食譜專案頁面", claim: primary, evidence: H1}
   flavor_template: {ref: flavor/mala, basis: "H1：Dry pot cauliflower is a classic example of ma la (麻辣)；配方含花椒、乾辣椒、豆瓣醬", evidence: H1}
   servings:
