@@ -588,7 +588,7 @@
       shopMeta = got[0];
       var mg = ZDApp.shopMerge(window.ZDShop, shopMeta, got[1].dishes || [], sp.slugs, {}, 0, sp.people);
       var frHave = {};
-      if (fridge) Object.keys(fridge.have).forEach(function (c) { frHave[fridge.data.con[c].k] = true; });
+      if (fridge) Object.keys(fridge.have).forEach(function (c) { frHave[c] = true; });   // have 的鍵就是食材代號（ing/xxx）
       var miss = [], have = [];
       mg.res.groups.forEach(function (g) {
         g.items.forEach(function (r) {

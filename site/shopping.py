@@ -3,6 +3,8 @@
   - 食材分區、列量方式、家裡常備：vocab/ingredient_meta.yaml（D1）
   - 單位換算與精度：vocab/unit_conv.yaml（D1），換算引擎與 tools/ext_data_check.py 共用同一份
   - 每道菜的食材行：從 build_model 攤平後的食譜取（含「醬汁、配料」元件裡的食材），和該菜食譜頁的購物清單同一批
+每道菜的食材行、形態合併、少量名單都用穩定的食材代號（ing/xxx）指向 con（con 依分區、名稱排序，只供顯示順序），
+詞表新增一個食材時，只有用到它的菜資料會變。
 不改任何食譜、不加任何欄位。由 build_site.py 匯入：build_shopping_data(...)、shopping_page(...)。
 """
 import json, sys
@@ -169,7 +171,7 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
     for m, ls in per_dish:
         lines = []
         for c, i in ls:
-            ci = con_idx[c]
+            ci = c          # 材料用穩定的食材代號（ing/xxx），不用排序位置編號：詞表新增食材時其他菜的資料不會跟著變
             q, v, u = _q(i)
             flags = 1 if i.get('optional') else 0
             n0 = len(lines)
@@ -229,14 +231,14 @@ def build_shopping_data(dishes, vzh, unit_word, search_record, region_label):
                            'sv': (int(sv) if float(sv) == int(sv) else sv) if sv else None})
     merge_out = []
     for g in mg.get('groups') or []:
-        mem = [con_idx[x['concept']] for x in g['members'] if x['concept'] in con_idx]
+        mem = [x['concept'] for x in g['members'] if x['concept'] in con_idx]
         if len(mem) < 2: continue
-        parent = con_idx.get(g['members'][0]['concept'])
+        parent = g['members'][0]['concept'] if g['members'][0]['concept'] in con_idx else None
         merge_out.append({'k': g['key'], 'n': g['buy'], 'w': g['unit_word'], 'u': g['unit'], 'within': g.get('within_dish', 'sum'), 'p': parent, 'm': mem})
     small = mg.get('small_amount') or {}
     small_out = {'g': small.get('under_g', 5), 'ml': small.get('under_ml', 5), 'few': small.get('default_text', '少許'), 'hand': small.get('handful_text', '1 小把'),
-                 'handful': [con_idx[c] for c in small.get('handful') or [] if c in con_idx],
-                 'pinch': [con_idx[c] for c in small.get('pinch') or [] if c in con_idx]}
+                 'handful': [c for c in small.get('handful') or [] if c in con_idx],
+                 'pinch': [c for c in small.get('pinch') or [] if c in con_idx]}
     return {'cats': [{'n': c['name'], 'm': 0 if c['list_mode'] == '列量' else 1} for c in meta['categories']],
             'con': con, 'dishes': out_dishes, 'merge': merge_out, 'small': small_out}
 

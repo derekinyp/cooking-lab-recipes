@@ -4,9 +4,10 @@ import type { AuthContext, Env } from '../types.ts';
 
 interface FridgeData {
   con: Array<{ k: string; n: string }>;
-  needs: Array<{ c: number[]; l: string }>;
-  entries: Array<{ n: string; a: string[]; cv: number[]; p: number }>;
-  dishes: Array<{ s: string; n: string; N: number[] }>;
+  // 食材、主料需求都用穩定鍵（ing/xxx；需求鍵是擇一食材代號以「|」串起來），不用排序位置編號
+  needs: Record<string, { c: string[]; l: string }>;
+  entries: Array<{ n: string; a: string[]; cv: string[]; p: number }>;
+  dishes: Array<{ s: string; n: string; N: string[] }>;
 }
 
 async function loadFridgeData(env: Env): Promise<FridgeData | null> {
@@ -39,11 +40,11 @@ async function saveItems(env: Env, auth: AuthContext, items: string[]) {
 
 // 材料鍵（例如 ing/beef）→ 冰箱找菜的食材選項名稱：名稱完全相同的優先，否則選涵蓋範圍最小（最具體）的那一項
 export function entryForKey(data: FridgeData, key: string): string | null {
-  const ci = data.con.findIndex((c) => c.k === key);
-  if (ci < 0) return null;
-  const cands = data.entries.filter((e) => e.cv.includes(ci));
+  const con = data.con.find((c) => c.k === key);
+  if (!con) return null;
+  const cands = data.entries.filter((e) => e.cv.includes(key));
   if (!cands.length) return null;
-  const exact = cands.find((e) => e.n === data.con[ci].n);
+  const exact = cands.find((e) => e.n === con.n);
   if (exact) return exact.n;
   cands.sort((a, b) => a.cv.length - b.cv.length || b.p - a.p);
   return cands[0].n;
@@ -53,7 +54,7 @@ export function entryForKey(data: FridgeData, key: string): string | null {
 export function fridgeItemsUsedBy(data: FridgeData, slug: string, items: string[]): string[] {
   const dish = data.dishes.find((d) => d.s === slug);
   if (!dish) return [];
-  const need = new Set<number>();
+  const need = new Set<string>();
   for (const ni of dish.N) for (const c of data.needs[ni]?.c || []) need.add(c);
   return items.filter((name) => {
     const e = data.entries.find((x) => x.n === name);

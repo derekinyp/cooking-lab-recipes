@@ -130,7 +130,7 @@ badf = badk = badp = 0
 EQN = {'tool/wok': 0, 'tool/frying_pan': 1, 'tool/stock_pot': 2, 'tool/pot': 2, 'tool/saucepan': 2, 'tool/heavy_pot': 2, 'tool/electric_cooker': 3}
 for s, d in rows.items():
     m = models[s]
-    if {fam_names[i] for i in d['f']} != o_fams(m): badf += 1; print('  家族不同', s)
+    if set(d['f']) != o_fams(m): badf += 1; print('  家族不同', s)
     if (d['k'] == 's') != o_soup(m): badk += 1; print('  湯菜分類不同', s)
     if d['t'] != o_total(m): badp += 1; print('  總時間不同', s)
     seq = []

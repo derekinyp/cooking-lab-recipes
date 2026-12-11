@@ -214,7 +214,7 @@ def build_weekly_data(dishes, region_label, rules=None, concepts_of=None, waits=
         pf = profile(m, rules, waits)
         soup = is_soup(m, rules)
         staple = any(t in m['name'] for t in rules['staple_name_terms'])
-        row = {'s': m['slug'], 'n': m['name'], 't': total_min_of(m), 'f': sorted(fams[k] for k in fk),
+        row = {'s': m['slug'], 'n': m['name'], 't': total_min_of(m), 'f': list(fk),   # 主料家族用名稱（穩定鍵），不用出現順序編號
                'r': region_label(m), 'fav': 1 if m['slug'] in fav else 0, 'k': 's' if soup else 'd',
                'p': pf['p'], 'g': pf['g'], 'st': 1 if (staple and not soup) else 0,
                'wb': pf['wb'], 'wa': pf['wa'], 'wbl': pf['wbl'], 'wal': pf['wal'],

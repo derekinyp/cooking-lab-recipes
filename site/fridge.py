@@ -123,22 +123,23 @@ def build_fridge_data(dishes, vzh, valt, concepts_of, region_label, card_meta, s
     def name_of(c):
         return strip_paren(vzh.get(c, '')) or vzh.get(c, c)
 
-    needs, nidx = [], {}
+    # 主料需求用穩定的鍵：擇一的食材代號以「|」串起來（例如 ing/chicken_breast|ing/chicken_thigh），
+    # 食材、需求都不用排序位置編號，詞表新增食材時只有用到它的菜資料會變。
+    needs = {}
     dish_out = []
     for m, ns in dn:
         ids = []
         for n in ns:
-            key = tuple(n)
-            if key not in nidx:
-                nidx[key] = len(needs)
+            key = '|'.join(n)
+            if key not in needs:
                 label = '或'.join(dict.fromkeys(name_of(c) for c in n[:3])) + ('等' if len(n) > 3 else '')
-                needs.append({'c': [cidx[c] for c in n], 'l': label})
-            ids.append(nidx[key])
+                needs[key] = {'c': list(n), 'l': label}
+            ids.append(key)
         if ids:
             dish_out.append({'s': m['slug'], 'n': m['name'], 'r': region_label(m), 'm': card_meta(m), 'N': ids})
 
     def cov(s):
-        return sorted(cidx[c] for c in s if c in cidx)
+        return sorted(c for c in s if c in cidx)
 
     entries, taken = [], {}
     gnames = {g['name'] for g in V.groups}
@@ -146,7 +147,7 @@ def build_fridge_data(dishes, vzh, valt, concepts_of, region_label, card_meta, s
         c = cov(V.cover_group(g))
         if not c:
             continue
-        entries.append({'n': g['name'], 'a': [], 'cv': c, 'p': sum(pop[x] for x in used if cidx[x] in set(c))})
+        entries.append({'n': g['name'], 'a': [], 'cv': c, 'p': sum(pop[x] for x in c)})
         taken[g['name']] = len(entries) - 1
     for c in used:
         nm = name_of(c)

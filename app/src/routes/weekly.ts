@@ -521,7 +521,7 @@ export function registerWeeklyRoutes(router: Router): void {
 
     const staplesOn: Record<string, boolean> = merge ? parseJson<Record<string, boolean>>(cur?.staples_on_json, {}) : {};
     if (body.staples_on && typeof body.staples_on === 'object') {
-      for (const [k, v] of Object.entries(body.staples_on)) if (v) staplesOn[String(k).slice(0, 20)] = true;
+      for (const [k, v] of Object.entries(body.staples_on)) if (v) staplesOn[String(k).slice(0, 80)] = true;   // 鍵是食材代號（ing/xxx）
     }
     const bought = merge ? parseJson<Record<string, boolean>>(cur?.bought_json, {}) : {};
     const now = nowIso();
