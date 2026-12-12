@@ -615,6 +615,19 @@ async function runTests() {
   assert.equal(noPick.status, 200);
   assert.ok(!noPick.text.includes('tag-pick-link') && !noPick.text.includes('>家常精選<'), 'xue_dong_shao_bai 不應顯示家常精選');
 
+  // 單道菜頁純動態套版：D1 只存 detail_json（無 HTML），386 道全部由 Worker 即時渲染且零錯誤
+  const dyn = sqlite.prepare('SELECT slug, detail_json, detail_html FROM recipes WHERE is_published = 1 AND is_dish = 1').all() as Array<{ slug: string; detail_json: string; detail_html: string }>;
+  assert.equal(dyn.length, 386, '應有 386 道上架食譜');
+  for (const r of dyn) {
+    assert.equal(r.detail_html, '', r.slug + ' D1 不應再存預烤 HTML');
+    assert.ok(!/<[a-z][^>]*>|class=/.test(r.detail_json), r.slug + ' detail_json 不應含 HTML 標籤或 CSS class');
+    const rp = await req('GET', '/recipes/' + r.slug);
+    assert.equal(rp.status, 200, r.slug + ' 應回 200');
+    for (const id of ['id="ing-h"', 'id="shop-h"', 'id="flow-h"', 'id="steps-h"', 'id="src-h"', 'class="scale-btn"', '<svg viewBox=', 'class="cook-phases"', 'class="step-tog"']) {
+      assert.ok(rp.text.includes(id), r.slug + ' 動態渲染缺 ' + id);
+    }
+  }
+
   console.log('\n✅ 全部端到端整合測試通過！');
 }
 
