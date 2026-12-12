@@ -45,6 +45,7 @@ import fridge as FR  # noqa: E402
 import shopping as SH  # noqa: E402
 import taxonomy as TX  # noqa: E402
 import weekly as WK  # noqa: E402
+import recipe_detail_data as RD  # noqa: E402
 
 
 def now_iso() -> str:
@@ -74,6 +75,11 @@ def sql_val(v) -> str:
 def sha256_obj(obj) -> str:
     raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
+
+
+# 驗證用：設 ZD_DETAIL_DUMP=檔案路徑 時，順便輸出 recipe_page() 舊版 HTML 供 tools/check_detail_render 逐字比對
+import os as _os  # noqa: E402
+DETAIL_DUMP: list | None = [] if _os.environ.get("ZD_DETAIL_DUMP") else None
 
 
 def rewrite_detail_html(full_html: str) -> str:
@@ -420,8 +426,12 @@ def collect_dataset() -> dict:
                 }
             )
 
-        # 完整食譜頁 <main> HTML（重用 build_site.recipe_page，確保白話、SVG 流程圖、時間安排完全一致）
-        detail_html = rewrite_detail_html(BS.recipe_page(m))
+        # 單道菜頁純結構化資料（不含 HTML／CSS class）；頁面由 Worker 的 app/src/lib/recipe_detail.ts 即時渲染，
+        # 改版面只動 Worker，這裡的 JSON 與 content_hash 不變 → D1 零寫入
+        detail_obj = RD.detail_data(m, by_slug, plan)
+        detail_json = json.dumps(detail_obj, ensure_ascii=False, separators=(",", ":"))
+        if DETAIL_DUMP is not None:
+            DETAIL_DUMP.append({"slug": slug, "json": detail_json, "html": rewrite_detail_html(BS.recipe_page(m))})
 
         # 正規化食材與步驟（供動態菜系分析與 SQL 查詢）
         norm_ings = []
@@ -512,7 +522,8 @@ def collect_dataset() -> dict:
             "weekly_json": json.dumps(weekly_rows[slug], ensure_ascii=False, separators=(",", ":"))
             if slug in weekly_rows
             else None,
-            "detail_html": detail_html,
+            "detail_html": "",
+            "detail_json": detail_json,
             "steps_meta_json": json.dumps(steps_meta, ensure_ascii=False, separators=(",", ":")),
             "also_like_json": json.dumps(also_like, ensure_ascii=False, separators=(",", ":")),
             "norm_ings": norm_ings,
@@ -928,6 +939,7 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         "fridge_json",
         "weekly_json",
         "detail_html",
+        "detail_json",
         "steps_meta_json",
         "also_like_json",
         "content_hash",
@@ -1090,6 +1102,9 @@ def main():
     print("[sync_d1] 正在讀取 recipes/*.yaml、site/content/*.yaml 與 vocab/*.yaml...")
     dataset = collect_dataset()
     chunks, new_state, stats = generate_sql_chunks(dataset, prev_state, chunk_size=args.chunk_size)
+    if DETAIL_DUMP is not None:
+        Path(_os.environ["ZD_DETAIL_DUMP"]).write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in DETAIL_DUMP) + "\n", encoding="utf-8")
+        print(f"[sync_d1] 已輸出 {len(DETAIL_DUMP)} 道 detail 比對檔：{_os.environ['ZD_DETAIL_DUMP']}")
 
     # 安全檢查：任何單句超過 SNAPSHOT_PART_BYTES（60,000 bytes，D1 上限 100 KB）就在寫檔與套用前停止，並指出是哪一句
     too_big = oversized_statements(chunks)
@@ -1136,7 +1151,12 @@ def main():
             con.execute("PRAGMA synchronous = NORMAL;")
             # 依序套用全部 migration（皆為 IF NOT EXISTS，可重複執行）
             for migration in sorted((APP_DIR / "migrations").glob("*.sql")):
-                con.executescript(migration.read_text(encoding="utf-8"))
+                try:
+                    con.executescript(migration.read_text(encoding="utf-8"))
+                except sqlite3.OperationalError as e:
+                    # ALTER TABLE ADD COLUMN 沒有 IF NOT EXISTS：已加過欄位就略過（遠端 D1 由 wrangler migrations 記錄只跑一次）
+                    if "duplicate column name" not in str(e):
+                        raise
             before = con.total_changes
             for p in chunk_files:
                 con.executescript("BEGIN;\n" + p.read_text(encoding="utf-8") + "\nCOMMIT;\n")

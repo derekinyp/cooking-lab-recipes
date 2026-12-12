@@ -97,14 +97,21 @@
     store.set('zd-scale-'+KEY,String(s));}
   document.querySelectorAll('.scale-btn').forEach(function(b){b.addEventListener('click',function(){scale(+b.dataset.s);});});
   var s0=parseFloat(store.get('zd-scale-'+KEY)||'1');if(s0!==1)scale(s0);
-  // 步驟勾選
+  // 步驟勾選與展開／收折：預設只展開第一個還沒打勾的步驟；打勾後順勢展開下一個
   var boxes=[].slice.call(document.querySelectorAll('.step-check input'));
+  var stepEls=[].slice.call(document.querySelectorAll('.cook-phases .step'));
+  function setOpen(st,on){st.classList.toggle('is-collapsed',!on);var t=st.querySelector('.step-tog');if(t)t.setAttribute('aria-expanded',on?'true':'false');}
+  function isDone(st){var c=st.querySelector('.step-check input');return !!(c&&c.checked);}
+  function openFirst(){var f=null;stepEls.forEach(function(st){if(!f&&!isDone(st))f=st;});stepEls.forEach(function(st){setOpen(st,st===f);});}
+  function openNext(st){setOpen(st,false);var i=stepEls.indexOf(st),nx=null;
+    for(var k=1;k<=stepEls.length&&!nx;k++){var c=stepEls[(i+k)%stepEls.length];if(!isDone(c))nx=c;}if(nx)setOpen(nx,true);}
+  stepEls.forEach(function(st){var t=st.querySelector('.step-tog');if(t)t.addEventListener('click',function(){setOpen(st,st.classList.contains('is-collapsed'));});});
   function refresh(){var n=0;boxes.forEach(function(b){if(b.checked)n++;b.closest('.step').classList.toggle('is-done',b.checked);});
     var p=document.querySelector('.progress');if(p)p.textContent='已完成 '+n+' / '+boxes.length;}
   boxes.forEach(function(b){b.checked=store.get('zd-step-'+KEY+'-'+b.dataset.step)==='1';
-    b.addEventListener('change',function(){store.set('zd-step-'+KEY+'-'+b.dataset.step,b.checked?'1':'0');refresh();});});
-  refresh();
-  var rs=document.querySelector('.reset');if(rs)rs.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;store.set('zd-step-'+KEY+'-'+b.dataset.step,'0');});refresh();});
+    b.addEventListener('change',function(){store.set('zd-step-'+KEY+'-'+b.dataset.step,b.checked?'1':'0');refresh();var st=b.closest('.step');if(st&&b.checked)openNext(st);});});
+  refresh();openFirst();
+  var rs=document.querySelector('.reset');if(rs)rs.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;store.set('zd-step-'+KEY+'-'+b.dataset.step,'0');});refresh();openFirst();});
   // 複製購物清單
   var cp=document.querySelector('.copy-shop');
   if(cp)cp.addEventListener('click',function(){var lines=[document.querySelector('.dish-name').textContent+' 購物清單'];

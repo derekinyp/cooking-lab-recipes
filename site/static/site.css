@@ -79,6 +79,10 @@ a{color:var(--color-text-link)}
 /* 購物清單 */
 .shop{padding:var(--space-5)}
 .shop-g+.shop-g{margin-top:var(--space-4)}
+.shop-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4) var(--space-6);align-items:start}
+.shop-groups>.shop-g+.shop-g{margin-top:0}
+.shop-g-note{margin:0 0 var(--space-2);color:var(--color-text-muted)}
+.shop-g-family .shop-list input:checked+span{text-decoration:none;color:var(--color-text-muted)}
 .shop-list{list-style:none;margin:0;padding:0}
 .shop-list li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);border-bottom:1px dashed var(--color-border-default);min-height:48px}
 .shop-list label{display:flex;align-items:center;gap:var(--space-2);cursor:pointer;flex:1}
@@ -93,22 +97,22 @@ a{color:var(--color-text-link)}
 .lg-sub::before{background:var(--color-signal-watch-bg);border:2px dashed var(--color-signal-watch-solid)}
 .flow{margin:0;padding:var(--space-4)}
 .flow-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.flow svg{display:block;width:100%;height:auto;margin:0 auto;font-family:var(--font-sans)}
+.flow svg{display:block;width:100%;max-width:var(--flow-min,100%);height:auto;margin:0 auto;font-family:var(--font-sans)}
 .flow-hint{display:none;text-align:center;font-size:var(--zd-font-small);color:var(--color-text-subtle);margin:0 0 var(--space-2)}
 .fl-node rect{fill:var(--color-surface-default);stroke:var(--color-brand-default);stroke-width:2}
 .fl-sub rect{fill:var(--color-signal-watch-bg);stroke:var(--color-signal-watch-solid);stroke-dasharray:6 4}
 .fl-final rect{fill:var(--color-brand-default);stroke:none}
 .fl-final text{fill:var(--color-text-on-brand)}
 .fl-link:hover rect,.fl-link:focus rect{stroke-width:4}
-.fl-t1{font-size:var(--zd-font-h4);font-weight:700;fill:var(--color-text-default)}
-.fl-t2{font-size:var(--zd-font-caption);fill:var(--color-text-muted)}
+.fl-t1{font-size:15px;font-weight:700;fill:var(--color-text-default)}
+.fl-t2{font-size:13px;fill:var(--color-text-muted)}
 .fl-num{fill:var(--color-brand-default)} .fl-sub .fl-num{fill:var(--color-signal-watch-text)}
-.fl-numt{font-size:var(--zd-font-caption);font-weight:700;fill:var(--color-text-on-brand)}
+.fl-numt{font-size:13px;font-weight:700;fill:var(--color-text-on-brand)}
 .fl-edge{fill:none;stroke:var(--color-text-subtle);stroke-width:2}
 .fl-edge.is-sub{stroke:var(--color-signal-watch-solid);stroke-dasharray:6 4}
 .fl-ah{fill:var(--color-text-subtle)}
 .fl-group{fill:none;stroke:var(--color-signal-watch-solid);stroke-width:1.5;stroke-dasharray:3 4}
-.fl-glabel{font-size:var(--zd-font-caption);font-weight:700;fill:var(--color-signal-watch-text)}
+.fl-glabel{font-size:13px;font-weight:700;fill:var(--color-signal-watch-text)}
 /* 時間安排 */
 .burner-sum{background:var(--color-surface-sunken);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:0 0 var(--space-4)}
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
@@ -130,6 +134,17 @@ a{color:var(--color-text-link)}
 .steps-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);position:sticky;top:70px;z-index:3;background:var(--color-surface-canvas);padding:var(--space-2) 0}
 .progress{font-weight:var(--weight-bold)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+.steps-lead{margin:0 0 var(--space-3)}
+.cook-phases{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5)}
+.cook-phase>.tl-h{margin-bottom:var(--space-3)}
+.step-tog{all:unset;box-sizing:border-box;display:flex;gap:var(--space-2);align-items:flex-start;width:100%;min-height:36px;cursor:pointer}
+.step-tog:focus-visible{outline:3px solid var(--color-signal-watch-solid);outline-offset:2px;border-radius:var(--radius-md)}
+.step-t{flex:1;padding-top:1px}
+.step-caret{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--color-text-subtle)}
+.step-caret::before{content:"";width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+.step.is-collapsed .step-caret::before{transform:rotate(-45deg)}
+.step.is-collapsed .step-detail{display:none}
+.step.is-collapsed .step-badges{margin-bottom:0}
 .step{display:grid;grid-template-columns:56px 1fr;gap:var(--space-3);background:var(--color-surface-default);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-1);scroll-margin-top:130px}
 .step-sub{border:2px dashed var(--color-signal-watch-solid)}
 .step.is-done{opacity:.6}
@@ -420,3 +435,61 @@ a{color:var(--color-text-link)}
 .wk-tl-t{flex:none;min-width:7em;font-weight:var(--weight-bold)}
 .wk-tl-w{flex:none;min-width:7em;color:var(--color-text-muted)}
 .wk-tl-n{flex:1 1 8em}
+
+/* ===== 振達廚房：松綠紙本圖鑑風（只覆寫本站樣式，不改全域設計規範 zd-1.2.1） ===== */
+:root{--paper:#f5f4ed;--panel:#fffefa;--line:#dddfd4;--ink:#243831;--muted:#62726a;--green:#1e6d60;--accent:#a93f37;--c:var(--green);--atlas-shadow:0 3px 14px #2438310b;
+  --color-surface-canvas:var(--paper);--color-surface-default:var(--panel);--color-surface-sunken:#eef0e8;--color-surface-zebra:#f8f8f3;
+  --color-text-default:var(--ink);--color-text-muted:var(--muted);--color-text-subtle:#66756d;--color-text-link:var(--green);
+  --color-border-default:var(--line);--color-border-grid:#e6e8df;--color-border-strong:#203c35;
+  --color-brand-default:var(--green);--color-brand-hover:#17564c;--color-brand-tint:#dcebe2;
+  --shadow-1:var(--atlas-shadow);--shadow-2:0 10px 30px #24383114}
+body{background:var(--paper);color:var(--ink)}
+a{color:var(--green)}
+:focus-visible{outline-color:#236e63}
+/* 頁首頂欄：深松綠 */
+.top{background:#203c35;color:#fff9e9;border-bottom:0;box-shadow:0 2px 10px #20302a26}
+.top-navwrap::after{background:linear-gradient(to right,transparent,#203c35 85%)}
+.brand-lockup,.brand-lockup .brand-name,.brand-mark{color:#fff9e9}
+.brand-en{color:#b8c8ae}
+.brand-lockup:hover .brand-name,.brand-lockup:hover .brand-mark,.brand-lockup:focus-visible .brand-name,.brand-lockup:focus-visible .brand-mark{color:#ffffff}
+.top-back,.top-conv{background:transparent;border-color:#5f8478;color:#fff9e9}
+.top-back:hover,.top-conv:hover{background:#2c4f46;color:#ffffff}
+.top-conv[aria-current="page"]{background:#dcebe2;border-color:#dcebe2;color:#235749}
+.top a:focus-visible{outline:3px solid #b8c8ae;outline-offset:2px}
+.top .zd-small,.top .app-user{color:#d4dfd3}
+/* 卡片：象牙白、細線框、柔影 */
+.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--atlas-shadow)}
+.hero{border-left:5px solid var(--green)}
+.zd-kicker{color:var(--green);letter-spacing:.1em}
+.h2{color:var(--ink)}
+.jump a{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.jump a:hover{background:#dcebe2;color:#235749;border-color:#c7dccf}
+.scale-btn{border-color:var(--green);color:var(--green);background:var(--panel)}
+.scale-btn[aria-pressed="true"]{background:#dcebe2;color:#235749;border-color:#235749}
+.burner-sum{background:#eef0e8;border-left:5px solid var(--green)}
+.cook-phase>.tl-h .tl-name{color:var(--green)}
+.step{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--green);box-shadow:var(--atlas-shadow)}
+.step-sub{border:1px dashed var(--accent);border-left:5px solid var(--accent)}
+.step-sub .step-no{background:var(--accent);color:#fff}
+.badge-sub{background:#f6e7e4;color:#8a2f28}
+.shop-g{border-left:5px solid var(--green);padding-left:var(--space-3)}
+.shop-g-family{border-left-color:#9fb6a6}
+.shop-list input,.step-check input{accent-color:var(--green)}
+.dish-card{border-left:5px solid var(--green)}
+/* 流程圖：配合松綠紙本色 */
+.fl-node rect{fill:var(--panel);stroke:var(--green)}
+.fl-num{fill:var(--green)}
+.fl-t1{fill:var(--ink)}
+.fl-t2{fill:var(--muted)}
+.fl-sub rect{fill:#f8ece9;stroke:var(--accent)}
+.fl-sub .fl-num{fill:var(--accent)}
+.fl-numt{fill:#ffffff}
+.fl-final rect{fill:#203c35}
+.fl-final text{fill:#fff9e9}
+.fl-edge{stroke:#7d8c84}
+.fl-ah{fill:#7d8c84}
+.fl-edge.is-sub,.fl-group{stroke:var(--accent)}
+.fl-glabel{fill:#8a2f28}
+.lg-sub{color:#8a2f28}
+
+.lg-sub::before{background:#f8ece9;border-color:var(--accent)}

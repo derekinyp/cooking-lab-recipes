@@ -1,5 +1,6 @@
 import { esc, fmtMin, parseJson, safeJsonForScript } from '../lib/escape.ts';
 import { renderPage } from '../lib/layout.ts';
+import { renderRecipeDetail, type DetailData } from '../lib/recipe_detail.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { AuthContext, Env } from '../types.ts';
 
@@ -83,7 +84,7 @@ export function registerPageRoutes(router: Router): void {
   router.get('/shopping.html', () => redirect('/shopping', 301));
   router.get('/week-menu.html', () => redirect('/week-menu', 301));
   router.get('/fridge.html', () => redirect('/fridge', 301));
-  router.get('/cuisine-report.html', () => redirect('/cuisine-report', 301));
+  router.get('/cuisine-report.html', () => redirect('/explore/', 301));
   // 「最新食譜」已移除：舊網址一律轉回首頁
   router.get('/new.html', () => redirect('/', 301));
   router.get('/new', () => redirect('/', 301));
@@ -202,7 +203,7 @@ export function registerPageRoutes(router: Router): void {
     }
 
     const row = await env.DB.prepare(
-      `SELECT slug, name, card_text, intro, photo_file, detail_html, steps_meta_json
+      `SELECT slug, name, card_text, intro, photo_file, detail_json, detail_html, steps_meta_json
        FROM recipes WHERE slug = ? AND is_published = 1`
     )
       .bind(slug)
@@ -212,6 +213,7 @@ export function registerPageRoutes(router: Router): void {
         card_text: string;
         intro: string;
         photo_file: string;
+        detail_json: string | null;
         detail_html: string;
         steps_meta_json: string;
       }>();
@@ -233,8 +235,17 @@ export function registerPageRoutes(router: Router): void {
     const taxRow = await env.DB.prepare('SELECT collection_tags_json FROM recipe_taxonomy WHERE recipe_slug = ?')
       .bind(row.slug)
       .first<{ collection_tags_json: string | null }>();
-    let detailHtml = row.detail_html;
-    if (hasPick(taxRow?.collection_tags_json)) {
+    // 純動態套版：D1 只存結構化資料（detail_json），頁面由 lib/recipe_detail.ts 即時渲染；
+    // 改外觀只改 Worker，D1 零寫入。detail_json 尚未同步（上線過渡期）時才退回舊的預烤 HTML。
+    const pick = hasPick(taxRow?.collection_tags_json);
+    const detailData = parseJson<DetailData | null>(row.detail_json, null);
+    let detailHtml: string;
+    if (detailData && detailData.v) {
+      detailHtml = renderRecipeDetail(detailData, { pick });
+    } else {
+      detailHtml = row.detail_html;
+    }
+    if (!detailData && pick) {
       // 標籤列（時間標籤後面）加上「家常精選」晶片；找不到標籤列就維持原樣
       detailHtml = detailHtml.replace(/(<p class="tagline">\s*(?:<span class="zd-signal[^>]*>[^<]*<\/span>)?)/, (m) => m + pickChipHtml(true));
     }
@@ -656,14 +667,15 @@ ${cookLogPanel}
     return html(
       renderPage({
         title: '菜系分析｜振達廚房',
-        activePath: '/cuisine-report',
+        activePath: '/analytics',
         auth,
         body,
         scripts: ['/app/analytics-app.js'],
       })
     );
   };
-  router.get('/cuisine-report', analyticsPage);
+  // 「菜系分析」改由靜態模組 /explore/（菜系研究三頁）承接；舊網址導過去。D1 快照版保留在 /analytics。
+  router.get('/cuisine-report', () => redirect('/explore/', 301));
   router.get('/analytics', analyticsPage);
 
   // 7. 調味料頁

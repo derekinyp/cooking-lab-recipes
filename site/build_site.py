@@ -486,7 +486,7 @@ def is_heat_step(a):
     return uses_burner(a) or a.get('tool') == 'tool/electric_cooker'
 
 def steps_html(m, step_lane, over):
-    out = []; num = m['num']; ovs = m['ov'].get('steps') or {}
+    out = {}; num = m['num']; ovs = m['ov'].get('steps') or {}
     for a in m['order']:
         i = a['id']; n = num[i]; o = ovs.get(i) or {}; p = a.get('params') or {}
         title = step_title(a, m)
@@ -530,21 +530,24 @@ def steps_html(m, step_lane, over):
         tool = step_tool(a, m)
         alt = '' if o.get('tool') else ((m['ov'].get('tool_alts') or {}).get(a.get('tool') or '') or '')
         tool_h = E(tool) + (f'<br><span class="zd-small tool-alt">替代做法：{E(alt)}</span>' if alt else '')
-        out.append(f'''<li class="step{' step-sub' if a['_comp'] else ''}" id="s{n}">
+        out[i] = f'''<li class="step{' step-sub' if a['_comp'] else ''}" id="s{n}">
   <label class="step-check"><input type="checkbox" data-step="{n}"><span class="box" aria-hidden="true"></span><span class="zd-visually-hidden">完成第 {n} 步</span></label>
   <div class="step-body">
-    <h3 class="step-h"><span class="step-no">{n}</span><span>{E(title)}</span></h3>
+    <h3 class="step-h"><button type="button" class="step-tog" aria-expanded="true" aria-controls="sd{n}"><span class="step-no">{n}</span><span class="step-t">{E(title)}</span><span class="step-caret" aria-hidden="true"></span></button></h3>
     <p class="step-badges">{lane_badge(step_lane[i])}{sub}{par}</p>
+    <div class="step-detail" id="sd{n}">
     {('<ul class="ing-list step-ins">' + ''.join(ins) + '</ul>') if ins else ''}
     <dl class="facts">{fact('用什麼', tool_h) if tool else ''}{fact('火候', heat) if (heat or is_heat_step(a)) else ''}{fact('時間', dur) if (dur or is_heat_step(a) or p.get('duration')) else ''}{fact('溫度', E(temp)) if temp else ''}{fact('好了的樣子', done_html, 'fact-done')}</dl>
     {''.join(f'<p class="tip">{E(t)}</p>' for t in tips)}
+    </div>
   </div>
-</li>''')
-    return '\n'.join(out)
+</li>'''
+    return out
 
-# ------------------------------------------------------------------ 時間安排
-def timeline_html(m, step_lane, maxc, over):
-    order, num, deps = m['order'], m['num'], m['deps']
+# ------------------------------------------------------------------ 做菜步驟（時間安排與一步一步做合併）
+def phases(m):
+    """把步驟分成「可以先做好／先備好／開火做」三段（段內照步驟編號）。"""
+    order, deps = m['order'], m['deps']
     anc_burner = {}
     for a in order:
         anc_burner[a['id']] = uses_burner(a) or a.get('tool') == 'tool/electric_cooker' or any(anc_burner[p] for p in deps[a['id']])
@@ -560,19 +563,24 @@ def timeline_html(m, step_lane, maxc, over):
         if c: early.setdefault(c['name'], []).append(a)
         elif not anc_burner[a['id']]: prep.append(a)
         else: fire.append(a)
-    def chip(a):
-        return f'<li class="tl-chip{" is-sub" if a["_comp"] else ""}"><a href="#s{num[a["id"]]}">{num[a["id"]]} {E(trunc(step_title(a, m), 14))}</a>{lane_badge(step_lane[a["id"]])}</li>'
     ph = []
-    if early:
-        for name, acts in early.items():
-            ph.append(('可以先做好', f'{name}：前一天或開火前做好放著', ''.join(chip(a) for a in acts)))
-    if prep: ph.append(('先備好', '不用開火，順序不拘，可以先做', ''.join(chip(a) for a in prep)))
-    if fire: ph.append(('開火做', '照順序做；標「可同時」的才一起做', ''.join(chip(a) for a in fire)))
-    body = ''.join(f'<li class="tl-phase"><div class="tl-h"><span class="tl-name">{E(a)}</span><span class="tl-sub">{E(b)}</span></div><ul class="tl-chips">{c}</ul></li>' for a, b, c in ph)
+    for name, acts in early.items():
+        ph.append(('可以先做好', f'{name}：前一天或開火前做好放著', acts))
+    if prep: ph.append(('先備好', '不用開火，順序不拘，可以先做', prep))
+    if fire: ph.append(('開火做', '照順序做；標「可同時」的才一起做', fire))
+    return ph
+
+def cook_html(m, step_lane, maxc, over):
+    lis = steps_html(m, step_lane, over)
     burn = m['ov'].get('burners')
     cooker = any(v[0] == 'cooker' for v in step_lane.values())
     summ = f'這道菜同時最多用 <b>{maxc} 口爐</b>' + ('，電鍋不佔爐口' if cooker else '') + '。' if maxc else '這道菜不用開火。'
-    return f'<p class="burner-sum">{summ}{(" " + E(burn)) if burn else ""}</p><ol class="timeline">{body}</ol>'
+    body = ''.join(
+        f'<li class="cook-phase"><div class="tl-h"><span class="tl-name">{E(a)}</span><span class="tl-sub">{E(b)}</span></div>'
+        f'<ol class="steps">{"".join(lis[x["id"]] for x in acts)}</ol></li>' for a, b, acts in phases(m))
+    return (f'<p class="burner-sum">{summ}{(" " + E(burn)) if burn else ""}</p>'
+            f'<div class="steps-bar"><span class="progress">已完成 0 / {len(m["order"])}</span><button type="button" class="zd-btn zd-btn--quiet reset">清除勾選</button></div>'
+            f'<ol class="cook-phases">{body}</ol>')
 
 # ------------------------------------------------------------------ 材料與購物清單
 SKIP_SHOP = {'ing/water', 'ing/pan_fond'}
@@ -596,12 +604,39 @@ def ingredients_html(m):
                      f'<p class="sub-tag">{tag}{E(parent)}</p><ul class="ing-list">{"".join(ing_li(i, m) for i in its)}</ul></div>')
     return '<div class="ing-grid">' + ''.join(cards) + '</div>'
 
+F14_PATH = SITE / 'report' / 'f14_seasoning.json'
+PURCHASE_GROUPS_PATH = ROOT / 'vocab' / 'seasoning_purchase_groups.yaml'
+F14_START_IDS = {'鹽': 'ing/salt', '糖': 'ing/white_sugar', '油': 'ing/cooking_oil', '醬油': 'ing/soy_sauce'}
+def load_family_staples():
+    """家庭常備＝菜系分析「調味料要先備哪些」含蔥薑蒜辣椒版：起點（鹽、糖、油、醬油）加上依序補到轉折點為止的調味料。
+    回傳（常備的食材代號集合, 組合代號拆解表）；同一採買品項的別名與等級（seasoning_purchase_groups）一併算常備。"""
+    if not F14_PATH.exists(): return set(), {}
+    f14 = json.loads(F14_PATH.read_text(encoding='utf-8'))
+    v = f14['variants']['with']; k = v.get('knee_step') or 0
+    names = set(f14.get('start') or []) | {x['name'] for x in v['steps'][:k]}
+    pg = yaml.safe_load(PURCHASE_GROUPS_PATH.read_text(encoding='utf-8')) if PURCHASE_GROUPS_PATH.exists() else {}
+    ids = {F14_START_IDS[n] for n in names if n in F14_START_IDS}
+    for cid, zh in VZH.items():
+        if cid.startswith('ing/') and zh and (strip_paren(zh) or zh) in names: ids.add(cid)
+    for g in (pg or {}).get('groups') or []:
+        if g['group'] in ids or g.get('name') in names:
+            ids.add(g['group']); ids |= {x['code'] for x in g.get('members') or []}
+    bundles = {b['code']: b['expand_to'] for b in (pg or {}).get('bundles') or []}
+    return ids, bundles
+FAMILY_STAPLES, STAPLE_BUNDLES = load_family_staples()
+FAMILY_GROUP = '家庭常備'
+
+def is_family_staple(i):
+    cs = [i['concept']] if isinstance(i['concept'], str) else list(i['concept'] or [])
+    xs = [y for c in cs for y in STAPLE_BUNDLES.get(c, [c])]
+    return bool(xs) and all(x in FAMILY_STAPLES for x in xs)
+
 def shopping_html(m):
-    groups = {'生鮮與主料': {}, '調味料與乾貨': {}}
+    groups = {'生鮮與主料': {}, '調味料與乾貨': {}, FAMILY_GROUP: {}}
     for i in m['flat']['ings']:
         con = i['concept'] if isinstance(i['concept'], str) else '+'.join(i['concept'])
         if con in SKIP_SHOP: continue
-        g = '調味料與乾貨' if i['role'] in SEASON_ROLES else '生鮮與主料'
+        g = FAMILY_GROUP if is_family_staple(i) else ('調味料與乾貨' if i['role'] in SEASON_ROLES else '生鮮與主料')
         name = VZH.get(con) or strip_paren(s2t(i['label']))
         if '辣椒油' in i['label']: name = '辣椒油（市售）'
         q = i['qty']; key = (name, q.get('unit') if q.get('value') is not None else None)
@@ -625,29 +660,14 @@ def shopping_html(m):
             else: qty = '<span class="qual">適量</span>'
             qty += ''.join(dict.fromkeys(sug_html(x, m) for x in e['ids']))
             opt = '（可省）' if e['opt'] else ''
-            lis.append(f'<li><label><input type="checkbox"><span>{E(e["name"])}{opt}</span></label><span class="ing-qty">{qty}</span></li>')
-        out.append(f'<div class="shop-g"><h3 class="ing-h">{g}</h3><ul class="shop-list">{"".join(lis)}</ul></div>')
-    return ('<div class="card shop">' + ''.join(out) +
+            ck = ' checked' if g == FAMILY_GROUP else ''
+            lis.append(f'<li><label><input type="checkbox"{ck}><span>{E(e["name"])}{opt}</span></label><span class="ing-qty">{qty}</span></li>')
+        fam = g == FAMILY_GROUP
+        note = '<p class="zd-small shop-g-note">家裡通常都有，已先打勾；用完了再取消勾選。</p>' if fam else ''
+        out.append(f'<div class="shop-g{" shop-g-family" if fam else ""}"><h3 class="ing-h">{g}</h3>{note}<ul class="shop-list">{"".join(lis)}</ul></div>')
+    return ('<div class="card shop"><div class="shop-groups">' + ''.join(out) + '</div>' +
             '<div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary copy-shop">複製清單</button><span class="shop-msg" role="status" aria-live="polite"></span></div>'
-            '<p class="zd-small">同一樣材料在不同步驟用到的量已經加總；份數按鈕也會一起換算。肉、魚請攤商或看包裝上的重量，不用秤。</p></div>')
-
-# ------------------------------------------------------------------ 辣與麻
-def spice_html(m):
-    """辣度一律只用「不辣／可另外加辣／辣」；有加辣或分辣做法時，才在頁面上放一小段說明。"""
-    sp = m['ov'].get('spice') or {}
-    mode = sp.get('mode', 'none')
-    if mode == 'none': return ''
-    text = pub_ok(sp.get('text'), m['rid'] + ' spice.text')
-    mild = pub_list(sp.get('mild'), m['rid'] + ' spice.mild')
-    hot = pub_list(sp.get('yours') or sp.get('hot'), m['rid'] + ' spice.hot')
-    if not (text or mild or hot): return ''
-    cols = ''
-    if mild or hot:
-        cols = (f'<div class="vs"><div class="vs-a"><p class="vs-h">不吃辣</p><ul>{"".join(f"<li>{E(x)}</li>" for x in mild)}</ul></div>'
-                f'<div class="vs-b"><p class="vs-h">想吃辣</p><ul>{"".join(f"<li>{E(x)}</li>" for x in hot)}</ul></div></div>')
-    cls = 'ok' if mode == 'addon' else 'off'
-    return (f'<section class="block" aria-labelledby="spice-h"><div class="card spice spice-{cls}"><h2 class="h2" id="spice-h">辣度：{SPICE_LABEL[mode]}</h2>'
-            f'{f"<p>{E(text)}</p>" if text else ""}{cols}</div></section>')
+            '<p class="zd-small">同一樣材料在不同步驟用到的量已經加總；選幾人份也會一起換算。複製清單只會帶走還沒打勾的項目。肉、魚請攤商或看包裝上的重量，不用秤。</p></div>')
 
 # ------------------------------------------------------------------ 頁面
 SITE_BASE = 'https://derekinyp.github.io/cooking-lab-recipes'
@@ -837,6 +857,19 @@ def two_html(m):
             '<div class="zd-table-wrap card"><table class="zd-table"><thead><tr><th>材料</th><th>食譜寫的</th><th>兩人份</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div></section>')
 
+SCALE_STEPS = (0.5, 1, 1.5, 2)
+def fmt_people(v):
+    r = round(float(v), 2)
+    return str(int(r)) if r == int(r) else f'{r:g}'
+
+def scale_options(m):
+    """份量按鈕：依這道菜的基準人數直接寫幾人份（4 人份的菜→2／4／6／8 人份）；沒寫人數才用倍數。"""
+    sv = (m['r'].get('servings') or {}).get('value')
+    try: base = float(sv) if sv else 0
+    except (TypeError, ValueError): base = 0
+    if base <= 0: return list(zip(SCALE_STEPS, ('半份', '原份量', '1.5 倍', '2 倍')))
+    return [(s, f'{fmt_people(base * s)}人份') for s in SCALE_STEPS]
+
 def servings_text(m):
     sv = m['r'].get('servings') or {}
     if sv.get('value'): return f'{fmt_num(sv["value"], "piece")} 人份'
@@ -890,24 +923,11 @@ def recipe_page(m):
     step_lane, maxc, over = lanes(m)
     svg, W = flow_svg(m)
     cuis = region_label(m)
-    intro = pub_ok(ov.get('intro'), m['rid'] + ' intro') or pub_ok(m['clean'](r.get('summary') or ''), m['rid'] + ' summary') or ''
     variant = pub_ok(ov.get('variant'), m['rid'] + ' variant') or (pub_ok(m['clean'](r.get('variant')), m['rid'] + ' variant') if r.get('variant') else '')
-    tmin = total_min(m)
     prep_ahead = pub_ok((m['d'].get('notes') or {}).get('prep_ahead'), m['rid'] + ' prep_ahead')
-    spm = (ov.get('spice') or {}).get('mode', 'none')
     store = TX.get_store(ROOT)
-    crs = store.dish_course(m['slug'], m['name'])
-    flavors = '・'.join(store.derive_flavors(m, _concepts))
     adapted = store.adapted_from(m['slug'], m['name'])
     adapted_note = f'原為{adapted}，家庭版改少油煎' if adapted == '炸' else ''
-    meta = [(k, v) for k, v in (
-        ('菜型', crs),
-        ('風味', flavors),
-        ('份量', servings_text(m)),
-        ('總時間', '約 ' + fmt_min(tmin) if tmin else ''),
-        ('辣度', SPICE_LABEL[spm]),
-    ) if v]
-    nsteps = len(m['order'])
     photo = dish_photo(m['slug'])
     photo_html = ''
     if photo:
@@ -923,15 +943,12 @@ def recipe_page(m):
   <p class="zd-kicker">{E(cuis)}</p>
   <h1 class="dish-name">{E(m['name'])}</h1>
   <p class="tagline">{tag_badge(m['tag'])}{f'<span class="variant">{E(variant)}</span>' if variant else ''}{f'<span class="variant">{E(adapted_note)}</span>' if adapted_note else ''}</p>
-  <p class="intro">{E(intro)}</p>
   {f'<p class="prep"><b>先準備：</b>{E(prep_ahead)}</p>' if prep_ahead else ''}
-  <ul class="meta">{''.join(f'<li><span class="meta-k">{k}</span><span class="meta-v">{E(v)}</span></li>' for k, v in meta)}</ul>
-  <nav class="jump" aria-label="跳到">{''.join(f'<a href="#{a}">{b}</a>' for a, b in (('ing-h','材料'),('shop-h','購物清單'),('flow-h','流程圖'),('tl-h','時間安排'),('steps-h','步驟'),('src-h','參考食譜')))}</nav>
+  <nav class="jump" aria-label="跳到">{''.join(f'<a href="#{a}">{b}</a>' for a, b in (('ing-h','材料'),('shop-h','購物清單'),('flow-h','流程圖'),('steps-h','做菜步驟'),('src-h','參考食譜')))}</nav>
 </header>
-{spice_html(m)}
 <section class="block" aria-labelledby="ing-h"><h2 class="h2" id="ing-h">準備材料</h2>
-  <div class="scale" role="group" aria-label="份量倍數"><span class="scale-k">份量</span>{''.join(f'<button type="button" class="scale-btn" data-s="{s}" aria-pressed="{"true" if s == 1 else "false"}">{lab}</button>' for s, lab in ((0.5, '半份'), (1, '原份量'), (1.5, '1.5 倍'), (2, '2 倍')))}</div>
-  <p class="zd-small scale-note">選倍數只會換算材料；火候和時間不變，份量變大時記得換大一點的鍋。公克數旁的「約…」是不用秤也能抓的目測量，<a href="../conversions.html">看量匙換算</a>。</p>
+  <div class="scale" role="group" aria-label="要做幾人份"><span class="scale-k">份量</span>{''.join(f'<button type="button" class="scale-btn" data-s="{s}" aria-pressed="{"true" if s == 1 else "false"}">{lab}</button>' for s, lab in scale_options(m))}</div>
+  <p class="zd-small scale-note">選幾人份會一起換算材料和購物清單；火候和時間不變，份量變多時記得換大一點的鍋。公克數旁的「約…」是不用秤也能抓的目測量，<a href="../conversions.html">看量匙換算</a>。</p>
   {ingredients_html(m)}
 </section>
 {two_html(m)}
@@ -940,10 +957,9 @@ def recipe_page(m):
   <p class="lead">由上往下看。每個方塊是一個步驟（點方塊可以跳到那一步），線表示做好的東西交給下一步。<span class="legend"><span class="lg lg-step">主菜步驟</span><span class="lg lg-sub">醬料或配料（子食譜）</span></span></p>
   <figure class="card flow"><p class="flow-hint">← 左右滑動看完整流程圖 →</p><div class="flow-scroll" style="--flow-min:{int(W)}px">{svg}</div></figure>
 </section>
-<section class="block" aria-labelledby="tl-h"><h2 class="h2" id="tl-h">時間安排：什麼先做、用哪口爐</h2>{timeline_html(m, step_lane, maxc, over)}</section>
-<section class="block" aria-labelledby="steps-h"><h2 class="h2" id="steps-h">一步一步做</h2>
-  <div class="steps-bar"><span class="progress">已完成 0 / {nsteps}</span><button type="button" class="zd-btn zd-btn--quiet reset">清除勾選</button></div>
-  <ol class="steps">{steps_html(m, step_lane, over)}</ol>
+<section class="block" aria-labelledby="steps-h"><h2 class="h2" id="steps-h">做菜步驟：什麼先做、用哪口爐</h2>
+  <p class="lead steps-lead">做完一步就打勾，下一步會自動展開；點步驟名稱可以展開或收起。</p>
+  {cook_html(m, step_lane, maxc, over)}
 </section>
 {serving_html(m)}
 {f'<section class="block" aria-labelledby="nt-h"><h2 class="h2" id="nt-h">小提醒</h2><div class="card notes">{notes_html(m)}</div></section>' if notes_html(m) else ''}

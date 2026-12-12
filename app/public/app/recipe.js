@@ -86,8 +86,46 @@
     });
   });
 
-  // ---------------- 步驟勾選 ----------------
+  // ---------------- 步驟勾選與展開／收折 ----------------
+  // 預設只展開第一個還沒打勾的步驟；打勾後收起這一步、順勢展開下一個沒打勾的；點步驟名稱可個別展開或收起。
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.step-check input'));
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll('.cook-phases .step'));
+  function setOpen(st, on) {
+    st.classList.toggle('is-collapsed', !on);
+    var t = st.querySelector('.step-tog');
+    if (t) t.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function isDone(st) {
+    var c = st.querySelector('.step-check input');
+    return !!(c && c.checked);
+  }
+  function openFirstPending() {
+    var first = null;
+    stepEls.forEach(function (st) {
+      if (!first && !isDone(st)) first = st;
+    });
+    stepEls.forEach(function (st) {
+      setOpen(st, st === first);
+    });
+  }
+  function openNextPending(st) {
+    setOpen(st, false);
+    var i = stepEls.indexOf(st);
+    for (var k = 1; k <= stepEls.length; k++) {
+      var c = stepEls[(i + k) % stepEls.length];
+      if (!isDone(c)) {
+        setOpen(c, true);
+        return;
+      }
+    }
+  }
+  stepEls.forEach(function (st) {
+    var t = st.querySelector('.step-tog');
+    if (t)
+      t.addEventListener('click', function () {
+        setOpen(st, st.classList.contains('is-collapsed'));
+      });
+  });
   function getCheckedSteps() {
     return boxes
       .filter(function (b) {
@@ -112,10 +150,13 @@
     b.addEventListener('change', function () {
       store.set('zd-step-' + KEY + '-' + b.dataset.step, b.checked ? '1' : '0');
       refreshSteps();
+      var st = b.closest('.step');
+      if (st && b.checked) openNextPending(st);
       queueSyncState();
     });
   });
   refreshSteps();
+  openFirstPending();
 
   var rs = document.querySelector('.reset');
   if (rs) {
@@ -125,6 +166,7 @@
         store.set('zd-step-' + KEY + '-' + b.dataset.step, '0');
       });
       refreshSteps();
+      openFirstPending();
       queueSyncState();
     });
   }
@@ -165,7 +207,7 @@
     if (secInit < 10) return;
     var stepLi = document.getElementById('s' + meta.step);
     if (!stepLi) return;
-    var body = stepLi.querySelector('.step-body');
+    var body = stepLi.querySelector('.step-detail') || stepLi.querySelector('.step-body');
     if (!body) return;
 
     var rem = secInit;
@@ -491,6 +533,7 @@
           b.checked = !!set[Number(b.dataset.step)];
         });
         refreshSteps();
+        openFirstPending();
         isFav = !!res.state.is_favorite;
         renderFav();
         if (noteEl) noteEl.value = res.state.personal_note || '';
