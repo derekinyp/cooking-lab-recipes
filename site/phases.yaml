@@ -124,6 +124,10 @@ bo_shan_su_guo:
   依據: 總菜單
   細分: 魯菜
   階段: ②
+bo_suo_le_hong_tang_da_li_yu_mi_dun_zhu_rou:
+  依據: 批次清單
+  細分: 墨西哥
+  階段: ③
 cai_jiao_niu_rou:
   依據: 批次清單
   細分: ''
@@ -292,6 +296,14 @@ de_zhou_ba_ji:
   依據: 總菜單
   細分: 魯菜
   階段: ②
+de_zhou_hong_jiang_dun_niu_rou:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
+de_zhou_la_jiao_qi_si_zhan_jiang:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 deng_ying_niu_rou:
   依據: 總菜單
   細分: 川菜
@@ -572,6 +584,10 @@ guo_you_rou:
   依據: 總菜單
   細分: ''
   階段: ①
+ha_li_si_ke_hong_la_jiao_xiang_liao_dun_rou:
+  依據: 批次清單
+  細分: 墨西哥
+  階段: ③
 hai_dai_pai_gu_tang:
   依據: 批次清單
   細分: ''
@@ -635,6 +651,10 @@ he_die:
 he_lan_wan_dou_nong_tang:
   依據: 總菜單
   細分: 其他歐洲
+  階段: ③
+he_tao_jiang_niang_bo_bu_la_nuo_la_jiao:
+  依據: 批次清單
+  細分: 墨西哥
   階段: ③
 he_ye_nuo_mi_ji:
   依據: 總菜單
@@ -952,6 +972,10 @@ la_jiao_chao_rou:
   依據: 批次清單
   細分: 湘菜
   階段: ②
+la_jiao_rou_zhi_qi_si_an_ji_la_juan:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 la_ke_lei_te_kao_qi_si:
   依據: 批次清單
   細分: 瑞士
@@ -1251,6 +1275,10 @@ na_bu_le_si_fan_qie_rou_wan:
 na_po_li_ma_ge_li_te_pi_sa:
   依據: 批次清單
   細分: 義大利
+  階段: ③
+na_qiu_si_qi_si_la_rou_jiang_yu_mi_cui_pian:
+  依據: 批次清單
+  細分: 美國
   階段: ③
 nai_tang_pu_cai:
   依據: 總菜單
@@ -2144,6 +2172,10 @@ you_fan:
   依據: 總菜單
   細分: ''
   階段: ①
+you_jia_dun_di_yao_yan_zhi_shu_kao_zhu_rou:
+  依據: 批次清單
+  細分: 墨西哥
+  階段: ③
 you_men_chun_sun:
   依據: 總菜單
   細分: 浙菜
@@ -2288,6 +2320,10 @@ zi_ran_yang_rou:
   依據: 總菜單
   細分: ''
   階段: ①
+zi_zi_tie_ban_niu_pai_fa_xi_da:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 zui_zao_ji:
   依據: 批次清單
   細分: 閩菜

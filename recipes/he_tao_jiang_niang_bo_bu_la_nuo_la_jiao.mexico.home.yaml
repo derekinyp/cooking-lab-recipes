@@ -1,0 +1,286 @@
+schema_version: '1.0'
+recipe:
+  id: he_tao_jiang_niang_bo_bu_la_nuo_la_jiao.mexico.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/he_tao_jiang_niang_bo_bu_la_nuo_la_jiao
+  name:
+    zh_hant: 核桃醬釀波布拉諾辣椒
+    zh_hans: 核桃酱酿波布拉诺辣椒
+    en: "Chiles en Nogada"
+  variant: 家常版
+  summary: 不辣的大青椒在瓦斯爐上炙烤去皮去籽，填入牛豬絞肉與洋蔥、馬鈴薯、番茄、蘋果丁及果乾香料慢炒收汁的鹹甜肉餡，淋上用去皮核桃、牛奶與奶油乳酪打至絲滑的象牙白核桃醬，最後撒上紅石榴籽與巴西里上桌。
+  cuisine:
+  - {id: cuisine/mexican, basis: "墨西哥普埃布拉經典節慶名菜，以綠椒、白核桃醬與紅石榴籽呈現墨西哥國旗三色，肉果餡料鹹甜交織、核桃醬濃郁滑順。", claim: primary, evidence: S1}
+  - {id: region/mexico, basis: "源自墨西哥普埃布拉地區的傳統節慶料理，台灣家庭以大青椒、蘋果與奶油乳酪等超市易取得食材替代原產料。", claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源為 6 人份（6 顆辣椒、牛豬肉共 20 盎司約 567 公克），依 4 人份等比例乘以三分之二換算為 4 顆大青椒、牛豬絞肉共 380 公克。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Authentic Chiles en Nogada: A Family Recipe | Mexican Food Journal"
+    url: "https://mexicanfoodjournal.com/chiles-en-nogada/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整材料份量、逐字原句與作法順序依此頁 6 人份等比例換算為 4 人份；台灣買不到波布拉諾辣椒、墨西哥鮮奶油與糖漬仙人掌，分別改以大青椒、牛奶搭奶油乳酪及蘋果替代。"
+  - id: S2
+    title: "Chiles en Nogada - Rick Bayless"
+    url: "https://www.rickbayless.com/recipe/chiles-en-nogada/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：參考其核桃泡熱水搓去苦澀薄皮的處理法、絞肉直接炒香及蘋果水梨丁搭蒜香丁香的普埃布拉家常風味；主份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 大青椒
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: '6 large poblano chiles about 6″ long', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 6 顆波布拉諾辣椒，依 4 人份等比例換算為 4 顆；台灣一般市場買不到波布拉諾辣椒，改用不辣的大青椒或牛角椒替代，也可以用原本的波布拉諾辣椒。"}
+- id: i_ground_beef
+  concept: ing/ground_beef
+  label: 牛絞肉
+  role: 主料
+  qty: {value: 190, unit: g, raw_text: '10 ozs. beef', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 10 ozs. beef（約 284 公克），依 4 人份等比例換算約 190 公克；台灣家庭改用牛絞肉直接下鍋炒香，也可以用原本的整塊牛肉煮熟剁細。"}
+- id: i_pork_minced
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 190, unit: g, raw_text: '10 ozs. pork', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 10 ozs. pork（約 284 公克），依 4 人份等比例換算約 190 公克；台灣家庭改用豬絞肉直接下鍋炒香，也可以用原本的整塊豬肉煮熟剁細。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: '1 medium white onion', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 medium white onion，依 4 人份等比例換算約三分之二顆，取小顆洋蔥 1 顆。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依家庭炒肉餡增香習慣與第二來源選用蒜末 2 瓣，不加亦可。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: '1 medium waxy potato', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 medium waxy potato，依 4 人份等比例換算約三分之二顆，取小顆馬鈴薯 1 顆。"}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: '1 medium carrot', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 medium carrot，依 4 人份等比例換算約三分之二根，取小根紅蘿蔔 1 根。"}
+- id: i_zucchini
+  concept: ing/zucchini
+  label: 櫛瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: '1 medium zucchini squash', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 medium zucchini squash，依 4 人份等比例換算約三分之二條，取小條櫛瓜 1 條。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: '3 plum tomatoes Roma tomatoes', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 3 plum tomatoes Roma tomatoes，依 4 人份等比例換算為 2 顆；台灣一般市場改用牛番茄 2 顆替代，也可以用原本的羅馬番茄。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 80, unit: ml, raw_text: '½ cup of the cooking liquid from the meat', evidence: S1, status: sourced, note: "補寫依據：主來源以 ½ cup 煮肉湯汁打番茄泥（6 人份），4 人份換算約 80 毫升（約三分之一杯）清水同打。"}
+- id: i_green_peas
+  concept: ing/green_peas
+  label: 青豆仁
+  role: 輔料
+  qty: {value: 0.33, unit: cup, raw_text: '½ cup peas', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 ½ cup peas，依 4 人份等比例換算約三分之一杯（約 50 公克）。"}
+- id: i_apple
+  concept: ing/apple
+  label: 蘋果
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: '8 ozs. biznaga or candied fruit or dried fruit', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 8 ozs. biznaga or candied fruit or dried fruit（約 227 公克），依 4 人份等比例換算約 150 公克；台灣買不到糖漬仙人掌，改用小顆蘋果 1 顆切丁替代增添清甜脆感，也可以用原本的糖漬仙人掌或綜合果乾。"}
+- id: i_pear
+  concept: ing/pear
+  label: 水梨
+  role: 輔料
+  optional: true
+  qty: {value: 0.5, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依家庭口味與第二來源可加半顆水梨切丁（代桃子或洋梨）增加果香多汁感，也可以用原本的桃子或洋梨，不加亦可。"}
+- id: i_raisin
+  concept: ing/raisin
+  label: 葡萄乾
+  role: 輔料
+  qty: {value: 0.33, unit: cup, raw_text: '½ cup raisins', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 ½ cup raisins，依 4 人份等比例換算約三分之一杯（約 50 公克）。"}
+- id: i_almond
+  concept: ing/almond
+  label: 杏仁
+  role: 輔料
+  optional: true
+  qty: {value: 0.33, unit: cup, raw_text: '½ cup almonds', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 ½ cup almonds，依 4 人份等比例換算約三分之一杯（約 45 公克）；用市售杏仁片或去皮杏仁切碎皆可，手邊沒有可省。"}
+- id: i_cinnamon_filling
+  concept: ing/cinnamon_powder
+  label: 肉桂粉（炒餡料用）
+  role: 香料
+  qty: {value: 0.33, unit: tsp, raw_text: '½ tsp. cinnamon', evidence: S1, status: sourced, note: "補寫依據：主來源餡料用 ½ tsp. cinnamon（6 人份），依 4 人份等比例換算約三分之一小匙。"}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：可依個人喜好加極少許丁香粉或 2 粒丁香磨碎增香，手邊沒有可省略。"}
+- id: i_brown_sugar_filling
+  concept: ing/brown_sugar
+  label: 黑糖（炒餡料用）
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: '1 tbsp brown sugar', evidence: S1, status: sourced, note: "補寫依據：主來源餡料用 1 tbsp brown sugar（3 小匙，6 人份），依 4 人份等比例換算為 2 小匙；可用二砂糖替代。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: 'Fry the onions in 3 tablespoons of oil for 2 minutes.', evidence: S1, status: sourced, note: "補寫依據：主來源步驟寫明用 3 大匙油炒洋蔥（6 人份），依 4 人份等比例換算為 2 大匙食用油。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（炒餡料用）
+  role: 調料
+  qty: {value: 0.67, unit: tsp, raw_text: '1 tsp salt + salt to taste', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 tsp salt，依 4 人份等比例換算約三分之二小匙，起鍋前試吃可再微調。"}
+- id: i_walnut
+  concept: ing/walnut
+  label: 核桃
+  role: 主料
+  qty: {value: 0.33, unit: cup, raw_text: '½ cup shelled walnuts', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 ½ cup shelled walnuts，依 4 人份等比例換算約三分之一杯（約 40 公克生核桃仁）。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：用於浸泡核桃仁以便搓去帶苦味的薄皮，水量蓋過核桃即可（約 500 毫升熱開水），泡完倒掉不入醬汁。"}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 120, unit: ml, raw_text: '1 ¼ cup Mexican cream do not use sour cream', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 ¼ cup Mexican cream（約 300 毫升），4 人份換算約 200 毫升；台灣超市買不到墨西哥鮮奶油，改用牛奶 120 毫升（約半杯）搭配奶油乳酪 80 公克調出滑順奶香，也可以用原本的墨西哥鮮奶油。"}
+- id: i_cream_cheese
+  concept: ing/cream_cheese
+  label: 奶油乳酪
+  role: 調料
+  qty: {value: 80, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：約三分之一盒（約 3 大匙），與牛奶搭配替代墨西哥鮮奶油與傳統新鮮白起司，讓核桃醬濃稠絲滑，也可以用原本的新鮮白起司。"}
+- id: i_cinnamon_sauce
+  concept: ing/cinnamon_powder
+  label: 肉桂粉（核桃醬用）
+  role: 香料
+  qty: {value: 0.33, unit: tsp, raw_text: '½ teaspoon cinnamon', evidence: S1, status: sourced, note: "補寫依據：主來源核桃醬用 ½ teaspoon cinnamon（6 人份），依 4 人份等比例換算約三分之一小匙。"}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: '1 tbsp brown sugar', evidence: S1, status: sourced, note: "補寫依據：主來源核桃醬用 1 tbsp brown sugar（3 小匙，6 人份），依 4 人份等比例換算為 2 小匙；改用細砂糖以維持核桃醬潔白賣相，也可以用原本的黑糖或二砂糖。"}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（核桃醬用）
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：約一小撮（約 1 公克），用於平衡核桃醬的奶甜風味。"}
+- id: i_pomegranate_seeds
+  concept: ing/pomegranate_seeds
+  label: 紅石榴籽
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: '2 small pomegranates or 1 large', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 2 small pomegranates or 1 large，依 4 人份等比例換算取中等紅石榴 1 顆，剝取紅石榴籽約半杯。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 1, unit: handful, raw_text: '1 small bunch of parsley', evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 small bunch of parsley，依 4 人份取 1 小把；台灣買不到巴西里可改用香菜葉替代。"}
+- id: i_chili_flakes
+  concept: ing/chili_flakes
+  label: 辣椒碎
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：本道預設完全不辣，嗜辣者可在上桌後於自己盤中另撒少許辣椒碎增添微辣風味。"}
+states:
+- {id: s_walnut_peeled, label: 泡熱水去皮並瀝乾的核桃仁, role: intermediate}
+- {id: s_garnish_ready, label: 剝好的紅石榴籽與切碎巴西里, role: intermediate}
+- {id: s_aromatics_potato_cut, label: 切丁的洋蔥與馬鈴薯（含選用蒜末）, role: intermediate}
+- {id: s_simmer_veg_fruit_cut, label: 切丁的紅蘿蔔、櫛瓜、蘋果（含選用水梨與杏仁碎）, role: intermediate}
+- {id: s_tomato_puree, label: 打勻帶微粒的番茄泥, role: intermediate}
+- {id: s_peppers_roasted, label: 烤黑悶軟後剝皮去籽的大青椒, role: intermediate}
+- {id: s_meat_veg_browned, label: 炒香熟透的絞肉與洋蔥馬鈴薯底料, role: intermediate}
+- {id: s_filling_ready, label: 收汁熟軟並稍放涼的鹹甜肉果餡料, role: intermediate}
+- {id: s_nogada_sauce, label: 打至絲滑的象牙白核桃醬, role: intermediate}
+- {id: s_final, label: 核桃醬釀波布拉諾辣椒, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 核桃仁放進碗裡倒入熱水浸泡至棕色薄皮軟化，用手搓掉薄皮並瀝乾備用；同時把紅石榴剝出紅石榴籽，巴西里洗淨擦乾後切碎並留幾片完整葉片裝飾
+  inputs: [i_walnut, i_water_hot, i_pomegranate_seeds, i_parsley]
+  outputs: [s_walnut_peeled, s_garnish_ready]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 核桃仁與紅石榴籽, target: 核桃棕色薄皮大致搓淨呈乳白色、紅石榴籽顆顆分明無白膜, method: 目測}
+  note: "補寫依據：核桃泡熱水 15–20 分鐘搓掉薄皮（依第二來源去苦澀做法），同步剝紅石榴籽與備巴西里，合計約 15 分鐘。"
+- id: a2
+  technique: tech/cut
+  term: 洋蔥、馬鈴薯、紅蘿蔔、櫛瓜、蘋果與選用的水梨均勻切成約半公分小丁（蘋果丁與水梨丁泡一下淡鹽水撈起瀝乾防變黑），杏仁切碎、選用蒜頭切末；番茄對半切開加清水用果汁機打成滑順但仍帶微粒的番茄泥
+  inputs: [i_onion, i_garlic, i_potato, i_carrot, i_zucchini, i_apple, i_pear, i_almond, i_tomato, i_water]
+  outputs: [s_aromatics_potato_cut, s_simmer_veg_fruit_cut, s_tomato_puree]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬果丁與番茄泥, target: 蔬果丁大小一致、蘋果不變黑，番茄打勻不呈稀水狀, method: 目測}
+  note: "補寫依據：主來源要求切丁大小一致約四分之一吋，並將番茄加肉汁打泥；家庭切配與打番茄泥合計估約 15 分鐘。"
+- id: a3
+  technique: tech/dry_fry
+  term: 大青椒擦乾表面不切開，直接用長夾子夾著在瓦斯爐中火上慢慢轉動炙烤（或放在乾平底鍋乾烙按壓）至各面起泡焦黑，立刻放進大碗中蓋上保鮮膜悶十分鐘，取出用刀背輕刮掉焦皮，側邊縱向劃一刀（頭尾留住不切斷）並小心掏淨籽與白膜
+  inputs: [i_green_pepper]
+  outputs: [s_peppers_roasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青椒外皮與椒身, target: 焦皮剝除乾淨、青椒果肉軟韌且椒身完整不破洞, method: 目測與手感}
+  note: "補寫依據：主來源為爐火烤黑後裝袋悶軟剝皮去籽；家用改為炙烤或乾鍋乾烙約 5–8 分鐘再蓋碗悶 10 分鐘，合計約 15–20 分鐘。"
+- id: a4
+  technique: tech/stir_fry
+  term: 炒鍋倒入食用油中火燒熱，放入洋蔥丁（與選用蒜末）炒二分鐘至半透明，加入馬鈴薯丁拌炒五分鐘，再放入牛絞肉與豬絞肉（生絞肉不沖洗，盒裝血水先用紙巾吸乾），撥散炒至絞肉全部轉褐無粉紅生色且油脂逼出
+  inputs: [s_aromatics_potato_cut, i_cooking_oil, i_ground_beef, i_pork_minced]
+  outputs: [s_meat_veg_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: "Fry the onions in 3 tablespoons of oil for 2 minutes. Add the potatoes, stir and cook for 5 minutes.", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絞肉與洋蔥, target: 洋蔥透明帶甜香，絞肉粒粒分明、切開或壓開不見粉紅生肉色, method: 目測}
+  note: "補寫依據：洋蔥 2 分鐘與馬鈴薯 5 分鐘依主來源步驟；加入生牛豬絞肉炒熟約 3–5 分鐘，合計約 10–12 分鐘。"
+- id: a5
+  technique: tech/simmer
+  term: 沿鍋邊緩緩倒入番茄泥防噴濺，放入紅蘿蔔丁、櫛瓜丁與葡萄乾中火翻煮五分鐘至番茄汁略收，再加入青豆仁、蘋果丁（與選用水梨丁）、杏仁碎、黑糖、肉桂粉、選用丁香與鹽拌勻，轉小火煮十五分鐘至食材熟軟、汁水收濃但保留微潤不焦乾後關火放至微溫
+  inputs: [s_meat_veg_browned, s_tomato_puree, s_simmer_veg_fruit_cut, i_green_peas, i_raisin, i_brown_sugar_filling, i_cinnamon_filling, i_clove, i_salt]
+  outputs: [s_filling_ready]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1200, raw: "cook for 5 minutes ... Cook for 15 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蔬果丁與鍋底湯汁, target: 筷子能輕鬆戳透馬鈴薯與紅蘿蔔丁、肉汁清澈不乾柴且鍋底微潤不積水, method: 筷子測試與目測}
+  note: "補寫依據：5 分鐘收番茄汁加 15 分鐘慢煮熟軟合計 20 分鐘（1200 秒），時間與作法階段依主來源步驟。"
+- id: a6
+  technique: tech/combine
+  term: 將去皮瀝乾的核桃仁、牛奶、奶油乳酪、核桃醬用肉桂粉、砂糖與少許鹽放入果汁機中高速攪打（沒有果汁機可用研缽搗成細泥再拌勻），打到完全沒有核桃顆粒、呈象牙白絲滑濃稠狀，試吃調整甜鹹度
+  inputs: [s_walnut_peeled, i_milk, i_cream_cheese, i_cinnamon_sauce, i_white_sugar, i_salt_sauce]
+  outputs: [s_nogada_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 核桃醬質地, target: 舀起呈滑順緩慢流動的奶霜狀，完全吃不到核桃碎粒, method: 目測與試吃}
+  note: "補寫依據：來源未寫攪打秒數，果汁機打至絲滑無顆粒約 3–5 分鐘。"
+- id: a7
+  technique: tech/assemble
+  term: 將微溫的肉果餡料飽滿填入去皮去籽的大青椒中（不要硬塞到裂開），開口稍微收攏擺盤，均勻淋上大量核桃醬覆蓋青椒，撒上紅石榴籽與巴西里碎並放上一兩片完整巴西里葉，室溫或微溫上桌；喜歡吃辣的人可另外在盤邊撒少許辣椒碎
+  inputs: [s_peppers_roasted, s_filling_ready, s_nogada_sauce, s_garnish_ready, i_chili_flakes]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀, target: 象牙白核桃醬均勻裹覆翠綠青椒，紅石榴籽與綠葉點綴分明、餡料不溢散, method: 目測}
+  note: "補寫依據：來源未寫組裝分鐘數，填餡 4 顆大青椒、淋醬與點綴約 5 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 室溫或微溫上桌風味最好；沒吃完的肉餡與核桃醬請分開密封冷藏，兩天內覆熱肉餡並儘早吃完核桃醬, method: null, evidence: null, note: "補寫依據：乳製品核桃醬冷食即可且不宜久放，肉餡需確實冷藏並加熱煮透再食用。"}
+  sensory_target: {color: 翠綠椒身覆蓋象牙白核桃醬，撒滿紅寶石般石榴籽與鮮綠巴西里, taste: 肉餡鹹甜交織帶淡淡肉桂果香，核桃醬濃郁奶香不苦澀，石榴籽清甜多汁解膩, texture: 外層青椒軟韌帶微焦香，內餡絞肉濕潤、果蔬丁軟中帶微脆，醬汁如絲綢般綿密}
+notes: {total_min: '84', time_basis: "補寫依據：核桃泡熱水去皮與備紅石榴巴西里 15 分鐘＋切蔬果丁與打番茄泥 15 分鐘＋炙烤青椒悶剝 15 分鐘＋炒洋蔥馬鈴薯與絞肉 10 分鐘＋番茄汁與蔬果肉餡慢煮收汁 20 分鐘＋打核桃醬 4 分鐘＋填餡淋醬組裝 5 分鐘，合計 84 分鐘，屬週末菜。"}

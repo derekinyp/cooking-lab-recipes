@@ -1,0 +1,201 @@
+schema_version: '1.0'
+recipe:
+  id: la_jiao_rou_zhi_qi_si_an_ji_la_juan.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/la_jiao_rou_zhi_qi_si_an_ji_la_juan
+  name:
+    zh_hant: 辣椒肉汁起司安吉拉捲
+    zh_hans: 辣椒肉汁起司安吉拉卷
+    en: "Tex-Mex Cheese Enchiladas with Chili Gravy"
+  variant: 家常版
+  summary: 油與麵粉炒成金奶油糊，加入紅甜椒粉、孜然粉、蒜粉、乾奧勒岡與高湯煮成濃稠紅醬；玉米餅平底鍋少油烙軟後包入切達起司與洋蔥丁捲起，排入厚底平底鍋淋醬撒起司，加蓋微火燜至起司融化冒泡。
+  cuisine:
+  - {id: cuisine/american, basis: 德州墨西哥風味經典家常菜「辣椒肉汁起司安吉拉捲」，以麵糊紅醬搭配玉米餅與起司製成。, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 源自美國德州飲食文化，將美式麵糊濃醬與墨西哥玉米捲融合。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源原配方為 8 捲，依每人約 3 捲共 12 捲的 4 人份晚餐等比例換算 1.5 倍。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Tex-Mex cheese enchiladas | Homesick Texan"
+    url: "https://www.homesicktexan.com/essence-of-tex-mex/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，辣椒紅醬與起司安吉拉捲完整配方，份量依 4 人份 12 捲等比例換算 1.5 倍。
+  extracted_by: [gemini]
+ingredients:
+- id: i_oil_gravy
+  concept: ing/cooking_oil
+  label: 食用油（炒醬用）
+  role: 油脂
+  qty: {value: 6, unit: tbsp, raw_text: "1/4 cup lard or vegetable oil", evidence: S1, status: inferred, note: "補寫依據：主來源 1/4 杯（4 大匙）依 4 人份 12 捲等比例換算 1.5 倍為 6 大匙；也可以用原本的豬油。"}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 6, unit: tbsp, raw_text: "1/4 cup all-purpose flour", evidence: S1, status: inferred, note: "補寫依據：主來源 1/4 杯（4 大匙）依 4 人份 12 捲等比例換算 1.5 倍為 6 大匙。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：預設做不辣版本，以不辣的紅甜椒粉提供紅潤色澤與溫和甜椒香氣；吃辣者若改用大量德墨辣椒粉可酌減。"}
+- id: i_chili_powder
+  concept: ing/chili_powder
+  label: 辣椒粉
+  role: 香料
+  optional: true
+  qty: {value: 3, unit: tbsp, raw_text: "2 tablespoons chili powder", evidence: S1, status: inferred, note: "補寫依據：主來源 2 大匙依 4 人份 12 捲等比例換算 1.5 倍為 3 大匙；因預設不辣，列為選用，怕辣可省，喜歡辣再另外加。"}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: "1 teaspoons ground cumin", evidence: S1, status: inferred, note: "補寫依據：主來源 1 小匙依 4 人份 12 捲等比例換算 1.5 倍為 1.5 小匙。"}
+- id: i_garlic_powder
+  concept: ing/garlic_powder
+  label: 蒜粉
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: "1 teaspoons garlic powder", evidence: S1, status: inferred, note: "補寫依據：主來源 1 小匙依 4 人份 12 捲等比例換算 1.5 倍為 1.5 小匙。"}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 0.75, unit: tsp, raw_text: "1/2 teaspoon dried oregano", evidence: S1, status: inferred, note: "補寫依據：主來源 1/2 小匙依 4 人份 12 捲等比例換算 1.5 倍為 3/4 小匙。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.75, unit: tsp, raw_text: "1/2 teaspoon kosher salt", evidence: S1, status: inferred, note: "補寫依據：主來源 1/2 小匙依 4 人份 12 捲等比例換算 1.5 倍為 3/4 小匙；台灣家用一般食鹽即可，也可用猶太鹽或海鹽。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.75, unit: tsp, raw_text: "1/2 teaspoon black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源 1/2 小匙依 4 人份 12 捲等比例換算 1.5 倍為 3/4 小匙。"}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 3, unit: cup, raw_text: "2 cups beef broth, chicken broth, or water", evidence: S1, status: inferred, note: "補寫依據：主來源 2 杯依 4 人份 12 捲等比例換算 1.5 倍為 3 杯；牛高湯或雞高湯皆可，若用市售含鹽高湯請先減半放鹽。"}
+- id: i_oil_tortilla
+  concept: ing/cooking_oil
+  label: 食用油（烙餅皮用）
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: "2 tablespoons vegetable oil", evidence: S1, status: inferred, note: "補寫依據：主來源 2 大匙依 4 人份 12 捲等比例換算 1.5 倍為 3 大匙。"}
+- id: i_corn_tortilla
+  concept: ing/corn_tortilla
+  label: 玉米餅
+  role: 主料
+  qty: {value: 12, unit: piece, raw_text: "8 corn tortillas", evidence: S1, status: inferred, note: "補寫依據：主來源 8 片依 4 人份 12 捲等比例換算 1.5 倍為 12 片。"}
+- id: i_cheddar
+  concept: ing/cheddar
+  label: 切達起司絲
+  role: 主料
+  qty: {value: 4.5, unit: cup, raw_text: "3 cups shredded Colby-Jack cheese", evidence: S1, status: inferred, note: "補寫依據：主來源 3 杯依 4 人份 12 捲等比例換算 1.5 倍為 4.5 杯；台灣超市以切達起司絲最常見，也可以用原本的科比傑克起司或混搭莫札瑞拉起司。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1.5, unit: piece, raw_text: "1 medium yellow onion, diced", evidence: S1, status: inferred, note: "補寫依據：主來源 1 顆中型洋蔥依 4 人份 12 捲等比例換算 1.5 倍為 1.5 顆（切細丁約 1.5 杯）。"}
+- id: i_pickled_jalapeno
+  concept: ing/pickled_jalapeno
+  label: 醃墨西哥辣椒
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: "Pickled jalapeños, for serving", evidence: S1, status: inferred, note: "補寫依據：主來源作佐餐用未寫份量，估約 2 大匙切碎於上桌時依喜好另外加；因預設不辣，列為選用。"}
+states:
+- {id: s_onion_diced, label: 切細丁的洋蔥, role: intermediate}
+- {id: s_cheese_divided, label: 分成內餡與鋪面兩份的切達起司絲, role: intermediate}
+- {id: s_spice_mix, label: 拌勻的綜合香料粉, role: intermediate}
+- {id: s_spiced_roux, label: 炒香的香料麵糊, role: intermediate}
+- {id: s_chili_gravy, label: 煮稠滑順的辣椒紅醬, role: intermediate}
+- {id: s_tortillas_softened, label: 少油烙軟保溫的玉米餅, role: intermediate}
+- {id: s_enchiladas_assembled, label: 排入平底鍋淋醬撒起司的安吉拉捲, role: intermediate}
+- {id: s_enchiladas_melted, label: 加蓋燜至起司融化冒泡的安吉拉捲, role: intermediate}
+- {id: s_final, label: 辣椒肉汁起司安吉拉捲, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥去皮切細丁，切達起司絲分成內餡用與撒面用兩份，再把紅甜椒粉、孜然粉、蒜粉、乾奧勒岡、鹽、黑胡椒與選用的辣椒粉拌勻備用
+  inputs: [i_onion, i_cheddar, i_sweet_paprika, i_chili_powder, i_cumin_powder, i_garlic_powder, i_dried_oregano, i_salt, i_black_pepper]
+  outputs: [s_onion_diced, s_cheese_divided, s_spice_mix]
+  tool: tool/knife
+  params:
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥丁與起司絲, target: 洋蔥切成細丁，起司絲分好約三分之二作內餡、三分之一留著鋪面，香料粉拌勻無結塊, method: 目測}
+  note: "補寫依據：主來源未寫切洋蔥與量取香料時間，一般家庭備料估 6–8 分鐘；內餡每捲約 1/4 杯起司、共 3 杯，鋪面留 1.5 杯。"
+- id: a2
+  technique: tech/make_roux
+  term: 湯鍋倒入炒醬用食用油開中火燒熱，加入中筋麵粉持續攪拌炒至淺金黃色、散出麥香成油糊，再拌入綜合香料粉炒出香氣
+  inputs: [i_oil_gravy, i_flour, s_spice_mix]
+  outputs: [s_spiced_roux]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "heat the lard or oil in a pot over medium-high heat", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油糊與鍋內氣味, target: 油糊呈淺金黃色且滑順無白粉粒，香料拌入後散出濃郁孜然與蒜香且不焦苦, method: 目測與聞香}
+  note: "補寫依據：主來源寫炒麵糊 30–60 秒再拌香料，因份量放大 1.5 倍且改為中火防燒焦，合計估 3–4 分鐘。"
+- id: a3
+  technique: tech/simmer
+  term: 沿湯鍋鍋邊分次緩緩倒入高湯防噴濺，邊倒邊快速攪拌將香料油糊拌開至無顆粒，煮至微滾後轉小火慢煮收稠成滑順辣椒紅醬
+  inputs: [s_spiced_roux, i_stock]
+  outputs: [s_chili_gravy]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Turn the heat to low and let the gravy simmer for 15 minutes", evidence: S1}
+    duration: {min_s: 1080, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅醬濃稠度, target: 醬汁滑順無麵粉結塊，用湯匙舀起能均勻裹住匙背，試吃鹹香剛好, method: 目測與試吃}
+  note: "補寫依據：主來源寫拌勻煮稠約 3–5 分鐘再小火慢煮 15 分鐘，合計 18–20 分鐘；若醬汁過稠可補少許熱水調勻。"
+- id: a4
+  technique: tech/pan_fry
+  term: 另一口爐取寬口厚底平底鍋開中火燒熱烙餅用食用油，確認玉米餅表面乾燥無水氣後沿鍋邊輕放，兩面各烙煎約十秒至柔軟有彈性即夾起，蓋上乾淨布巾保溫
+  inputs: [i_oil_tortilla, i_corn_tortilla]
+  outputs: [s_tortillas_softened]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 玉米餅軟度, target: 餅皮對折不會龜裂、表面微溫有彈性且未變硬脆, method: 目測與手觸}
+  note: "補寫依據：主來源將餅皮進預熱設備軟化，本案依爐上改寫改用平底鍋少油分批烙軟 12 片玉米餅，每片兩面各約 10 秒，合計約 4–5 分鐘。"
+- id: a5
+  technique: tech/assemble
+  term: 平底鍋關火留餘溫，先舀半杯辣椒紅醬鋪滿鍋底防黏焦；取烙軟玉米餅放入內餡份量的切達起司絲與洋蔥丁後捲緊，接縫朝下緊密排入鍋中，淋上剩餘紅醬並撒上鋪面起司絲與少許洋蔥丁
+  inputs: [s_tortillas_softened, s_cheese_divided, s_onion_diced, s_chili_gravy]
+  outputs: [s_enchiladas_assembled]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 360, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內排列與醬汁覆蓋, target: 十二捲皆接縫朝下排穩不散開，表面均勻覆蓋辣椒紅醬與起司絲, method: 目測}
+  note: "補寫依據：主來源先鋪底醬再捲起排盤淋醬撒起司；12 捲組裝與排鍋估約 6–7 分鐘，平底鍋關火操作以免鍋底先焦。"
+- id: a6
+  technique: tech/men
+  term: 蓋上鍋蓋開微火慢燜，讓鍋底紅醬溫熱冒泡並將蒸氣鎖在鍋內，燜至內外起司完全融化牽絲且醬汁濃郁滾泡
+  inputs: [s_enchiladas_assembled]
+  outputs: [s_enchiladas_melted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/very_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內起司與醬汁, target: 鍋邊紅醬持續冒小泡、表面與捲內切達起司完全融化牽絲且鍋底未焦黑, method: 目測}
+  note: "補寫依據：主來源原步驟加熱 10 分鐘使起司融化冒泡，本案改用厚底寬平底鍋加蓋微火慢燜 8–10 分鐘達成相同融化冒泡效果。"
+- id: a7
+  technique: tech/plate
+  term: 關火後稍靜置定型，整鍋端上桌或分裝入深盤，依個人喜好另外搭配切碎的醃墨西哥辣椒趁熱享用
+  inputs: [s_enchiladas_melted, i_pickled_jalapeno]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 上桌狀態, target: 起司仍呈熱騰騰牽絲狀、紅醬油亮濃稠，佐餐辣椒另碟或依喜好點綴, method: 目測}
+  note: "補寫依據：主來源佐以醃墨西哥辣椒趁熱上桌，靜置與分盤估約 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用；未吃完的放涼後密封冷藏，兩三天內加少許高湯或水小火加熱至滾熱再吃, method: null, evidence: null, note: "補寫依據：起司與玉米餅放涼後易變硬，建議趁熱吃完，剩菜需冷藏並在兩三天內充分復熱。"}
+  sensory_target: {color: 紅醬呈深橘紅油亮色澤，融化切達起司呈金黃色, taste: 孜然、蒜香與紅甜椒風味濃郁溫醇，帶起司乳香與洋蔥清甜, texture: 玉米餅吸飽紅醬柔軟帶微韌，內餡起司滑順牽絲}
+notes: {total_min: '50', time_basis: "補寫依據：備料切洋蔥拌香料 7 分鐘＋炒香料油糊 4 分鐘＋煮稠辣椒紅醬 18 分鐘＋平底鍋少油烙軟玉米餅 5 分鐘＋組裝排鍋淋醬 6 分鐘＋加蓋微火燜融起司 9 分鐘＋上桌分盤 1 分鐘，合計約 50 分鐘，屬週末菜。"}

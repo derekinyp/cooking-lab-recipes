@@ -1,0 +1,227 @@
+schema_version: '1.0'
+recipe:
+  id: you_jia_dun_di_yao_yan_zhi_shu_kao_zhu_rou.mexico.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/you_jia_dun_di_yao_yan_zhi_shu_kao_zhu_rou
+  name:
+    zh_hant: 猶加敦地窯胭脂樹烤豬肉
+    zh_hans: 犹加敦地窑胭脂树烤猪肉
+    en: "Cochinita Pibil"
+  variant: 家常版
+  summary: 豬梅花肉切大塊後，以紅甜椒粉、薑黃粉、奧勒岡、孜然粉、蒜末與柳橙汁、檸檬汁及白醋調成的橘紅醃醬冷藏入味，改用洋蔥片墊底於厚底湯鍋中加蓋極小火慢燉至一撥即散，手撕拌回濃郁湯汁，搭配酸香醃紫洋蔥絲與溫熱玉米餅享用。
+  cuisine:
+  - {id: cuisine/mexican, basis: 源自墨西哥猶加敦半島的傳統豬肉名菜，以胭脂樹風味酸香醃料長時間慢燉並搭配醃紫洋蔥與玉米餅食用, claim: primary, evidence: S1}
+  - {id: region/mexico, basis: 菜式源自墨西哥猶加敦地區傳統料理, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源為8人份（3磅豬肩肉約1360公克），依6人份等比例（四分之三）換算為主料豬梅花肉1000公克，每人約165公克生肉搭2片玉米餅"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Cochinita Pibil Recipe from Yucatán"
+    url: "https://www.mexicoinmykitchen.com/cochinita-pibil-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採用其豬肩肉切大塊、柑橘酸汁醃料、香料比例、豬油及瓦斯爐一般湯鍋慢燉2.5小時並搭配醃紫洋蔥與玉米餅的做法，份量依6人份等比例換算
+  - id: S3
+    title: "Cochinita Pibil Yucateca"
+    url: "https://www.kiwilimon.com/receta/carnes-y-aves/cochinita-pibil-yucateca"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：墨西哥常見食譜頁面，對照豬肉切約5公分方塊、以甜橙汁加白醋調和酸度與冷藏醃漬過夜的流程"
+  extracted_by: [gemini]
+ingredients:
+- id: i_pork_shoulder
+  concept: ing/pork_shoulder
+  label: 豬梅花肉
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: "3 Pounds of boneless pork butt or pork shoulder cut into pieces 2-½ IN Cubes", evidence: S1, status: inferred, note: "補寫依據：主來源8人份用3磅（約1360公克），依6人份四分之三比例換算取1000公克"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: "1.75 oz Achiote Paste (50 grams, half stick of achiote paste)", evidence: S1, status: inferred, note: "補寫依據：台灣一般超市難買到50公克胭脂樹膏，依6人份換算並改以2大匙紅甜椒粉搭配薑黃粉取代其色澤與溫和果香"}
+- id: i_ground_turmeric
+  concept: ing/ground_turmeric
+  label: 薑黃粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1.75 oz Achiote Paste (50 grams, half stick of achiote paste)", evidence: S1, status: inferred, note: "補寫依據：搭配紅甜椒粉還原胭脂樹膏的橘紅色澤與微土質香氣，取半小匙以免苦味過重"}
+- id: i_orange_juice
+  concept: ing/orange
+  label: 柳橙汁
+  role: 液體
+  qty: {value: 240, unit: ml, raw_text: "2 cups bitter orange juice or a mix of orange juice with white vinegar (other options are orange juice mixed with lime or grapefruit juice)", evidence: S1, status: inferred, note: "補寫依據：主來源8人份用2杯苦橙汁，依6人份換算為1.5杯（360毫升），以240毫升現榨柳橙汁搭配檸檬汁與白醋調和苦橙酸香"}
+- id: i_lemon_marinade
+  concept: ing/lemon
+  label: 檸檬汁（醃肉用）
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: "2 cups bitter orange juice or a mix of orange juice with white vinegar (other options are orange juice mixed with lime or grapefruit juice)", evidence: S1, status: inferred, note: "補寫依據：台灣少見苦橙與墨西哥萊姆，依6人份1.5杯酸汁總量配入60毫升新鮮檸檬汁補足柑橘酸香"}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: "2 cups bitter orange juice or a mix of orange juice with white vinegar (other options are orange juice mixed with lime or grapefruit juice)", evidence: S1, status: inferred, note: "補寫依據：與柳橙汁、檸檬汁湊足6人份所需的1.5杯（360毫升）酸汁比例，幫助軟化豬肉纖維"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 cloves garlic", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "½ teaspoon ground black pepper", evidence: S1, status: sourced}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "¼ teaspoon whole cumin", evidence: S1, status: inferred, note: "補寫依據：主來源寫1/4小匙整粒孜然，為方便家庭直接拌醬入味改用1/4小匙孜然粉"}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 0.75, unit: tsp, raw_text: "1 tsp.   dried Mexican oregano", evidence: S1, status: inferred, note: "補寫依據：主來源8人份為1小匙，依6人份四分之三比例換算取3/4小匙"}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: "¼ cup lard", evidence: S1, status: inferred, note: "補寫依據：主來源8人份為1/4杯（4大匙），依6人份四分之三比例換算為3大匙"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（醃肉用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "Salt to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫Salt to taste，依1000公克豬肉與無鹽替代香料估約1小匙（約5公克）"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "2 large banana leaves", evidence: S1, status: inferred, note: "補寫依據：主來源用2大片香蕉葉墊底防黏並添香，台灣家庭改以1顆洋蔥切厚片墊在湯鍋底替代"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 120, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：改為瓦斯爐厚底湯鍋慢燉2小時以上，補入半杯（約120毫升）清水保持蒸汽濕潤並防止燒焦黏鍋"}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 large red onion sliced (optional)", evidence: S1, status: sourced}
+- id: i_lemon_pickle
+  concept: ing/lemon
+  label: 檸檬汁（醃洋蔥用）
+  role: 調料
+  qty: {value: 60, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源做法文字寫搭配加了萊姆汁的醃紫洋蔥，改用台灣常見檸檬榨汁約1/4杯（60毫升）"}
+- id: i_salt_pickle
+  concept: ing/salt
+  label: 鹽（醃洋蔥用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：醃漬1顆紫洋蔥絲去辛辣並引出清脆甜味，估約半小匙鹽"}
+- id: i_chili_fresh
+  concept: ing/chili_fresh
+  label: 新鮮辣椒
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源於上桌段落提到搭配哈瓦那辣椒，台灣一般市場難買，改用新鮮朝天椒或紅辣椒1根切圈另放分食"}
+- id: i_corn_tortilla
+  concept: ing/corn_tortilla
+  label: 玉米餅
+  role: 主食
+  qty: {value: 12, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源上桌段落寫搭配溫熱玉米餅，依6人份每人2片估算12片"}
+states:
+- {id: s_pork_cut, label: 擦乾切大塊的豬梅花肉, role: intermediate}
+- {id: s_onion_sliced, label: 切厚片的洋蔥, role: intermediate}
+- {id: s_garlic_minced, label: 剁成細末的蒜頭, role: intermediate}
+- {id: s_red_onion_sliced, label: 過冷水瀝乾的紫洋蔥細絲, role: intermediate}
+- {id: s_marinade, label: 調勻的橘紅色酸香醃醬, role: intermediate}
+- {id: s_pork_marinated, label: 充分冷藏醃入味的豬梅花肉, role: intermediate}
+- {id: s_pork_braised, label: 湯鍋極小火燉至一撥即散的豬肉與湯汁, role: intermediate}
+- {id: s_pickled_onion, label: 粉紅微脆的檸檬醃紫洋蔥絲與選用辣椒圈, role: intermediate}
+- {id: s_tortillas_warm, label: 乾烙溫熱柔軟的玉米餅, role: intermediate}
+- {id: s_final, label: 猶加敦地窯胭脂樹烤豬肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 生豬梅花肉用餐巾紙擦乾表面不要沖洗，切成約五公分大塊；洋蔥去皮切厚片、蒜頭去皮拍碎剁成細末；紫洋蔥切細絲泡冷水五分鐘去辛辣後瀝乾備用
+  inputs: [i_pork_shoulder, i_onion, i_garlic, i_red_onion]
+  outputs: [s_pork_cut, s_onion_sliced, s_garlic_minced, s_red_onion_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肉與蔬菜, target: 豬肉塊大小均勻不帶表面生水，洋蔥呈厚片、蒜頭成細末、紫洋蔥絲瀝乾無多餘生水, method: 目測}
+  note: "補寫依據：生肉不沖洗以紙巾擦乾；備料切配1000公克豬肉與洋蔥、蒜頭、紫洋蔥泡水約需15分鐘"
+- id: a2
+  technique: tech/combine
+  term: 取大碗放入紅甜椒粉、薑黃粉、孜然粉、乾奧勒岡、黑胡椒、蒜末與鹽，倒入柳橙汁、檸檬汁與白醋充分攪拌至粉料完全散開成均勻橘紅色濃醬
+  inputs: [i_sweet_paprika, i_ground_turmeric, i_cumin_powder, i_dried_oregano, i_black_pepper, s_garlic_minced, i_salt, i_orange_juice, i_lemon_marinade, i_white_vinegar]
+  outputs: [s_marinade]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醃醬質地與色澤, target: 香料粉完全融入果汁與白醋中，呈均勻橘紅色、無結塊粉粒, method: 目測與攪動手感}
+  note: "補寫依據：來源原用整塊胭脂樹膏需用果汁機打散，改為粉狀香料與蒜末後在碗中攪勻即可，估計5分鐘"
+- id: a3
+  technique: tech/marinate
+  term: 將豬梅花肉大塊放入深碗或保鮮盒中，倒入橘紅色醃醬翻拌至每塊肉都均勻裹滿醬汁，加蓋或封好送入冰箱冷藏醃漬至少兩小時，時間允許建議冷藏醃隔夜
+  inputs: [s_pork_cut, s_marinade]
+  outputs: [s_pork_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 43200, raw: "Marinade for 2-4 hours or overnight", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬肉表面, target: 每塊肉均勻染上橘紅色醃醬並靜置冷藏入味，肉表略顯緊實微潤, method: 目測}
+  note: "補寫依據：主來源寫醃2至4小時或過夜，取至少2小時（7200秒）計入基本製程"
+- id: a4
+  technique: tech/simmer_covered
+  term: 厚底湯鍋底先鋪滿洋蔥厚片，放入醃好的豬肉塊並倒入所有醃醬，放上豬油後沿鍋邊倒入清水防噴濺；先中火煮滾再緊蓋鍋蓋轉極小火慢燉兩至兩半小時，中途約一小時開蓋輕翻防黏底並視水位略補水
+  inputs: [s_onion_sliced, s_pork_marinated, i_lard, i_water]
+  outputs: [s_pork_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "If using a regular pot over your stove, it will be the same process and will take about 2-½ hours to cook.", evidence: S1}
+    duration: {min_s: 7200, max_s: 9000, raw: "about 2-½ hours to cook", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬肉熟度與軟爛度, target: 筷子一戳即穿且輕撥就能把肉絲撥散，切開中心完全不見粉紅、肉汁清澈, method: 筷子測試與目測}
+  - {observe: 鍋內湯汁, target: 洋蔥化軟融入橘紅湯汁中，湯底濃縮油亮、沒有燒焦黏底, method: 目測}
+  note: "補寫依據：來源原以烤盤進烤爐2.5小時並附註瓦斯爐湯鍋約2.5小時；依爐上改寫以洋蔥墊底加蓋極小火燉2至2.5小時，總計時取中位135分鐘（含煮滾）"
+- id: a5
+  technique: tech/liangban
+  term: 燉肉期間另取乾淨碗放入瀝乾的紫洋蔥絲，加鹽抓拌靜置五分鐘軟化後倒入檸檬汁拌勻，放進冰箱冷藏醃漬十五分鐘以上至轉為粉紅色；吃辣者另取小碟將新鮮辣椒擦乾切細圈備用
+  inputs: [s_red_onion_sliced, i_salt_pickle, i_lemon_pickle, i_chili_fresh]
+  outputs: [s_pickled_onion]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紫洋蔥絲, target: 洋蔥絲略變軟且轉為透亮粉紅色，酸鹹爽口不嗆辣, method: 目測與試吃}
+  note: "補寫依據：主來源與佐證配方皆搭配酸醃紫洋蔥絲；加鹽靜置5分鐘與檸檬汁冷藏醃15分鐘共20分鐘，新鮮辣椒獨立分碟方便不吃辣的家人"
+- id: a6
+  technique: tech/reheat
+  term: 起鍋前另一口爐用平底鍋不放油開中小火燒熱，將玉米餅逐片放入鍋中每面乾烙約二十至三十秒至餅皮柔軟微焦香，疊起以乾淨布巾包住保溫
+  inputs: [i_corn_tortilla]
+  outputs: [s_tortillas_warm]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 玉米餅皮, target: 餅皮受熱變軟有彈性、邊緣微帶烙點且散出玉米香氣, method: 目測與手觸}
+  note: "補寫依據：12片玉米餅分批在平底鍋每面乾烙20–30秒共約5分鐘"
+- id: a7
+  technique: tech/plate
+  term: 將燉軟的豬肉用兩支叉子或筷子直接撕成粗絲，淋入並拌回約三分之一杯鍋底橘紅油潤肉汁後試吃調整鹹度，盛入深盤搭配粉紅醃紫洋蔥絲、溫熱玉米餅及分碟辣椒圈上桌
+  inputs: [s_pork_braised, s_pickled_onion, s_tortillas_warm]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉絲與整體呈現, target: 豬肉粗絲濕潤不乾柴、均勻裹著橘紅亮澤肉汁，配菜與玉米餅齊備趁熱上桌, method: 目測與試吃}
+  note: "補寫依據：參考S1與S2手撕拌回約1/3杯湯汁的做法，撕肉拌汁與盛盤約5分鐘"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱包入玉米餅享用；未吃完需先放涼後密封冷藏，兩三天內回鍋煮滾透熱再吃，醃紫洋蔥絲全程冷藏並於兩天內吃完, method: null, evidence: null, note: "補寫依據：豬肉熟食與冷拌醃菜的家庭食安保存提醒"}
+  sensory_target: {color: 肉絲呈誘人深橘紅色且表面油亮，搭配粉紅透亮的醃紫洋蔥絲, taste: 柳橙與檸檬白醋的清亮果酸平衡豬梅花肉油脂，帶紅甜椒溫甜與孜然奧勒岡草本香氣，不辣卻濃郁醇厚, texture: 豬肉纖維一撥即散、吸滿肉汁濕潤軟嫩，配上微脆酸爽紫洋蔥與柔軟玉米餅}
+notes: {total_min: '305', time_basis: "補寫依據：切配備料15分鐘＋調醃醬5分鐘＋冰箱冷藏醃漬至少120分鐘＋厚底湯鍋煮滾與小火慢燉135分鐘＋涼拌醃紫洋蔥與備辣椒20分鐘（可於燉肉空檔同步製作）＋乾烙玉米餅5分鐘＋手撕拌汁盛盤5分鐘，合計305分鐘，屬週末慢燉菜。"}

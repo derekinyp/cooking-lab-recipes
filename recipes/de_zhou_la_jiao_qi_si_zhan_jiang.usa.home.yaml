@@ -1,0 +1,202 @@
+schema_version: '1.0'
+recipe:
+  id: de_zhou_la_jiao_qi_si_zhan_jiang.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/de_zhou_la_jiao_qi_si_zhan_jiang
+  name:
+    zh_hant: 德州辣椒起司沾醬
+    zh_hans: 德州辣椒起司沾酱
+    en: "Chile con Queso"
+  variant: 家常版
+  summary: 小湯鍋以奶油炒軟洋蔥、青椒與蒜末，拌入麵粉與牛奶煮成滑順白醬，再關到極小火分次拌入現刨切達起司與莫札瑞拉起司至絲滑，搭配番茄丁、香菜、酸奶油與玉米脆片趁熱享用。
+  cuisine:
+  - {id: cuisine/american, basis: "德州墨西哥風味代表性開胃沾醬「德州辣椒起司沾醬」，以洋蔥、蒜末、青椒、番茄、孜然與融化起司煮成濃滑醬汁搭配玉米脆片。", claim: primary, evidence: S1}
+  - {id: region/usa, basis: "源自美國德州飲食文化、由德墨餐廳與家庭普遍製作的經典起司沾醬，台灣家庭以常見乳製品與青椒替代即可重現。", claim: primary, evidence: S1}
+  servings: {value: 6, status: sourced, note: "來源明寫 6 人份（適合 4 至 6 人聚餐搭配玉米脆片分享）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "A more natural chile con queso | Homesick Texan"
+    url: "https://www.homesicktexan.com/more-natural-chile-con-queso/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整德墨真起司版（不用加工起司塊）配方與 6 人份份量，含奶油、麵粉、牛奶、切達起司、蒙特雷傑克起司、番茄、香菜、酸奶油與孜然粉；台灣難買的食材改以超市常見替代品並保留原食材說明。"
+  - id: S2
+    title: "Life Changing Queso Dip (Mexican Cheese Dip) - RecipeTin Eats"
+    url: "https://www.recipetineats.com/queso-dip-mexican-cheese-dip/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：強調現刨起司絲避免市售預刨起司抗結塊粉導致顆粒感，並說明放涼變稠時可補少許牛奶調稀及火烤綠辣椒在一般超市的替代思路；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoons unsalted butter", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "1/2 medium yellow onion, diced", evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "3 Serrano chiles, seeded and diced", evidence: S1, status: inferred, note: "補寫依據：台灣一般超市買不到墨西哥塞拉諾綠辣椒，依不辣家常版改用青椒 1 顆（或糯米椒 4 至 5 根）去籽切丁取代，保留清脆椒香；也可以用原本的塞拉諾辣椒"}
+- id: i_jalapeno
+  concept: ing/jalapeno
+  label: 墨西哥辣椒
+  role: 香料
+  optional: true
+  qty: {value: 3, unit: piece, raw_text: "3 jalapeños, seeded and diced", evidence: S1, status: sourced, note: "補寫依據：家人不吃辣時整鍋預設不加，設為選用；愛吃辣者可去籽切細丁，於盛碗後另外拌入個人碗中"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: "4 cloves garlic, minced", evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoons flour", evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 240, unit: ml, raw_text: "1 cup milk", evidence: S1, status: sourced, note: "補寫依據：美制 1 杯牛奶換算約 240 毫升"}
+- id: i_cheddar
+  concept: ing/cheddar
+  label: 切達起司
+  role: 主料
+  qty: {value: 170, unit: g, raw_text: "6 ounces mild Cheddar cheese, shredded (about 3 cups) (see note)", evidence: S1, status: sourced, note: "補寫依據：6 盎司換算約 170 公克；建議整塊購買回家現刨或切細碎，避免預刨起司的抗結塊粉影響絲滑度"}
+- id: i_mozzarella
+  concept: ing/mozzarella
+  label: 莫札瑞拉起司
+  role: 主料
+  qty: {value: 170, unit: g, raw_text: "6 ounces Monterey Jack cheese, shredded (about 3 cups) (see note)", evidence: S1, status: inferred, note: "補寫依據：6 盎司換算約 170 公克；台灣超市較難買到蒙特雷傑克起司，改用融化性佳且奶香溫和的莫札瑞拉起司替代，也可以用原本的蒙特雷傑克起司"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 0.5, unit: cup, raw_text: "1/2 cup chopped cilantro", evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 plum tomatoes, peeled and diced (about 1 cup, can use canned if tomatoes aren’t in season)", evidence: S1, status: sourced, note: "補寫依據：台灣常見中等大小牛番茄約 2 顆切丁約 1 杯；也可改用瀝乾的罐頭番茄丁"}
+- id: i_sour_cream
+  concept: ing/sour_cream
+  label: 酸奶油
+  role: 調料
+  qty: {value: 0.5, unit: cup, raw_text: "1/2 cup sour cream", evidence: S1, status: sourced, note: "補寫依據：若買不到酸奶油，可改用無糖原味優格（希臘優格更佳）替代"}
+- id: i_cumin
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "1/4 teaspoon ground cumin", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {qualitative: 適量, raw_text: "Salt", evidence: S1, status: inferred, note: "補寫依據：來源只寫 Salt，因起司本身帶鹹度，起鍋前試吃後再補約 1/4 小匙即可"}
+- id: i_milk_extra
+  concept: ing/milk
+  label: 牛奶（調整濃稠度用）
+  role: 液體
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：來源備註若醬汁太濃稠可每次多加 1 大匙牛奶拌勻調整，放涼回溫時亦可補 1 至 2 大匙"}
+- id: i_tortilla_chips
+  concept: ing/tortilla_chips
+  label: 玉米脆片
+  role: 主料
+  qty: {value: 1, unit: pack, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：來源做法註明搭配玉米脆片上桌，依 4 至 6 人份估市售原味玉米脆片 1 大包（約 200 公克）"}
+states:
+- {id: s_veg_diced, label: 切細丁的洋蔥、青椒與蒜末, role: intermediate}
+- {id: s_tomato_cilantro_prepped, label: 切丁的牛番茄與切碎的香菜, role: intermediate}
+- {id: s_cheese_shredded, label: 現刨或切極細碎的切達與莫札瑞拉起司絲, role: intermediate}
+- {id: s_jalapeno_prepped, label: 去籽切細丁的選用墨西哥辣椒, role: intermediate}
+- {id: s_aromatics_sweated, label: 奶油炒軟出香的洋蔥、青椒與蒜末, role: intermediate}
+- {id: s_bechamel_base, label: 拌炒麵粉與牛奶煮滾的濃滑白醬基底, role: intermediate}
+- {id: s_cheese_melted, label: 分次融化拌勻的番茄香菜起司醬, role: intermediate}
+- {id: s_queso_seasoned, label: 拌入酸奶油、孜然與調好鹹度的絲滑起司沾醬, role: intermediate}
+- {id: s_final, label: 德州辣椒起司沾醬配玉米脆片, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥、青椒去籽與牛番茄洗淨擦乾後切細丁，蒜頭切細末，香菜切碎；整塊切達起司與莫札瑞拉起司分別刨成細絲（或用菜刀切極細條）；若有人吃辣，再將選用的墨西哥辣椒去籽切細丁另外放小碟
+  inputs: [i_onion, i_green_pepper, i_garlic, i_tomato, i_cilantro, i_cheddar, i_mozzarella, i_jalapeno]
+  outputs: [s_veg_diced, s_tomato_cilantro_prepped, s_cheese_shredded, s_jalapeno_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜與起司, target: 洋蔥、青椒與番茄皆切成方便玉米脆片舀起的小丁，兩種起司呈鬆散細絲且分盤備妥, method: 目測}
+  note: "補寫依據：來源未寫備料時間，清洗切丁蔬菜加上現刨兩種起司絲依一般家庭速度估約 10 分鐘"
+- id: a2
+  technique: tech/sweat
+  term: 小湯鍋放無鹽奶油開中小火融化，下洋蔥丁與青椒丁翻炒約 5 分鐘至洋蔥半透明變軟，再放入蒜末拌炒約 1 分鐘炒出蒜香
+  inputs: [i_butter, s_veg_diced]
+  outputs: [s_aromatics_sweated]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "medium-low heat", evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: "for about 5 minutes ... cook for another minute", is_guide: false, status: sourced}
+  completion:
+  - {observe: 洋蔥與青椒, target: 洋蔥呈半透明軟化、青椒邊緣微軟且蒜香出來，鍋底無焦黑, method: 目測與聞香}
+  note: "補寫依據：火力與炒 5 分鐘加 1 分鐘均依 S1 原文採用"
+- id: a3
+  technique: tech/make_roux
+  term: 撒入中筋麵粉拌炒約 30 秒至沒有太白粉感，接著沿鍋邊分次慢慢倒入牛奶並持續攪拌防結粒與噴濺，轉中火邊煮邊攪約 5 分鐘至奶醬煮滾變稠
+  inputs: [s_aromatics_sweated, i_flour, i_milk]
+  outputs: [s_bechamel_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "cook on medium", evidence: S1}
+    duration: {min_s: 330, max_s: 330, raw: "cook for about 30 seconds ... about 5 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 奶醬質地, target: 麵粉完全拌勻無顆粒，奶醬冒細泡微滾且能薄薄裹住木勺或湯匙背面, method: 目測與攪拌手感}
+  note: "補寫依據：炒麵粉 30 秒及中火拌煮牛奶 5 分鐘至濃稠均依 S1 原文採用；加寫沿鍋邊倒牛奶防噴濺"
+- id: a4
+  technique: tech/simmer
+  term: 拌入切好的香菜與牛番茄丁煮勻，立即將火轉到極小火，將現刨切達起司絲與莫札瑞拉起司絲每次只加約四分之一杯，攪拌到完全融化絲滑後再放下一批，反覆拌完所有起司（火一定要小，絕不可煮滾以免結塊油水分離）
+  inputs: [s_bechamel_base, s_tomato_cilantro_prepped, s_cheese_shredded]
+  outputs: [s_cheese_melted]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: "Turn the heat down to low", evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司醬表面與手感, target: 起司完全融化、質地光亮絲滑無未融起司絲，表面沒有浮油或分離凝塊, method: 目測與攪動確認}
+  note: "補寫依據：S1 寫每次加 1/4 杯起司慢慢拌至融化，共約 5 至 6 杯量，小火分次拌融依一般操作估約 5 至 7 分鐘"
+- id: a5
+  technique: tech/season
+  term: 維持極小火或先關火，拌入酸奶油與孜然粉攪勻，試吃一口後補適量鹽調味；若感覺過稠，可一次加一小匙至一大匙牛奶拌勻至滑順可舀起的濃稠度
+  inputs: [s_cheese_melted, i_sour_cream, i_cumin, i_salt, i_milk_extra]
+  outputs: [s_queso_seasoned]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁濃稠與味道, target: 酸奶油與孜然粉完全拌開、鹹淡適中，用湯匙舀起會緩緩滑落而不死硬, method: 目測與試吃}
+  note: "補寫依據：S1 未寫拌入酸奶油、孜然粉、試鹽與加牛奶調整的時間，估約 2 分鐘；使用極小火或餘溫拌勻避免酸奶油遇高溫油水分離"
+- id: a6
+  technique: tech/plate
+  term: 將溫熱絲滑的起司沾醬盛入大碗中，旁邊擺上原味玉米脆片趁熱上桌；喜歡辣味的家人可另外盛一小碗，再隨喜好拌入選用的墨西哥辣椒丁
+  inputs: [s_queso_seasoned, s_jalapeno_prepped, i_tortilla_chips]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盛碗溫度與呈現, target: 起司醬表面亮滑帶紅綠番茄香菜點綴，玉米脆片擺盤酥脆，辣味配料分碟擺放不影響原味, method: 目測}
+  note: "補寫依據：盛碗與擺放玉米脆片及選用辣味配料約需 1 至 2 分鐘"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱搭配玉米脆片食用；若吃到一半放涼變稠，倒回小湯鍋開極小火加少許牛奶拌熱即可回溫；未吃完放涼冷藏，兩天內充分加熱再吃完, method: null, evidence: null, note: "補寫依據：真起司沾醬放涼會自然變濃稠，適合趁熱享用並提醒乳製品醬料冷藏及復熱食安"}
+  sensory_target: {color: 溫潤金黃乳白中點綴紅番茄丁、翠綠青椒與香菜碎, taste: 濃郁切達起司鹹香融合微優格香與淡淡孜然氣息，清爽不膩、預設完全不辣, texture: 質地光亮絲滑、稠度剛好能扒附在酥脆玉米脆片上}
+notes: {total_min: '31', time_basis: "補寫依據：切菜與現刨起司 10 分鐘＋奶油炒軟蔬菜與蒜末 6 分鐘＋炒麵粉與中火煮稠牛奶白醬 5.5 分鐘＋極小火分次融化起司 6 分鐘＋拌入酸奶油與調味調濃稠度 2 分鐘＋盛碗配玉米脆片 1.5 分鐘，合計 31 分鐘。"}

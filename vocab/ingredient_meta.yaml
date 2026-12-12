@@ -883,3 +883,13 @@ items:
   - {concept: ing/liquid_smoke, category: 調味料, seasoning: 醬料, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 液態煙燻液
   - {concept: ing/lobster, category: 海鮮, taxon_l1: 魚蝦海鮮, taxon_l2: 蝦蟹}  # 龍蝦
   - {concept: ing/hot_dog_bun, category: 米麵與澱粉, taxon_l1: 麵食麵包, taxon_l2: 麵包}  # 熱狗麵包
+  - {concept: ing/flour_tortilla, category: 米麵與澱粉, taxon_l1: 麵食麵包, taxon_l2: 麵粉與餅皮}  # 墨西哥餅皮
+  - {concept: ing/avocado, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 酪梨
+  - {concept: ing/pickled_jalapeno, category: 罐頭與加工品, taxon_l1: 蔬菜, taxon_l2: 醃漬與罐頭蔬果}  # 醃墨西哥辣椒
+  - {concept: ing/jalapeno, category: 蔬菜, taxon_l1: 蔬菜, taxon_l2: 根莖瓜果}  # 墨西哥辣椒
+  - {concept: ing/tortilla_chips, category: 米麵與澱粉, taxon_l1: 麵食麵包, taxon_l2: 麵粉與餅皮}  # 玉米脆片
+  - {concept: ing/red_kidney_bean, category: 罐頭與加工品, taxon_l1: 蔬菜, taxon_l2: 豆類與堅果}  # 罐頭紅腰豆
+  - {concept: ing/hominy, category: 罐頭與加工品, taxon_l1: 蔬菜, taxon_l2: 醃漬與罐頭蔬果}  # 白玉米粒罐頭
+  - {concept: ing/walnut, category: 乾貨, taxon_l1: 蔬菜, taxon_l2: 豆類與堅果}  # 核桃
+  - {concept: ing/pomegranate_seeds, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 紅石榴籽
+  - {concept: ing/pear, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 水梨

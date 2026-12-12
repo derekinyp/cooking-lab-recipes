@@ -1,0 +1,280 @@
+schema_version: '1.0'
+recipe:
+  id: bo_suo_le_hong_tang_da_li_yu_mi_dun_zhu_rou.mexico.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_suo_le_hong_tang_da_li_yu_mi_dun_zhu_rou
+  name:
+    zh_hant: 波索勒紅湯大粒玉米燉豬肉
+    zh_hans: 波索勒红汤大粒玉米炖猪肉
+    en: "Pozole Rojo"
+  variant: 家常版
+  summary: 豬梅花肉與帶骨豬肋排冷水汆燙去血水後，加洋蔥、蒜瓣與月桂葉慢熬成濃醇肉湯；紅甜椒與紅甜椒粉打泥過濾、炒香入湯，再與彈牙的白玉米粒同燉，上桌搭配高麗菜絲、櫻桃蘿蔔片與檸檬角，暖胃又清爽。
+  cuisine:
+  - {id: cuisine/mexican, basis: "墨西哥經典節慶與家常湯燉菜，以大粒玉米（nixtamal 玉米）搭配長時間慢熬的豬肉高湯、紅椒醬及生鮮配料同食。", claim: primary, evidence: S1}
+  - {id: region/mexico, basis: "源自墨西哥中部與哈利斯科一帶的傳統紅湯波索勒做法，依台灣一般家庭兩口瓦斯爐與超市可購得食材調整。", claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源（S1）原配方為 8 至 12 人份，取下限 8 人份依 6/8（0.75 倍）比例換算為台灣家庭 6 人份（豬梅花肉 600 公克與帶骨豬肋排 350 公克合計 950 公克，搭配白玉米粒罐頭瀝乾約 800 公克）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Classic Red Pork Pozole - Rancho Gordo
+    url: "https://www.ranchogordo.com/blogs/recipes/classic-red-pork-pozole"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，取其豬肩肉與帶骨豬肋排搭配熬湯、月桂葉與黑胡椒粒調味、紅椒泥過濾後過油炒香及傳統生鮮配料流程；選用豬腳省略，台灣難買的安喬與瓜希約乾辣椒及乾燥玉米改為紅甜椒、紅甜椒粉與罐頭白玉米粒，生菜絲改高麗菜絲，萊姆改檸檬。"
+  - id: S2
+    title: Red Pozole with Traditional Garnishes - Pati Jinich
+    url: "https://patijinich.com/red-pozole-with-traditional-garnishes/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣採用泡軟紅椒打泥、少油炒香後入湯再燉約 25 分鐘，以及直接使用瀝乾沖洗的罐頭白玉米粒做法對照；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_pork_shoulder
+  concept: ing/pork_shoulder
+  label: 豬梅花肉
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: "2 to 4 pounds bone-in pork shoulder, chopped into large chunks", evidence: S1, status: inferred, note: "補寫依據：主來源為 2 至 4 磅帶骨豬肩肉，依 0.75 倍換算去骨淨肉取 600 公克（約 1 台斤），另靠帶骨豬肋排補足骨香。"}
+- id: i_pork_ribs
+  concept: ing/pork_ribs
+  label: 帶骨豬肋排
+  role: 主料
+  qty: {value: 350, unit: g, raw_text: "1 pound bone-in country-style pork ribs", evidence: S1, status: inferred, note: "補寫依據：主來源為 1 磅（約 454 公克）帶骨豬肋排，依 0.75 倍換算取約 350 公克。"}
+- id: i_water_blanch
+  concept: ing/water_cold
+  label: 汆燙用冷水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：台灣家常燉肉先冷水下鍋汆燙去血水，依 950 公克肉塊於湯鍋中淹過食材估 1500 毫升。"}
+- id: i_water_broth
+  concept: ing/water
+  label: 熬湯用水
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源步驟寫淹過肉塊約 2.5 公分，依 950 公克肉與骨於深湯鍋中約需 2000 毫升水。"}
+- id: i_onion_broth
+  concept: ing/onion
+  label: 洋蔥（熬湯用）
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "½ of a white or yellow onion, peeled and sliced", evidence: S1, status: sourced}
+- id: i_garlic_broth
+  concept: ing/garlic
+  label: 蒜瓣（熬湯用）
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: "3 garlic cloves, peeled and smashed", evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "2 bay leaves", evidence: S1, status: sourced}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: "3 black peppercorns, roughly cracked", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "1 tablespoon salt, or to taste", evidence: S1, status: inferred, note: "補寫依據：主來源為 1 大匙（3 小匙），依 0.75 倍換算約 2 小匙，起鍋前試味道可再微調。"}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 紅甜椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "3 guajillo chiles, wiped clean with a moist towel", evidence: S1, status: inferred, note: "補寫依據：台灣超市不易買到不辣的墨西哥瓜希約乾辣椒，改以 1 顆新鮮紅甜椒煮軟打泥提供果肉厚實感與甜香且完全不辣；也可用原本的瓜希約辣椒或南北貨行買到的不辣乾大紅椒泡軟代替。"}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 去籽乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: piece, raw_text: "3 guajillo chiles, wiped clean with a moist towel", evidence: S1, status: inferred, note: "補寫依據：選配；不吃辣者可完全省略，想帶微辣香氣可加 2 根去籽乾辣椒泡軟同打；也可以用原本的墨西哥瓜希約或安喬辣椒。"}
+- id: i_water_soak
+  concept: ing/water_hot
+  label: 浸泡用熱水
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源步驟寫以 2 杯水浸泡辣椒，依 0.75 倍換算約 300 毫升將紅甜椒與選配乾辣椒煮軟浸泡。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: "2 ancho chiles, wiped clean with a moist towel", evidence: S1, status: inferred, note: "補寫依據：台灣超市難買到墨西哥安喬辣椒，改用 2 大匙不辣的紅甜椒粉補出深紅湯色與溫潤椒香；也可以用原本的墨西哥安喬辣椒。"}
+- id: i_onion_sauce
+  concept: ing/onion
+  label: 洋蔥（紅醬用）
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "½ of an onion, chopped", evidence: S1, status: sourced}
+- id: i_garlic_sauce
+  concept: ing/garlic
+  label: 蒜瓣（紅醬用）
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: "6 garlic cloves, peeled and smashed", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 瓣，依 0.75 倍換算取 4 瓣。"}
+- id: i_oregano_sauce
+  concept: ing/dried_oregano
+  label: 乾奧勒岡（紅醬用）
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依墨西哥紅湯波索勒家常調味補入 1 小匙乾奧勒岡於紅醬中同打，增添草本香氣。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1.5, unit: tbsp, raw_text: "2 tablespoons oil or lard", evidence: S1, status: inferred, note: "補寫依據：主來源為 2 大匙油或豬油，依 0.75 倍換算取 1.5 大匙一般食用油炒香紅醬。"}
+- id: i_hominy
+  concept: ing/hominy
+  label: 白玉米粒罐頭
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "4 to 6 cups cooked Rancho Gordo prepared hominy, plus 2 cups of reserved cooking liquid", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 至 6 杯熟製大粒白玉米，依 0.75 倍換算約 4 杯（進口超市白玉米粒罐頭瀝乾重約 800 公克，約 2 罐）；買不到可改熟白玉米粒或冷凍甜玉米粒，或用原本的乾大粒白玉米泡煮。"}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: "Romaine or iceberg lettuce, sliced very thin", evidence: S1, status: inferred, note: "補寫依據：依台灣家庭備料習慣改以高麗菜切細絲（約 1/6 顆、約 2 杯）提供爽脆口感；也可以用原本的蘿蔓生菜或美生菜切細絲。"}
+- id: i_red_radish
+  concept: ing/red_radish
+  label: 櫻桃蘿蔔
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: "Radishes, sliced thin", evidence: S1, status: inferred, note: "補寫依據：主來源未寫顆數，依 6 人份每人約 1 顆櫻桃蘿蔔切薄片估算共 6 顆。"}
+- id: i_onion_topping
+  concept: ing/onion
+  label: 洋蔥（配料用）
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: "Onion, finely chopped", evidence: S1, status: inferred, note: "補寫依據：主來源未寫顆數，佐證（S2）用半杯洋蔥碎，換算約半顆洋蔥切細末。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Mexican limes or key limes, quartered", evidence: S1, status: inferred, note: "補寫依據：台灣超市較易買到綠檸檬，取 2 顆切角擠汁提鮮；也可以用原本的墨西哥萊姆。"}
+- id: i_oregano_topping
+  concept: ing/dried_oregano
+  label: 乾奧勒岡（上桌用）
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "Dried Mexican oregano or Rancho Gordo Oregano Indio", evidence: S1, status: inferred, note: "補寫依據：主來源未寫上桌份量，依 6 人份估約 1 小匙於盛碗後搓碎撒上。"}
+- id: i_chili_flakes
+  concept: ing/chili_flakes
+  label: 乾辣椒碎
+  role: 調料
+  optional: true
+  qty: {qualitative: 適量, raw_text: "Chile de Árbol Salsa", evidence: S1, status: inferred, note: "補寫依據：選配；家常版預設完全不辣，喜歡吃辣者上桌後於自己碗中另加乾辣椒碎或辣油，也可改搭原本的樹椒辣醬。"}
+states:
+- {id: s_pork_cut, label: 擦乾切塊的豬梅花肉與帶骨豬肋排, role: intermediate}
+- {id: s_broth_aromatics, label: 切好的熬湯洋蔥、拍扁蒜瓣與碎黑胡椒粒, role: intermediate}
+- {id: s_sauce_veg_cut, label: 切塊的紅甜椒、紅醬用洋蔥與蒜瓣, role: intermediate}
+- {id: s_pork_blanched, label: 汆燙瀝乾的豬肉與肋排, role: intermediate}
+- {id: s_pork_broth_pot, label: 熬熟的豬肉與高湯湯鍋, role: intermediate}
+- {id: s_ladled_broth, label: 舀出備用的少許熱豬肉高湯, role: intermediate}
+- {id: s_peppers_softened, label: 煮軟泡透的紅甜椒料, role: intermediate}
+- {id: s_red_sauce_strained, label: 打泥並過濾好的生紅椒醬, role: intermediate}
+- {id: s_red_sauce_cooked, label: 用油炒香收濃的熟紅椒醬, role: intermediate}
+- {id: s_hominy_rinsed, label: 沖洗瀝乾的白玉米粒, role: intermediate}
+- {id: s_garnishes_prepped, label: 切好的高麗菜細絲、櫻桃蘿蔔片、洋蔥末與檸檬角, role: intermediate}
+- {id: s_pozole_simmered, label: 拌入紅椒醬與玉米粒燉好的波索勒紅湯, role: intermediate}
+- {id: s_final, label: 波索勒紅湯大粒玉米燉豬肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 豬梅花肉與帶骨豬肋排不沖洗，用餐巾紙擦乾表面血水，梅花肉切成約一口大的厚塊；熬湯用洋蔥切半月片、蒜瓣拍扁、黑胡椒粒略壓碎；紅甜椒去蒂去籽切大塊，紅醬用洋蔥切塊、蒜瓣拍扁
+  inputs: [i_pork_shoulder, i_pork_ribs, i_onion_broth, i_garlic_broth, i_black_peppercorn, i_bell_pepper, i_onion_sauce, i_garlic_sauce]
+  outputs: [s_pork_cut, s_broth_aromatics, s_sauce_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉塊與香料蔬菜, target: 肉塊表面乾爽、大小約四至五公分厚塊，蔬菜與辛香料各自分組切好, method: 目測}
+  note: "補寫依據：主來源未寫備料時間，依處理兩款豬肉與切配兩組辛香料蔬菜估 10 分鐘（600 秒）。"
+- id: a2
+  technique: tech/blanch
+  term: 深湯鍋加入冷水與切好的豬梅花肉及豬肋排，大火煮滾後持續汆燙兩三分鐘逼出雜質浮沫，撈起肉塊瀝乾，倒掉汆燙水並將湯鍋刷洗乾淨
+  inputs: [s_pork_cut, i_water_blanch]
+  outputs: [s_pork_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋面與肉塊, target: 水滾浮出灰白血沫、肉塊表面轉白定型即可撈起瀝乾, method: 目測}
+  note: "補寫依據：台灣家常做法採冷水下鍋汆燙去血水，950 公克豬肉從冷水煮滾加燙約 8 分鐘（480–600 秒）。"
+- id: a3
+  technique: tech/simmer_covered
+  term: 洗淨的湯鍋放回豬肉與肋排、熬湯洋蔥片、蒜瓣、月桂葉、粗碎黑胡椒粒與鹽，倒入水淹過肉塊約兩三公分，大火煮滾撇淨表面浮沫後，蓋鍋留小縫轉小火慢熬約一個半小時至肉軟，起鍋前舀出約一碗熱高湯備用
+  inputs: [s_pork_blanched, s_broth_aromatics, i_bay_leaf, i_salt, i_water_broth]
+  outputs: [s_pork_broth_pot, s_ladled_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Bring to a boil, then immediately reduce heat to a gentle simmer, using a lid to help regulate temperature as needed.", evidence: S1}
+    duration: {min_s: 5700, max_s: 5700, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬梅花肉與肋排, target: 筷子一戳就能輕鬆穿透肉塊、肉汁清澈且中心不見粉紅，湯頭呈乳白微金黃, method: 筷子測試與目測}
+  note: "補寫依據：主來源寫煮至肉塊離骨軟爛，台灣家常版設定大火煮滾約 5 分鐘後轉小火慢熬 90 分鐘（合計 95 分鐘 / 5700 秒），並舀出約半碗（約 150 毫升）高湯給下一步打紅醬。"
+- id: a4
+  technique: tech/boil
+  term: 另一口爐取深平底鍋，放入紅甜椒塊、紅醬用洋蔥塊與蒜瓣（若要加微辣可一併放進擦淨去籽的乾辣椒），倒入熱水蓋鍋中火煮滾五分鐘後熄火續泡十分鐘，讓紅甜椒與辣椒徹底軟化
+  inputs: [s_sauce_veg_cut, i_dried_chili, i_water_soak]
+  outputs: [s_peppers_softened]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: "Soak the toasted chiles in the pan of warm water for 15 minutes.", evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: "15 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 紅甜椒與乾辣椒, target: 外皮軟塌、手指輕捏即軟，洋蔥呈半透明狀, method: 目測}
+  note: "補寫依據：照主來源浸泡 15 分鐘（900 秒），因改用新鮮紅甜椒且省略乾鍋烘烤，先加蓋煮 5 分鐘再泡 10 分鐘確保打泥滑順。"
+- id: a5
+  technique: tech/combine
+  term: 將煮軟的紅甜椒、洋蔥、蒜瓣與選配乾辣椒連同約半碗泡水倒入調理機，加入紅甜椒粉、乾奧勒岡與舀出的溫熱豬肉高湯打兩分鐘至細緻無顆粒，再用細濾網過濾進碗中並用湯匙背壓出濃汁、濾掉粗皮渣
+  inputs: [s_peppers_softened, s_ladled_broth, i_sweet_paprika, i_oregano_sauce]
+  outputs: [s_red_sauce_strained]
+  tool: tool/strainer
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紅椒醬, target: 質地滑順細緻、色澤呈飽和深橘紅，濾網內只剩少許乾粗皮籽, method: 目測}
+  note: "補寫依據：主來源未寫打泥與過濾秒數，高湯加泡水打泥兩分鐘再過篩壓汁約需 5 分鐘（300 秒）。"
+- id: a6
+  technique: tech/stir_fry
+  term: 平底鍋擦乾水氣，倒入食用油中火燒熱，轉小火後將鍋蓋半遮擋防油噴濺，沿鍋邊緩緩倒入過濾好的紅椒醬並立刻攪拌，小火翻煮六至八分鐘至醬色轉深紅濃稠且香氣四溢
+  inputs: [s_red_sauce_strained, i_cooking_oil]
+  outputs: [s_red_sauce_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "Reduce heat to medium-low; cook, stirring frequently, for 5 to 10 minutes.", evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: "5 to 10 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鍋內紅椒醬, target: 醬汁略為收濃、表面泛紅亮油光、生椒味散去只剩焦甜椒香, method: 目測與聞香}
+  note: "補寫依據：主來源寫 5 至 10 分鐘，取中間值 6–8 分鐘（360–480 秒）；倒入濕醬入熱油前先轉小火並半掩鍋蓋防噴濺。"
+- id: a7
+  technique: tech/drain
+  term: 白玉米粒罐頭倒出至濾網，以流動冷水沖洗掉罐頭鹹水味後充分瀝乾；同時將高麗菜洗淨切極細絲、櫻桃蘿蔔切薄片、配料洋蔥切細末、檸檬切角盛盤備用
+  inputs: [i_hominy, i_cabbage, i_red_radish, i_onion_topping, i_lemon]
+  outputs: [s_hominy_rinsed, s_garnishes_prepped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 玉米粒與生鮮配料, target: 白玉米粒表面無黏滑感且瀝乾，高麗菜絲與蘿蔔片切得細薄脆爽, method: 目測}
+  note: "補寫依據：主來源與佐證均強調罐頭白玉米需沖洗瀝乾；切配生鮮配料與洗玉米約 8 分鐘（480 秒）。"
+- id: a8
+  technique: tech/dun
+  term: 從湯鍋挑除月桂葉與煮爛的洋蔥蒜瓣，夾出梅花肉與肋排稍涼后確認中心全熟不見粉紅，順紋撕或切成一口大肉塊（肋排可保留骨頭或剝肉）放回湯鍋，倒入炒香的熟紅椒醬與瀝乾白玉米粒，煮滾後轉小火續燉二十五分鐘至入味，試喝湯頭補鹽調味
+  inputs: [s_pork_broth_pot, s_red_sauce_cooked, s_hominy_rinsed]
+  outputs: [s_pozole_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "let it cook for an additional 25 minutes", evidence: S2}
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肉、玉米粒與湯頭, target: 豬肉軟嫩好入口、白玉米粒吸飽紅湯飽滿彈牙、湯頭呈油亮紅褐色且鹹淡適中, method: 筷子測試與試喝}
+  note: "補寫依據：撕肉整理約 5 分鐘加上入醬與玉米粒小火續燉 25 分鐘，合計約 25–30 分鐘（1500–1800 秒）。"
+- id: a9
+  technique: tech/plate
+  term: 將滾燙的波索勒紅湯連肉帶玉米盛入深碗，隨個人喜好放上高麗菜細絲、櫻桃蘿蔔片、洋蔥末並捏碎撒上乾奧勒岡，擠入檸檬角汁液趁熱享用；想吃辣者另於自己碗中加入乾辣椒碎
+  inputs: [s_pozole_simmered, s_garnishes_prepped, i_oregano_topping, i_chili_flakes]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品湯碗, target: 熱湯冒煙、紅湯與生脆蔬菜色彩鮮明分層，趁熱端上桌, method: 目測}
+  note: "補寫依據：主來源未寫盛碗時間，分裝六碗與擺放桌邊配料約 3 分鐘（180 秒）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌、配料另外分碗盛裝現加保持脆度；未吃完的紅湯與肉料放涼後密封冷藏，兩三天內徹底煮滾再吃, method: null, evidence: null, note: "補寫依據：豬肉湯品需徹底煮熟並趁熱食用，隔餐復熱務必煮至大滾。"}
+  sensory_target: {color: 紅湯呈溫潤飽和紅褐色、表面帶油亮光澤，配白玉米粒與翠綠高麗菜絲、粉紅櫻桃蘿蔔片對比鮮明, taste: 豬骨高湯醇厚帶淡淡月桂葉清香，紅甜椒醬甘甜不辣、微帶草本辛香，擠上檸檬後酸香解膩, texture: 豬梅花肉與肋排軟嫩多汁不柴，白玉米粒飽滿有嚼勁，搭配冰脆高麗菜絲與蘿蔔片層次豐富}
+notes: {total_min: '181', time_basis: "補寫依據：切配與擦乾肉塊 10 分鐘（a1）＋冷水汆燙肉塊 8 分鐘（a2）＋煮滾轉小火熬湯 95 分鐘（a3）＋煮軟泡透紅甜椒 15 分鐘（a4）＋打泥過篩紅醬 5 分鐘（a5）＋炒香紅椒醬 7 分鐘（a6）＋沖洗白玉米與切生鮮配料 8 分鐘（a7）＋撕肉與紅湯續燉 30 分鐘（a8）＋盛碗配料 3 分鐘（a9），合計 181 分鐘（熬湯期間可同步進行 a4 至 a7，實際總工時約 146 分鐘），屬週末菜。"}
