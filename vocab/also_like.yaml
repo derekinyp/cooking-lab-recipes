@@ -4685,6 +4685,12 @@ dishes:
       score: 0.369
     - slug: bao_zai_fan
       score: 0.317
+  guang_dong_cui_pi_shao_e:
+    layer: supplementary
+    group: 10
+    recs:
+    - slug: wu_yi_xun_e
+      score: 0.498
   guang_zhou_wen_chang_ji:
     layer: supplementary
     group: 7
@@ -6397,6 +6403,20 @@ dishes:
       score: 0.675
     - slug: rui_shi_su_li_shi_xiao_niu_rou
       score: 0.667
+  hui_zhou_mao_dou_fu:
+    layer: supplementary
+    group: 4
+    recs:
+    - slug: guo_ta_dou_fu
+      score: 0.75
+    - slug: jiao_yan_dou_fu
+      score: 0.615
+    - slug: ba_gong_shan_dou_fu
+      score: 0.488
+    - slug: jiangshao_hebaodan
+      score: 0.4
+    - slug: wen_si_dou_fu
+      score: 0.39
   hujiao_xia:
     layer: main_isolated
     group: 2
@@ -11483,6 +11503,20 @@ dishes:
       score: 0.319
     - slug: fa_si_niu_bai_ye
       score: 0.3
+  qian_cai_men_rou:
+    layer: supplementary
+    group: 3
+    recs:
+    - slug: ji_nan_ba_zi_rou
+      score: 0.475
+    - slug: meigan_kourou
+      score: 0.475
+    - slug: mao_shi_hong_shao_rou
+      score: 0.459
+    - slug: sun_qian_shao_rou
+      score: 0.45
+    - slug: xue_dong_shao_bai
+      score: 0.432
   qian_chao_niu_he:
     layer: supplementary
     group: 1
@@ -11779,6 +11813,20 @@ dishes:
       score: 5
     - slug: xue_cai_bai_ye_mao_dou
       score: 5
+  qing_dun_xie_fen_shi_zi_tou:
+    layer: supplementary
+    group: 3
+    recs:
+    - slug: xue_dong_shao_bai
+      score: 0.359
+    - slug: fu_ru_shao_rou
+      score: 0.351
+    - slug: mao_shi_hong_shao_rou
+      score: 0.319
+    - slug: sun_qian_shao_rou
+      score: 0.317
+    - slug: wu_xi_jiang_pai_gu
+      score: 0.314
   qing_jiang_yi_da_li_mian:
     layer: supplementary
     group: 11
@@ -12285,6 +12333,10 @@ dishes:
     recs:
     - slug: jiao_yan_mi_ji
       score: 0.425
+  shi_er_dun_tu_ji:
+    layer: supplementary
+    group: null
+    recs: []
   shi_guo_ban_fan:
     layer: supplementary
     group: 4
@@ -14307,6 +14359,12 @@ dishes:
       score: 5
     - slug: lurou_fan
       score: 4
+  tang_cu_huang_he_li_yu:
+    layer: supplementary
+    group: 34
+    recs:
+    - slug: ying_shi_zha_yu_shu_tiao
+      score: 0.3
   tang_pao_du_jian:
     layer: supplementary
     group: 8
@@ -18195,3 +18253,13 @@ dishes:
       score: 0.42
     - slug: you_fan
       score: 0.346
+  zui_zao_ji:
+    layer: supplementary
+    group: 7
+    recs:
+    - slug: fu_yang_fen_ji
+      score: 0.698
+    - slug: guang_zhou_wen_chang_ji
+      score: 0.68
+    - slug: le_shan_bo_bo_ji
+      score: 0.562

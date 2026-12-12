@@ -1,0 +1,168 @@
+schema_version: '1.0'
+recipe:
+  id: shi_er_dun_tu_ji.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shi_er_dun_tu_ji
+  name:
+    zh_hant: 石耳燉土雞
+    zh_hans: 石耳炖土鸡
+    en: "Stewed Free-Range Chicken with Rock Ear (Shi Er) Mushrooms, Home Style"
+  variant: 家常版
+  summary: 土雞塊擦乾後冷水下鍋汆燙去血水，再與青蔥、薑、紹興酒入湯鍋小火慢燉；台灣家常以乾黑木耳搭配乾香菇替代石耳，泡發汆燙去土味後於雞肉七八分軟時入鍋同燉，起鍋前加鹽，湯清味鮮、雞肉軟嫩。
+  cuisine:
+  - {id: cuisine/hui, basis: 徽菜（黃山）傳統山珍湯菜代表，講究火功與原汁原味，以土雞搭配菌耳慢火清燉而成。, claim: primary, evidence: S1}
+  - {id: region/anhui, basis: 源自安徽黃山與皖南山區傳統菜式，台灣家常版本以乾黑木耳與乾香菇替代當地野生石耳。, claim: origin_claim, evidence: S2}
+  servings: {value: 5, status: inferred, note: "補寫依據：主料土雞切塊約 1200 公克（含骨），連湯帶料依每人約 200–250 公克雞肉估算約 5 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 開飯喇〈石耳炖鸡〉
+    url: "https://www.openrice.com.cn/recipe/%E7%9F%B3%E8%80%B3%E7%82%96%E9%B8%A1/933"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整列出材料份量與四步驟作法；原頁所列火腿骨（5克）與熟豬油（步驟未實際使用）於家常清燉版省略，石耳依在地採買條件改以乾黑木耳與乾香菇等量替代。"
+  - id: S2
+    title: 什麼值得買〈皖南石耳炖土鸡，把控炖煮时长释放菌香〉
+    url: "https://post.smzdm.com/p/aqr0mn9k/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "副來源，補充皖南做法的泡發時長（1–2 小時）與土雞小火慢燉約 1.5 小時後、七八分熟時再下耳類同燉的火候掌握。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_native_chicken
+  concept: ing/native_chicken
+  label: 土雞（切塊）
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: 母鸡1只, evidence: S1, status: sourced, note: "補寫依據：主來源 S1 寫「母鸡1只」未標重量，依台灣市場全隻土雞切塊約 1.2–1.5 公斤，取 1200 公克計。"}
+- id: i_wood_ear
+  concept: ing/wood_ear
+  label: 乾黑木耳
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源 S1 原用石耳 50 公克，台灣改以乾黑木耳 30 公克與乾香菇 20 公克合計 50 公克替代。"}
+- id: i_shiitake_dried
+  concept: ing/shiitake_dried
+  label: 乾香菇
+  role: 輔料
+  qty: {value: 20, unit: g, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：搭配乾黑木耳共 50 公克補足山珍菇香，替代主來源 S1 的石耳 50 公克。"}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 小葱15克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 15, unit: g, raw_text: 姜15克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 15, unit: ml, raw_text: 绍酒15克, evidence: S1, status: sourced, note: "補寫依據：主來源寫「绍酒15克」，依一般酒類密度約 1 g/ml 換算為 15 毫升（1 大匙）。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: 精盐5克, evidence: S1, status: sourced}
+- id: i_water_mushroom
+  concept: ing/water
+  label: 水（汆燙菌耳用）
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 加冷水500克, evidence: S1, status: sourced, note: "補寫依據：主來源步驟 1 寫「加冷水500克」，換算為 500 毫升；煮滾燙過菌耳後倒掉不用。"}
+- id: i_water_blanch
+  concept: ing/water
+  label: 水（汆燙雞肉用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 2 寫「加水烧开」未標水量，以冷水淹過 1200 公克雞塊估算約 1500 毫升；汆燙後倒掉不用。"}
+- id: i_water_stew
+  concept: ing/water
+  label: 水（燉湯用）
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 3 寫「加水淹没」未標水量，以 1200 公克土雞塊在湯鍋小火燉 1.5–2 小時估算約 2000 毫升（淹過雞肉約 2–3 公分）。"}
+states:
+- {id: s_mushrooms_prepped, label: 泡發洗切的乾黑木耳與乾香菇, role: intermediate}
+- {id: s_mushrooms_blanched, label: 汆燙去味後的黑木耳與香菇, role: intermediate}
+- {id: s_chicken_blanched, label: 汆燙去血水的土雞塊, role: intermediate}
+- {id: s_chicken_soup_base, label: 燉至七八分軟的土雞湯底, role: intermediate}
+- {id: s_chicken_mushrooms_stewed, label: 雞肉與菌耳同燉至軟嫩的雞湯, role: intermediate}
+- {id: s_final, label: 石耳燉土雞（黑木耳香菇家常版）, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 乾黑木耳與乾香菇用溫水泡發後反覆搓洗去沙，香菇去蒂切對半、黑木耳撕成適口片狀
+  inputs: [i_wood_ear, i_shiitake_dried]
+  outputs: [s_mushrooms_prepped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: 需要用温水提前浸泡，时间大约为一到两小时, is_guide: true, status: inferred, evidence: S2}
+  completion:
+  - {observe: 黑木耳與香菇, target: 葉片與傘面完全泡軟舒展、無硬心，搓洗後水質清澈無細沙, method: 目測與手感觸摸}
+  note: "補寫依據：主來源 S1 未寫泡發時間，依副來源 S2「一到两小时」取溫水泡發及洗切合計 60 分鐘；可用一般溫水浸泡並搓洗褶皺處。"
+- id: a2
+  technique: tech/blanch
+  term: 泡好的黑木耳與香菇放入冷水湯鍋，加入三分之一的青蔥段、拍鬆薑片、一小匙紹興酒與一小撮鹽，中火煮滾後撈起瀝乾，湯水與蔥薑捨棄不用
+  inputs: [s_mushrooms_prepped, i_water_mushroom, i_scallion, i_ginger, i_shaoxing_wine, i_salt]
+  outputs: [s_mushrooms_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: 在中火上烧开后捞出盛入碗内, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中湯水與菌耳, target: 水面大滾冒出白泡、乾貨土氣散去後立即撈起瀝乾, method: 目測}
+  note: "補寫依據：主來源 S1 用冷水 500 公克、鹽 0.5 公克、紹酒 5 公克、蔥薑各 5 公克中火燒開，未寫時間，500 毫升冷水煮滾約需 5 分鐘。"
+- id: a3
+  technique: tech/blanch
+  term: 生土雞塊不沖洗，用廚房紙巾擦乾表面血水後放入冷水湯鍋，加水淹過雞肉煮滾汆燙去血水，撈起瀝乾備用
+  inputs: [i_native_chicken, i_water_blanch]
+  outputs: [s_chicken_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: 鸡放入锅内，加水烧开后捞出晾凉, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞塊與水面, target: 水滾後表面浮出灰褐色血水浮沫、雞皮緊縮、肉色轉白即撈起, method: 目測}
+  note: "補寫依據：依食安原則生雞不沖洗改以紙巾擦乾（約 2 分鐘），冷水煮滾並汆燙約 5 分鐘，合計約 7 分鐘；S1 未寫時間。"
+- id: a4
+  technique: tech/dun
+  term: 另一口湯鍋放入汆燙好的土雞塊、剩餘青蔥段、拍鬆薑片與剩餘紹興酒，加清水淹過雞塊約兩指高，旺火煮滾撇淨浮沫後加蓋轉小火慢燉至雞肉七八分軟
+  inputs: [s_chicken_blanched, i_scallion, i_ginger, i_shaoxing_wine, i_water_stew]
+  outputs: [s_chicken_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 用旺火烧开，再换微火细炖至八成烂, evidence: S1}
+    duration: {min_s: 4200, max_s: 4200, raw: 大约一个半小时左右, is_guide: true, status: inferred, evidence: S2}
+  completion:
+  - {observe: 湯面與雞塊, target: 湯色呈淡金黃色、鍋邊維持微滾小泡，筷子戳入雞腿最厚處能刺入但仍微帶彈性, method: 目測與筷子測試}
+  note: "補寫依據：家中無砂鍋改用湯鍋，旺火煮滾約 10 分鐘後轉小火慢燉約 60 分鐘（合計 70 分鐘，依 S2 約 1.5 小時與家常 1.5–2 小時總燉程分配）。若改用電鍋，將雞塊、蔥、薑、紹興酒與水放入內鍋，外鍋加 2 杯水按煮至跳起（約 45–50 分鐘）。"
+- id: a5
+  technique: tech/dun
+  term: 挑去鍋中的蔥段與薑片，放入汆燙好的黑木耳與香菇，繼續加蓋小火慢燉至雞肉酥爛、湯汁融合菌香
+  inputs: [s_chicken_soup_base, s_mushrooms_blanched]
+  outputs: [s_chicken_mushrooms_stewed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: 另将石耳倒入砂锅，加精盐炖至酥烂即成, evidence: S1}
+    duration: {min_s: 1500, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞肉與菌耳, target: 雞肉軟嫩一撥即離骨，黑木耳滑嫩微脆、香菇吸飽雞湯且湯頭飄出明顯菌菇香氣, method: 目測與筷子測試}
+  note: "補寫依據：主來源 S1 寫雞肉八成爛時下石耳續燉至酥爛未標時間，依家常燉湯續燉 25 分鐘計（加上前段 70 分鐘共約 95 分鐘，符合 1.5–2 小時燉程）。若用電鍋，跳起後下木耳與香菇，外鍋再加 1 杯水燉至跳起並燜 15 分鐘。"
+- id: a6
+  technique: tech/season
+  term: 起鍋前加入剩餘的鹽拌勻，小火再微滾幾分鐘讓味道融合，確認雞肉完全熟透即可盛碗
+  inputs: [s_chicken_mushrooms_stewed, i_salt]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞肉最厚處與湯頭, target: 筷子戳入雞腿或雞胸最厚處流出清澈肉汁、骨頭周圍無血水，湯味鹹鮮清甜, method: 目測與筷子測試}
+  note: "補寫依據：起鍋前下鹽再微滾約 3 分鐘讓鹽分融化入味並確保湯品沸騰熟透；食安中心熟度須達標，給讀者以筷子測試肉汁清澈、無血水判斷。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱連湯帶料盛碗享用；未喝完的湯放涼後盡快冷藏，隔餐務必徹底煮滾再食用, method: null, evidence: null, note: "補寫依據：清燉雞湯趁熱喝最鮮香不膩，放涼易凝結雞油且需注意禽肉湯品冷藏食安。"}
+  sensory_target: {color: 湯色金黃清亮不混濁，黑木耳烏亮、香菇飽滿, taste: 鹹鮮清甜，融合土雞肉香與菌菇山野清香, texture: 雞肉酥爛脫骨不乾柴，黑木耳與香菇滑嫩帶微脆}
+notes: {total_min: '170', time_basis: "補寫依據：溫水泡發與搓洗切配乾黑木耳、乾香菇約 60 分鐘（泡發期間可靜置免顧火），汆燙去味約 5 分鐘，擦乾並汆燙土雞約 7 分鐘，湯鍋煮滾轉小火燉雞約 70 分鐘，加菌耳續燉約 25 分鐘，起鍋前加鹽微滾約 3 分鐘，合計約 170 分鐘；超過 30 分鐘，屬週末菜。"}

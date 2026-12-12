@@ -21,6 +21,8 @@ per_ingredient:
   - {concept: ing/a_choy, unit: piece, g: 100, precision: estimate, basis: A 菜心 1 根約 100 g}
   - {concept: ing/beef, unit: piece, g: 600, precision: estimate, basis: 小牛肉 1 塊（德文 Stk.，Runder Mocken 小牛後腿肉）約 600 g（4 人份）}
   - {concept: ing/bok_choy, unit: slice, g: 15, precision: estimate, basis: 青江菜 1 片葉約 15 g（1 棵約 50 g，約 3–4 片）}
+  - {concept: ing/goose, unit: whole_bird, g: 1400, precision: estimate, basis: 廣東脆皮燒鵝寫「半隻鵝或鵝腿」，1 份＝半隻鵝約 1.4 公斤（整隻約 2.7 公斤）}
+  - {concept: ing/chicken_leg, unit: whole_bird_piece, g: 323, precision: usda, basis: 大雞腿 1 隻＝棒腿加大腿帶骨約 323 g（同 unit_conv.yaml 雞腿 piece，USDA）}
   - {concept: ing/abalone, unit: piece, g: 30, precision: estimate, basis: 南日鮑去殼淨肉每隻約 30 g}
   - {concept: ing/bacon, unit: tsp, g: 2.5, precision: usda, basis: 培根碎 1 大匙約 7.5 g（USDA 培根碎）÷ 3}
   - {concept: ing/scallion, unit: pack, g: 100, precision: estimate, basis: 市售蔥 1 包約 100 g（4 根）；同 shopping_merge.yaml 蔥那組的 pack 換算}

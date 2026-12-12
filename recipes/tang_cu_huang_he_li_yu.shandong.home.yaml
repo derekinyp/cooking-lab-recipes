@@ -1,0 +1,178 @@
+schema_version: '1.0'
+recipe:
+  id: tang_cu_huang_he_li_yu.shandong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tang_cu_huang_he_li_yu
+  name:
+    zh_hant: 糖醋黃河鯉魚
+    zh_hans: 糖醋黄河鲤鱼
+    en: "Sweet and Sour Yellow River Carp, Home Style"
+  variant: 家常版
+  summary: 整尾鯉魚擦乾後兩面剞牡丹花刀、抹上太白粉糊，入炒鍋以足量熱油炸至外酥內熟、刀口翻開，再淋上現煮滾燙的糖醋芡汁，外焦裡嫩、酸甜開胃。
+  cuisine:
+  - {id: cuisine/lu, basis: 山東魯菜代表名菜，以整尾鯉魚剞花刀油炸後淋糖醋汁為典型技法。, claim: primary, evidence: S1}
+  - {id: region/shandong, basis: 起源於山東濟南黃河洛口一帶的傳統名菜。, claim: origin_claim, evidence: S2}
+  servings: {value: 3, status: inferred, note: 補寫依據：整尾鯉魚帶骨重750公克，去骨後淨肉約400–450公克，依主菜每人約130–150公克估算約3人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 食為天〈糖醋黃河鯉魚 - 魯菜〉
+    url: "https://china-food.siagoo.com/recipe/item/391/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，材料份量（鯉魚750克、糖100克、醋60克等）與作法七步完整，份量與步驟數字均以此頁為準。
+  - id: S2
+    title: 搜狐〈糖醋鲤鱼经典做法，做法比烧炖的更酥脆，拿起筷子吃得停不下来！〉
+    url: "https://www.sohu.com/a/543776293_121045225"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 輔來源，補充炒鍋放不下整尾時可將魚彎成弧形油炸，以及用乾淨濕布包住魚輕捏鬆的做法細節。
+  - id: S3
+    title: 愛料理〈香煎糖醋鱼 by Karen Ling〉
+    url: "https://icook.tw/recipes/81134"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 輔來源，補充鯉魚去腥線位置（距魚頭1–2公分處劃刀抽出白線）之處理細節。
+  extracted_by: [gemini]
+ingredients:
+- id: i_carp
+  concept: ing/carp
+  label: 鯉魚
+  role: 主料
+  qty: {value: 750, unit: g, raw_text: 鯉魚750克, evidence: S1, status: sourced}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 裹粉
+  qty: {value: 20, unit: g, raw_text: 澱粉(蠶豆)20克, evidence: S1, status: sourced, note: 補寫依據：台灣家庭以常見太白粉取代蠶豆澱粉，約2大匙，調成濕粉糊抹於魚身。}
+- id: i_starch_slurry
+  concept: ing/starch_slurry_1to1
+  label: 太白粉水
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: 濕澱, evidence: S1, status: inferred, note: 補寫依據：來源第3步兌芡汁用濕澱粉但未單獨標重量，依高湯300毫升勾濃芡估計約2大匙太白粉水（太白粉與水1:1調勻）。}
+- id: i_stock_light
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: 清湯300毫升, evidence: S1, status: sourced, note: 補寫依據：來源材料表未單列，份量取自做法第3步「清湯300毫升」；若無高湯可用清水代替。}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 醬油10克, evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: 鹽3克, evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 100, unit: g, raw_text: 白砂糖100克, evidence: S1, status: sourced}
+- id: i_vinegar
+  concept: ing/vinegar
+  label: 醋
+  role: 調料
+  qty: {value: 60, unit: g, raw_text: 醋60克, evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: 黃酒10克, evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 小蔥3克, evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: g, raw_text: 大蒜（白皮）3克, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 2, unit: g, raw_text: 姜2克, evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 75, unit: g, raw_text: 花生油75克, evidence: S1, status: sourced, note: "補寫依據：75克為來源所列實際耗油量；實際油炸時鍋中須倒入足量食用油（約半鍋），炸完濾出可重複使用。"}
+states:
+- {id: s_scored_carp, label: 擦乾改刀並醃漬的鯉魚, role: intermediate}
+- {id: s_sweet_sour_sauce, label: 調勻的糖醋芡汁, role: intermediate}
+- {id: s_aromatics, label: 蔥薑蒜末, role: intermediate}
+- {id: s_coated_carp, label: 抹上太白粉糊的鯉魚, role: intermediate}
+- {id: s_fried_carp, label: 炸熟定型的鯉魚, role: intermediate}
+- {id: s_final, label: 糖醋黃河鯉魚, role: final}
+actions:
+- id: a1
+  technique: tech/score
+  term: 鯉魚去鱗、去鰓與內臟並刮淨腹內黑膜，不沖水直接用廚房紙巾徹底擦乾內外水分，魚身兩面每隔約兩指寬先直切至魚骨再斜推成牡丹花刀，提起魚尾讓刀口張開，撒上部分鹽與一半紹興酒抹進刀口醃漬
+  inputs: [i_carp, i_salt, i_shaoxing_wine]
+  outputs: [s_scored_carp]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚身表面與刀口, target: 表面乾爽無多餘水氣，提起魚尾時兩側花刀肉塊能自然向外翻開, method: 目測}
+  note: 補寫依據：依食安原則生魚不沖水，改以紙巾徹底擦乾；來源寫每隔2.5公分直剞1.5公分深再斜剞2公分深成翻刀，換算為家庭目測約兩指寬；醃漬與改刀合計約10分鐘。
+- id: a2
+  technique: tech/combine
+  term: 將高湯、醬油、剩餘紹興酒、醋、砂糖、剩餘鹽與太白粉水放入碗中拌勻成糖醋芡汁；青蔥、薑、蒜頭切末備用
+  inputs: [i_stock_light, i_soy_sauce, i_shaoxing_wine, i_vinegar, i_white_sugar, i_salt, i_starch_slurry, i_scallion, i_ginger, i_garlic]
+  outputs: [s_sweet_sour_sauce, s_aromatics]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗中芡汁, target: 砂糖與太白粉水初步拌散無結塊，蔥薑蒜切成細末, method: 目測}
+  note: 補寫依據：來源第3步為取一碗兌成芡汁，未寫時間，與切蔥薑蒜末合計以3分鐘計。
+- id: a3
+  technique: tech/dredge
+  term: 再次用紙巾吸乾魚身水氣，將太白粉加少許清水調成濃稠濕糊（或先拍乾粉再抹糊），均勻塗滿魚身與每個刀口縫隙
+  inputs: [s_scored_carp, i_potato_starch]
+  outputs: [s_coated_carp]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚身與刀縫, target: 每一片翻開的魚肉與刀口內側都均勻裹上粉糊，不滴水, method: 目測}
+  note: 補寫依據：來源第4步為均勻撒上一層濕澱粉，未寫時間，以3分鐘計；再次吸乾水氣可減少下鍋濺油。
+- id: a4
+  technique: tech/deep_fry
+  term: 炒鍋倒入足量食用油燒至竹筷插入冒出密集氣泡，手提魚尾先炸魚頭定型再慢慢滑入整尾魚（鍋面放不下可將魚彎成弧形或對切兩半），外皮定型後轉微火浸炸3分鐘，再轉大火復炸至金黃酥脆，撈出擺盤並墊乾淨布輕捏鬆魚身
+  inputs: [s_coated_carp, i_cooking_oil]
+  outputs: [s_fried_carp]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 放在七成熱的油鍋中炸制待外皮挺住後，移微火浸炸3分鐘；再在旺火上炸到魚身全部金黃色, evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: 移微火浸炸3分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 魚眼與刀口, target: 魚眼明顯凸出，魚肉從牡丹花刀口處裂開翻起, method: 目測}
+  - {observe: 魚背最厚處, target: 用筷子戳入最厚魚肉可輕鬆戳穿且無血水滲出, method: 筷子測試}
+  - {observe: 魚皮色澤, target: 通體金黃、外皮硬挺酥脆, method: 目測}
+  note: 補寫依據：來源寫七成熱油鍋下鍋、定型後微火浸炸3分鐘，再旺火炸至金黃；計入初炸定型與大火復炸，總油炸時間約6–8分鐘。依S2補充炒鍋較小時可彎成弧形入鍋定型，出鍋後墊濕布輕捏鬆使魚肉更易夾取；魚肉須中心熟透，後台食安值為63°C。
+- id: a5
+  technique: tech/pour_sauce_thicken
+  term: 炒鍋留少許底油燒熱，爆香蔥末、薑末、蒜末後倒入拌勻的糖醋芡汁，大火炒煮至濃稠透亮、冒起大泡，淋入少許熱油提亮後迅速澆在炸好的鯉魚身上
+  inputs: [s_aromatics, s_sweet_sour_sauce, s_fried_carp, i_cooking_oil]
+  outputs: [s_final]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: 用旺火炒制, evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 糖醋芡汁, target: 湯汁變得濃稠紅亮、表面鼓起大泡且能掛在鍋鏟上, method: 目測}
+  note: 補寫依據：來源未寫熬汁時間，依芡汁煮滾至糊化冒泡約2–3分鐘；入鍋前芡汁須先再次拌勻免沉底。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 澆汁後趁熱上桌，20分鐘內食用完畢，以免脆皮回軟, method: null, evidence: null, note: 補寫依據：炸魚淋上熱芡汁後表皮會逐漸吸水變軟，趁熱上桌風味最佳。}
+  sensory_target: {color: 魚身金黃、芡汁紅亮有光澤, taste: 酸甜醇厚、鹹鮮開胃不膩口, texture: 外皮焦脆、內部魚肉軟嫩}
+notes: {total_min: '25', time_basis: 補寫依據：改刀醃漬10分鐘、調汁切末3分鐘、掛粉糊3分鐘、油炸6–8分鐘（取7分鐘）、煮汁澆淋2–3分鐘（取2分鐘），合計約25分鐘。}

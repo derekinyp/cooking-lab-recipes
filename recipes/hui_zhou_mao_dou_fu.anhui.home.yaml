@@ -1,0 +1,214 @@
+schema_version: '1.0'
+recipe:
+  id: hui_zhou_mao_dou_fu.anhui.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hui_zhou_mao_dou_fu
+  name:
+    zh_hant: 徽州毛豆腐
+    zh_hans: 徽州毛豆腐
+    en: "Huizhou Fuzzy Tofu (Mao Doufu), Pan-Fried Home Style"
+  variant: 家常版
+  summary: 板豆腐壓水切厚片並燙洗晾涼，沾勻腐乳麴菌液後置於陰涼通風處發酵三至五天至長滿白毛，再以平底鍋少油慢煎至兩面金黃，淋上醬油、紹興酒、蔥薑蒜與砂糖醬汁收味；買得到現成毛豆腐時亦可直接從煎的步驟開始。
+  cuisine:
+  - {id: cuisine/hui, basis: "徽菜傳統代表菜品，將豆腐發酵長出白色菌絲後油煎或煎燒食用。", claim: primary, evidence: null}
+  - {id: region/anhui, basis: "源自古徽州（今安徽黃山歙縣、休寧、屯溪一帶）的地方名菜。", claim: origin_claim, evidence: null}
+  servings: {value: 3, status: inferred, note: "補寫依據：板豆腐 500 公克約切 10–12 片，依家常配菜每人 3–4 片計約 3 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 愛料理〈我的毛豆腐 by 戚小媽〉
+    url: "https://icook.tw/recipes/351068"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 次來源，參考其台灣居家使用板豆腐與腐乳麴之發酵作法、不碰生水與挑除綠毛或未發酵豆塊之食安要點。
+  - id: S2
+    title: 愛料理〈紅燒毛豆腐 by 戚小媽〉
+    url: "https://icook.tw/recipes/418111"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 次來源，參考毛豆腐煎香後搭配蒜末、醬油、糖、酒與水收汁之台式家庭調味方向。
+  extracted_by: [gemini]
+ingredients:
+- id: i_firm_tofu
+  concept: ing/firm_tofu
+  label: 板豆腐
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫適量，依家庭份量估算。"}
+- id: i_mucor_starter_powder
+  concept: ing/mucor_starter_powder
+  label: 腐乳麴
+  role: 輔料
+  qty: {value: 2, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫適量，依家庭份量估算。"}
+- id: i_cold_boiled_water
+  concept: ing/cold_boiled_water
+  label: 冷開水
+  role: 液體
+  qty: {value: 40, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫適量，依家庭份量估算。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源僅寫平底鍋放油煎至金黃，依兩大塊板豆腐分次少油慢煎估算 2 大匙。"}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源未列煎燒配料，依 500 公克豆腐淋醬提香需求估算青蔥 2 支。"}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 10, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依 500 公克毛豆腐煎燒爆香需求估算薑約 2–3 片切末。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依 500 公克毛豆腐煎燒爆香需求估算蒜頭 3 瓣切末。"}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1.5, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：發酵豆腐本身鮮味高，500 公克豆腐估算醬油 1.5 大匙避免過鹹。"}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依家常煎燒豆製品熗鍋提香用量估算紹興酒 1 大匙。"}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依柔化醬油鹹度與提鮮需求估算砂糖 1 小匙。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：用於稀釋醬汁幫助豆腐吸味收乾，依 500 公克豆腐估算約 4 大匙（60 毫升）。"}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 辣椒醬
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源建議淋上辣椒醬但未列份量，依佐食沾醬估算 1 大匙；設為可選且不入鍋拌炒，供吃辣者起鍋後另外佐食。"}
+states:
+- {id: s_pressed_tofu, label: 壓乾水分的板豆腐, role: intermediate}
+- {id: s_tofu_slices, label: 切好的板豆腐厚片, role: intermediate}
+- {id: s_scalded_tofu, label: 燙過晾涼乾爽的豆腐片, role: intermediate}
+- {id: s_inoculated_tofu, label: 均勻沾上腐乳麴菌液的豆腐片, role: intermediate}
+- {id: s_mao_tofu, label: 長滿白色絨毛的毛豆腐, role: intermediate}
+- {id: s_aromatics, label: 蔥花與薑蒜末, role: intermediate}
+- {id: s_sauce, label: 調勻的煎燒醬汁, role: intermediate}
+- {id: s_pan_fried_tofu, label: 兩面煎至金黃的毛豆腐, role: intermediate}
+- {id: s_final, label: 徽州毛豆腐, role: final}
+actions:
+- id: a1
+  technique: tech/drain
+  term: 板豆腐擺在鋪了乾淨廚房紙巾的濾盆上，上方壓重盤瀝乾多餘水分約 2 小時
+  inputs: [i_firm_tofu]
+  outputs: [s_pressed_tofu]
+  tool: tool/colander
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 板豆腐, target: 明顯出水且不再滴水，豆腐質地變得紮實有彈性、拿起來不易碎裂, method: 目測與輕壓}
+  note: "補寫依據：主來源未寫壓水時間，市售板豆腐含水量較高，壓水 2 小時可避免發酵期間出水腐敗。"
+- id: a2
+  technique: tech/cut
+  term: 壓乾的板豆腐切成約食指厚度的方片
+  inputs: [s_pressed_tofu]
+  outputs: [s_tofu_slices]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐厚片, target: 大小一致、厚度約一個指節，邊緣整齊不碎散, method: 目測}
+  note: "補寫依據：切塊約 3 分鐘；先壓水再切厚片較好操作，也能縮短後續煎熟透的時間。"
+- id: a3
+  technique: tech/blanch
+  term: 湯鍋煮滾水，先將發酵用的深盤、竹篩或架底用的筷子與湯匙燙過放涼擦乾，再將豆腐厚片下滾水快速汆燙約 30 秒殺去表面雜菌，撈出鋪在放涼的盤中晾涼至表面乾爽
+  inputs: [s_tofu_slices]
+  outputs: [s_scalded_tofu]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐與盤具, target: 豆腐完全冷卻不燙手、表面摸起來乾爽無積水，盤具乾燥潔淨, method: 目測與手背靠近感受}
+  note: "補寫依據：依主來源將豆腐過一遍開水約 30 秒，加上燙洗盤具與靜置放涼晾乾共約 15 分鐘；徹底放涼才能避免高溫燙死毛黴菌。"
+- id: a4
+  technique: tech/combine
+  term: 雙手洗淨徹底擦乾，將約半小匙腐乳麴與約 3 大匙冷開水在小碗中拌勻成菌液，均勻淋灑或輕刷在放涼豆腐片的每一面，於燙過擦乾的盤底架上兩雙乾淨筷子（或乾淨竹篩），將豆腐留約一指寬空隙排好
+  inputs: [s_scalded_tofu, i_mucor_starter_powder, i_cold_boiled_water]
+  outputs: [s_inoculated_tofu]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐表面與間距, target: 六面都均勻沾附菌液、盤底不積水，豆腐片之間留有空氣流通縫隙, method: 目測}
+  note: "補寫依據：主來源以噴壺噴灑菌液並濾除殘渣，家庭若無噴壺可用燙過放涼的湯匙均勻淋抹；操作時間約 5 分鐘。全程嚴禁碰生水。"
+- id: a5
+  technique: tech/rest
+  term: 蓋上乾淨紗布或留縫透氣的盒蓋，置於不開暖氣的陰涼通風處（不要放冰箱）靜置發酵 3 至 5 天，待表面長滿白色絨毛；若買得到現成毛豆腐可直接略過前面準備並由此接續下鍋
+  inputs: [s_inoculated_tofu]
+  outputs: [s_mao_tofu]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 259200, max_s: 432000, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絨毛外觀與氣味, target: 表面均勻長出約 0.5 至 1 公分純白（或略帶灰白）細密絨毛、帶有淡淡豆香與微酵香，才可食用, method: 目測與嗅聞}
+  - {observe: 食安異常排除, target: 若出現黑、綠、紅、粉橘、黃色斑點，或有酸臭腐敗味、發黏出水，整批丟棄絕不食用；若個別豆腐過兩天仍完全沒長毛也挑掉棄用, method: 目測與嗅聞}
+  note: "補寫依據：家裡沒有恆溫設備，依冬季不開暖氣之陰涼室溫改寫為 3–5 天（以中位數 4 天計）；若使用市售現成毛豆腐則省去本段發酵等待。"
+- id: a6
+  technique: tech/cut
+  term: 青蔥洗淨擦乾切蔥花，薑與蒜去皮切細末
+  inputs: [i_scallion, i_ginger, i_garlic]
+  outputs: [s_aromatics]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 蔥切成均勻蔥花（蔥白蔥綠可分或混用），薑蒜切細末備用, method: 目測}
+  note: "補寫依據：切備蔥薑蒜約 3 分鐘。"
+- id: a7
+  technique: tech/combine
+  term: 取小碗將醬油、紹興酒、砂糖與水攪拌均勻至砂糖融化，調成醬汁
+  inputs: [i_soy_sauce, i_shaoxing_wine, i_white_sugar, i_water]
+  outputs: [s_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁, target: 砂糖完全溶解，醬汁均勻無沉澱, method: 目測}
+  note: "補寫依據：調勻醬汁約 2 分鐘。"
+- id: a8
+  technique: tech/pan_fry
+  term: 平底鍋加入少量食用油以中小火燒熱，連同表面的白色絨毛輕輕將毛豆腐平鋪入鍋，不要急著翻動，中小火慢煎至兩面金黃焦香、中心完全熟透，先撥至鍋邊
+  inputs: [s_mao_tofu, i_cooking_oil]
+  outputs: [s_pan_fried_tofu]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆腐表皮與熟度, target: 絨毛貼合表皮形成金黃微脆的虎皮紋，輕壓側面柔軟且中心滾燙熟透不冰涼, method: 目測與鍋鏟輕觸}
+  note: "補寫依據：主來源未寫煎製分鐘數，厚片板豆腐每面中小火慢煎約 3–4 分鐘至中心完全熟透，合計 6–8 分鐘。"
+- id: a9
+  technique: tech/shao
+  term: 利用鍋中餘油以中小火爆香薑末、蒜末與一半蔥花，將煎好的毛豆腐鋪回鍋中，沿鍋邊淋入調好的醬汁燒煮至湯汁收濃裹亮，盛盤後撒上剩餘蔥花；吃辣者可另外佐以辣椒醬
+  inputs: [s_pan_fried_tofu, s_aromatics, s_sauce, i_chili_sauce]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁與成品, target: 鍋底湯汁收至濃亮、均勻掛在金黃豆腐上不水水的，散出酒香與蔥蒜醬香, method: 目測}
+  note: "補寫依據：爆香辛香料並淋汁收乾約 2–3 分鐘；預設不加辣椒醬，辣椒醬僅供嗜辣者起鍋後於個人碗中另加。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 務必趁熱上桌並於當餐食用完畢，放涼外皮會回軟失去酥香, method: null, evidence: null, note: "補寫依據：毛豆腐煎好後外酥內軟，趁熱品嚐風味最佳且當餐吃完最衛生。"}
+  sensory_target: {color: 金黃虎皮紋裹上紅亮醬汁與翠綠蔥花, taste: 外皮焦香帶醬油與紹興酒醇香，內裡鮮美回甘，完全不辣不麻, texture: 外層微酥帶韌、內裡如乳酪般綿軟滑嫩}
+notes: {total_min: '5918', time_basis: "補寫依據：板豆腐壓水 120 分鐘、切厚片 3 分鐘、滾水燙洗器具與豆腐放涼晾乾 15 分鐘、調菌抹菌 5 分鐘、陰涼處靜置發酵 3–5 天（以中位數 4 天即 5760 分鐘計）、切蔥薑蒜 3 分鐘、調醬汁 2 分鐘、中小火慢煎 7 分鐘、爆香淋汁收乾 3 分鐘，合計約 5918 分鐘（含跨日靜置發酵；若購買現成毛豆腐直接從煎的步驟開始，備料與烹調僅約 15 分鐘），屬週末預備菜。"}

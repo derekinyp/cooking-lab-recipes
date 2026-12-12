@@ -492,6 +492,10 @@ guan_dong_zhu:
   依據: 總菜單
   細分: 日本
   階段: ④
+guang_dong_cui_pi_shao_e:
+  依據: 批次清單
+  細分: 粵菜
+  階段: ②
 guang_zhou_wen_chang_ji:
   依據: 總菜單
   細分: 粵菜
@@ -687,6 +691,10 @@ hui_guo_rou:
 hui_wu_yu_dan:
   依據: 總菜單
   細分: 魯菜
+  階段: ②
+hui_zhou_mao_dou_fu:
+  依據: 批次清單
+  細分: 徽菜
   階段: ②
 hujiao_xia:
   依據: 總菜單
@@ -1244,6 +1252,10 @@ pu_tian_lu_mian:
   依據: 總菜單
   細分: 閩菜
   階段: ②
+qian_cai_men_rou:
+  依據: 批次清單
+  細分: 浙菜
+  階段: ②
 qian_chao_niu_he:
   依據: 總菜單
   細分: 粵菜
@@ -1276,6 +1288,10 @@ qincai_chao_zhongjuan:
   依據: 總菜單
   細分: ''
   階段: ①
+qing_dun_xie_fen_shi_zi_tou:
+  依據: 批次清單
+  細分: 蘇菜
+  階段: ②
 qing_jiang_yi_da_li_mian:
   依據: 批次清單
   細分: 義大利
@@ -1368,6 +1384,10 @@ shen_ji_tang:
   依據: 總菜單
   細分: 韓國
   階段: ④
+shi_er_dun_tu_ji:
+  依據: 批次清單
+  細分: 徽菜
+  階段: ②
 shi_guo_ban_fan:
   依據: 總菜單
   細分: 韓國
@@ -1540,6 +1560,10 @@ taishi_zha_paigu:
   依據: 總菜單
   細分: ''
   階段: ①
+tang_cu_huang_he_li_yu:
+  依據: 批次清單
+  細分: 魯菜
+  階段: ②
 tang_cu_ji_ding:
   依據: 批次清單
   細分: ''
@@ -2068,3 +2092,7 @@ zi_ran_yang_rou:
   依據: 總菜單
   細分: ''
   階段: ①
+zui_zao_ji:
+  依據: 批次清單
+  細分: 閩菜
+  階段: ②

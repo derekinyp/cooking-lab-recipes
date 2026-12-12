@@ -99,6 +99,7 @@ dishes:
   gongbao_jiding: {course: 主菜}  # 宮保雞丁
   gu_lao_rou: {course: 主菜}  # 咕咾肉
   guan_dong_zhu: {course: 主菜}  # 關東煮
+  guang_dong_cui_pi_shao_e: {course: 主菜}  # 廣東脆皮燒鵝
   guang_zhou_wen_chang_ji: {course: 主菜}  # 廣州文昌雞
   guazai_rou: {course: 主菜}  # 瓜仔肉
   guo_ta_dou_fu: {course: 配菜}  # 鍋塌豆腐
@@ -134,6 +135,7 @@ dishes:
   huai_nan_niu_rou_tang: {course: 湯品}  # 淮南牛肉湯
   huang_shan_dun_ge: {course: 主菜}  # 黃山燉鴿
   hui_guo_rou: {course: 主菜}  # 回鍋肉
+  hui_zhou_mao_dou_fu: {course: 主菜}  # 徽州毛豆腐
   hujiao_xia: {course: 主菜}  # 胡椒蝦
   huo_shan_feng_qian_yang: {course: 主菜}  # 霍山風乾羊
   huo_tui_dun_ji: {course: 主菜}  # 火腿燉雞
@@ -238,11 +240,13 @@ dishes:
   pu_shi_lv_tang: {course: 湯品}  # 葡式綠湯
   pu_shi_xian_xue_yu_chao_dan: {course: 主菜}  # 葡式鹹鱈魚炒蛋
   pu_tian_lu_mian: {course: 主食}  # 莆田滷麵
+  qian_cai_men_rou: {course: 主菜}  # 乾菜燜肉
   qian_chao_niu_he: {course: 主食}  # 乾炒牛河
   qian_jiang_ji_za: {course: 主菜}  # 黔江雞雜
   qie_zhi_hui_yu_pian: {course: 主菜}  # 茄汁燴魚片
   qin_zi_don: {course: 主食}  # 親子丼
   qincai_chao_zhongjuan: {course: 主菜}  # 芹菜炒中卷
+  qing_dun_xie_fen_shi_zi_tou: {course: 主菜}  # 清燉蟹粉獅子頭
   qing_jiang_yi_da_li_mian: {course: 主食}  # 青醬義大利麵
   qing_tang_yue_ji: {course: 湯品}  # 清湯越雞
   qingzheng_yu: {course: 主菜}  # 清蒸魚（電鍋版）
@@ -257,6 +261,7 @@ dishes:
   shacha_niurou: {course: 主菜}  # 沙茶牛肉
   shao_xing_zui_ji: {course: 主菜}  # 紹興醉雞
   shen_ji_tang: {course: 湯品}  # 蔘雞湯
+  shi_er_dun_tu_ji: {course: 湯品}  # 石耳燉土雞
   shi_guo_ban_fan: {course: 主食}  # 石鍋拌飯
   shou_si_gao_li_cai: {course: 配菜}  # 手撕高麗菜
   shou_xi_shao: {course: 主菜}  # 壽喜燒
@@ -290,6 +295,7 @@ dishes:
   tai_zhou_shi_bing_tong: {course: 主食}  # 台州食餅筒
   taishi_paocai: {course: 涼菜}  # 台式泡菜
   taishi_zha_paigu: {course: 主菜, adapted_from: 炸}  # 台式炸排骨
+  tang_cu_huang_he_li_yu: {course: 主菜}  # 糖醋黃河鯉魚
   tang_pao_du_jian: {course: 湯品}  # 湯泡肚尖
   tangcu_paigu: {course: 主菜}  # 糖醋排骨
   tasuan_qiezi: {course: 配菜}  # 塔香茄子
@@ -389,3 +395,4 @@ dishes:
   zhu_xiang_nan_ri_bao: {course: 主菜}  # 竹香南日鮑
   zhu_xue_tang: {course: 湯品}  # 豬血湯
   zi_ran_yang_rou: {course: 主菜}  # 孜然羊肉
+  zui_zao_ji: {course: 涼菜}  # 醉糟雞

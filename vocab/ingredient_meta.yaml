@@ -855,3 +855,10 @@ items:
   - {concept: ing/kitchen_twine, category: 耗材, taxon_l1: 調味與其他, taxon_l2: 耗材}  # 棉繩
   - {concept: ing/parchment_paper, category: 耗材, taxon_l1: 調味與其他, taxon_l2: 耗材}  # 烤紙
   - {concept: ing/teabag, category: 耗材, taxon_l1: 調味與其他, taxon_l2: 耗材}  # 茶包袋
+  - {concept: ing/hoisin_sauce, category: 調味料, seasoning: 醬料, compound: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 海鮮醬
+  - {concept: ing/zhejiang_red_vinegar, category: 調味料, seasoning: 酒醋, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 大紅浙醋
+  - {concept: ing/plum_sauce, category: 調味料, seasoning: 醬料, compound: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 酸梅醬
+  - {concept: ing/carp, category: 海鮮, taxon_l1: 魚蝦海鮮, taxon_l2: 魚類}  # 鯉魚
+  - {concept: ing/native_chicken, category: 肉品, taxon_l1: 雞肉, taxon_l2: 整雞與雞肉}  # 土雞
+  - {concept: ing/mucor_starter_powder, category: 調味料, seasoning: 基礎調味, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 腐乳麴
+  - {concept: ing/licorice_water, category: 水, taxon_l1: 調味與其他, taxon_l2: 水}  # 甘草水

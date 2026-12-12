@@ -1,0 +1,196 @@
+schema_version: '1.0'
+recipe:
+  id: zui_zao_ji.fujian.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zui_zao_ji
+  name:
+    zh_hant: 醉糟雞
+    zh_hans: 醉糟鸡
+    en: "Drunken Red-Yeast-Rice Chicken (Cold Dish), Fujian Style"
+  variant: 家常版
+  summary: 去骨大雞腿綁捲後放入湯鍋小火浸煮並關火燜熟，冰鎮降溫後浸入以麻油、薑片、紅糟、米酒、鹽與砂糖煮開放涼的醉糟汁中冷藏入味，切片冷食，肉質嫩彈、酒糟醇香。
+  cuisine:
+  - {id: cuisine/min, basis: 福州經典冷盤菜式，以紅糟與酒調成醉糟汁冷泡熟雞肉入味。, claim: primary, evidence: S1}
+  - {id: region/fujian, basis: 醉糟雞為福建福州傳統名菜，善用紅糟防腐提香並賦予雞肉淡紅色澤與酒香。, claim: origin_claim, evidence: S3}
+  servings: {value: 2, status: inferred, note: 補寫依據：主料大雞腿1隻（生重約300–350公克，去骨後約220–250公克），作為冷盤主菜或開胃菜約2人份。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 楊桃美食網〈紅糟醉雞〉
+    url: "https://www.ytower.com.tw/recipe/A03-502"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，出自《最下飯的紅燒肉》，材料分材料、醃料、調味料三組，作法六步完整，份量與冷藏醃漬時間均照此頁。
+  - id: S2
+    title: 聯合新聞網元氣周報〈吉祥年菜／紅糟醉雞雙拼〉
+    url: "https://health.udn.com/health/story/6037/345618"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 補寫依據：對照雞腿不靠蒸籠、改以湯鍋水煮後關火悶蓋再入冰塊冰鎮的熟化手法，份量不混用。
+  - id: S3
+    title: 新浪網〈醉糟鸡正宗做法〉
+    url: "https://k.sina.cn/article_6427610033_17f1d8bb1001006c7n.html?from=food"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 補寫依據：用於確認閩菜福州「醉糟雞」之菜系歸屬與傳統微火浸煮熟雞之工藝脈絡，份量與辛香料不採用。
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 大雞腿
+  role: 主料
+  qty: {value: 1, unit: whole_bird_piece, raw_text: 大雞腿1隻, evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: 薑30公克, evidence: S1, status: sourced}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
+- id: i_wine_marinade
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: 米酒1大匙, evidence: S1, status: sourced}
+- id: i_sugar_marinade
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {qualitative: 少許, value: 0.25, unit: tsp, raw_text: 白砂糖少許, evidence: S1, status: sourced, note: "補寫依據：來源寫「少許」，實作取約1/4小匙均勻抹於雞腿肉表面。"}
+- id: i_water_poach
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: null, evidence: null, status: inferred, note: 補寫依據：無蒸籠改用湯鍋小火浸煮，需備足量可淹沒雞腿捲的清水約1000毫升。}
+- id: i_ice_water
+  concept: ing/ice_water
+  label: 冰水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: 取出泡冰水, evidence: S1, status: sourced, note: 補寫依據：來源只寫「泡冰水」未寫水量，估足量可淹過雞腿捲的冷開水加冰塊約500毫升。}
+- id: i_sesame_oil
+  concept: ing/black_sesame_oil
+  label: 麻油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: 麻油1大匙, evidence: S1, status: sourced}
+- id: i_red_lees
+  concept: ing/fermented_rice_wine_lees
+  label: 紅糟
+  role: 調料
+  qty: {value: 200, unit: g, raw_text: 紅糟200公克, evidence: S1, status: sourced}
+- id: i_sugar_sauce
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: 白糖4大匙, evidence: S1, status: sourced}
+- id: i_wine_sauce
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 0.5, unit: cup, raw_text: 米酒1/2杯, evidence: S1, status: sourced}
+- id: i_licorice_water
+  concept: ing/licorice_water
+  label: 甘草水
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: 甘草水1小匙, evidence: S1, status: sourced}
+states:
+- {id: s_deboned_chicken, label: 擦乾去骨的大雞腿, role: intermediate}
+- {id: s_ginger_slices, label: 去皮薑片, role: intermediate}
+- {id: s_chicken_roll, label: 醃好綁捲的雞腿捲, role: intermediate}
+- {id: s_poached_chicken, label: 浸煮熟透的雞腿捲, role: intermediate}
+- {id: s_chilled_chicken, label: 冰鎮涼透的雞腿捲, role: intermediate}
+- {id: s_zao_sauce, label: 煮好放涼的醉糟汁, role: intermediate}
+- {id: s_marinated_chicken, label: 冷藏入味的紅糟雞腿捲, role: intermediate}
+- {id: s_final, label: 醉糟雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 大雞腿用紙巾擦乾表面不沖洗，沿著骨頭劃開取出腿骨；薑洗淨、去皮後切片
+  inputs: [i_chicken_leg, i_ginger]
+  outputs: [s_deboned_chicken, s_ginger_slices]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞腿肉與薑片, target: 雞腿肉表面乾爽無血水、骨頭完整剔除且肉皮連成整片；薑去皮切薄片, method: 目測}
+  note: 補寫依據：生雞肉依食安原則不沖洗，改以紙巾擦乾；S1步驟2寫薑切末而步驟4寫薑片爆香，為使做法前後一致採切片；未寫備料時間，以5分鐘計。
+- id: a2
+  technique: tech/marinate
+  term: 將去骨雞腿放入碗中，均勻抹上鹽、米酒與少許砂糖拌勻醃漬，再將雞皮朝外捲成緊實圓筒，以棉繩綁緊固定
+  inputs: [s_deboned_chicken, i_salt_marinade, i_wine_marinade, i_sugar_marinade]
+  outputs: [s_chicken_roll]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞腿捲, target: 調味料均勻覆蓋肉面，棉繩綁牢成緊實圓筒狀不鬆散, method: 目測}
+  note: 補寫依據：來源未寫拌醃與綁捲時間，依單隻雞腿操作以5分鐘計。
+- id: a3
+  technique: tech/poach
+  term: 湯鍋加水大火煮滾後轉小火，放入雞腿捲（水量須蓋過雞肉）維持微冒泡小火浸煮15分鐘，接著關火加蓋續燜15分鐘至熟透
+  inputs: [s_chicken_roll, i_water_poach]
+  outputs: [s_poached_chicken]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1800, max_s: 1800, raw: 移入燒滾的蒸鍋中蒸30分鐘, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯鍋水面, target: 水面維持將滾未滾的小氣泡，避免劇烈翻滾讓肉質變柴, method: 目測}
+  - {observe: 雞腿捲最厚處, target: 筷子能輕鬆戳透無阻力，抽出時流出的肉汁清澈不帶血色, method: 筷子測試}
+  note: 補寫依據：家中無蒸籠，將S1「蒸鍋蒸30分鐘」改寫為湯鍋小火浸煮15分鐘＋關火加蓋燜15分鐘（總加熱時間維持30分鐘對應S1，冷水煮開前約5分鐘另計於total_min）；浸煮加燜手法參照S2。
+- id: a4
+  technique: tech/wash_soak
+  term: 確認雞腿捲熟透後撈起，立刻泡入冰水中降溫至完全涼透，再撈出以紙巾擦乾表面水分並剪除棉繩
+  inputs: [s_poached_chicken, i_ice_water]
+  outputs: [s_chilled_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞腿捲手感與外皮, target: 肉捲中心完全涼透不帶餘溫，雞皮收緊彈脆且表面乾爽, method: 觸摸與目測}
+  note: 補寫依據：來源只寫「取出泡冰水」、「取出瀝乾水分」，未寫冰鎮時間，單隻雞腿捲浸泡冰水至中心涼透估約10分鐘。
+- id: a5
+  technique: tech/aromatics
+  term: 炒鍋倒入麻油小火燒熱，放入薑片煸出香氣，加入紅糟轉中火炒香，再倒入砂糖、米酒與甘草水拌勻煮開，盛入乾淨碗中放至完全涼透
+  inputs: [i_sesame_oil, s_ginger_slices, i_red_lees, i_sugar_sauce, i_wine_sauce, i_licorice_water]
+  outputs: [s_zao_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: 加入紅糟中火炒出香味，再加入其他調味料，煮開後盛出放涼, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 鍋中紅糟汁, target: 散發濃郁麻油與酒糟香、砂糖完全融化且醬汁滾沸，盛出後靜置至摸起來微涼不燙手, method: 目測與聞香}
+  note: 補寫依據：來源未寫爆香與煮開時間，估中火炒香與煮開約5分鐘（放涼可利用另一口爐浸煮與冰鎮的空檔同步靜置降溫）。
+- id: a6
+  technique: tech/marinate
+  term: 確認雞腿捲與醉糟汁皆已完全涼透後，將雞腿捲放進醉糟汁中使其均勻浸泡，加蓋密封立刻送入冰箱冷藏醃漬24小時入味
+  inputs: [s_chilled_chicken, s_zao_sauce]
+  outputs: [s_marinated_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 86400, max_s: 86400, raw: 封好移入冰箱冷藏至少一天, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿捲外觀與香氣, target: 雞皮與切面均勻染上淡紅色澤、雞皮吸飽酒糟醬香；醃漬全程保持冷藏, method: 目測與聞香}
+  note: 補寫依據：S1寫「冷藏至少一天」，具體化為24小時；務必等雞肉與醬汁雙雙涼透再入冰箱，避免變質。
+- id: a7
+  technique: tech/cut
+  term: 食用前從冰箱取出雞腿捲，輕輕撥去表面過多的紅糟顆粒，切成適口厚度的片狀或塊狀，排入盤中淋上少許醉糟汁即可上桌
+  inputs: [s_marinated_chicken]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 雞肉切面與擺盤, target: 切面紋理細嫩微潤、外圈透著淡紅糟色，整齊排盤後保持冰涼鮮嫩, method: 目測}
+  note: 補寫依據：來源只寫「撈出雞腿切片即可盛盤」，未寫切配時間，以5分鐘計。
+serving:
+  completion:
+  - {observe: 食用溫度與保存時限, target: 冰涼冷食風味最佳；上桌後勿在室溫放置超過2小時，未吃完須立即封好冷藏並於3天內食用完畢, method: null, evidence: null, note: 補寫依據：冷盤料理須嚴格控制室溫暴露時間與冷藏保存天數以確保食安。}
+  sensory_target: {color: 雞皮與肉緣呈溫潤淡紅色，切面潔白微潤, taste: 酒香醇厚、紅糟甘鮮帶微甜與麻油香, texture: 雞皮緊實脆彈、雞腿肉軟嫩多汁不柴}
+notes: {total_min: '1505', time_basis: "補寫依據：備料去骨與切薑5分鐘（a1）、抹料綁捲5分鐘（a2）、煮滾水5分鐘加小火浸煮與關火蓋燜30分鐘（a3）、泡冰水降溫10分鐘（a4）、炒香煮汁5分鐘（a5，放涼與a3/a4平行進行不重複計時）、冷藏醃漬24小時即1440分鐘（a6）、切片盛盤5分鐘（a7），合計1505分鐘（其中主動備料與爐上作業約65分鐘），屬提前備製的週末冷盤菜。"}
