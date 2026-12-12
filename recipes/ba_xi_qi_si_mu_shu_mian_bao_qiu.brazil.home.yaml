@@ -1,0 +1,177 @@
+schema_version: '1.0'
+recipe:
+  id: ba_xi_qi_si_mu_shu_mian_bao_qiu.brazil.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_xi_qi_si_mu_shu_mian_bao_qiu
+  name:
+    zh_hant: 巴西起司木薯麵包球
+    zh_hans: 巴西起司木薯面包球
+    en: "Pão de Queijo"
+  variant: 家常版
+  summary: "將牛奶、無鹽奶油與鹽煮滾後沖入樹薯粉中燙麵拌勻，待溫熱不燙手時拌入蛋液與帕瑪森乳酪成糰，壓成小圓餅以厚底平底鍋加蓋微火慢烙至兩面金黃、外脆內Ｑ。"
+  cuisine:
+  - {id: cuisine/brazilian, basis: "巴西經典國民點心起司木薯麵包球，以樹薯粉燙麵法搭配乳酪與雞蛋製成，外酥內Ｑ且不含小麥麵粉。", claim: primary, evidence: S1}
+  - {id: region/brazil, basis: "源自巴西米納斯吉拉斯一帶的傳統家庭點心做法，改以台灣家庭常見超市食材與瓦斯爐平底鍋慢烙完成。", claim: origin_claim, evidence: S2}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源配方可做 24 個小起司球，改壓成約 1.5 公分厚小圓餅約 20 個，依每人約 5 個估算為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Brazilian cheese bread (pão de queijo) - BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/brazilian-cheese-bread-pao-de-queijo"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，份量與材料比例依此頁逐項採用；將滾熱奶水奶油拌入樹薯粉燙麵後放涼，再加蛋與帕瑪森乳酪，並將烘烤改為平底鍋加蓋微火慢烙。"
+  - id: S2
+    title: "Pão de queijo - Panelinha"
+    url: "https://panelinha.com.br/receita/pao-de-queijo"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：巴西經典燙麵做法對照，確認液體煮滾沖入木薯粉燙麵、必須靜置降溫後才拌入乳酪與雞蛋以免蛋熟結塊的關鍵步驟。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_tapioca_starch
+  concept: ing/tapioca_starch
+  label: 樹薯粉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "300g tapioca flour", evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: "250ml whole milk", evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 125, unit: g, raw_text: "125g unsalted butter", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 tsp salt", evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "2 eggs", evidence: S1, status: sourced}
+- id: i_parmesan
+  concept: ing/parmesan
+  label: 帕瑪森乳酪
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: "100g parmesan grated", evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: "oil or butter for the baking sheet", evidence: S1, status: inferred, note: "補寫依據：來源寫塗烤盤用的少許油，改平底鍋分批慢烙約需 1 大匙食用油分次薄抹鍋面防沾。"}
+states:
+- {id: s_starch_ready, label: 倒入大碗中撥鬆的樹薯粉, role: intermediate}
+- {id: s_butter_cut, label: 切成小塊的無鹽奶油, role: intermediate}
+- {id: s_egg_beaten, label: 打散成蛋液的雞蛋, role: intermediate}
+- {id: s_cheese_grated, label: 刨細的帕瑪森乳酪, role: intermediate}
+- {id: s_hot_milk_butter, label: 煮滾的牛奶奶油鹽液, role: intermediate}
+- {id: s_scalded_dough, label: 拌勻燙熟的樹薯麵糊, role: intermediate}
+- {id: s_cooled_dough, label: 放涼至溫熱不燙手的麵糊, role: intermediate}
+- {id: s_cheese_dough, label: 拌入蛋液與乳酪的稠起司麵團, role: intermediate}
+- {id: s_shaped_patties, label: 壓成約 1.5 公分厚的起司小圓餅, role: intermediate}
+- {id: s_cooked_cakes, label: 兩面慢烙金黃外脆內Ｑ的起司餅, role: intermediate}
+- {id: s_final, label: 巴西起司木薯麵包球, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: "樹薯粉約兩杯半倒入大碗撥鬆備用；無鹽奶油切成約八大匙小塊，雞蛋打入小碗打散成蛋液，帕瑪森乳酪刨成約一杯細絲（或備好一杯起司粉）"
+  inputs: [i_tapioca_starch, i_butter, i_egg, i_parmesan]
+  outputs: [s_starch_ready, s_butter_cut, s_egg_beaten, s_cheese_grated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 備料碗內狀態, target: 樹薯粉鬆散無結塊、奶油成小塊、蛋液打散均勻、乳酪刨細備妥, method: 目測}
+  note: "補寫依據：來源總備料時間 20 分鐘含混合與塑形；將前端量粉、切奶油、打蛋、刨乳酪拆分估算約 5 分鐘，並改以量杯與湯匙目測表示份量。"
+- id: a2
+  technique: tech/boil
+  term: "湯鍋倒入牛奶、切塊無鹽奶油與鹽，開中火加熱邊輕攪，煮到奶油完全融化、鍋邊冒出大氣泡沸騰立刻關火"
+  inputs: [i_milk, s_butter_cut, i_salt]
+  outputs: [s_hot_milk_butter]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "bring to a boil", evidence: S1}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛奶液面, target: 奶油完全融化，鍋邊冒大泡沸騰即關火，沒有焦底或溢出, method: 目測}
+  note: "補寫依據：來源寫煮滾，250 毫升牛奶與奶油在湯鍋中火煮沸約需 4–5 分鐘，牛奶易撲鍋需在旁看顧。"
+- id: a3
+  technique: tech/combine
+  term: "將滾燙的牛奶奶油液沿大碗碗邊分兩三次緩緩沖入樹薯粉中防熱液噴濺，用耐高溫刮刀或木勺使勁拌勻，直到看不見乾粉、成團略帶顆粒狀"
+  inputs: [s_starch_ready, s_hot_milk_butter]
+  outputs: [s_scalded_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燙麵糊質地, target: 沒有乾白太白粉，呈略帶黏性與小顆粒的半透明稠糊, method: 目測與攪拌手感}
+  note: "補寫依據：來源把樹薯粉倒入離火小鍋攪拌，改為把熱液沿碗邊沖入樹薯粉碗中燙麵可防鍋底餘熱焦黏與噴濺，拌勻約需 2–3 分鐘。"
+- id: a4
+  technique: tech/rest
+  term: "將燙好的樹薯麵糊攤開在碗中靜置放涼，直到手背輕碰碗外側與麵糊表面只覺得溫熱不燙手"
+  inputs: [s_scalded_dough]
+  outputs: [s_cooled_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 900, raw: "leave to cool a little", is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊溫度, target: 觸摸呈微溫不燙手、不再冒濃熱氣, method: 手指輕觸確認}
+  note: "補寫依據：S1 寫稍放涼並攪拌降溫，S2 特別強調必須放到溫熱才加蛋以免把蛋燙熟、起司融化；室溫靜置散熱約需 10–15 分鐘。"
+- id: a5
+  technique: tech/combine
+  term: "蛋液分三到四次倒入溫涼的樹薯麵糊中，每次都拌到完全吃進麵糊再倒下一次，拌到滑順有光澤後再倒入帕瑪森乳酪拌成稠起司麵團"
+  inputs: [s_cooled_dough, s_egg_beaten, s_cheese_grated]
+  outputs: [s_cheese_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵團光澤與濃稠度, target: 蛋液完全融合不分離，麵團帶黏性與光澤，乳酪分布均勻, method: 目測}
+  note: "補寫依據：來源寫逐顆拌入蛋液至有光澤再拌入帕瑪森起司；手工分次拌勻約需 4–5 分鐘。"
+- id: a6
+  technique: tech/assemble
+  term: "雙手沾少許冷開水或用兩支湯匙防沾，挖取約一大匙半份量的起司麵團，整成略扁的圓球再輕壓成約 1.5 公分厚的小圓餅，共整理出約 20 個"
+  inputs: [s_cheese_dough]
+  outputs: [s_shaped_patties]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 小圓餅厚薄, target: 大小接近、厚度約 1.5 公分，壓得勻整方便平底鍋兩面熟透, method: 目測}
+  note: "補寫依據：來源為湯匙挖 24 小球；配合平底鍋慢烙不易夾生，改為挖成約 20 個並輕壓成約 1.5 公分厚小圓餅，塑形約 5–7 分鐘。"
+- id: a7
+  technique: tech/pan_fry
+  term: "厚底平底鍋均勻抹上極薄一層食用油，排入小圓餅留出空隙防黏連，蓋上鍋蓋以微火慢烙，每面各煎 4–5 分鐘至兩面金黃上色、側邊輕壓有彈性、中心熟透不夾生，分兩到三鍋煎完"
+  inputs: [s_shaped_patties, i_cooking_oil]
+  outputs: [s_cooked_cakes]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/very_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司餅外皮與側邊彈性, target: 兩面呈均勻金黃脆皮，側邊轉實不透明、輕按會回彈，掰開一塊確認內部拉絲Ｑ軟無麵粉生味, method: 目測、手壓彈性與掰開檢查}
+  note: "補寫依據：來源為熱烤 30 分鐘；無烘焙設備改以厚底平底鍋抹薄油加蓋微火慢烙，每面 4–5 分鐘（每鍋約 8–10 分鐘），20 個分 2–3 鍋共約 20–25 分鐘。"
+- id: a8
+  technique: tech/plate
+  term: "起鍋將煎好的巴西起司木薯餅擺入盤中，趁熱端上桌享用"
+  inputs: [s_cooked_cakes]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 表面金黃微脆、熱氣仍在，趁熱上桌, method: 目測}
+  note: "補寫依據：起鍋盛盤約 1–2 分鐘；放涼後樹薯澱粉會變硬，建議趁溫熱食用。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱吃完口感最好；沒吃完放涼後密封冷藏，兩天內用平底鍋乾煎加熱回軟再吃, method: null, evidence: null, note: "補寫依據：乳製品與蛋類點心需徹底熟透並趁熱食用，剩餘冷藏保存並加熱再吃。"}
+  sensory_target: {color: 兩面金黃帶微焦起司斑點、內裡乳白微黃, taste: 濃郁奶香與帕瑪森乳酪鹹香，淡雅不膩, texture: 外皮薄脆微酥、內裡Ｑ彈軟糯帶微微拉絲感}
+notes: {total_min: '60', time_basis: "補寫依據：備料 5 分鐘＋煮滾奶水奶油 4–5 分鐘＋沖入燙麵 2–3 分鐘＋靜置降溫 10–15 分鐘＋分次拌蛋與乳酪 4–5 分鐘＋整成小圓餅 5–7 分鐘＋平底鍋分批微火慢烙 20–25 分鐘＋盛盤 1–2 分鐘，合計約 51–67 分鐘，取約 60 分鐘，屬週末點心。"}

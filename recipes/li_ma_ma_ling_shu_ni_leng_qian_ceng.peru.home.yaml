@@ -1,0 +1,233 @@
+schema_version: '1.0'
+recipe:
+  id: li_ma_ma_ling_shu_ni_leng_qian_ceng.peru.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/li_ma_ma_ling_shu_ni_leng_qian_ceng
+  name:
+    zh_hant: 利馬馬鈴薯泥冷千層
+    zh_hans: 利马马铃薯泥冷千层
+    en: "Causa Limeña"
+  variant: 家常版
+  summary: 黃肉馬鈴薯整顆帶皮煮熟後趁熱壓泥，拌入黃甜椒泥、萊姆汁與橄欖油成金黃薯泥；鋪入襯了保鮮膜的保鮮盒中，依序疊上水煮雞胸肉絲拌美乃滋、酪梨片與薯泥，冷藏定型後切塊，頂部點綴水煮蛋片與黑橄欖。
+  cuisine:
+  - {id: cuisine/peruvian, basis: 秘魯利馬代表性冷前菜，以黃肉馬鈴薯泥拌萊姆汁、油與黃椒風味，夾入雞絲美乃滋與酪梨片分層成型。, claim: primary, evidence: S1}
+  - {id: region/peru, basis: 源自秘魯利馬的家常經典菜色，台灣家庭以黃甜椒泥替代秘魯黃辣椒醬並以一般超市可購得的黃肉馬鈴薯製作。, claim: primary, evidence: S1}
+  servings: {value: 6, status: sourced, note: "S1 步驟明確說明此份量可製作 6 份利馬馬鈴薯泥冷千層，約 4 至 6 人分食。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Causa Limeña de Pollo (Chicken-filled Layered Potato Dish) - Eat Peru"
+    url: "https://www.eatperu.com/causa-limena-de-pollo/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，6 人份配方與步驟逐項採用，材料原文與份量皆依此頁登錄；並配合家庭不辣需求以黃甜椒泥取代秘魯黃辣椒，秘魯黃辣椒醬列為選用。
+  - id: S3
+    title: "Causa limeña - Receta peruana original | RecetasGratis"
+    url: "https://www.recetasgratis.net/receta-de-causa-limena-31268.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：提供黃辣椒燙煮去皮後再製成泥的無食物調理機替代參考，以及分層組裝、黑橄欖與水煮蛋裝飾做法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 黃肉馬鈴薯
+  role: 主料
+  qty: {value: 700, unit: g, raw_text: "4 cups yellow potatoes 700 g", evidence: S1, status: sourced, note: "選黃肉馬鈴薯較接近秘魯原版綿密色澤，挑大小相近的整顆帶皮水煮。"}
+- id: i_water_potato
+  concept: ing/water
+  label: 水（煮馬鈴薯用）
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: "4 cups water 1 liter", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（煮馬鈴薯用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 teaspoon salt", evidence: S1, status: sourced}
+- id: i_chicken_breast
+  concept: ing/chicken_breast
+  label: 雞胸肉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "2 cups chicken cooked and minced, 300 g", evidence: S1, status: sourced, note: "補寫依據：S1 材料欄標示煮熟切絲雞肉 300 公克（步驟說明約 1 塊小雞胸肉可得），若購置生雞胸肉可取約 350–400 公克一大片。"}
+- id: i_water_chicken
+  concept: ing/water
+  label: 水（煮蛋、青豆與雞肉用）
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 步驟說明將雞蛋、青豆與雞胸肉水煮至熟，估算約 1 公升清水以湯鍋先煮蛋與青豆、黃甜椒，再接續水煮雞胸肉。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {qualitative: 少許, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：S1 步驟提及煮雞肉時加少許鹽與胡椒（a pinch of salt and a little pepper for cooking），取少許提味去腥。"}
+- id: i_salt_seasoning
+  concept: ing/salt
+  label: 鹽（調味用）
+  role: 調料
+  qty: {qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：S1 步驟提及煮雞肉、拌薯泥與拌內餡時各補少許鹽，依試吃結果微調。"}
+- id: i_yellow_bell_pepper
+  concept: ing/yellow_bell_pepper
+  label: 黃甜椒
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: "3 yellow peppers ají amarillo, 1/8 cup, 40 g", evidence: S1, status: sourced, note: "台灣超市不易買到新鮮秘魯黃辣椒，改用不辣的黃甜椒（約半顆去籽去白膜取 40 公克）燙軟去皮壓泥，取其金黃色澤與果香；也可以用原本的秘魯黃辣椒。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 0.25, unit: cup, raw_text: "¼ cup olive oil", evidence: S1, status: sourced, note: "約 4 大匙，也可改用味道清爽的玄米油或一般食用油。"}
+- id: i_lime
+  concept: ing/lime
+  label: 萊姆
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: "2 limes 40 g", evidence: S1, status: sourced, note: "可擠出約 40 毫升萊姆汁，也可改用台灣常見的綠檸檬。"}
+- id: i_mayonnaise
+  concept: ing/mayonnaise
+  label: 美乃滋
+  role: 調料
+  qty: {value: 150, unit: g, raw_text: "¾ cups mayonnaise 150 g", evidence: S1, status: sourced}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: "½ cup onion 60 g", evidence: S1, status: sourced, note: "台灣市場易購得紫洋蔥，切細末泡冷開水去辛辣更脆口；也可用一般黃洋蔥。"}
+- id: i_green_peas
+  concept: ing/green_peas
+  label: 青豆仁
+  role: 輔料
+  qty: {value: 75, unit: g, raw_text: "½ cup peas 75 g", evidence: S1, status: sourced}
+- id: i_avocado
+  concept: ing/avocado
+  label: 酪梨
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: "½ avocado 200 g", evidence: S1, status: sourced, note: "約半顆進口大酪梨或 1 顆台灣中小型熟酪梨（去皮去核淨重約 200 公克）。"}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 egg", evidence: S1, status: sourced}
+- id: i_black_olive
+  concept: ing/black_olive
+  label: 黑橄欖
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoons black olives", evidence: S1, status: sourced}
+- id: i_aji_amarillo_paste
+  concept: ing/aji_amarillo_paste
+  label: 秘魯黃辣椒醬
+  role: 調料
+  optional: true
+  qty: {qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：原版含秘魯黃辣椒微辣風味，為兼顧不吃辣的家人設為選用；嗜辣者分盤後可另外在自己那份佐少許秘魯黃辣椒醬或新鮮黃辣椒碎。"}
+states:
+- {id: s_potato_boiled, label: 帶皮煮熟瀝乾的黃肉馬鈴薯, role: intermediate}
+- {id: s_egg_boiled, label: 煮熟冷卻的水煮蛋, role: intermediate}
+- {id: s_peas_blanched, label: 燙熟瀝乾的青豆仁, role: intermediate}
+- {id: s_yellow_pepper_boiled, label: 燙軟的黃甜椒塊, role: intermediate}
+- {id: s_hot_water_left, label: 湯鍋原鍋熱水, role: intermediate}
+- {id: s_chicken_shredded, label: 煮熟放涼撕絲的雞胸肉, role: intermediate}
+- {id: s_onion_prepped, label: 泡水去辣擠乾的紫洋蔥末, role: intermediate}
+- {id: s_lime_juice_potato, label: 拌薯泥用的萊姆汁, role: intermediate}
+- {id: s_lime_juice_filling, label: 拌雞肉內餡用的萊姆汁, role: intermediate}
+- {id: s_avocado_sliced, label: 淋上萊姆汁防黑的酪梨片, role: intermediate}
+- {id: s_garnish_sliced, label: 切片的水煮蛋與黑橄欖, role: intermediate}
+- {id: s_potato_dough, label: 拌入黃甜椒泥與萊姆汁的金黃薯泥, role: intermediate}
+- {id: s_chicken_filling, label: 雞絲青豆美乃滋內餡, role: intermediate}
+- {id: s_causa_chilled, label: 層層壓實並冷藏定型的冷千層, role: intermediate}
+- {id: s_final, label: 利馬馬鈴薯泥冷千層, role: final}
+actions:
+- id: a1
+  technique: tech/boil
+  term: 黃肉馬鈴薯刷洗外皮保留完整不切塊，放入湯鍋加冷水與鹽，中火半蓋鍋蓋煮滾後維持溫和滾沸，煮至竹籤或筷子能輕鬆直穿中心，倒掉鍋水放在熱鍋中烘散水氣
+  inputs: [i_potato, i_water_potato, i_salt]
+  outputs: [s_potato_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "Cook half covered for at least 15 minutes until potatoes are soft", evidence: S1}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯中心, target: 筷子或竹籤能毫無阻力地直插到底、表面無水爛破裂, method: 筷子測試}
+  note: "補寫依據：S1 切塊煮 15 分鐘，本案依 補充說明 與 S3 改採整顆帶皮溫和煮熟以防薯泥過濕；整顆中型馬鈴薯煮熟約 20–25 分鐘。"
+- id: a2
+  technique: tech/boil
+  term: 另一口爐湯鍋放冷水與洗淨外殼的雞蛋，中火煮滾轉中小火續煮 10 分鐘撈出泡冷開水；最後 3 分鐘將青豆仁與去籽去白膜的黃甜椒塊同鍋燙熟軟，一起撈起瀝乾，留下鍋中熱水
+  inputs: [i_water_chicken, i_egg, i_green_peas, i_yellow_bell_pepper]
+  outputs: [s_egg_boiled, s_peas_blanched, s_yellow_pepper_boiled, s_hot_water_left]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 720, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水煮蛋與配料, target: 雞蛋滿 10 分鐘撈出泡冷水；青豆仁轉翠綠且可輕捏軟、黃甜椒外皮微鬆軟, method: 目測與手感}
+  note: "補寫依據：S1 未寫煮蛋與燙青豆秒數；全熟水煮蛋煮滾後約 10 分鐘，加上冷水煮滾與最後 3 分鐘同燙青豆與黃甜椒合計約 12–15 分鐘。先煮潔淨食材後再煮雞肉更衛生省水。"
+- id: a3
+  technique: tech/boil
+  term: 生雞胸肉用紙巾擦乾表面不沖洗，放入原湯鍋熱水中加少許鹽與黑胡椒，小火煮滾後加蓋維持微滾煮熟，確認筷子能輕鬆穿透且切開中心不見粉紅、肉汁清澈，撈出放涼後用手撕成細絲
+  inputs: [s_hot_water_left, i_chicken_breast, i_salt_seasoning, i_black_pepper]
+  outputs: [s_chicken_shredded]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞胸肉中心, target: 筷子輕鬆穿透、切開最厚處呈全白不見粉紅且肉汁清澈，放涼撕成細絲, method: 筷子測試與切開目測}
+  note: "補寫依據：S1 說明以水煮或烘烤至熟約得 300 公克雞絲；單片雞胸肉小火煮約 12–15 分鐘可熟透且不乾柴，連同放涼撕絲合計約 15–20 分鐘。"
+- id: a4
+  technique: tech/cut
+  term: 紫洋蔥切細末泡冷開水 5 分鐘去辛辣後擠乾；萊姆對切擠出萊姆汁分成兩份；酪梨去皮去核切薄片，表面滴幾滴萊姆汁防褐變；水煮蛋剝殼切圓片、黑橄欖切片備用
+  inputs: [i_red_onion, i_lime, i_avocado, i_black_olive, s_egg_boiled]
+  outputs: [s_onion_prepped, s_lime_juice_potato, s_lime_juice_filling, s_avocado_sliced, s_garnish_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 備料狀態, target: 紫洋蔥末擠乾無多餘水分、酪梨片均勻沾上少許萊姆汁保持翠綠、蛋與橄欖切片整齊, method: 目測}
+  note: "補寫依據：S1 未寫切配時間，估算洋蔥切末泡水擠乾、擠萊姆汁、切酪梨及切片裝飾約 8–10 分鐘；將萊姆汁分約三分之二給薯泥、三分之一給雞肉內餡（另滴幾滴於酪梨片防氧化）。"
+- id: a5
+  technique: tech/crush
+  term: 燙軟的黃甜椒撕去外皮，在碗中加橄欖油搗壓成細滑金黃椒泥；馬鈴薯趁微溫剝去外皮，入大碗壓泥至無顆粒，放涼至不燙手後拌入黃甜椒泥、多數萊姆汁與少許鹽，揉拌成滑順不黏手的金黃薯泥
+  inputs: [s_potato_boiled, s_yellow_pepper_boiled, i_olive_oil, s_lime_juice_potato, i_salt_seasoning]
+  outputs: [s_potato_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 金黃薯泥質地, target: 顏色呈均勻太陽黃、質地綿密可捏成團且不濕軟黏碗, method: 目測與觸感}
+  note: "補寫依據：S1 使用果汁機打椒油，改為家庭無調理機也容易成功的燙軟去皮後搗壓法（若家中有果汁機亦可直接打勻）；馬鈴薯放至微溫再拌油與萊姆汁，香氣不易散失且油脂更易乳化，整體約 8–10 分鐘。"
+- id: a6
+  technique: tech/liangban
+  term: 將放涼的雞胸肉絲、擠乾的紫洋蔥末、青豆仁、美乃滋與剩下的萊姆汁放入大碗拌勻，試吃後依需要補少許鹽，拌成濃稠滑順、碗底不出水的雞肉沙拉
+  inputs: [s_chicken_shredded, s_onion_prepped, s_peas_blanched, i_mayonnaise, s_lime_juice_filling, i_salt_seasoning]
+  outputs: [s_chicken_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞肉內餡, target: 美乃滋均勻裹住雞絲與青豆、舀起時成型不滴湯汁、鹹酸適中, method: 目測與試吃}
+  note: "補寫依據：S1 寫拌勻所有內餡材料，估算拌合與試味道約 3–5 分鐘。"
+- id: a7
+  technique: tech/assemble
+  term: 取方形保鮮盒或大碗鋪上保鮮膜並預留邊緣，先鋪一半金黃薯泥用湯匙背壓平壓實，依序鋪上雞肉沙拉內餡與酪梨薄片，再鋪上剩下另一半金黃薯泥壓實抹平，保鮮膜封好表面後送入冰箱冷藏至少 1 小時定型
+  inputs: [s_potato_dough, s_chicken_filling, s_avocado_sliced]
+  outputs: [s_causa_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3900, max_s: 4200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冷千層定型度, target: 各層貼合無空隙、冷藏滿 1 小時後輕壓表面緊實有彈性, method: 目測與輕觸}
+  note: "補寫依據：S1 用圓罐分層製作 6 個，本案依家庭便利分裝採用鋪保鮮膜的方形保鮮盒分層壓實（亦可改用圓形壓模），分層約 5–10 分鐘，冷藏定型 60 分鐘，合計約 65–70 分鐘。"
+- id: a8
+  technique: tech/plate
+  term: 取出連同保鮮膜倒扣於大平盤後撕去保鮮膜，用沾濕冷開水的菜刀切成 6 塊，每塊頂上擺放水煮蛋片與黑橄欖片點綴；吃辣者可在自己盤邊另外佐少許秘魯黃辣椒醬
+  inputs: [s_causa_chilled, s_garnish_sliced, i_aji_amarillo_paste]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面與擺盤, target: 切面分層俐落不坍塌、黃薯泥與白綠內餡層次分明，頂部裝飾完整, method: 目測}
+  note: "補寫依據：S1 說明以水煮蛋片、黑橄欖與黃辣椒絲裝飾，本案將辣味醬料改為分盤另外佐用；倒扣、切塊與擺盤約 3–5 分鐘。"
+serving:
+  completion:
+  - {observe: 食用溫度與保存, target: 冷藏取出靜置約 5 分鐘後切塊上桌，因含雞肉、酪梨與美乃滋，全程冷藏保存並於當餐吃完；若未分裝切塊，未食用完畢應立即密封冷藏並於兩天內吃完，勿在室溫久放, method: null, evidence: null, note: "補寫依據：冷食沙拉含熟禽肉與美乃滋，須嚴守冷鏈保存並在安全期限內食用完畢。"}
+  sensory_target: {color: 金黃薯泥外層亮眼，夾心呈現乳白雞絲、翠綠青豆與酪梨層次，頂部點綴黃白蛋片與烏黑橄欖, taste: 薯泥帶有清新萊姆果酸與黃甜椒清香，內餡濃郁滑順不膩口，微涼爽口, texture: 薯泥綿密緊實不糊爛，雞絲柔嫩搭配青豆與紫洋蔥微脆口感，入口層次豐富}
+notes: {total_min: '146', time_basis: "補寫依據：煮馬鈴薯 22 分鐘＋煮蛋青豆黃甜椒 13 分鐘＋煮熟雞肉放涼撕絲 18 分鐘＋切配準備 9 分鐘＋壓泥拌金黃薯泥 9 分鐘＋拌雞肉內餡 4 分鐘＋分層組裝與冷藏定型 67 分鐘＋倒扣切塊擺盤 4 分鐘，各步驟加總約 146 分鐘（兩口爐同時作業實際動手約 40 分鐘，加上冷藏 1 小時），屬週末菜。"}

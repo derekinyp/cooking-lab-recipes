@@ -627,7 +627,7 @@ ${cookLogPanel}
 </section>
 <section class="block ax-mod" id="an-mod-compare" aria-labelledby="ax-cmp-h" data-mod="compare">
   <h2 class="h2" id="ax-cmp-h">中式與西方：底層做法對比</h2>
-  <p class="zd-small">預設是中式全體對歐美料理。也可以任選兩個菜系並排比較，下面的圖會馬上換。</p>
+  <p class="zd-small">預設是中式全體對西式／異國料理。也可以任選兩個菜系並排比較，下面的圖會馬上換。</p>
   <div class="card app-panel" id="ax-cmp"></div>
   <div class="card app-panel" id="ax-cnwest"></div>
 </section>

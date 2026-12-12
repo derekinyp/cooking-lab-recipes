@@ -1,0 +1,289 @@
+schema_version: '1.0'
+recipe:
+  id: a_gen_ting_rou_xian_bing.argentina.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/a_gen_ting_rou_xian_bing
+  name:
+    zh_hant: 阿根廷肉餡餅
+    zh_hans: 阿根廷肉馅饼
+    en: "Empanadas Argentinas"
+  variant: 家常版
+  summary: 中筋麵粉揉入溫熱豬油鹽水並靜置鬆弛後擀成圓片，包入以洋蔥、紅甜椒、蒜頭、番茄、牛絞肉與孜然粉、紅甜椒粉、乾奧勒岡慢炒放涼的肉餡，再搭水煮蛋碎與青橄欖捏出花邊，放入炒鍋半鍋熱油中炸至兩面金黃酥脆，亦可用平底鍋少油慢煎。
+  cuisine:
+  - {id: cuisine/argentine, basis: "以牛絞肉、大量洋蔥、孜然粉、紅甜椒粉、水煮蛋與青橄欖作餡，包入摺邊麵皮炸熟，為阿根廷經典國民小吃。", claim: primary, evidence: S1}
+  - {id: region/argentina, basis: "源自阿根廷各省家常肉餡餅傳統做法，結合麵皮配方與門多薩等地經典肉餡配料。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源為 12 個肉餡餅份量，依每人享用 3 個估算為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Cómo hacer empanadas de carne en 5 pasos - Paulina Cocina"
+    url: "https://www.paulinacocina.net/como-hacer-empanadas-de-carne/9220"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，提供 12 個肉餡餅的牛絞肉、洋蔥、紅甜椒、蒜頭、番茄、番茄泥、青橄欖、紅甜椒粉與孜然粉份量及炒餡步驟。"
+  - id: S2
+    title: "Masa para empanadas fritas y al horno - Paulina Cocina"
+    url: "https://www.paulinacocina.net/masa-para-empanadas/21456"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源頁面內連結的自製麵皮食譜，提供中筋麵粉、油脂、水與鹽份量及製作 12 至 15 張圓皮與油炸適用說明。"
+  - id: S3
+    title: "Empanadas Mendocinas - Argentinian Empanadas - Laylita's Recipes"
+    url: "https://www.laylita.com/recipes/empanadas-mendocinas/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證與補寫依據：對照阿根廷門多薩肉餡餅做法，取其水煮蛋顆數比例、乾奧勒岡、辣椒粉選用與內餡徹底放涼再包的細節。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "500 gr de harina de trigo", evidence: S2, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 100, unit: g, raw_text: "100 gr de grasa bovina", evidence: S2, status: sourced, note: "補寫依據：S2 原文為牛油（grasa bovina），改用台灣超市與傳統市場易買到的豬油（亦可改用無鹽奶油）。"}
+- id: i_water
+  concept: ing/water
+  label: 水（麵團用）
+  role: 液體
+  qty: {value: 0.5, unit: cup, raw_text: "1/2 taza de agua", evidence: S2, status: sourced}
+- id: i_dough_salt
+  concept: ing/salt
+  label: 鹽（麵團用）
+  role: 調料
+  qty: {value: 0.5, unit: tbsp, raw_text: "1/2 cucharada de sal", evidence: S2, status: sourced}
+- id: i_ground_beef
+  concept: ing/ground_beef
+  label: 牛絞肉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "1/2 kg. de carne picada", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 cebollas", evidence: S1, status: sourced}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 紅甜椒
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: "1/2 pimiento morrón rojo", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 dientes de ajo", evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 tomate", evidence: S1, status: sourced}
+- id: i_tomato_passata
+  concept: ing/tomato_passata
+  label: 番茄泥
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "2 cdas. de puré de tomates", evidence: S1, status: sourced}
+- id: i_green_olive
+  concept: ing/green_olive
+  label: 青橄欖
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: "1 puñado de aceitunas", evidence: S1, status: inferred, note: "補寫依據：S1 寫一把橄欖（1 puñado），換算約 50 公克去籽青橄欖。"}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "3 hard boiled eggs sliced", evidence: S3, status: inferred, note: "補寫依據：S1 步驟提及可加水煮蛋但未列數量，依 S3 原文 20 個份量用 3 顆換算 12 個約用 2 顆。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "Pimentón.", evidence: S1, status: inferred, note: "補寫依據：S1 只寫 Pimentón 未標份量，依 500 公克牛絞肉搭配 1 大匙。"}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "Comino", evidence: S1, status: inferred, note: "補寫依據：S1 只寫 Comino 未標份量，依 500 公克牛絞肉搭配 1 小匙。"}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 tbs finely chopped fresh oregano", evidence: S3, status: inferred, note: "補寫依據：S3 使用新鮮奧勒岡 1 大匙，台灣家用改為超市易買的乾奧勒岡 1 小匙。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（內餡用）
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: "Sal y pimienta.", evidence: S1, status: inferred, note: "補寫依據：S1 只寫 Sal y pimienta，依 500 公克牛絞肉與蔬菜估 1 小匙，起鍋前試味道微調。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: "Sal y pimienta.", evidence: S1, status: inferred, note: "補寫依據：S1 只寫 Sal y pimienta，依 500 公克牛絞肉估 0.5 小匙。"}
+- id: i_chili_powder
+  concept: ing/chili_powder
+  label: 辣椒粉
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "2 tsp chili powder or any ground hot pepper adjust to taste", evidence: S3, status: inferred, note: "補寫依據：依 S3 加辣椒粉提味，考量家人不吃辣設為選用，想吃微辣者可另行拌入。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油（炒餡用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：S1 步驟提及鍋中放熱油（aceite caliente）但材料表未列，依炒 2 顆洋蔥估 2 大匙。"}
+- id: i_fry_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：無烤箱改採傳統油炸做法，炒鍋需約半鍋油量（約 500 毫升）才能炸出金黃酥脆外皮。"}
+states:
+- {id: s_boiled_eggs, label: 煮熟剝殼的雞蛋, role: intermediate}
+- {id: s_aromatics_cut, label: 切碎的洋蔥紅甜椒與蒜末, role: intermediate}
+- {id: s_tomato_cut, label: 切丁的番茄, role: intermediate}
+- {id: s_egg_olive_cut, label: 切碎的水煮蛋與切片青橄欖, role: intermediate}
+- {id: s_dough_kneaded, label: 揉至光滑的麵團, role: intermediate}
+- {id: s_dough_rested, label: 鬆弛完成的麵團, role: intermediate}
+- {id: s_aromatics_sweated, label: 炒軟爆香的洋蔥甜椒底, role: intermediate}
+- {id: s_beef_browned, label: 炒散變色的牛絞肉底, role: intermediate}
+- {id: s_filling_cooked, label: 煮熟並徹底放涼的肉餡, role: intermediate}
+- {id: s_dough_discs, label: 擀好的圓形麵皮, role: intermediate}
+- {id: s_empanadas_raw, label: 包好捏花邊的生肉餡餅, role: intermediate}
+- {id: s_empanadas_fried, label: 炸至金黃瀝乾的肉餡餅, role: intermediate}
+- {id: s_final, label: 阿根廷肉餡餅, role: final}
+actions:
+- id: a1
+  technique: tech/boil
+  term: 雞蛋放入湯鍋加冷水淹過蛋面，中大火煮滾後轉小火續煮至全熟，撈起泡冷水降溫並剝殼
+  inputs: [i_egg]
+  outputs: [s_boiled_eggs]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞蛋熟度, target: 蛋白與蛋黃完全凝固不流心、外殼好剝除, method: 剝殼觀察}
+  note: "補寫依據：S1 僅提加水煮蛋未寫煮法，常溫雞蛋冷水下鍋煮滾約 10–12 分鐘可確保蛋黃全熟且容易切碎。"
+- id: a2
+  technique: tech/cut
+  term: 洋蔥、紅甜椒去籽後切細丁，蒜頭切末，番茄切小丁；青橄欖切片，水煮蛋切碎備用
+  inputs: [i_onion, i_bell_pepper, i_garlic, i_tomato, i_green_olive, s_boiled_eggs]
+  outputs: [s_aromatics_cut, s_tomato_cut, s_egg_olive_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切配料顆粒, target: 洋蔥與紅甜椒大小均勻細碎、青橄欖成薄片、水煮蛋成小碎塊, method: 目測}
+  note: "補寫依據：S1 與 S3 未列備料時間，依一般家庭切洋蔥、紅甜椒、番茄、橄欖與水煮蛋速度估 10 分鐘。"
+- id: a3
+  technique: tech/boil
+  term: 湯鍋放入半杯水、豬油與麵團用鹽，小火加熱至豬油完全融化即關火（不需煮沸），倒入碗中放至溫熱不燙手後加入中筋麵粉拌勻，移到桌面揉成光滑不黏手的麵團
+  inputs: [i_water, i_lard, i_dough_salt, i_flour]
+  outputs: [s_dough_kneaded]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 360, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油脂與麵團, target: 豬油於溫鹽水中完全融化，麵團揉至表面光滑、無乾粉且不黏手, method: 目測與手感}
+  note: "補寫依據：步驟依 S2 將水、油脂與鹽加熱融化放溫後揉麵，小火融油放溫與揉麵合計約 6–7 分鐘。"
+- id: a4
+  technique: tech/rest
+  term: 將揉好的麵團放回碗中蓋上保鮮膜或乾淨濕布，室溫靜置鬆弛
+  inputs: [s_dough_kneaded]
+  outputs: [s_dough_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: "por media hora", is_guide: false, status: sourced, evidence: S2}
+  completion:
+  - {observe: 麵團鬆弛度, target: 手指輕壓麵團不會立刻回彈、質地柔軟好擀開, method: 指壓觸感}
+  note: "補寫依據：S2 明寫靜置半小時（media hora），照原文採用 30 分鐘。"
+- id: a5
+  technique: tech/aromatics
+  term: 炒鍋倒入炒餡用食用油中火燒熱，下洋蔥丁與紅甜椒丁炒至洋蔥微軟透亮，再加入蒜末炒出香氣
+  inputs: [i_cooking_oil, s_aromatics_cut]
+  outputs: [s_aromatics_sweated]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與紅甜椒, target: 洋蔥轉半透明微甜軟、蒜香散出且鍋底無焦黑, method: 目測與聞香}
+  note: "補寫依據：S1 寫炒數分鐘至洋蔥半透明再加蒜，依 2 顆洋蔥份量估中火炒約 5 分鐘。"
+- id: a6
+  technique: tech/stir_fry
+  term: 轉中大火倒入牛絞肉（不沖洗），用鍋鏟快速撥散拌炒至肉色完全轉褐且不見生紅血色
+  inputs: [s_aromatics_sweated, i_ground_beef]
+  outputs: [s_beef_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: "Subir el fuego", is_guide: true, status: sourced, evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛絞肉狀態, target: 絞肉炒散成細粒、表面完全變色不結塊、不見粉紅生肉, method: 目測}
+  note: "補寫依據：S1 寫轉大火下絞肉並撥散避免結塊；500 公克牛絞肉中大火炒散變色約 5 分鐘，生牛絞肉不必沖洗。"
+- id: a7
+  technique: tech/simmer
+  term: 加入番茄丁、番茄泥、紅甜椒粉、孜然粉、乾奧勒岡、鹽與黑胡椒拌勻，鍋蓋半掩留小縫轉小火慢煮至醬汁略收濃稠但不乾柴，試吃鹹淡後盛入大碗攤涼（若部分要吃辣可先分出不辣內餡，另一份另拌少許辣椒粉）
+  inputs: [s_beef_browned, s_tomato_cut, i_tomato_passata, i_sweet_paprika, i_cumin_powder, i_dried_oregano, i_salt, i_black_pepper, i_chili_powder]
+  outputs: [s_filling_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 1200, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡與湯汁, target: 香料均勻裹附肉末、湯汁微稠不滲水、肉餡完全涼透（可冷藏冰透更好包）, method: 目測與試吃}
+  note: "補寫依據：S1 寫半蓋鍋蓋煮約半小時，針對 500 公克絞肉取小火慢煮 15 分鐘加攤涼 5 分鐘合計 20 分鐘；依 S3 加乾奧勒岡並將辣椒粉設為選用。"
+- id: a8
+  technique: tech/cut
+  term: 鬆弛好的麵團分成十二等份揉圓，工作台撒少許手粉，將每顆小麵團擀成直徑約十二公分、厚約一毫米的圓片，亦可改用市售大張水餃皮或餡餅皮替代
+  inputs: [s_dough_rested]
+  outputs: [s_dough_discs]
+  tool: tool/cutting_board
+  params:
+    duration: {min_s: 720, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵皮大小與厚度, target: 十二張麵皮呈直徑約十二公分圓片、厚薄均勻約一毫米、重疊處撒粉不沾黏, method: 目測}
+  note: "補寫依據：S2 說明分成約乒乓球大小再擀成約 1 毫米厚、12–15 張圓皮；依 12 張圓片手工擀製估 12 分鐘。"
+- id: a9
+  technique: tech/assemble
+  term: 取一張圓麵皮，中央放約一大匙半徹底放涼的肉餡，再放上切碎水煮蛋與切片青橄欖，邊緣抹少許清水後對摺成半月形，手指壓緊並沿邊緣捏出麻花花邊或用叉子壓出壓紋封緊
+  inputs: [s_dough_discs, s_filling_cooked, s_egg_olive_cut]
+  outputs: [s_empanadas_raw]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 720, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 封口密合度, target: 餅皮呈飽滿半月形，邊緣花邊或叉紋壓緊無裂縫、內餡不滲汁外露, method: 目測與輕按}
+  note: "補寫依據：S1 與 S3 均強調內餡徹底放涼後才包以防麵皮軟破；包製 12 個並捏花邊估 12 分鐘。"
+- id: a10
+  technique: tech/deep_fry
+  term: 炒鍋倒入約半鍋食用油中火加熱，用乾燥竹筷插入油鍋底部見筷邊冒出細密小泡時，一次沿鍋邊輕滑入三到四個肉餡餅，身體微退防油濺，中火炸至兩面金黃酥脆且全熟後以漏勺撈起置於紙巾瀝油；亦可改用平底鍋少油加蓋小火慢煎兩面至金黃
+  inputs: [s_empanadas_raw, i_fry_oil]
+  outputs: [s_empanadas_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油溫與餅皮色澤, target: 插入乾燥竹筷冒細密小泡，餡餅外皮兩面呈均勻金黃酥脆、浮起且內餡熱透, method: 筷子試泡與目測}
+  note: "補寫依據：無烤箱改採阿根廷傳統油炸做法；分三批共 12 個，每批炸約 2–3 分鐘加上熱油與瀝油合計約 10 分鐘，並補充平底鍋少油慢煎替代方式。"
+- id: a11
+  technique: tech/plate
+  term: 將炸好瀝乾餘油的肉餡餅擺盤，趁熱上桌享用
+  inputs: [s_empanadas_fried]
+  outputs: [s_final]
+  tool: tool/strainer
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 表面酥脆不油膩、趁溫熱上桌食用, method: 目測}
+  note: "補寫依據：瀝油擺盤約 1 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌時小心內餡燙口；未吃完放涼後密封冷藏，兩天內用平底鍋乾煎復熱脆皮再吃, method: null, evidence: null, note: "補寫依據：肉餡餅現炸最酥脆，剩餘需冷藏保存並徹底復熱。"}
+  sensory_target: {color: 外皮金黃酥香帶微泡感、內餡紅褐油潤, taste: 牛絞肉鮮香融合焦甜洋蔥與孜然、紅甜椒粉的溫暖辛香，夾帶青橄欖微鹹與蛋香, texture: 外皮咬下酥脆帶嚼勁、內餡濕潤多汁不乾柴}
+notes: {total_min: '123', time_basis: "補寫依據：煮水煮蛋 12 分鐘、切配蔬果蛋橄欖 10 分鐘、融油揉麵 6 分鐘、麵團靜置鬆弛 30 分鐘、炒香洋蔥甜椒蒜末 5 分鐘、炒散牛絞肉 5 分鐘、加番茄香料慢煮與攤涼 20 分鐘、擀十二張圓皮 12 分鐘、包餡捏花邊 12 分鐘、分批油炸與瀝油 10 分鐘、擺盤 1 分鐘，合計 123 分鐘，屬週末菜。"}

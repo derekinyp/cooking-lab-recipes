@@ -39,7 +39,7 @@ GRP_EIGHT = "中華八大菜系"
 GRP_LOCAL = "中式地方菜"
 GRP_JP = "日式料理"
 GRP_KR = "韓國料理"
-GRP_WEST = "歐美料理"
+GRP_WEST = "西式／異國料理"
 GRP_TOP = [GRP_HOME, GRP_EIGHT, GRP_LOCAL, GRP_JP, GRP_KR, GRP_WEST]
 
 EIGHT = ["川菜", "粵菜", "魯菜", "蘇菜", "浙菜", "閩菜", "湘菜", "徽菜"]
@@ -76,7 +76,7 @@ WEST_OTHER_EUROPE = {
     "德國", "奧地利", "瑞士", "希臘", "葡萄牙", "荷蘭",
     "瑞典", "比利時", "俄羅斯", "波蘭", "匈牙利", "挪威",
 }
-WEST_AMERICAS = {"美國", "秘魯", "墨西哥"}
+WEST_AMERICAS = {"美國", "秘魯", "墨西哥", "巴西", "阿根廷", "加勒比海"}
 
 # ── 風味輪廓推導規則（使用 canonical ingredient IDs）───────────────────────
 _NUMB_INGS = {
@@ -205,7 +205,7 @@ class TaxonomyStore:
         if cid.startswith("cuisine/korean"):
             return (GRP_KR, None)
 
-        # 4. 歐美料理（group == 西菜）
+        # 4. 西式／異國料理（group == 西菜）
         entry = self.cuis_by_id.get(cid) or {}
         if entry.get("group") == "西菜":
             zh = entry.get("zh") or cid.split("/")[-1]

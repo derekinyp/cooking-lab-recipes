@@ -1,0 +1,267 @@
+schema_version: '1.0'
+recipe:
+  id: hai_di_du_li_nan_gua_tang.caribbean.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/hai_di_du_li_nan_gua_tang
+  name:
+    zh_hant: 海地獨立南瓜湯
+    zh_hans: 海地独立南瓜汤
+    en: "Haitian Soup Joumou"
+  variant: 家常版
+  summary: 牛腩塊先以萊姆汁、蒜薑、百里香與巴西里醃漬入味，煎香後小火慢燉至軟爛，拌入電鍋蒸軟壓泥的香甜南瓜、紅蘿蔔、馬鈴薯、洋蔥、西洋芹與高麗菜，最後下彎管通心粉煮熟並淋上新鮮萊姆汁提味，煮成金黃濃郁的海地經典節慶濃湯。
+  cuisine:
+  - {id: cuisine/caribbean, basis: "海地代表性節慶濃湯，以醃漬牛肉、蒸煮壓泥的南瓜、根莖蔬菜、高麗菜、短麵與萊姆汁同煮而成，屬加勒比海經典料理。", claim: primary, evidence: S1}
+  - {id: region/caribbean.haiti, basis: "源自海地每年一月一日獨立紀念日必吃的傳統湯品，為海地家常與節慶代表菜。", claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源標示為 8 人份，依台灣家庭一鍋連湯帶料與通心粉當作主餐的份量，換算約為 6 人份；材料份量維持主來源整份配方不拆零碎。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Savory Thoughts〈Soup Joumou (Haitian Squash Soup)〉"
+    url: "https://www.savorythoughts.com/soup-joumou-haitian-squash-soup/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，採用其爐上版配方份量、逐字材料原句與兩小時慢燉牛肉、煮軟南瓜打泥再下蔬菜與彎管通心粉之流程。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_brisket
+  concept: ing/beef_brisket
+  label: 牛腩塊
+  role: 主料
+  qty: {value: 454, unit: g, raw_text: "1 lb. Beef cubes", evidence: S1, status: sourced}
+- id: i_pumpkin
+  concept: ing/pumpkin
+  label: 南瓜
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: "1 Butternut squash about 2 ½ – 3 lbs.", evidence: S1, status: inferred, note: "補寫依據：主來源為 1 顆約 2.5 至 3 磅冬南瓜，換算約 1130 至 1360 公克，取中間值約 1200 公克（約 1 顆中型台灣南瓜或栗子南瓜）。"}
+- id: i_macaroni
+  concept: ing/macaroni
+  label: 彎管通心粉
+  role: 主料
+  qty: {value: 3, unit: cup, raw_text: "3 cups Macaroni", evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: "1 lb. Fresh vegetable 8 blend", evidence: S1, status: inferred, note: "補寫依據：主來源使用 1 磅（約 454 公克）市售綜合湯用蔬菜包，台灣改以常見紅蘿蔔、馬鈴薯、洋蔥與西洋芹合計約 454 公克拆配，紅蘿蔔佔約 150 公克（約 1 小根）。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: "1 lb. Fresh vegetable 8 blend", evidence: S1, status: inferred, note: "補寫依據：自 1 磅綜合湯用蔬菜包拆配約 150 公克（約 1 顆中型馬鈴薯）。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: "1 lb. Fresh vegetable 8 blend", evidence: S1, status: inferred, note: "補寫依據：自 1 磅綜合湯用蔬菜包拆配約 100 公克（約半顆中型洋蔥）。"}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 54, unit: g, raw_text: "1 lb. Fresh vegetable 8 blend", evidence: S1, status: inferred, note: "補寫依據：自 1 磅綜合湯用蔬菜包拆配約 54 公克（約 1 根西洋芹）。"}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 3, unit: cup, raw_text: "3 cups Shredded cabbage", evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tablespoon fresh ginger chopped", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 Garlic cloves", evidence: S1, status: sourced}
+- id: i_lime_marinade
+  concept: ing/lime
+  label: 萊姆（醃肉用）
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: "Juice from 2 lemons or limes", evidence: S1, status: sourced, note: "補寫依據：主來源共使用 2 顆檸檬或萊姆汁，步驟一明確取 1 顆份用來醃牛肉，若買不到萊姆可改用檸檬。"}
+- id: i_lime_finish
+  concept: ing/lime
+  label: 萊姆（起鍋提味用）
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: "Juice from 2 lemons or limes", evidence: S1, status: sourced, note: "補寫依據：主來源於下麵前加入另一顆檸檬或萊姆汁提亮酸香，可改用檸檬。"}
+- id: i_thyme
+  concept: ing/thyme
+  label: 百里香
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源用切碎新鮮鼠尾草 1 小匙，台灣一般超市較難買到新鮮鼠尾草，改用超市易購得的百里香（新鮮或乾燥皆可）1 小匙替代，若買得到也可使用原本的鼠尾草。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoon Fresh parsley", evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoon olive oil", evidence: S1, status: sourced}
+- id: i_bouillon_cube
+  concept: ing/bouillon_cube
+  label: 高湯塊
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: "1 tablespoon Better than bouillon vegetable paste", evidence: S1, status: inferred, note: "補寫依據：主來源使用 1 大匙美式蔬菜濃縮高湯膏，台灣一般超市改用 1 顆蔬菜或雞肉風味高湯塊替代，亦可改用原本的高湯膏。"}
+- id: i_veg_stock
+  concept: ing/stock_light
+  label: 蔬菜高湯
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: "2 cups Vegetable broth", evidence: S1, status: sourced}
+- id: i_water_beef
+  concept: ing/water
+  label: 水（燉牛肉用）
+  role: 液體
+  qty: {value: 8, unit: cup, raw_text: "10 cups Water plus extra for cooking", evidence: S1, status: sourced, note: "補寫依據：主來源總計 10 杯水中，步驟二明確以 8 杯水加水燉煮牛肉，烹煮期間視水位酌量補水防乾。"}
+- id: i_water_puree
+  concept: ing/water
+  label: 水（打南瓜泥用）
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: "10 cups Water plus extra for cooking", evidence: S1, status: sourced, note: "補寫依據：主來源總計 10 杯水中，步驟三明確以 2 杯水搭配蔬菜高湯將南瓜攪打成泥。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（醃肉用）
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: "Salt and pepper to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫鹽與胡椒適量，454 公克牛腩先以約 1 小匙鹽抓醃入底味。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "Salt and pepper to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫鹽與胡椒適量，醃肉時抓入約半小匙現磨黑胡椒。"}
+- id: i_chili_fresh
+  concept: ing/chili_fresh
+  label: 新鮮紅辣椒（選用）
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源未列辣椒，依海地傳統及佐證 S2 加入 1 顆整顆辣椒取果香不切破；台灣較難取得蘇格蘭帽辣椒，改用新鮮紅辣椒替代並設為選用，不吃辣可省略。"}
+- id: i_salt_adjust
+  concept: ing/salt
+  label: 鹽（起鍋微調用）
+  role: 調料
+  optional: true
+  qty: {qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：高湯塊已帶鹹味，起鍋前試湯鹹度後再視需要補少許鹽。"}
+states:
+- {id: s_beef_marinated, label: 擦乾醃漬入味的牛腩塊與醃汁, role: intermediate}
+- {id: s_pumpkin_cut, label: 洗淨去籽切塊的南瓜, role: intermediate}
+- {id: s_veg_cut, label: 切好的紅蘿蔔、馬鈴薯、洋蔥與西洋芹, role: intermediate}
+- {id: s_cabbage_shredded, label: 洗淨切絲的高麗菜, role: intermediate}
+- {id: s_beef_seared, label: 煎香上色的牛腩塊, role: intermediate}
+- {id: s_beef_simmered, label: 燉至軟爛的牛腩與濃郁肉湯, role: intermediate}
+- {id: s_pumpkin_soft, label: 電鍋蒸熟軟透的南瓜塊, role: intermediate}
+- {id: s_pumpkin_puree, label: 滑順金黃南瓜泥, role: intermediate}
+- {id: s_soup_with_veg, label: 拌入南瓜泥與蔬菜燉軟的濃湯, role: intermediate}
+- {id: s_soup_finished, label: 煮熟通心粉並提味完成的濃湯, role: intermediate}
+- {id: s_final, label: 海地獨立南瓜湯, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 牛腩塊不沖洗，用餐巾紙徹底擦乾表面水分，放入大碗加入一顆萊姆擠出的汁、拍碎蒜頭、切碎薑末、百里香、巴西里、鹽與黑胡椒抓勻，蓋好放冰箱冷藏醃漬至少三十分鐘（可冷藏醃六至八小時或隔夜更入味）
+  inputs: [i_beef_brisket, i_lime_marinade, i_garlic, i_ginger, i_thyme, i_parsley, i_salt, i_black_pepper]
+  outputs: [s_beef_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 28800, raw: "Marinate for 6-8 hours or overnight.", is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛腩塊表面, target: 均勻裹上萊姆汁與香草蒜薑醃料，呈現微濕潤入味狀態, method: 目測}
+  note: "補寫依據：主來源寫冷藏醃 6–8 小時或隔夜，同頁簡便做法亦寫最少 30 分鐘；本案採至少 30 分鐘（1800 秒）以上並於家中冷藏操作，且生肉不沖洗只擦乾。"
+- id: a2
+  technique: tech/cut
+  term: 趁醃肉空檔備料：南瓜刷淨外皮、對半剖開挖除籽囊並切塊；紅蘿蔔與馬鈴薯去皮切一口大小塊狀；洋蔥切絲或丁、西洋芹切段或切片；高麗菜洗淨切絲備用
+  inputs: [i_pumpkin, i_carrot, i_potato, i_onion, i_celery, i_cabbage]
+  outputs: [s_pumpkin_cut, s_veg_cut, s_cabbage_shredded]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 根莖菜與高麗菜, target: 紅蘿蔔與馬鈴薯大小相近好同熟，高麗菜切成細絲, method: 目測}
+  note: "補寫依據：主來源未單獨拆分切菜時間，依南瓜去籽切塊與四種蔬菜備料估計約 15 分鐘（900 秒）。"
+- id: a3
+  technique: tech/sear
+  term: 取出醃好的牛腩塊稍微瀝除表面多餘醃汁（剩餘醃汁保留）；深湯鍋開中火燒熱後倒入橄欖油，將牛腩塊沿鍋邊輕放入鍋，鍋蓋保持半蓋防油噴濺，煎至各面呈金黃微焦香
+  inputs: [s_beef_marinated, i_olive_oil]
+  outputs: [s_beef_seared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛腩表面, target: 各面均勻煎出焦黃色澤並釋出肉香, method: 目測與聞香}
+  note: "補寫依據：主來源材料列 2 大匙橄欖油但爐上步驟略寫煎肉細節，補寫熱油煎上色約 5–7 分鐘並加註防油噴濺提醒。"
+- id: a4
+  technique: tech/simmer_covered
+  term: 沿鍋邊緩慢倒入剩餘醃汁與八杯水防熱油濺起，開中大火煮滾後撈掉表面浮沫，鍋蓋留一小縫半蓋轉小火慢燉約兩小時（中途記得看水位，若太乾再補少許熱水），直到牛腩塊用筷子能輕鬆穿透、切開中心不見粉紅且剩約兩杯濃郁肉湯
+  inputs: [s_beef_seared, i_water_beef]
+  outputs: [s_beef_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Add 8 cups of water, and cook on medium-high covering the pan halfway. Cook the meat for 2 hours... Reduce the heat to low.", evidence: S1}
+    duration: {min_s: 7200, max_s: 7200, raw: "Cook the meat for 2 hours.", is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛腩塊熟度, target: 筷子能輕鬆穿透牛腩，切開中心不見粉紅、肉汁清澈, method: 筷子試戳與目測}
+  - {observe: 鍋內湯量, target: 湯汁濃縮至約剩兩碗深度且油亮濃郁, method: 目測}
+  note: "補寫依據：燉煮 2 小時與最後約剩 2 杯湯汁照主來源 S1；補寫防噴濺、撈浮沫、中途巡水位與筷子熟度判斷。"
+- id: a5
+  technique: tech/steam
+  term: 燉牛肉期間，將切塊南瓜放入電鍋內鍋，外鍋加約一杯半水按下開關蒸煮，開關跳起後再悶十分鐘，確認用筷子能輕鬆穿透南瓜塊即熟軟
+  inputs: [s_pumpkin_cut]
+  outputs: [s_pumpkin_soft]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 1800, max_s: 2100, raw: "Meanwhile, cook the squash until fork through (about 35 minutes).", is_guide: true, status: inferred}
+  completion:
+  - {observe: 南瓜塊質地, target: 筷子或叉子一戳即輕鬆穿透、瓜肉鬆軟, method: 筷子測試}
+  note: "補寫依據：主來源為煮軟南瓜約 35 分鐘，本案改用台灣家庭電鍋平行蒸軟（外鍋 1.5 杯水蒸至跳起再悶 10 分鐘，合計約 30–35 分鐘），可免顧火且省去過多煮水。"
+- id: a6
+  technique: tech/crush
+  term: 蒸熟的南瓜略放涼後若想口感更滑順可先用湯匙刮除硬皮，再連皮或取果肉移入大調理碗，分次拌入兩杯蔬菜高湯與兩杯水，以壓泥器或大湯匙仔細壓成滑順金黃南瓜泥（若有果汁機或手持調理棒亦可分批打勻成泥）
+  inputs: [s_pumpkin_soft, i_veg_stock, i_water_puree]
+  outputs: [s_pumpkin_puree]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 南瓜泥質地, target: 與蔬菜高湯及清水充分融合成均勻滑順、無大塊結粒的金黃濃泥, method: 目測與攪拌手感}
+  note: "補寫依據：主來源寫用果汁機打勻，改為家庭無果汁機也能用碗與湯匙壓泥、或自行用果汁機分批打泥，估約 5–6 分鐘。"
+- id: a7
+  technique: tech/simmer
+  term: 將金黃南瓜泥倒入燉軟的牛肉湯鍋拌勻，放入高湯塊、紅蘿蔔塊、馬鈴薯塊、洋蔥、西洋芹與高麗菜絲，轉中火煮滾後邊煮邊攪拌防黏鍋底，續煮約十分鐘至根莖蔬菜開始轉軟
+  inputs: [s_beef_simmered, s_pumpkin_puree, i_bouillon_cube, s_veg_cut, s_cabbage_shredded]
+  outputs: [s_soup_with_veg]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "Pour the mixture into the meat, stir. Add the bouillon paste and vegetables, cook for 10 minutes. Stir constantly.", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "cook for 10 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯色與蔬菜, target: 湯底呈濃郁金黃色且無焦底，蔬菜與高麗菜絲煮出甜味並開始變軟, method: 目測}
+  note: "補寫依據：時間與攪拌動作照主來源 S1 採用 10 分鐘；補寫中火保持微滾且勤攪拌避免南瓜沉底燒焦。"
+- id: a8
+  technique: tech/simmer
+  term: 擠入第二顆萊姆汁拌勻，接著放入彎管通心粉；若想多一層微辣果香，可在此時放入一整顆洗淨擦乾的新鮮紅辣椒（千萬不要切破，以免整鍋過辣），轉中小火不加蓋續煮十至十二分鐘，期間時常攪拌防通心粉黏底，煮到通心粉熟透、馬鈴薯與紅蘿蔔皆鬆軟，起鍋前夾出整顆辣椒並試喝鹹淡酌補少許鹽
+  inputs: [s_soup_with_veg, i_lime_finish, i_macaroni, i_chili_fresh, i_salt_adjust]
+  outputs: [s_soup_finished]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "Add the juice from the other lemon or lime, then add the noodles. Cook for 10 minutes. Stir.", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "Cook for 10 minutes.", is_guide: false, status: sourced}
+  completion:
+  - {observe: 通心粉與根莖菜, target: 通心粉膨脹熟透無硬芯，紅蘿蔔與馬鈴薯用筷子輕夾即透, method: 試吃與筷子測試}
+  - {observe: 湯味, target: 帶清爽萊姆果酸與南瓜自然甜味，鹹淡剛好, method: 試喝}
+  note: "補寫依據：下萊姆汁與麵煮 10 分鐘照主來源 S1，依一般乾燥彎管通心粉熟度留 10–12 分鐘彈性；選用整顆辣椒不切破取香照佐證 S2。"
+- id: a9
+  technique: tech/plate
+  term: 關火稍微靜置兩分鐘讓濃湯微稠融合，盛入深湯碗中趁熱上桌
+  inputs: [s_soup_finished]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯碗與溫度, target: 每碗皆有牛腩、根莖蔬菜、高麗菜與通心粉，湯面油亮金黃並趁熱上桌, method: 目測}
+  note: "補寫依據：主來源寫趁熱配麵包享用，靜置與盛碗估 2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌配麵包或白飯享用；未吃完的放涼後密封冷藏，兩三天內再次加熱煮沸再吃，復熱時因通心粉會吸湯變稠，可補少許熱水拌開, method: null, evidence: null, note: "補寫依據：牛肉與澱粉湯品需完全煮熟並趁熱食用，剩湯冷藏保存並徹底復熱。"}
+  sensory_target: {color: 湯底呈現飽滿金黃橘色，表面泛著細緻油光, taste: 南瓜清甜與牛肉醇厚交融，尾韻帶有萊姆果酸與百里香、蒜薑清香, texture: 牛腩軟嫩一咬就化，蔬菜鬆軟吸湯，彎管通心粉彈牙滑口，湯汁濃而不膩}
+notes: {total_min: '193', time_basis: "補寫依據：冷藏醃肉至少 30 分鐘＋切菜備料 15 分鐘＋煎香牛腩 6 分鐘＋加水慢燉牛腩 120 分鐘（期間同步電鍋蒸南瓜 35 分鐘與壓泥 5 分鐘，不重複計入總時長）＋拌入南瓜泥與蔬菜續煮 10 分鐘＋加萊姆汁與通心粉煮熟 10 分鐘＋靜置盛碗 2 分鐘，合計約 193 分鐘，屬週末燉煮大湯菜。"}

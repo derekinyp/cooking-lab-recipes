@@ -1,0 +1,232 @@
+schema_version: '1.0'
+recipe:
+  id: ba_yi_ya_ye_nai_hong_zong_lu_you_hai_xian_guo.brazil.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_yi_ya_ye_nai_hong_zong_lu_you_hai_xian_guo
+  name:
+    zh_hant: 巴伊亞椰奶紅棕櫚油海鮮鍋
+    zh_hans: 巴伊亚椰奶红棕榈油海鲜锅
+    en: "Moqueca Baiana"
+  variant: 家常版
+  summary: 白肉魚塊與去殼鮮蝦先以萊姆汁、蒜末與鹽冷藏醃漬，厚底鍋用橄欖油拌炒紅甜椒粉與薑黃粉調色提香，再依序鋪入洋蔥圈、彩椒圈、番茄片與魚塊，淋上椰奶加蓋小火悶煮至蔬菜軟透、魚肉轉不透明，最後放入鮮蝦煮至轉紅捲曲並撒上香菜，搭配熱白飯享用。
+  cuisine:
+  - {id: cuisine/brazilian, basis: "以白肉魚、鮮蝦、萊姆、椰奶、洋蔥、甜椒、番茄與香菜同煮成鍋，屬巴西經典海鮮燉菜做法。", claim: primary, evidence: S1}
+  - {id: region/brazil.bahia, basis: "結合巴西東北巴伊亞地區最具代表性的椰奶與紅棕櫚油風味（台灣家用以橄欖油配紅甜椒粉與薑黃粉替代）。", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "S1 標明為 4 人份（Serves 4），白肉魚 700 公克配去殼鮮蝦 300 公克，搭配白飯足夠 4 人享用。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Our 10 best: Brazilian recipes | Food | The Guardian"
+    url: "https://www.theguardian.com/lifeandstyle/2014/jun/07/10-best-brazilian-recipes"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源（Moqueca de peixe e camarao 條目），依此採用 4 人份白肉魚 700 公克、去殼鮮蝦 300 公克、萊姆 4 顆、紫洋蔥 3 顆、甜椒 2 顆、番茄 5 顆、番茄糊 1 大匙、蒜頭 3 瓣、椰奶 400 毫升、香菜 1 大把與冷壓初榨橄欖油份量及基本調味。"
+  - id: S2
+    title: "Moqueca rápida de peixe - Panelinha"
+    url: "https://panelinha.com.br/receita/moqueca-rapida-de-peixe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：巴西本地食譜，參考其去皮白肉魚塊、雙色甜椒與不翻攪魚塊、加蓋悶煮約 15 分鐘的做法，並依此補入選用新鮮紅辣椒。"
+  - id: S3
+    title: "Brazilian Fish Stew (Moqueca Baiana) - RecipeTin Eats"
+    url: "https://www.recipetineats.com/brazilian-fish-stew-moqueca-baiana/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：參考其以紅甜椒粉搭配橄欖油取代不易取得之紅棕櫚油的家庭替代做法，以及搭配白飯上桌的吃法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_fish
+  concept: ing/white_fish_fillet
+  label: 白肉魚塊（鱸魚塊或鯛魚片）
+  role: 主料
+  qty: {value: 700, unit: g, raw_text: "4 steaks bone-in steaks from a large, flat fish (halibut, plaice, turbot, etc), each weighing about 175g", evidence: S1, status: sourced, note: "S1 原為 4 塊各約 175 公克之帶骨扁魚排（合計約 700 公克），台灣家庭改用超市或市場容易買到的去刺鱸魚塊或鯛魚片；亦可用比目魚等肉質緊實的白肉魚。"}
+- id: i_shrimp
+  concept: ing/white_shrimp
+  label: 去殼鮮蝦
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "300g raw king or tiger prawns, peeled (but leave the tail on) and deveined", evidence: S1, status: sourced}
+- id: i_lime
+  concept: ing/lime
+  label: 萊姆
+  role: 調料
+  qty: {value: 4, unit: piece, raw_text: "4 limes", evidence: S1, status: sourced, note: "2 顆擠汁用於醃漬與起鍋提味，另 2 顆切瓣佐餐；台灣若買不到萊姆可用檸檬替代。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: "3 garlic cloves, minced finely with a big pinch of salt", evidence: S1, status: sourced}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: "3 red onions, sliced", evidence: S1, status: sourced}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 彩椒（紅、黃或青甜椒）
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 green peppers, sliced", evidence: S1, status: sourced, note: "S1 用 2 顆青椒切片，台灣家庭可選紅椒與黃椒或青椒各 1 顆切圈配色。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 5, unit: piece, raw_text: "5 vine-ripened tomatoes, roughly chopped", evidence: S1, status: sourced, note: "依 S1 用 5 顆中型番茄，改切片方便分層鋪鍋；若台灣牛番茄個頭較大可用 3–4 顆。"}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp tomato puree", evidence: S1, status: sourced}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 60, unit: ml, raw_text: "120ml extra virgin olive oil", evidence: S1, status: inferred, note: "補寫依據：S1 總油量為 120 毫升，其中一半用於裹粉煎魚；本家常版省去煎魚步驟採直接分層悶煮，僅取 S1 步驟二所述一半油量 60 毫升（約 4 大匙），並搭配紅甜椒粉與薑黃粉替代紅棕櫚油；也可以用原本的紅棕櫚油。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: null, evidence: S3, status: inferred, note: "補寫依據：紅棕櫚油台灣難買，依 S3 替代方式與 4 人份 60 毫升油量比例，補入紅甜椒粉 2 小匙調出橘紅色澤與柔和甜椒香。"}
+- id: i_ground_turmeric
+  concept: ing/ground_turmeric
+  label: 薑黃粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：配合紅甜椒粉模擬紅棕櫚油的金黃暖色澤與微辛底蘊，依一般 4 人份燉鍋用量補寫 0.5 小匙。"}
+- id: i_coconut_milk
+  concept: ing/coconut_milk
+  label: 椰奶
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: "1 x 400ml tin of coconut milk", evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 1, unit: handful, raw_text: "A big handful of coriander, chopped", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: "Salt and pepper", evidence: S1, status: inferred, note: "補寫依據：S1 寫三大瓣蒜配一大撮鹽，另於燉煮時調味；合計約 1.5 小匙（醃漬海鮮用 0.5 小匙，燉湯時用 1 小匙並依個人口味微調）。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: "Salt and pepper", evidence: S1, status: inferred, note: "補寫依據：S1 僅寫鹽與胡椒未列克數，依 4 人份海鮮份量估醃漬與煮湯合計約 0.5 小匙。"}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 新鮮紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依 S2 巴西傳統做法補入新鮮紅辣椒 1 根；為符合家庭預設不辣口味設為選用，切圈另盛小碟供嗜辣者自行添加。"}
+- id: i_rice
+  concept: ing/steamed_rice
+  label: 白飯
+  role: 主食
+  qty: {value: 4, unit: bowl, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：S1 說明搭配白飯上桌，依 4 人份估算熟白飯 4 碗。"}
+states:
+- {id: s_fish_prepped, label: 擦乾切大塊的白肉魚, role: intermediate}
+- {id: s_shrimp_prepped, label: 去殼開背擦乾的鮮蝦, role: intermediate}
+- {id: s_lime_juice_marinade, label: 醃漬用的一半萊姆汁, role: intermediate}
+- {id: s_lime_juice_finish, label: 起鍋前用的一半萊姆汁, role: intermediate}
+- {id: s_lime_wedges, label: 佐餐用萊姆瓣, role: intermediate}
+- {id: s_garlic_marinade, label: 醃漬用的一半蒜末, role: intermediate}
+- {id: s_garlic_base, label: 爆香用的一半蒜末, role: intermediate}
+- {id: s_veg_rings, label: 切好的紫洋蔥圈、彩椒圈與番茄片, role: intermediate}
+- {id: s_cilantro_base, label: 入鍋悶煮用的香菜碎, role: intermediate}
+- {id: s_garnish_herbs_chili, label: 起鍋撒用的香菜碎與另放辣椒圈, role: intermediate}
+- {id: s_fish_marinated, label: 冷藏醃漬入味的魚塊, role: intermediate}
+- {id: s_shrimp_marinated, label: 冷藏醃漬入味的鮮蝦, role: intermediate}
+- {id: s_spiced_oil_base, label: 炒出橘紅色澤與香氣的蒜香香料底油, role: intermediate}
+- {id: s_layered_pot, label: 分層鋪好蔬菜與魚塊的厚底鍋, role: intermediate}
+- {id: s_fish_simmered, label: 淋椰奶小火悶熟的魚塊與軟嫩蔬菜, role: intermediate}
+- {id: s_seafood_cooked, label: 鮮蝦轉紅捲曲、魚肉熟透的椰奶海鮮鍋, role: intermediate}
+- {id: s_final, label: 巴伊亞椰奶紅棕櫚油海鮮鍋, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 白肉魚塊與去殼留尾、開背去腸泥的鮮蝦都不沖洗，直接用廚房紙巾輕壓擦乾表面水分，魚肉切成約四至五公分大塊；兩顆萊姆榨汁分成兩半，另兩顆切瓣；蒜頭切末分成兩半；紫洋蔥去皮切圓圈、彩椒去籽切圓圈、番茄切片；香菜洗淨擦乾切碎分成兩份，選用的新鮮紅辣椒洗淨切圈另盛小碟
+  inputs: [i_fish, i_shrimp, i_lime, i_garlic, i_red_onion, i_bell_pepper, i_tomato, i_cilantro, i_chili]
+  outputs: [s_fish_prepped, s_shrimp_prepped, s_lime_juice_marinade, s_lime_juice_finish, s_lime_wedges, s_garlic_marinade, s_garlic_base, s_veg_rings, s_cilantro_base, s_garnish_herbs_chili]
+  tool: tool/knife
+  params:
+    duration: {min_s: 720, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 海鮮與蔬菜, target: 魚塊與鮮蝦表面乾爽不濕滑，魚塊大小均勻不易煮散；洋蔥、彩椒與番茄厚薄一致方便鋪層, method: 目測}
+  note: "補寫依據：備料包含處理海鮮去腸泥擦乾、擠萊姆汁與切配洋蔥彩椒番茄，依一般家庭備料速度估算約 12 分鐘；魚蝦不沖洗直接擦乾以降低生鮮交叉污染風險。"
+- id: a2
+  technique: tech/marinate
+  term: 將魚塊與鮮蝦分別放進兩個碗中，平均淋入醃漬用的一半萊姆汁、一半蒜末、三分之一份量的鹽與少許黑胡椒輕輕拌勻，蓋好送進冰箱冷藏醃十五分鐘
+  inputs: [s_fish_prepped, s_shrimp_prepped, s_lime_juice_marinade, s_garlic_marinade, i_salt, i_black_pepper]
+  outputs: [s_fish_marinated, s_shrimp_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚塊與鮮蝦, target: 表面均勻裹上萊姆汁與蒜末，全程在冰箱冷藏保持低溫新鮮, method: 目測}
+  note: "補寫依據：依家庭衛生與海鮮保鮮原則，將 S1 室溫醃漬改為冰箱冷藏 15 分鐘，避免海鮮在室溫久放變質或魚肉被酸汁醃過頭而變粉。"
+- id: a3
+  technique: tech/aromatics
+  term: 厚底鍋開中小火倒入特級初榨橄欖油，放入爆香用蒜末與番茄糊拌炒至飄出香氣且蒜末呈淡金黃色，轉微火拌入紅甜椒粉與薑黃粉炒出均勻橘紅金黃色澤後先關火
+  inputs: [i_evoo, s_garlic_base, i_tomato_paste, i_sweet_paprika, i_ground_turmeric]
+  outputs: [s_spiced_oil_base]
+  tool: tool/heavy_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 150, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 底油與香料色澤, target: 油色轉為亮麗橘紅色、散發甜椒與蒜香，粉料無結塊也沒有焦黑發苦, method: 目測與聞香}
+  note: "補寫依據：來源原用橄欖油與紅棕櫚油，本做法改用橄欖油配紅甜椒粉與薑黃粉，轉微火炒勻約 2.5–3 分鐘取 3 分鐘以免香料粉焦苦；先關火方便下一動作安全鋪料。"
+- id: a4
+  technique: tech/assemble
+  term: 將一半的紫洋蔥圈、彩椒圈與番茄片平鋪在炒好香料底油的鍋底，接著整齊擺上冷藏取出的醃魚塊（鮮蝦先留冰箱冷藏），再將剩餘一半的洋蔥圈、彩椒圈與番茄片鋪蓋在魚塊上方，撒上入鍋用香菜碎
+  inputs: [s_spiced_oil_base, s_veg_rings, s_fish_marinated, s_cilantro_base]
+  outputs: [s_layered_pot]
+  tool: tool/heavy_pot
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內分層, target: 蔬菜上下兩層把魚塊包夾在中間，擺放平穩緊實且香菜均勻撒在表面, method: 目測}
+  note: "補寫依據：依經典巴伊亞鋪層法操作，分層鋪排約 2 分鐘；鮮蝦先續留冰箱冷藏，待魚塊悶煮後段再下鍋。"
+- id: a5
+  technique: tech/simmer_covered
+  term: 沿鍋邊緩緩倒入椰奶防止噴濺，均勻撒上剩餘鹽與黑胡椒，開中火煮至鍋邊液體開始冒出細泡後蓋上鍋蓋，轉小火慢悶十五至二十分鐘，期間不要拿鍋鏟翻攪，偶爾輕輕端起鍋子左右搖晃防黏底
+  inputs: [s_layered_pot, i_coconut_milk, i_salt, i_black_pepper]
+  outputs: [s_fish_simmered]
+  tool: tool/heavy_pot
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚塊與蔬菜, target: 洋蔥與彩椒變軟熟透、番茄釋出湯汁與椰奶融合成橘紅色湯底，魚塊表面轉不透明, method: 目測}
+  note: "補寫依據：S2 悶煮 15 分鐘、傳統分層燉煮約 15–20 分鐘；煮滾前先中火約 2 分鐘再轉小火悶煮合計約 18 分鐘，不翻攪可保持魚塊完整。"
+- id: a6
+  technique: tech/simmer_covered
+  term: 打開鍋蓋，將冰箱取出的鮮蝦連同醃汁均勻鋪在最上層，重新蓋上鍋蓋以小火續煮三至五分鐘，開蓋後淋入起鍋前用的一半萊姆汁，輕晃鍋身讓湯汁勻和並試喝一小口調整鹹淡
+  inputs: [s_fish_simmered, s_shrimp_marinated, s_lime_juice_finish]
+  outputs: [s_seafood_cooked]
+  tool: tool/heavy_pot
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鮮蝦熟度, target: 鮮蝦全部轉成亮橘紅色且蝦身緊實捲曲，完全不見半透明生肉, method: 目測}
+  - {observe: 魚塊熟度, target: 魚肉完全轉成雪白不透明、筷子一撥即能輕鬆分開，中心不帶生感且湯汁鹹淡適中, method: 筷子測試與試吃}
+  note: "補寫依據：S1 寫加蝦蓋鍋續煮 3–5 分鐘至蝦轉粉紅；確認魚肉與鮮蝦皆完全熟透再關火。"
+- id: a7
+  technique: tech/plate
+  term: 關火後在海鮮鍋表面撒上剩餘香菜碎，把切好的萊姆瓣與另盛小碟的新鮮辣椒圈放在旁邊，連鍋趁熱端上桌，搭配電鍋煮好的熱白飯一起享用
+  inputs: [s_seafood_cooked, s_garnish_herbs_chili, s_lime_wedges, i_rice]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 整體賣相與溫度, target: 橘紅椰奶湯汁油亮、魚塊完整、鮮蝦紅潤、香菜翠綠，熱騰騰上桌配白飯, method: 目測}
+  note: "補寫依據：撒料擺盤與盛飯約 1–2 分鐘；辣椒圈另盛小碟讓不吃辣與嗜辣家人各自調整。"
+serving:
+  completion:
+  - {observe: 上桌與保存提醒, target: 趁熱當餐吃完；若有剩菜須待放涼後立即密封冷藏，隔餐徹底煮滾再吃，不要反覆加熱以免海鮮變老或變質, method: null, evidence: null, note: "補寫依據：海鮮料理講求鮮度與食安，建議當餐食用完畢並注意冷藏復熱原則。"}
+  sensory_target: {color: 湯汁呈溫潤亮麗的橘紅色，點綴紅黃彩椒、白肉魚塊、亮紅鮮蝦與翠綠香菜, taste: 椰奶溫潤香濃，融合番茄酸甜、蒜香與萊姆清新果酸，紅甜椒粉與薑黃粉帶來柔和辛香而不辣, texture: 魚塊細嫩完整不碎散，鮮蝦彈牙鮮甜，蔬菜軟嫩入味，湯汁淋白飯滑順下飯}
+notes: {total_min: '55', time_basis: "補寫依據：備料切配 12 分鐘＋冰箱冷藏醃漬 15 分鐘＋炒香調色底油 3 分鐘＋分層鋪料 2 分鐘＋淋椰奶煮滾並加蓋小火悶煮 18 分鐘＋放蝦煮熟調味 4 分鐘＋撒香菜盛飯上桌 1 分鐘，合計約 55 分鐘，屬週末菜。"}

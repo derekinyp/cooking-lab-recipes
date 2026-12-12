@@ -37,7 +37,7 @@ def cards(html):
     g = part(html, '<ul class="dish-grid', '</ul>')
     return re.findall(r'<li class="dish-card.*?</li>', g, re.S)
 hc, sc = cards(home), cards(shop)
-ok(len(hc) == 442 and len(sc) == 442, f'卡片數：首頁 {len(hc)}、買菜頁 {len(sc)}')
+ok(len(hc) == 465 and len(sc) == 465, f'卡片數：首頁 {len(hc)}、買菜頁 {len(sc)}')
 strip = lambda c: re.sub(r'<button type="button" class="zd-btn[^"]*sl-pick.*?</button>', '', c)
 ok(all(strip(s) == h for h, s in zip(hc, sc)), '買菜頁的卡片除了加入按鈕外，和首頁卡片不同')
 ok(all(s.count('sl-pick') == 1 for s in sc) and all('sl-pick' not in h for h in hc), '買菜頁每張卡片應有 1 個加入按鈕，首頁不該有')
@@ -79,7 +79,7 @@ with sync_playwright() as p:
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'pinyin' not in m.text and 'Failed to load resource' not in m.text else None)   # 直接開檔案時讀音表載不到是已知現象
         pg.goto(URL); pg.wait_for_load_state('load'); pg.wait_for_timeout(300)
         ok(pg.locator('#finder').is_visible(), f'{label}: 找菜區沒顯示')
-        ok(vis(pg) == 442, f'{label}: 卡片應有 442 張，實際 {vis(pg)}')
+        ok(vis(pg) == 465, f'{label}: 卡片應有 465 張，實際 {vis(pg)}')
         ok(pg.locator('#sl-fab').is_hidden(), f'{label}: 沒選菜時浮動按鈕不該出現')
         # ---------- 3 篩選：連動數字 ----------
         open_filters(pg)
@@ -90,7 +90,7 @@ with sync_playwright() as p:
         ok(all(after[k] == expected_n(pg, *k) for k in after), f'{label}: 勾「豬肉」後選項數字沒有隨條件更新')
         ok(any(after[k] != base[k] for k in after if k[0] != 'ing'), f'{label}: 勾「豬肉」後其他欄的數字完全沒變')
         n_pork = vis(pg)
-        ok(n_pork == after[('ing', '豬肉')] and 0 < n_pork < 442, f'{label}: 勾「豬肉」後卡片數 {n_pork}，選項數字 {after[("ing", "豬肉")]}')
+        ok(n_pork == after[('ing', '豬肉')] and 0 < n_pork < 465, f'{label}: 勾「豬肉」後卡片數 {n_pork}，選項數字 {after[("ing", "豬肉")]}')
         # ---------- 2 篩選後加入 ----------
         first = visible_slugs(pg)[0]
         pg.locator(f'.sl-pick[data-s="{first}"]').click()
@@ -114,7 +114,7 @@ with sync_playwright() as p:
         ok(vis(pg) == n_pork, f'{label}: 清除搜尋後應回到只篩選的結果')
         # 全部清空
         pg.locator('#finder .f-reset').click(); pg.wait_for_timeout(200)
-        ok(vis(pg) == 442, f'{label}: 清除全部條件後卡片應全部顯示')
+        ok(vis(pg) == 465, f'{label}: 清除全部條件後卡片應全部顯示')
         # ---------- 3 父子同步 ----------
         E8, YUE, CHUAN = '中華八大菜系', '中華八大菜系/粵菜', '中華八大菜系/川菜'
         kids = [v for n, v in all_opts(pg) if n == 'grp' and v.startswith(E8 + '/')]

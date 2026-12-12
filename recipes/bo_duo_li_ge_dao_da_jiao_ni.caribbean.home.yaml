@@ -1,0 +1,189 @@
+schema_version: '1.0'
+recipe:
+  id: bo_duo_li_ge_dao_da_jiao_ni.caribbean.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_duo_li_ge_dao_da_jiao_ni
+  name:
+    zh_hant: 波多黎各搗大蕉泥
+    zh_hans: 波多黎各捣大蕉泥
+    en: "Mofongo"
+  variant: 家常版
+  summary: 未熟青香蕉去皮切厚段，用炒鍋半鍋油中火半煎炸至金黃軟熟，趁熱放入大碗與蒜末、橄欖油、奶油、少許鹽及煎脆的培根碎搗勻，壓入小碗倒扣成圓頂，周圍淋上滾燙雞高湯趁熱享用。
+  cuisine:
+  - {id: cuisine/caribbean, basis: "以半煎炸未熟青香蕉趁熱搗碎，拌入大量蒜香油脂與酥脆豬肉配料，屬加勒比海經典澱粉主食做法。", claim: primary, evidence: S1}
+  - {id: region/caribbean.puerto_rico, basis: "波多黎各代表性家常菜，傳統將炸綠大蕉與蒜末、炸豬皮在木臼中搗勻塑成圓頂並佐熱雞高湯上桌。", claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源標示為 2 人份（用 3 根綠大蕉），本食譜依 4 人份將主料與拌料等比例換算為 2 倍（半煎炸用油維持炒鍋半鍋足夠分批炸熟即可）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Traditional Puerto Rican Mofongo (25 Minutes!) | Salima's Kitchen"
+    url: "https://salimaskitchen.com/mofongo/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整列出綠大蕉、炸油、橄欖油、蒜瓣、炸豬皮、室溫奶油份量，以及鹽調味、大碗或研缽搗勻、小碗倒扣塑成圓頂與佐雞高湯、香菜萊姆淋醬作法。"
+  - id: S2
+    title: "My First-Friend Malu's Puerto Rican Mofongo – Familia Kitchen"
+    url: "https://familiakitchen.com/malus-mofongo-puerto-rico/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照其先將蒜末、橄欖油與鹽搗成醬再分批拌入炸大蕉與酥脆肉料，以及壓實塑成圓球狀的家常流程。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_green_banana
+  concept: ing/green_banana
+  label: 未熟青香蕉
+  role: 主料
+  qty: {value: 6, unit: piece, raw_text: "3 green plantains", evidence: S1, status: sourced, note: "補寫依據：主來源 2 人份用 3 根綠大蕉，依 4 人份等比例換算為 6 根；台灣一般市場買不到綠大蕉，改用傳統市場或果菜攤可買到的全青未熟香蕉，也可以用原本的綠大蕉。"}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根片
+  role: 輔料
+  qty: {value: 180, unit: g, raw_text: "1 cup chicharrón (crispy pork skin)", evidence: S1, status: inferred, note: "補寫依據：主來源 2 人份用 1 杯炸豬皮（4 人份約 2 杯），台灣一般超市難買現成炸豬皮，改以約 6 片培根（約 180 公克）乾煎至酥脆切碎替代；也可以用原本的炸豬皮。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 8, unit: clove, raw_text: "4–5 garlic cloves", evidence: S1, status: sourced, note: "補寫依據：主來源 2 人份用 4–5 瓣，依 4 人份等比例換算取 8 瓣，剁成蒜末使用。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "1 tbsp olive oil", evidence: S1, status: sourced, note: "補寫依據：主來源 2 人份用 1 大匙，依 4 人份等比例換算為 2 大匙。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "1 tbsp butter, room temperature", evidence: S1, status: sourced, note: "補寫依據：主來源 2 人份用 1 大匙室溫軟化奶油，依 4 人份等比例換算為 2 大匙。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 480, unit: ml, raw_text: "2 cups vegetable oil", evidence: S1, status: sourced, note: "補寫依據：主來源用 2 杯（約 480 毫升）蔬菜油炸製，4 人份改以炒鍋半鍋油分批半煎炸，油量不需加倍即足夠淹過香蕉段一半以上。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源材料清單未列，於作法寫 Add salt to taste；因培根與雞高湯皆有鹹度，4 人份先估 0.5 小匙（約 2.5 公克），搗勻後試吃調整。"}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 480, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源材料清單未列，於作法結尾提及 serve with chicken broth；依 4 人份每盤周圍淋約半飯碗（120 毫升）熱高湯估算 480 毫升。"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  optional: true
+  qty: {value: 15, unit: g, qualitative: 少許, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源於盛盤段落提及 cilantro，4 人份估 1 小把約 15 公克切碎（約 2 大匙），可依喜好省略。"}
+- id: i_lime
+  concept: ing/lime
+  label: 萊姆
+  role: 調料
+  optional: true
+  qty: {value: 0.5, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源於盛盤段落提及 lime juice，4 人份估半顆擠汁（約 1 大匙），也可改用檸檬或省略。"}
+- id: i_olive_oil_drizzle
+  concept: ing/olive_oil
+  label: 橄欖油（淋醬用）
+  role: 油脂
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源於盛盤段落提及與香菜、萊姆汁調勻的 olive oil，4 人份估 1 大匙，若省去香菜萊姆淋醬則可不用。"}
+states:
+- {id: s_banana_prepped, label: 去皮切段並擦乾的青香蕉, role: intermediate}
+- {id: s_garlic_minced, label: 剁好的蒜末, role: intermediate}
+- {id: s_bacon_cut, label: 切小片的培根, role: intermediate}
+- {id: s_herb_prepped, label: 切碎的香菜與對切萊姆, role: intermediate}
+- {id: s_bacon_crisped, label: 煎脆吸油並切碎的培根碎, role: intermediate}
+- {id: s_banana_fried, label: 半煎炸至金黃軟熟的青香蕉段, role: intermediate}
+- {id: s_broth_hot, label: 煮滾保溫的熱雞高湯, role: intermediate}
+- {id: s_mashed_mix, label: 搗勻蒜香油脂與培根碎的青香蕉泥, role: intermediate}
+- {id: s_herb_drizzle, label: 拌勻的香菜萊姆橄欖油淋醬, role: intermediate}
+- {id: s_final, label: 波多黎各搗大蕉泥, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 青香蕉切去頭尾，沿果皮縱向淺劃一刀剝去外皮，切約二到三公分厚段並用紙巾徹底擦乾；蒜頭去膜剁成蒜末，培根切小片；香菜洗淨擦乾切碎、萊姆對切備用
+  inputs: [i_green_banana, i_garlic, i_bacon, i_cilantro, i_lime]
+  outputs: [s_banana_prepped, s_garlic_minced, s_bacon_cut, s_herb_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青香蕉與配料, target: 青香蕉切段厚薄一致且表面乾爽無水氣，蒜末細勻、培根成小片, method: 目測與觸摸}
+  note: "補寫依據：主來源備料時間包含在總計 15 分鐘內；6 根青香蕉剝皮切段擦乾與切蒜末、培根、香菜約需 8 分鐘。"
+- id: a2
+  technique: tech/pan_fry
+  term: 平底鍋不放油，開中小火放入培根片慢慢煸煎至表面金黃焦脆，撈起鋪在紙巾上吸油，稍涼後剁成細脆的培根碎備用
+  inputs: [s_bacon_cut]
+  outputs: [s_bacon_crisped]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 培根色澤與口感, target: 油脂充分逼出、呈深金黃酥脆狀且不焦苦, method: 目測與筷子輕壓確認脆度}
+  note: "補寫依據：以煎脆培根碎替代主來源之炸豬皮；約 180 公克培根中小火乾煎逼油至酥脆需 6–8 分鐘。"
+- id: a3
+  technique: tech/deep_fry
+  term: 炒鍋倒入半鍋食用油開中火加熱，以乾燥木筷子插入油中見筷尖冒出細密氣泡判斷油溫，確認青香蕉段表面乾爽後分批沿鍋邊輕滑下鍋並略退防油濺，中火半煎炸至兩面金黃且筷子可輕鬆穿透，撈起放紙巾上吸油；炸完即關火放涼油鍋
+  inputs: [s_banana_prepped, i_cooking_oil]
+  outputs: [s_banana_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: "over medium heat", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "about 10 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 青香蕉外色與熟度, target: 外層呈金黃微酥，筷子插入中心能輕鬆穿透無硬心, method: 目測與筷子測試}
+  note: "補寫依據：火力與單批約 10 分鐘照主來源；改用家庭炒鍋半鍋油分兩批半煎炸，估 10–12 分鐘，並以筷子冒細泡代替油溫量測、強調擦乾防油濺與關火放涼油鍋。"
+- id: a4
+  technique: tech/simmer
+  term: 湯鍋倒入雞高湯，開中火煮至滾燙後轉小火保溫備用
+  inputs: [i_chicken_stock]
+  outputs: [s_broth_hot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞高湯湯面, target: 煮至滾沸冒熱氣並維持溫熱, method: 目測}
+  note: "補寫依據：主來源提及上桌搭配熱雞高湯，480 毫升雞高湯中火煮滾約 3–4 分鐘。"
+- id: a5
+  technique: tech/crush
+  term: 趁青香蕉仍溫熱，先在大碗內放入蒜末、橄欖油、室溫軟化奶油與少許鹽，用擀麵杖或大湯匙背面壓拌成蒜香油泥，再分批加入炸好的青香蕉段與煎脆培根碎搗勻，保留些許顆粒感並試吃微調鹹度
+  inputs: [s_banana_fried, s_garlic_minced, s_bacon_crisped, i_olive_oil, i_butter, i_salt]
+  outputs: [s_mashed_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 青香蕉泥質地與味道, target: 蒜香與油脂均勻包覆、拌入培根碎後能捏合成團且略帶顆粒口感，鹹淡適中, method: 目測與試吃}
+  note: "補寫依據：主來源說明可用大碗與木勺背面搗勻代替研缽，分批加入 6 根青香蕉與配料搗拌試味約 4–5 分鐘；若覺偏乾可舀一兩匙熱雞高湯同搗。"
+- id: a6
+  technique: tech/liangban
+  term: 在小碗內將香菜碎、擠出的萊姆汁與少許橄欖油拌勻成清香淋醬（不吃香菜或想吃原味可省）
+  inputs: [s_herb_prepped, i_olive_oil_drizzle]
+  outputs: [s_herb_drizzle]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 淋醬, target: 香菜碎均勻沾裹萊姆汁與橄欖油，香氣清新, method: 目測}
+  note: "補寫依據：依主來源盛盤時淋上香菜、萊姆汁與橄欖油之說明補成獨立涼拌步驟，約 1–2 分鐘。"
+- id: a7
+  technique: tech/plate
+  term: 取小飯碗內壁略抹薄油，將青香蕉泥分成四份依序壓實填入小碗再倒扣於深盤中央成圓頂狀，沿盤邊緩緩淋入滾燙雞高湯防噴濺，頂端依喜好點綴少許香菜萊姆油，趁熱上桌
+  inputs: [s_mashed_mix, s_broth_hot, s_herb_drizzle]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 圓頂挺立不散、周圍有溫熱清澈高湯，整盤熱騰騰上桌, method: 目測}
+  note: "補寫依據：照主來源填碗倒扣成圓頂與淋高湯之作法，4 人份塑形倒扣與淋湯約 3 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用，外帶培根的酥香與溫熱綿密口感最明顯；未吃完放涼密封冷藏，兩天內以平底鍋加少許高湯小火加熱熟透吃完, method: null, evidence: null, note: "補寫依據：主來源強調趁熱新鮮現吃口感最佳，冷掉後澱粉會變硬且培根失去脆度。"}
+  sensory_target: {color: 金黃帶琥珀焦香碎點，周圍襯微亮清澈雞高湯與翠綠香菜點綴, taste: 濃郁蒜香與奶香包裹青香蕉溫潤澱粉甜味，夾帶培根鹹鮮，淋上高湯與萊姆香菜油後醇厚不膩, texture: 外型紮實挺立、入口綿密帶微Ｑ顆粒感，咬得到酥脆培根碎，拌著熱高湯濕潤順口}
+notes: {total_min: '38', time_basis: "補寫依據：備料切配 8 分鐘＋乾煎培根碎 7 分鐘＋分批半煎炸青香蕉 11 分鐘＋煮熱雞高湯 3 分鐘＋大碗搗勻調味 5 分鐘＋拌香菜萊姆油 1 分鐘＋壓碗倒扣盛盤 3 分鐘，合計 38 分鐘。"}

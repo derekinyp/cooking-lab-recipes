@@ -53,8 +53,11 @@ tradition:
     - {id: cuisine/hungarian, zh: 匈牙利菜, alt: [匈牙利式], en: Hungarian cuisine, group: 西菜, source: SELF, note: "第 10 批 2026-12-04"}
     - {id: cuisine/norwegian, zh: 挪威菜, alt: [挪威式], en: Norwegian cuisine, group: 西菜, source: SELF, note: "第 11 批 2026-12-04"}
     - {id: cuisine/russian, zh: 俄羅斯菜, alt: [俄式], en: Russian cuisine, group: 西菜, source: SELF, note: "第 8 批 2026-12-04"}
-    - {id: cuisine/levantine, zh: 黎凡特菜, alt: [黎凡特, 中東菜, 黎巴嫩菜], en: Levantine cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第四批 2026-12-12；篩選歸歐美料理下的「黎凡特」細分"}
+    - {id: cuisine/levantine, zh: 黎凡特菜, alt: [黎凡特, 中東菜, 黎巴嫩菜], en: Levantine cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第四批 2026-12-12；篩選歸西式／異國料理下的「黎凡特」細分"}
     - {id: cuisine/danish, zh: 丹麥菜, alt: [丹麥式], en: Danish cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第五批 2026-12-12"}
+    - {id: cuisine/brazilian, zh: 巴西菜, alt: [巴西式], en: Brazilian cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第七批 2026-12-12；篩選歸西式／異國料理下的「美洲」細分"}
+    - {id: cuisine/argentine, zh: 阿根廷菜, alt: [阿根廷式], en: Argentine cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第七批 2026-12-12；篩選歸西式／異國料理下的「美洲」細分"}
+    - {id: cuisine/caribbean, zh: 加勒比海菜, alt: [加勒比菜, 牙買加菜, 波多黎各菜, 古巴菜, 海地菜], en: Caribbean cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第七批 2026-12-12；牙買加、波多黎各、古巴、海地以 region 細分；篩選歸西式／異國料理下的「美洲」細分"}
 region:
   scheme: region
   ccas2018_note: "34 個省級地域（含港澳台），對齊 CCAS18；各地入選名菜清單見 catalogs/ccas2018（待 K4 補齊）"
@@ -125,5 +128,13 @@ region:
     - {id: region/levant.lebanon, zh: 黎巴嫩, broader: region/levant}
     - {id: region/levant.jordan, zh: 約旦, broader: region/levant}
     - {id: region/denmark, zh: 丹麥, note: "世界二十大缺口第五批 2026-12-12"}
+    - {id: region/brazil, zh: 巴西, note: "世界二十大缺口第七批 2026-12-12"}
+    - {id: region/brazil.bahia, zh: 巴伊亞, broader: region/brazil}
+    - {id: region/argentina, zh: 阿根廷, note: "世界二十大缺口第七批 2026-12-12"}
+    - {id: region/caribbean, zh: 加勒比海, note: "加勒比海島國（牙買加、波多黎各、古巴、海地一帶）2026-12-12"}
+    - {id: region/caribbean.jamaica, zh: 牙買加, broader: region/caribbean}
+    - {id: region/caribbean.puerto_rico, zh: 波多黎各, broader: region/caribbean}
+    - {id: region/caribbean.cuba, zh: 古巴, broader: region/caribbean}
+    - {id: region/caribbean.haiti, zh: 海地, broader: region/caribbean}
     - {id: region/japan, zh: 日本}
     - {id: region/korea, zh: 韓國}

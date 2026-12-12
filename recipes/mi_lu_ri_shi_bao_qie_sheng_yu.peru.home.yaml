@@ -1,0 +1,218 @@
+schema_version: '1.0'
+recipe:
+  id: mi_lu_ri_shi_bao_qie_sheng_yu.peru.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mi_lu_ri_shi_bao_qie_sheng_yu
+  name:
+    zh_hant: 秘魯日式薄切生魚
+    zh_hans: 秘鲁日式薄切生鱼
+    en: "Tiradito"
+  variant: 家常版
+  summary: 生食級白肉魚擦乾冷藏後逆紋斜刀薄切平鋪於冰盤，淋上以黃甜椒泥、萊姆汁、蒜薑香菜浸漬濾淨調製的冰涼金黃柑橘醬汁，不加洋蔥並於上桌前一刻才淋醬立刻享用，可搭配水煮地瓜片與玉米粒。
+  cuisine:
+  - {id: cuisine/peruvian, basis: "源自秘魯海岸融合日本生魚刀工與秘魯柑橘、黃辣椒醬汁的經典料理，生魚切薄片後上桌前才淋醬，與酸橘汁醃魚不同且不放洋蔥。", claim: primary, evidence: S1}
+  - {id: region/peru, basis: "秘魯利馬及沿海地區最具代表性的開胃冷盤，菜系與經典配料（黃色椒泥、萊姆柑橘汁、地瓜與玉米）皆源自秘魯。", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "主來源頁面明確標示 Porciones 4（4 人份），使用 500 公克生魚片搭配 400 公克黃椒製成醬汁，可直接供應 4 人作為前菜或冷盤。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Cómo preparar tiradito al ají amarillo (VIDEO) - Buenazo"
+    url: "https://buenazo.pe/recetas/entradas/tiradito-aji-amarillo-receta-paso-paso-video-1133"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源：秘魯食譜網站完整 4 人份配方，含水煮去皮黃辣椒打泥、以蒜頭、西洋芹、薑、香菜梗、冰塊與鹽浸漬萊姆汁濾淨調醬，以及魚肉斜刀薄片與地瓜、玉米擺盤作法；本版依台灣採買條件改以黃甜椒替代不辣、紅辣椒改選用，並依經典薄切生魚不放洋蔥規範省略紅洋蔥。"
+  - id: S2
+    title: "Tiradito Recipe - Eat Peru"
+    url: "https://www.eatperu.com/tiradito-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：英文秘魯料理食譜，確認薄切白肉魚配萊姆、黃辣椒泥、蒜、香菜與水煮地瓜、全程不放洋蔥且冷藏備用之經典結構；份量與數字不混用。"
+  - id: S3
+    title: "Tiradito - Peruvian sashimi with chili sauce - Caroline's Cooking"
+    url: "https://www.carolinescooking.com/tiradito/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：補充說明魚肉須買生食級並先冷藏定型再逆紋斜切、切好先冰盤冷藏、醬汁加入薑蒜與柑橘汁調勻後於上桌前一刻才淋醬並立刻享用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_white_fish_fillet
+  concept: ing/white_fish_fillet
+  label: 生食級白肉魚片
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "500 gramos de filetes de pescado (lenguado, lengüeta, ojo de uva, cojinova, entre otros pescados blancos)", evidence: S1, status: sourced, note: "台灣超市或水產店購買明確標示生食級的白肉魚片如鯛魚、海鱺或鱸魚，亦可改用生食級鮭魚，全程冷藏並以紙巾擦乾不沖洗。"}
+- id: i_yellow_bell_pepper
+  concept: ing/yellow_bell_pepper
+  label: 黃甜椒
+  role: 醬汁基底
+  qty: {value: 400, unit: g, raw_text: "400 gramos de ajíes amarillos (8-10 unidades aprox.)", evidence: S1, status: sourced, note: "台灣一般超市易購得 2 大顆黃甜椒替代秘魯黃辣椒，水煮去皮打泥做成不辣的金黃醬汁；若想做原味微辣也可以用原本的秘魯黃辣椒或秘魯黃辣椒醬。"}
+- id: i_lime
+  concept: ing/lime
+  label: 萊姆
+  role: 酸味調料
+  qty: {value: 20, unit: piece, raw_text: "20 limones o cantidad al gusto", evidence: S1, status: sourced, note: "秘魯當地小萊姆體積如乒乓球大小、20 顆約榨出大半碗汁；台灣綠萊姆個頭較大，可取 5 至 6 顆榨出約 150 毫升汁液，手邊沒有也可改用黃檸檬或台灣有籽檸檬。"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 0.25, unit: handful, raw_text: "¼ de atado de culantro (hojas y tallos)", evidence: S1, status: sourced, note: "補寫依據：約台灣市場小把香菜的四分之一把（約 15 公克），洗淨後莖葉分開，香菜梗入柑橘汁浸泡提香後濾除，香菜葉切碎留作點綴。"}
+- id: i_red_chili
+  concept: ing/chili_fresh
+  label: 新鮮紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 3, unit: piece, raw_text: "3 ajíes limo rojos, sin venas ni pepas", evidence: S1, status: sourced, note: "秘魯檸檬紅辣椒的台灣常見替代品；預設不放以維持完全不辣，嗜辣者可去籽去白膜切細末後另外拌入自己盤中。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 6, unit: clove, raw_text: "6 dientes de ajo chancados", evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 香料
+  qty: {value: 40, unit: g, raw_text: "1 tallo de apio cortado", evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 pedazo de kion (jengibre) cortado y chancado", evidence: S1, status: sourced, note: "補寫依據：約拇指大小一塊（約 15 公克），去皮拍裂切段入萊姆汁浸泡提香後濾除。"}
+- id: i_ice_cube
+  concept: ing/ice_cube
+  label: 冰塊
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "1-2 cubos de hielo", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: true, raw_text: "Sal", evidence: S1, status: inferred, note: "補寫依據：來源只寫 Sal，依 500 公克魚片與醬汁份量估約 1 小匙，調汁與撒魚片分次使用並試味調整。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: true, raw_text: "Aceite vegetal", evidence: S1, status: inferred, note: "補寫依據：來源寫與煮軟去皮黃椒打成泥時加最少量的食用油助乳化，400 公克黃甜椒約需 2 大匙清爽食用油或特級初榨橄欖油。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：來源步驟寫於鍋中加水煮沸黃甜椒，估約 1000 毫升清水供湯鍋水煮黃甜椒與搭配的地瓜、玉米使用。"}
+- id: i_sweet_potato
+  concept: ing/sweet_potato
+  label: 地瓜
+  role: 配菜
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "Camote amarillo", evidence: S1, status: inferred, note: "補寫依據：來源配菜列有 Camote amarillo 但未標顆數，4 人份估取中型黃肉地瓜 1 條切片水煮放涼。"}
+- id: i_corn
+  concept: ing/corn
+  label: 玉米
+  role: 配菜
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "Choclo desgranado", evidence: S1, status: inferred, note: "補寫依據：台灣常見甜玉米或白玉米 1 根切段水煮後剝粒放涼，替代較難買到的秘魯大玉米與秘魯脆玉米。"}
+- id: i_lettuce
+  concept: ing/lettuce
+  label: 生菜葉
+  role: 配菜
+  optional: true
+  qty: {value: 4, unit: piece, raw_text: "Hojas de lechuga crespa", evidence: S1, status: inferred, note: "補寫依據：取 4 片洗淨擦乾的捲葉萵苣或蘿美生菜葉墊盤襯底。"}
+states:
+- {id: s_pepper_prepped, label: 去籽切半的黃甜椒, role: intermediate}
+- {id: s_sides_prepped, label: 備好的地瓜與玉米, role: intermediate}
+- {id: s_lettuce_washed, label: 洗淨擦乾冷藏的生菜葉, role: intermediate}
+- {id: s_aromatics_prepped, label: 備妥的芹蒜薑與香菜梗, role: intermediate}
+- {id: s_garnish_herbs, label: 切碎香菜葉與選用紅辣椒末, role: intermediate}
+- {id: s_fish_chilled, label: 擦乾冷藏定型的生魚片, role: intermediate}
+- {id: s_pepper_boiled, label: 煮軟去皮的黃甜椒, role: intermediate}
+- {id: s_sides_cooked, label: 煮熟放涼的地瓜片與玉米粒, role: intermediate}
+- {id: s_pepper_puree, label: 細滑冷藏的金黃甜椒泥, role: intermediate}
+- {id: s_leche_de_tigre, label: 濾淨的柑橘香草汁, role: intermediate}
+- {id: s_aji_sauce, label: 調勻冷藏的黃甜椒柑橘醬汁, role: intermediate}
+- {id: s_fish_plated, label: 逆紋斜切平鋪冰盤的生魚薄片, role: intermediate}
+- {id: s_final, label: 秘魯日式薄切生魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "生食級白肉魚片不要沖洗，用廚房紙巾壓乾表面水分後先放回冰箱冷藏保持冰透；黃甜椒洗淨去蒂、去籽與白色內膜後切半；西洋芹切段、蒜頭去膜拍裂、薑去皮拍裂切塊，香菜洗淨分開香菜梗與切碎的香菜葉（選用辣味者另將紅辣椒去籽切細末備用）；若要配菜，地瓜洗淨去皮切厚圓片、玉米洗淨切段、生菜葉洗淨擦乾冷藏；同時把上桌用的大平盤放進冰箱冷藏冰鎮"
+  inputs: [i_white_fish_fillet, i_yellow_bell_pepper, i_celery, i_garlic, i_ginger, i_cilantro, i_red_chili, i_sweet_potato, i_corn, i_lettuce]
+  outputs: [s_pepper_prepped, s_sides_prepped, s_lettuce_washed, s_aromatics_prepped, s_garnish_herbs, s_fish_chilled]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚片與備料, target: 生魚片表面乾爽並保持低溫冷藏，黃甜椒與辛香料切分整齊，上桌盤已放入冷藏冰鎮, method: 目測與手觸確認低溫}
+  note: "補寫依據：來源未寫備料分鐘數，依切洗蔬果、擦乾生魚片與冰盤備料估約 10 分鐘；依食安規範生魚不沖洗只擦乾。"
+- id: a2
+  technique: tech/boil
+  term: "湯鍋加水大火煮滾，放入黃甜椒轉中小火煮約 15 至 20 分鐘至表皮微皺、椒肉變軟，撈起泡冷水剝除透明外皮；若有準備地瓜片與玉米，另一口爐湯鍋同時水煮至筷子能輕鬆穿透地瓜與玉米粒，撈起瀝乾放涼並切剝玉米粒冷藏備用"
+  inputs: [s_pepper_prepped, s_sides_prepped, i_water]
+  outputs: [s_pepper_boiled, s_sides_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: "de 15 a 20 minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 黃甜椒與地瓜, target: 黃甜椒外皮鬆動好剝、椒肉軟透；地瓜與玉米粒用筷子能輕鬆穿透無硬芯, method: 目測與筷子試戳}
+  note: "補寫依據：煮黃甜椒 15–20 分鐘時間採自 S1 原文；雙口爐同時分別水煮黃甜椒與選用配菜，火力採煮沸後中小火防濺。"
+- id: a3
+  technique: tech/grind
+  term: "將剝皮的熟黃甜椒放入果汁機或研缽，逐少加入食用油打成（或磨成）質地滑順濃稠、沒有粗顆粒的金黃甜椒泥，裝碗加蓋放進冰箱冷藏降溫"
+  inputs: [s_pepper_boiled, i_cooking_oil]
+  outputs: [s_pepper_puree]
+  tool: tool/mortar_pestle
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 黃甜椒泥, target: 質地細緻綿滑無顆粒、油水融合不分離並呈鮮亮金黃色，冷藏至摸起來冰涼, method: 目測與湯匙舀看}
+  note: "補寫依據：S1 寫打成糊或泥狀並冷藏備用，未標分鐘數，依攪打研磨與裝碗冷藏估約 3–5 分鐘（取 4 分鐘）。"
+- id: a4
+  technique: tech/liangban
+  term: "取乾淨大碗放入西洋芹段、拍裂蒜頭、薑塊、香菜梗與冰塊，擠入新鮮萊姆汁並加少許鹽，用湯匙反覆按壓拌合讓辛香料香氣釋出，靜置 10 至 15 分鐘後以細濾網壓出清澈冰涼的柑橘香草汁，濾渣捨棄不用"
+  inputs: [s_aromatics_prepped, i_lime, i_ice_cube, i_salt]
+  outputs: [s_leche_de_tigre]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 900, raw: "de 10 a 15 minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 柑橘香草汁, target: 濾網壓汁後湯汁清亮無碎渣、帶有萊姆酸香與薑蒜香菜氣息，觸感冰涼, method: 目測與聞香}
+  note: "補寫依據：靜置浸泡 10–15 分鐘採自 S1 原文；無火冷製調味步驟依規範採 tech/liangban，並依經典薄切生魚規範不放洋蔥。"
+- id: a5
+  technique: tech/liangban
+  term: "取出冰透的黃甜椒泥，按約八大匙柑橘香草汁配五大匙黃甜椒泥的比例分次拌入柑橘汁中攪勻，試吃一口以鹽微調鹹酸平衡，完成濃淡適中的冰涼金黃醬汁後先放回冰箱冷藏"
+  inputs: [s_leche_de_tigre, s_pepper_puree, i_salt]
+  outputs: [s_aji_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 金黃醬汁, target: 醬汁均勻乳化呈亮麗金黃色、能掛匙卻仍可流動，酸香回甘且不死鹹, method: 目測與試味}
+  note: "補寫依據：8 大匙汁配 5 大匙椒泥比例採自 S1 原文，拌勻調味與回冰估約 2–3 分鐘（取 3 分鐘）。"
+- id: a6
+  technique: tech/cut
+  term: "從冰箱取出緊實冰透的生食級魚片，用鋒利菜刀逆著魚肉紋理斜刀切出薄厚均勻、約三至五毫米的長薄片，由外而內略為重疊地平鋪在冰鎮過的大盤底，均勻撒上一小撮鹽"
+  inputs: [s_fish_chilled, i_salt]
+  outputs: [s_fish_plated]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薄切生魚片, target: 魚片厚薄一致不斷裂、表面微透亮無腥臭味，緊密平鋪覆蓋冰盤盤底, method: 目測與聞氣味}
+  note: "補寫依據：S1 未寫切魚片時間，500 公克魚片細心斜刀薄切擺盤估約 4–5 分鐘（取 5 分鐘）；切片前維持冰冷較好下刀。"
+- id: a7
+  technique: tech/liangban
+  term: "上桌前最後一刻才將冰涼的金黃黃甜椒柑橘醬汁均勻淋覆在生魚薄片上，盤邊擺入放涼的水煮地瓜片、玉米粒與生菜葉（選用），表面撒上香菜葉碎；嗜辣者可另外在自己盤中撒入紅辣椒末，淋醬後立刻端上桌享用"
+  inputs: [s_fish_plated, s_aji_sauce, s_sides_cooked, s_lettuce_washed, s_garnish_herbs]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 魚片均勻沾覆金黃醬汁且邊緣微轉粉白，全盤冰涼爽口、無多餘積水, method: 目測}
+  note: "補寫依據：淋醬擺飾時間估約 2–3 分鐘（取 3 分鐘）；為保留生魚鮮嫩口感並確保食品安全，淋醬後不靜置過久、當餐立刻吃完。"
+serving:
+  completion:
+  - {observe: 上桌時機與保存, target: 全程保持冷藏低溫，上桌前一刻才淋醬並於 15 分鐘內當餐吃完，切勿久放或留到下一餐, method: null, evidence: null, note: "補寫依據：本菜為生食海鮮冷盤，淋入柑橘酸汁會使魚肉持續變性變硬，且生食魚片不可常溫久放或隔餐複食。"}
+  sensory_target: {color: 生魚片微透粉亮，裹覆鮮亮金黃色醬汁並點綴翠綠香菜與橙黃地瓜玉米, taste: 鮮美魚肉融合清爽萊姆果酸與甘甜黃椒香氣，帶薑蒜與香菜層次，溫潤不辣, texture: 魚肉薄片軟滑細嫩不乾柴，醬汁絲滑包覆魚片，搭配綿軟地瓜與脆甜玉米}
+notes: {total_min: '60', time_basis: "補寫依據：切洗備料與擦乾生魚冷藏 10 分鐘＋湯鍋水煮黃甜椒與地瓜玉米 20 分鐘＋去皮打成黃甜椒泥冷藏 4 分鐘＋浸漬濾淨柑橘香草汁 15 分鐘＋拌勻調醬冷藏 3 分鐘＋逆紋斜刀切魚排盤 5 分鐘＋淋醬擺盤 3 分鐘，合計約 60 分鐘，屬週末菜。"}

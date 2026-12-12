@@ -57,6 +57,35 @@ per_ingredient:
   - {concept: ing/large_shrimp, unit: piece, g: 30, precision: estimate, basis: 大白蝦 1 尾約 30 g；與舊金山義式海鮮燉湯（以公克計）合併時換算}
   - {concept: ing/canned_chopped_tomatoes, unit: can, g: 400, precision: estimate, basis: 番茄碎罐頭 1 罐約 400 g；芝加哥深盤披薩以罐計，與英式咖哩雞（公克）合併時換算}
   - {concept: ing/instant_yeast, unit: tsp, g: 3.1, precision: usda, basis: 速發乾酵母 1 小匙約 3.1 g（USDA yeast, baker's, active dry）；芝加哥深盤披薩以小匙計}
+  - {concept: ing/flour_tortilla, unit: piece, g: 40, precision: estimate, basis: 墨西哥餅皮（8 吋）1 片約 40 g（市售常見規格）；滋滋鐵板牛排法希達以片計}
+  - {concept: ing/avocado, unit: piece, g: 200, precision: usda, basis: 酪梨 1 顆約 200 g（USDA avocados, raw, 1 fruit 201 g）；滋滋鐵板牛排法希達以顆計}
+  - {concept: ing/pickled_jalapeno, unit: tbsp, g: 9, precision: estimate, basis: 醃墨西哥辣椒片 1 大匙約 9 g（瀝乾）；辣椒肉汁起司安吉拉捲以大匙計}
+  - {concept: ing/jalapeno, unit: piece, g: 14, precision: usda, basis: 墨西哥辣椒 1 根約 14 g（USDA peppers, jalapeno, raw, 1 pepper）；德州辣椒起司沾醬、那秋斯以根計}
+  - {concept: ing/tortilla_chips, unit: pack, g: 200, precision: estimate, basis: 原味玉米脆片 1 包約 200 g（市售常見規格）；德州辣椒起司沾醬以包計，與那秋斯（公克）合併時換算}
+  - {concept: ing/red_kidney_bean, unit: can, g: 400, precision: estimate, basis: 罐頭紅腰豆 1 罐約 400 g（市售常見規格，含湯汁）；那秋斯起司辣肉醬玉米脆片以罐計}
+  - {concept: ing/hominy, unit: can, g: 822, precision: estimate, basis: 白玉米粒罐頭大罐 1 罐約 822 g（市售 29 盎司規格）；波索勒紅湯以公克計，以罐購買時換算}
+  - {concept: ing/walnut, unit: cup, g: 117, precision: usda, basis: 核桃仁切碎 1 杯約 117 g（USDA walnuts, chopped）；核桃醬釀波布拉諾辣椒以杯計}
+  - {concept: ing/pomegranate_seeds, unit: piece, g: 175, precision: usda, basis: 紅石榴 1 顆取籽約 175 g（USDA pomegranate arils, 1 pomegranate 約 174 g）；核桃醬釀波布拉諾辣椒以顆計}
+  - {concept: ing/pear, unit: piece, g: 250, precision: estimate, basis: 水梨 1 顆約 250 g（取中型；USDA pear 1 medium 178 g，台灣水梨較大）；核桃醬釀波布拉諾辣椒以顆計}
+  - {concept: ing/tomato_passata, unit: tbsp, g: 16, precision: usda, basis: 番茄泥 1 大匙約 16 g（USDA tomato puree）；阿根廷肉餡餅以大匙計}
+  - {concept: ing/cilantro, unit: handful, g: 15, precision: estimate, basis: 香菜 1 把（一手抓）約 15 g；巴西黑豆燉肉、巴伊亞海鮮鍋、秘魯薄切生魚、那秋斯以把計}
+  - {concept: ing/orange, unit: piece, g: 140, precision: usda, basis: 柳橙 1 顆約 140 g（USDA oranges, raw, 1 fruit 140 g）；巴西黑豆燉肉、法式香煎鴨胸以顆計}
+  - {concept: ing/tomato, unit: cup, g: 180, precision: usda, basis: 番茄丁 1 杯約 180 g（USDA tomatoes, chopped）；巴西窯烤牛臀上蓋肉莎莎以杯計}
+  - {concept: ing/green_olive, unit: cup, g: 135, precision: estimate, basis: 青橄欖（去籽、瀝乾）1 杯約 135 g；古巴手撕燉牛肉以杯計}
+  - {concept: ing/mozzarella, unit: cup, g: 112, precision: usda, basis: 莫札瑞拉起司絲 1 杯約 112 g（USDA mozzarella, shredded）；哈利斯科紅辣椒香料燉肉以杯計}
+  - {concept: ing/cabbage, unit: cup, g: 70, precision: usda, basis: 高麗菜絲 1 杯約 70 g（USDA cabbage, shredded）；海地獨立南瓜湯以杯計}
+  - {concept: ing/macaroni, unit: cup, g: 105, precision: usda, basis: 彎管通心粉（乾）1 杯約 105 g（USDA macaroni, dry, elbow）；海地獨立南瓜湯以杯計}
+  - {concept: ing/raisin, unit: cup, g: 145, precision: usda, basis: 葡萄乾 1 杯約 145 g（USDA raisins）；核桃醬釀波布拉諾辣椒以杯計}
+  - {concept: ing/cheddar, unit: cup, g: 113, precision: usda, basis: 切達起司絲 1 杯約 113 g（USDA cheddar, shredded）；安吉拉捲、那秋斯以杯計}
+  - {concept: ing/black_olive, unit: tbsp, g: 8.4, precision: usda, basis: 黑橄欖片 1 大匙約 8.4 g（USDA olives, ripe, sliced）；利馬馬鈴薯泥冷千層以大匙計}
+  - {concept: ing/yellow_bell_pepper, unit: piece, g: 186, precision: usda, basis: 黃椒 1 顆約 186 g（USDA peppers, sweet, yellow, large）；與秘魯菜（公克）合併時換算}
+  - {concept: ing/lime, unit: cup, g: 240, precision: estimate, basis: 萊姆汁 1 杯約 240 g（約 8 顆萊姆榨汁）；秘魯酸橘汁醃魚以杯計}
+  - {concept: ing/lime, unit: piece, g: 67, precision: usda, basis: 萊姆 1 顆約 67 g（USDA limes, raw, 1 fruit）；與以杯計的萊姆汁合併時換算}
+  - {concept: ing/green_onion, unit: stalk, g: 15, precision: usda, basis: 蔥 1 根約 15 g（USDA onions, spring, 1 medium）；那秋斯起司辣肉醬玉米脆片以根計}
+  - {concept: ing/thyme, unit: tsp, g: 0.8, precision: usda, basis: 新鮮百里香葉 1 小匙約 0.8 g（USDA thyme, fresh）；牙買加煙燻香料烤雞以小匙計}
+  - {concept: ing/orange, unit: ml, g: 1.04, precision: usda, basis: 柳橙汁 1 毫升約 1.04 g（USDA orange juice, raw, 1 cup 248 g）；與以顆計的柳橙合併時換算}
+  - {concept: ing/black_olive, unit: piece, g: 4.4, precision: usda, basis: 黑橄欖 1 顆約 4.4 g（USDA olives, ripe, canned, large）；與以大匙計的黑橄欖片合併時換算}
+  - {concept: ing/green_onion, unit: cup, g: 100, precision: usda, basis: 蔥花 1 杯約 100 g（USDA onions, spring, chopped）；與以根計的蔥合併時換算}
 
 display:
   - unit: tbsp

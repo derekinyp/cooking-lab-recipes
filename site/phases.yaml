@@ -1,5 +1,9 @@
 # 每道菜屬於哪個階段（①台灣家常 ②八大菜系 ③西方國家 ④日本或韓國）與細分類。由 tools/sync_phases.py 從總菜單產生。
 # 首頁「菜系或地區」篩選照這份檔分組；新菜一上線就跑一次 sync_phases.py，沒在檔裡的菜建置時會提醒。
+a_gen_ting_rou_xian_bing:
+  依據: 批次清單
+  細分: 阿根廷
+  階段: ③
 a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian:
   依據: 總菜單
   細分: 義大利
@@ -31,6 +35,22 @@ ba_gong_shan_dou_fu:
 ba_si_ke_you_feng_ru_hua_xue_yu:
   依據: 批次清單
   細分: 西班牙
+  階段: ③
+ba_xi_hei_dou_dun_rou:
+  依據: 批次清單
+  細分: 巴西
+  階段: ③
+ba_xi_qi_si_mu_shu_mian_bao_qiu:
+  依據: 批次清單
+  細分: 巴西
+  階段: ③
+ba_xi_yao_kao_niu_tun_shang_gai_rou:
+  依據: 批次清單
+  細分: 巴西
+  階段: ③
+ba_yi_ya_ye_nai_hong_zong_lu_you_hai_xian_guo:
+  依據: 批次清單
+  細分: 巴西
   階段: ③
 ba_yuan_ke_bao_yu:
   依據: 總菜單
@@ -92,6 +112,10 @@ bo_cai_chao_dan:
   依據: 批次清單
   細分: ''
   階段: ①
+bo_duo_li_ge_dao_da_jiao_ni:
+  依據: 批次清單
+  細分: 加勒比海
+  階段: ③
 bo_lan_fan_qie_gao_li_cai_juan:
   依據: 批次清單
   細分: 波蘭
@@ -552,6 +576,10 @@ gongbao_jiding:
   依據: 總菜單
   細分: ''
   階段: ①
+gu_ba_shou_si_dun_niu_rou:
+  依據: 批次清單
+  細分: 加勒比海
+  階段: ③
 gu_lao_rou:
   依據: 總菜單
   細分: 粵菜
@@ -592,6 +620,10 @@ hai_dai_pai_gu_tang:
   依據: 批次清單
   細分: ''
   階段: ①
+hai_di_du_li_nan_gua_tang:
+  依據: 批次清單
+  細分: 加勒比海
+  階段: ③
 hai_xian_ka_ta_pu_la_na_tong_guo:
   依據: 批次清單
   細分: 葡萄牙
@@ -1016,6 +1048,10 @@ li_hong_zhang_za_hui:
   依據: 總菜單
   細分: 徽菜
   階段: ②
+li_ma_ma_ling_shu_ni_leng_qian_ceng:
+  依據: 批次清單
+  細分: 秘魯
+  階段: ③
 li_zhi_rou:
   依據: 總菜單
   細分: 閩菜
@@ -1237,6 +1273,18 @@ mi_lan_shi_zha_xiao_niu_pai:
   細分: 義大利
   階段: ③
 mi_lu_chao_niu_rou:
+  依據: 批次清單
+  細分: 秘魯
+  階段: ③
+mi_lu_huang_la_jiao_nai_jiang_shou_si_ji:
+  依據: 批次清單
+  細分: 秘魯
+  階段: ③
+mi_lu_ri_shi_bao_qie_sheng_yu:
+  依據: 批次清單
+  細分: 秘魯
+  階段: ③
+mi_lu_suan_ju_zhi_yan_yu:
   依據: 批次清單
   細分: 秘魯
   階段: ③
@@ -1844,6 +1892,10 @@ xi_ban_ya_zha_you_yu_quan:
   依據: 批次清單
   細分: 西班牙
   階段: ③
+xi_fei_li_zhi_guo_chao_xian_xue_yu:
+  依據: 批次清單
+  細分: 加勒比海
+  階段: ③
 xi_hu_chun_cai_tang:
   依據: 總菜單
   細分: 浙菜
@@ -2016,6 +2068,10 @@ xue_dong_shao_bai:
   依據: 振達 2026-12-12 核准改標
   細分: 浙菜
   階段: ②
+ya_mai_jia_yan_xun_xiang_liao_kao_ji:
+  依據: 批次清單
+  細分: 加勒比海
+  階段: ③
 yan_jian_rou:
   依據: 批次清單
   細分: 川菜

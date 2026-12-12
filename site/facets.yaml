@@ -49,8 +49,8 @@ technique_ignore: [tech/aromatics, tech/render, tech/reheat, tech/melt_butter, t
 # 菜系名稱在篩選上的顯示（比較好懂的說法）
 cuisine_labels: {本幫菜: 上海本幫菜, 日本料理: 日本, 韓國料理: 韓國}
 
-# 歐美料理裡道數較少的歐洲國家併成「其他歐洲」，美洲各國併成「美洲」
+# 西式／異國料理裡道數較少的歐洲國家併成「其他歐洲」，美洲各國併成「美洲」
 merge_west_other_europe: true
 west_other_europe: [德國, 奧地利, 瑞士, 希臘, 葡萄牙, 荷蘭, 瑞典, 比利時, 俄羅斯, 波蘭, 匈牙利, 挪威]
 west_americas_name: 美洲
-west_americas: [美國, 秘魯, 墨西哥]
+west_americas: [美國, 秘魯, 墨西哥, 巴西, 阿根廷, 加勒比海]

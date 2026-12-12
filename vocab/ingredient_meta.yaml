@@ -893,3 +893,12 @@ items:
   - {concept: ing/walnut, category: 乾貨, taxon_l1: 蔬菜, taxon_l2: 豆類與堅果}  # 核桃
   - {concept: ing/pomegranate_seeds, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 紅石榴籽
   - {concept: ing/pear, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 水梨
+  - {concept: ing/lime, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 萊姆
+  - {concept: ing/ice_cube, category: 水, taxon_l1: 調味與其他, taxon_l2: 水}  # 冰塊
+  - {concept: ing/black_bean, category: 乾貨, taxon_l1: 蔬菜, taxon_l2: 豆類與堅果}  # 黑豆
+  - {concept: ing/tapioca_starch, category: 米麵與澱粉, taxon_l1: 麵食麵包, taxon_l2: 澱粉與粉類}  # 樹薯粉
+  - {concept: ing/beef_rump_cap, category: 肉品, taxon_l1: 牛肉, taxon_l2: 牛肉切塊與絞肉}  # 牛臀上蓋肉
+  - {concept: ing/coconut_milk, category: 罐頭與加工品, taxon_l1: 調味與其他, taxon_l2: 罐頭與加工品}  # 椰奶
+  - {concept: ing/allspice_powder, category: 香辛料, seasoning: 香料, taxon_l1: 調味與其他, taxon_l2: 香辛料}  # 多香果粉
+  - {concept: ing/ackee, category: 罐頭與加工品, taxon_l1: 蔬菜, taxon_l2: 醃漬與罐頭蔬果}  # 西非荔枝果罐頭
+  - {concept: ing/green_banana, category: 水果, taxon_l1: 蔬菜, taxon_l2: 蔬果配菜}  # 青香蕉

@@ -1,0 +1,294 @@
+schema_version: '1.0'
+recipe:
+  id: mi_lu_huang_la_jiao_nai_jiang_shou_si_ji.peru.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mi_lu_huang_la_jiao_nai_jiang_shou_si_ji
+  name:
+    zh_hant: 秘魯黃辣椒奶醬手撕雞
+    zh_hans: 秘鲁黄辣椒奶酱手撕鸡
+    en: "Ají de Gallina"
+  variant: 家常版
+  summary: 雞胸肉與洋蔥、紅蘿蔔、西洋芹及月桂葉在湯鍋裡小火煮熟後手撕成絲，白吐司去邊泡牛奶，再與黃甜椒、核桃、帕瑪森起司打成滑順奶醬，拌入炒香的紫洋蔥、蒜末、薑黃粉與孜然粉，加雞高湯與雞絲小火邊攪邊燴至濃稠，搭配熱白飯、水煮馬鈴薯片、水煮蛋與黑橄欖上桌。
+  cuisine:
+  - {id: cuisine/peruvian, basis: 秘魯國民家常菜「Ají de Gallina」，以麵包、乳製品、堅果與起司打製金黃濃醬燴煮手撕雞肉，搭配馬鈴薯、白飯、水煮蛋與橄欖享用。, claim: primary, evidence: S1}
+  - {id: region/peru, basis: 源自秘魯利馬一帶的傳統克里奧爾家常菜，台灣家庭改以黃甜椒、牛奶與核桃重現溫潤金黃的奶醬風味。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: sourced, note: "主來源頁面明定為 4 人份（Servings: 4 people）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Ají de Gallina (Peruvian Chilli Chicken) | Cravings Journal"
+    url: "https://cravingsjournal.com/aji-de-gallina/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，4 人份完整配方與步驟，包含蔬菜雞高湯、手撕雞胸肉、去邊白吐司、乳製品、帕瑪森起司、堅果及白飯、馬鈴薯、水煮蛋、橄欖配菜。
+  - id: S2
+    title: "Aji de Gallina Recipe - Great British Chefs"
+    url: "https://www.greatbritishchefs.com/recipes/aji-de-gallina-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其炒料時加入薑黃粉與孜然粉提色增香，並以核桃取代胡桃（美洲山核桃）的作法對照。"
+  - id: S3
+    title: "Ají de gallina. Receta peruana tradicional y deliciosa - Recetas de ¡Escándalo!"
+    url: "https://www.recetasdeescandalo.com/aji-de-gallina-receta-peruana-tradicional-y-deliciosa/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照以薑黃粉補足黃椒醬色澤、以及傳統搭配水煮馬鈴薯與黑橄欖的流程。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_breast
+  concept: ing/chicken_breast
+  label: 雞胸肉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "2 chicken breasts", evidence: S1, status: sourced, note: "若買到帶骨雞胸肉，骨頭可一併入鍋熬湯更鮮美。"}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 large carrot chopped into medium pieces", evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: "1 large celery stalk chopped into medium pieces", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥（熬湯用）
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "½ large yellow onion chopped into medium pieces", evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "2 bay leaves", evidence: S1, status: sourced}
+- id: i_stock_water
+  concept: ing/water
+  label: 水（熬湯用）
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: "2 l water at room temperature", evidence: S1, status: sourced}
+- id: i_toast
+  concept: ing/toast
+  label: 白吐司（去邊）
+  role: 輔料
+  qty: {value: 5, unit: slice, raw_text: "5 slices of white bread without crust", evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 230, unit: ml, raw_text: "230 ml evaporated milk", evidence: S1, status: inferred, note: "補寫依據：主來源用 230 毫升無糖奶水（evaporated milk），改用台灣家庭常備鮮乳或全脂牛奶等量替換，約 1 量杯；也可以用原本的無糖奶水 230 毫升。"}
+- id: i_yellow_bell_pepper
+  concept: ing/yellow_bell_pepper
+  label: 黃甜椒（代秘魯黃辣椒醬）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "4 tbsp yellow chili paste", evidence: S1, status: inferred, note: "補寫依據：台灣一般超市較難買到秘魯黃辣椒醬（4 大匙約 60 公克），改用 1 顆中型黃甜椒打泥提供果香與金黃色澤且不辣；也可以用原本的秘魯黃辣椒醬 4 大匙。"}
+- id: i_walnut
+  concept: ing/walnut
+  label: 核桃
+  role: 輔料
+  qty: {value: 30, unit: g, raw_text: "2-3 chopped pecans per person", evidence: S1, status: inferred, note: "補寫依據：主來源寫每人 2 至 3 顆胡桃（pecans），4 人份約 10 顆（約 30 公克、兩大匙），改用台灣超市與烘焙行常見的熟核桃仁入醬打勻；也可以用原本的胡桃。"}
+- id: i_parmesan
+  concept: ing/parmesan
+  label: 帕瑪森起司
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: "20 g freshly grated parmesan cheese", evidence: S1, status: sourced, note: "約 2 大匙起司粉，用一般市售瓶裝起司粉或現刨起司皆可。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tsp, raw_text: "1 tsp vegetable oil for cooking", evidence: S1, status: sourced, note: "補寫依據：主來源英文版寫 1 小匙植物油，若用一般不沾以外的平底鍋可斟酌多補半大匙防黏鍋。"}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥（炒香用）
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "½ red onion finely chopped", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: "1 garlic clove finely grated, blended or minced", evidence: S1, status: sourced}
+- id: i_turmeric
+  concept: ing/ground_turmeric
+  label: 薑黃粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：參考 S2 與 S3 做法，改用黃甜椒時補入半小匙薑黃粉，讓成品呈現經典金黃色澤。"}
+- id: i_cumin
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：參考 S2 做法，加入四分之一小匙孜然粉補足溫潤辛香底蘊。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫調整鹽與黑胡椒鹹度，因帕瑪森起司本身帶鹹味，先放半小匙再試吃微調至約 1 小匙。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫調整鹽與黑胡椒，估四分之一小匙提香。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: "1 boiled potato per person", evidence: S1, status: sourced, note: "選中型馬鈴薯 4 顆，每人 1 顆。"}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: "1 hard-boiled egg per person", evidence: S1, status: sourced}
+- id: i_boil_water
+  concept: ing/water
+  label: 水（煮馬鈴薯與蛋用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：水煮 4 顆馬鈴薯與 4 顆雞蛋需蓋過食材，估約 1500 毫升冷水。"}
+- id: i_black_olive
+  concept: ing/black_olive
+  label: 黑橄欖
+  role: 輔料
+  qty: {value: 8, unit: piece, raw_text: "purple olives / Alfonso olives", evidence: S1, status: inferred, note: "補寫依據：主來源寫紫橄欖未標顆數，台灣超市易購得去籽黑橄欖，依 4 人份每人 2 顆估 8 顆；也可以用原本的秘魯紫橄欖。"}
+- id: i_rice_raw
+  concept: ing/rice_raw
+  label: 白米（生米）
+  role: 輔料
+  qty: {value: 2, unit: cup, raw_text: "cooked long-grain rice", evidence: S1, status: inferred, note: "補寫依據：主來源寫搭配熟長粒米，台灣家庭改以白米 2 米杯用電鍋煮成 4 碗白飯；也可以用原本的長粒米。"}
+- id: i_rice_water
+  concept: ing/water
+  label: 水（煮白飯用）
+  role: 液體
+  qty: {value: 2, unit: cup, raw_text: null, evidence: null, status: inferred, note: "補寫依據：2 米杯白米以 1 比 1 比例加 2 米杯水入電鍋煮熟。"}
+- id: i_aji_amarillo_paste
+  concept: ing/aji_amarillo_paste
+  label: 秘魯黃辣椒醬（或新鮮黃辣椒）
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: "4 tbsp yellow chili paste", evidence: S1, status: inferred, note: "補寫依據：採選用制，嗜辣者盛盤後可於自己碗裡另加少許秘魯黃辣椒醬或切碎新鮮辣椒，預設不放辣味。"}
+states:
+- {id: s_steamed_rice, label: 煮好的熱白飯, role: intermediate}
+- {id: s_stock_veg, label: 切大塊的紅蘿蔔、西洋芹與洋蔥, role: intermediate}
+- {id: s_aromatics_minced, label: 切細末的紫洋蔥與蒜末, role: intermediate}
+- {id: s_pepper_toast_prepped, label: 去籽切塊的黃甜椒與去邊吐司塊, role: intermediate}
+- {id: s_olive_prepped, label: 瀝乾對半切的黑橄欖, role: intermediate}
+- {id: s_poached_chicken, label: 煮熟的雞胸肉, role: intermediate}
+- {id: s_chicken_stock, label: 濾淨的蔬菜雞高湯, role: intermediate}
+- {id: s_potato_egg_cooked, label: 煮熟去殼切片的馬鈴薯與切瓣水煮蛋, role: intermediate}
+- {id: s_shredded_chicken, label: 手撕雞胸肉絲, role: intermediate}
+- {id: s_blended_sauce, label: 細滑的黃椒吐司奶醬, role: intermediate}
+- {id: s_remaining_stock, label: 留用調整濃稠度的雞高湯, role: intermediate}
+- {id: s_sofrito_base, label: 炒香的紫洋蔥蒜末與香料底, role: intermediate}
+- {id: s_creamy_chicken, label: 燴煮濃稠的黃椒奶醬手撕雞, role: intermediate}
+- {id: s_final, label: 秘魯黃辣椒奶醬手撕雞, role: final}
+actions:
+- id: a1
+  technique: tech/boil
+  term: 白米輕輕淘洗後瀝乾，加入兩米杯水放進電鍋內鍋，外鍋加一杯水按下開關煮飯，跳起後再燜一下讓米粒飽滿
+  inputs: [i_rice_raw, i_rice_water]
+  outputs: [s_steamed_rice]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 1800, max_s: 2100, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米飯, target: 電鍋跳起再燜十分鐘後米粒熟透鬆軟、不夾生, method: 目測與試吃}
+  note: "補寫依據：主來源直接以熟米飯上桌，依台灣家庭電鍋煮 2 米杯白飯時間估 30–35 分鐘（與爐上步驟並行）。"
+- id: a2
+  technique: tech/cut
+  term: 紅蘿蔔、西洋芹與黃洋蔥切大塊；紫洋蔥與蒜頭切細末；黃甜椒去蒂去籽切塊；白吐司去邊撕成小塊；黑橄欖瀝乾對半切開備用
+  inputs: [i_carrot, i_celery, i_onion, i_red_onion, i_garlic, i_yellow_bell_pepper, i_toast, i_black_olive]
+  outputs: [s_stock_veg, s_aromatics_minced, s_pepper_toast_prepped, s_olive_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 食材刀工, target: 紫洋蔥與蒜末細碎均勻，白吐司已完全去邊撕散, method: 目測}
+  note: "補寫依據：主來源未單獨標示切菜秒數，依家庭切配速度估 8–10 分鐘。"
+- id: a3
+  technique: tech/simmer
+  term: 生雞胸肉不沖洗，表面用餐巾紙擦乾後連同切塊蔬菜、月桂葉與冷水放入湯鍋，中火煮至微滾後轉中小火保持輕微冒泡煮熟，撈起雞胸肉放涼，高湯過濾掉菜渣留用
+  inputs: [i_chicken_breast, s_stock_veg, i_bay_leaf, i_stock_water]
+  outputs: [s_poached_chicken, s_chicken_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "medium-low heat", evidence: S1}
+    duration: {min_s: 1500, max_s: 1800, raw: "30 minutes from the time it breaks to a boil", is_guide: false, status: sourced}
+  completion:
+  - {observe: 雞胸肉, target: 用筷子戳入最厚處能輕鬆穿透、切開中心不見粉紅且肉汁清澈, method: 筷子測試與切開目測}
+  - {observe: 雞高湯, target: 過濾後湯色清澈、帶有蔬菜與月桂葉清香, method: 目測}
+  note: "補寫依據：主來源寫煮滾後中小火煮 30 分鐘且強調不可大滾以免雞胸變柴；實際家用兩片去骨雞胸約 20–25 分鐘即熟透，合計煮滾與微滾約 25–30 分鐘。"
+- id: a4
+  technique: tech/boil
+  term: 另一口湯鍋放冷水、削皮對切的大塊馬鈴薯與洗淨雞蛋，中火煮滾後繼續煮約八分鐘先撈出雞蛋泡冷水剝殼切四瓣，馬鈴薯續煮至熟透撈出瀝乾切片
+  inputs: [i_potato, i_egg, i_boil_water]
+  outputs: [s_potato_egg_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞蛋, target: 蛋殼剝除完整、蛋白凝固、蛋黃全熟不流心, method: 切開目測}
+  - {observe: 馬鈴薯, target: 筷子能輕鬆插透中心且表面不碎散, method: 筷子測試}
+  note: "補寫依據：主來源未單獨列水煮配菜時間，依中火冷水煮蛋約 10–12 分鐘、馬鈴薯塊約 20–25 分鐘估算，與熬雞湯同時在第二口爐進行。"
+- id: a5
+  technique: tech/cut
+  term: 雞胸肉放涼至不燙手後，順著肉絲紋理手撕成適口粗細的雞絲（保留少許咬感，不要撕得太碎）
+  inputs: [s_poached_chicken]
+  outputs: [s_shredded_chicken]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞絲, target: 粗細約半公分、絲絲分明且仍帶肉汁, method: 目測}
+  note: "補寫依據：兩片雞胸肉放涼與手撕約需 5–6 分鐘。"
+- id: a6
+  technique: tech/combine
+  term: 將白吐司塊放入碗中倒入牛奶浸泡五分鐘至完全吸飽軟爛，接著連同黃甜椒塊、核桃、帕瑪森起司與約半碗濾好的雞高湯放入果汁機打成細滑無顆粒的黃椒奶醬，其餘雞高湯留著備用
+  inputs: [s_pepper_toast_prepped, i_milk, i_walnut, i_parmesan, s_chicken_stock]
+  outputs: [s_blended_sauce, s_remaining_stock]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 黃椒奶醬, target: 質地細滑呈柔和淡金黃色、摸不到吐司塊或粗糙堅果碎粒, method: 目測與湯匙舀看}
+  note: "補寫依據：主來源用熱高湯泡吐司再另加奶水，台灣家庭依常見簡化流程先將吐司泡牛奶軟化，再與黃甜椒、核桃、帕瑪森起司及半碗高湯一併打勻，約 6–8 分鐘。"
+- id: a7
+  technique: tech/aromatics
+  term: 平底鍋下食用油中小火燒熱，放入紫洋蔥末炒至軟透不出辛辣味、但不炒焦褐，再下蒜末、薑黃粉與孜然粉拌炒出溫潤金黃香氣
+  inputs: [i_cooking_oil, s_aromatics_minced, i_turmeric, i_cumin]
+  outputs: [s_sofrito_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: "over medium heat", evidence: S1}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紫洋蔥與香料, target: 紫洋蔥呈透明軟嫩不帶焦邊，蒜香與薑黃孜然香氣散出, method: 目測與聞香}
+  note: "補寫依據：主來源炒洋蔥至軟透再下蒜末炒 1 分鐘與香料炒香，改用中小火避免薑黃粉焦苦，合計約 6–8 分鐘。"
+- id: a8
+  technique: tech/hui
+  term: 沿平底鍋邊緩緩倒入黃椒奶醬（防噴濺），轉小火一邊不停攪拌避免黏鍋焦底，煮至微微冒泡濃稠後放入雞絲拌勻，視濃稠度分次補入留用的雞高湯調成滑順奶醬，續燴幾分鐘讓雞絲徹底熱透吸汁，最後加鹽與黑胡椒試吃調整味道
+  inputs: [s_sofrito_base, s_blended_sauce, s_remaining_stock, s_shredded_chicken, i_salt, i_black_pepper]
+  outputs: [s_creamy_chicken]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 奶醬質地, target: 濃稠滑順、用鍋鏟劃過鍋底會短暫留痕、能均勻厚裹在雞絲上且無焦底, method: 目測與攪拌手感}
+  - {observe: 雞絲與味道, target: 雞絲滾熱入味、鹹香鮮醇不膩口, method: 試吃}
+  note: "補寫依據：主來源將麵包高湯醬汁煮至減半濃稠再下雞絲與奶水續煮，因本步驟已事先把吐司奶醬打濃，改以小火邊攪邊煮並視情況補高湯調稠度，約 10–15 分鐘。"
+- id: a9
+  technique: tech/plate
+  term: 盤底先鋪上水煮馬鈴薯片，淋上滿滿的金黃奶醬手撕雞，旁邊盛一碗熱白飯，上方點綴切瓣水煮蛋與黑橄欖；嗜辣者盛好後再於自己盤裡另加少許黃辣椒醬
+  inputs: [s_steamed_rice, s_potato_egg_cooked, s_creamy_chicken, s_olive_prepped, i_aji_amarillo_paste]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 馬鈴薯片鋪底、雞絲奶醬色澤金奶油潤，趁熱上桌, method: 目測}
+  note: "補寫依據：主來源以馬鈴薯鋪底配白飯、水煮蛋與橄欖上桌，盛盤約 3–4 分鐘；辣醬採分開另加。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用；奶醬放涼會再變稠，沒吃完放涼密封冷藏，兩天內加水或高湯小火攪拌加熱至滾透再吃, method: null, evidence: null, note: "補寫依據：吐司奶醬冷卻後澱粉會回凝變稠，復熱時補少許水或高湯邊攪邊煮滾即可恢復滑順，雞肉料理需徹底復熱食用。"}
+  sensory_target: {color: 柔和明亮的金黃奶醬配白飯、水煮蛋與黑橄欖, taste: 黃甜椒果香融合薑黃孜然辛香、核桃堅果醇厚與帕瑪森起司鹹鮮，溫潤不辣, texture: 雞胸肉絲柔嫩不柴，奶醬綿密滑順、厚實裹住每一絲雞肉}
+notes: {total_min: '65', time_basis: "補寫依據：各步驟依序執行約 115 分鐘，實際家庭雙口爐加電鍋並行：切菜備料 8 分鐘＋湯鍋小火煮雞胸肉與熬高湯 25 分鐘（同時電鍋煮飯 30 分鐘、另一口爐水煮馬鈴薯與雞蛋 20 分鐘並行）＋雞胸放涼手撕成絲 5 分鐘＋吐司泡牛奶與打成黃椒奶醬 6 分鐘＋炒香紫洋蔥蒜末與香料 6 分鐘＋小火邊攪邊燴至濃稠 12 分鐘＋盛盤 3 分鐘，實際總耗時約 65 分鐘，超過 30 分鐘屬週末菜。"}

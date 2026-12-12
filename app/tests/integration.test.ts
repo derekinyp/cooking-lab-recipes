@@ -544,10 +544,10 @@ async function runTests() {
   const twOnly = await req('GET', '/api/recipes?grp=' + twQ + '&pageSize=60');
   assert.ok(pickTw.json.total > 0 && pickTw.json.total < twOnly.json.total, '家常精選 ∩ 台灣家常應小於台灣家常全部（有 1 道不是家常精選）');
   assert.ok(pickTw.json.items.every((x: any) => x.collections.includes('家常精選')));
-  // 歐美料理沒有家常精選：交集為 0
-  const pickWest = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + encodeURIComponent('歐美料理'));
+  // 西式／異國料理沒有家常精選：交集為 0
+  const pickWest = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + encodeURIComponent('西式／異國料理'));
   assert.equal(pickWest.status, 200);
-  assert.equal(pickWest.json.total, 0, '家常精選 ∩ 歐美料理應為 0');
+  assert.equal(pickWest.json.total, 0, '家常精選 ∩ 西式／異國料理應為 0');
   assert.ok(pickSh.json.items.every((x: any) => x.collections.includes('家常精選')));
   assert.ok(pickSh.json.items.some((x: any) => x.slug === 'hong_shao_hua_shui'));
   assert.ok(!pickSh.json.items.some((x: any) => x.slug === 'xue_dong_shao_bai'));
