@@ -573,6 +573,14 @@ dishes:
       score: 0.37
     - slug: tai_zhou_shi_bing_tong
       score: 0.344
+  bo_long_na_gao_tang_xiao_rou_jiao:
+    layer: supplementary
+    group: 11
+    recs:
+    - slug: fa_shi_shu_cai_qing_tang
+      score: 0.378
+    - slug: luo_ma_shi_nai_you_pei_gen_yi_da_li_mian
+      score: 0.302
   bo_shan_dou_fu_xiang:
     layer: supplementary
     group: 0
@@ -7805,6 +7813,20 @@ dishes:
       score: 0.475
     - slug: de_zhou_ba_ji
       score: 0.475
+  kang_wa_er_xian_bing:
+    layer: supplementary
+    group: 4
+    recs:
+    - slug: han_shi_hai_xian_jian_bing
+      score: 0.41
+    - slug: fa_shi_ou_mu_dan
+      score: 0.41
+    - slug: mi_lan_shi_zha_xiao_niu_pai
+      score: 0.4
+    - slug: wei_ye_na_zha_xiao_niu_pai
+      score: 0.395
+    - slug: congyou_bing
+      score: 0.375
   ke_jia_pen_cai:
     layer: supplementary
     group: 9
@@ -10871,6 +10893,12 @@ dishes:
       score: 0.335
     - slug: fan_qie_hong_jiang_yi_da_li_mian
       score: 0.331
+  na_po_li_ma_ge_li_te_pi_sa:
+    layer: supplementary
+    group: 4
+    recs:
+    - slug: congyou_bing
+      score: 0.34
   nai_tang_pu_cai:
     layer: supplementary
     group: 24
@@ -11215,6 +11243,12 @@ dishes:
       score: 0.308
     - slug: qie_zhi_hui_yu_pian
       score: 0.3
+  pi_ai_meng_te_re_ti_yu_suan_jiang_pei_shu_cai:
+    layer: supplementary
+    group: 33
+    recs:
+    - slug: ying_shi_wan_dou_nong_tang
+      score: 0.342
   pian_er_chuan:
     layer: supplementary
     group: 0
@@ -12943,6 +12977,10 @@ dishes:
       score: 0.46
     - slug: de_shi_niu_rou_juan
       score: 0.446
+  su_ge_lan_rou_xian_yang_du:
+    layer: supplementary
+    group: 1
+    recs: []
   su_ge_lan_yan_xun_gui_yu_chao_dan:
     layer: supplementary
     group: 4
@@ -14723,6 +14761,12 @@ dishes:
       score: 0.402
     - slug: ao_di_li_ping_guo_chao_ma_ling_shu_zuo_pei_gen
       score: 0.383
+  tuo_si_ka_na_zhong_zhu_shu_cai_mian_bao_tang:
+    layer: supplementary
+    group: 0
+    recs:
+    - slug: xi_la_dou_tang
+      score: 0.304
   wei_er_si_qi_si_tu_si:
     layer: supplementary
     group: 11
@@ -14745,6 +14789,30 @@ dishes:
       score: 0.405
     - slug: jia_xing_xian_rou_zong
       score: 0.398
+  wei_ling_dun_niu_pai:
+    layer: supplementary
+    group: 1
+    recs:
+    - slug: rui_dian_rou_wan
+      score: 0.507
+    - slug: mei_shi_han_bao_pai_zuo_qi_si
+      score: 0.408
+    - slug: de_shi_niu_rou_juan
+      score: 0.395
+    - slug: mi_lu_chao_niu_rou
+      score: 0.382
+    - slug: yi_shi_dun_niu_rou
+      score: 0.375
+  wei_ni_si_yang_cong_chao_xiao_niu_gan:
+    layer: supplementary
+    group: 0
+    recs:
+    - slug: fa_shi_yang_cong_tang
+      score: 0.395
+    - slug: xiang_xi_tu_fei_zhu_gan
+      score: 0.371
+    - slug: nan_jian_gan
+      score: 0.367
   wei_tuo_xiao_niu_rou:
     layer: supplementary
     group: 7

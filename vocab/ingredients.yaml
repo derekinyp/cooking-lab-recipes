@@ -866,3 +866,7 @@ concepts:
   - {id: ing/digestive_biscuit, zh: 消化餅, alt: [消化餅乾], note: "萊茵酸味燉牛肉 2026-12-12；代替德國醬汁用薑餅（Printen），超市餅乾區"}
   - {id: ing/pickled_silverskin_onion, zh: 醃漬小洋蔥, alt: [醃小洋蔥, 珍珠洋蔥醃漬], note: "拉可雷特烤起司 2026-12-12；進口超市罐頭區，買不到可省略或多放酸小黃瓜"}
   - {id: ing/belgian_dark_beer, zh: 比利時深色啤酒, alt: [比利時黑啤酒, 修道院啤酒], broader: ing/beer, note: "佛蘭德啤酒燉牛肉 2026-12-12；量販店進口啤酒區，買不到可用一般黑啤酒加 1 小匙黑糖"}
+  - {id: ing/puff_pastry, zh: 冷凍酥皮, alt: [起酥皮, 酥皮], note: "威靈頓牛排 2026-12-12；超市或烘焙材料行冷凍櫃有賣"}
+  - {id: ing/instant_yeast, zh: 速發乾酵母, alt: [乾酵母, 即發酵母], note: "拿坡里瑪格麗特披薩 2026-12-12；超市烘焙材料區"}
+  - {id: ing/rolled_oats, zh: 大燕麥片, alt: [燕麥片, 燕麥], note: "蘇格蘭肉餡羊肚 2026-12-12；超市早餐穀片區"}
+  - {id: ing/whisky, zh: 威士忌, alt: [蘇格蘭威士忌], note: "蘇格蘭肉餡羊肚 2026-12-12；醬汁選配，可省略"}

@@ -1,0 +1,236 @@
+schema_version: '1.0'
+recipe:
+  id: wei_ling_dun_niu_pai.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_ling_dun_niu_pai
+  name:
+    zh_hant: 威靈頓牛排
+    zh_hans: 威灵顿牛排
+    en: "Beef Wellington, Home Style"
+  variant: 家常版
+  summary: 兩塊厚切牛菲力先用平底鍋大火四面煎上色至約五分熟放涼並刷第戎芥末醬，包入炒乾的洋菇紅蔥頭百里香泥與培根片冷藏定型，再裹上冷凍酥皮刷蛋液冷藏，最後改用厚底平底鍋墊烘焙紙加蓋小火四面慢烘至金黃酥脆、切開中心粉紅多汁。
+  cuisine:
+  - {id: cuisine/british, basis: 英國經典宴客料理威靈頓牛排，以牛菲力搭配洋菇泥、火腿培根層與酥皮包裹成菜。, claim: primary, evidence: S1}
+  - {id: region/uk, basis: 源自英國傳統節慶主菜做法，配合台灣家庭超市食材與平底鍋爐上慢烘調整成家常版本。, claim: primary, evidence: S1}
+  servings: {value: 4, raw_text: "Serves 4", evidence: S1, status: sourced}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Gordon Ramsay〈Beef Wellington〉
+    url: "https://www.gordonramsay.com/gr/recipes/beef-wellington/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，4人份配方與步驟比例依此頁為準，含兩塊400公克牛菲力、500公克綜合菇、百里香、8片帕瑪生火腿、500公克酥皮與蛋黃液；頁面另附之1小時紅酒骨汁於本家常版省略。
+  - id: S2
+    title: BBC Good Food〈Beef wellington with red wine gravy〉
+    url: "https://www.bbcgoodfood.com/recipes/beef-wellington"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：取其生牛菲力下鍋前以紙巾擦乾血水，以及於洋菇泥中加入紅蔥頭增香的做法對照；份量與S1不混用。"
+  - id: S3
+    title: Jamie Oliver〈Beef Wellington〉
+    url: "https://www.jamieoliver.com/recipes/beef/beef-wellington/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：取其搭配芥末醬提味解膩與使用平底鍋底預熱幫助酥皮底部上色的思路對照。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_fillet
+  concept: ing/beef_fillet
+  label: 牛菲力
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "2 x 400g beef fillets", evidence: S1, status: sourced, note: "兩塊各約400公克的厚切菲力（牛腰內肉）；生肉不沖洗，用紙巾擦乾表面"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: "Olive oil, for frying", evidence: S1, status: inferred, note: "補寫依據：來源只寫 Olive oil, for frying，依煎兩塊厚切菲力與原鍋續炒洋菇泥估算約2大匙"}
+- id: i_sea_salt
+  concept: ing/sea_salt
+  label: 海鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, qualitative: 適量, raw_text: "Sea salt and freshly ground black pepper", evidence: S1, status: inferred, note: "補寫依據：來源未寫克數，依兩塊牛菲力、洋菇泥及蛋液一小撮合計估算約1.5小匙"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: "Sea salt and freshly ground black pepper", evidence: S1, status: inferred, note: "補寫依據：來源未寫克數，依牛菲力四面與洋菇泥調味估算約1小匙"}
+- id: i_dijon_mustard
+  concept: ing/dijon_mustard
+  label: 第戎芥末醬
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參考英式威靈頓牛排常見做法與S3芥末提味概念，800公克菲力煎後四面刷約2大匙；也可以用英式芥末醬或一般黃芥末醬"}
+- id: i_button_mushroom
+  concept: ing/button_mushroom
+  label: 洋菇
+  role: 輔料
+  qty: {value: 500, unit: g, raw_text: "500g mixture of wild mushrooms, cleaned", evidence: S1, status: sourced, note: "台灣一般超市容易買到洋菇，也可用洋菇搭鮮香菇；也可以用原本的野生綜合菇"}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參考S2炒洋菇泥加入紅蔥頭增香的做法，500公克洋菇搭配2顆紅蔥頭切細碎"}
+- id: i_thyme
+  concept: ing/thyme
+  label: 百里香
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: "1 thyme sprig, leaves only", evidence: S1, status: sourced, note: "取嫩葉切碎使用；買不到新鮮百里香可用半小匙乾燥百里香替代"}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根片
+  role: 輔料
+  qty: {value: 8, unit: slice, raw_text: "8 slices of Parma ham", evidence: S1, status: sourced, note: "改用台灣超市易買到的薄片培根或熟火腿片鋪底防潮，每捲4片；也可以用原本的帕瑪生火腿"}
+- id: i_puff_pastry
+  concept: ing/puff_pastry
+  label: 冷凍酥皮
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "500g puff pastry", evidence: S1, status: sourced, note: "兩大張冷凍酥皮，或用市售四方形小片起酥皮邊緣略重疊壓緊拼成兩大張"}
+- id: i_all_purpose_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 輔料
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: "on a lightly floured surface", evidence: S1, status: inferred, note: "補寫依據：來源寫於撒粉桌面桿開酥皮，取少許約1大匙防沾"}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 蛋黃
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: "2 egg yolks, beaten with 1 tbsp water and a pinch of salt", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1, unit: tbsp, raw_text: "2 egg yolks, beaten with 1 tbsp water and a pinch of salt", evidence: S1, status: sourced}
+- id: i_cling_film
+  concept: ing/cling_film
+  label: 保鮮膜
+  role: 輔料
+  qty: {value: 4, unit: piece, qualitative: 適量, raw_text: "Lay a large sheet of cling film on a work surface", evidence: S1, status: inferred, note: "補寫依據：兩份肉捲各用大張保鮮膜協助捲緊定型與冷藏"}
+- id: i_parchment_paper
+  concept: ing/parchment_paper
+  label: 烘焙紙
+  role: 輔料
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: null, evidence: null, status: inferred, note: "補寫依據：爐上改寫以厚底平底鍋慢烘酥皮，需墊剪成小於鍋底的烘焙紙防焦底"}
+states:
+- {id: s_mushroom_minced, label: 切細碎的洋菇、紅蔥頭與百里月桂葉, role: intermediate}
+- {id: s_beef_seasoned, label: 擦乾並撒鹽與黑胡椒的兩塊牛菲力, role: intermediate}
+- {id: s_beef_seared, label: 四面煎上色至約五分熟的牛菲力, role: intermediate}
+- {id: s_beef_mustard, label: 刷上第戎芥末醬並放涼的牛菲力, role: intermediate}
+- {id: s_duxelles_dry, label: 炒乾水氣並放涼的洋菇泥, role: intermediate}
+- {id: s_ham_beef_chilled, label: 以培根片與洋菇泥捲緊冷藏定型的肉捲, role: intermediate}
+- {id: s_pastry_rolled, label: 桿平備用的兩張冷凍酥皮, role: intermediate}
+- {id: s_wellington_chilled, label: 包緊酥皮並刷蛋液冷藏定型的生威靈頓牛排, role: intermediate}
+- {id: s_wellington_cooked, label: 平底鍋四面煎烘至金黃酥脆的威靈頓牛排, role: intermediate}
+- {id: s_wellington_rested, label: 靜置讓肉汁穩定的威靈頓牛排, role: intermediate}
+- {id: s_final, label: 威靈頓牛排, role: final}
+actions:
+- id: a1
+  technique: tech/mince
+  term: 洋菇用濕紙巾擦淨去蒂頭、紅蔥頭去皮、百里香摘葉，將洋菇與紅蔥頭剁切到像粗麵包屑般細碎；牛菲力不沖洗，用餐巾紙徹底擦乾表面後留出少許海鹽給後續蛋液，其餘海鹽與黑胡椒均勻抹在兩塊牛菲力四面
+  inputs: [i_button_mushroom, i_shallot, i_thyme, i_beef_fillet, i_sea_salt, i_black_pepper]
+  outputs: [s_mushroom_minced, s_beef_seasoned]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菇碎與牛肉, target: 洋菇與紅蔥頭呈細小顆粒而非泥水狀，牛菲力表面乾爽無水珠且均勻沾上鹽與黑胡椒, method: 目測}
+  note: "補寫依據：來源未寫備料時間，依清洗擦拭500公克洋菇、剁碎及擦乾抹鹽兩塊菲力估10分鐘。"
+- id: a2
+  technique: tech/sear
+  term: 平底鍋倒入橄欖油開大火燒熱，確認牛菲力表面乾爽後放入鍋中防油噴濺，兩塊牛肉的四面與兩端各煎上色約四十五秒至約五分熟，隨即夾出放盤上略微降溫
+  inputs: [s_beef_seasoned, i_olive_oil]
+  outputs: [s_beef_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: "quickly sear the beef fillets in a hot pan with a little olive oil", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: "for 30-60 seconds until browned all over and rare in the middle", evidence: S1}
+  completion:
+  - {observe: 牛肉表面與手感, target: 四面與兩端皆呈深褐色焦香，手指輕壓中心偏軟有彈性、像按臉頰的觸感, method: 目測與指壓測試}
+  note: "補寫依據：來源寫每面快煎30至60秒，依兩塊400公克厚切菲力四面與兩端輪流上色至五分熟估共3至4分鐘；鍋子不洗留著炒洋菇泥。"
+- id: a3
+  technique: tech/spread
+  term: 趁牛菲力還微溫時在四面均勻刷上第戎芥末醬，靜置盤中完全放涼至室溫
+  inputs: [s_beef_seared, i_dijon_mustard]
+  outputs: [s_beef_mustard]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: "Remove from the pan and leave to cool", evidence: S1, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛菲力溫度與表面, target: 牛肉四面均勻裹上薄層芥末醬，摸起來完全不燙手, method: 目測與手觸}
+  note: "補寫依據：來源未寫放涼分鐘數，煎後牛肉自然降溫至室溫約10分鐘。"
+- id: a4
+  technique: tech/dry_fry
+  term: 原平底鍋保留餘油開中大火，倒入洋菇碎、紅蔥頭碎與百里月桂葉翻炒，炒到出水後繼續拌炒收乾水氣，直到鍋底完全不見湯水、洋菇泥能聚成濃稠深褐色團狀，盛盤攤開完全放涼
+  inputs: [s_mushroom_minced]
+  outputs: [s_duxelles_dry]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: "continue to cook over a high heat for about 10 minutes until all the excess moisture has evaporated", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "about 10 minutes", evidence: S1}
+  completion:
+  - {observe: 洋菇泥狀態, target: 冒出的水氣完全收乾、鍋底無積水，用鏟子撥開能成型且色澤深褐, method: 目測與鍋鏟測試}
+  note: "補寫依據：S1寫約10分鐘，配合紅蔥頭與家用火力取10至12分鐘炒到徹底乾爽。"
+- id: a5
+  technique: tech/assemble
+  term: 桌面鋪兩張大保鮮膜，各排四片略微重疊的培根片成方形，均勻鋪抹放涼的洋菇泥，各放上一塊放涼的牛菲力，連同保鮮膜捲緊成圓柱並像糖果紙般扭緊兩端，進冰箱冷藏定型三十分鐘；同時桌面撒少許中筋麵粉，將冷凍酥皮桿成足夠包覆各塊肉捲的兩大張薄片先冷藏備用
+  inputs: [s_beef_mustard, s_duxelles_dry, i_bacon, i_cling_film, i_puff_pastry, i_all_purpose_flour]
+  outputs: [s_ham_beef_chilled, s_pastry_rolled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 2100, max_s: 2100, raw: "chill for at least 30 minutes", evidence: S1}
+  completion:
+  - {observe: 肉捲與酥皮, target: 培根與洋菇泥緊密包住牛肉無空隙，冷藏後肉捲定型硬挺，酥皮維持冰涼不軟黏, method: 目測與手觸}
+  note: "補寫依據：來源寫冷藏至少30分鐘，加上鋪排包裹與桿平酥皮約5分鐘，合計35分鐘。"
+- id: a6
+  technique: tech/combine
+  term: 蛋黃加一大匙水與預留的一小撮海鹽打勻成蛋液；取出定型肉捲拆去保鮮膜，在冷凍酥皮邊緣刷蛋液，將肉捲收緊包入酥皮並切去多餘邊角、壓緊收口與兩端，表面均勻刷上一層蛋液再進冰箱冷藏定型三十分鐘
+  inputs: [i_egg_yolk, i_water, s_ham_beef_chilled, s_pastry_rolled]
+  outputs: [s_wellington_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 2100, max_s: 2100, raw: "chill for at least 30 minutes", evidence: S1}
+  completion:
+  - {observe: 酥皮肉捲, target: 酥皮接縫密合無裂口，表面油亮且冷藏後觸感冰涼硬挺, method: 目測與手觸}
+  note: "補寫依據：來源寫包好酥皮後冷藏至少30分鐘，加上打蛋液與包覆封口約5分鐘，合計35分鐘。"
+- id: a7
+  technique: tech/pan_fry
+  term: 取出冷藏定型的威靈頓牛排，用刀背在表面輕劃斜紋但不要劃破酥皮，再刷一次蛋液；厚底平底鍋墊入剪成小於鍋底的烘焙紙防碰火，小火略預熱後收口朝下放入兩捲牛排，蓋上鍋蓋以小火慢烘，每四至五分鐘開蓋用布擦乾鍋蓋水氣並輪流翻轉底面、兩側與頂面四個方向，共烘煎約二十至二十四分鐘至四面金黃酥脆且底部不焦黑
+  inputs: [s_wellington_chilled, i_parchment_paper]
+  outputs: [s_wellington_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 1200, max_s: 1440, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 酥皮外觀與按壓手感, target: 酥皮四面膨起呈金黃酥脆、接縫熟透無生粉感；隔著酥皮輕壓牛排側面像按臉頰般偏軟有彈性（若不吃粉紅可再加蓋小火續烘五至六分鐘至中心無粉紅）, method: 目測與指壓測試}
+  note: "補寫依據：爐上改寫不用烤箱，厚底平底鍋墊烘焙紙加蓋小火四面輪流翻轉慢烘約20至24分鐘（先煎上色4分鐘＋包酥皮後再加熱20至24分鐘），讓酥皮熟脆且內部菲力維持粉嫩。"
+- id: a8
+  technique: tech/rest
+  term: 關火將威靈頓牛排移出至乾淨盤上靜置十分鐘，讓內部高溫與肉汁回流穩定，切開時才不會湯汁湧出弄濕酥皮
+  inputs: [s_wellington_cooked]
+  outputs: [s_wellington_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: "Rest for 10 minutes before carving", evidence: S1}
+  completion:
+  - {observe: 靜置時間與表面, target: 靜置滿十分鐘，酥皮外殼仍保持乾爽酥脆, method: 計時與目測}
+  note: "補寫依據：時間與靜置步驟直接採用S1寫法。"
+- id: a9
+  technique: tech/plate
+  term: 用鋒利菜刀厚切成約二點五公分寬的片狀，確認牛肉中心粉紅、外圈灰褐、肉汁清澈且培根酥皮層次分明後盛盤，趁熱上桌
+  inputs: [s_wellington_rested]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面色澤與肉汁, target: 切面牛肉中心呈粉紅嫩潤、外圈灰褐、肉汁清澈不混濁，外層酥皮金黃酥脆不碎散, method: 目測}
+  note: "補寫依據：來源未寫切盤時間，厚切擺盤約2分鐘。"
+serving:
+  completion:
+  - {observe: 上桌與保存提醒, target: 趁熱當餐吃完酥皮最酥脆；未吃完的放涼後密封冷藏，兩天內重新加熱至中心滾燙再吃, method: null, evidence: null, note: "補寫依據：牛肉與酥皮放冷後口感會變軟，建議當餐趁熱吃完並注意熟度與冷藏保存。"}
+  sensory_target: {color: 酥皮四面金黃油亮、切面牛肉中心粉紅外圈灰褐、深褐洋菇泥層次分明, taste: 牛肉鮮甜多汁，融合第戎芥末微嗆、洋菇濃縮鮮香與培根鹹香, texture: 外皮蓬鬆酥脆不濕軟，內裡菲力軟嫩用牙齒輕咬即斷}
+notes: {total_min: '140', time_basis: "補寫依據：備料切碎與擦乾抹鹽10分鐘＋牛菲力煎上色4分鐘＋刷芥末醬與放涼10分鐘＋炒乾洋菇泥與放涼11分鐘＋包培根捲及桿酥皮冷藏35分鐘＋包酥皮刷蛋液冷藏35分鐘＋平底鍋墊紙加蓋小火四面慢烘23分鐘＋靜置10分鐘＋切盤2分鐘，合計140分鐘，屬週末菜。"}

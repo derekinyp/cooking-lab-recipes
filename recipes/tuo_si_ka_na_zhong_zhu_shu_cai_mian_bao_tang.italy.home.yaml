@@ -1,0 +1,221 @@
+schema_version: '1.0'
+recipe:
+  id: tuo_si_ka_na_zhong_zhu_shu_cai_mian_bao_tang.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/tuo_si_ka_na_zhong_zhu_shu_cai_mian_bao_tang
+  name:
+    zh_hant: 托斯卡納重煮蔬菜麵包湯
+    zh_hans: 托斯卡纳重煮蔬菜面包汤
+    en: "Tuscan Ribollita, Home Style"
+  variant: 家常版
+  summary: 洋蔥、紅蘿蔔、西洋芹與蒜頭用特級初榨橄欖油小火炒軟，加入馬鈴薯、羽衣甘藍、高麗菜與菠菜拌炒，倒入去皮番茄與白腰豆泥湯鍋慢燉，再放入整顆白腰豆與隔夜硬麵包吸飽湯汁後重新煮滾濃稠，是溫潤飽足的義式家常蔬菜豆湯。
+  cuisine:
+  - {id: cuisine/italian, basis: 義大利托斯卡納經典家庭濃湯「重煮蔬菜麵包湯」，以義式炒蔬菜底、白豆、甘藍葉菜與隔夜麵包慢燉重煮成菜。, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自義大利托斯卡納地區的傳統農家菜，改用台灣超市與傳統市場易買的罐頭白腰豆、羽衣甘藍、高麗菜與隔夜法式麵包於湯鍋直做。, claim: origin_claim, evidence: S1}
+  servings: {value: 6, status: sourced, note: "來源 S1 明確標示 6 人份（Serving: 6），份量依主來源採用並做台灣食材替代換算。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Ribollita - Italian recipes by GialloZafferano"
+    url: "https://www.giallozafferano.com/recipes/Ribollita-Tuscan-soup.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，6 人份完整材料與步驟，含義式蔬菜底炒軟 10 分鐘、加番茄與豆泥燉煮 45 分鐘、加入整顆白豆與隔夜麵包浸泡後重新煮滾的流程。
+  - id: S2
+    title: "Tuscan-style ribollita recipe | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/tuscan-style-ribollita"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：參考其 6 人份做法直接使用瀝乾洗淨的罐頭白豆，省去乾豆浸泡與預煮時間，使家庭製作可於 1.5 小時內完成。"
+  - id: S3
+    title: "Ricetta Ribollita semplice - Il Cucchiaio d'Argento"
+    url: "https://www.cucchiaio.it/ricetta/ricetta-ribollita-semplice/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：對照其簡易家常版使用熟白豆、馬鈴薯、甘藍與高麗菜燉煮，並以厚底湯鍋悶泡數小時前先小規模吸汁再重煮的作法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_white_beans
+  concept: ing/dried_white_beans
+  label: 罐頭白腰豆（或雞豆）
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "Dried cannellini beans 2 cups (400 g)", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 使用乾卡內利尼白豆 400 公克需泡隔夜並煮 1 小時；本版改用台灣超市易買的熟製罐頭白腰豆（或罐頭雞豆）省略浸泡久煮，依乾豆煮熟膨脹約 2 倍換算瀝乾重約 800 公克（約 3 罐市售 400 公克裝罐頭），亦可改用乾白豆 400 公克泡隔夜煮軟，也可以用原本的卡內利尼白豆。"}
+- id: i_kale
+  concept: ing/kale
+  label: 羽衣甘藍（或芥藍葉）
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: "Italian kale (cavolo nero) 6 cups (400 g) - (to clean)", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 使用義式黑甘藍 400 公克，台灣改用較易購得的羽衣甘藍或芥藍葉替代，也可以用原本的義式黑甘藍。"}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: "Verza (savoy cabbage) 10.5 oz (300 g) - (to clean)", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 使用皺葉甘藍 300 公克，台灣改用一般高麗菜替代，也可以用原本的皺葉甘藍。"}
+- id: i_spinach
+  concept: ing/spinach
+  label: 菠菜
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: "Chard 8.3 cups (300 g) - (to clean)", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 使用菾菜 300 公克，台灣改用一般市場易買的菠菜替代，也可以用原本的菾菜。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: "Potatoes 0.7 lb (300 g)", evidence: S1, status: sourced}
+- id: i_tomatoes
+  concept: ing/canned_whole_peeled_tomato
+  label: 整顆去皮番茄罐頭
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: "Peeled tomatoes 1 ¼ cup (300 g)", evidence: S1, status: sourced}
+- id: i_stale_bread
+  concept: ing/stale_bread
+  label: 隔夜法國麵包（或鄉村麵包）
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "Stale bread 2.3 cups (300 g) - Tuscan (wood-fired)", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 使用隔夜無鹽托斯卡納鄉村麵包 300 公克，台灣改用放隔夜變硬的法國長棍或鄉村麵包替代，也可以用原本的托斯卡納無鹽鄉村麵包。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "Onions 1 -", evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: "Carrots 0.44 cup (100 g)", evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: "Celery 1 cup (100 g)", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: "Garlic 1 clove", evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme
+  label: 百里香
+  role: 香料
+  qty: {value: 4, unit: stalk, qualitative: 適量, raw_text: "Thyme to taste - fresh", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 寫新鮮百里香適量，依 6 人份燉湯取約 4 小支新鮮百里香（或乾百里香 1 小匙）。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, qualitative: 適量, raw_text: "Extra virgin olive oil to taste -", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 寫特級初榨橄欖油適量，6 人份蔬菜鍋取 3 大匙炒香蔬菜底、起鍋上桌淋 1 大匙，合計約 4 大匙。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, qualitative: 適量, raw_text: "Fine salt to taste", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 寫細鹽適量，因改用市售罐頭豆與一般含鹽法國麵包，先放 1 小匙燉煮，重煮起鍋前試吃再補約半小匙。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "Black pepper to taste", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 寫黑胡椒適量，依 6 人份取約半小匙現磨黑胡椒。"}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: "adding more water if needed to cover all the vegetables", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 使用煮豆水與額外清水蓋過蔬菜；改用罐頭豆後不保留罐頭湯汁，補寫約 1500 毫升清水（約 6 杯，含壓豆泥用 1 杯與燉湯用 5 杯），亦可改用清淡蔬菜高湯。"}
+states:
+- {id: s_soffritto_cut, label: 切細丁的洋蔥紅蘿蔔西洋芹與蒜末, role: intermediate}
+- {id: s_veg_cut, label: 切好的馬鈴薯塊與三種葉菜條, role: intermediate}
+- {id: s_tomatoes_crushed, label: 用叉子壓碎的去皮番茄與茄汁, role: intermediate}
+- {id: s_bread_sliced, label: 切厚片的隔夜麵包, role: intermediate}
+- {id: s_bean_mash, label: 壓成泥狀拌水的半份白腰豆糊, role: intermediate}
+- {id: s_beans_whole, label: 預留的整顆白腰豆, role: intermediate}
+- {id: s_soffritto_sweated, label: 橄欖油小火炒軟飄香的蔬菜底, role: intermediate}
+- {id: s_greens_wilted, label: 拌炒變軟縮水的馬鈴薯與葉菜, role: intermediate}
+- {id: s_soup_simmered, label: 慢燉熟透的番茄豆泥蔬菜濃湯, role: intermediate}
+- {id: s_soup_soaked, label: 加入整顆白腰豆與隔夜麵包悶泡吸汁的濃湯, role: intermediate}
+- {id: s_final, label: 托斯卡納重煮蔬菜麵包湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥、紅蘿蔔、西洋芹與蒜頭洗淨去皮切細丁；馬鈴薯去皮切一口大小塊狀；高麗菜去硬梗切寬條、羽衣甘藍撕去粗梗切段、菠菜切段；整顆去皮番茄倒進碗裡用叉子壓碎；隔夜麵包切成厚片備用
+  inputs: [i_onion, i_carrot, i_celery, i_garlic, i_potato, i_cabbage, i_kale, i_spinach, i_tomatoes, i_stale_bread]
+  outputs: [s_soffritto_cut, s_veg_cut, s_tomatoes_crushed, s_bread_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 720, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜與麵包, target: 香料蔬菜切成細丁、葉菜均勻切段且已去除粗硬葉梗、麵包切好厚片, method: 目測}
+  note: "補寫依據：主來源 S1 總備料時間 30 分鐘扣除已省略的煮豆處理，洗切全部蔬菜、壓碎番茄與切片麵包估約 12 分鐘。"
+- id: a2
+  technique: tech/crush
+  term: 罐頭白腰豆（或雞豆）倒出瀝乾並以清水沖淨罐頭味，取一半裝進大碗加入約一杯清水用叉子壓成綿密豆泥，另一半保留整顆備用
+  inputs: [i_white_beans, i_water]
+  outputs: [s_bean_mash, s_beans_whole]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白腰豆糊與整顆豆, target: 半份白腰豆已壓碎成帶少許顆粒的乳白濃糊，另半份顆粒完整, method: 目測}
+  note: "補寫依據：主來源 S1 將半數煮軟白豆與煮豆水打成泥、半數保留整顆；考量家庭未必有手持攪拌棒，改用大碗與叉子壓泥並拌入 1 杯清水，約 3 分鐘。"
+- id: a3
+  technique: tech/sweat
+  term: 深湯鍋倒入三大匙特級初榨橄欖油，放入洋蔥、紅蘿蔔、西洋芹、蒜末與百里香，開小火慢慢炒軟至洋蔥透明散出甜香
+  inputs: [s_soffritto_cut, i_evoo, i_thyme]
+  outputs: [s_soffritto_sweated]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "over low heat", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "about 10 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鍋底蔬菜丁, target: 洋蔥呈半透明軟化、紅蘿蔔與西洋芹邊緣微軟，未焦黃出苦味, method: 目測與聞香}
+  note: "補寫依據：火候與時間均依主來源 S1 寫小火炒約 10 分鐘。"
+- id: a4
+  technique: tech/stir_fry
+  term: 倒入馬鈴薯塊、羽衣甘藍、高麗菜與菠菜，撒入約一小匙鹽與黑胡椒翻拌均勻，中小火拌炒至葉菜大幅塌軟縮水
+  inputs: [s_soffritto_sweated, s_veg_cut, i_salt, i_black_pepper]
+  outputs: [s_greens_wilted]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: "for a few minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 葉菜體積與色澤, target: 高麗菜、羽衣甘藍與菠菜全部轉深綠塌軟、體積縮成原本一半以下, method: 目測}
+  note: "補寫依據：主來源 S1 寫拌炒數分鐘讓葉菜塌軟，取中小火 5 分鐘。"
+- id: a5
+  technique: tech/simmer_covered
+  term: 轉小火防噴濺，沿鍋邊慢慢倒入壓碎的去皮番茄、白腰豆糊與剩餘約五杯清水蓋過所有蔬菜，先開大火煮滾後蓋鍋留小縫轉中小火慢燉四十五分鐘
+  inputs: [s_greens_wilted, s_tomatoes_crushed, s_bean_mash, i_water]
+  outputs: [s_soup_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "Bring to a boil and cook over medium-low heat for 45 minutes", evidence: S1}
+    duration: {min_s: 3000, max_s: 3000, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯與菜梗, target: 筷子一夾或輕戳就能輕鬆穿透馬鈴薯塊，湯底呈淡橘紅濃郁狀, method: 筷子測試與目測}
+  note: "補寫依據：主來源 S1 寫煮滾後轉中小火煮 45 分鐘，計入約 5 分鐘開大火煮滾合計 50 分鐘；補寫沿鍋邊倒液體防噴濺提醒。"
+- id: a6
+  technique: tech/soak_in_broth
+  term: 放入預留的整顆白腰豆輕拌勻，關火後鋪入切好的隔夜麵包厚片，用湯勺把麵包完全壓進熱湯裡浸泡，蓋上鍋蓋靜置十分鐘讓麵包吸飽湯汁
+  inputs: [s_soup_simmered, s_beans_whole, s_bread_sliced]
+  outputs: [s_soup_soaked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: null, is_guide: true, evidence: null, note: "關火加蓋靠鍋子餘溫悶泡；資料欄以最低火力記錄"}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包片狀態, target: 麵包完全浸入湯中並吸飽湯汁變軟膨脹, method: 目測與湯勺輕壓手感}
+  note: "補寫依據：主來源 S1 放入整顆豆與麵包壓入湯中後放涼冷藏 2 小時或隔夜；為配合當餐 1.5 小時家庭上桌，改為關火加蓋悶泡 10 分鐘讓麵包吸湯（亦可改冷藏隔夜再重煮）。"
+- id: a7
+  technique: tech/reheat
+  term: 開中小火再次煮滾重煮，邊輕輕翻攪鍋底防焦黏至麵包化入湯中呈濃稠糊狀（若太稠可補少許熱水），試吃再補半小匙鹽與黑胡椒調味，盛碗後每碗淋上一點特級初榨橄欖油上桌
+  inputs: [s_soup_soaked, i_evoo, i_salt, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯體濃稠度與溫度, target: 湯汁熱滾冒大泡、麵包與蔬菜糊化交融呈濃稠舀得起的狀態，鍋底無焦黏, method: 目測與試吃}
+  note: "補寫依據：主來源 S1 寫靜置後攪拌重新煮滾並調整水量再淋油上桌，重煮沸騰約需 5 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱大碗盛裝上桌；未吃完的放涼後密封冷藏，兩三天內回鍋煮到完全滾沸再吃, method: null, evidence: null, note: "補寫依據：含豆類與麵包之濃湯需完全煮滾並於冷藏兩三天內複熱煮沸食用，避免酸敗。"}
+  sensory_target: {color: 橘紅湯底點綴深綠羽衣甘藍與乳白豆粒，表面浮著翠綠橄欖油光, taste: 蔬菜甜味、番茄微酸、白腰豆醇厚與百里香芬芳融合，鹹香溫潤, texture: 麵包吸飽高湯半融化於湯中，入口濃稠綿密又吃得到軟綿馬鈴薯、菜葉與完整豆粒}
+notes: {total_min: '95', time_basis: "補寫依據：洗切備料與壓番茄 12 分鐘、瀝洗白腰豆與壓泥 3 分鐘、小火炒軟蔬菜底 10 分鐘、拌炒馬鈴薯與葉菜 5 分鐘、煮滾後轉中小火慢燉 50 分鐘（含煮滾 5 分鐘與燉煮 45 分鐘）、加入整顆豆與隔夜麵包關火悶泡 10 分鐘、開火重煮濃稠並盛碗淋油 5 分鐘，合計 95 分鐘（約 1.5 小時），屬週末菜。"}

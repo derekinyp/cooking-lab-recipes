@@ -1,0 +1,164 @@
+schema_version: '1.0'
+recipe:
+  id: wei_ni_si_yang_cong_chao_xiao_niu_gan.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wei_ni_si_yang_cong_chao_xiao_niu_gan
+  name:
+    zh_hant: 威尼斯洋蔥炒小牛肝
+    zh_hans: 威尼斯洋葱炒小牛肝
+    en: "Venetian-Style Liver and Onions, Home Style"
+  variant: 家常版
+  summary: 大量洋蔥切細絲後用奶油與特級初榨橄欖油小火慢炒至軟甜金黃，再放入去筋膜切薄片的豬肝大火快炒至全熟，起鍋前以鹽、黑胡椒與巴西里提香，是經典威尼斯家常風味。
+  cuisine:
+  - {id: cuisine/italian, basis: 義大利威尼斯傳統名菜，以大量慢炒甜洋蔥平衡肝臟濃郁風味並以白酒提香, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自義大利威尼托大區威尼斯的家常菜做法，台灣家庭改以市場易購得的豬肝製作, claim: origin_claim, evidence: S1}
+  servings: {value: 3, status: inferred, note: "補寫依據：主來源為 4 人份（小牛肝 500 公克、白洋蔥 3 顆），依台灣 2–3 人份家庭餐量以 3/4 比例換算為 3 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Fegato alla veneziana - Il Cucchiaio d'Argento"
+    url: "https://www.cucchiaio.it/ricetta/ricetta-fegato-veneziana/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整義大利文食譜頁面，含 4 人份小牛肝、白洋蔥、奶油、橄欖油、月桂葉、白酒、鹽與胡椒份量及小火慢炒洋蔥後快炒肝片步驟；本案依 3 人份（3/4 比例）換算並改用台灣易取得的豬肝。"
+  - id: S2
+    title: "Fegato alla veneziana - GialloZafferano"
+    url: "https://ricette.giallozafferano.it/Fegato-alla-veneziana.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證來源，同樣以橄欖油與月桂葉小火炒軟洋蔥、去筋膜切片後快炒肝臟並以白酒提香；份量不混拼。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_pork_liver
+  concept: ing/pork_liver
+  label: 豬肝
+  role: 主料
+  qty: {value: 375, unit: g, raw_text: "500 g di fegato di vitello", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 人份 500 公克小牛肝，依 3 人份（3/4 比例）換算為 375 公克；台灣難買小牛肝，改用傳統市場或超市易取得的新鮮豬肝，也可以用原本的小牛肝或雞肝。"}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  optional: true
+  qty: {value: 200, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：台灣家常處理豬肝常先用牛奶浸泡 15 分鐘去血水與腥味，蓋過豬肝即可，泡後倒掉不用；若沒有牛奶可改用冷水浸泡。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "3 cipolle bianche", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 人份 3 顆白洋蔥，依 3 人份（3/4 比例）換算取 2 大顆洋蔥（約 400 公克）。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: "40 g di burro", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 人份 40 公克奶油，依 3 人份（3/4 比例）換算為 30 公克（約 2 大匙）。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "olio extra vergine di oliva", evidence: S1, status: inferred, note: "補寫依據：主來源食材表未寫定量，步驟提及可加 1 大匙橄欖油，依 3 人份取 1 大匙。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 foglia di alloro", evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白葡萄酒
+  role: 液體
+  qty: {value: 1.5, unit: tbsp, raw_text: "1-2 cucchiai di vino bianco", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 人份 1–2 大匙不甜白葡萄酒，依 3 人份（3/4 比例）換算取 1.5 大匙。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: "aggiungendo un po' di acqua tiepida se necessario", evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫慢炒洋蔥時必要時加少許溫水防焦，依 3 人份備 2 大匙溫水視鍋內乾濕狀況沿鍋邊補入。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "sale", evidence: S1, status: inferred, note: "補寫依據：主來源寫「sale」未定量，依 3 人份取約 0.5 小匙，起鍋前才下鹽避免豬肝出水變硬。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 適量, raw_text: "pepe", evidence: S1, status: inferred, note: "補寫依據：主來源寫「pepe」未定量，依 3 人份取約 1/4 小匙現磨黑胡椒。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：威尼斯家常做法常在起鍋後撒少許切碎巴西里增添清香與色澤，屬選用配料。"}
+states:
+- {id: s_liver_soaked, label: 浸泡去血水後的豬肝, role: intermediate}
+- {id: s_onion_sliced, label: 切細絲的洋蔥, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的巴西里末, role: intermediate}
+- {id: s_liver_sliced, label: 擦乾去筋膜並切薄片的豬肝, role: intermediate}
+- {id: s_onions_sweated, label: 慢炒軟甜金黃的洋蔥底, role: intermediate}
+- {id: s_liver_cooked, label: 與洋蔥快炒全熟調味的豬肝, role: intermediate}
+- {id: s_final, label: 威尼斯洋蔥炒小牛肝, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 生豬肝不放水龍頭下沖洗，直接放入深碗中倒入牛奶（或冷水）蓋過浸泡 15 分鐘去血水與腥味；等待時將洋蔥去皮對半切再順紋切細絲，巴西里洗淨擦乾切末備用
+  inputs: [i_pork_liver, i_milk, i_onion, i_parsley]
+  outputs: [s_liver_soaked, s_onion_sliced, s_parsley_chopped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肝與浸泡液, target: 浸泡液變紅濁、豬肝色澤略變淡；洋蔥絲粗細均勻, method: 目測}
+  note: "補寫依據：主來源將肝沖水後擦乾，本案依生肉不沖洗防噴濺污染原則與豬肝去腥需求，改於深碗泡牛奶 15 分鐘，同時切配洋蔥與巴西里。"
+- id: a2
+  technique: tech/cut
+  term: 倒掉牛奶撈出豬肝，用廚房紙巾徹底按壓擦乾表面水分，撕除表面白色筋膜與內部粗血管，斜刀切成約半公分厚的均勻薄片，再分切成方便入口的條片
+  inputs: [s_liver_soaked]
+  outputs: [s_liver_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肝薄片, target: 表面乾爽不滴水、白色筋膜已清除，厚度約半公分且大小一致, method: 目測與手感}
+  note: "補寫依據：主來源步驟二提及擦乾後橫切薄片，依一般家庭去筋膜與切薄片速度估約 3 分鐘；徹底擦乾可防下鍋時熱油噴濺。"
+- id: a3
+  technique: tech/sweat
+  term: 平底鍋放入奶油、特級初榨橄欖油與月桂葉，開小火煮至奶油融化後倒入洋蔥絲拌勻，略炒軟後沿鍋邊淋入白葡萄酒，蓋上鍋蓋維持小火慢炒並偶爾翻拌，若鍋底偏乾就沿鍋邊補一大匙溫水防焦，炒至洋蔥完全軟甜呈淺金黃
+  inputs: [s_onion_sliced, i_butter, i_evoo, i_bay_leaf, i_white_wine, i_water]
+  outputs: [s_onions_sweated]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "sfumate con il vino e cuocete per circa 25 minuti mescolando di tanto in tanto", evidence: S1}
+    duration: {min_s: 1080, max_s: 1200, raw: "circa 25 minuti", is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥絲, target: 體積大幅縮小、質地柔軟透明呈淺金黃，無焦黑且散發甜香, method: 目測與聞香}
+  note: "補寫依據：主來源 3 顆洋蔥炒約 25 分鐘，本案 2 顆洋蔥依 3/4 比例換算估小火慢炒 18–20 分鐘；倒入白酒與溫水時沿鍋邊淋入防噴濺。"
+- id: a4
+  technique: tech/stir_fry_quick
+  term: 挑出月桂葉，把炒軟的洋蔥撥勻或略推至鍋邊，轉大火並將擦乾的豬肝薄片平鋪下鍋，快速翻炒讓豬肝兩面均勻受熱變色至全熟，離火前才撒入鹽與現磨黑胡椒快速拌勻
+  inputs: [s_onions_sweated, s_liver_sliced, i_salt, i_black_pepper]
+  outputs: [s_liver_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: "Mescolate per un paio di minuti per farlo insaporire. Non rosolate il fegato più di 5 minuti per lato", evidence: S1}
+    duration: {min_s: 120, max_s: 180, raw: "un paio di minuti", is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肝薄片切面, target: 用菜刀或筷子夾開最厚一片中心，呈均勻灰褐色、完全不見血色與粉紅血水, method: 切開檢查與目測}
+  - {observe: 口感與色澤, target: 豬肝表面微焦香且裹滿油亮甜洋蔥，沒有炒到乾硬出水, method: 目測}
+  note: "補寫依據：主來源寫翻炒約 2 分鐘、每面不超過 5 分鐘，改用豬肝需確保全熟，切約半公分薄片用大火快炒 2–3 分鐘即可熟透不過老，鹽最後下避免出水。"
+- id: a5
+  technique: tech/plate
+  term: 立刻關火，將豬肝連同慢炒洋蔥與鍋底油汁一併盛入預熱過的深盤，撒上巴西里末趁熱上桌
+  inputs: [s_liver_cooked, s_parsley_chopped]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 豬肝與金黃洋蔥油潤發亮、香氣四溢，趁熱端上桌, method: 目測}
+  note: "補寫依據：主來源要求立即趁熱上桌，盛盤與撒巴西里約 1 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌時機與食安保存, target: 豬肝務必全熟後立即當餐趁熱吃完；若有剩餘須放涼後密封冷藏，兩天內徹底加熱至滾燙再食用, method: null, evidence: null, note: "補寫依據：動物內臟復熱易變硬且需注意衛生，現煮現吃風味最佳。"}
+  sensory_target: {color: 洋蔥呈淺金黃透明、豬肝表面帶焦香褐色並點綴翠綠巴西里, taste: 洋蔥焦甜與奶油橄欖油醇香中和肝臟微苦味，尾韻帶淡淡白酒果香與黑胡椒辛香, texture: 洋蔥軟綿滑口、豬肝薄片嫩而不柴不粉}
+notes: {total_min: '40', time_basis: "補寫依據：泡牛奶與切洋蔥巴西里 15 分鐘＋擦乾去筋膜切薄片 3 分鐘＋小火慢炒洋蔥 18 分鐘＋大火快炒豬肝調味 3 分鐘＋盛盤 1 分鐘，合計 40 分鐘，屬週末菜。"}

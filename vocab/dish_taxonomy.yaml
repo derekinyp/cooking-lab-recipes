@@ -21,6 +21,7 @@ dishes:
   bi_feng_tang_chao_xie: {course: 主菜}  # 避風塘炒蟹
   bi_li_shi_dan_cai_shu_tiao: {course: 主菜}  # 比利時淡菜薯條
   bo_lan_suan_cai_dun_rou: {course: 主菜}  # 波蘭酸菜燉肉
+  bo_long_na_gao_tang_xiao_rou_jiao: {course: 湯品}  # 波隆那高湯小肉餃
   bo_shan_dou_fu_xiang: {course: 主菜}  # 博山豆腐箱
   bo_shan_su_guo: {course: 主菜}  # 博山酥鍋
   caipu_dan: {course: 主菜}  # 菜脯蛋
@@ -166,6 +167,7 @@ dishes:
   ka_su_lai_bai_dou_dun_rou: {course: 主菜}  # 卡蘇萊白豆燉肉
   kai_sa_sha_la: {course: 涼菜}  # 凱薩沙拉
   kai_shui_bai_cai: {course: 主菜}  # 開水白菜
+  kang_wa_er_xian_bing: {course: 主食}  # 康瓦爾餡餅
   ke_jia_pen_cai: {course: 主菜}  # 客家盆菜
   ke_jia_xian_zhu_rou: {course: 主菜}  # 客家鹹豬肉
   ke_jia_yan_ju_ji: {course: 主菜}  # 客家鹽焗雞
@@ -227,6 +229,7 @@ dishes:
   mu_xu_rou: {course: 主菜}  # 木須肉
   mu_you_chuan_ya: {course: 主菜}  # 母油船鴨
   na_bu_le_si_fan_qie_rou_wan: {course: 主菜}  # 那不勒斯番茄肉丸
+  na_po_li_ma_ge_li_te_pi_sa: {course: 主食}  # 拿坡里瑪格麗特披薩
   nai_tang_pu_cai: {course: 湯品}  # 奶湯蒲菜
   nai_you_jiang_shao_xian_gu: {course: 配菜}  # 奶油醬燒鮮菇
   nan_jian_gan: {course: 主菜}  # 南煎肝
@@ -237,6 +240,7 @@ dishes:
   pasta_bianca: {course: 主食}  # 白醬義大利麵
   pei_gen_dan_zhi_yi_da_li_mian: {course: 主食}  # 培根蛋汁義大利麵
   peng_lai_xiao_mian: {course: 主食}  # 蓬萊小麵
+  pi_ai_meng_te_re_ti_yu_suan_jiang_pei_shu_cai: {course: 配菜}  # 皮埃蒙特熱鯷魚蒜醬配蔬菜
   pian_er_chuan: {course: 主菜}  # 片兒川
   pidan_doufu: {course: 涼菜}  # 皮蛋豆腐
   pijiu_ya: {course: 主菜}  # 啤酒鴨
@@ -283,6 +287,7 @@ dishes:
   song_shu_gui_yu: {course: 主菜}  # 松鼠鱖魚
   spaghetti_aglio_olio: {course: 主食}  # 蒜香辣椒義大利麵
   steak_au_poivre: {course: 主菜}  # 法式胡椒牛排
+  su_ge_lan_rou_xian_yang_du: {course: 主菜}  # 蘇格蘭肉餡羊肚
   su_ge_lan_yan_xun_gui_yu_chao_dan: {course: 主菜}  # 蘇格蘭煙燻鮭魚炒蛋
   su_zhou_cang_shu_yang_rou: {course: 主菜}  # 蘇州藏書羊肉
   su_zhou_feng_zhen_da_mian: {course: 主食}  # 蘇州楓鎮大麵
@@ -308,8 +313,11 @@ dishes:
   tangcu_paigu: {course: 主菜}  # 糖醋排骨
   tasuan_qiezi: {course: 配菜}  # 塔香茄子
   tortilla_de_patatas: {course: 主菜}  # 西班牙馬鈴薯烘蛋
+  tuo_si_ka_na_zhong_zhu_shu_cai_mian_bao_tang: {course: 湯品}  # 托斯卡納重煮蔬菜麵包湯
   wei_er_si_qi_si_tu_si: {course: 主食}  # 威爾斯起司土司
   wei_fang_chao_tian_guo: {course: 主菜}  # 濰坊朝天鍋
+  wei_ling_dun_niu_pai: {course: 主菜}  # 威靈頓牛排
+  wei_ni_si_yang_cong_chao_xiao_niu_gan: {course: 主菜}  # 威尼斯洋蔥炒小牛肝
   wei_tuo_xiao_niu_rou: {course: 主菜}  # 維託小牛肉
   wei_ye_na_niu_rou_tang_zhu_niu_rou: {course: 主菜}  # 維也納牛肉湯煮牛肉
   wei_ye_na_zha_xiao_niu_pai: {course: 主菜, adapted_from: 炸}  # 維也納炸小牛排

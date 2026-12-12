@@ -11,6 +11,11 @@ version: '1.0'
 updated: '2026-12-09'
 
 per_ingredient:
+  - {concept: ing/beef_fillet, unit: piece, g: 150, precision: estimate, basis: 牛菲力排 1 塊約 150 g（黑胡椒牛排原文每塊 150 g）；威靈頓牛排以公克計，合併時換算}
+  - {concept: ing/baguette, unit: slice, g: 25, precision: usda, basis: 法國麵包 1 片約 25 g（USDA French bread slice）；熱鯷魚蒜醬配蔬菜以公克計，合併時換算}
+  - {concept: ing/beef_bone, unit: piece, g: 500, precision: estimate, basis: 市售牛大骨 1 塊約 500 g；波隆那高湯小肉餃以塊計}
+  - {concept: ing/parmesan_cheese, unit: tbsp, g: 5, precision: usda, basis: 帕瑪森起司粉 1 大匙約 5 g（USDA grated parmesan）；波隆那高湯小肉餃撒面用大匙計}
+  - {concept: ing/anchovy, unit: piece, g: 4, precision: usda, basis: 油漬鯷魚 1 片約 4 g（USDA anchovy fillet）；熱鯷魚蒜醬配蔬菜以公克計，合併時換算}
   - {concept: ing/jinhua_ham, unit: cup, g: 135, precision: usda, basis: 火腿切丁 1 杯約 135 g（USDA 火腿丁）；金華火腿比較乾，取同值}
   - {concept: ing/bird_chili, unit: piece, g: 1.5, precision: estimate, basis: 一條新鮮朝天椒約 1.5 g}
   - {concept: ing/celery, unit: handful, g: 100, precision: estimate, basis: 芹菜 1 把約 2–3 支細芹菜（中國芹菜），約 100 g}
@@ -59,4 +64,5 @@ count_word:
   ing/ginger: 塊
 
 # 這次檢查過、但不換算、清單照食譜原文留文字的行（目前沒有：歐芹根已改成自己的食材 ing/parsley_root，清單寫「1 個」）
-left_as_text: []
+left_as_text:
+  - {dish: bo_long_na_gao_tang_xiao_rou_jiao, concept: ing/chicken_leg_bone_in, note: "帶骨雞腿 1 隻；清單照食譜寫「1 隻」，不換成重量"}

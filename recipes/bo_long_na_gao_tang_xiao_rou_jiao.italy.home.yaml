@@ -1,0 +1,318 @@
+schema_version: '1.0'
+recipe:
+  id: bo_long_na_gao_tang_xiao_rou_jiao.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_long_na_gao_tang_xiao_rou_jiao
+  name:
+    zh_hant: 波隆那高湯小肉餃
+    zh_hans: 波隆那高汤小肉饺
+    en: "Tortellini in Brodo, Home Style"
+  variant: 家常版
+  summary: 用牛肋條、帶骨雞腿塊與洋蔥、紅蘿蔔、西洋芹小火慢熬出清澈鮮香的高湯，搭配奶油炒香的豬絞肉、培根、火腿與帕瑪森起司粉包成小指環狀肉餃，下滾湯煮熟後連湯趁熱享用。
+  cuisine:
+  - {id: cuisine/italian, basis: 義大利艾米利亞—羅馬涅大區經典節慶與家常湯麵食，以手工蛋麵皮包肉餡放入清肉高湯中煮熟享用。, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自義大利波隆那傳統名菜，台灣家庭改以超市容易購得的牛肋條、帶骨雞腿塊、豬絞肉、培根、火腿與帕瑪森起司粉製作。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源原為 6 人份，將高湯肉料、肉餡與麵皮材料等比例換算約 2/3 為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Sale&Pepe〈Tortellini in brodo alla bolognese〉"
+    url: "https://www.salepepe.it/ricette/primi/pasta-ripiena/tortellini-tortelloni-tortelli/tortellini-brodo-bolognese/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，義大利食譜網站完整配方（原為 6 人份，本版高湯與肉餃材料依 4 人份約 2/3 比例換算，並以台灣超市常見食材替代生火腿與摩塔戴拉香腸）。"
+  - id: S2
+    title: "Great Italian Chefs〈Tortellini in brodo recipe〉"
+    url: "https://www.greatitalianchefs.com/recipes/tortellini-in-brodo-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：佐證 200 公克麵粉配 2 顆蛋的蛋麵比例、包製時需擠出空氣防煮破，以及高湯撇浮沫後過濾澄清的作法；份量不混用。"
+  - id: S3
+    title: "Il Cucchiaio d'Argento〈Ricetta Tortellini in brodo〉"
+    url: "https://www.cucchiaio.it/ricetta/tortellini-in-brodo/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：佐證肉餡拌勻後冷藏靜置與蛋麵皮桿薄切方包製的流程；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_ribs
+  concept: ing/beef_rib_finger
+  label: 牛肋條
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: "600 g di biancostato di manzo in 2-3 pezzi", evidence: S1, status: sourced, note: "補寫依據：依主來源 6 人份 600 公克等比例換算為 4 人份約 400 公克；也可改用牛腱替代。"}
+- id: i_chicken_leg
+  concept: ing/chicken_leg_bone_in
+  label: 帶骨雞腿（約 350 公克）
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: "1/2 gallina", evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份半隻老母雞，換算 4 人份改用台灣超市常見的帶骨雞腿 1 隻（約 350 公克），也可用雞骨替代。"}
+- id: i_beef_bone
+  concept: ing/beef_bone
+  label: 牛大骨
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "1 osso di manzo", evidence: S1, status: sourced, note: "補寫依據：台灣傳統市場買得到可加入同熬更濃郁，一般超市買不到可省略。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 cipolla steccata con 2 chiodi di garofano", evidence: S1, status: sourced}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: piece, raw_text: "2 chiodi di garofano", evidence: S1, status: sourced, note: "補寫依據：插在洋蔥上同熬增香；家中沒有可省略。"}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 carota", evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: "1 costa di sedano", evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 pomodoro", evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: stalk, raw_text: "gambi di prezzemolo", evidence: S1, status: inferred, note: "補寫依據：主來源寫巴西里梗未寫數量，換算 4 人份取 2 枝；買不到新鮮巴西里可用芹菜葉替代。"}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "grani di pepe nero", evidence: S1, status: inferred, note: "補寫依據：主來源未寫顆數，高湯提香取 1 小匙（約 15 粒）。"}
+- id: i_water
+  concept: ing/water
+  label: 冷水
+  role: 液體
+  qty: {value: 2200, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源寫冷水足量蓋過食材且成湯需用 1.5 公升（4 人份約 1 公升），計入慢熬蒸發量估冷水 2200 毫升。"}
+- id: i_salt_broth
+  concept: ing/salt
+  label: 鹽（高湯用）
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: "salatelo solo prima di utilizzarlo", evidence: S1, status: inferred, note: "補寫依據：主來源寫過濾後再加鹽調味，約 1000 至 1200 毫升清湯依家常湯品鹹度估 1.5 小匙，下肉餃前試喝增減。"}
+- id: i_pork_minced
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 70, unit: g, raw_text: "100 g di Lonza di maiale", evidence: S1, status: sourced, note: "補寫依據：依主來源 6 人份 100 公克等比例換算為 4 人份約 70 公克；台灣家用版改用豬絞肉，也可自行用豬里肌剁細。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 15, unit: g, raw_text: "una noce di burro", evidence: S1, status: inferred, note: "補寫依據：主來源寫一小塊奶油，換算約 15 公克（約 1 大匙）。"}
+- id: i_salt_filling
+  concept: ing/salt
+  label: 鹽（肉餡用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: "salatela", evidence: S1, status: inferred, note: "補寫依據：培根、火腿與起司已有鹹度，炒豬絞肉只加約 1/4 小匙（約 1 公克）提味。"}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根片
+  role: 主料
+  qty: {value: 70, unit: g, raw_text: "100 g di Prosciutto crudo macinato due volte", evidence: S1, status: sourced, note: "補寫依據：依主來源 6 人份 100 公克等比例換算為 4 人份約 70 公克；台灣改用超市培根片並炒熟處理，也可以用原本的義式生火腿。"}
+- id: i_ham
+  concept: ing/ham
+  label: 火腿
+  role: 主料
+  qty: {value: 70, unit: g, raw_text: "100 g di Mortadella macinata due volte", evidence: S1, status: sourced, note: "補寫依據：依主來源 6 人份 100 公克等比例換算為 4 人份約 70 公克；台灣改用超市原味熟火腿片，也可以用原本的摩塔戴拉香腸。"}
+- id: i_parmesan_filling
+  concept: ing/parmesan_cheese
+  label: 帕瑪森起司粉（拌餡用）
+  role: 調料
+  qty: {value: 70, unit: g, raw_text: "100 g di Parmigiano reggiano", evidence: S1, status: sourced, note: "補寫依據：依主來源 6 人份 100 公克等比例換算為 4 人份約 70 公克，超市罐裝帕瑪森起司粉約 7 大匙即可。"}
+- id: i_egg_filling
+  concept: ing/egg
+  label: 雞蛋（拌餡用）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 uovo", evidence: S1, status: sourced, note: "補寫依據：主來源 4 顆蛋中有 1 顆用於拌肉餡；4 人份取 1 顆小蛋，或打散後視黏稠度加半顆至 1 顆。"}
+- id: i_nutmeg_powder
+  concept: ing/nutmeg_powder
+  label: 肉豆蔻粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "Noce moscata", evidence: S1, status: inferred, note: "補寫依據：主來源未寫份量，依 4 人份肉餡估 1/4 小匙（約 1 公克）提香。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "Pepe", evidence: S1, status: inferred, note: "補寫依據：主來源未寫份量，肉餡提味估 1/4 小匙。"}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: "300 g di Farina", evidence: S1, status: sourced, note: "補寫依據：依主來源 6 人份 300 公克等比例換算為 4 人份 200 公克（約 1.5 杯）；也可改用市售方形餛飩皮替代。"}
+- id: i_egg_dough
+  concept: ing/egg
+  label: 雞蛋（揉麵用）
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "4 Uova", evidence: S1, status: sourced, note: "補寫依據：主來源 4 顆蛋扣除 1 顆拌餡即 3 顆配 300 公克麵粉，等比例換算 4 人份 200 公克麵粉配 2 顆雞蛋。"}
+- id: i_salt_dough
+  concept: ing/salt
+  label: 鹽（揉麵用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: "sale", evidence: S1, status: inferred, note: "補寫依據：主來源揉麵有加鹽未寫克數，200 公克麵粉取 1/4 小匙（約 1 公克）。"}
+- id: i_flour_dust
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉（手粉用）
+  role: 輔料
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：桿麵皮、切塊與撒盤防沾需約 2 大匙手粉。"}
+- id: i_parmesan_topping
+  concept: ing/parmesan_cheese
+  label: 帕瑪森起司粉（撒面用）
+  role: 調料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: "a piacere con altro parmigiano a parte", evidence: S1, status: inferred, note: "補寫依據：主來源寫上桌可依喜好另外撒帕瑪森起司，4 人份估約 2 大匙。"}
+states:
+- {id: s_broth_ingredients_prepped, label: 擦乾與切好的高湯肉料及蔬菜, role: intermediate}
+- {id: s_broth_simmered, label: 慢熬熟透的高湯鍋, role: intermediate}
+- {id: s_broth_clear, label: 過濾後的清澈肉高湯, role: intermediate}
+- {id: s_pork_bacon_cooked, label: 奶油炒熟放涼的豬絞肉與培根末, role: intermediate}
+- {id: s_filling_ready, label: 拌勻冷藏的肉餃內餡, role: intermediate}
+- {id: s_dough_kneaded, label: 揉至光滑的蛋黃麵糰, role: intermediate}
+- {id: s_dough_rested, label: 靜置鬆弛好的蛋麵糰, role: intermediate}
+- {id: s_tortellini_shaped, label: 包好的小指環狀肉餃, role: intermediate}
+- {id: s_broth_boiling, label: 調味煮滾的清高湯, role: intermediate}
+- {id: s_tortellini_cooked, label: 在高湯中煮至浮起熟透的小肉餃, role: intermediate}
+- {id: s_final, label: 波隆那高湯小肉餃, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛肋條、帶骨雞腿塊與牛大骨不沖洗，用紙巾擦乾表面；洋蔥去皮對半切並插上丁香，紅蘿蔔去皮切段，西洋芹折段，番茄切半，巴西里洗淨留梗
+  inputs: [i_beef_ribs, i_chicken_leg, i_beef_bone, i_onion, i_clove, i_carrot, i_celery, i_tomato, i_parsley]
+  outputs: [s_broth_ingredients_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉類與蔬菜, target: 肉塊表面乾爽無血水，蔬菜切成大段或對半塊狀, method: 目測}
+  note: "補寫依據：主來源未寫高湯備料分鐘數，洗切蔬菜與擦乾肉料估約 10 分鐘；生肉不沖洗只用紙巾擦乾。"
+- id: a2
+  technique: tech/dun
+  term: 深湯鍋放入處理好的肉料、蔬菜、巴西里與黑胡椒粒，沿鍋邊倒入足量冷水蓋過食材，中大火煮滾後馬上轉小火，蓋半蓋留縫慢熬二個半到三小時並勤撇浮沫
+  inputs: [s_broth_ingredients_prepped, i_water, i_black_peppercorn]
+  outputs: [s_broth_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "portate a bollore, abbassate il fuoco al minimo e cuocete per circa 3 ore", evidence: S1}
+    duration: {min_s: 9000, max_s: 10800, raw: "circa 3 ore", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯面與肉塊, target: 表面浮沫撇除乾淨、湯色金黃清澈，牛肋條與雞腿塊用筷子能輕鬆穿透, method: 目測與筷子測試}
+  note: "補寫依據：火力與慢熬 2.5 至 3 小時依主來源 S1，取中位 165 分鐘計入總時程；保持微滾不猛沸湯才清澈，沿鍋邊倒水防噴濺。"
+- id: a3
+  technique: tech/drain
+  term: 撈起鍋中肉塊與蔬菜，將高湯透過細網濾勺過濾進乾淨大碗或另一口鍋中成清高湯
+  inputs: [s_broth_simmered]
+  outputs: [s_broth_clear]
+  tool: tool/strainer
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 高湯清澈度, target: 沒有肉屑與胡椒粒殘渣，呈現清澈金黃色澤, method: 目測}
+  note: "補寫依據：主來源未寫濾湯時間，撈料與過濾估 5 分鐘。"
+- id: a4
+  technique: tech/pan_fry
+  term: 平底鍋擦乾開中大火放入奶油融化起小泡，下豬絞肉、切極細碎的培根片與少許鹽，拌炒至熟透微金黃後盛出放涼
+  inputs: [i_butter, i_pork_minced, i_bacon, i_salt_filling]
+  outputs: [s_pork_bacon_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: "a fuoco vivo", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: "3-4 minuti", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 豬絞肉與培根末, target: 鬆散轉熟呈微金黃色、不見粉紅生肉且鍋底無多餘水氣, method: 目測}
+  note: "補寫依據：炒時間 3 至 4 分鐘與中大火依 S1；因台灣超市培根屬生醃五花肉，與豬絞肉一併炒熟更安心，鍋面保持乾爽防噴濺。"
+- id: a5
+  technique: tech/mince
+  term: 原味火腿片切極細碎後，與放涼的熟豬絞肉、培根末一起剁細至接近泥狀，放入大碗拌入帕瑪森起司粉、打散雞蛋、肉豆蔻粉與少許黑胡椒成團，蓋好冷藏備用
+  inputs: [s_pork_bacon_cooked, i_ham, i_parmesan_filling, i_egg_filling, i_nutmeg_powder, i_black_pepper]
+  outputs: [s_filling_ready]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 420, max_s: 540, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡質地, target: 肉末細緻、與起司粉和蛋液均勻黏合成團不濕黏, method: 目測與湯匙按壓}
+  note: "補寫依據：主來源用調理機打細，台灣家用版改為菜刀剁細再於碗中拌勻，估約 7 至 9 分鐘（取 8 分鐘）；炒熟肉末務必放涼再拌入蛋液。"
+- id: a6
+  technique: tech/combine
+  term: 中筋麵粉與少許鹽在大碗中堆成粉牆，中間打入兩顆雞蛋用筷子攪散，慢慢撥入周圍麵粉拌成絮狀，移至檯面揉約十分鐘至麵糰光滑有彈性
+  inputs: [i_flour, i_egg_dough, i_salt_dough]
+  outputs: [s_dough_kneaded]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糰外觀與觸感, target: 表面光滑細緻不黏手、指腹輕壓會微微回彈, method: 目測與手觸}
+  note: "補寫依據：主來源未寫揉麵分鐘數，參考 S2 手工揉至光滑彈潤約 10 至 12 分鐘（取 11 分鐘）；依蛋大小若偏乾可指尖沾少許水調整。"
+- id: a7
+  technique: tech/rest
+  term: 將揉好的麵糰用保鮮膜包緊或倒扣大碗蓋住，室溫靜置鬆弛三十分鐘
+  inputs: [s_dough_kneaded]
+  outputs: [s_dough_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: "lasciatela riposare per 30 minuti", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糰柔軟度, target: 表面無乾皮、按壓柔軟不回縮過猛, method: 手感}
+  note: "補寫依據：靜置 30 分鐘依主來源 S1。"
+- id: a8
+  technique: tech/assemble
+  term: 檯面與盤面撒少許手粉，取一小塊麵糰桿成幾乎透光的極薄片（其餘蓋好防乾），用菜刀切成約兩根手指寬的小正方形；每片中央放黃豆大小肉餡，對折成三角形擠出空氣捏緊邊緣，再將兩底角繞過食指指尖疊起捏合
+  inputs: [s_dough_rested, s_filling_ready, i_flour_dust]
+  outputs: [s_tortellini_shaped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 小肉餃封口與形狀, target: 每個小肉餃接縫捏實無氣泡與破口、呈飽滿小指環狀, method: 目測}
+  note: "補寫依據：主來源寫切約 3.5 公分見方包製未單列時長，4 人份桿切並包成小肉餃估約 25 至 30 分鐘（取 25 分鐘）；S2 提醒務必擠出空氣捏緊才不會煮破。"
+- id: a9
+  technique: tech/boil_water
+  term: 將過濾好的清高湯倒回洗淨的湯鍋中，開中大火煮滾後試喝一口，依口味加鹽調出清鮮微鹹的味道
+  inputs: [s_broth_clear, i_salt_broth]
+  outputs: [s_broth_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "Portate a ebollizione il brodo di carne", evidence: S1}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 高湯狀態與味道, target: 湯面滾沸、試喝清鮮適口不死鹹, method: 目測與試喝}
+  note: "補寫依據：主來源寫煮沸並於使用前加鹽，約 1000 至 1200 毫升過濾清高湯中大火煮滾約 4 至 5 分鐘（取 4 分鐘）。"
+- id: a10
+  technique: tech/boil
+  term: 將包好的小肉餃分散輕輕滑入滾湯中，輕撥鍋底防黏，立即轉中小火保持微滾，煮到小肉餃全部浮起後再續煮二到三分鐘至麵皮摺角軟透、肉餡全熟
+  inputs: [s_broth_boiling, s_tortellini_shaped]
+  outputs: [s_tortellini_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "abbassate il fuoco e fateli cuocere per 4-5 minuti", evidence: S1}
+    duration: {min_s: 240, max_s: 360, raw: "4-5 minuti", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 小肉餃浮起與中心熟度, target: 小肉餃全部浮上湯面，夾一顆切開確認摺疊處軟熟、中心肉餡全熟不見粉紅且外皮完整不破, method: 目測與切開試吃}
+  note: "補寫依據：下鍋轉小火煮 4 至 5 分鐘依 S1，並配合家庭熟度確認寫明浮起後再續煮 2 至 3 分鐘（合計約 5 分鐘）；分散輕放防噴濺。"
+- id: a11
+  technique: tech/plate
+  term: 關火讓小肉餃在熱湯中靜置一到兩分鐘，連同清高湯舀入深碗，依個人喜好撒上帕瑪森起司粉趁熱上桌
+  inputs: [s_tortellini_cooked, i_parmesan_topping]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: "lasciate riposare i tortellini nel brodo per 2 minuti, versateli nella zuppiera e servite", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 碗面與溫度, target: 湯汁清澈滾燙、小肉餃完整飽滿地泡在清高湯中, method: 目測}
+  note: "補寫依據：靜置 2 分鐘盛碗依 S1。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱連湯上桌；沒吃完的清高湯與未煮的生肉餃分開保存，高湯放涼密封冷藏兩三天內煮滾再吃，生肉餃平放冷凍保存, method: null, evidence: null, note: "補寫依據：煮熟的麵皮久泡會變軟爛，吃多少煮多少口感最好；豬肉餡需完全煮熟再食用。"}
+  sensory_target: {color: 湯色金黃清澈無雜質，小肉餃呈溫潤淡黃色, taste: 牛骨雞湯清鮮回甘，咬開肉餃帶起司鹹香與肉豆蔻暖香, texture: 蛋麵皮薄彈滑順、肉餡緊實鮮嫩不乾柴}
+notes: {total_min: '269', time_basis: "補寫依據：備料擦乾切菜 10 分鐘、湯鍋慢熬高湯 165 分鐘（2.5 至 3 小時取中位）、濾湯 5 分鐘、平底鍋炒熟絞肉培根 4 分鐘、剁細拌餡 8 分鐘、揉麵 11 分鐘、醒麵 30 分鐘、桿切包製小肉餃 25 分鐘、煮滾調味 4 分鐘、下肉餃煮熟 5 分鐘、靜置盛碗 2 分鐘，各步驟加總為 269 分鐘，屬週末菜；實際操作時炒餡、揉麵與包製可趁熬高湯時同步進行。"}

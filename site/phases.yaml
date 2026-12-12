@@ -88,6 +88,10 @@ bo_lan_suan_cai_dun_rou:
   依據: 總菜單
   細分: 波蘭
   階段: ③
+bo_long_na_gao_tang_xiao_rou_jiao:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
 bo_shan_dou_fu_xiang:
   依據: 總菜單
   細分: 魯菜
@@ -856,6 +860,10 @@ kai_shui_bai_cai:
   依據: 總菜單
   細分: 川菜
   階段: ②
+kang_wa_er_xian_bing:
+  依據: 批次清單
+  細分: 英國
+  階段: ③
 ke_jia_pen_cai:
   依據: 總菜單
   細分: 粵菜
@@ -1184,6 +1192,10 @@ na_bu_le_si_fan_qie_rou_wan:
   依據: 總菜單
   細分: 義大利
   階段: ③
+na_po_li_ma_ge_li_te_pi_sa:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
 nai_tang_pu_cai:
   依據: 總菜單
   細分: 魯菜
@@ -1236,6 +1248,10 @@ peng_lai_xiao_mian:
   依據: 總菜單
   細分: 魯菜
   階段: ②
+pi_ai_meng_te_re_ti_yu_suan_jiang_pei_shu_cai:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
 pian_er_chuan:
   依據: 總菜單
   細分: 浙菜
@@ -1496,6 +1512,10 @@ steak_au_poivre:
   依據: 總菜單
   細分: 法國
   階段: ③
+su_ge_lan_rou_xian_yang_du:
+  依據: 批次清單
+  細分: 英國
+  階段: ③
 su_ge_lan_yan_xun_gui_yu_chao_dan:
   依據: 總菜單
   細分: 英國
@@ -1628,6 +1648,10 @@ tortilla_de_patatas:
   依據: 總菜單
   細分: 西班牙
   階段: ③
+tuo_si_ka_na_zhong_zhu_shu_cai_mian_bao_tang:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
 wei_er_si_qi_si_tu_si:
   依據: 總菜單
   細分: 英國
@@ -1640,6 +1664,14 @@ wei_fang_ji_ya_he_le:
   依據: 總菜單
   細分: 魯菜
   階段: ②
+wei_ling_dun_niu_pai:
+  依據: 批次清單
+  細分: 英國
+  階段: ③
+wei_ni_si_yang_cong_chao_xiao_niu_gan:
+  依據: 批次清單
+  細分: 義大利
+  階段: ③
 wei_tuo_xiao_niu_rou:
   依據: 總菜單
   細分: 義大利

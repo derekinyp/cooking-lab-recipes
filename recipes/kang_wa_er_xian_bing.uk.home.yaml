@@ -1,0 +1,200 @@
+schema_version: '1.0'
+recipe:
+  id: kang_wa_er_xian_bing.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/kang_wa_er_xian_bing
+  name:
+    zh_hant: 康瓦爾餡餅
+    zh_hans: 康瓦尔馅饼
+    en: "Cornish Pasty, Home Style"
+  variant: 家常版
+  summary: 將切小丁的生牛肋條、馬鈴薯、白蘿蔔與洋蔥以鹽和黑胡椒拌勻，包入奶油與豬油揉製的薄酥麵皮並捏出半月形捲邊，放進平底鍋加蓋小火慢煎至金黃酥香、內餡軟熟多汁。
+  cuisine:
+  - {id: cuisine/british, basis: "源自英國西南部的傳統鹹派點心，將生牛肉與根莖蔬菜丁直接包入麵皮熟成，靠肉汁與蔬菜原汁形成濃郁風味", claim: primary, evidence: S1}
+  - {id: region/uk, basis: "英國具代表性的家常肉餡餅點心，依台灣家庭食材與平底鍋慢煎方式調整", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "依主來源 S1 標示為 Makes 4，共製作 4 個半月形大餡餅，以每人 1 個計為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Cornish pasty recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/perfect-pasties"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整份量（4 個）與奶油豬油麵皮、生肉生菜拌餡比例皆依此頁採用；加熱步驟由烘烤改寫為平底鍋加蓋小火慢煎。"
+  - id: S2
+    title: "Make your own Genuine Cornish pasty - Cornish Pasty Association"
+    url: "https://cornishpastyassociation.co.uk/about-the-pasty/make-your-own-genuine-cornish-pasty/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照傳統作法中黃肉蕪菁特性、麵糰冷藏鬆弛防破皮，以及對折成半月形沿側邊摺捏捲邊的手法。"
+  - id: S3
+    title: "Rick Stein's Cornwall: Cornish Pasty Recipe"
+    url: "https://rickstein.com/blog/rick-stein-cornwall-cornish-steak-pasty-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：參考將肉與蔬菜切成約 0.5 公分細丁以利均勻熟透，以及麵皮擀成約 0.3 公分厚度並以盤子切圓的實務做法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "500g plain flour plus extra", evidence: S1, status: sourced, note: "另外準備少許手粉於擀皮時防沾；換算成家用杯量約為 3 杯半至 4 杯。"}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 125, unit: g, raw_text: "125g chilled and diced butter", evidence: S1, status: sourced, note: "需冷藏冰硬切小塊使用；換算約為 8 大匙，或市售 200 公克一條裝奶油取略多於一半的份量。"}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 125, unit: g, raw_text: "125g lard", evidence: S1, status: sourced, note: "冷藏冰硬切小塊；約半碗多一點或 8 大匙，若沒有豬油可用等量無鹽奶油替代。"}
+- id: i_salt_pastry
+  concept: ing/salt
+  label: 鹽（麵皮用）
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: "a pinch of salt", evidence: S1, status: inferred, note: "補寫依據：主來源於麵皮步驟寫 a pinch of salt，換算約 1 公克（一小撮）。"}
+- id: i_water_cold
+  concept: ing/water_cold
+  label: 冷水
+  role: 液體
+  qty: {value: 6, unit: tbsp, raw_text: "6 tbsp cold water", evidence: S1, status: sourced}
+- id: i_beef_ribs
+  concept: ing/beef_rib_finger
+  label: 牛肋條
+  role: 主料
+  qty: {value: 350, unit: g, raw_text: "350g beef skirt or chuck steak, finely chopped", evidence: S1, status: sourced, note: "補寫依據：台灣超市與傳統市場較容易買到牛肋條或牛肩肉，用來替代英國原食譜的牛裙肉，目測約 4 至 5 條牛肋條（約一個手掌攤開份量）。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "2 medium potatoes peeled, thinly sliced", evidence: S1, status: sourced}
+- id: i_white_radish
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 輔料
+  qty: {value: 175, unit: g, raw_text: "175g swede peeled, finely diced", evidence: S1, status: sourced, note: "補寫依據：台灣一般市場不易買到黃肉蕪菁（swede），改以白蘿蔔等量替代，約為半個拳頭大的一小段（約三分之一條小蘿蔔）。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 large onion finely chopped", evidence: S1, status: sourced}
+- id: i_salt_filling
+  concept: ing/salt
+  label: 鹽（內餡用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 tsp salt", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp freshly ground black pepper", evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 egg beaten", evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  optional: true
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：改為平底鍋加蓋小火慢煎時，可於鍋底抹少許油防沾並幫助上色；使用不沾鍋乾烙亦可省略。"}
+states:
+- {id: s_dough_mixed, label: 揉合好的奶油酥麵糰, role: intermediate}
+- {id: s_dough_chilled, label: 冷藏鬆弛後的四份麵糰, role: intermediate}
+- {id: s_filling_cut, label: 切細丁的生牛肉與蔬菜料, role: intermediate}
+- {id: s_filling_seasoned, label: 拌好鹽與黑胡椒的生內餡, role: intermediate}
+- {id: s_pasty_raw, label: 包好捏出半月形捲邊的生餡餅, role: intermediate}
+- {id: s_pasty_fried, label: 兩面煎熟透的康瓦爾餡餅, role: intermediate}
+- {id: s_final, label: 康瓦爾餡餅, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: "取約四杯中筋麵粉與一小撮鹽放進大碗，加入冰硬切小塊的無鹽奶油與豬油，用指尖快速搓揉成細麵包屑狀，再分次加入六大匙冰冷水輕拌揉成不黏手的紮實麵糰"
+  inputs: [i_flour, i_butter, i_lard, i_salt_pastry, i_water_cold]
+  outputs: [s_dough_mixed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糰狀態, target: "油脂均勻散在麵粉裡沒有大硬塊，加水後剛好成團、表面略帶粗糙但不會濕黏或乾裂", method: 目測與手感}
+  note: "補寫依據：搓揉油脂與成團時間依一般手揉速度估 8 至 10 分鐘（計算取 10 分鐘）；若麵糰太乾可多補 1 小匙冷水。"
+- id: a2
+  technique: tech/rest
+  term: "將麵糰均分成四等份，稍微壓扁後蓋上保鮮膜或濕布，放進冰箱冷藏靜置鬆弛"
+  inputs: [s_dough_mixed]
+  outputs: [s_dough_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1200, max_s: 1200, raw: "Cut equally into 4, then chill for 20 mins.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糰軟硬度, target: "冰涼有彈性、摸起來不軟塌出油", method: 手觸}
+  note: "補寫依據：冷藏鬆弛 20 分鐘照主來源 S1 採用，同時可進行下一階段切配內餡。"
+- id: a3
+  technique: tech/cut
+  term: "牛肋條不要沖洗，用餐巾紙徹底擦乾表面後切成約半公分的小丁；馬鈴薯與白蘿蔔去皮後各切成約半公分的小丁（白蘿蔔切好用紙巾略吸表面水氣），洋蔥去皮切細碎"
+  inputs: [i_beef_ribs, i_potato, i_white_radish, i_onion]
+  outputs: [s_filling_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉丁與蔬菜丁大小, target: "大小都接近半公分見方、厚薄均勻，牛肋條無多餘水分、白蘿蔔表面乾爽", method: 目測}
+  note: "補寫依據：為配合平底鍋慢煎熟透不夾生，將 S1 馬鈴薯薄片改為與牛肋條、白蘿蔔一致的 0.5 至 0.7 公分小丁；切配四份餡料估約 15 分鐘。"
+- id: a4
+  technique: tech/combine
+  term: "把切好的生牛肋條丁、馬鈴薯丁、白蘿蔔丁與洋蔥碎放進大碗，加入一小匙鹽與一大匙現磨黑胡椒徹底拌勻"
+  inputs: [s_filling_cut, i_salt_filling, i_black_pepper]
+  outputs: [s_filling_seasoned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 內餡混勻度, target: "肉丁與蔬菜丁均勻分布，每塊表面都沾到黑胡椒與鹽", method: 目測}
+  note: "補寫依據：主來源寫拌勻內餡與鹽、黑胡椒，未標時間，依家庭拌料估約 2 分鐘。"
+- id: a5
+  technique: tech/assemble
+  term: "雞蛋打散成蛋液；桌面撒少許備用麵粉，把四份麵糰各擀成約零點三公分薄、約一個中盤子大（約二十三公分）的圓皮，靠一側鋪入四分之一內餡，邊緣刷蛋液對折成半月形，壓緊後沿弧邊折捏出麻花捲邊，表面極薄地刷一層蛋液"
+  inputs: [s_dough_chilled, s_filling_seasoned, i_egg]
+  outputs: [s_pasty_raw]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡餅封口與餅皮厚度, target: "麵皮厚薄均勻無破洞，半月形弧邊捏合緊密不漏餡，可平穩平放", method: 目測}
+  note: "補寫依據：改用對折成半月形並沿弧邊捏合，讓餡餅有平坦底部貼合平底鍋加熱；為防煎製翻面時肉汁流出燒焦，表面不戳氣孔；擀皮包餡 4 個估約 15 分鐘。"
+- id: a6
+  technique: tech/pan_fry
+  term: "平底鍋開小火預熱，鍋底乾烙或極薄抹上一點點食用油，放入兩個餡餅留出空隙，蓋上鍋蓋以小火慢煎，每四到五分鐘小心翻面一次，兩面輪流各累計煎十二到十五分鐘至熟透，再換第二批煎完"
+  inputs: [s_pasty_raw, i_cooking_oil]
+  outputs: [s_pasty_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 3000, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餅皮外觀, target: "兩面呈現均勻金黃色、外皮酥硬且沒有焦黑", method: 目測}
+  - {observe: 內餡熟度, target: "用筷子從側邊輕輕戳入，裡面的馬鈴薯和白蘿蔔軟透不夾生，撥開或切開一角檢查中心牛肉全熟不帶粉紅、肉汁清澈", method: 筷子測試與目測}
+  note: "補寫依據：由 S1 烘烤 55 分鐘改寫為平底鍋加蓋小火慢煎、每面約 12 至 15 分鐘並多次翻面防焦；考量家庭平底鍋一次約放 2 個，分兩批共約 50 至 60 分鐘（計算取 55 分鐘）。"
+- id: a7
+  technique: tech/plate
+  term: "將煎熟的康瓦爾餡餅夾起放在盤上略為靜置散氣，讓內餡肉汁稍微收斂、外皮更酥脆後即可趁熱上桌"
+  inputs: [s_pasty_fried]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餡餅溫度與餅皮, target: "表面熱氣略散、外皮觸感酥脆，切開時湯汁飽滿不燙口", method: 目測與觸感}
+  note: "補寫依據：起鍋後靜置約 5 分鐘再分食較不易燙口，且餅皮能維持酥度。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: "趁熱食用風味最佳；未吃完的放涼後裝入保鮮盒冷藏，兩天內用平底鍋小火加蓋煎熱透再吃", method: null, evidence: null, note: "補寫依據：含牛肉與蔬菜內餡需確保中心完全煮熟，隔餐保存務必冷藏並徹底復熱。"}
+  sensory_target: {color: "餅皮雙面呈誘人金黃微褐，切開內餡牛肉呈熟褐色、馬鈴薯與白蘿蔔微透", taste: "奶油與豬油交織出醇厚餅香，內餡滿是牛肉鮮甜、洋蔥甘香與黑胡椒辛香", texture: "外皮酥香帶咬勁，內餡馬鈴薯綿軟、白蘿蔔清甜、牛肋條軟嫩多汁"}
+notes: {total_min: '122', time_basis: "補寫依據：製作麵糰 10 分鐘＋冷藏鬆弛 20 分鐘＋牛肉與蔬菜切細丁 15 分鐘＋拌勻內餡調味 2 分鐘＋擀皮包餡捏邊 15 分鐘＋平底鍋分兩批加蓋小火慢煎 55 分鐘＋靜置盛盤 5 分鐘，合計 122 分鐘，屬週末菜。"}

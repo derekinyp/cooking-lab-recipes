@@ -1,0 +1,321 @@
+schema_version: '1.0'
+recipe:
+  id: su_ge_lan_rou_xian_yang_du.uk.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/su_ge_lan_rou_xian_yang_du
+  name:
+    zh_hant: 蘇格蘭肉餡羊肚
+    zh_hans: 苏格兰肉馅羊肚
+    en: "Haggis, Neeps and Tatties, Home Style (no casing)"
+  variant: 家常版
+  summary: 無羊肚家用版的蘇格蘭傳統肉餡，以燙熟剁碎的豬肝、豬心搭配豬牛混合絞肉、乾炒大燕麥片、洋蔥、奶油、高湯與溫潤香料拌勻，裝碗蓋鋁箔進電鍋蒸熟定型，配上湯鍋煮軟搗泥的黃地瓜泥與馬鈴薯泥，也可依喜好淋少許威士忌奶油醬汁。
+  cuisine:
+  - {id: cuisine/british, basis: "蘇格蘭代表菜，以內臟碎、燕麥、洋蔥與黑胡椒、肉豆蔻、香菜籽粉蒸製成鹹香肉餡，搭配根莖泥一同上桌", claim: primary, evidence: S1}
+  - {id: region/uk, basis: "源自英國蘇格蘭傳統節慶與家常主菜做法，並搭配蘇格蘭經典的根莖泥與馬鈴薯泥", claim: primary, evidence: S2}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源 S1 份量約可做 6 顆（約 16 人份），等比例取 1/4（豬肝與豬心共 350 公克、絞肉 125 公克、大燕麥片 125 公克），搭配 S2 本身即為 4 人份的馬鈴薯與配菜，合計為 4 人份週末主菜。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Traditional haggis recipe | Great British Chefs"
+    url: "https://www.greatbritishchefs.com/recipes/traditional-haggis-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，取自英國料理網站完整自製肉餡配方與步驟（內臟、肉類、油脂、燕麥、高湯與黑胡椒、肉豆蔻、香菜籽粉、海鹽），依 4 人份取 1/4 比例換算並改寫為無羊肚家用電鍋版。"
+  - id: S2
+    title: "Haggis, neeps & tatties recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/haggis-neeps-tatties"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證來源，提供 4 人份配菜馬鈴薯泥與蕪菁泥（本版以黃地瓜取代蕪菁）之份量與湯鍋水煮收乾水氣做法。"
+  - id: S3
+    title: "Whisky sauce recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/whisky-sauce"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "選配醬汁來源，提供黑胡椒粒、雞高湯、鮮奶油與威士忌醬汁比例，減半為 4 人份選配淋醬。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_pork_liver
+  concept: ing/pork_liver
+  label: 豬肝
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: "1.4kg lamb's pluck, (heart, lungs and liver)", evidence: S1, status: sourced, note: "補寫依據：S1 羊雜總重 1.4 公斤取 1/4（約 350 公克），台灣難買羊雜，改用豬肝 200 公克與豬心 150 公克取代（也可以用原本的羊肝、羊心與羊肺）。"}
+- id: i_pork_heart
+  concept: ing/pork_heart
+  label: 豬心（或雞心）
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: "1.4kg lamb's pluck, (heart, lungs and liver)", evidence: S1, status: sourced, note: "補寫依據：S1 羊雜取 1/4 換算為豬心約 150 公克（約 1 顆），若買不到豬心可用等量雞心取代。"}
+- id: i_pork_minced
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 75, unit: g, raw_text: "500g of beef, or lamb trimmings or stewing steak", evidence: S1, status: sourced, note: "補寫依據：S1 碎肉 500 公克取 1/4 為 125 公克，與牛絞肉 50 公克組成豬牛混合絞肉，增加油脂與潤口度。"}
+- id: i_ground_beef
+  concept: ing/ground_beef
+  label: 牛絞肉
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: "500g of beef, or lamb trimmings or stewing steak", evidence: S1, status: sourced, note: "補寫依據：S1 碎肉 500 公克取 1/4 為 125 公克，與豬絞肉 75 公克混用；不吃牛可全改用豬絞肉（也可以用原本的羊絞肉）。"}
+- id: i_oats
+  concept: ing/rolled_oats
+  label: 大燕麥片
+  role: 主料
+  qty: {value: 125, unit: g, raw_text: "500g of oatmeal, (coarse)", evidence: S1, status: sourced, note: "補寫依據：S1 粗燕麥 500 公克取 1/4 為 125 公克（約 1 飯碗），改用台灣超市常見的傳統大燕麥片（也可以用原本的鋼切燕麥）。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 未單獨列洋蔥，依蘇格蘭傳統肉餡配方與家常口味補入半顆中型洋蔥（約 100 公克）切細碎炒軟提甜。"}
+- id: i_butter_haggis
+  concept: ing/butter
+  label: 奶油（肉餡用）
+  role: 油脂
+  qty: {value: 50, unit: g, raw_text: "200g of suet", evidence: S1, status: sourced, note: "補寫依據：S1 牛羊板油 200 公克取 1/4 為 50 公克，台灣家庭改用無鹽奶油 50 公克（約 3 大匙半）取代（也可以用原本的牛脂）。"}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯（拌肉餡用）
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: "Measure how much stock remains from cooking the pluck, and make up to 1l with cold water.", evidence: S1, status: sourced, note: "補寫依據：S1 步驟 6 使用 1 公升肉湯，取 1/4 為 250 毫升（約 1 標準量杯），可用現成清高湯或部分燙豬心高湯。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉（肉餡用）
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: "2 tbsp of black pepper, ground", evidence: S1, status: sourced, note: "補寫依據：S1 2 大匙（6 小匙）取 1/4 為 1.5 小匙，帶出招牌辛香而不辣口。"}
+- id: i_nutmeg
+  concept: ing/nutmeg_powder
+  label: 肉豆蔻粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "1 tsp nutmeg, finely grated", evidence: S1, status: sourced, note: "補寫依據：S1 1 小匙取 1/4 為 1/4 小匙。"}
+- id: i_coriander
+  concept: ing/ground_coriander
+  label: 香菜籽粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "4 tsp coriander seeds, freshly ground", evidence: S1, status: sourced, note: "補寫依據：S1 4 小匙取 1/4 為 1 小匙。"}
+- id: i_sea_salt
+  concept: ing/sea_salt
+  label: 海鹽（肉餡用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "4 tsp fine sea salt", evidence: S1, status: sourced, note: "補寫依據：S1 4 小匙取 1/4 為 1 小匙（亦可用一般精鹽）。"}
+- id: i_aluminum_foil
+  concept: ing/aluminum_foil
+  label: 鋁箔紙
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：免用羊肚改裝耐熱深碗進電鍋蒸熟，需 1 張鋁箔紙覆蓋碗口防滴水。"}
+- id: i_sweet_potato
+  concept: ing/sweet_potato
+  label: 黃地瓜
+  role: 輔料
+  qty: {value: 600, unit: g, raw_text: "1 swede peeled and diced", evidence: S2, status: sourced, note: "補寫依據：S2 4 人份用 1 顆蕪菁（約 600 公克），台灣蕪菁少見，改用 2 條中型黃地瓜約 600 公克煮軟搗泥取代（也可以用原本的蕪菁或白蘿蔔）。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 1000, unit: g, raw_text: "1kg potatoes such as Maris Piper cut into similar-sized pieces", evidence: S2, status: sourced, note: "補寫依據：S2 本身即為 4 人份，用約 4 至 5 顆中型馬鈴薯共 1 公斤。"}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: "100ml milk", evidence: S2, status: sourced, note: "補寫依據：依 S2 4 人份用量 100 毫升（約半飯碗），拌入馬鈴薯泥增加滑順感。"}
+- id: i_butter_mash
+  concept: ing/butter
+  label: 奶油（拌地瓜泥與馬鈴薯泥用）
+  role: 油脂
+  qty: {value: 150, unit: g, raw_text: "150g unsalted butter", evidence: S2, status: sourced, note: "補寫依據：依 S2 4 人份用量 150 公克（約 10 大匙），約 1/3 拌黃地瓜泥、2/3 拌馬鈴薯泥。"}
+- id: i_salt_mash
+  concept: ing/salt
+  label: 鹽（配菜調味用）
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S2 步驟於煮馬鈴薯與地瓜時加鹽並於搗泥後調味，合計補估約 1 小匙依口味酌調。"}
+- id: i_pepper_mash
+  concept: ing/black_pepper
+  label: 黑胡椒粉（配菜調味用）
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S2 於地瓜泥與馬鈴薯泥搗好後撒入少許黑胡椒提味，補估約半小匙。"}
+- id: i_fresh_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油（威士忌醬汁用）
+  role: 調料
+  optional: true
+  qty: {value: 200, unit: ml, raw_text: "400ml double cream", evidence: S3, status: sourced, note: "補寫依據：S3 原為 4 至 6 人份醬汁，減半取 200 毫升（1 小盒）動物性鮮奶油作為 4 人份選配淋醬，可省略。"}
+- id: i_whisky
+  concept: ing/whisky
+  label: 威士忌（威士忌醬汁用）
+  role: 調料
+  optional: true
+  qty: {value: 30, unit: ml, raw_text: "60ml whisky", evidence: S3, status: sourced, note: "補寫依據：S3 原量 60 毫升減半為 30 毫升（約 2 大匙），可省略。"}
+- id: i_stock_sauce
+  concept: ing/chicken_stock
+  label: 雞高湯（威士忌醬汁用）
+  role: 液體
+  optional: true
+  qty: {value: 50, unit: ml, raw_text: "1½ chicken stock cubes", evidence: S3, status: sourced, note: "補寫依據：S3 將雞湯塊溶於 100 毫升水，減半改用 50 毫升（約 3 大匙）現成雞高湯，可省略。"}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 粗碎黑胡椒粒（威士忌醬汁用）
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: "2 tbsp cracked black peppercorns", evidence: S3, status: sourced, note: "補寫依據：S3 原量 2 大匙減半為 1 大匙，拍碎後乾烘出香，可省略。"}
+states:
+- {id: s_onion_minced, label: 切細碎的洋蔥, role: intermediate}
+- {id: s_sweet_potato_cut, label: 切塊的黃地瓜, role: intermediate}
+- {id: s_potato_cut, label: 切塊的馬鈴薯, role: intermediate}
+- {id: s_offal_prepped, label: 擦乾修整好的豬肝與豬心, role: intermediate}
+- {id: s_oats_toasted, label: 乾炒出香放涼的大燕麥片, role: intermediate}
+- {id: s_offal_boiled, label: 燙煮熟透的豬肝與豬心, role: intermediate}
+- {id: s_offal_minced, label: 剁成粗碎狀的豬肝與豬心, role: intermediate}
+- {id: s_onion_butter, label: 奶油炒軟的洋蔥碎, role: intermediate}
+- {id: s_haggis_packed, label: 拌勻裝碗並以鋁箔紙封口的肉餡, role: intermediate}
+- {id: s_haggis_steamed, label: 電鍋蒸熟定型的肉餡, role: intermediate}
+- {id: s_sweet_potato_cooked, label: 煮軟收乾水氣的黃地瓜塊, role: intermediate}
+- {id: s_potato_cooked, label: 煮軟收乾水氣的馬鈴薯塊, role: intermediate}
+- {id: s_sweet_potato_mash, label: 拌好奶油調味的黃地瓜泥, role: intermediate}
+- {id: s_potato_mash, label: 拌好奶油牛奶的馬鈴薯泥, role: intermediate}
+- {id: s_whisky_sauce, label: 濃稠微香的威士忌奶油醬汁, role: intermediate}
+- {id: s_final, label: 蘇格蘭肉餡羊肚（配黃地瓜泥與馬鈴薯泥）, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 先切蔬菜再處理生肉：洋蔥切細碎，黃地瓜與馬鈴薯分別去皮切成約三公分大小均勻的塊狀分碗盛裝；接著生豬肝與生豬心不沖洗，用廚房紙巾徹底擦乾表面血水，豬心對半切開清除內部血塊
+  inputs: [i_onion, i_sweet_potato, i_potato, i_pork_liver, i_pork_heart]
+  outputs: [s_onion_minced, s_sweet_potato_cut, s_potato_cut, s_offal_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜塊與內臟, target: 地瓜與馬鈴薯塊大小相近、洋蔥細碎；豬肝與豬心表面乾爽無多餘血水，且生熟食砧板已分開或洗淨, method: 目測}
+  note: "補寫依據：S1 與 S2 未列備料切配分鐘數，依一般家庭削皮切塊與擦拭內臟估算約 15 分鐘；先切蔬菜再處理生內臟可避免交叉汙染。"
+- id: a2
+  technique: tech/dry_fry
+  term: 平底鍋不放油開中小火，倒入大燕麥片乾炒至微呈淡金黃色、散出堅果穀物香氣後盛出放涼
+  inputs: [i_oats]
+  outputs: [s_oats_toasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燕麥片色澤與香氣, target: 轉為淡金黃微脆、飄出烘烤穀物香氣且不焦黑, method: 目測與聞香}
+  note: "補寫依據：S1 傳統用粗燕麥，家庭平底鍋中小火乾炒 125 公克大燕麥片約 4 至 5 分鐘。"
+- id: a3
+  technique: tech/boil
+  term: 湯鍋放冷水並下擦乾的豬肝與豬心（水面淹過食材、防噴濺），大火煮滾撈去表面浮沫後，轉小火加蓋半留縫慢煮約十五分鐘至熟透撈起放涼
+  inputs: [s_offal_prepped]
+  outputs: [s_offal_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Bring to the boil and skim the surface regularly. Gently simmer for 2 hours.", evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肝與豬心熟度, target: 筷子能輕鬆穿透最厚處、切開中心不見粉紅或血水，肉汁清澈, method: 筷子試戳與切開目測}
+  note: "補寫依據：S1 整副大羊雜需燉 2 小時；台灣家庭改用豬肝 200 公克與豬心 150 公克份量小得多，冷水煮滾約 5 分鐘再小火煮 15 分鐘（合計 20 分鐘）即可全熟且不柴硬。"
+- id: a4
+  technique: tech/mince
+  term: 煮熟的豬肝與豬心稍微放涼不燙手後，用菜刀剁成約米粒大小的粗碎狀，保留微許顆粒口感，不要剁成泥
+  inputs: [s_offal_boiled]
+  outputs: [s_offal_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 內臟碎粒, target: 呈鬆散均勻的粗碎顆粒狀，無過大塊狀也沒有糊成泥, method: 目測}
+  note: "補寫依據：S1 為細切羊心與刨碎羊肝，此處改用家常菜刀放涼後剁碎，含稍微放涼時間共估 10 分鐘。"
+- id: a5
+  technique: tech/sweat
+  term: 平底鍋開小火放入肉餡用的奶油融化（火勿太大防焦黑與噴油），倒入洋蔥細碎炒軟至呈透明微甜且不出焦色，關火略放涼
+  inputs: [i_butter_haggis, s_onion_minced]
+  outputs: [s_onion_butter]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與奶油, target: 奶油完全融化、洋蔥碎變軟呈半透明狀並飄出甜香, method: 目測與聞香}
+  note: "補寫依據：家常改寫先以奶油小火炒軟洋蔥去除辛嗆味並使油脂均勻，約需 4 分鐘。"
+- id: a6
+  technique: tech/combine
+  term: 取大碗放入剁碎的豬肝豬心、生豬絞肉、生牛絞肉（均不沖洗）、乾炒大燕麥片、奶油洋蔥碎、黑胡椒粉、肉豆蔻粉、香菜籽粉與海鹽拌勻，再分次倒入高湯拌成濕潤略鬆散的肉餡；填入耐熱深碗約七分滿不壓死，表面蓋鋁箔紙並沿碗邊壓緊密封
+  inputs: [s_offal_minced, i_pork_minced, i_ground_beef, s_oats_toasted, s_onion_butter, i_black_pepper, i_nutmeg, i_coriander, i_sea_salt, i_stock, i_aluminum_foil]
+  outputs: [s_haggis_packed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡濕度與碗口密封, target: 肉餡吸湯後濕潤不水垮、拌料均勻，裝碗留有約三成膨脹空間且鋁箔紙已緊密蓋好, method: 目測}
+  note: "補寫依據：S1 步驟 5 至 8 拌料與填裝約需 5 分鐘；台灣家用改以耐熱深碗覆鋁箔紙取代羊肚與牛腸衣，預留空間讓燕麥蒸煮膨脹。"
+- id: a7
+  technique: tech/steam
+  term: 電鍋內鍋放蒸架或小碟墊高，放入蓋好鋁箔紙的肉餡碗，外鍋加兩量米杯冷水蓋鍋按下開關蒸熟；跳起後用筷子從中心插到底檢查，若未全熟透則外鍋再補一杯水續蒸一次，共約一小時
+  inputs: [s_haggis_packed]
+  outputs: [s_haggis_steamed]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡中心熟度, target: 筷子插到底拔出不沾生肉糊且無血水、流出肉汁清澈，大燕麥片軟透並與肉餡緊密結合定型, method: 筷子試插與目測}
+  note: "補寫依據：S1 原需水煮 1.5 至 2 小時，依台灣電鍋改寫且份量減為 4 人份，外鍋加水蒸約 60 分鐘（視電鍋跳起時間必要時補水再蒸一次）可完全熟透。"
+- id: a8
+  technique: tech/boil
+  term: 電鍋快蒸好前約三十分鐘，炒鍋放入黃地瓜塊與淹過食材的冷水及少許鹽，大火煮滾後轉中火煮約十五至二十分鐘至軟透，瀝乾倒水後留在餘溫鍋中靜置一分鐘收乾多餘水氣
+  inputs: [s_sweet_potato_cut]
+  outputs: [s_sweet_potato_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: "cook the swede and carrots in a pan of boiling water for 18-20 mins until very tender when pierced with a fork. Drain well and leave to steam-dry in the colander for 10 mins.", evidence: S2}
+    duration: {min_s: 1200, max_s: 1200, raw: "18-20 mins", is_guide: false, status: sourced, evidence: S2}
+  completion:
+  - {observe: 黃地瓜塊軟度與表面水氣, target: 筷子能毫不費力穿透中心，表面水氣收乾不濕爛, method: 筷子試戳與目測}
+  note: "補寫依據：S2 煮蕪菁 18–20 分鐘；用一口瓦斯爐的炒鍋水煮黃地瓜，含煮沸時間約 20 分鐘。"
+- id: a9
+  technique: tech/boil
+  term: 另一口爐用湯鍋放入馬鈴薯塊，加淹過食材的冷水與少許鹽，大火煮滾後轉中火煮約十二至十五分鐘至完全鬆軟，倒掉鍋水後留在熱鍋餘溫裡靜置一分鐘收乾水氣
+  inputs: [s_potato_cut]
+  outputs: [s_potato_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "bring to the boil over a medium heat and cook for 10-12 mins until very tender when pierced with a fork.", evidence: S2}
+    duration: {min_s: 900, max_s: 900, raw: "10-12 mins", is_guide: false, status: sourced, evidence: S2}
+  completion:
+  - {observe: 馬鈴薯塊軟度, target: 筷子輕戳即穿且邊緣略微粉鬆，鍋底無積水, method: 筷子試戳與目測}
+  note: "補寫依據：S2 煮滾後 10–12 分鐘；加計冷水煮滾時間合計約 15 分鐘。"
+- id: a10
+  technique: tech/crush
+  term: 趁熱將黃地瓜塊放入碗中，拌入約三分之一的奶油（約三大匙）與少許鹽、黑胡椒粉壓成保留微許顆粒的地瓜泥；另取一碗放入馬鈴薯塊，拌入剩餘三分之二的奶油（約七大匙）、牛奶與少許鹽、黑胡椒粉壓拌成綿密馬鈴薯泥，蓋盤保溫
+  inputs: [s_sweet_potato_cooked, s_potato_cooked, i_butter_mash, i_milk, i_salt_mash, i_pepper_mash]
+  outputs: [s_sweet_potato_mash, s_potato_mash]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 兩款泥狀質地與味道, target: 黃地瓜泥帶微塊感香甜不水；馬鈴薯泥滑順細緻無大硬塊，鹹香適中, method: 目測與試吃}
+  note: "補寫依據：S2 步驟 3 至 6 未寫搗泥分鐘數，分兩碗趁熱壓泥拌奶油與牛奶合計約 5 分鐘。"
+- id: a11
+  technique: tech/simmer
+  term: 若要搭配威士忌醬汁（可省略）：平底鍋不放油中小火乾烘拍碎的黑胡椒粒一至兩分鐘出香，轉小火後沿鍋邊慢慢倒入雞高湯與鮮奶油防噴濺，煮滾半分鐘再轉小火倒入威士忌續煮約兩分鐘至酒氣散去、醬汁微濃稠
+  inputs: [i_black_peppercorn, i_stock_sauce, i_fresh_cream, i_whisky]
+  outputs: [s_whisky_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "toast the black peppercorns for 1-2 mins until fragrant... bring to the boil and cook for about 30 seconds, then reduce the heat to low. Pour in the whisky and cook for 2 mins more", evidence: S3}
+    duration: {min_s: 240, max_s: 240, raw: "1-2 mins + 30 seconds + 2 mins", is_guide: false, status: sourced, evidence: S3}
+  completion:
+  - {observe: 醬汁濃稠度與香氣, target: 酒精嗆味散去、醬汁能薄薄掛在湯匙背面，帶奶香與溫和胡椒味, method: 目測與試吃}
+  note: "補寫依據：S3 步驟 1 至 2 原時長合計約 4 分鐘（乾烘 1–2 分鐘＋煮滾半分鐘＋加酒煮 2 分鐘）；本步驟為選配，不吃酒或想清爽些可直接省略。"
+- id: a12
+  technique: tech/plate
+  term: 戴隔熱手套從電鍋取出肉餡碗，小心掀開鋁箔紙防蒸氣燙手；將熟透定型的肉餡倒扣或用大湯匙挖盛於大盤中央，兩側舀上黃地瓜泥與馬鈴薯泥，依喜好淋上少許威士忌奶油醬汁，趁熱上桌
+  inputs: [s_haggis_steamed, s_sweet_potato_mash, s_potato_mash, s_whisky_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盛盤擺置與溫度, target: 肉餡熱氣騰騰、色澤深褐油潤，配菜雙泥分側擺好不混糊，趁熱上桌, method: 目測}
+  note: "補寫依據：S1 與 S2 最後盛盤步驟，拆鋁箔紙與舀盤約 2 分鐘。"
+serving:
+  completion:
+  - {observe: 熟度與保存提醒, target: 確認豬肝、豬心與絞肉已完全蒸熟且中心無血水再趁熱享用；沒吃完的放涼後密封冷藏，兩天內重新加熱滾透再吃, method: null, evidence: null, note: "補寫依據：內臟與絞肉料理需全熟食用，剩餘熟食妥善冷藏並徹底復熱以確保食安。"}
+  sensory_target: {color: 肉餡深褐帶燕麥金黃顆粒、配菜呈亮橘黃地瓜泥與乳白馬鈴薯泥對比鮮明, taste: 肉香與豬肝濃醇交織黑胡椒、肉豆蔻與香菜籽暖香，地瓜清甜、薯泥奶香滑順解膩, texture: 肉餡濕潤鬆散不乾柴、帶燕麥軟糯顆粒感，地瓜泥微帶塊感、馬鈴薯泥細滑綿密}
+notes: {total_min: '164', time_basis: "補寫依據：各步驟時間加總為切配 15 分鐘＋乾炒燕麥 4 分鐘＋水煮內臟 20 分鐘＋剁碎內臟 10 分鐘＋奶油炒軟洋蔥 4 分鐘＋拌料封碗 5 分鐘＋電鍋蒸熟 60 分鐘＋水煮黃地瓜 20 分鐘＋水煮馬鈴薯 15 分鐘＋壓泥調味 5 分鐘＋選配威士忌醬汁 4 分鐘＋盛盤 2 分鐘＝164 分鐘，屬週末菜（實際操作時水煮地瓜、馬鈴薯與煮醬汁可利用電鍋蒸肉餡的最後 30 分鐘同步完成，總下廚時間可縮短至約 125 分鐘）。"}
