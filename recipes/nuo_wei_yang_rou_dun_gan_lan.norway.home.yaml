@@ -1,0 +1,166 @@
+schema_version: '1.0'
+recipe:
+  id: nuo_wei_yang_rou_dun_gan_lan.norway.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/nuo_wei_yang_rou_dun_gan_lan
+  name:
+    zh_hant: 挪威羊肉燉甘藍
+    zh_hans: 挪威羊肉炖甘蓝
+    en: "Fårikål"
+  variant: 家常版
+  summary: 帶骨羊肩肉或羊腩擦乾切大塊，與保留菜心的大瓣高麗菜在厚底湯鍋中層層疊放，每層撒上鹽與整粒黑胡椒，加水大火煮滾撈除浮沫後加蓋小火慢燉至肉質軟爛離骨，配另一口爐水煮的馬鈴薯一起上桌。
+  cuisine:
+  - {id: cuisine/norwegian, basis: 挪威極具代表性的傳統國菜，以帶骨羊肉、高麗菜與整粒黑胡椒層疊慢燉，搭配水煮馬鈴薯食用。, claim: primary, evidence: S1}
+  - {id: region/norway, basis: 源自挪威秋季羊肉與高麗菜盛產時的經典家常燉鍋。, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "主來源頁面明標 4 personer（4 人份）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: MENY〈Tradisjonell fårikål〉
+    url: "https://meny.no/oppskrifter/Lam/Farikal/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，4人份材料份量與步驟依此頁逐字採用
+  - id: S2
+    title: "North Wild Kitchen〈Fårikål (Norwegian Lamb & Cabbage Stew)〉"
+    url: "https://northwildkitchen.com/farikal-norwegian-lamb-cabbage-stew/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照可用茶包袋或香料袋裝入整粒黑胡椒於燉後取出，以及頂層鋪高麗菜小火慢燉約2小時至肉離骨"
+  extracted_by: [gemini]
+ingredients:
+- id: i_lamb
+  concept: ing/lamb
+  label: 帶骨羊肩肉或羊腩
+  role: 主料
+  qty: {value: 1500, unit: g, raw_text: "1.5 kg fårikålkjøtt", evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 主料
+  qty: {value: 1500, unit: g, raw_text: "1.5 kg hodekål", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "2 ts salt", evidence: S1, status: sourced}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 整粒黑胡椒
+  role: 香料
+  qty: {value: 5, unit: tsp, raw_text: "5 ts hel pepper", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 350, unit: ml, raw_text: "3.5 dl vann", evidence: S1, status: sourced}
+- id: i_all_purpose_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: "1 ss hvetemel til jevning", evidence: S1, status: sourced}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 500, unit: g, raw_text: "500 g poteter", evidence: S1, status: sourced}
+states:
+- {id: s_lamb_prepped, label: 擦乾血水並切成大塊的帶骨羊肉, role: intermediate}
+- {id: s_cabbage_prepped, label: 保留菜心切大瓣的高麗菜, role: intermediate}
+- {id: s_layered_pot, label: 分層鋪好並撒上調料的湯鍋料, role: intermediate}
+- {id: s_boiled_skimmed, label: 大火煮滾並撈除浮沫的燉鍋, role: intermediate}
+- {id: s_stewed_pot, label: 慢燉至羊肉離骨的羊肉燉甘藍, role: intermediate}
+- {id: s_potato_washed, label: 洗淨去芽眼的整顆馬鈴薯, role: intermediate}
+- {id: s_potato_boiled, label: 水煮至鬆軟瀝乾的馬鈴薯, role: intermediate}
+- {id: s_final, label: 挪威羊肉燉甘藍配水煮馬鈴薯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 帶骨羊肩肉或羊腩不沖洗，直接用紙巾仔細擦乾表面血水，剁切或請肉攤切為拳頭大小的帶骨大塊；高麗菜洗淨剝去老葉後縱切成約三至四公分厚的大瓣，務必保留菜心讓葉片連著不散開
+  inputs: [i_lamb, i_cabbage]
+  outputs: [s_lamb_prepped, s_cabbage_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊肉與高麗菜, target: 羊肉表面乾爽無多餘血水、每塊帶骨且大小相近，高麗菜切大瓣且每瓣都帶著菜心, method: 目測}
+  note: "補寫依據：主來源未寫備料分鐘數，依切高麗菜大瓣與擦乾分塊羊肉估約 10 分鐘；依食安原則生肉不沖洗改用紙巾擦乾，保留菜心與厚切參考 S2。"
+- id: a2
+  technique: tech/assemble
+  term: 取一口厚底深湯鍋，最底層先鋪一層羊肉且帶油花脂肪那面朝下貼鍋底，接著鋪一層高麗菜大瓣，每層均勻撒上鹽、整粒黑胡椒（怕咬到可先裝入茶包袋或棉布袋再放進鍋中）與選用的中筋麵粉，如此一層肉一層菜疊放，最頂層留高麗菜蓋住
+  inputs: [s_lamb_prepped, s_cabbage_prepped, i_salt, i_black_peppercorn, i_all_purpose_flour]
+  outputs: [s_layered_pot]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內分層, target: 羊肉與高麗菜交替鋪放整齊、頂層為高麗菜，調料均勻分布各層間, method: 目測}
+  note: "補寫依據：主來源寫分層鋪放且最底層羊肉肥面朝下，未寫耗時，分層擺放與裝胡椒袋約需 5 分鐘；茶包袋裝黑胡椒參考 S2 與補充做法。"
+- id: a3
+  technique: tech/boil
+  term: 沿鍋邊緩緩倒入約一又二分之一杯清水避免沖散調料，開大火不加蓋煮至大滾，再用湯勺仔細撈除表面浮起的雜質與浮沫
+  inputs: [s_layered_pot, i_water]
+  outputs: [s_boiled_skimmed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: Ha i vann og kok opp, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內湯汁, target: 湯汁煮至滾沸、表面浮沫撈除乾淨，高麗菜受熱開始微塌, method: 目測}
+  note: "補寫依據：主來源寫加水煮滾，未寫加熱至沸騰的分鐘數，三大份量食材與水大火煮滾並撈除浮沫估約 10 分鐘；沿鍋邊倒水防噴濺與沖散調料。"
+- id: a4
+  technique: tech/simmer_covered
+  term: 蓋上鍋蓋轉小火慢燉至羊肉軟爛、用筷子能輕鬆穿透且骨肉容易分離；燉煮期間不要用鍋鏟翻攪以免高麗菜糊爛，只需偶爾戴隔熱手套端起鍋耳輕輕搖晃鍋身防黏底
+  inputs: [s_boiled_skimmed]
+  outputs: [s_stewed_pot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: Sett så ned varmen og ta på lokk, evidence: S1}
+    duration: {min_s: 7200, max_s: 10800, raw: ca. 2-3 timer, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 羊肉塊, target: 筷子一戳就能輕鬆穿透最厚處、骨肉自然分離，切開中心不見血水且肉汁清澈, method: 筷子測試與目測}
+  - {observe: 高麗菜與湯汁, target: 高麗菜呈半透明柔軟狀仍保持大片完整，湯汁清甜濃郁不焦底, method: 目測}
+  note: "補寫依據：主來源標示小火慢燉約 2 至 3 小時，若選用較嫩的帶骨羊肩或羊腩約 1.5 至 2 小時即可離骨，老羊肉則燉滿 2.5 至 3 小時；計算總時長取 120 分鐘（2 小時）。"
+- id: a5
+  technique: tech/rinse
+  term: 羊肉慢燉到最後半小時時，將馬鈴薯刷洗乾淨並挖除芽眼，保留完整外皮；若個頭太大就對半切塊使受熱一致
+  inputs: [i_potato]
+  outputs: [s_potato_washed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯表面, target: 泥沙刷洗乾淨、芽眼去除，大小均勻, method: 目測}
+  note: "補寫依據：主來源未寫清洗馬鈴薯時間，刷洗 4 人份馬鈴薯約 3 分鐘，於另一口爐同步進行。"
+- id: a6
+  technique: tech/boil
+  term: 在另一口爐另取一個湯鍋放入馬鈴薯與冷水淹過表面，中大火煮滾後轉中火續煮至筷子輕鬆穿透中心而不碎爛，倒掉煮水並開小火晃鍋幾秒讓表面水氣收乾
+  inputs: [s_potato_washed]
+  outputs: [s_potato_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯中心, target: 筷子一戳輕鬆穿透中心但外皮完整未糊散, method: 筷子測試}
+  note: "補寫依據：主來源寫將馬鈴薯煮至軟嫩但別煮過頭，未明寫時間；中火水煮整顆馬鈴薯依一般常識估 20 至 25 分鐘（取 22 分鐘），於燉羊肉最後半小時在第二口爐同步完成。"
+- id: a7
+  technique: tech/plate
+  term: 先戴隔熱手套掀開燉鍋蓋（鍋蓋朝外傾斜打開防蒸氣燙手），若黑胡椒裝在茶包袋就先夾出丟棄，再把羊肉、高麗菜與濃郁肉湯盛入深盤，搭配水煮馬鈴薯一起趁熱上桌
+  inputs: [s_stewed_pot, s_potato_boiled]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成菜狀態, target: 羊肉、高麗菜與馬鈴薯熱騰騰盛盤，湯汁澄澈帶油香，黑胡椒袋已夾出, method: 目測}
+  note: "補寫依據：主來源寫盛出搭配熱馬鈴薯並將肉汁淋在馬鈴薯上享用，撈胡椒袋與盛盤估約 2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 煮熟後趁熱享用，把羊肉湯汁淋在熱馬鈴薯上最對味；沒吃完的放涼後密封冷藏，兩三天內再次加熱煮滾徹底熱透再吃, method: null, evidence: null, note: "補寫依據：羊肉類燉菜須徹底煮熟並熱食，剩菜依家庭食安原則冷藏並煮滾復熱。"}
+  sensory_target: {color: 羊肉柔潤帶光澤、高麗菜呈清透微黃軟嫩狀、湯色清亮帶胡椒油光, taste: 羊肉甘甜無腥臊、高麗菜清甜吸滿肉汁、帶著溫潤黑胡椒香氣與恰到好處的鹹度, texture: 羊肉一撥離骨軟嫩不柴、高麗菜完整飽含湯汁、水煮馬鈴薯外整內鬆軟}
+notes: {total_min: '147', time_basis: "補寫依據：備料切配 10 分鐘＋分層鋪鍋 5 分鐘＋大火煮滾撈浮沫 10 分鐘＋加蓋小火慢燉 120 分鐘（馬鈴薯於燉鍋後段在另一口爐同步刷洗 3 分鐘、水煮 22 分鐘，不重複計入總時長）＋撈袋盛盤 2 分鐘，合計 147 分鐘（約 2.5 小時），屬週末慢燉菜。"}

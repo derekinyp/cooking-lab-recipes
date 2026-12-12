@@ -1,0 +1,280 @@
+schema_version: '1.0'
+recipe:
+  id: di_di_xian_xia_qi_si_yu_mi_hu.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/di_di_xian_xia_qi_si_yu_mi_hu
+  name:
+    zh_hant: 低地鮮蝦起司玉米糊
+    zh_hans: 低地鲜虾起司玉米糊
+    en: "Lowcountry Shrimp and Grits"
+  variant: 家常版
+  summary: 湯鍋將水與牛奶煮滾後撒入粗玉米粉，轉小火半蓋鍋蓋慢煮至綿軟，離火拌入切達起司絲；另一口平底鍋煎香培根丁與煙燻香腸，利用底油炒軟洋蔥、甜椒與蒜末並炒香麵糊，沖入雞高湯與檸檬汁慢煮成濃稠醬汁，再下白蝦仁煮至轉紅捲曲，鋪在起司玉米糊上撒蔥花享用。
+  cuisine:
+  - {id: cuisine/american, basis: "美國南卡羅來納與喬治亞低地經典家常料理，以慢煮粗玉米糊搭配培根油炒鮮蝦與濃郁麵糊醬汁，佐切達起司與檸檬提鮮。", claim: primary, evidence: S1}
+  - {id: region/usa, basis: "源自美國東南沿海低地漁村的傳統早餐與家常主食，台灣家用進口粗玉米粉、白蝦仁與煙燻德式香腸即可在兩口瓦斯爐完成。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源（S1）原始配方為 6 人份，將所有材料份量等比例乘以三分之二換算為台灣小家庭 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "EatSimpleFood.com〈The Best Lowcountry Shrimp and Grits〉"
+    url: "https://eatsimplefood.com/shrimp-grits/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，所有材料逐字原句與基礎份量依此頁 6 人份等比例乘以三分之二換算為 4 人份；半奶半鮮奶油改用牛奶、安杜維香腸改用台灣超市易取得的煙燻德式香腸。"
+  - id: S2
+    title: "Fab Food Flavors〈Scrumptious and Easy Shrimp & Grits〉"
+    url: "https://fabfoodflavors.com/scrumptious-and-easy-shrimp-grits/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同為 4 人份配方，取其用牛奶煮粗玉米粉並拌入切達起司、煎培根出油後煮蝦醬汁及卡宴辣椒粉選用設計作為對照，份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_cornmeal
+  concept: ing/cornmeal
+  label: 粗玉米粉
+  role: 主料
+  qty: {value: 1, unit: cup, raw_text: "1 ½ cup coarse ground grits", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1.5 杯，乘以三分之二換算 4 人份為 1 杯（約 175 公克）；台灣改用進口超市粗玉米粉或義大利粗玉米碎。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 640, unit: ml, raw_text: "4 + cups water", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 4 杯以上，乘以三分之二換算 4 人份約 2 又 2/3 杯（640 毫升），與牛奶合計維持 1 比 4 的玉米粉與液體比例。"}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 320, unit: ml, raw_text: "2 cups half and half", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 杯半奶半鮮奶油，乘以三分之二換算 4 人份約 1 又 1/3 杯（320 毫升）；台灣超市改用全脂牛奶。"}
+- id: i_butter_grits
+  concept: ing/butter
+  label: 無鹽奶油（煮玉米糊用）
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: "2 Tbsp unsalted butter", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 大匙，乘以三分之二換算 4 人份約 1 又 1/3 大匙（約 20 公克）。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.33, unit: tsp, raw_text: "½ tsp salt", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1/2 小匙，乘以三分之二換算 4 人份約 1/3 小匙（約 2 公克）。"}
+- id: i_cheddar
+  concept: ing/cheddar
+  label: 切達起司絲
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源（S1）作法說明玉米糊可依喜好拌入起司，為符合「低地鮮蝦起司玉米糊」並參照 S2（4 人份皆用 1 杯切達起司絲，約 100 公克）補入。"}
+- id: i_butter_roux
+  concept: ing/butter
+  label: 無鹽奶油（炒麵糊醬汁用）
+  role: 油脂
+  qty: {value: 40, unit: g, raw_text: "¼ cup unsalted butter", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1/4 杯（4 大匙），乘以三分之二換算 4 人份約 2 又 2/3 大匙（約 40 公克）。"}
+- id: i_all_purpose_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 20, unit: g, raw_text: "¼ cup all purpose flour (or gluten free flour)", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1/4 杯（4 大匙），乘以三分之二換算 4 人份約 2 又 2/3 大匙（約 20 公克）。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tsp, raw_text: "1 Tbsp vegetable oil", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 大匙（3 小匙），乘以三分之二換算 4 人份為 2 小匙（10 毫升）。"}
+- id: i_sausage
+  concept: ing/sausage
+  label: 煙燻德式香腸
+  role: 主料
+  qty: {value: 225, unit: g, raw_text: "12 ounces pre-cooked andouille sausage, sliced into ⅓\"", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 12 盎司，乘以三分之二換算 4 人份為 8 盎司（約 225 公克，約 2 至 3 條）；台灣超市改用煙燻德式香腸替代安杜維香腸。"}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根片
+  role: 主料
+  qty: {value: 115, unit: g, raw_text: "6 ounces bacon (~ 6 slices), sliced", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 6 盎司（約 6 片），乘以三分之二換算 4 人份為 4 盎司（約 115 公克，約 4 片）。"}
+- id: i_white_shrimp
+  concept: ing/white_shrimp
+  label: 白蝦仁
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: "1 ½ lbs shrimp, peeled & deveined", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1.5 磅去殼去腸泥鮮蝦，乘以三分之二換算 4 人份為 1 磅（約 450 公克）。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 130, unit: g, raw_text: "1 small onion (~ 1 ½ cup), diced", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 小顆洋蔥（約 1.5 杯切丁），乘以三分之二換算 4 人份約 1 杯切丁（約半顆大洋蔥，約 130 公克）。"}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 甜椒
+  role: 輔料
+  qty: {value: 180, unit: g, raw_text: "2 small red, orange, or yellow bell peppers (~ 2 cups), diced", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 小顆紅黃橘甜椒（約 2 杯切丁），乘以三分之二換算 4 人份約 1 又 1/3 杯切丁（約 1 顆中型紅或黃甜椒，約 180 公克）。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: "1 Tbsp garlic, minced", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 大匙（3 小匙）蒜末，乘以三分之二換算 4 人份為 2 小匙蒜末（約 3 瓣蒜頭，10 公克）。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "l lemon - zest and juice", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 顆檸檬的皮屑與汁，換算 4 人份取 1 小顆檸檬或約大半顆的皮屑與汁（約 2 大匙汁與 1 小匙皮屑）。"}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 240, unit: ml, raw_text: "1 ½ cup chicken broth", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1.5 杯，乘以三分之二換算 4 人份為 1 杯（240 毫升）。"}
+- id: i_green_onion
+  concept: ing/scallion
+  label: 蔥花
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參照 S2 的 4 人份做法，起鍋盛盤後撒入 2 支青蔥切的蔥花提香配色。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：佐證配方（S2）於醬汁中加少許現磨黑胡椒提香，估約 1/4 小匙。"}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 調料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: "pinch cayenne pepper if you like it hot (optional)", evidence: S1, status: sourced, note: "補寫依據：主來源標明選用一撮，換算約 1/4 小匙；預設不放，讓想吃微辣的人上桌後自行撒用。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水
+  role: 液體
+  optional: true
+  qty: {value: 0.5, unit: cup, qualitative: 適量, raw_text: null, evidence: null, status: inferred, note: "補寫依據：慢煮粗玉米糊或醬汁收稠時備用，若太濃稠可分次補入半杯以內的熱水調開。"}
+states:
+- {id: s_shrimp_prepped, label: 擦乾備用的白蝦仁, role: intermediate}
+- {id: s_meats_cut, label: 切好的培根丁與煙燻香腸片, role: intermediate}
+- {id: s_veg_cut, label: 切丁的洋蔥甜椒與蒜末, role: intermediate}
+- {id: s_lemon_prepped, label: 刨好的檸檬皮屑與檸檬汁, role: intermediate}
+- {id: s_scallion_cut, label: 切好的蔥花, role: intermediate}
+- {id: s_grits_liquid_boiling, label: 煮滾的玉米糊奶水底湯, role: intermediate}
+- {id: s_grits_cooked, label: 煮至綿軟的粗玉米糊, role: intermediate}
+- {id: s_meats_browned, label: 煎香盛出的培根丁與香腸片, role: intermediate}
+- {id: s_meat_drippings, label: 鍋中保留的培根香腸底油, role: intermediate}
+- {id: s_veg_sweated, label: 炒軟透亮的洋蔥甜椒與蒜末, role: intermediate}
+- {id: s_pan_roux_veg, label: 炒出堅果香的蔬菜麵糊底, role: intermediate}
+- {id: s_gravy_simmered, label: 慢煮濃稠的培根香腸醬汁, role: intermediate}
+- {id: s_shrimp_sauce_done, label: 煮熟白蝦仁的鮮蝦醬汁, role: intermediate}
+- {id: s_cheesy_grits, label: 拌勻切達起司的起司玉米糊, role: intermediate}
+- {id: s_final, label: 低地鮮蝦起司玉米糊, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 白蝦仁檢查去腸泥後不沖洗，用餐巾紙徹底擦乾表面水分；培根片切小丁、煙燻德式香腸切厚圓片；洋蔥與甜椒切小丁、蒜頭切末、青蔥切蔥花；檸檬先刨下黃色外皮皮屑，再對切榨汁
+  inputs: [i_white_shrimp, i_bacon, i_sausage, i_onion, i_bell_pepper, i_garlic, i_green_onion, i_lemon]
+  outputs: [s_shrimp_prepped, s_meats_cut, s_veg_cut, s_lemon_prepped, s_scallion_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白蝦仁與配料, target: 白蝦仁表面乾爽不濕滑，蔬菜與培根香腸切丁切片大小均勻, method: 目測}
+  note: "補寫依據：來源未單獨列備料時間，依蝦仁擦乾、切培根香腸蔬菜與刨檸檬皮擠汁流程估算約 10 分鐘。"
+- id: a2
+  technique: tech/boil_water
+  term: 一口爐取深湯鍋倒入水、牛奶、煮玉米糊用的奶油與鹽，開中大火煮至沸騰冒泡，滾起後隨即轉小火避免牛奶溢鍋
+  inputs: [i_water, i_milk, i_butter_grits, i_salt]
+  outputs: [s_grits_liquid_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: Bring water, half and half, 2 tablespoon unsalted butter, and salt to a boil, evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯鍋液面, target: 奶油完全融化、湯汁邊緣冒出密集大氣泡並滾起, method: 目測}
+  note: "補寫依據：來源寫將水、奶水、奶油與鹽煮滾，4 人份約 1 公升液體開中大火煮滾約 5 分鐘。"
+- id: a3
+  technique: tech/simmer_covered
+  term: 邊用木勺畫圓攪拌、邊將粗玉米粉分次緩緩撒入滾鍋避免結塊，鍋蓋半蓋防熱漿噴濺，轉小火煮約二十五至三十分鐘；每隔三至五分鐘開蓋攪拌並刮一下鍋底防黏焦，太濃稠就補少許熱水
+  inputs: [s_grits_liquid_boiling, i_cornmeal, i_water_hot]
+  outputs: [s_grits_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: Reduce heat to a simmer and cover, evidence: S1}
+    duration: {min_s: 1500, max_s: 1800, raw: Cook for ~ 30 minutes, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 玉米糊質地, target: 顆粒飽滿綿軟、入口無硬芯，呈滑順濃稠狀且鍋底無焦巴, method: 目測與試吃}
+  note: "補寫依據：主來源明寫小火加蓋煮約 30 分鐘並每 3–5 分鐘攪拌，為防玉米糊噴濺改為鍋蓋半蓋，取約 27 分鐘（1620 秒）。"
+- id: a4
+  technique: tech/render
+  term: 趁玉米糊慢煮時，另一口爐平底鍋下食用油中火燒熱，放入煙燻香腸片煎至兩面微焦上色盛出，再下培根丁煎四至六分鐘至微脆出油後撈出，鍋內保留培根香腸底油
+  inputs: [i_cooking_oil, s_meats_cut]
+  outputs: [s_meats_browned, s_meat_drippings]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: cook chopped bacon in the same pot ~ 4-6 minutes or until done, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香腸與培根, target: 香腸兩面焦香、培根微脆逼出油脂，鍋底留下約兩大匙香油, method: 目測}
+  note: "補寫依據：主來源寫煎香腸上色後再煎培根 4–6 分鐘，兩者合計約 7 分鐘（420 秒）；原版用大鍋，本案改用平底鍋配合兩口瓦斯爐同步作業。"
+- id: a5
+  technique: tech/sweat
+  term: 平底鍋轉中小火，下洋蔥丁與甜椒丁用鍋中底油拌炒五至七分鐘至軟化透亮，再加入蒜末炒一分鐘至飄出蒜香而不焦黑
+  inputs: [s_meat_drippings, s_veg_cut]
+  outputs: [s_veg_sweated]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: lower heat, and cook onion, peppers, and garlic in the pot ~ 5-7 minutes or until tender, evidence: S1}
+    duration: {min_s: 420, max_s: 420, raw: ~ 5-7 minutes or until tender, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 洋蔥、甜椒與蒜末, target: 洋蔥半透明變甜軟、甜椒微塌、蒜香散出無焦黑, method: 目測與聞香}
+  note: "補寫依據：炒軟蔬菜約 5–7 分鐘照主來源，加蒜末續炒取總計約 7 分鐘（420 秒）。"
+- id: a6
+  technique: tech/make_roux
+  term: 在蔬菜鍋中加入炒麵糊用的無鹽奶油融化，撒入中筋麵粉拌勻，保持小火持續翻炒約四分鐘至麵粉轉為淺金黃色並飄出焙炒堅果香
+  inputs: [s_veg_sweated, i_butter_roux, i_all_purpose_flour]
+  outputs: [s_pan_roux_veg]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: Cook ~ 5-10 minutes or until medium brown in color, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內麵糊, target: 無太白粉顆粒、呈溫暖淺金黃色且散發焙炒奶油麵香, method: 目測與聞香}
+  note: "補寫依據：主來源另起小鍋花 5–10 分鐘炒褐麵糊；為配合家庭兩口瓦斯爐不佔第三口鍋，參照 S2 改於平底鍋蔬菜上直接融奶油炒麵粉，份量減為 4 人份且炒至金黃約需 4 分鐘（240 秒）。"
+- id: a7
+  technique: tech/simmer
+  term: 沿鍋邊緩緩倒入雞高湯防熱油噴濺並把麵糊攪散成濃湯，加入檸檬汁、檸檬皮屑與黑胡椒，放回煎好的培根丁與香腸片，煮滾後轉中小火半蓋慢煮十二至十五分鐘至醬汁濃稠滑順
+  inputs: [s_pan_roux_veg, i_chicken_stock, s_lemon_prepped, i_black_pepper, i_cayenne, s_meats_browned]
+  outputs: [s_gravy_simmered]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: Bring to a boil, add roux, and let simmer ~ 15 minutes, evidence: S1}
+    duration: {min_s: 840, max_s: 840, raw: let simmer ~ 15 minutes, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 醬汁質地與色澤, target: 麵糊完全化開無結塊、醬汁轉濃亮並能掛在勺背上, method: 目測}
+  note: "補寫依據：主來源寫煮滾後小火煮約 15 分鐘，換算 4 人份取 14 分鐘（840 秒）；預設不放卡宴辣椒粉以符合不吃辣家人口味，並提醒沿鍋邊倒高湯防噴濺。"
+- id: a8
+  technique: tech/simmer
+  term: 將擦乾的白蝦仁平鋪入微滾醬汁中拌勻，中火煮三至四分鐘至蝦仁轉紅、身體捲曲、蝦肉呈不透明白色即關火，試吃一口確認鹹度（培根與香腸已有鹹味，通常不必再加鹽）
+  inputs: [s_gravy_simmered, s_shrimp_prepped]
+  outputs: [s_shrimp_sauce_done]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: Add shrimp & cook ~ 3-4 minutes or until shrimp are cooked through, evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: ~ 3-4 minutes or until shrimp are cooked through, is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 白蝦仁熟度, target: 蝦仁完全轉紅橘色、捲曲成彎鉤狀、切面不透明無生感, method: 目測}
+  note: "補寫依據：主來源明寫下蝦後煮約 3–4 分鐘，取 4 分鐘（240 秒）；特別寫明蝦仁轉紅捲曲轉不透明的熟度判斷，避免煮老。"
+- id: a9
+  technique: tech/combine
+  term: 確認湯鍋裡的粗玉米糊綿軟後離火，趁熱拌入切達起司絲至完全融化牽絲、質感如滑順濃粥；若放著變稠可補一兩大匙熱水拌勻
+  inputs: [s_grits_cooked, i_cheddar]
+  outputs: [s_cheesy_grits]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司玉米糊, target: 切達起司絲完全融進玉米糊中，色澤金奶油亮、用勺舀起緩緩滑落, method: 目測}
+  note: "補寫依據：參照 S2 起鍋前拌入切達起司絲至融化的步驟，拌勻約需 2 分鐘（120 秒）。"
+- id: a10
+  technique: tech/plate
+  term: 將溫熱的起司玉米糊盛入四個深碗底層，舀上熱騰騰的鮮蝦培根香腸與濃郁醬汁，撒上蔥花趁熱上桌（嗜辣者可在自己碗裡加少許卡宴辣椒粉）
+  inputs: [s_cheesy_grits, s_shrimp_sauce_done, s_scallion_cut]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 玉米糊綿密墊底、鮮蝦捲曲油亮、蔥花翠綠，整碗溫熱燙口, method: 目測}
+  note: "補寫依據：分碗盛盤與撒蔥花約需 2 分鐘（120 秒）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與食安保存, target: 起鍋後趁熱當餐吃完；未吃完須放涼後密封冷藏，兩天內徹底加熱沸騰再吃, method: null, evidence: null, note: "補寫依據：含鮮蝦與奶製品之濃稠料理放涼後容易變硬結塊，建議當餐趁熱食用；剩菜冷藏保存並徹底復熱。"}
+  sensory_target: {color: 玉米糊呈金黃奶白、上層鮮蝦紅亮與紅黃甜椒及翠綠蔥花相映, taste: 奶香與起司鹹香濃郁、培根煙燻味融入滑順醬汁，檸檬皮屑帶來清爽尾韻, texture: 玉米糊綿軟細滑不夾生，白蝦仁脆彈多汁、培根微脆、香腸紮實}
+notes: {total_min: '82', time_basis: "補寫依據：備料 10 分鐘＋煮滾玉米糊湯底 5 分鐘＋小火慢煮玉米糊 27 分鐘＋煎香腸培根 7 分鐘＋炒軟蔬菜蒜末 7 分鐘＋炒麵糊 4 分鐘＋慢煮醬汁 14 分鐘＋煮熟白蝦仁 4 分鐘＋拌入起司 2 分鐘＋盛盤 2 分鐘，各步驟加總共 82 分鐘（實際用兩口瓦斯爐平行作業約 50 分鐘完成）；超過 30 分鐘，屬週末菜。"}

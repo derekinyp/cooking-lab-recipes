@@ -1,0 +1,263 @@
+schema_version: '1.0'
+recipe:
+  id: nan_fang_lao_ru_su_zha_ji.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/nan_fang_lao_ru_su_zha_ji
+  name:
+    zh_hant: 南方酪乳酥炸雞
+    zh_hans: 南方酪乳酥炸鸡
+    en: "Southern Buttermilk Fried Chicken"
+  variant: 家常版
+  summary: 帶骨雞腿剁塊擦乾後泡入鮮奶與檸檬汁調成的自製酪乳中冷藏醃漬，裹上拌入多種香料、少許泡打粉並搓出碎粒的麵粉反潮，再以炒鍋中小火炸熟並大火回鍋搶酥，外皮酥脆立體、肉質多汁。
+  cuisine:
+  - {id: cuisine/american, basis: "以酪乳醃漬帶骨雞塊再裹香料麵粉油炸，屬美國南方經典家常炸雞做法", claim: primary, evidence: S1}
+  - {id: region/usa, basis: "源自美國南方家庭料理代表菜式，依台灣家庭廚具與常見食材改寫為炒鍋雙重油炸版", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源 S1 原方使用 1.8 公斤帶骨雞肉（約 10–14 塊、約 6 人份），本食譜按 2/3 比例換算為 1200 公克帶骨雞腿剁塊（約 8 塊），依每人約 300 公克帶骨雞肉估算為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Ultra Crispy Fried Chicken | RecipeTin Eats"
+    url: "https://www.recipetineats.com/fried-chicken/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整材料清單與比例依此頁按 2/3 換算為 4 人份，並採用其醃汁揉入麵粉搓出碎粒及下鍋靜置定型手法。"
+  - id: S2
+    title: "Buttermilk fried chicken | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/buttermilk-fried-chicken"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其鮮奶加檸檬汁靜置 10 分鐘自製酪乳比例、裹粉後靜置 10 分鐘反潮，以及粉料加少許膨鬆劑增添酥脆度之作法對照；份量不混拼。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 帶骨雞腿
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: "1.8 kg/ 3.6lb bone in, skin on small thighs (< 200g/7oz), drumsticks, whole wings, breast (< 200g/7oz)", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1.8 公斤綜合帶骨雞塊，按 2/3 比例換算為 1200 公克（約 4 支帶骨大雞腿剁成 8 塊），台灣市場購買整支帶骨雞腿請攤販剁塊最方便。"}
+- id: i_milk
+  concept: ing/milk
+  label: 鮮奶（自製酪乳用）
+  role: 液體
+  qty: {value: 160, unit: ml, raw_text: "1 cup buttermilk", evidence: S1, status: inferred, note: "補寫依據：台灣一般超市不易買到酪乳，依 S1「1 cup buttermilk」（約 240 毫升）按 2/3 比例換算為 160 毫升鮮奶加檸檬汁自製代替；若有進口超市買得到的原版酪乳也可直接使用。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁（自製酪乳用）
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依 S2 自製酪乳提示（每 250 毫升牛奶加 1 大匙檸檬汁靜置 10 分鐘），160 毫升鮮奶搭配約 2 小匙新鮮檸檬汁（約半顆檸檬擠汁）。"}
+- id: i_marinade_salt
+  concept: ing/salt
+  label: 鹽（醃汁用）
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "1 tbsp salt", evidence: S1, status: inferred, note: "補寫依據：S1 醃汁用 1 大匙（3 小匙）鹽，按 2/3 比例換算為 2 小匙。"}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 egg", evidence: S1, status: sourced, note: "補寫依據：雞蛋為整顆使用不易再切分，維持 1 顆幫助裹粉附著。"}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 1.5, unit: cup, raw_text: "2 1/4 cups flour , plain / all purpose", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 2 又 1/4 杯中筋麵粉，按 2/3 比例換算為 1.5 杯。"}
+- id: i_cornstarch
+  concept: ing/starch
+  label: 玉米粉（太白粉）
+  role: 芡粉
+  qty: {value: 0.5, unit: cup, raw_text: "3/4 cup corn flour / cornstarch", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 3/4 杯玉米澱粉，按 2/3 比例換算為 0.5 杯，讓炸衣酥脆不硬。"}
+- id: i_baking_powder
+  concept: ing/baking_powder
+  label: 泡打粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依台灣家庭炸雞酥脆化調整補寫半小匙泡打粉，遇自製酪乳與熱油產生細微氣孔使外殼更蓬鬆；亦可省略僅靠玉米粉維持酥脆。"}
+- id: i_breading_salt
+  concept: ing/salt
+  label: 鹽（裹粉用）
+  role: 調料
+  qty: {value: 2.5, unit: tsp, raw_text: "3 tsp salt", evidence: S1, status: inferred, note: "補寫依據：S1 裹粉香料含「3 tsp salt」與「3/4 tsp celery salt」，按 2/3 比例換算為 2 小匙鹽及半小匙芹菜鹽；台灣超市較少見芹菜鹽，改以半小匙鹽替代，合計 2.5 小匙，亦可用原版芹菜鹽。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1.5 tbsp black pepper", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1.5 大匙黑胡椒，按 2/3 比例換算為 1 大匙。"}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1.5 tsp sweet paprika (ie. not hot or smoked)", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1.5 小匙甜紅椒粉，按 2/3 比例換算為 1 小匙。"}
+- id: i_garlic_powder
+  concept: ing/garlic_powder
+  label: 蒜粉
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: "3 tsp garlic powder", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 3 小匙蒜粉，按 2/3 比例換算為 2 小匙。"}
+- id: i_onion_powder
+  concept: ing/onion_powder
+  label: 洋蔥粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1.5 tsp onion powder", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1.5 小匙洋蔥粉，按 2/3 比例換算為 1 小匙；手邊沒有可省略。"}
+- id: i_ginger_powder
+  concept: ing/ginger_powder
+  label: 薑粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "3/4 tsp ginger powder", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 3/4 小匙薑粉，按 2/3 比例換算為 0.5 小匙。"}
+- id: i_mustard_powder
+  concept: ing/mustard_powder
+  label: 芥末粉
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "1 tsp mustard powder", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1 小匙芥末粉，按 2/3 比例取約 0.5 小匙；若一般超市一時買不到可省略。"}
+- id: i_dried_thyme
+  concept: ing/dried_thyme
+  label: 乾百里香
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1.5 tsp dried thyme", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1.5 小匙乾百里香，按 2/3 比例換算為 1 小匙。"}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1.5 tsp dried oregano", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 1.5 小匙乾奧勒岡，按 2/3 比例換算為 1 小匙。"}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, raw_text: "1/2 tsp cayenne pepper , optional", evidence: S1, status: inferred, note: "補寫依據：S1 原方為 0.5 小匙（選用），按 2/3 比例取約 1/4 小匙；預設不加，嗜辣者可自行加入。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1000, unit: ml, raw_text: "1.5 – 2 litres / quarts vegetable oil (or canola or peanut, Note 8 for re-use)", evidence: S1, status: inferred, note: "補寫依據：S1 使用 1.5–2 公升植物油，改用炒鍋放半鍋油油炸，約需 1000 毫升耐高溫食用油（如葵花油、芥花油或花生油）。"}
+states:
+- {id: s_chicken_prepped, label: 剁塊擦乾的帶骨雞腿肉, role: intermediate}
+- {id: s_lemon_juice, label: 現擠檸檬汁, role: intermediate}
+- {id: s_buttermilk_sub, label: 自製酪乳, role: intermediate}
+- {id: s_chicken_marinated, label: 酪乳醃漬入味的雞腿塊與醃汁, role: intermediate}
+- {id: s_seasoned_flour, label: 香料調味裹粉, role: intermediate}
+- {id: s_chicken_dredged, label: 裹好碎粒麵粉的雞腿塊, role: intermediate}
+- {id: s_chicken_rested, label: 靜置反潮完成的雞腿塊, role: intermediate}
+- {id: s_hot_oil, label: 燒熱的半鍋油, role: intermediate}
+- {id: s_chicken_fried_first, label: 初炸熟透的雞腿塊, role: intermediate}
+- {id: s_wok_oil_used, label: 初炸後的炒鍋油, role: intermediate}
+- {id: s_chicken_double_fried, label: 大火搶酥瀝油的炸雞, role: intermediate}
+- {id: s_final, label: 南方酪乳酥炸雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 帶骨雞腿剁成適口大小塊狀，表面用紙巾徹底擦乾、不沖洗；檸檬對切擠出兩小匙檸檬汁
+  inputs: [i_chicken_leg, i_lemon]
+  outputs: [s_chicken_prepped, s_lemon_juice]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿塊與檸檬汁, target: 雞塊大小相近、表面乾爽無多餘水氣，檸檬汁無籽備妥, method: 目測}
+  note: "補寫依據：備料剁塊、擦乾生雞肉不沖洗與擠檸檬汁依一般家庭操作估約 5 分鐘。"
+- id: a2
+  technique: tech/combine
+  term: 鮮奶倒入大碗中加入檸檬汁攪勻，靜置十分鐘至微凝結成略濃稠的自製酪乳
+  inputs: [i_milk, s_lemon_juice]
+  outputs: [s_buttermilk_sub]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鮮奶表面, target: 質地略變濃稠、表面出現細微凝結小顆粒, method: 目測}
+  note: "補寫依據：依 S2 與自製酪乳常識，牛奶加檸檬汁攪勻後靜置 10 分鐘微凝結即可使用。"
+- id: a3
+  technique: tech/marinate
+  term: 自製酪乳中加入醃汁用鹽與雞蛋打散拌勻，放入雞腿塊抓拌至完全浸潤，加蓋放進冰箱冷藏醃四小時至隔夜
+  inputs: [s_chicken_prepped, s_buttermilk_sub, i_marinade_salt, i_egg]
+  outputs: [s_chicken_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 14400, max_s: 43200, raw: "refrigerate 12 to 24 hours", is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿塊與醃汁, target: 雞塊均勻泡在調味酪乳裡，表面吸飽風味, method: 目測}
+  note: "補寫依據：S1 寫冷藏醃 12–24 小時，依台灣家庭彈性調整為至少冷藏 4 小時至隔夜（取 4 小時為基準計入總時長）。"
+- id: a4
+  technique: tech/combine
+  term: 另取大碗放入中筋麵粉、玉米粉、泡打粉、裹粉用鹽、黑胡椒粉、紅椒粉、蒜粉、洋蔥粉、薑粉、芥末粉、乾百里香與乾奧勒岡拌勻成調味裹粉（若要微辣可在此時加入卡宴辣椒粉）
+  inputs: [i_flour, i_cornstarch, i_baking_powder, i_breading_salt, i_black_pepper, i_paprika, i_garlic_powder, i_onion_powder, i_ginger_powder, i_mustard_powder, i_dried_thyme, i_dried_oregano, i_cayenne]
+  outputs: [s_seasoned_flour]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香料麵粉, target: 粉類與香料色澤混合均勻、無結塊, method: 目測}
+  note: "補寫依據：將所有乾粉與香料拌勻估約 3 分鐘；卡宴辣椒粉預設不加。"
+- id: a5
+  technique: tech/dredge
+  term: 從醃雞碗舀三大匙酪乳醃汁滴進調味裹粉裡，用手指輕搓出黃豆大小的小碎粒；雞腿塊夾起略微瀝乾，壓緊裹滿碎粒麵粉再輕抖掉浮粉（剩餘生肉醃汁直接倒掉不留）
+  inputs: [s_seasoned_flour, s_chicken_marinated]
+  outputs: [s_chicken_dredged]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿塊外皮, target: 雞塊表面緊密裹上一層帶小碎粒的乾粉、沒有濕黏露肉處, method: 目測}
+  note: "補寫依據：S1 滴 4.5 大匙醃汁揉出碎粒並壓緊裹粉，4 人份取約 3 大匙，動作約 5 分鐘。"
+- id: a6
+  technique: tech/rest
+  term: 裹好粉的雞腿塊平鋪在盤子上靜置十分鐘反潮，讓表面乾粉吸濕貼緊雞皮、炸時不易脫落
+  inputs: [s_chicken_dredged]
+  outputs: [s_chicken_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 裹粉表面, target: 乾白麵粉轉為微濕潤貼合的麵衣狀態, method: 目測}
+  note: "補寫依據：依 S2 提示裹粉後靜置 10 分鐘反潮讓外皮更服貼。"
+- id: a7
+  technique: tech/heat_oil
+  term: 擦乾炒鍋後倒入半鍋食用油，開中大火加熱至乾燥木筷子插入油中周圍冒出細密小泡
+  inputs: [i_cooking_oil]
+  outputs: [s_hot_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: "Heat oil over medium to medium high heat", evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 筷子周圍油泡, target: 乾燥木筷子插入鍋底時周圍穩定冒出細密小泡、油面未冒煙, method: 筷子測試}
+  note: "補寫依據：炒鍋半鍋約 1 公升油以中大火加熱至起細泡約需 5–6 分鐘；務必擦乾炒鍋與筷子避免油爆。"
+- id: a8
+  technique: tech/deep_fry
+  term: 轉中小火，將雞腿塊分兩批沿鍋邊輕輕滑入油鍋並略微遠離鍋子防油濺，前兩分鐘不翻動讓外皮定型，再翻面以中小火炸十二至十五分鐘至金黃熟透後撈起
+  inputs: [s_hot_oil, s_chicken_rested]
+  outputs: [s_chicken_fried_first, s_wok_oil_used]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 1440, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿肉質熟度, target: 外殼金黃、筷子能輕鬆戳穿最厚處，切開最大塊貼骨處無血水且肉汁清澈, method: 筷子測試與切開檢查}
+  note: "補寫依據：S1 寫前 2 分鐘不翻動並分批下鍋；改為炒鍋中小火慢炸確保帶骨雞腿熟透，每批 12–15 分鐘、分兩批合計約 24–30 分鐘（取 26 分鐘計入總時長）。"
+- id: a9
+  technique: tech/refry
+  term: 開大火把油溫拉高至筷子插入迅速冒大泡，將炸熟的雞腿塊分批沿鍋邊放回鍋中搶酥一至兩分鐘，撈起瀝油；關火後等油鍋完全放涼再處理
+  inputs: [s_chicken_fried_first, s_wok_oil_used]
+  outputs: [s_chicken_double_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 炸雞外殼與油色, target: 外殼轉成深金黃色、夾起時觸感硬脆且不易含油, method: 目測與夾取手感}
+  note: "補寫依據：以大火回鍋搶酥取代保溫與控溫補酥步驟，拉高油溫與分兩批各搶酥 1–2 分鐘合計約 3–5 分鐘（取 4 分鐘）。"
+- id: a10
+  technique: tech/plate
+  term: 將瀝好油的酥炸雞塊盛盤，趁熱上桌
+  inputs: [s_chicken_double_fried]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 炸雞金黃立體、趁熱端上桌享用, method: 目測}
+  note: "補寫依據：擺盤約 1–2 分鐘（取 2 分鐘）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 炸好趁熱享用最酥脆；當餐沒吃完放涼後密封冷藏，兩天內復熱再吃, method: null, evidence: null, note: "補寫依據：炸雞現炸熱吃最香脆，剩菜冷藏保存並徹底加熱後再食用。"}
+  sensory_target: {color: 外殼深金黃酥脆、切面雞肉潔白多汁, taste: 外皮鹹香帶黑胡椒與多種西式香草韻味，內裡帶著淡淡乳香微酸鮮嫩, texture: 炸衣有立體碎粒的卡滋酥脆感，雞腿肉軟嫩不柴}
+notes: {total_min: '310', time_basis: "補寫依據：剁塊擦乾與擠檸檬汁 5 分鐘＋自製酪乳靜置 10 分鐘＋冷藏醃漬 240 分鐘（4 小時基準）＋拌香料裹粉 3 分鐘＋抓粒裹粉 5 分鐘＋靜置反潮 10 分鐘＋熱油 5 分鐘＋分兩批中小火炸熟 26 分鐘＋大火搶酥 4 分鐘＋盛盤 2 分鐘，合計 310 分鐘，適合提前醃肉的週末菜。"}

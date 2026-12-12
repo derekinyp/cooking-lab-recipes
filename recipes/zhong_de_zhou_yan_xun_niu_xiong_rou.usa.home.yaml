@@ -1,0 +1,193 @@
+schema_version: '1.0'
+recipe:
+  id: zhong_de_zhou_yan_xun_niu_xiong_rou.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhong_de_zhou_yan_xun_niu_xiong_rou
+  name:
+    zh_hant: 中德州煙燻牛胸肉
+    zh_hans: 中德州烟熏牛胸肉
+    en: "Central Texas Smoked Beef Brisket"
+  variant: 家常版
+  summary: 牛胸肉擦乾切大塊抹上粗鹽、粗黑胡椒與煙燻紅椒粉，以厚底湯鍋煎出焦香外殼後加少許牛高湯微火慢燉至筷子輕鬆刺穿，靜置逆紋切厚片，搭配洋蔥片、酸小黃瓜與白吐司享用。
+  cuisine:
+  - {id: cuisine/american, basis: 源自美國中德州經典烤肉名菜，以粗鹽與粗黑胡椒乾抹牛胸肉慢火熟製，搭配洋蔥、酸小黃瓜與白吐司食用。, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 美國德州代表性牛肉料理，台灣家庭以牛腩塊或進口牛胸肉在瓦斯爐厚底湯鍋即可重現。, claim: primary, evidence: S1}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源為 10 人份約 5 公斤牛胸肉，依本食譜 6 人份（×0.6）等比例換算為 3000 公克（生肉約 500 公克／人，慢燉縮水後約為 6 人份主菜）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Texas barbecue brisket | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/texas-barbecue-brisket"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，牛胸肉、牛高湯、油脂、紅椒粉、黑胡椒、洋蔥與碎辣椒片份量與逐字原文依此頁換算採用。
+  - id: S2
+    title: "Texas-Style Oven Brisket | James Beard Foundation"
+    url: "https://www.jamesbeard.org/recipes/texas-style-oven-brisket"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其中德州式僅用鹽與粗黑胡椒乾抹料、起鍋靜置後逆紋切厚片的傳統做法對照；份量數字不混拼。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_brisket
+  concept: ing/beef_brisket
+  label: 牛胸肉（或牛腩塊）
+  role: 主料
+  qty: {value: 3000, unit: g, raw_text: "about a 5kg/ 11 lb piece of beef brisket", evidence: S1, status: sourced, note: "補寫依據：主來源為 10 人份約 5 公斤整塊牛胸肉，依 6 人份（×0.6）等比例換算為 3000 公克；台灣家用買不到整塊進口牛胸肉時，可用帶油花的牛腩條或牛腩塊替代。"}
+- id: i_coarse_salt
+  concept: ing/coarse_salt
+  label: 粗鹽
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依中德州式粗鹽與粗黑胡椒 1:1 比例及第二來源乾抹法，針對 3000 公克大塊牛肉均勻薄裹估約 2 大匙。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 粗黑胡椒
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: "1 tbsp each paprika ground cumin, garlic powder, ground black pepper, caster sugar", evidence: S1, status: inferred, note: "補寫依據：主來源乾抹料含 1 大匙黑胡椒粉；本家常版依中德州式粗鹽與粗黑胡椒 1:1 比例調整為 2 大匙粗粒黑胡椒。"}
+- id: i_smoked_paprika
+  concept: ing/smoked_paprika
+  label: 煙燻紅椒粉
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: "1 tbsp each paprika ground cumin, garlic powder, ground black pepper, caster sugar", evidence: S1, status: sourced, note: "補寫依據：主來源乾抹料含 1 大匙紅椒粉，依 6 人份（×0.6）換算約 1.8 小匙，取整為 2 小匙並改用煙燻紅椒粉帶出木燻香氣；買不到時可用一般紅椒粉替代。"}
+- id: i_liquid_smoke
+  concept: ing/liquid_smoke
+  label: 液態煙燻液
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：家用瓦斯爐無法生火木燻，可選用 1 小匙液態煙燻液混入高湯增添煙燻氣息，手邊沒有可完全省略。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp sunflower oil", evidence: S1, status: sourced, note: "補寫依據：主來源使用 1 大匙葵花油，改為家用一般食用油 1 大匙用於厚底湯鍋煎封牛胸肉表面上色。"}
+- id: i_beef_stock
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: "500 ml/ 18 fl oz beef stock", evidence: S1, status: sourced, note: "補寫依據：主來源為 10 人份 500 毫升牛高湯，依 6 人份（×0.6）等比例換算為 300 毫升（入鍋約 1 公分高即可），手邊沒有牛高湯也可用清水替代。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水
+  role: 液體
+  optional: true
+  qty: {value: 1, unit: bowl, raw_text: null, evidence: null, status: inferred, note: "補寫依據：微火慢燉 2.5–3 小時期間每隔 40 分鐘開蓋檢查一次湯汁高度，若快見底時沿鍋邊補充適量熱水防焦底。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 small onion finely chopped", evidence: S1, status: sourced, note: "補寫依據：主來源為 1 顆小洋蔥，本食譜改切薄圓片作為中德州式經典佐餐配菜解膩。"}
+- id: i_dill_pickle
+  concept: ing/dill_pickle
+  label: 酸小黃瓜
+  role: 輔料
+  qty: {value: 6, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：中德州煙燻牛胸肉經典配菜，依 6 人份每人約 1 條切片佐食。"}
+- id: i_toast
+  concept: ing/toast
+  label: 白吐司
+  role: 主食
+  qty: {value: 6, unit: slice, raw_text: null, evidence: null, status: inferred, note: "補寫依據：中德州吃法習慣搭配白吐司吸飽肉汁同吃，依 6 人份每人 1 片估計。"}
+- id: i_chili_flakes
+  concept: ing/dried_chili_flakes
+  label: 乾辣椒碎
+  role: 調料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "1 tsp crushed chilli flakes", evidence: S1, status: sourced, note: "補寫依據：主來源含 1 小匙碎辣椒片，依 6 人份（×0.6）換算約半小匙；預設不加辣，吃辣者可上桌後再撒在個人盤中。"}
+states:
+- {id: s_beef_prepped, label: 擦乾切大塊的牛胸肉, role: intermediate}
+- {id: s_rub_mix, label: 拌勻的粗鹽胡椒煙燻抹料, role: intermediate}
+- {id: s_beef_rubbed, label: 均勻抹上香料的牛胸肉塊, role: intermediate}
+- {id: s_beef_seared, label: 煎出深褐焦香外殼的牛胸肉塊, role: intermediate}
+- {id: s_beef_braised, label: 微火慢燉至軟嫩刺穿的牛胸肉, role: intermediate}
+- {id: s_beef_rested, label: 靜置鎖住肉汁的牛胸肉, role: intermediate}
+- {id: s_beef_sliced, label: 逆紋切好的牛胸肉厚片, role: intermediate}
+- {id: s_sides_prepped, label: 切好的洋蔥片與酸小黃瓜片, role: intermediate}
+- {id: s_final, label: 中德州煙燻牛胸肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛胸肉不沖洗，用餐巾紙徹底擦乾表面水分，依鍋底大小切成 2 至 3 大塊並保留表層油花；另外將粗鹽、粗黑胡椒與煙燻紅椒粉在碗中拌勻成乾抹料
+  inputs: [i_beef_brisket, i_coarse_salt, i_black_pepper, i_smoked_paprika]
+  outputs: [s_beef_prepped, s_rub_mix]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛胸肉表面與抹料, target: 肉塊表面乾爽不濕滑、切成大小相近的 2 至 3 大塊，乾抹料顏色混合均勻, method: 目測與手感}
+  note: "補寫依據：依家庭厚底湯鍋口徑將大塊牛胸肉分切 2–3 塊並拌勻抹料，操作約 5–8 分鐘（取 7 分鐘計算）。"
+- id: a2
+  technique: tech/marinate
+  term: 將拌好的乾抹料均勻拍壓抹在牛胸肉塊每一面，靜置略微定味
+  inputs: [s_beef_prepped, s_rub_mix]
+  outputs: [s_beef_rubbed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉塊各面, target: 粗鹽、粗黑胡椒與煙燻紅椒粉均勻附著在牛肉表層與油花面, method: 目測}
+  note: "補寫依據：抹料按壓附著與短暫靜置約 5–10 分鐘（取 5 分鐘計算）。"
+- id: a3
+  technique: tech/sear
+  term: 厚底湯鍋倒食用油開中大火燒熱，確認肉塊表面沒有多餘水滴後輕放入鍋防油濺，將牛胸肉塊每一面各煎數分鐘至呈深褐色焦香外殼（若鍋面放不下可分批煎上色）
+  inputs: [s_beef_rubbed, i_cooking_oil]
+  outputs: [s_beef_seared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛胸肉表面與鍋底, target: 每面均煎出深褐色焦香外殼且不焦苦，鍋底留有深色焦香肉汁, method: 目測與聞香}
+  note: "補寫依據：瓦斯爐厚底湯鍋中大火分面煎封上色，2–3 大塊合計約 8–12 分鐘（取 10 分鐘計算）。"
+- id: a4
+  technique: tech/simmer_covered
+  term: 先將火力轉微火並暫掀半蓋防噴濺，把牛高湯（若選用液態煙燻液先拌入高湯）沿鍋邊緩緩倒入鍋中至約 1 公分高，蓋上鍋蓋以極小火慢燉 2.5 至 3 小時；每隔 40 分鐘開蓋檢查湯汁並幫肉塊翻面，湯汁快見底時沿鍋邊補少許熱水，燉至筷子能輕鬆刺穿肉塊最厚處
+  inputs: [s_beef_seared, i_beef_stock, i_liquid_smoke, i_water_hot]
+  outputs: [s_beef_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: null, evidence: null}
+    duration: {min_s: 9000, max_s: 10800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛胸肉最厚處, target: 筷子一戳就能輕鬆穿透，切開中心不見粉紅色、流出的肉汁清澈, method: 筷子測試與目測}
+  - {observe: 鍋底湯汁, target: 鍋底保留少量濃郁深色肉汁且未燒乾焦底, method: 目測}
+  note: "補寫依據：依家庭爐上慢燉作法，加蓋極小火燉 2.5–3 小時（9000–10800 秒，取 165 分鐘計算），並每 40 分鐘檢查補水防焦。"
+- id: a5
+  technique: tech/rest
+  term: 關火將燉好的牛胸肉塊夾出放入大深碗中，蓋上盤子或鍋蓋靜置 15 分鐘讓肉汁回流鎖住
+  inputs: [s_beef_braised]
+  outputs: [s_beef_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: false, status: inferred}
+  completion:
+  - {observe: 靜置時間與肉塊, target: 靜置滿 15 分鐘後肉塊仍溫熱，表面油潤飽滿, method: 計時與目測}
+  note: "補寫依據：依中德州烤肉靜置習慣與第二來源做法，起鍋靜置 15 分鐘（900 秒）再切片，肉汁不易流失。"
+- id: a6
+  technique: tech/cut
+  term: 趁靜置時將洋蔥去皮切薄圓片、酸小黃瓜切片；牛胸肉靜置完成後先看清肉絲紋理方向，再逆著紋理切成約半公分至一公分厚片
+  inputs: [s_beef_rested, i_onion, i_dill_pickle]
+  outputs: [s_beef_sliced, s_sides_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面與配菜, target: 牛肉呈逆紋厚片、纖維橫斷易咬不散碎，洋蔥與酸小黃瓜切得薄厚均勻, method: 目測}
+  note: "補寫依據：洋蔥與酸小黃瓜多於靜置期間備妥，靜置後逆紋切肉合計額外約 5–7 分鐘（取 6 分鐘計算）；逆紋切法對照第二來源。"
+- id: a7
+  technique: tech/plate
+  term: 將牛胸肉厚片排入大盤，旁放洋蔥片、酸小黃瓜片與白吐司趁熱上桌；想吃辣的人可依個人喜好另外撒上乾辣椒碎
+  inputs: [s_beef_sliced, s_sides_prepped, i_toast, i_chili_flakes]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面配置與溫度, target: 牛胸肉厚片油亮多汁，與配菜、白吐司齊備趁熱上桌, method: 目測}
+  note: "補寫依據：擺盤上桌約 2–3 分鐘（取 2 分鐘計算）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱搭配白吐司與配菜享用；未吃完的牛肉連同肉汁放涼後密封冷藏，兩三天內徹底加熱沸騰再吃, method: null, evidence: null, note: "補寫依據：燉煮肉類熟食須徹底加熱食用，剩餘肉塊冷藏保存並復熱至中心滾燙。"}
+  sensory_target: {color: 肉塊外層深褐帶胡椒粒焦香、切面肉色粉棕油潤, taste: 牛肉濃郁肉香融合粗鹽鹹鮮與黑胡椒辛香、帶淡淡煙燻紅椒韻味, texture: 外殼微焦香、肉質軟嫩多汁、筷子輕撥即開}
+notes: {total_min: '210', time_basis: "補寫依據：擦乾切肉與拌抹料 7 分鐘＋抹料靜置入味 5 分鐘＋厚底湯鍋煎出焦香外殼 10 分鐘＋加高湯微火慢燉 165 分鐘（2.5–3 小時中值）＋起鍋靜置 15 分鐘＋切配菜與逆紋切厚片 6 分鐘＋盛盤上桌 2 分鐘，合計 210 分鐘，屬週末菜。"}

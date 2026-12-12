@@ -54,6 +54,7 @@ tradition:
     - {id: cuisine/norwegian, zh: 挪威菜, alt: [挪威式], en: Norwegian cuisine, group: 西菜, source: SELF, note: "第 11 批 2026-12-04"}
     - {id: cuisine/russian, zh: 俄羅斯菜, alt: [俄式], en: Russian cuisine, group: 西菜, source: SELF, note: "第 8 批 2026-12-04"}
     - {id: cuisine/levantine, zh: 黎凡特菜, alt: [黎凡特, 中東菜, 黎巴嫩菜], en: Levantine cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第四批 2026-12-12；篩選歸歐美料理下的「黎凡特」細分"}
+    - {id: cuisine/danish, zh: 丹麥菜, alt: [丹麥式], en: Danish cuisine, group: 西菜, source: SELF, note: "世界二十大缺口第五批 2026-12-12"}
 region:
   scheme: region
   ccas2018_note: "34 個省級地域（含港澳台），對齊 CCAS18；各地入選名菜清單見 catalogs/ccas2018（待 K4 補齊）"
@@ -123,5 +124,6 @@ region:
     - {id: region/levant, zh: 黎凡特, note: "東地中海沿岸（黎巴嫩、敘利亞、約旦、巴勒斯坦一帶）2026-12-12"}
     - {id: region/levant.lebanon, zh: 黎巴嫩, broader: region/levant}
     - {id: region/levant.jordan, zh: 約旦, broader: region/levant}
+    - {id: region/denmark, zh: 丹麥, note: "世界二十大缺口第五批 2026-12-12"}
     - {id: region/japan, zh: 日本}
     - {id: region/korea, zh: 韓國}

@@ -52,6 +52,7 @@ dishes:
   da_zhu_gan_si: {course: 主菜}  # 大煮乾絲
   dan_dan_mian: {course: 主食}  # 擔擔麵
   dan_jiao: {course: 點心}  # 蛋餃
+  dan_mai_kai_fang_shi_hei_mai_mian_bao_san_ming_zhi: {course: 點心}  # 丹麥開放式黑麥麵包三明治
   dan_zao_xia_ren: {course: 主菜}  # 淡糟蝦仁
   danchao_fan: {course: 主食}  # 蛋炒飯
   de_shi_cui_pi_kao_zhu_jiao: {course: 主菜}  # 德式脆皮烤豬腳
@@ -61,6 +62,7 @@ dishes:
   de_shi_suan_cai_dun_zhu_rou: {course: 主菜}  # 德式酸菜燉豬肉
   de_zhou_ba_ji: {course: 主菜}  # 德州扒雞
   deng_ying_niu_rou: {course: 主菜}  # 燈影牛肉
+  di_di_xian_xia_qi_si_yu_mi_hu: {course: 主食}  # 低地鮮蝦起司玉米糊
   di_san_xian: {course: 配菜}  # 地三鮮
   ding_bian_hu: {course: 主菜}  # 鼎邊糊
   dong_an_zi_ji: {course: 主菜}  # 東安子雞
@@ -171,6 +173,7 @@ dishes:
   jing_jiang_xie_huang_tang_bao: {course: 主菜}  # 靖江蟹黃湯包
   jirou_fan: {course: 主食}  # 雞肉飯
   jiu_cai_he_zi: {course: 主食}  # 韭菜盒子
+  jiu_jin_shan_yi_shi_hai_xian_dun_tang: {course: 湯品}  # 舊金山義式海鮮燉湯
   jiu_zhuan_da_chang: {course: 主菜}  # 九轉大腸
   ka_su_lai_bai_dou_dun_rou: {course: 主菜}  # 卡蘇萊白豆燉肉
   kai_sa_sha_la: {course: 涼菜}  # 凱薩沙拉
@@ -202,6 +205,7 @@ dishes:
   long_jing_xia_ren: {course: 主菜}  # 龍井蝦仁
   lu_jitui: {course: 主菜}  # 台式滷雞腿
   lu_yi_si_an_na_hai_xian_qiu_kui_tang: {course: 湯品}  # 路易斯安那海鮮秋葵湯
+  lu_yi_si_an_na_nong_zhi_hui_ao_xia: {course: 主菜}  # 路易斯安那濃汁燴螯蝦
   lu_yi_si_an_na_shen_jin_fan: {course: 主食}  # 路易斯安那什錦飯
   luo_bo_gao: {course: 點心}  # 蘿蔔糕
   luo_han_zhai: {course: 配菜}  # 羅漢齋
@@ -242,10 +246,12 @@ dishes:
   na_po_li_ma_ge_li_te_pi_sa: {course: 主食}  # 拿坡里瑪格麗特披薩
   nai_tang_pu_cai: {course: 湯品}  # 奶湯蒲菜
   nai_you_jiang_shao_xian_gu: {course: 配菜}  # 奶油醬燒鮮菇
+  nan_fang_lao_ru_su_zha_ji: {course: 主菜}  # 南方酪乳酥炸雞
   nan_jian_gan: {course: 主菜}  # 南煎肝
   ni_si_sha_la: {course: 涼菜}  # 尼斯沙拉
   ningmeng_ya: {course: 主菜}  # 檸檬鴨
   nuo_wei_nai_you_gui_yu_tang: {course: 湯品}  # 挪威奶油鮭魚湯
+  nuo_wei_yang_rou_dun_gan_lan: {course: 主菜}  # 挪威羊肉燉甘藍
   o_a_jian: {course: 主菜}  # 蚵仔煎
   pasta_bianca: {course: 主食}  # 白醬義大利麵
   pei_gen_dan_zhi_yi_da_li_mian: {course: 主食}  # 培根蛋汁義大利麵
@@ -285,6 +291,7 @@ dishes:
   shen_ji_tang: {course: 湯品}  # 蔘雞湯
   shi_er_dun_tu_ji: {course: 湯品}  # 石耳燉土雞
   shi_guo_ban_fan: {course: 主食}  # 石鍋拌飯
+  shi_luo_yan_zi_gui_yu: {course: 涼菜}  # 蒔蘿醃漬鮭魚
   shou_si_gao_li_cai: {course: 配菜}  # 手撕高麗菜
   shou_xi_shao: {course: 主菜}  # 壽喜燒
   shuan_jiu_men_tou: {course: 主菜}  # 涮九門頭
@@ -371,6 +378,7 @@ dishes:
   xiaohuanggua_chao_jiding: {course: 主菜}  # 小黃瓜炒雞丁
   xin_hua_san_he_tang: {course: 湯品}  # 新化三合湯
   xin_ying_ge_lan_ge_li_qiao_da_nong_tang: {course: 湯品}  # 新英格蘭蛤蜊巧達濃湯
+  xin_ying_ge_lan_long_xia_bao: {course: 點心}  # 新英格蘭龍蝦堡
   xiong_ya_li_hong_jiao_dun_niu_rou_tang: {course: 湯品}  # 匈牙利紅椒燉牛肉湯
   xiong_ya_li_la_jiao_dun_ji: {course: 主菜}  # 匈牙利辣椒燉雞
   xiong_ya_li_yu_fu_tang: {course: 湯品}  # 匈牙利漁夫湯
@@ -384,6 +392,7 @@ dishes:
   yan_tai_men_zi: {course: 點心}  # 煙台燜子
   yanduxian: {course: 湯品}  # 醃篤鮮
   yang_rou_lu: {course: 主菜}  # 羊肉爐
+  yang_song_de_you_huo: {course: 主菜}  # 揚頌的誘惑
   yang_zhou_fei_cui_shao_mai: {course: 主菜}  # 揚州翡翠燒賣
   yang_zhou_san_ding_bao: {course: 主菜}  # 揚州三丁包
   yi_bin_ran_mian: {course: 主食}  # 宜賓燃麵
@@ -427,6 +436,8 @@ dishes:
   zhe_zhe_ji: {course: 主菜}  # 啫啫雞
   zhen_jiang_guo_gai_mian: {course: 主食}  # 鎮江鍋蓋麵
   zhen_zhu_wan_zi: {course: 主菜}  # 珍珠丸子
+  zhi_jia_ge_shen_pan_pi_sa: {course: 主食}  # 芝加哥深盤披薩
+  zhong_de_zhou_yan_xun_niu_xiong_rou: {course: 主菜}  # 中德州煙燻牛胸肉
   zhong_qing_huo_guo: {course: 主菜}  # 重慶火鍋
   zhu_hou_niu_nan: {course: 主菜}  # 柱侯牛腩
   zhu_jiao_jiang: {course: 主菜}  # 豬腳薑

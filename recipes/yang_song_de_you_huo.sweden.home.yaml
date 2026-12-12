@@ -1,0 +1,184 @@
+schema_version: '1.0'
+recipe:
+  id: yang_song_de_you_huo.sweden.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yang_song_de_you_huo
+  name:
+    zh_hant: 揚頌的誘惑
+    zh_hans: 扬颂的诱惑
+    en: "Janssons frestelse"
+  variant: 家常版
+  summary: 馬鈴薯切細條保留澱粉，與奶油炒軟的洋蔥、油漬鯷魚層層鋪進深平底鍋，倒入鮮奶油、牛奶與鯷魚罐頭油加蓋小火慢燜至綿密濃稠，起鍋前撒上另一口鍋炒到金黃酥香的奶油麵包粉。
+  cuisine:
+  - {id: cuisine/swedish, basis: 瑞典聖誕與節慶餐桌經典菜色「揚頌的誘惑」，以馬鈴薯細條、洋蔥、醃漬小魚、鮮奶油與麵包粉層疊加熱而成。, claim: primary, evidence: S1}
+  - {id: region/sweden, basis: 源自十九至二十世紀瑞典傳統家常與節慶料理，台灣家庭以油漬鯷魚罐頭與雙口爐平底鍋復刻。, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "依主來源標示 4 人份（4 port.），主要材料馬鈴薯、洋蔥、奶油、鮮奶油與麵包粉份量皆依主來源直接採用。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Janssons frestelse - Recept | Arla"
+    url: "https://www.arla.se/recept/janssons-frestelse/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採用其 4 人份材料比例（馬鈴薯 750 公克、黃洋蔥 1 顆、奶油 3 大匙、醃漬小魚 1 罐、鮮奶油 300 毫升、麵包粉 1 大匙）與分層作法。
+  - id: S2
+    title: "Janssons Frestelse (Jansson's Temptation) - Scandinavian Cookbook"
+    url: "https://scandinaviancookbook.com/janssons-frestelse-swedish-potato-casserole/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 佐證：確認馬鈴薯切細條（如細薯條狀）、洋蔥小火炒軟不上色、分層鋪料與加入罐頭汁液的傳統流程對照。
+  extracted_by: [gemini]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 750, unit: g, raw_text: "Fast potatis 750 g", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "Gul lök 1", evidence: S1, status: sourced}
+- id: i_anchovy
+  concept: ing/anchovy
+  label: 油漬鯷魚罐頭
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: "Ansjovisfilé (ca. 125 g) 1 burk", evidence: S1, status: inferred, note: "補寫依據：主來源用瑞典甜味醃漬小魚 1 罐（約 125 公克含汁）；台灣改用市售油漬鯷魚罐頭替代，因鹹度高且不帶甜味，減量為約 50 公克（約 1 小罐，含約 40 公克魚肉與 1 大匙罐頭油），也可以用原本的瑞典甜味醃漬小魚。"}
+- id: i_butter_pan
+  concept: ing/butter
+  label: 奶油（炒洋蔥與抹鍋用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "Svenskt Smör från Arla® 3 msk", evidence: S1, status: inferred, note: "補寫依據：主來源總計用奶油 3 大匙，依其步驟拆出 1 大匙用來小火炒軟洋蔥並順勢抹勻深平底鍋底。"}
+- id: i_butter_crumb
+  concept: ing/butter
+  label: 奶油（炒麵包粉用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "Svenskt Smör från Arla® 3 msk", evidence: S1, status: inferred, note: "補寫依據：主來源總計用奶油 3 大匙，餘下 2 大匙改為在另一口爐的小平底鍋融化，用來將細麵包粉炒到金黃酥香。"}
+- id: i_fresh_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: "Arla Ko® Vispgrädde 3 dl", evidence: S1, status: sourced}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源全用 300 毫升鮮奶油，改為平底鍋瓦斯爐上加蓋慢燜時容易過度濃稠焦底，補入少許牛奶 100 毫升稀釋並讓馬鈴薯順利燜熟。"}
+- id: i_breadcrumbs
+  concept: ing/breadcrumbs
+  label: 細麵包粉
+  role: 輔料
+  qty: {value: 1, unit: tbsp, raw_text: "Ströbröd 1 msk", evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: pinch, qualitative: 一小撮, raw_text: null, evidence: null, status: inferred, note: "補寫依據：因以油漬鯷魚替代瑞典甜味醃漬小魚，加一小撮砂糖補回微甜平衡鹹鮮風味。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: pinch, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依家常西式馬鈴薯料理習慣補少許現磨黑胡椒提香；因油漬鯷魚本身鹹度高，不另加鹽。"}
+states:
+- {id: s_potato_strips, label: 切細條且未沖水的馬鈴薯, role: intermediate}
+- {id: s_onion_slices, label: 切細絲的洋蔥, role: intermediate}
+- {id: s_anchovy_fillets, label: 切小段的油漬鯷魚片, role: intermediate}
+- {id: s_anchovy_oil, label: 濾出的鯷魚罐頭油, role: intermediate}
+- {id: s_onion_softened, label: 用奶油小火炒軟的洋蔥絲, role: intermediate}
+- {id: s_layered_pot, label: 在深平底鍋內分層鋪好的馬鈴薯與洋蔥鯷魚, role: intermediate}
+- {id: s_cream_mix, label: 調勻的鮮奶油牛奶與鯷魚油奶汁, role: intermediate}
+- {id: s_potato_simmered, label: 加蓋小火慢燜至軟透濃稠的馬鈴薯鍋, role: intermediate}
+- {id: s_toasted_crumbs, label: 奶油炒至金黃酥香的細麵包粉, role: intermediate}
+- {id: s_final, label: 揚頌的誘惑, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 馬鈴薯洗淨去皮切約半公分細條且不沖水不泡水；洋蔥去皮切細絲；打開油漬鯷魚罐頭濾出約一大匙罐頭油，魚片切小段備用
+  inputs: [i_potato, i_onion, i_anchovy]
+  outputs: [s_potato_strips, s_onion_slices, s_anchovy_fillets, s_anchovy_oil]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯條與洋蔥絲, target: 馬鈴薯切成粗細相近的細條且表面保留澱粉、洋蔥切細絲，鯷魚片與罐頭油分開備用, method: 目測}
+  note: "補寫依據：主來源未寫切配時間，依 750 公克馬鈴薯去皮切細條、洋蔥切絲與處理鯷魚罐頭估算約 10–12 分鐘。"
+- id: a2
+  technique: tech/sweat
+  term: 厚底深平底鍋開小火融化炒料奶油，放入洋蔥絲慢炒至軟化半透明且不上色，盛到盤子備用並保留鍋內薄層奶油
+  inputs: [s_onion_slices, i_butter_pan]
+  outputs: [s_onion_softened]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥絲, target: 變得柔軟半透明、散出甜香且沒有焦黃褐色, method: 目測與聞香}
+  note: "補寫依據：主來源寫用 1 大匙奶油炒軟洋蔥，S2 寫小火至中小火炒約 10 分鐘不褐變，本案依 1 顆洋蔥份量取小火慢炒 6–8 分鐘。"
+- id: a3
+  technique: tech/assemble
+  term: 趁平底鍋離火且鍋底留有薄層奶油，先鋪入一半馬鈴薯細條，中層均勻鋪上炒軟的洋蔥絲與鯷魚段，最上層再鋪滿剩餘馬鈴薯細條並輕壓平整
+  inputs: [s_potato_strips, s_onion_softened, s_anchovy_fillets]
+  outputs: [s_layered_pot]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內分層, target: 底層與表層皆為馬鈴薯細條，洋蔥與鯷魚均勻夾在中間、表面平整, method: 目測}
+  note: "補寫依據：依主來源先鋪一層馬鈴薯、放洋蔥與鯷魚、再鋪剩餘馬鈴薯的分層順序改為厚底深平底鍋鋪料，估算約 3–4 分鐘。"
+- id: a4
+  technique: tech/combine
+  term: 取大碗倒入鮮奶油、牛奶與預留的鯷魚罐頭油，依口味加一小撮砂糖與少許黑胡椒拌勻成奶汁
+  inputs: [i_fresh_cream, i_milk, s_anchovy_oil, i_white_sugar, i_black_pepper]
+  outputs: [s_cream_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 奶汁, target: 鮮奶油、牛奶與鯷魚油完全混合均勻、砂糖融化無沉澱, method: 目測}
+  note: "補寫依據：主來源寫將鮮奶油與罐頭汁拌勻，本案因爐上慢燜補入牛奶、減量改用油漬鯷魚罐頭油與一小撮砂糖，拌勻約 1–2 分鐘。"
+- id: a5
+  technique: tech/simmer_covered
+  term: 將奶汁沿深平底鍋鍋邊緩緩倒入防噴濺，開中小火煮到鍋邊冒細泡後立刻轉小火，蓋上鍋蓋慢燜二十五至三十分鐘，中途偶爾輕晃鍋身防黏底
+  inputs: [s_layered_pot, s_cream_mix]
+  outputs: [s_potato_simmered]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯熟度, target: 筷子從上層一路戳到底層能輕鬆穿透、沒有硬芯, method: 筷子測試}
+  - {observe: 奶汁狀態, target: 奶汁收至濃稠滑順、均勻裹住馬鈴薯細條且鍋底無焦黑, method: 目測}
+  note: "補寫依據：原食譜採烘烤 45–50 分鐘，改為瓦斯爐上厚底深平底鍋加蓋小火慢燜 25–30 分鐘（含起初 2 分鐘中小火煮出微泡與 23–28 分鐘小火燜透），並加蓋保水避免乾燒。"
+- id: a6
+  technique: tech/stir_fry
+  term: 慢燜最後幾分鐘時，另一口爐架小平底鍋開小火融化炒麵包粉用的奶油，倒入細麵包粉不停翻炒至呈金黃酥香即可關火
+  inputs: [i_butter_crumb, i_breadcrumbs]
+  outputs: [s_toasted_crumbs]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包粉顏色與香氣, target: 均勻變成金黃色、散出奶油烤麵包香且沒有焦黑顆粒, method: 目測與聞香}
+  note: "補寫依據：爐上改寫，將原本撒在表面烘烤的麵包粉與奶油，改在另一口爐小平底鍋小火拌炒至金黃酥脆，約 3–4 分鐘。"
+- id: a7
+  technique: tech/plate
+  term: 確認馬鈴薯已軟透、醬汁濃稠後關火，表面均勻撒上炒香的黃金麵包粉，蓋回鍋蓋靜置五分鐘讓風味融合即可上桌
+  inputs: [s_potato_simmered, s_toasted_crumbs]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 金黃酥脆的麵包粉鋪滿奶香馬鈴薯表面，溫熱不燙口即可分食, method: 目測}
+  note: "補寫依據：主來源與佐證皆建議起鍋後靜置片刻讓味道融合、醬汁略收稠再享用，撒粉與靜置合計約 5–6 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁溫熱上桌享用；未吃完待涼後加蓋密封冷藏，兩三天內以小火加少許牛奶加熱煮滾再吃, method: null, evidence: null, note: "補寫依據：含鮮奶油與魚類製品應趁熱食用，剩菜需冷藏保存並在兩三天內徹底加熱後食用。"}
+  sensory_target: {color: 奶白色濃郁醬汁裹著金黃麵包粉表層, taste: 奶油與洋蔥甜香襯托鯷魚鮮味、鹹香回甘不死鹹, texture: 馬鈴薯細條綿密軟透、醬汁滑順濃稠、表面麵包粉酥香脆口}
+notes: {total_min: '55', time_basis: "補寫依據：備料切配 10 分鐘＋小火炒軟洋蔥 7 分鐘＋分層鋪料 3 分鐘＋調和奶汁 2 分鐘＋加蓋小火慢燜 28 分鐘（最後 3 分鐘於另一口爐同步炒香麵包粉）＋撒麵包粉與靜置融合 5 分鐘，合計約 55 分鐘，屬週末菜。"}

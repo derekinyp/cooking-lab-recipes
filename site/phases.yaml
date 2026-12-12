@@ -252,6 +252,10 @@ dan_jiao:
   依據: 總菜單
   細分: ''
   階段: ①
+dan_mai_kai_fang_shi_hei_mai_mian_bao_san_ming_zhi:
+  依據: 批次清單
+  細分: 丹麥
+  階段: ③
 dan_zao_xia_ren:
   依據: 批次清單
   細分: 閩菜
@@ -292,6 +296,10 @@ deng_ying_niu_rou:
   依據: 總菜單
   細分: 川菜
   階段: ②
+di_di_xian_xia_qi_si_yu_mi_hu:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 di_san_xian:
   依據: 總菜單
   細分: ''
@@ -868,6 +876,10 @@ jiu_ceng_ta_jian_dan:
   依據: 批次清單
   細分: ''
   階段: ①
+jiu_jin_shan_yi_shi_hai_xian_dun_tang:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 jiu_zhuan_da_chang:
   依據: 總菜單
   細分: 魯菜
@@ -1054,6 +1066,10 @@ lu_wu_hua_rou:
   階段: ①
 lu_yi_si_an_na_hai_xian_qiu_kui_tang:
   依據: 總菜單
+  細分: 美國
+  階段: ③
+lu_yi_si_an_na_nong_zhi_hui_ao_xia:
+  依據: 批次清單
   細分: 美國
   階段: ③
 lu_yi_si_an_na_shen_jin_fan:
@@ -1248,6 +1264,10 @@ nai_you_pei_gen_yi_da_li_mian:
   依據: 批次清單
   細分: 義大利
   階段: ③
+nan_fang_lao_ru_su_zha_ji:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 nan_gua_zhou:
   依據: 批次清單
   細分: ''
@@ -1266,6 +1286,10 @@ ningmeng_ya:
   階段: ①
 nuo_wei_nai_you_gui_yu_tang:
   依據: 總菜單
+  細分: 其他歐洲
+  階段: ③
+nuo_wei_yang_rou_dun_gan_lan:
+  依據: 批次清單
   細分: 其他歐洲
   階段: ③
 o_a_jian:
@@ -1480,6 +1504,10 @@ shi_guo_ban_fan:
   依據: 總菜單
   細分: 韓國
   階段: ④
+shi_luo_yan_zi_gui_yu:
+  依據: 批次清單
+  細分: 瑞典
+  階段: ③
 shimuyu_du_tang:
   依據: 批次清單
   細分: ''
@@ -1920,6 +1948,10 @@ xin_ying_ge_lan_ge_li_qiao_da_nong_tang:
   依據: 總菜單
   細分: 美國
   階段: ③
+xin_ying_ge_lan_long_xia_bao:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 xiong_ya_li_hong_jiao_dun_niu_rou_tang:
   依據: 批次清單
   細分: 匈牙利
@@ -1988,6 +2020,10 @@ yang_rou_lu:
   依據: 總菜單
   細分: ''
   階段: ①
+yang_song_de_you_huo:
+  依據: 批次清單
+  細分: 瑞典
+  階段: ③
 yang_zhou_fei_cui_shao_mai:
   依據: 總菜單
   細分: 蘇菜
@@ -2212,6 +2248,14 @@ zhen_zhu_wan_zi:
   依據: 總菜單
   細分: ''
   階段: ①
+zhi_jia_ge_shen_pan_pi_sa:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
+zhong_de_zhou_yan_xun_niu_xiong_rou:
+  依據: 批次清單
+  細分: 美國
+  階段: ③
 zhong_qing_huo_guo:
   依據: 總菜單
   細分: 川菜

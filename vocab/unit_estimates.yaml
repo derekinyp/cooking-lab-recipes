@@ -50,6 +50,13 @@ per_ingredient:
   - {concept: ing/chive, unit: tbsp, g: 3, precision: usda, basis: 細香蔥切碎 1 大匙約 3 g（USDA）；用來把公克換成大匙}
   - {concept: ing/fresh_rosemary, unit: tbsp, g: 1.7, precision: usda, basis: 新鮮迷迭香 1 大匙約 1.7 g（USDA）}
   - {concept: ing/fresh_rosemary, unit: stalk, g: 1, precision: estimate, basis: 迷迭香 1 枝取葉約 1 g}
+  - {concept: ing/cornmeal, unit: cup, g: 157, precision: usda, basis: 粗玉米粉 1 杯約 157 g（USDA cornmeal, yellow）；低地鮮蝦起司玉米糊以杯計}
+  - {concept: ing/baguette, unit: piece, g: 250, precision: estimate, basis: 法國麵包 1 條約 250 g；舊金山義式海鮮燉湯以條計}
+  - {concept: ing/green_pepper, unit: cup, g: 149, precision: usda, basis: 青椒丁 1 杯約 149 g（USDA peppers, sweet, green, chopped）；路易斯安那濃汁燴螯蝦以杯計}
+  - {concept: ing/white_rice, unit: cup, g: 185, precision: usda, basis: 白米 1 杯約 185 g（USDA rice, white, long-grain, raw）；路易斯安那濃汁燴螯蝦以杯計}
+  - {concept: ing/large_shrimp, unit: piece, g: 30, precision: estimate, basis: 大白蝦 1 尾約 30 g；與舊金山義式海鮮燉湯（以公克計）合併時換算}
+  - {concept: ing/canned_chopped_tomatoes, unit: can, g: 400, precision: estimate, basis: 番茄碎罐頭 1 罐約 400 g；芝加哥深盤披薩以罐計，與英式咖哩雞（公克）合併時換算}
+  - {concept: ing/instant_yeast, unit: tsp, g: 3.1, precision: usda, basis: 速發乾酵母 1 小匙約 3.1 g（USDA yeast, baker's, active dry）；芝加哥深盤披薩以小匙計}
 
 display:
   - unit: tbsp
