@@ -1,0 +1,221 @@
+schema_version: '1.0'
+recipe:
+  id: wa_lun_xi_ya_da_guo_fan.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/wa_lun_xi_ya_da_guo_fan
+  name:
+    zh_hant: 瓦倫西亞大鍋飯
+    zh_hans: 瓦伦西亚大锅饭
+    en: "Paella Valenciana, Home Style"
+  variant: 家常版
+  summary: 帶骨雞腿塊在寬口平底鍋煎至金黃逼出油脂，拌炒四季豆、熟番茄泥與紅甜椒粉，倒入清水連同白腰豆、番紅花滾煮成鮮美湯底，再均勻撒入白米混糯米且全程不翻動，收乾後短時間催成鍋巴並蓋布靜置五分鐘，是西班牙瓦倫西亞經典的週末一鍋飯。
+  cuisine:
+  - {id: cuisine/spanish, basis: 以番紅花、紅甜椒粉、橄欖油與短粒米在寬淺平底鍋不翻動收煮成飯，屬西班牙傳統飯類代表作, claim: primary, evidence: S1}
+  - {id: region/spain.valencia, basis: 源自西班牙瓦倫西亞內陸農村傳統，使用肉類、扁豆、白豆與番紅花烹煮，不加海鮮與辣腸, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源為 12 人份配方（生米 1500 公克、雞肉 1 隻、兔肉半隻、蔬菜豆類各 500 公克），本食譜依家庭 4 人份將份量等比例除以 3 換算。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Paella valenciana tradicional, receta de cocina fácil, sencilla y deliciosa"
+    url: "https://www.directoalpaladar.com/recetas-de-arroces/paella-valenciana-receta-tradicional"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，依原頁 12 人份食材清單逐字引用並等比例除以 3 換算為 4 人份；配合台灣家庭採買與寬口平底鍋，兔肉併入帶骨雞腿塊、寬扁豆改四季豆、乾燥大白豆改罐頭白腰豆、西班牙短米改梗米混糯米，並略去蝸牛與朝鮮薊。"
+  - id: S2
+    title: "Receta tradicional de paella de pollo y conejo"
+    url: "https://www.directoalpaladar.com/recetas-de-arroces/paella-de-pollo-y-conejo-receta-tradicional"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同站 4 人份雞兔大鍋飯配方，對照熟番茄 2 顆、四季豆與熟白豆用量，以及先大火、後中小火、最後大火逼成鍋巴的三段火候節奏；份量以 S1 換算為主。"
+  - id: S3
+    title: "Paella Valenciana Recipe | Visit València"
+    url: "https://www.visitvalencia.com/en/what-to-do-valencia/gastronomy/what-to-eat/paella-valenciana-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：瓦倫西亞官方觀光局傳統 4 人份食譜，確認先炒香肉菜與番茄紅椒粉、煮沸熬出肉豆高湯、再平鋪生米不翻動煮至收乾的標準流程。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 帶骨雞腿塊
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: "Pollo de corral 1", evidence: S1, status: inferred, note: "補寫依據：主來源 12 人份為全雞 1 隻加兔肉半隻，除以 3 換算為 4 人份肉重約 600 公克；依台灣家常做法以帶骨雞腿塊取代兔肉，約 2 至 3 支帶骨雞腿切塊。"}
+- id: i_rice_japonica
+  concept: ing/rice_raw
+  label: 白米（梗米）
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: "Arroz bomba 1500 g", evidence: S1, status: inferred, note: "補寫依據：主來源 12 人份為西班牙短米 1500 公克，除以 3 換算 4 人份共需米 500 公克；改以台灣常見梗米 400 公克混糯米 100 公克模擬短圓米粒口感，亦可用壽司米或西班牙短米 500 公克。"}
+- id: i_rice_glutinous
+  concept: ing/glutinous_rice
+  label: 糯米（圓糯米或長糯米）
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: "Arroz bomba 1500 g", evidence: S1, status: inferred, note: "補寫依據：與白米合計 500 公克對應主來源除以 3 之 4 人份米量，加入約兩成糯米可增加米粒吸汁後的彈牙飽滿感。"}
+- id: i_green_bean
+  concept: ing/green_bean
+  label: 四季豆
+  role: 輔料
+  qty: {value: 170, unit: g, raw_text: "Judía verde plana 500 g", evidence: S1, status: inferred, note: "補寫依據：主來源 12 人份為寬扁四季豆 500 公克，除以 3 換算約 167 公克（取 170 公克），改以台灣超市與傳統市場常見的四季豆替代，也可以用原本的寬扁豆。"}
+- id: i_white_beans
+  concept: ing/dried_white_beans
+  label: 白腰豆（罐頭熟白豆，瀝乾）
+  role: 輔料
+  qty: {value: 170, unit: g, raw_text: "Garrofó 500 g", evidence: S1, status: inferred, note: "補寫依據：主來源 12 人份為瓦倫西亞大白豆 500 公克，除以 3 換算約 167 公克（取 170 公克），改用進口超市或量販店買得到的罐頭白腰豆瀝乾替代，也可以用原本的大白豆。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 熟番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Tomate triturado", evidence: S1, status: inferred, note: "補寫依據：主來源材料清單未標數量，對照佐證 S2 之 4 人份用量取成熟牛番茄 2 顆（約 200 公克）磨泥或切極細丁。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, raw_text: "Aceite de oliva virgen extra", evidence: S1, status: inferred, note: "補寫依據：主來源僅寫豐富橄欖油未標克數，4 人份寬口平底鍋煎雞腿塊與炒番茄底約需 4 大匙（約 60 毫升）。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "Pimentón dulce", evidence: S1, status: inferred, note: "補寫依據：主來源材料清單未標份量，依 4 人份常見比例取不辣的紅甜椒粉 1 小匙提香上色。"}
+- id: i_saffron
+  concept: ing/saffron
+  label: 番紅花
+  role: 香料
+  qty: {value: 0.3, unit: g, qualitative: "1小撮", raw_text: "Azafrán", evidence: S1, status: inferred, note: "補寫依據：主來源未標份量，4 人份取番紅花 1 小撮（約 20 至 30 根花絲，約 0.3 公克）；手邊沒有番紅花時可用薑黃粉半小匙替代上色。"}
+- id: i_fresh_rosemary
+  concept: ing/rosemary
+  label: 新鮮迷迭香
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: "Romero fresco", evidence: S1, status: inferred, note: "補寫依據：主來源材料表未標數量，步驟寫於煮飯後半段放迷迭香枝燻香，4 人份取 1 小枝，亦可用乾迷迭香半小匙替代。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: "Sal", evidence: S1, status: inferred, note: "補寫依據：主來源未標具體克數，依 500 公克米與湯底份量估約 1.5 小匙（約 8 公克），分次於煎雞肉與煮湯時試味調整。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟說明以米體積約 3 倍的水下鍋熬湯並含滾煮蒸發，500 公克米約 2.5 至 2.75 米杯，台灣梗米混糯米吸水比西班牙短米少，備 1500 毫升清水先滾煮 25 分鐘濃縮至約 950 至 1000 毫升再下米。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水
+  role: 液體
+  optional: true
+  qty: {value: 1, unit: bowl, qualitative: "適量", raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源特別建議新手在爐邊備一小鍋滾水，若下米後收汁太快而米芯仍硬時可沿鍋邊少量補入。"}
+states:
+- {id: s_chicken_prepped, label: 擦乾水分的帶骨雞腿塊, role: intermediate}
+- {id: s_veg_prepped, label: 摘洗切段的四季豆, role: intermediate}
+- {id: s_tomato_grated, label: 磨泥或細切的熟番茄, role: intermediate}
+- {id: s_beans_drained, label: 瀝乾的白腰豆, role: intermediate}
+- {id: s_rice_mixed, label: 混合瀝乾的白米與糯米, role: intermediate}
+- {id: s_chicken_seared, label: 煎至金黃逼出油脂的雞腿塊, role: intermediate}
+- {id: s_meat_veg_seared, label: 拌炒過四季豆的雞腿料, role: intermediate}
+- {id: s_sofrito_base, label: 炒出紅油香氣的番茄甜椒底料, role: intermediate}
+- {id: s_broth_ready, label: 濃縮且雞肉熟透的番紅花肉豆湯底, role: intermediate}
+- {id: s_rice_cooked, label: 吸飽湯汁熟透的米飯, role: intermediate}
+- {id: s_socarrat_done, label: 鍋底烙出金黃鍋巴的大鍋飯, role: intermediate}
+- {id: s_final, label: 瓦倫西亞大鍋飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 帶骨雞腿塊不沖洗，用餐巾紙徹底擦乾表面水分；四季豆去頭尾老絲切成約三公分小段；熟番茄去蒂磨泥或切極細丁；罐頭白腰豆倒出瀝乾；白米與糯米混勻後輕輕沖洗一遍並徹底瀝乾備用
+  inputs: [i_chicken_leg, i_green_bean, i_tomato, i_white_beans, i_rice_japonica, i_rice_glutinous]
+  outputs: [s_chicken_prepped, s_veg_prepped, s_tomato_grated, s_beans_drained, s_rice_mixed]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: "Elaboración 10 min", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 備料盤, target: 雞腿塊表面乾爽不滴水、四季豆段長短一致、番茄呈泥狀或細丁、米粒瀝乾無積水, method: 目測}
+  note: "補寫依據：備料總時間直接採用主來源 S1 標註的 10 分鐘；生雞肉依食安規範不沖洗只擦乾。"
+- id: a2
+  technique: tech/sear
+  term: 寬口平底鍋倒入特級初榨橄欖油，中大火燒熱至油面起細紋，先撒約半小匙鹽在鍋底防沾，再將擦乾的帶骨雞腿塊皮面朝下平鋪入鍋不重疊，翻面煎至兩面呈深金黃微焦、逼出雞油
+  inputs: [s_chicken_prepped, i_evoo, i_salt]
+  outputs: [s_chicken_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿塊表面, target: 外皮金黃微焦、雞油逼出，鍋底聚起香濃金黃油脂, method: 目測}
+  note: "補寫依據：主來源強調肉類須徹底煎上色才夠香，600 公克帶骨雞腿塊中大火兩面煎上色約需 8 至 10 分鐘（取 9 分鐘）；先擦乾再輕放防油濺。"
+- id: a3
+  technique: tech/stir_fry
+  term: 把煎香的雞腿塊撥往鍋邊，轉中火在鍋中雞油內倒入四季豆段翻炒，至豆莢轉翠綠、表皮微皺起泡帶出豆香
+  inputs: [s_chicken_seared, s_veg_prepped]
+  outputs: [s_meat_veg_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 四季豆, target: 表面均勻沾裹雞油、略帶焦點與油亮翠綠色, method: 目測}
+  note: "補寫依據：主來源未寫炒四季豆秒數，170 公克四季豆中火煸炒約 3 至 4 分鐘（取 4 分鐘）。"
+- id: a4
+  technique: tech/aromatics
+  term: 轉中小火，將雞肉與四季豆推向鍋緣在鍋中央空出位置，倒入熟番茄泥拌炒至水氣收乾、色澤轉深紅且出油，再撒入紅甜椒粉快速翻勻約半分鐘出香，隨即準備加水防焦苦
+  inputs: [s_meat_veg_seared, s_tomato_grated, i_sweet_paprika]
+  outputs: [s_sofrito_base]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋心番茄底料, target: 番茄生水收乾、鍋鏟劃過見紅亮油光，紅甜椒粉香氣釋出且未變黑焦苦, method: 目測與聞香}
+  note: "補寫依據：主來源提醒紅甜椒粉極易焦苦，須於番茄收乾後快速拌炒隨即加水；熟番茄炒濃約 4 分多鐘加上甜椒粉半分鐘，合計約 4 至 5 分鐘（取 5 分鐘）。"
+- id: a5
+  technique: tech/simmer
+  term: 沿鍋邊緩緩倒入清水避免熱油噴濺，放入瀝乾的白腰豆、番紅花與剩餘約一小匙鹽，大火煮滾後轉中火敞開滾煮，讓湯汁濃縮並把帶骨雞腿塊徹底煮熟，試喝一口湯底調整到比平時喝湯略鹹一點
+  inputs: [s_sofrito_base, i_water, s_beans_drained, i_saffron, i_salt]
+  outputs: [s_broth_ready]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 1500, max_s: 1800, raw: "25 o 30 minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 帶骨雞腿塊熟度, target: 筷子能輕鬆刺穿雞腿最厚處，切開骨邊不見粉紅血水、流出的肉汁清澈, method: 筷子測試與目測}
+  - {observe: 湯汁高度與鹹度, target: 湯汁呈現濃郁金黃色、濃縮至約剩原本三分之二（約剛沒過肉豆與米鋪平後的高度），試喝比平常喝湯略鹹, method: 目測與試喝}
+  note: "補寫依據：熬湯時間 25 至 30 分鐘（取約 28 分鐘）直接取自主來源 S1；因改用已熟罐頭白腰豆，於此步與水同入滾煮既能釋味又不會在炒料時壓碎；另口爐可同時用小湯鍋燒熱一碗備用熱水。"
+- id: a6
+  technique: tech/boil
+  term: 轉大火讓湯面均勻滾沸，將混好的生米以十字形均勻撒入鍋中，再用鍋鏟輕輕撥平使米粒平鋪在薄薄一層湯面下，從這一刻起徹底停手不再翻動；大火續煮五分鐘定型後，轉中小火煮十二至十五分鐘至湯汁幾乎收乾，中途在米面擺上新鮮迷迭香枝燻香；若中途發現湯汁快乾而米芯仍硬，可從鍋邊少量補入備用熱水
+  inputs: [s_broth_ready, s_rice_mixed, i_fresh_rosemary, i_water_hot]
+  outputs: [s_rice_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: "Fuego vivo al principio y luego suave", is_guide: false, status: sourced, evidence: S2}
+    duration: {min_s: 1020, max_s: 1200, raw: "17 y 20 minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 米飯表面與米芯, target: 表面看不見流動湯水並出現細小蒸氣孔，輕咬一顆表面米粒已透熟不夾生、鬆散不糊爛, method: 目測與試吃}
+  note: "補寫依據：下米後總烹煮時間 17 至 20 分鐘（取 18 分鐘）及中途放迷迭香取自 S1；前大火後轉小火之分段火候依 S2 補寫。"
+- id: a7
+  technique: tech/reduce
+  term: 確認鍋面幾乎無殘餘湯水後，最後轉中大火短時間烘烙，全程不翻動鍋內米飯，仔細聽鍋底聲音並聞氣味，一聽到細碎清脆的劈啪聲且飄出淡淡烤米焦香就立刻關火
+  inputs: [s_rice_cooked]
+  outputs: [s_socarrat_done]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: "un subidón", is_guide: false, status: sourced, evidence: S2}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 聲音與氣味, target: 鍋底傳出細密清脆的劈啪聲並飄出烤米鍋巴香，沒有焦苦味, method: 聽聲音與聞味道}
+  note: "補寫依據：依 S2 結尾大火催成鍋巴做法與家庭瓦倫西亞大鍋飯鍋巴火候，中大火烘烙 1 至 2 分鐘（取 2 分鐘）。"
+- id: a8
+  technique: tech/rest
+  term: 夾除迷迭香枝，用乾淨棉布或鍋蓋蓋住鍋面靜置燜五分鐘，讓米粒吸足餘溫水氣且鍋巴定型，隨即整鍋端上桌趁熱享用
+  inputs: [s_socarrat_done]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 300, max_s: 300, raw: "Reposo 5 min", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 米粒與鍋底, target: 米粒金黃乾爽、顆顆分明，用湯匙輕刮鍋底有一層脆香不焦黑的鍋巴, method: 目測與觸感}
+  note: "補寫依據：靜置 5 分鐘直接採用主來源 S1 標註的「Reposo 5 min」。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌、當餐吃完口感最脆香；若未吃完，放涼後密封冷藏並於兩天內加少許水徹底煮滾加熱再食用, method: null, evidence: null, note: "補寫依據：熟飯與雞肉料理須徹底煮熟並妥善冷藏復熱，確保食安。"}
+  sensory_target: {color: 米粒染上明亮金黃番紅花色澤，點綴深金黃雞腿塊、翠綠四季豆與乳白腰豆, taste: 雞油、熟番茄、紅甜椒粉與番紅花濃郁醇厚，帶淡淡迷迭香木質清香, texture: 米粒乾爽彈牙不黏糊，鍋底帶一層薄脆焦香鍋巴}
+notes: {total_min: '81', time_basis: "補寫依據：備料切配 10 分鐘＋煎上色帶骨雞腿塊 9 分鐘＋拌炒四季豆 4 分鐘＋炒番茄泥與紅甜椒粉 5 分鐘＋加水熬煮肉豆湯底 28 分鐘＋下米不翻動收煮 18 分鐘＋轉中大火烙成鍋巴 2 分鐘＋蓋布靜置 5 分鐘，合計 81 分鐘，屬週末菜。"}

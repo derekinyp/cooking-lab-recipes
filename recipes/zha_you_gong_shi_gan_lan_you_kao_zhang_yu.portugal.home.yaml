@@ -1,0 +1,195 @@
+schema_version: '1.0'
+recipe:
+  id: zha_you_gong_shi_gan_lan_you_kao_zhang_yu.portugal.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zha_you_gong_shi_gan_lan_you_kao_zhang_yu
+  name:
+    zh_hant: 榨油工式橄欖油烤章魚
+    zh_hans: 榨油工式橄榄油烤章鱼
+    en: "Polvo à Lagareiro, Home Style"
+  variant: 家常版
+  summary: 冷凍章魚退冰後入湯鍋與洋蔥、大蒜、月桂葉小火煮軟，帶皮小馬鈴薯另鍋煮熟後輕壓扁，兩者表面擦乾入平底鍋煎至微焦外酥，最後淋上小火煸香的蒜片特級初榨橄欖油並撒上粗鹽與巴西里。
+  cuisine:
+  - {id: cuisine/portuguese, basis: 葡萄牙經典海鮮主菜，以嫩煮章魚、壓扁帶皮小馬鈴薯配大量蒜香特級初榨橄欖油為特色。, claim: primary, evidence: S1}
+  - {id: region/portugal, basis: 菜名源自葡萄牙橄欖油榨油工的傳統食法，為當地家常與節慶餐桌代表菜。, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源 S1（Pingo Doce）原文標示 para 4 pessoas（4 人份），直接依原食譜 4 人份份量製作。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Polvo à lagareiro | Receitas Pingo Doce"
+    url: "https://www.pingodoce.pt/receitas/polvo-a-lagareiro/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，材料份量（2 kg 章魚、500 小馬鈴薯〔頁面誤植為 kg〕、260 ml 橄欖油、5 瓣蒜、1 顆洋蔥、1 大匙鹽、2 片月桂葉）與步驟；進爐步驟改為湯鍋煮軟、平底鍋煎香。"
+  - id: S2
+    title: "Polvo à Lagareiro | Cadernos da Filipa - 24Kitchen"
+    url: "https://24kitchen.pt/receita/polvo-a-lagareiro"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "第二來源佐證：採用冷凍退冰章魚較易煮軟、煮熟小馬鈴薯壓扁（batatas a murro）、蒜片以約 200 ml 橄欖油小火炸香 2 分鐘後淋上的做法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_octopus
+  concept: ing/octopus
+  label: 冷凍生章魚
+  role: 主料
+  qty: {value: 2, unit: kg, raw_text: "2 kg polvo", evidence: S1, status: sourced, note: "選冷凍處理過的章魚較容易煮軟；4 人份可用 1.5 公斤。"}
+- id: i_potato
+  concept: ing/potato
+  label: 帶皮小馬鈴薯
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "500 kg batatinhas", evidence: S1, status: sourced, note: "補寫依據：主來源頁面誤植單位為 kg，依 4 人份配菜判斷為 500 公克帶皮小馬鈴薯。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 260, unit: ml, raw_text: "260 ml azeite", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 大蒜
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: "5 dentes alho", evidence: S1, status: sourced, note: "補寫依據：主來源 5 瓣蒜；剝皮切薄片用來煸蒜香橄欖油。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 unid. cebola", evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "2 folhas louro", evidence: S1, status: sourced}
+- id: i_coarse_salt
+  concept: ing/coarse_salt
+  label: 粗鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "1 c. de sopa sal", evidence: S1, status: sourced, note: "補寫依據：主來源 1 大匙鹽撒在馬鈴薯上；煮章魚的水不加鹽。"}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: "1 q.b. pimenta", evidence: S1, status: inferred, note: "補寫依據：主來源為適量胡椒，估約 1/4 小匙白胡椒粉。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 1, unit: handful, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源撒香菜（coentros）；改用一小把巴西里切碎，也可用香菜。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源章魚直接進爐不加水；爐上改湯鍋水煮，約 3 公升水淹過章魚。"}
+states:
+- {id: s_octopus_prepped, label: 退冰擦乾去嘴的生章魚, role: intermediate}
+- {id: s_potato_washed, label: 刷洗乾淨的帶皮小馬鈴薯, role: intermediate}
+- {id: s_boil_aromatics, label: 切瓣的洋蔥與拍碎大蒜, role: intermediate}
+- {id: s_garlic_sliced, label: 切好的蒜片, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的巴西里, role: intermediate}
+- {id: s_octopus_boiled, label: 煮軟並原湯靜置後的章魚, role: intermediate}
+- {id: s_potato_boiled, label: 煮軟瀝乾的帶皮小馬鈴薯, role: intermediate}
+- {id: s_octopus_cut_dry, label: 分切並擦乾表面的章魚段, role: intermediate}
+- {id: s_potato_smashed, label: 輕壓裂開的帶皮小馬鈴薯, role: intermediate}
+- {id: s_seared_platter, label: 煎至微焦外酥擺盤的章魚與馬鈴薯, role: intermediate}
+- {id: s_garlic_olive_oil, label: 煸香的蒜片特級初榨橄欖油, role: intermediate}
+- {id: s_final, label: 榨油工式橄欖油烤章魚, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 冷凍生章魚提前置於冷藏退冰，用紙巾擦乾表面黏液與水分並確認去除觸手中央硬嘴（不需在水龍頭下大力沖洗）；帶皮小馬鈴薯刷洗乾淨；洋蔥切四大瓣，一半大蒜連皮拍碎，另一半剝皮切薄片；巴西里洗淨擦乾切碎備用
+  inputs: [i_octopus, i_potato, i_onion, i_garlic, i_parsley]
+  outputs: [s_octopus_prepped, s_potato_washed, s_boil_aromatics, s_garlic_sliced, s_parsley_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 章魚與蔬菜備料, target: 章魚表面乾爽無硬嘴、小馬鈴薯表皮無泥沙、蒜片厚薄相近、巴西里切碎鬆散, method: 目測}
+  note: "補寫依據：S1 未單獨寫備料分鐘數，洗刷馬鈴薯、擦乾章魚與切洋蔥蒜片巴西里依一般家庭速度估約 10 分鐘；冷凍處理過的生章魚纖維較鬆，較容易煮軟。"
+- id: a2
+  technique: tech/simmer
+  term: 湯鍋放入淹過章魚的冷水、洋蔥瓣、拍碎大蒜與月桂葉（不加鹽），大火煮滾後拎起章魚將觸手進出滾水三次使其捲曲定型，隨即整隻浸入並轉小火蓋鍋（留小縫防溢）慢煮至軟，關火後讓章魚留在原湯中靜置降溫
+  inputs: [s_octopus_prepped, s_boil_aromatics, i_bay_leaf, i_water]
+  outputs: [s_octopus_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Coza durante 40 minutos, até estar tenro", evidence: S1}
+    duration: {min_s: 3300, max_s: 3600, raw: "40 minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 章魚觸手最粗處, target: 用筷子戳刺觸手根部能輕鬆穿透、沒有橡皮般的阻力，外皮仍完整包覆, method: 筷子測試}
+  note: "補寫依據：S1 寫煮 40 分鐘並留在原湯降溫（deixe-o arrefecer na própria água），考量台灣家庭瓦斯爐煮滾約 5 分鐘、小火慢煮 40–45 分鐘加上關火原湯靜置 10 分鐘，合計 55–60 分鐘；煮時不加鹽以免肉質收緊變韌。"
+- id: a3
+  technique: tech/boil
+  term: 另一口深鍋放入刷淨的帶皮小馬鈴薯，加入淹過馬鈴薯的冷水與一大匙粗鹽，大火煮滾後轉中火續煮至熟軟後撈起瀝乾
+  inputs: [s_potato_washed, i_water, i_coarse_salt]
+  outputs: [s_potato_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 帶皮小馬鈴薯, target: 筷子或竹籤能輕鬆插透馬鈴薯中心，表皮完整未散爛, method: 筷子測試}
+  note: "補寫依據：S1 原食譜為抹鹽烘烤 35 分鐘，本案改為台灣爐上帶皮水煮法；雞蛋大小的小馬鈴薯冷水下鍋煮滾轉中火約需 20–25 分鐘，可在煮章魚同時於另一口爐進行。"
+- id: a4
+  technique: tech/cut
+  term: 從原湯撈出章魚瀝乾，切除頭部硬軟骨並將觸手分切成長段（約一根手指長），用廚房紙巾仔細壓乾表面水分防下鍋噴濺
+  inputs: [s_octopus_boiled]
+  outputs: [s_octopus_cut_dry]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 章魚段, target: 觸手粗細與長度方便分食，表面擦拭至乾爽不滴水, method: 目測}
+  note: "補寫依據：S1 寫分離頭部與觸手（Separe a cabeça dos tentáculos），補寫分切成長段並擦乾水分防後續平底鍋煎香時油爆，約需 3–4 分鐘。"
+- id: a5
+  technique: tech/crush
+  term: 煮軟的小馬鈴薯瀝乾稍微散去熱氣後，墊著折疊紙巾用手掌或平坦碗底逐顆輕壓扁，讓表皮裂開呈扁圓狀但仍保持整顆不斷裂
+  inputs: [s_potato_boiled]
+  outputs: [s_potato_smashed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 壓扁小馬鈴薯, target: 每顆厚約兩公分、表皮微微裂開露出一點鬆綿薯肉，依然成塊不碎散, method: 目測}
+  note: "補寫依據：參考 S2 葡萄牙傳統壓扁馬鈴薯（dê-lhes um murro）作法，以手掌或碗底輕壓使表面更易煎酥並吸油，約需 2–3 分鐘。"
+- id: a6
+  technique: tech/pan_fry
+  term: 平底鍋倒入約三大匙特級初榨橄欖油中大火燒熱，確認章魚段與壓扁馬鈴薯已擦乾再下鍋（若帶水氣可先將鍋蓋半蓋防油噴濺），煎至章魚邊緣微焦帶香、馬鈴薯兩面金黃外酥後夾起排入大深盤
+  inputs: [s_octopus_cut_dry, s_potato_smashed, i_evoo]
+  outputs: [s_seared_platter]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 章魚段與壓扁馬鈴薯, target: 章魚觸手表面出現微焦金黃烙痕，馬鈴薯兩面酥脆呈金黃色, method: 目測}
+  note: "補寫依據：將 S1 與 S2 最後高溫烘烤上色步驟改為台灣家庭平底鍋油煎；先用約 45 毫升（3 大匙）橄欖油分批或單層煎香兩面約 6–8 分鐘，其餘橄欖油留給下一步煸蒜片。"
+- id: a7
+  technique: tech/aromatics
+  term: 原平底鍋轉小火，倒入剩餘特級初榨橄欖油與蒜片，耐心煸至油面細泡冒起、蒜片邊緣呈淺金黃且散出濃郁蒜香（勿炒焦變苦）隨即關火
+  inputs: [s_garlic_sliced, i_evoo]
+  outputs: [s_garlic_olive_oil]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜片與橄欖油, target: 蒜片轉成淺金黃色、油香四溢且沒有焦苦味, method: 目測與聞香}
+  note: "補寫依據：參考 S2 將蒜片以約 200 毫升橄欖油小火煸香 2 分鐘作法（Fatie os dentes de alho e frite durante 2 minutos, em 200ml de azeite），取小火 2–3 分鐘避免特級初榨橄欖油冒煙。"
+- id: a8
+  technique: tech/plate
+  term: 將熱騰騰的蒜片特級初榨橄欖油均勻淋在煎好的章魚與馬鈴薯上，撒上適量粗鹽、少許白胡椒與巴西里碎即可上桌
+  inputs: [s_seared_platter, s_garlic_olive_oil, i_coarse_salt, i_white_pepper, s_parsley_chopped]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與滋味, target: 章魚與馬鈴薯浸潤在油亮的蒜香橄欖油中，粗鹽與巴西里點綴均勻，試吃鹹淡適中, method: 目測與試吃}
+  note: "補寫依據：依 S1 撒上白胡椒與巴西里碎並立即上桌，淋油與調味盛盤約 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用最酥香；未吃完的放涼後密封冷藏，兩天內重新加熱煮透再吃，避免反覆加熱使章魚變硬, method: null, evidence: null, note: "補寫依據：海鮮料理應徹底煮熟並趁熱食用，剩餘部分需冷藏保存並一次復熱完畢。"}
+  sensory_target: {color: 章魚紫紅帶微焦金黃色澤、馬鈴薯金黃裂皮、翠綠巴西里與淺金蒜片點綴油亮, taste: 滿滿蒜香與特級初榨橄欖油果香交織，襯出章魚海味鮮甜與粗鹽鹹香, texture: 章魚外緣微焦而內裡軟嫩不柴、帶皮小馬鈴薯外酥內綿且吸滿蒜香橄欖油}
+notes: {total_min: '81', time_basis: "補寫依據：備料處理 10 分鐘＋湯鍋煮軟章魚並原湯靜置 55 分鐘（另口爐同時煮帶皮小馬鈴薯約 22 分鐘，採平行作業不重複加總）＋章魚分切擦乾 3 分鐘＋壓扁馬鈴薯 3 分鐘＋平底鍋煎香 7 分鐘＋小火煸香蒜片橄欖油 2 分鐘＋淋油調味盛盤 1 分鐘，合計約 81 分鐘，屬週末菜。"}

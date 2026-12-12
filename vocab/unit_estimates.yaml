@@ -11,6 +11,12 @@ version: '1.0'
 updated: '2026-12-09'
 
 per_ingredient:
+  - {concept: ing/beef, unit: slice, g: 120, precision: estimate, basis: 小牛排薄片 1 片約 120 g；法蘭西斯三明治以片計，合併時換算}
+  - {concept: ing/ham, unit: slice, g: 15, precision: usda, basis: 火腿片 1 片約 15 g（USDA sliced ham）；法蘭西斯三明治以片計}
+  - {concept: ing/canned_diced_tomato, unit: can, g: 400, precision: estimate, basis: 罐頭番茄丁 1 罐約 400 g（市售常見規格）；法蘭西斯三明治以罐計}
+  - {concept: ing/pork_bone, unit: piece, g: 150, precision: estimate, basis: 豬脊骨 1 塊約 150 g；馬德里風鷹嘴豆燉肉鍋以塊計}
+  - {concept: ing/sea_bass, unit: piece, g: 600, precision: estimate, basis: 鱸魚 1 尾約 600 g；酸菜魚以尾計、海鮮卡塔普拉納銅鍋以公克計，合併時換算}
+  - {concept: ing/red_onion, unit: piece, g: 200, precision: estimate, basis: 紫洋蔥 1 顆約 200 g；希臘茄子肉醬焗烤、紙包慢烤羊肉以顆計}
   - {concept: ing/beef_fillet, unit: piece, g: 150, precision: estimate, basis: 牛菲力排 1 塊約 150 g（黑胡椒牛排原文每塊 150 g）；威靈頓牛排以公克計，合併時換算}
   - {concept: ing/baguette, unit: slice, g: 25, precision: usda, basis: 法國麵包 1 片約 25 g（USDA French bread slice）；熱鯷魚蒜醬配蔬菜以公克計，合併時換算}
   - {concept: ing/beef_bone, unit: piece, g: 500, precision: estimate, basis: 市售牛大骨 1 塊約 500 g；波隆那高湯小肉餃以塊計}

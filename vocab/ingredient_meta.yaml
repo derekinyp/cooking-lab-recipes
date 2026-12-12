@@ -871,3 +871,4 @@ items:
   - {concept: ing/instant_yeast, category: 米麵與澱粉, taxon_l1: 麵食麵包, taxon_l2: 澱粉與粉類}  # 速發乾酵母
   - {concept: ing/rolled_oats, category: 米麵與澱粉, taxon_l1: 麵食麵包, taxon_l2: 澱粉與粉類}  # 大燕麥片
   - {concept: ing/whisky, category: 酒與飲品, seasoning: 酒醋, taxon_l1: 調味與其他, taxon_l2: 酒與飲品}  # 威士忌
+  - {concept: ing/dill, category: 蔬菜, taxon_l1: 蔬菜, taxon_l2: 辛香配菜}  # 蒔蘿

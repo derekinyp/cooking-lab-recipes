@@ -1,0 +1,184 @@
+schema_version: '1.0'
+recipe:
+  id: an_da_lu_xi_ya_fan_qie_leng_tang.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/an_da_lu_xi_ya_fan_qie_leng_tang
+  name:
+    zh_hant: 安達盧西亞番茄冷湯
+    zh_hans: 安达卢西亚番茄冷汤
+    en: "Andalusian Gazpacho, Home Style"
+  variant: 家常版
+  summary: 熟透紅番茄與小黃瓜、青椒、少許洋蔥、蒜瓣和特級初榨橄欖油打成細緻乳狀，過篩後放入冰箱冷藏冰透，喝之前再點綴小黃瓜丁、青椒丁與水煮蛋碎，是全程不開火的西班牙夏季家常冷湯。
+  cuisine:
+  - {id: cuisine/spanish, basis: "西班牙南部安達盧西亞代表性夏季冷湯，以生鮮熟番茄、青椒、小黃瓜、蒜、特級初榨橄欖油與酒醋打勻冷藏享用。", claim: primary, evidence: S1}
+  - {id: region/spain, basis: "源自西班牙安達盧西亞家常做法，並依台灣家庭容易買到的醋類與涼開水衛生條件調整。", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "補寫依據：主來源為 6 人份配方，本食譜依 4 人份等比例（三分之二）換算份量。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Gazpacho andaluz, la receta tradicional - Directo al Paladar
+    url: "https://www.directoalpaladar.com/recetas-de-sopas-y-cremas/receta-de-gazpacho-andaluz-tradicional"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，包含熟番茄、義式青椒、黃瓜、蒜瓣、特級初榨橄欖油、硬麵包、冷水、鹽與雪莉酒醋比例，以及攪打、過篩與冷藏冰透作法，依 4 人份等比例換算。"
+  - id: S2
+    title: How to make perfect gazpacho | The Guardian
+    url: "https://www.theguardian.com/lifeandstyle/wordofmouth/2010/jun/24/how-to-make-perfect-gazpacho"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證來源，對照隔夜麵包泡水增添濃醇度、不要用冰塊稀釋而應提前冷藏，以及搭配切小丁的小黃瓜、甜椒與水煮蛋碎作上桌配料。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_tomato
+  concept: ing/tomato
+  label: 熟番茄
+  role: 主料
+  qty: {value: 670, unit: g, raw_text: Tomate pera 1 kg, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 公斤，依 4 人份等比例換算約 670 公克（約 4 至 5 顆熟透紅番茄）。"}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜（打湯用）
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: Pepino 1, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 根西班牙大黃瓜，台灣小黃瓜體型較小，依 4 人份換算約用 1 根（約 120 公克）。"}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒（打湯用）
+  role: 輔料
+  qty: {value: 80, unit: g, raw_text: Pimiento verde italiano 1, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 1 根青椒，依 4 人份等比例換算約三分之二顆台灣中型青椒（約 80 公克）。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  optional: true
+  qty: {value: 20, unit: g, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源未將洋蔥打入湯內但註明可加配料，為貼合台灣家庭習慣補入少許（約六分之一顆小洋蔥、約 20 公克），不喜生洋蔥辛味可省略。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜瓣
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: Dientes de ajo 2, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 2 瓣，依 4 人份等比例換算約 1.3 瓣，取 1 大瓣並去除中心綠芽以減輕辛嗆。"}
+- id: i_stale_bread
+  concept: ing/stale_bread
+  label: 隔夜麵包
+  role: 輔料
+  optional: true
+  qty: {value: 35, unit: g, raw_text: Pan de hogaza duro 50 g, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 50 公克硬麵包，換算 4 人份約 35 公克（約 1 片去邊白吐司或數片隔夜法國麵包）；可省略以獲得更清爽口感。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 35, unit: ml, raw_text: Aceite de oliva virgen extra 50 ml, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 50 毫升，換算 4 人份約 33 毫升，取 35 毫升（約 2 大匙多一點）。"}
+- id: i_white_wine_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白酒醋
+  role: 調料
+  qty: {value: 20, unit: ml, raw_text: Vinagre de Jerez 30 ml, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 30 毫升雪莉酒醋，換算 4 人份為 20 毫升（約 1 大匙加 1 小匙）；台灣超市改以白酒醋或蘋果醋為主，也可以用原本的雪莉酒醋。"}
+- id: i_cold_boiled_water
+  concept: ing/cold_boiled_water
+  label: 涼開水
+  role: 液體
+  qty: {value: 170, unit: ml, raw_text: Agua 250 ml, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 250 毫升冷水，換算 4 人份約 170 毫升（約三分之二杯）；生食冷湯需使用煮沸放涼冰鎮的飲用水，可依番茄多汁程度微調。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 3, unit: g, raw_text: Sal 5 g, evidence: S1, status: sourced, note: "補寫依據：主來源為 6 人份 5 公克，換算 4 人份約 3 公克（約半小匙多一點），過篩後再試味道微調。"}
+- id: i_cucumber_garnish
+  concept: ing/cucumber
+  label: 小黃瓜（配料用）
+  role: 輔料
+  optional: true
+  qty: {value: 0.5, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依主來源與 S2 上桌配料做法，取半根小黃瓜去籽切細丁當表面配料。"}
+- id: i_green_pepper_garnish
+  concept: ing/green_pepper
+  label: 青椒（配料用）
+  role: 輔料
+  optional: true
+  qty: {value: 30, unit: g, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依主來源與 S2 上桌配料做法，取打湯剩餘的約三分之一顆青椒切細丁當表面配料。"}
+- id: i_boiled_egg
+  concept: ing/boiled_egg
+  label: 水煮蛋
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依 S2 上桌配料做法，搭配 1 顆已煮熟剝殼的水煮蛋切碎，可增加口感與飽足感。"}
+states:
+- {id: s_veg_to_blend, label: 洗淨去蒂去籽並切塊的番茄與蔬菜, role: intermediate}
+- {id: s_garnish_ready, label: 切好細丁的小黃瓜青椒與水煮蛋碎配料, role: intermediate}
+- {id: s_bread_water_ready, label: 泡軟的隔夜麵包與冰涼開水, role: intermediate}
+- {id: s_blended_soup, label: 打至乳化細緻的番茄冷湯, role: intermediate}
+- {id: s_strained_soup, label: 濾除果皮與籽的滑順冷湯, role: intermediate}
+- {id: s_chilled_soup, label: 冷藏冰透風味融合的番茄冷湯, role: intermediate}
+- {id: s_final, label: 安達盧西亞番茄冷湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 熟番茄與蔬果用流動清水洗淨後再以涼開水沖過，番茄去蒂切塊，打湯用小黃瓜去皮切塊、青椒去蒂去籽與白膜切塊、洋蔥切小塊、蒜瓣去皮對切挑除中心綠芽；配料用的小黃瓜、青椒與已熟水煮蛋切細丁分開備用
+  inputs: [i_tomato, i_cucumber, i_green_pepper, i_onion, i_garlic, i_cucumber_garnish, i_green_pepper_garnish, i_boiled_egg]
+  outputs: [s_veg_to_blend, s_garnish_ready]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜與配料, target: 打湯蔬菜都已去蒂去籽並切成容易攪打的小塊，配料細丁大小一致、加蓋冷藏備用, method: 目測}
+  note: "補寫依據：主來源總製作時間為 15 分鐘，拆分為洗切備料 8–10 分鐘；蒜瓣去綠芽可減少生蒜嗆胃感。"
+- id: a2
+  technique: tech/wash_soak
+  term: 若有加入隔夜麵包，去邊撕成小塊放入碗中，倒入冰涼開水浸泡 3 至 5 分鐘至吸飽水分變軟（若省略麵包，直接保留冰涼開水備用）
+  inputs: [i_stale_bread, i_cold_boiled_water]
+  outputs: [s_bread_water_ready]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包與水, target: 麵包塊完全浸濕變軟、用手指一捏即散, method: 目測與手感}
+  note: "補寫依據：依 S2 麵包需先浸水軟化再攪打才不會有粗粒，估泡軟 3–5 分鐘。"
+- id: a3
+  technique: tech/liangban
+  term: 將切塊蔬菜、泡軟麵包連同冰涼開水倒入果汁機或深碗中，加入白酒醋與鹽以高速攪打成細泥，接著一邊持續攪打一邊緩緩倒入特級初榨橄欖油打至完全乳化滑順
+  inputs: [s_veg_to_blend, s_bread_water_ready, i_white_wine_vinegar, i_salt, i_evoo]
+  outputs: [s_blended_soup]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: "durante 4 minutos", is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯汁色澤與濃稠度, target: 轉為均勻的橘紅或粉橘色，質地細緻濃稠且表面無浮油, method: 目測}
+  note: "補寫依據：攪打時間依主來源 4 分鐘（180–240 秒）；分批或緩緩倒油能讓橄欖油乳化更綿密。"
+- id: a4
+  technique: tech/drain
+  term: 將細孔濾盆架在乾淨深碗上，把打好的冷湯倒進濾盆，用大湯匙背面來回畫圓按壓過篩，徹底濾掉番茄皮與細籽後試喝味道並微調鹽或醋
+  inputs: [s_blended_soup]
+  outputs: [s_strained_soup]
+  tool: tool/colander
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁與濾渣, target: 濾盆內只剩乾爽的果皮與籽，碗內湯汁絲滑無渣、酸鹹平衡順口, method: 目測與試喝}
+  note: "補寫依據：主來源強調過篩壓出所有細滑湯汁不留皮籽，估計過篩與試味約 3–5 分鐘。"
+- id: a5
+  technique: tech/rest
+  term: 將過篩後的番茄冷湯密封加蓋，放進冰箱冷藏至少 2 小時至完全冰透，讓蔬果鮮甜與油醋香氣充分融合
+  inputs: [s_strained_soup]
+  outputs: [s_chilled_soup]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: "en la nevera un par de horas", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 冷湯溫度與味道, target: 整碗冰涼沁心、香氣圓潤不刺酸, method: 手觸碗身涼度與試喝}
+  note: "補寫依據：依主來源「進冰箱冷藏約兩小時」設定 7200 秒；避免加冰塊降溫以免稀釋番茄風味。"
+- id: a6
+  technique: tech/plate
+  term: 喝之前先將冰透的冷湯拌勻，盛入深碗或玻璃杯中，表面依喜好撒上切細丁的小黃瓜、青椒與水煮蛋碎即可上桌
+  inputs: [s_chilled_soup, s_garnish_ready]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀, target: 冰涼冷湯色澤均勻不沉澱，脆口蔬果丁與水煮蛋碎點綴其上, method: 目測}
+  note: "補寫依據：依主來源與 S2 配料呈現方式，盛碗與撒配料估計 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存期限, target: 維持冰涼狀態立即享用；生鮮冷湯未喝完需立即密封冷藏，並於 1 至 2 天內喝完以免發酵變味, method: null, evidence: null, note: "補寫依據：冷湯全程未經加熱烹煮，生鮮蔬果加上麵包容易隨時間發酵變酸，需低溫冷藏並儘早食用。"}
+  sensory_target: {color: 粉橘至柔亮橘紅色，表面可點綴翠綠蔬果丁與金黃蛋碎, taste: 熟番茄的天然酸甜與橄欖油果香交融，尾韻帶清新醋香與淡雅蒜香, texture: 冰涼滑順、濃稠度介於濃湯與蔬果汁之間，配料脆爽}
+notes: {total_min: '143', time_basis: "補寫依據：洗切備料 9 分鐘＋浸泡隔夜麵包 4 分鐘＋攪打乳化 4 分鐘＋過篩試味 4 分鐘＋冰箱冷藏冰透 120 分鐘＋拌勻盛盤 2 分鐘，合計 143 分鐘（實際動手約 23 分鐘），可提前半天備好。"}

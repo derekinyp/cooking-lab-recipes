@@ -4,6 +4,10 @@ a_ma_cui_si_fan_qie_zhu_jia_rou_yi_da_li_mian:
   依據: 總菜單
   細分: 義大利
   階段: ③
+an_da_lu_xi_ya_fan_qie_leng_tang:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
 an_qing_shan_fen_yuan_zi_shao_rou:
   依據: 總菜單
   細分: 徽菜
@@ -24,6 +28,10 @@ ba_gong_shan_dou_fu:
   依據: 總菜單
   細分: 徽菜
   階段: ②
+ba_si_ke_you_feng_ru_hua_xue_yu:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
 ba_yuan_ke_bao_yu:
   依據: 總菜單
   細分: 魯菜
@@ -328,6 +336,10 @@ ezai_tang:
   依據: 批次清單
   細分: ''
   階段: ①
+fa_lan_xi_si_san_ming_zhi:
+  依據: 批次清單
+  細分: 葡萄牙
+  階段: ③
 fa_shi_dun_ji:
   依據: 總菜單
   細分: 法國
@@ -540,6 +552,10 @@ hai_dai_pai_gu_tang:
   依據: 批次清單
   細分: ''
   階段: ①
+hai_xian_ka_ta_pu_la_na_tong_guo:
+  依據: 批次清單
+  細分: 葡萄牙
+  階段: ③
 han_shi_da_jiang_tang:
   依據: 總菜單
   細分: 韓國
@@ -1072,6 +1088,10 @@ lv_dou_tang:
   依據: 批次清單
   細分: ''
   階段: ①
+ma_de_li_feng_ying_zui_dou_dun_rou_guo:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
 ma_jiang_mian:
   依據: 總菜單
   細分: ''
@@ -1652,6 +1672,10 @@ tuo_si_ka_na_zhong_zhu_shu_cai_mian_bao_tang:
   依據: 批次清單
   細分: 義大利
   階段: ③
+wa_lun_xi_ya_da_guo_fan:
+  依據: 批次清單
+  細分: 西班牙
+  階段: ③
 wei_er_si_qi_si_tu_si:
   依據: 總菜單
   細分: 英國
@@ -1764,7 +1788,19 @@ xi_la_ning_meng_ji_tang:
   依據: 總菜單
   細分: 希臘
   階段: ③
+xi_la_qie_zi_rou_jiang_ju_kao:
+  依據: 批次清單
+  細分: 希臘
+  階段: ③
 xi_la_sha_la:
+  依據: 批次清單
+  細分: 希臘
+  階段: ③
+xi_la_you_ge_huang_gua_jiang:
+  依據: 批次清單
+  細分: 希臘
+  階段: ③
+xi_la_zhi_bao_man_kao_yang_rou:
   依據: 批次清單
   細分: 希臘
   階段: ③
@@ -2088,6 +2124,10 @@ zao_liu_yu_pian:
   依據: 總菜單
   細分: 魯菜
   階段: ②
+zha_you_gong_shi_gan_lan_you_kao_zhang_yu:
+  依據: 批次清單
+  細分: 葡萄牙
+  階段: ③
 zhacai_rousi_tang:
   依據: 總菜單
   細分: ''

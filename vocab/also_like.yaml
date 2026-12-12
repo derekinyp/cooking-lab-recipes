@@ -19,6 +19,10 @@ dishes:
       score: 0.34
     - slug: luo_ma_shi_nai_you_pei_gen_yi_da_li_mian
       score: 0.308
+  an_da_lu_xi_ya_fan_qie_leng_tang:
+    layer: supplementary
+    group: 2
+    recs: []
   an_qing_shan_fen_yuan_zi_shao_rou:
     layer: supplementary
     group: 3
@@ -69,6 +73,20 @@ dishes:
       score: 0.442
     - slug: yu_tou_dou_fu_tang
       score: 0.39
+  ba_si_ke_you_feng_ru_hua_xue_yu:
+    layer: supplementary
+    group: 6
+    recs:
+    - slug: xi_hu_cu_yu
+      score: 0.515
+    - slug: wei_zeng_zhu_qing_yu
+      score: 0.512
+    - slug: fa_shi_nai_you_jian_bi_mu_yu
+      score: 0.5
+    - slug: da_qian_gan_shao_yu
+      score: 0.487
+    - slug: suan_tang_yu
+      score: 0.484
   bai_jiu_nai_you_dan_cai:
     layer: supplementary
     group: 8
@@ -2841,6 +2859,18 @@ dishes:
     layer: supplementary
     group: 12
     recs: []
+  fa_lan_xi_si_san_ming_zhi:
+    layer: supplementary
+    group: 4
+    recs:
+    - slug: wei_ye_na_zha_xiao_niu_pai
+      score: 0.373
+    - slug: dan_jiao
+      score: 0.37
+    - slug: yan_tai_men_zi
+      score: 0.364
+    - slug: kang_wa_er_xian_bing
+      score: 0.302
   fa_shi_dun_ji:
     layer: supplementary
     group: 5
@@ -5135,6 +5165,12 @@ dishes:
       score: 5
     - slug: cangying_tou
       score: 5
+  hai_xian_ka_ta_pu_la_na_tong_guo:
+    layer: supplementary
+    group: 2
+    recs:
+    - slug: pu_shi_hai_xian_dun_fan
+      score: 0.376
   han_shi_da_jiang_tang:
     layer: supplementary
     group: 8
@@ -9625,6 +9661,20 @@ dishes:
       score: 5
     - slug: taishi_zha_paigu
       score: 4
+  ma_de_li_feng_ying_zui_dou_dun_rou_guo:
+    layer: supplementary
+    group: 8
+    recs:
+    - slug: mayou_ji
+      score: 0.388
+    - slug: chao_mifen
+      score: 0.382
+    - slug: xia_pidan_shourou_zhou
+      score: 0.375
+    - slug: jirou_fan
+      score: 0.357
+    - slug: jiao_ma_ji
+      score: 0.314
   ma_jiang_mian:
     layer: main
     group: 10
@@ -14767,6 +14817,18 @@ dishes:
     recs:
     - slug: xi_la_dou_tang
       score: 0.304
+  wa_lun_xi_ya_da_guo_fan:
+    layer: supplementary
+    group: 8
+    recs:
+    - slug: jirou_fan
+      score: 0.55
+    - slug: mayou_ji
+      score: 0.396
+    - slug: jiao_ma_ji
+      score: 0.32
+    - slug: xia_pidan_shourou_zhou
+      score: 0.302
   wei_er_si_qi_si_tu_si:
     layer: supplementary
     group: 11
@@ -15201,10 +15263,36 @@ dishes:
       score: 0.483
     - slug: qin_zi_don
       score: 0.317
+  xi_la_qie_zi_rou_jiang_ju_kao:
+    layer: supplementary
+    group: 1
+    recs:
+    - slug: xi_xi_li_qie_zi_dun_cai
+      score: 0.327
+    - slug: tasuan_qiezi
+      score: 0.323
   xi_la_sha_la:
     layer: supplementary
     group: 30
     recs: []
+  xi_la_you_ge_huang_gua_jiang:
+    layer: supplementary
+    group: 5
+    recs:
+    - slug: liangban_xiaohuanggua
+      score: 0.375
+  xi_la_zhi_bao_man_kao_yang_rou:
+    layer: supplementary
+    group: 7
+    recs:
+    - slug: xi_la_kao_yang_pai
+      score: 0.486
+    - slug: yang_rou_lu
+      score: 0.463
+    - slug: zi_ran_yang_rou
+      score: 0.46
+    - slug: huo_shan_feng_qian_yang
+      score: 0.421
   xi_xi_li_qie_zi_dun_cai:
     layer: supplementary
     group: 1
@@ -17783,6 +17871,20 @@ dishes:
       score: 0.593
     - slug: xue_cai_sun_si_da_tang_huang_yu
       score: 0.577
+  zha_you_gong_shi_gan_lan_you_kao_zhang_yu:
+    layer: supplementary
+    group: 9
+    recs:
+    - slug: bi_li_shi_dan_cai_shu_tiao
+      score: 0.458
+    - slug: de_shi_ma_ling_shu_sha_la
+      score: 0.448
+    - slug: pu_shi_lv_tang
+      score: 0.442
+    - slug: fa_shi_ju_kao_ma_ling_shu
+      score: 0.43
+    - slug: ma_ling_shu_ni
+      score: 0.43
   zhajiang_mian:
     layer: main
     group: 3
