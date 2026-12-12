@@ -1,0 +1,151 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_you_ge_huang_gua_jiang.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_you_ge_huang_gua_jiang
+  name:
+    zh_hant: 希臘優格小黃瓜醬
+    zh_hans: 希腊优格小黄瓜酱
+    en: "Tzatziki, Home Style"
+  variant: 家常版
+  summary: 傳統希臘家庭常備的冷沾醬，將小黃瓜刨絲加鹽與白酒醋醃出多餘水分並擰乾，再與無糖希臘優格、蒜泥、特級初榨橄欖油及新鮮蒔蘿拌勻冷藏一小時以上，濃稠滑順又清爽，配皮塔餅、烤肉或生菜條都合適。
+  cuisine:
+  - {id: cuisine/greek, basis: 以無糖希臘優格搭配擠乾水分的小黃瓜絲、蒜泥、特級初榨橄欖油與白酒醋調製，屬希臘傳統冷沾醬做法, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 源自希臘家庭與餐館常見的冷食沾醬，台灣家庭可用超市無糖希臘優格與薄荷葉替代或省略蒔蘿完成, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源標示 4–6 人份，以 300 公克無糖希臘優格搭配 1 條小黃瓜為基準，依台灣家庭餐桌沾醬份量定為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Greek tzatziki sauce | Akis Petretzikis"
+    url: "https://akispetretzikis.com/en/recipe/1485/tzatziki"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，材料比例、小黃瓜先加鹽與 1 大匙白酒醋去水、再與優格油醋蒜泥拌勻作法依此頁採用
+  - id: S2
+    title: "Authentic Greek Tzatziki sauce recipe (With Video) - My Greek Dish"
+    url: "https://www.mygreekdish.com/recipe/authentic-greek-tzatziki-sauce-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：對照其小黃瓜去籽刨絲加鹽靜置 10 分鐘並以布巾擰乾水分，以及冷藏後冰涼上桌的作法。"
+  - id: S3
+    title: "Tzatziki recipe | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/tzatziki"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：對照其可改用新鮮薄荷葉與檸檬汁、以及拌勻後放冰箱冷藏 1 小時以上讓風味融合的建議。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_greek_yogurt
+  concept: ing/greek_yogurt
+  label: 無糖希臘優格
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "300 g strained yogurt", evidence: S1, status: sourced}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: "1 cucumber", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 0.33, unit: clove, raw_text: "⅓ clove garlic", evidence: S1, status: sourced, note: "補寫依據：主來源為三分之一瓣（歐陸大瓣蒜頭），台灣蒜頭瓣較小，可視喜好用到半瓣至 1 瓣。"}
+- id: i_white_wine_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白酒醋
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: "3 tablespoon(s) vinegar, of white wine", evidence: S1, status: sourced, note: "補寫依據：依主來源步驟分兩次使用，1 大匙抓醃小黃瓜、2 大匙拌入優格；買不到或手邊沒有也可改用新鮮檸檬汁替代。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoon(s) olive oil", evidence: S1, status: sourced}
+- id: i_dill
+  concept: ing/dill
+  label: 新鮮蒔蘿
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: "¼ bunch dill, finely chopped (optional)", evidence: S1, status: inferred, note: "補寫依據：主來源為四分之一把切碎（約 2 大匙）且標示可選；台灣若買不到新鮮蒔蘿，也可以用新鮮薄荷葉替代或直接省略。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: pinch, qualitative: 少許, raw_text: "1 pinch salt", evidence: S1, status: sourced, note: "補寫依據：先取 1 撮鹽抓醃小黃瓜絲去水，拌勻後試味道再補少許鹽調整鹹度。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: "pepper", evidence: S1, status: inferred, note: "補寫依據：主來源僅列 pepper 未寫用量，依 300 公克優格補寫約四分之一小匙現磨黑胡椒。"}
+states:
+- {id: s_cucumber_grated, label: 刨成粗絲的小黃瓜, role: intermediate}
+- {id: s_garlic_minced, label: 磨成細泥的蒜頭, role: intermediate}
+- {id: s_dill_chopped, label: 切極細碎的新鮮蒔蘿, role: intermediate}
+- {id: s_cucumber_drained, label: 醃出水分並擰乾的小黃瓜絲, role: intermediate}
+- {id: s_yogurt_base, label: 拌入蒜泥與油醋的優格基底, role: intermediate}
+- {id: s_tzatziki_mixed, label: 拌合完成待冷藏的優格小黃瓜醬, role: intermediate}
+- {id: s_final, label: 希臘優格小黃瓜醬, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 小黃瓜洗淨去頭尾，視外皮厚薄削皮（若籽大則對半刮掉中間籽囊），用粗孔刨絲器刨成細絲；蒜頭去皮磨成細蒜泥，新鮮蒔蘿（若使用）洗淨擦乾後切極細碎
+  inputs: [i_cucumber, i_garlic, i_dill]
+  outputs: [s_cucumber_grated, s_garlic_minced, s_dill_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 小黃瓜絲與辛香料, target: 小黃瓜呈均勻長條粗絲、蒜頭成細泥無大塊顆粒、香草細碎無水分, method: 目測}
+  note: "補寫依據：主來源未寫切配時間，依備料 1 條小黃瓜刨絲、磨蒜泥與切碎香草估 5–7 分鐘（取 6 分鐘）；對半去籽參照 S2、S3。"
+- id: a2
+  technique: tech/drain
+  term: 將小黃瓜絲放入碗中，撒一撮鹽並淋入一大匙白酒醋拌勻，靜置十分鐘逼出水分後，包進乾淨棉布或厚廚房紙巾用力擠乾並倒掉汁液
+  inputs: [s_cucumber_grated, i_salt, i_white_wine_vinegar]
+  outputs: [s_cucumber_drained]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 小黃瓜絲手感與滴水狀況, target: 擠壓後布巾幾乎不再滴出汁液，小黃瓜絲變得乾爽微脆, method: 手感擠壓與目測}
+  note: "補寫依據：主來源有撒鹽加 1 大匙白酒醋靜置去水再擠乾步驟，靜置 10 分鐘時間參照 S2，連同包巾擰乾約 10–12 分鐘（取 11 分鐘）。"
+- id: a3
+  technique: tech/combine
+  term: 另取乾淨的大碗，放入無糖希臘優格、蒜泥、剩下的兩大匙白酒醋與特級初榨橄欖油，用湯匙充分拌勻至油脂完全融入優格、表面滑順有光澤
+  inputs: [i_greek_yogurt, s_garlic_minced, i_white_wine_vinegar, i_evoo]
+  outputs: [s_yogurt_base]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 優格基底狀態, target: 橄欖油完全乳化進優格裡不浮油，質地濃稠滑順且無蒜泥結塊, method: 目測}
+  note: "補寫依據：主來源明寫先將優格、蒜泥、2 大匙白酒醋與橄欖油拌至滑順，未標秒數，估約 2–3 分鐘（取 2 分鐘）。"
+- id: a4
+  technique: tech/ban
+  term: 把徹底擰乾的小黃瓜絲、切碎的新鮮蒔蘿（若使用）與少許黑胡椒拌入優格基底，試吃一口後依鹹淡補少許鹽拌勻
+  inputs: [s_yogurt_base, s_cucumber_drained, s_dill_chopped, i_black_pepper, i_salt]
+  outputs: [s_tzatziki_mixed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬料濃稠度與味道, target: 小黃瓜絲均勻裹滿濃稠優格、用湯匙舀起不會滴水，鹹酸與蒜香平衡, method: 目測與試吃}
+  note: "補寫依據：主來源於此步加入擰乾小黃瓜絲、黑胡椒、調鹽與蒔蘿碎，拌勻試味估約 2–3 分鐘（取 2 分鐘）。"
+- id: a5
+  technique: tech/rest
+  term: 蓋上保鮮膜或加蓋放入冰箱冷藏靜置至少一小時讓味道充分融合，上桌前輕拌一下即可搭配皮塔餅、烤肉或生菜條享用
+  inputs: [s_tzatziki_mixed]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 冷藏後質地與香氣, target: 優格醬冰涼緊實、蒜香與酸香柔和融合，表面無出水離析, method: 目測與試吃}
+  note: "補寫依據：主來源寫冷藏備用，依 S3 與本菜家常標準定為冷藏靜置至少 1 小時（3600 秒）讓風味融合。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 冰涼狀態上桌當沾醬；未吃完需密封冷藏，三到四天內趁新鮮吃完，不可冷凍以免油水分離, method: null, evidence: null, note: "補寫依據：優格與生食小黃瓜醬料需低溫冷藏保存並儘早食用完畢。"}
+  sensory_target: {color: 乳白濃稠醬體間夾帶翠綠小黃瓜絲與點點香草碎, taste: 微酸清爽帶濃郁蒜香與淡淡橄欖油果香，鹹度溫和開胃, texture: 質地厚實滑順可掛住湯匙，小黃瓜絲脆口不軟爛、不出水}
+notes: {total_min: '81', time_basis: "補寫依據：切配刨絲與磨蒜 6 分鐘＋小黃瓜鹽醋醃漬靜置與擰乾 11 分鐘＋調勻優格基底 2 分鐘＋拌入小黃瓜絲與調味 2 分鐘＋冷藏融合 60 分鐘，合計 81 分鐘（實際動手備料與拌合僅約 21 分鐘，其餘為冷藏靜置時間）。"}

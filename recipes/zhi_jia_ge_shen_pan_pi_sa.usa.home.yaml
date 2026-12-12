@@ -1,0 +1,251 @@
+schema_version: '1.0'
+recipe:
+  id: zhi_jia_ge_shen_pan_pi_sa.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zhi_jia_ge_shen_pan_pi_sa
+  name:
+    zh_hant: 芝加哥深盤披薩
+    zh_hans: 芝加哥深盘披萨
+    en: "Chicago Deep-Dish Pizza"
+  variant: 家常版
+  summary: 以中筋麵粉、奶油與橄欖油揉成厚實酥香的餅皮，在厚底深平底鍋底壓出高邊，依芝加哥反轉順序先鋪莫札瑞拉起司、再鋪茴香蒜香豬絞肉與慢熬濃稠的番茄醬，加蓋微火慢煎至餅底金黃酥脆、起司融化。
+  cuisine:
+  - {id: cuisine/american, basis: 源自美國芝加哥的代表性深盤披薩，特色為深高餅邊與起司置底、番茄醬覆頂的堆疊順序。, claim: primary, evidence: S1}
+  - {id: region/usa, basis: 美國中西部芝加哥經典家庭與餐廳料理，於此改以台灣家庭瓦斯爐深平底鍋製作。, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源成品為 1 個 11 吋（約 28 公分）大深盤披薩，含中筋麵粉 320 公克、絞肉 227 公克、莫札瑞拉起司 227 公克，足供 4 位成人作為主餐分食。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Chicago-Style Deep Dish Pizza | King Arthur Baking"
+    url: "https://www.kingarthurbaking.com/recipes/chicago-style-deep-dish-pizza-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，採其 11 吋單個深盤披薩之全中筋麵粉替代配方（Tips from our Bakers）、起司、絞肉與乳酪份量及發酵時間。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_all_purpose_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 320, unit: g, raw_text: "2 2/3 cups (320g) King Arthur Unbleached All-Purpose Flour", evidence: S1, status: sourced, note: "S1 食譜備註說明若無專用披薩粉，可全數改用 320 公克中筋麵粉製作。"}
+- id: i_cornmeal
+  concept: ing/cornmeal
+  label: 粗玉米粉
+  role: 輔料
+  optional: true
+  qty: {value: 20, unit: g, raw_text: "2 tablespoons (20g) yellow cornmeal", evidence: S1, status: sourced, note: "增添餅皮微脆口感；若沒有粗玉米粉可省略，不可用太白粉或細玉米粉取代。"}
+- id: i_instant_yeast
+  concept: ing/instant_yeast
+  label: 速發乾酵母
+  role: 調料
+  qty: {value: 1.75, unit: tsp, raw_text: "1 3/4 teaspoons instant yeast", evidence: S1, status: sourced}
+- id: i_salt_dough
+  concept: ing/salt
+  label: 鹽（麵團用）
+  role: 調料
+  qty: {value: 1.125, unit: tsp, raw_text: "1 1/8 teaspoons table salt", evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 42, unit: g, raw_text: "3 tablespoons (42g) unsalted butter, softened", evidence: S1, status: sourced}
+- id: i_olive_oil_dough
+  concept: ing/olive_oil
+  label: 橄欖油（揉麵用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoons (25g) olive oil", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 微溫水
+  role: 液體
+  qty: {value: 198, unit: ml, raw_text: "3/4 cup plus 2 tablespoons (198g)", evidence: S1, status: sourced, note: "S1 食譜備註說明全用中筋麵粉時，水量減為 198 毫升微溫水。"}
+- id: i_olive_oil_pan
+  concept: ing/olive_oil
+  label: 橄欖油（抹鍋用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tablespoons (25g) olive oil, for the pan", evidence: S1, status: sourced}
+- id: i_pork_minced
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 227, unit: g, raw_text: "8 ounces (227g) Italian sweet or hot sausage, cooked (crumbled, diced, or sliced; about 1 1/2 cups)", evidence: S1, status: sourced, note: "台灣一般超市不易買到生義式香腸，改以等重豬絞肉搭配小茴香籽、蒜末、乾奧勒岡、鹽與黑胡椒炒熟替代；也可改用原味義式香腸剝腸衣炒散。"}
+- id: i_fennel_seed
+  concept: ing/fennel_seed
+  label: 小茴香籽
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：用於重現義式香腸的經典茴香氣味，依 227 公克豬絞肉估算 0.5 小匙。"}
+- id: i_garlic_pork
+  concept: ing/garlic
+  label: 蒜頭（拌肉用）
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：227 公克豬絞肉炒香去腥約需 2 瓣蒜末。"}
+- id: i_dried_oregano_pork
+  concept: ing/dried_oregano
+  label: 乾奧勒岡（拌肉用）
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：搭配豬絞肉增添香草層次，估算 0.5 小匙。"}
+- id: i_salt_pork
+  concept: ing/salt
+  label: 鹽（拌肉用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：227 公克豬絞肉基礎鹹度估算 0.5 小匙鹽。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：227 公克豬絞肉提味去腥估算 0.25 小匙。"}
+- id: i_canned_chopped_tomatoes
+  concept: ing/canned_chopped_tomatoes
+  label: 番茄碎罐頭
+  role: 主料
+  qty: {value: 1, unit: can, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 使用 1 杯（227 公克）披薩醬，台灣家庭常以 1 罐（約 400 公克）切塊番茄罐頭小火熬濃至約 1 杯稠度（參考 S2 熬醬做法）。"}
+- id: i_olive_oil_sauce
+  concept: ing/olive_oil
+  label: 橄欖油（熬醬用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：小火炒香蒜末與熬番茄醬約需 1 大匙橄欖油。"}
+- id: i_garlic_sauce
+  concept: ing/garlic
+  label: 蒜頭（熬醬用）
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：1 罐番茄碎罐頭搭配 2 瓣蒜末熬香。"}
+- id: i_dried_oregano_sauce
+  concept: ing/dried_oregano
+  label: 乾奧勒岡（熬醬用）
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：1 罐番茄碎罐頭配 1 小匙乾奧勒岡熬出經典披薩醬風味。"}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：中和罐頭番茄天然酸度，估算 0.25 小匙砂糖。"}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（熬醬用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：濃縮成約 1 杯番茄醬的基本鹹度，熬好試味道再微調。"}
+- id: i_mozzarella
+  concept: ing/mozzarella
+  label: 莫札瑞拉起司片
+  role: 主料
+  qty: {value: 227, unit: g, raw_text: "8 ounces (227g) mozzarella cheese, shredded; preferably whole milk (about 2 cups)", evidence: S1, status: sourced, note: "S1 使用約 227 公克莫札瑞拉起司；鋪底時可切厚片或用市售片狀莫札瑞拉起司鋪滿，防湯汁滲濕餅底。"}
+- id: i_parmesan
+  concept: ing/parmesan
+  label: 帕瑪森乳酪
+  role: 輔料
+  qty: {value: 28, unit: g, raw_text: "1/4 cup (28g) finely shredded Parmesan cheese", evidence: S1, status: sourced}
+- id: i_dried_chili_flakes
+  concept: ing/dried_chili_flakes
+  label: 乾辣椒碎
+  role: 調料
+  optional: true
+  qty: {qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：預設不辣，可選用乾辣椒碎，供嗜辣者於上桌切片後自行撒少許。"}
+states:
+- {id: s_dough_kneaded, label: 揉至光滑柔軟的深盤披薩麵團, role: intermediate}
+- {id: s_dough_risen, label: 發酵至兩倍大的麵團, role: intermediate}
+- {id: s_garlic_sauce_minced, label: 切好的熬醬用蒜末, role: intermediate}
+- {id: s_pork_seasoned, label: 拌好義式香料的豬絞肉, role: intermediate}
+- {id: s_pork_cooked, label: 炒熟放涼的茴香蒜香豬絞肉, role: intermediate}
+- {id: s_tomato_sauce, label: 熬煮濃稠並放涼的番茄醬, role: intermediate}
+- {id: s_pizza_assembled, label: 已壓入厚底深平底鍋並分層鋪料的生披薩, role: intermediate}
+- {id: s_pizza_cooked, label: 鍋煎至底部金黃酥脆且起司融化的深盤披薩, role: intermediate}
+- {id: s_final, label: 芝加哥深盤披薩, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 大碗中放入中筋麵粉、粗玉米粉、速發乾酵母與鹽拌勻，加入軟化無鹽奶油、橄欖油與摸起來微溫不燙手的水揉成團，揉至表面光滑、不黏手
+  inputs: [i_all_purpose_flour, i_cornmeal, i_instant_yeast, i_salt_dough, i_butter, i_olive_oil_dough, i_water]
+  outputs: [s_dough_kneaded]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: "7 minutes", is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵團表面, target: 奶油完全揉入，麵團光滑柔軟、不黏盆壁與雙手, method: 目測與手感}
+  note: "補寫依據：S1 用攪拌機揉 7 分鐘，改為家庭手揉估約 8–10 分鐘（480–600 秒）。"
+- id: a2
+  technique: tech/rest
+  term: 麵團收圓放回大碗，蓋上濕布或蓋子於室溫靜置發酵，直到體積膨脹至約兩倍大
+  inputs: [s_dough_kneaded]
+  outputs: [s_dough_risen]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 5400, max_s: 5400, raw: "1 1/2 hours", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵團體積與彈性, target: 膨脹到約原本兩倍大、手指沾粉輕戳不會立刻彈回, method: 目測與手指輕戳}
+  note: "補寫依據：發酵時間 1.5 小時（5400 秒）直接依 S1 食譜備註採用。"
+- id: a3
+  technique: tech/mince
+  term: 趁麵團發酵時，先將蒜頭剝皮切末分成兩份，其中一份連同小茴香籽、乾奧勒岡、鹽與黑胡椒加入未沖洗的豬絞肉中抓拌均勻；處理完生肉立刻洗淨雙手與刀具
+  inputs: [i_garlic_pork, i_garlic_sauce, i_pork_minced, i_fennel_seed, i_dried_oregano_pork, i_salt_pork, i_black_pepper]
+  outputs: [s_garlic_sauce_minced, s_pork_seasoned]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末與肉餡, target: 蒜末切細分開擺放，香料均勻拌入豬絞肉中, method: 目測}
+  note: "補寫依據：來源未寫切蒜與拌肉時間，依家庭備料速度估 5–6 分鐘；生豬絞肉不沖洗。"
+- id: a4
+  technique: tech/stir_fry
+  term: 炒鍋不放油或乾鍋微熱後，轉中火放入拌好香料的豬絞肉撥散炒熟，盛出瀝去多餘油脂放涼備用
+  inputs: [s_pork_seasoned]
+  outputs: [s_pork_cooked]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬絞肉熟度, target: 絞肉撥成小塊狀且全數轉白褐色、完全不見粉紅生肉、流出的肉汁清澈且表面水分收乾, method: 目測與壓開檢查}
+  note: "補寫依據：S1 直接使用熟義式香腸，台灣家庭改以炒鍋中火將 227 公克豬絞肉撥散炒至全熟，估約 5–7 分鐘。"
+- id: a5
+  technique: tech/simmer
+  term: 湯鍋倒入熬醬用橄欖油，小火爆香蒜末約半分鐘至香氣出來，先關小火力並沿鍋邊慢慢倒入番茄碎罐頭防噴濺，加入乾奧勒岡、砂糖與鹽拌勻，小火熬煮至濃縮一半成濃稠醬汁後關火放涼
+  inputs: [s_garlic_sauce_minced, i_olive_oil_sauce, i_canned_chopped_tomatoes, i_dried_oregano_sauce, i_white_sugar, i_salt_sauce]
+  outputs: [s_tomato_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄醬稠度, target: 水分收掉約一半、醬汁濃稠不稀水，用木勺劃過鍋底會留下一道痕跡再緩慢合攏, method: 目測與攪動手感}
+  note: "補寫依據：S1 僅用現成披薩醬，改為自製番茄醬流程並依約 1 罐（400 公克）份量估算小火熬濃 15–20 分鐘。"
+- id: a6
+  technique: tech/assemble
+  term: 取冷的厚底深平底鍋，倒入抹鍋用橄欖油抹勻鍋底與鍋壁；麵團放進鍋中先沾勻油脂，壓平鋪滿鍋底並沿鍋邊向上壓出約 3 至 4 公分高邊（若麵團回縮先蓋著靜置 10 分鐘再推開）；依序先鋪莫札瑞拉起司片，再鋪炒熟放涼的豬絞肉，最上層鋪上濃稠番茄醬並撒帕瑪森乳酪
+  inputs: [s_dough_risen, i_olive_oil_pan, i_mozzarella, s_pork_cooked, s_tomato_sauce, i_parmesan]
+  outputs: [s_pizza_assembled]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餅皮與層次, target: 餅皮均勻服貼鍋底並立起約 3 至 4 公分高邊，起司在最底層、絞肉在中層、番茄醬與乳酪在最上層, method: 目測}
+  note: "補寫依據：S1 寫入模靜置鬆弛再鋪料，合計壓皮、鬆弛與分層組裝約 10–15 分鐘。"
+- id: a7
+  technique: tech/pan_fry
+  term: 蓋上鍋蓋放上瓦斯爐，開極小火（微火）慢煎 18 至 22 分鐘，每隔 5 至 6 分鐘轉動一下鍋身讓底部受熱均勻；中途若鍋蓋內凝結過多水氣，掀蓋擦乾鍋蓋再蓋回以免水滴落
+  inputs: [s_pizza_assembled]
+  outputs: [s_pizza_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/very_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 1080, max_s: 1320, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餅底色澤與起司狀態, target: 用鍋鏟輕掀餅邊看到底部呈金黃酥脆、側邊麵皮定型不生黏，底層莫札瑞拉起司完全融化且頂層番茄醬冒熱氣, method: 鍋鏟掀邊目測}
+  note: "補寫依據：S1 原為放入預熱機器烘烤，依家庭爐具條件改為厚底深平底鍋加蓋微火慢煎 18–22 分鐘（1080–1320 秒）。"
+- id: a8
+  technique: tech/rest
+  term: 關火後在鍋中靜置 5 分鐘讓起司略為定型，用鍋鏟沿鍋邊輕輕鬆開一圈再滑出至砧板切塊，依個人口味於上桌後另外撒少許乾辣椒碎
+  inputs: [s_pizza_cooked, i_dried_chili_flakes]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: "10 minutes", is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面狀態, target: 餅底酥脆不沾鍋，切開時起司拉絲不致全部流出散開, method: 目測與切分}
+  note: "補寫依據：S1 原寫靜置 10 分鐘，本家常爐上版改為靜置 5 分鐘再脫鍋切片，合計約 5–7 分鐘（300–420 秒）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱分切享用；未吃完的放涼後密封冷藏，兩天內覆熱食用（放回平底鍋加蓋微火烘熱至起司回軟、餅底回酥）, method: null, evidence: null, note: "補寫依據：起司與肉類餡料需徹底煮熟並趁熱食用，剩餘披薩應冷藏保存並充分復熱。"}
+  sensory_target: {color: 餅邊與餅底金黃微焦、頂層番茄醬深紅油亮帶起司粉金黃, taste: 奶油餅皮麥香濃郁，番茄醬酸甜蒜香與茴香豬絞肉鹹香融合, texture: 外層與底部酥脆、內層鬆軟，起司牽絲濃郁且切塊能站立不散}
+notes: {total_min: '166', time_basis: "補寫依據：揉麵 9 分鐘＋發酵 90 分鐘＋切蒜拌肉 5 分鐘＋炒熟豬絞肉 6 分鐘＋熬濃番茄醬 18 分鐘＋鋪餅與組裝 12 分鐘＋極小火加蓋慢煎 20 分鐘＋靜置切片 6 分鐘，各步驟加總為 166 分鐘（實際操作可在麵團發酵期間同時炒肉與熬醬，總耗時約 135 分鐘），屬週末菜。"}

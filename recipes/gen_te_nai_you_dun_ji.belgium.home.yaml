@@ -1,0 +1,245 @@
+schema_version: '1.0'
+recipe:
+  id: gen_te_nai_you_dun_ji.belgium.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/gen_te_nai_you_dun_ji
+  name:
+    zh_hant: 根特奶油燉雞
+    zh_hans: 根特奶油炖鸡
+    en: "Ghent-Style Chicken Waterzooi, Home Style"
+  variant: 家常版
+  summary: 帶骨雞腿塊在白酒、百里香與月桂葉雞高湯中慢煮至熟透，再將奶油炒軟並裹上麵粉的韭蔥、紅蘿蔔、西洋芹與洋蔥倒入過濾後的熱高湯，同馬鈴薯小火燉軟，起鍋前離火微溫拌入蛋黃、鮮奶油與檸檬汁讓湯汁濃滑，撒上巴西里碎即可享用。
+  cuisine:
+  - {id: cuisine/belgian, basis: "源自比利時法蘭德斯地區根特的經典料理，以雞肉、韭蔥、紅蘿蔔、芹菜、馬鈴薯與蛋黃鮮奶油勾濃高湯為特色。", claim: primary, evidence: S1}
+  - {id: region/belgium, basis: "比利時根特地方名菜，台灣家庭使用超市買得到的韭蔥、西洋芹、帶骨雞腿與鮮奶油即可在瓦斯爐上完成。", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源明寫為 4 人份（4 pers.），全部材料份量皆依主來源 4 人份採用。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Recept voor Gentse waterzooi | Colruyt"
+    url: "https://www.colruyt.be/nl/recepten/gentse-waterzooi-0"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源（4 人份）：提供完整材料份量與做法，含水、白酒、高湯塊、百里香、月桂葉、奶油炒蔬菜裹麵粉、馬鈴薯慢燉與蛋黃鮮奶油檸檬汁調濃湯步驟。"
+  - id: S3
+    title: "Belgian Waterzooi Chicken"
+    url: "https://junedarville.com/waterzooi.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證來源：對照雞腿肉帶骨燉煮，以及先舀熱湯進碗與蛋黃鮮奶油拌勻回溫再倒回極小火鍋中的防結塊技巧。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 帶骨雞腿
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "800 g borstfilets van braadkip (beenhouwerij)", evidence: S1, status: inferred, note: "補寫依據：主來源為 800 公克去骨雞胸肉，台灣家常版改用同重量 800 公克帶骨雞腿塊（約 2–3 隻切塊）久煮較嫩不柴；亦可用原本的雞胸肉。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 500, unit: g, raw_text: "500 g krielaardappelen", evidence: S1, status: sourced}
+- id: i_leek
+  concept: ing/leek
+  label: 韭蔥（白段）
+  role: 輔料
+  qty: {value: 3, unit: stalk, raw_text: "3 preiwitten", evidence: S1, status: sourced, note: "補寫依據：台灣超市有售韭蔥；若買不到可用 2 支青蒜白段搭配半顆洋蔥替代，亦可直接用原本的進口韭蔥。"}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: "3 wortelen", evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 5, unit: stalk, raw_text: "5 stengels groene selder", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 ui", evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 6, unit: stalk, raw_text: "6 takjes verse peterselie", evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 調料
+  qty: {value: 0.5, unit: piece, raw_text: "1 citroen", evidence: S1, status: inferred, note: "主來源列 1 顆；起鍋擠汁用半顆已足夠，另半顆可切角上桌。"}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 蛋黃
+  role: 芡粉
+  qty: {value: 1, unit: piece, raw_text: "1 eidooier", evidence: S1, status: sourced}
+- id: i_fresh_cream
+  concept: ing/fresh_cream
+  label: 鮮奶油
+  role: 調料
+  qty: {value: 200, unit: ml, raw_text: "2 dl lichte room", evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: "1 el bloem", evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "1 el boter", evidence: S1, status: sourced}
+- id: i_bouillon_cube
+  concept: ing/bouillon_cube
+  label: 雞高湯塊
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: "2 blokjes kippenbouillon", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: "1,5 L water", evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/dry_white_wine
+  label: 不甜的白葡萄酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: "2 dl droge witte wijn", evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 blad laurier", evidence: S1, status: sourced}
+- id: i_dried_thyme
+  concept: ing/dried_thyme
+  label: 乾百里香
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 kl tijm (gedroogd)", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 適量, raw_text: "zwarte peper", evidence: S1, status: inferred, note: "補寫依據：主來源只列 zwarte peper 未標克數，依一般家常湯品約半小匙（約 1 公克）起鍋前調味。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: g, qualitative: 適量, raw_text: "zout", evidence: S1, status: inferred, note: "補寫依據：雞高湯塊本身含鹽，主來源未標鹽量，起鍋前試喝後再酌補約半小匙（約 2 公克）。"}
+states:
+- {id: s_chicken_prepped, label: 擦乾水分的帶骨雞腿塊, role: intermediate}
+- {id: s_veg_aromatics_cut, label: 切好的洋蔥、韭蔥、紅蘿蔔與西洋芹, role: intermediate}
+- {id: s_potato_cut, label: 切塊泡水的馬鈴薯, role: intermediate}
+- {id: s_parsley_stems, label: 巴西里菜梗, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的巴西里葉, role: intermediate}
+- {id: s_lemon_juice, label: 擠好的檸檬汁, role: intermediate}
+- {id: s_aromatic_broth_boiling, label: 煮滾的白酒香草雞高湯, role: intermediate}
+- {id: s_chicken_cooked, label: 煮熟去皮的帶骨雞腿塊, role: intermediate}
+- {id: s_broth_strained, label: 濾掉香料渣的熱雞高湯, role: intermediate}
+- {id: s_veg_floured, label: 奶油炒軟並裹上麵粉的蔬菜, role: intermediate}
+- {id: s_soup_base, label: 拌入高湯煮稠的蔬菜湯底, role: intermediate}
+- {id: s_stew_potato_tender, label: 馬鈴薯煮軟的蔬菜雞湯鍋, role: intermediate}
+- {id: s_liaison, label: 拌勻的蛋黃鮮奶油檸檬汁, role: intermediate}
+- {id: s_final, label: 根特奶油燉雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "生帶骨雞腿塊不沖洗，直接用餐巾紙擦乾表面；紅蘿蔔與西洋芹切條段、韭蔥白段剖開洗淨細沙切圈、洋蔥切細丁、馬鈴薯刷洗去皮切一口塊並泡冷水防變色、巴西里分開菜梗與葉片切碎，半顆檸檬擠汁備用"
+  inputs: [i_chicken_leg, i_carrot, i_celery, i_leek, i_onion, i_potato, i_parsley, i_lemon]
+  outputs: [s_chicken_prepped, s_veg_aromatics_cut, s_potato_cut, s_parsley_stems, s_parsley_chopped, s_lemon_juice]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿與蔬菜, target: "生雞腿擦乾無積水（生熟砧板刀具分開使用），蔬菜條段大小相近、韭蔥無泥沙，馬鈴薯泡在清水中未變褐", method: 目測}
+  note: "補寫依據：主來源未單獨拆分備料分鐘數，依切洗多種蔬菜與擦乾雞腿估計 15 分鐘；生雞不沖洗並依 S1 切出大小相近條段。"
+- id: a2
+  technique: tech/boil_water
+  term: "湯鍋倒入清水與不甜的白葡萄酒，放入雞高湯塊、乾百里香、月桂葉與巴西里菜梗，開大火煮沸至高湯塊完全融化"
+  inputs: [i_water, i_white_wine, i_bouillon_cube, i_dried_thyme, i_bay_leaf, s_parsley_stems]
+  outputs: [s_aromatic_broth_boiling]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "Breng 1,5 L water aan de kook met de witte wijn, de tijm, laurier, de peterselie en de kippenbouillonblokjes.", evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內湯面, target: "湯汁大滾冒熱氣，雞高湯塊完全溶散無顆粒，飄出香草與白酒清香", method: 目測與聞香}
+  note: "補寫依據：主來源寫煮沸但未標時間，1.7 公升液體在家庭瓦斯爐大火約 5–7 分鐘煮滾（取 6 分鐘計）。"
+- id: a3
+  technique: tech/simmer_covered
+  term: "沿鍋邊輕輕滑入擦乾的帶骨雞腿塊防噴濺，再次微滾後撇除浮沫，蓋上鍋蓋轉小火慢煮至雞肉熟透；夾出雞腿塊檢查最厚處切開肉汁清澈、不見粉紅後剝除多餘雞皮備用，熱高湯過濾香料渣倒入大碗"
+  inputs: [s_aromatic_broth_boiling, s_chicken_prepped]
+  outputs: [s_chicken_cooked, s_broth_strained]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "dek af en laat ± 20 min. zachtjes sudderen.", evidence: S1}
+    duration: {min_s: 1200, max_s: 1500, raw: "± 20 min.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿最厚處, target: "筷子能輕鬆刺穿至骨邊，切開最厚處肉色全白不見粉紅、流出的肉汁清澈無血水", method: "筷子測試與切開目測"}
+  - {observe: 雞高湯, target: "濾淨月桂葉與香草梗，湯色金黃清亮", method: 目測}
+  note: "補寫依據：主來源煮雞胸肉為約 20 分鐘，本案改用帶骨雞腿塊設定 20–25 分鐘（平均約 22 分鐘），並補足生雞熟度判斷與濾湯動作。"
+- id: a4
+  technique: tech/sweat
+  term: "雞腿慢煮期間，在另一口爐的炒鍋中開中小火融化奶油，先下洋蔥丁炒至透明軟香，再倒入韭蔥、紅蘿蔔與西洋芹小火拌炒至變軟出甜（不炒焦上色），撒入中筋麵粉拌炒均勻裹住蔬菜"
+  inputs: [i_butter, s_veg_aromatics_cut, i_flour]
+  outputs: [s_veg_floured]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_low, raw: "Smelt ondertussen 1 el boter in een kookpan en stoof de ui glazig. Voeg de preiringen en de wortel- en selderreepjes toe en laat 10 min. zachtjes stoven. Bestrooi met de bloem en meng alles goed door elkaar.", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "10 min.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蔬菜與麵粉, target: "洋蔥透明、蔬菜邊緣變軟有光澤且不焦黃，麵粉均勻裹附蔬菜不見乾白粉塊", method: 目測}
+  note: "補寫依據：主來源於煮雞肉期間同步進行（「Smelt ondertussen...」），炒洋蔥與麵粉另計共約 10–12 分鐘，不額外拉長總工時。"
+- id: a5
+  technique: tech/simmer
+  term: "把裹上麵粉的蔬菜移入空出的湯鍋，沿鍋邊分次慢慢倒入過濾好的熱雞高湯，邊倒邊攪拌防熱湯噴濺與結塊，中火煮至微滾並略微滑稠"
+  inputs: [s_veg_floured, s_broth_strained]
+  outputs: [s_soup_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "Giet de bouillon door een zeef over de groentjes. Roer goed om tot de soep lichtjes gaat binden.", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯底質地, target: "麵粉完全溶入高湯無結塊，湯面開始冒小泡且呈現微滑光澤", method: "目測與攪動手感"}
+  note: "補寫依據：主來源未寫此步驟秒數，1.5 公升以上熱高湯分次沖入炒鍋或湯鍋並煮至微稠約 3–4 分鐘（取 3 分鐘計）。"
+- id: a6
+  technique: tech/simmer
+  term: "加入瀝乾水的馬鈴薯塊，轉小火、鍋蓋留縫慢煮至馬鈴薯熟軟透心"
+  inputs: [s_soup_base, s_potato_cut]
+  outputs: [s_stew_potato_tender]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Voeg de krielaardappelen in de schil toe en laat 20 min. sudderen op een zacht vuurtje.", evidence: S1}
+    duration: {min_s: 1200, max_s: 1200, raw: "20 min.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 馬鈴薯塊, target: "筷子能輕鬆穿透馬鈴薯中心，口感綿軟但不碎散糊湯", method: 筷子測試}
+  note: "補寫依據：主來源明寫小火慢煮 20 分鐘，完全依來源採用。"
+- id: a7
+  technique: tech/combine
+  term: "馬鈴薯快煮好時，在大碗裡把蛋黃、鮮奶油與擠好的檸檬汁徹底打勻成滑順蛋奶液"
+  inputs: [i_egg_yolk, i_fresh_cream, s_lemon_juice]
+  outputs: [s_liaison]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗中蛋奶液, target: "蛋黃與鮮奶油、檸檬汁完全融合成均勻淡黃色滑順液體，無蛋黃塊", method: 目測}
+  note: "補寫依據：主來源寫在煮馬鈴薯期間同時拌勻（「Klop ondertussen de eidooier met de room los...」），估計操作約 2 分鐘、不佔額外總工時。"
+- id: a8
+  technique: tech/emulsify
+  term: "湯鍋先離火（或轉最微火）待湯面停止沸騰，先舀兩湯杓熱湯進蛋奶碗裡快速攪勻回溫，再將蛋奶液沿鍋邊慢慢倒回鍋中並放回熟雞腿塊，極小火輕拌溫熱讓湯變濃滑（切勿煮滾防蛋黃結塊），以鹽與黑胡椒調味，最後撒上巴西里碎"
+  inputs: [s_stew_potato_tender, s_liaison, s_chicken_cooked, s_parsley_chopped, i_salt, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: "Roer samen met de kippenreepjes door de groentebouillon en kruid naar smaak met peper en zout. Werk af met de fijngesnipperde peterselie.", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁與雞肉, target: "湯汁呈象牙乳黃色、滑順微稠無蛋花結塊，雞肉溫熱熟透，鹹度與酸香平衡、巴西里翠綠浮面", method: "目測與試喝"}
+  note: "補寫依據：依主來源與 S3 補齊蛋奶回溫防結塊與極小火不煮滾手法，溫熱調味約 3–4 分鐘（取 4 分鐘計）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: "趁熱盛入深盤或湯碗，建議當餐吃完；若有剩餘需放涼後密封冷藏，兩天內以小火慢慢加熱至微滾熟透再吃，不可大火猛滾或冷凍（避免奶水與蛋奶油水分離）", method: null, evidence: null, note: "補寫依據：含蛋黃與鮮奶油的燉菜易因冷凍或高溫久煮油水分離，依家常食安與保存原則補寫。"}
+  sensory_target: {color: "湯色乳白帶淡金光澤，橘紅蘿蔔、翠綠韭蔥西洋芹與巴西里碎點綴其間", taste: "雞高湯鮮甜融合白酒果酸與檸檬清香，奶香溫潤而不膩口", texture: "湯汁微稠滑順無顆粒，帶骨雞腿軟嫩多汁，馬鈴薯綿軟、蔬菜清甜"}
+notes: {total_min: '70', time_basis: "補寫依據：備料切菜 15 分鐘＋煮滾香料雞高湯 6 分鐘＋小火慢煮雞腿塊（期間同步用另一口鍋炒軟蔬菜與麵粉）22 分鐘＋拌入高湯煮稠 3 分鐘＋加馬鈴薯慢煮 20 分鐘（期間同步調好蛋奶液）＋回溫拌入蛋奶液與雞腿溫熱調味 4 分鐘，合計 70 分鐘；超過 30 分鐘，屬週末菜。"}

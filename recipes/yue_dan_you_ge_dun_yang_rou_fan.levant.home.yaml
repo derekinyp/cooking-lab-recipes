@@ -1,0 +1,280 @@
+schema_version: '1.0'
+recipe:
+  id: yue_dan_you_ge_dun_yang_rou_fan.levant.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/yue_dan_you_ge_dun_yang_rou_fan
+  name:
+    zh_hant: 約旦優格燉羊肉飯
+    zh_hans: 约旦優格炖羊肉饭
+    en: "Mansaf, Home Style"
+  variant: 家常版
+  summary: 帶骨羊肉塊冷水汆燙去浮沫後，煎香並與洋蔥、月桂葉、豆蔻及多香果小火慢燉至軟嫩，高湯一部分用來電鍋煮薑黃奶油飯，另一部分調入以希臘優格、玉米粉與檸檬汁打勻的醬汁，微滾燉煮入味，盛盤撒上乾炒杏仁片與巴西里。
+  cuisine:
+  - {id: cuisine/levantine, basis: "黎凡特代表菜「曼薩夫」，以香料燉煮帶骨羊肉、優格醬汁與薑黃飯及堅果組合而成，具典型黎凡特風味。", claim: primary, evidence: S1}
+  - {id: region/levant.jordan, basis: "約旦國菜，傳統使用發酵乾優格球燉羊配薑黃飯，台灣家庭改以超市買得到的無糖希臘優格與檸檬汁調出酸香醬汁。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：S1 原食譜為 8 人份，本版依 4 人份等比例減半（0.5 倍）換算，主料帶骨羊肉 800 公克與生米 1.5 美式量杯約合 4 人份主餐。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Jordanian Mansaf (Lamb with Jameed) - Hungry Paprikas"
+    url: "https://www.hungrypaprikas.com/mansaf/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，包含帶骨羊肩肉、香料、中粒米、薑黃粉、杏仁、巴西里與附註中無乾優格球時的優格玉米粉替代配方；份量依 8 人份減半換算為 4 人份。"
+  - id: S2
+    title: "Traditional Jordanian Mansaf Recipe - The Hint of Rosemary"
+    url: "https://thehintofrosemary.com/mansaf/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣為 4 人份約旦燉羊肉飯做法，確認燉羊高湯加入整顆洋蔥與多香果風味，並作為米飯與堅果配搭流程對照；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_lamb
+  concept: ing/lamb
+  label: 帶骨羊肉塊
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "1½-2 kilogram bone-in lamb shoulder, cut into medium sized pieces", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 8 人份（取中間值 1.6 公斤）依 4 人份減半換算為 800 公克；台灣可買帶骨羊肩肉或帶骨羊肉塊。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "2 tablespoons olive oil or ghee", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 2 大匙依 4 人份減半為 1 大匙，煎羊肉上色用。"}
+- id: i_water_lamb
+  concept: ing/water
+  label: 水（燉煮羊肉用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: "water to cover lamb", evidence: S1, status: inferred, note: "補寫依據：S1 原文為水淹過羊肉；考量 800 公克帶骨羊肉燉煮 1.5–2 小時蒸發量，並需留出煮飯與調優格醬的高湯，估約 1500 毫升（約 6 杯多）。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 未單獨列洋蔥，依台灣家常燉羊去腥需求及 S2 做法補入中型洋蔥 1 顆。"}
+- id: i_cardamom
+  concept: ing/cardamom
+  label: 豆蔻（綠豆蔻莢）
+  role: 香料
+  qty: {value: 5, unit: piece, raw_text: "10 cardamom pods", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 10 顆依 4 人份減半為 5 顆。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: "5 bay leaves", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 5 片依 4 人份減半四捨五入為 3 片。"}
+- id: i_cinnamon_stick
+  concept: ing/cinnamon_stick
+  label: 肉桂棒
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "1 cinnamon stick", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 1 根依 4 人份減半為半根（約一小段）。"}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: "1 tablespoon black peppercorns", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 1 大匙依 4 人份減半為 0.5 大匙（即 1.5 小匙）。"}
+- id: i_allspice
+  concept: ing/allspice
+  label: 整粒多香果
+  role: 香料
+  optional: true
+  qty: {value: 4, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依黎凡特燉羊常見香料與去腥需求補入整粒多香果 4 粒，沒有亦可略過。"}
+- id: i_salt_lamb
+  concept: ing/salt
+  label: 鹽（燉羊肉用）
+  role: 調料
+  qty: {value: 0.75, unit: tsp, raw_text: "1½ teaspoons salt", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 1.5 小匙依 4 人份減半為 3/4 小匙。"}
+- id: i_rice
+  concept: ing/medium_grain_rice
+  label: 白米（中粒米）
+  role: 主料
+  qty: {value: 1.5, unit: cup, raw_text: "3 cups medium grain rice (Egyptian rice), washed and soaked for 30 minutes (see notes)", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 3 美式量杯依 4 人份減半為 1.5 杯（約合台灣電鍋量米杯 2 杯）；台灣一般白米即屬中粒米。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（煮飯用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "2 tablespoons olive oil or ghee", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 2 大匙依 4 人份減半為 1 大匙，改用台灣超市易買的奶油（也可以用橄欖油或酥油）。"}
+- id: i_turmeric
+  concept: ing/ground_turmeric
+  label: 薑黃粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "¼ teaspoon turmeric", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 1/4 小匙，4 人份可取 1/8 至 1/4 小匙讓米飯色澤均勻金黃。"}
+- id: i_salt_rice
+  concept: ing/salt
+  label: 鹽（煮飯用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: "2 teaspoons salt", evidence: S1, status: inferred, note: "補寫依據：S1 原食譜 2 小匙減半為 1 小匙，考量本版羊肉高湯已加鹽且之後還會淋鹹香優格醬，降為 0.5 小匙避免過鹹。"}
+- id: i_greek_yogurt
+  concept: ing/greek_yogurt
+  label: 無糖濃稠希臘優格
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: "500 grams liquid jameed, see notes", evidence: S1, status: inferred, note: "補寫依據：S1 原食譜 500 公克液態發酵優格醬依 4 人份減半為 250 公克（約 1 杯），台灣買不到乾優格球，依 S1 附註替代原則改以無糖濃稠希臘優格製作；也可以用原本的乾優格球。"}
+- id: i_water_yogurt
+  concept: ing/water
+  label: 冷開水（調勻優格用）
+  role: 液體
+  qty: {value: 60, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：希臘優格質地較濃稠，先加約 1/4 杯（4 大匙）冷開水與玉米粉拌勻，下鍋才不易結塊。"}
+- id: i_cornstarch
+  concept: ing/starch
+  label: 玉米粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: "2 tablespoons cornstarch", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 2 大匙依 4 人份減半為 1 大匙，幫助希臘優格加熱時穩定不易油水分離。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬（擠汁用）
+  role: 調料
+  qty: {value: 0.5, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 附註優格替代配方使用 1/4 小匙檸檬酸模擬發酵酸度，台灣家庭改以半顆新鮮檸檬擠汁（約 1 大匙）替代。"}
+- id: i_salt_yogurt
+  concept: ing/salt
+  label: 鹽（優格醬用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依 S1 附註優格替代配方 1 小匙鹽減半為 0.5 小匙；傳統乾優格球原本偏鹹，無糖希臘優格無鹽需額外調味。"}
+- id: i_almond
+  concept: ing/almond
+  label: 杏仁片
+  role: 輔料
+  qty: {value: 0.25, unit: cup, raw_text: "½ cup blanched almonds, toasted in olive oil to golden brown", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 1/2 杯依 4 人份減半為 1/4 杯（約一小把）；也可以用松子替代。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 0.25, unit: cup, raw_text: "½ cup parsley, chopped", evidence: S1, status: sourced, note: "補寫依據：S1 原食譜 1/2 杯切碎依 4 人份減半為 1/4 杯（約 2 小株切碎）。"}
+states:
+- {id: s_lamb_prepped, label: 擦乾備好的帶骨羊肉塊, role: intermediate}
+- {id: s_aromatics_prepped, label: 切塊洋蔥與拍裂豆蔻, role: intermediate}
+- {id: s_lemon_juice, label: 榨好的新鮮檸檬汁, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的巴西里, role: intermediate}
+- {id: s_rice_soaked, label: 洗淨浸泡的白米, role: intermediate}
+- {id: s_lamb_blanched, label: 冷水汆燙去沫並擦乾的羊肉塊, role: intermediate}
+- {id: s_lamb_seared, label: 表面煎上色的羊肉塊, role: intermediate}
+- {id: s_lamb_cooked, label: 燉軟的帶骨羊肉塊, role: intermediate}
+- {id: s_lamb_broth_rice, label: 濾淨留作煮飯用的羊肉高湯, role: intermediate}
+- {id: s_lamb_broth_sauce, label: 濾淨留作優格醬底的羊肉高湯, role: intermediate}
+- {id: s_turmeric_rice, label: 煮熟撥鬆的薑黃奶油飯, role: intermediate}
+- {id: s_yogurt_slurry, label: 拌勻滑順的希臘優格玉米粉漿, role: intermediate}
+- {id: s_yogurt_sauce_hot, label: 煮至微滾不分離的熱優格醬汁, role: intermediate}
+- {id: s_lamb_in_yogurt, label: 回鍋燉入味的優格羊肉, role: intermediate}
+- {id: s_almond_toasted, label: 乾炒至金黃香酥的杏仁片, role: intermediate}
+- {id: s_final, label: 約旦優格燉羊肉飯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 帶骨羊肉塊用餐巾紙擦乾表面不沖洗；洋蔥去皮切大塊，豆蔻輕拍裂開，檸檬對切擠汁，巴西里洗淨擦乾切碎；白米洗淨後加清水浸泡約 30 分鐘備用
+  inputs: [i_lamb, i_onion, i_cardamom, i_lemon, i_parsley, i_rice]
+  outputs: [s_lamb_prepped, s_aromatics_prepped, s_lemon_juice, s_parsley_chopped, s_rice_soaked]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊肉與備料, target: 生羊肉表面乾爽無多餘血水、洋蔥成大塊、豆蔻外殼略裂、巴西里細碎、白米已洗淨泡水, method: 目測}
+  note: "補寫依據：S1 說明中粒米需洗淨浸泡 30 分鐘，實際操作可在備料時先泡米並與後續汆燙、燉羊前半段重疊；切配與榨汁動作約需 10 分鐘。"
+- id: a2
+  technique: tech/blanch
+  term: 湯鍋放入羊肉塊與冷水至淹過肉面，大火煮滾後轉中火續滾 3 分鐘逼出浮沫血水，撈出羊肉塊瀝乾並用紙巾再次擦乾，倒掉汆燙水並將湯鍋洗淨擦乾
+  inputs: [s_lamb_prepped]
+  outputs: [s_lamb_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋面浮沫與羊肉, target: 表面血沫已逼出、肉色轉白，撈起後表面擦乾防下步驟噴濺, method: 目測}
+  note: "補寫依據：S1 直接煎肉，依台灣家常去羊騷味與清湯需求補入冷水下鍋汆燙去浮沫步驟，煮至滾再燙 3 分鐘與撈起擦乾合計約 8–10 分鐘（取 9 分鐘）。"
+- id: a3
+  technique: tech/sear
+  term: 擦乾的湯鍋倒入橄欖油中火燒熱，放入擦乾水分的羊肉塊，每面煎約 2 分鐘至表面呈淺金黃色（若油微濺可將鍋蓋半掩遮擋）
+  inputs: [s_lamb_blanched, i_olive_oil]
+  outputs: [s_lamb_seared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "In a large pot over medium heat, add the 2 tablespoons olive oil or ghee. Once hot, sear the lamb pieces for 2-3 minutes on each side until lightly golden.", evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: "2-3 minutes on each side", is_guide: false, status: sourced}
+  completion:
+  - {observe: 羊肉表面, target: 兩面呈淺金黃焦香、鍋底帶出油脂香氣, method: 目測}
+  note: "補寫依據：煎上色時間照 S1 每面 2–3 分鐘，共約 5–6 分鐘（取 5 分鐘）；提醒表面擦乾與半蓋鍋蓋防油濺。"
+- id: a4
+  technique: tech/simmer_covered
+  term: 鍋中加入洋蔥塊、拍裂的豆蔻、月桂葉、肉桂棒、黑胡椒粒、整粒多香果與鹽，沿鍋邊緩緩倒入水防噴濺，大火煮滾後撇除殘沫，蓋上鍋蓋轉小火慢燉 1.5–2 小時至羊肉軟嫩；撈出羊肉塊蓋碗保溫，將高湯濾出香料渣後留出約 1.5 杯煮飯用，其餘約 1.5 杯留作優格醬底
+  inputs: [s_lamb_seared, s_aromatics_prepped, i_bay_leaf, i_cinnamon_stick, i_black_peppercorn, i_allspice, i_salt_lamb, i_water_lamb]
+  outputs: [s_lamb_cooked, s_lamb_broth_rice, s_lamb_broth_sauce]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Cover with water and add the whole spices. Cook for 1 ½ hours until tender.", evidence: S1}
+    duration: {min_s: 5400, max_s: 7200, raw: "1.5-2 hours", is_guide: false, status: sourced}
+  completion:
+  - {observe: 帶骨羊肉塊熟度, target: 筷子能輕鬆穿透肉塊最厚處，切開中心不見粉紅且肉汁清澈, method: 筷子測試與切開檢視}
+  - {observe: 濾出的羊肉高湯, target: 湯色清澈帶金黃香料香，分出煮飯與調醬兩份備用, method: 目測}
+  note: "補寫依據：S1 說明爐火慢燉需 1.5–2 小時至肉質軟嫩脫骨，取中間值 105 分鐘納入總時間計算；中途若見水量減少過快可補少許熱水。"
+- id: a5
+  technique: tech/boil
+  term: 浸泡好的白米瀝乾放入電鍋內鍋，加入留好的 1.5 杯羊肉高湯、奶油、薑黃粉與鹽拌勻，外鍋加 1 杯水按下開關煮飯，開關跳起後不掀蓋續燜 10 分鐘再輕輕撥鬆
+  inputs: [s_rice_soaked, s_lamb_broth_rice, i_butter, i_turmeric, i_salt_rice]
+  outputs: [s_turmeric_rice]
+  tool: tool/electric_cooker
+  params:
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 薑黃奶油飯, target: 米粒均勻染成金黃色、熟透飽滿不夾生且粒粒分明, method: 目測與試吃一粒米}
+  note: "補寫依據：S1 用湯鍋煮 20 分鐘再燜，本版改用台灣家庭電鍋烹煮，外鍋 1 杯水跳起加上續燜 10 分鐘合計約 25–30 分鐘（取 25 分鐘）；電鍋步驟不寫火力。"
+- id: a6
+  technique: tech/combine
+  term: 取大碗放入無糖濃稠希臘優格、冷開水、玉米粉、檸檬汁與鹽，用湯匙或打蛋器徹底拌勻至完全滑順無粉粒
+  inputs: [i_greek_yogurt, i_water_yogurt, i_cornstarch, s_lemon_juice, i_salt_yogurt]
+  outputs: [s_yogurt_slurry]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 優格醬糊, target: 玉米粉完全化開、質地細緻滑順沒有白色顆粒, method: 目測與攪拌手感}
+  note: "補寫依據：S1 使用調理機打勻液態優格與玉米粉，台灣家庭以大碗手拌希臘優格、少許水、玉米粉與檸檬汁至均勻約 3–4 分鐘（取 3 分鐘）。"
+- id: a7
+  technique: tech/simmer
+  term: 將留作醬底的羊肉高湯倒入湯鍋後先離火（或關火降溫至不沸騰），一邊沿單方向攪拌一邊緩緩倒入調勻的希臘優格醬；拌勻後回到瓦斯爐開小火，保持單方向持續攪拌約 5 分鐘至鍋邊冒細小微泡、醬汁微微濃稠滑順，切忌大滾以免油水分離
+  inputs: [s_lamb_broth_sauce, s_yogurt_slurry]
+  outputs: [s_yogurt_sauce_hot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "let boil for 5 minutes over medium heat", evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: "5 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 優格醬汁狀態, target: 鍋邊剛冒細微氣泡、質地均勻乳化濃稠且完全沒有起沙或油水分離, method: 目測}
+  note: "補寫依據：S1 寫煮 5 分鐘，考量希臘優格比發酵乾優格更怕高溫沸騰結塊，改為先離火倒入高湯拌勻再以小火單方向攪拌煮至微滾（不可大滾），約 5–6 分鐘（取 5 分鐘）。"
+- id: a8
+  technique: tech/simmer
+  term: 把燉軟的帶骨羊肉塊放回微滾的優格醬汁中，維持小火慢燉 15–20 分鐘（途中偶爾沿同一方向輕推鍋底防沾黏，依然不可大滾），讓羊肉吸飽酸香奶味
+  inputs: [s_yogurt_sauce_hot, s_lamb_cooked]
+  outputs: [s_lamb_in_yogurt]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Add the cooked lamb to the boiling sauce and allow them to cook together for 10 minutes on medium heat. Do not bring to a boil.", evidence: S1}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊肉與醬汁, target: 羊肉熱透入味、優格醬汁能滑順附著在肉面且無水乳分離, method: 目測與試吃一口醬汁調整鹹度}
+  note: "補寫依據：S1 寫入醬汁續煮 10 分鐘且不可大滾，本版依家常入味標準延長至小火 15–20 分鐘（取 18 分鐘）。"
+- id: a9
+  technique: tech/dry_fry
+  term: 平底鍋不放油開小火，倒入杏仁片不斷輕晃或翻炒至表面呈金黃微酥、散發堅果焦香後立刻盛出攤涼
+  inputs: [i_almond]
+  outputs: [s_almond_toasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 杏仁片色澤, target: 均勻轉為金黃色且香氣飄出，邊緣未焦黑, method: 目測與聞香}
+  note: "補寫依據：S1 用橄欖油煎杏仁，本版依少油家常習慣改為平底鍋小火乾炒，約 3–4 分鐘（取 3 分鐘）。"
+- id: a10
+  technique: tech/plate
+  term: 大深盤鋪上熱騰騰的薑黃奶油飯，上方擺放優格燉羊肉塊，淋少許熱優格醬汁並撒上金黃杏仁片與切碎的巴西里，剩餘優格醬汁另外裝碗附在盤旁隨食淋用
+  inputs: [s_turmeric_rice, s_lamb_in_yogurt, s_almond_toasted, s_parsley_chopped]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與擺盤, target: 飯粒金黃蓬鬆、羊肉排於上方、堅果與翠綠巴西里均勻點綴，熱優格醬汁另碗附上, method: 目測}
+  note: "補寫依據：S1 底部鋪中東薄餅，本版依台灣家庭常見吃法直接盛飯擺肉、堅果與巴西里並旁附優格醬汁，盛盤約 2–3 分鐘（取 2 分鐘）。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 趁熱淋上熱優格醬汁享用；未吃完的羊肉與優格醬放涼後密封冷藏，兩天內復熱時用小火邊攪拌邊加熱至微滾熟透再吃，勿大火煮沸以免油水分離, method: null, evidence: null, note: "補寫依據：羊肉與乳製品醬汁皆需趁熱食用或冷藏妥善保存，復熱時不可大滾。"}
+  sensory_target: {color: 米飯金奶油亮、優格醬潔白濃稠、杏仁金黃、巴西里翠綠, taste: 溫潤肉香帶著豆蔻與肉桂幽香，優格醬微酸鹹香解膩, texture: 羊肉用筷子一撥即開、米飯粒粒分明帶奶油香、杏仁片脆口}
+notes: {total_min: '185', time_basis: "補寫依據：備料切配 10 分鐘＋冷水汆燙羊肉 9 分鐘＋煎香羊肉 5 分鐘＋小火慢燉羊肉高湯 105 分鐘＋電鍋煮薑黃奶油飯 25 分鐘＋調勻優格玉米粉漿 3 分鐘＋離火拌湯再小火煮微滾 5 分鐘＋羊肉回鍋慢燉入味 18 分鐘＋平底鍋乾炒杏仁片 3 分鐘＋盛盤 2 分鐘，合計 185 分鐘（實際操作時泡米、煮飯與乾炒杏仁可和燉煮步驟並進），屬週末菜。"}

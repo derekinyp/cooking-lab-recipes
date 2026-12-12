@@ -184,7 +184,7 @@ def dish_features(ctx: Ctx, m) -> dict:
         key12 = sub
     elif g == "台灣家常":
         key12 = "台灣家常"
-    elif g == "歐美料理" and sub in WEST3:
+    elif g == "西式／異國料理" and sub in WEST3:
         key12 = sub
     else:
         key12 = None
@@ -285,7 +285,7 @@ def group_defs(D):
         ("中式全體", "中式全體", [d for d in D if d["family"] == "中式"]),
         ("中華八大菜系", "中華八大菜系", [d for d in D if d["grp"] == "中華八大菜系"]),
         ("中式地方菜", "中式地方菜", [d for d in D if d["grp"] == "中式地方菜"]),
-        ("歐美料理", "歐美料理", [d for d in D if d["family"] == "歐美經典"]),
+        ("西式／異國料理", "西式／異國料理", [d for d in D if d["family"] == "歐美經典"]),
     ]
     for k in GROUP12:
         defs.append((k, k, [d for d in D if d["key12"] == k]))
@@ -462,7 +462,7 @@ def build_profiles(ctx, D, by12, stats_by):
         elif k == "台灣家常":
             comp, comp_label = eight, "中華八大菜系"
         else:
-            comp, comp_label = [d for d in west if d["key12"] != k], "其他歐美料理"
+            comp, comp_label = [d for d in west if d["key12"] != k], "其他西式／異國料理"
         cs = contrast(ctx, mem, comp)
         more = sorted([c for c in cs if c["lift"] > 1 and c["a"] >= 3], key=lambda c: (c["p"], -c["a"], c["id"]))[:6]
         less = sorted([c for c in cs if c["lift"] < 1 and c["b"] * 1.0 / max(1, c["nb"]) >= 0.2], key=lambda c: (c["p"], -c["b"], c["id"]))[:3]
@@ -657,7 +657,7 @@ def build_f13(ctx, D):
         return res[:k_top]
 
     combos = []
-    for fam, lab in (("中式", "中式"), ("歐美經典", "歐美料理")):
+    for fam, lab in (("中式", "中式"), ("歐美經典", "西式／異國料理")):
         mem = [d for d in D if d["family"] == fam]
         for c in combos_of(mem):
             combos.append(dict(c, where=lab))
@@ -687,7 +687,7 @@ def build_cnwest(ctx, D):
         top = sorted(pc.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
         return [{"items": [ctx.zh(a), ctx.zh(b)], "count": k, "pct": pct(k, len(mem))} for (a, b), k in top]
 
-    return {"a": "中式全體", "b": "歐美料理", "na": len(cn), "nb": len(west), "more_a": more_cn, "more_b": more_w,
+    return {"a": "中式全體", "b": "西式／異國料理", "na": len(cn), "nb": len(west), "more_a": more_cn, "more_b": more_w,
             "pairs_a": pairs(cn), "pairs_b": pairs(west)}
 
 
@@ -697,7 +697,7 @@ def build_overview(ctx, D, stats_by, cnwest, heat, f14, f13, acc):
     fam = collections.Counter(d["family"] for d in D)
     g12 = [{"key": k, "n": stats_by[k]["n"]} for k in GROUP12 if k in stats_by]
     cnn, wn = fam.get("中式", 0), fam.get("歐美經典", 0)
-    sc, sw = stats_by.get("中式全體"), stats_by.get("歐美料理")
+    sc, sw = stats_by.get("中式全體"), stats_by.get("西式／異國料理")
     var_path = ctx.root / "vocab" / "variants.yaml"
     var_doc = yaml.safe_load(var_path.read_text(encoding="utf-8")) if var_path.exists() else {}
     var_list = (var_doc or {}).get("variants") or []

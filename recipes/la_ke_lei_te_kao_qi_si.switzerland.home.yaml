@@ -1,0 +1,154 @@
+schema_version: '1.0'
+recipe:
+  id: la_ke_lei_te_kao_qi_si.switzerland.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/la_ke_lei_te_kao_qi_si
+  name:
+    zh_hant: 拉可雷特烤起司
+    zh_hans: 拉可雷特烤起司
+    en: "Swiss Raclette, Home Style"
+  variant: 家常版
+  summary: 小馬鈴薯帶皮在湯鍋煮熟保溫，厚切半公分的格呂耶爾、埃文達或高達起司分批放入不沾平底鍋加蓋小火熔化至冒泡流動，用鍋鏟直接滑到熱馬鈴薯上，撒上黑胡椒與紅椒粉，搭配酸小黃瓜與醃小洋蔥享用。
+  cuisine:
+  - {id: cuisine/swiss, basis: "源自瑞士瓦萊州的傳統融化起司料理，將起司熔化後淋在帶皮熟馬鈴薯上並搭配酸黃瓜與醃小洋蔥", claim: primary, evidence: S1}
+  - {id: region/switzerland, basis: "主來源與傳統配菜組合源自瑞士瓦萊州家常做法", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源 S1 明寫為 4 人份（4 Portionen），每人約 200 公克起司與 200 公克小馬鈴薯"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Raclette - Rezept | Swissmilk"
+    url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/KB_KB1996_172/raclette/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整採用 4 人份食材份量（800 g 起司、800 g 帶皮小馬鈴薯與酸黃瓜、醃小洋蔥、黑胡椒、紅椒粉）"
+  - id: S2
+    title: "Raclette recipe | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/raclette"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其小馬鈴薯水煮至熟軟後瀝水烘乾水氣保溫的做法，以及酸小黃瓜與醃小洋蔥各 150 公克的參考用量"
+  - id: S3
+    title: "Raclette am Feuer mit Gschwellti | Lagerkochbuch"
+    url: "https://www.lagerkochbuch.ch/recipes/raclette-am-feuer-mit-gschwellti--10"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其使用平底鍋（Bratpfanne）將切片起司加熱熔化的家庭替代作法"
+  extracted_by: [gemini]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 小馬鈴薯
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "800 g heisse Gschwellti", evidence: S1, status: sourced}
+- id: i_cheese
+  concept: ing/gruyere
+  label: "格呂耶爾、埃文達或高達起司（整塊）"
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "800 g Raclettekäse, in Scheiben", evidence: S1, status: sourced, note: "台灣超市如 Costco、家樂福與 city'super 較易買到整塊格呂耶爾、埃文達（Emmental）或高達（Gouda）起司，依來源 800 公克等量使用；若在 Costco 或 city'super 買到原本的瑞士拉可雷特（Raclette）起司亦可直接替代"}
+- id: i_dill_pickle
+  concept: ing/dill_pickle
+  label: 酸小黃瓜
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: "Cornichons", evidence: S1, status: inferred, note: "補寫依據：主來源只列「Cornichons」未寫克數，依佐證來源 S2 的 150 公克瀝乾重量與 4 人份配菜量設定為 150 公克"}
+- id: i_pickled_onion
+  concept: ing/pickled_silverskin_onion
+  label: 醃小洋蔥
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: "Silberzwiebeli", evidence: S1, status: inferred, note: "補寫依據：主來源只列「Silberzwiebeli」未寫克數，依佐證來源 S2 的 150 公克瀝乾重量與 4 人份配菜量設定為 150 公克"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：湯鍋水煮 800 公克帶皮小馬鈴薯，需水量約淹過馬鈴薯 2–3 公分，估算約 1200 毫升"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源未列鹽，考量起司本身已有鹹味，僅於煮馬鈴薯的水中依喜好加半小匙提味，亦可省略"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {qualitative: 適量, raw_text: "Pfeffer", evidence: S1, status: inferred, note: "補寫依據：主來源只列「Pfeffer」未寫克數，約現磨粗黑胡椒 1 小匙，依個人口味撒在熔化起司上"}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉
+  role: 香料
+  optional: true
+  qty: {qualitative: 少許, raw_text: "Paprika", evidence: S1, status: inferred, note: "補寫依據：主來源只列「Paprika」未寫克數，約少許（半小匙內）甜紅椒粉增色提香，可依喜好省略"}
+states:
+- {id: s_potatoes_prepped, label: 洗淨且大小一致的帶皮小馬鈴薯, role: intermediate}
+- {id: s_potatoes_cooked, label: 煮熟烘乾並保溫的帶皮小馬鈴薯, role: intermediate}
+- {id: s_cheese_sliced, label: 切好的半公分厚起司片, role: intermediate}
+- {id: s_pickles_ready, label: 瀝乾分裝的酸小黃瓜與醃小洋蔥, role: intermediate}
+- {id: s_cheese_melted, label: 熔化冒泡可流動的起司, role: intermediate}
+- {id: s_final, label: 拉可雷特烤起司, role: final}
+actions:
+- id: a1
+  technique: tech/rinse
+  term: 小馬鈴薯帶皮把表面泥土刷洗乾淨，個頭特別大的對半切開，讓每顆大小相近
+  inputs: [i_potato]
+  outputs: [s_potatoes_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯外皮, target: 刷洗乾淨無泥沙，大小均勻以便同時煮熟, method: 目測}
+  note: "補寫依據：主來源直接使用煮好的帶皮馬鈴薯，依一般家庭刷洗 12–16 顆小馬鈴薯並修整大小估算約 5–6 分鐘"
+- id: a2
+  technique: tech/boil
+  term: 小馬鈴薯放入深湯鍋，倒冷水淹過馬鈴薯約兩指節並可加少許鹽，開大火煮滾後轉中小火半蓋鍋蓋煮至熟透，倒掉熱水後開小火烘乾鍋底水氣約 1 分鐘，熄火加蓋保溫
+  inputs: [s_potatoes_prepped, i_water, i_salt]
+  outputs: [s_potatoes_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 1080, max_s: 1380, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 最大顆的馬鈴薯, target: 用筷子能輕鬆刺穿中心且外皮不破爛, method: 筷子測試}
+  - {observe: 馬鈴薯表面, target: 倒水烘乾後表皮乾爽帶粉感，無多餘積水, method: 目測}
+  note: "補寫依據：主來源未寫煮馬鈴薯時間，參照 S2 水煮 15–18 分鐘及加熱至滾、瀝水烘乾流程，依一般湯鍋水量估合計 18–23 分鐘（約 20 分鐘）；倒熱水時小心蒸氣燙手"
+- id: a3
+  technique: tech/cut
+  term: 整塊起司先檢查並撕除包裝膜或不可食用的蠟皮，切成約半公分（小指厚度的一半）厚片；酸小黃瓜與醃小洋蔥瀝乾滷汁分裝進小碗
+  inputs: [i_cheese, i_dill_pickle, i_pickled_onion]
+  outputs: [s_cheese_sliced, s_pickles_ready]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司片與醃菜, target: 起司厚薄一致約半公分、外層塑膠或蠟皮已去除，醃菜瀝乾不帶多餘湯水, method: 目測}
+  note: "補寫依據：主來源未寫切起司與分裝時間，切整塊起司與瀝乾醃菜約需 5–6 分鐘；可於煮馬鈴薯期間同時處理"
+- id: a4
+  technique: tech/pan_fry
+  term: 取 1–2 人份起司厚片平鋪在未開火的不沾平底鍋內（彼此留空隙不重疊），蓋上鍋蓋轉小火加熱 2–3 分鐘至起司完全熔化、表面冒出細小氣泡且可流動；上桌後其餘起司再分批以同樣方式邊熔邊吃
+  inputs: [s_cheese_sliced]
+  outputs: [s_cheese_melted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內起司, target: 邊緣與表面起細泡、完全融化滑動，且尚未出現明顯油水分離或焦硬, method: 目測}
+  note: "補寫依據：依家常爐上作法將起司於不沾平底鍋加蓋小火熔化，每批 1–2 人份約 2–3 分鐘；勿過久加熱以免油脂分離變硬"
+- id: a5
+  technique: tech/assemble
+  term: 將保溫中的熱馬鈴薯夾入餐盤（可對半撥開），立刻用木鏟或矽膠鍋鏟將平底鍋中熔化冒泡的起司直接滑到馬鈴薯上，撒上現磨黑胡椒與少許紅椒粉，配酸小黃瓜與醃小洋蔥趁熱享用
+  inputs: [s_potatoes_cooked, s_cheese_melted, s_pickles_ready, i_black_pepper, i_paprika]
+  outputs: [s_final]
+  tool: tool/spatula
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 濃稠起司趁熱覆蓋在熱馬鈴薯上仍能拉絲流動，撒粉均勻, method: 目測}
+  note: "補寫依據：主來源為熔化後直接推到馬鈴薯上並調味上桌，單批盛盤調味約 1–2 分鐘；使用不沾鍋務必搭配木鏟或矽膠鍋鏟以免刮傷塗層"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: "起司離鍋後數分鐘內就會凝固，建議分批加熱、趁熱上桌現吃；未加熱的剩餘起司密封冷藏並於數日內吃完，剩餘熟馬鈴薯放涼冷藏後需徹底加熱再食用", method: null, evidence: null, note: "補寫依據：起司冷卻易變硬，分批現熔現吃口感最佳，並依家庭食安原則提醒冷藏與復熱"}
+  sensory_target: {color: 起司呈溫潤金黃微帶焦香邊緣，搭紅椒粉與翠綠酸小黃瓜對比鮮明, taste: 奶香濃郁鹹香滑順，配上酸脆的小黃瓜與醃小洋蔥解膩爽口, texture: 熔化起司牽絲柔滑、帶皮小馬鈴薯綿密不爛}
+notes: {total_min: '35', time_basis: "補寫依據：洗刷切配小馬鈴薯 5 分鐘＋湯鍋水煮小馬鈴薯並烘乾 20 分鐘＋切起司與瀝乾醃菜 5 分鐘＋平底鍋加蓋小火熔化第一批起司 3 分鐘＋鍋鏟滑入餐盤並撒香料 2 分鐘，從準備到第一批上桌合計約 35 分鐘（其餘批次於用餐時接續熔化）；超過 30 分鐘，屬週末菜"}

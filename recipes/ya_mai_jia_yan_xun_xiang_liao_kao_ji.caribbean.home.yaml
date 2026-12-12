@@ -1,0 +1,209 @@
+schema_version: '1.0'
+recipe:
+  id: ya_mai_jia_yan_xun_xiang_liao_kao_ji.caribbean.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ya_mai_jia_yan_xun_xiang_liao_kao_ji
+  name:
+    zh_hant: 牙買加煙燻香料烤雞
+    zh_hans: 牙买加烟熏香料烤鸡
+    en: "Jamaican Jerk Chicken"
+  variant: 家常版
+  summary: 去骨帶皮雞腿排以多香果粉、肉桂粉、肉豆蔻粉、百里香、青蔥、洋蔥、蒜、薑、醬油、萊姆汁與黑糖打成的香料泥冷藏醃漬過夜，再以厚底平底鍋冷鍋皮朝下中小火煎出油脂與焦香，翻面加蓋小火慢煎至熟透多汁。
+  cuisine:
+  - {id: cuisine/caribbean, basis: 以多香果、百里香、蔥薑蒜、萊姆與黑糖醃漬雞腿排慢煎成菜，屬加勒比海經典風味料理, claim: primary, evidence: S1}
+  - {id: region/caribbean.jamaica, basis: 菜名與核心香料組合源自牙買加傳統風味料理, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源 S1 使用約 1.2 公斤帶骨雞棒腿（8 支），改為去骨帶皮雞腿排 4 片（約 800 公克），依每人 1 片計為 4 人份，醃醬份量維持原配方。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Jamaican Jerk Chicken Drumsticks with Caribbean Rice with Peas (Beans) - RecipeTin Eats"
+    url: "https://www.recipetineats.com/jamaican-jerk-chicken-drumsticks-with-caribbean-rice-with-beans/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，醃醬香料比例、靜置時間與辣椒可減量或省略之說明依此頁採用；另依頁內註記改以去骨雞腿排於爐上平底鍋烹調。
+  - id: S2
+    title: "Jerk chicken with rice & peas recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/jerk-chicken-rice-peas"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣為牙買加香料雞配方，採雞腿肉並加入青蔥打成濃稠醃醬、冷藏醃過夜且搭萊姆與米飯上桌，作為流程與配料對照；份量不混拼。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 去骨帶皮雞腿排
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "8 (about 2.5lb / 1.2kg) chicken drumsticks (Note 1)", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 用 8 支帶骨棒棒腿（約 1.2 公斤），配合台灣家庭平底鍋慢煎改為去骨帶皮雞腿排 4 片（每片約 200 公克、共約 800 公克淨重）。"}
+- id: i_allspice
+  concept: ing/allspice_powder
+  label: 多香果粉
+  role: 香料
+  qty: {value: 0.5, unit: tbsp, raw_text: "1/2 tbsp allspice powder", evidence: S1, status: sourced, note: "補寫依據：台灣大型超市或烘焙香料行可購得；若買不到可改用肉桂粉半小匙加上丁香粉與肉豆蔻粉各少許替代。"}
+- id: i_cinnamon
+  concept: ing/cinnamon_powder
+  label: 肉桂粉
+  role: 香料
+  qty: {value: 0.5, unit: tbsp, raw_text: "1/2 tbsp cinnamon powder", evidence: S1, status: sourced}
+- id: i_nutmeg
+  concept: ing/nutmeg_powder
+  label: 肉豆蔻粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp nutmeg powder (preferably freshly grated)", evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme
+  label: 百里香
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp dried thyme or 1 sprig of fresh thyme", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 onion , coarsely chopped (brown, yellow or white)", evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 3, unit: stalk, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源 S1 僅列洋蔥，參照牙買加傳統做法與對照來源 S2 補入青蔥 3 支，增添醃醬蔥香。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 6, unit: clove, raw_text: "6 garlic cloves , roughly chopped", evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp fresh ginger , chopped (or 1 tsp dried ginger powder)", evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp soy sauce", evidence: S1, status: sourced}
+- id: i_lime
+  concept: ing/lime
+  label: 萊姆（榨汁用）
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: "1 lime (or 1/2 lemon), juice only (about 2 tbsp)", evidence: S1, status: sourced, note: "補寫依據：買不到萊姆可用半顆檸檬替代榨汁。"}
+- id: i_brown_sugar
+  concept: ing/brown_sugar
+  label: 黑糖
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: "3 tbsp brown sugar", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "2 tsp black pepper", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "2 tsp salt", evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tbsp olive oil", evidence: S1, status: sourced, note: "補寫依據：主來源寫橄欖油，家用一般炒菜植物油或橄欖油皆可。"}
+- id: i_chili_fresh
+  concept: ing/chili_fresh
+  label: 新鮮紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "1 or more scotch bonnet pepper or substitute with other chili (Note 2)", evidence: S1, status: sourced, note: "補寫依據：主來源為蘇格蘭帽辣椒且註記可減量或省略；考量台灣買不到且家人不吃辣，預設省略不辣，嗜辣者可選用極少量新鮮紅辣椒去籽切碎加入或上桌另配。"}
+- id: i_lime_wedge
+  concept: ing/lime
+  label: 萊姆角（佐餐用）
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參照牙買加傳統吃法與對照來源 S2 補入 1 顆萊姆切角，上桌後擠汁提鮮解膩，亦可省略或改用檸檬。"}
+- id: i_steamed_rice
+  concept: ing/steamed_rice
+  label: 白飯
+  role: 主食
+  optional: true
+  qty: {value: 4, unit: bowl, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依 4 人份主菜配餐估算白飯 4 碗。"}
+states:
+- {id: s_chicken_prepped, label: 擦乾劃刀的去骨雞腿排, role: intermediate}
+- {id: s_aromatics_chopped, label: 切碎的辛香料與萊姆汁, role: intermediate}
+- {id: s_marinade, label: 打成泥的牙買加香料醃醬, role: intermediate}
+- {id: s_chicken_marinated, label: 冷藏醃漬入味的雞腿排, role: intermediate}
+- {id: s_chicken_skin_seared, label: 雞皮煎出油脂與焦香的雞腿排, role: intermediate}
+- {id: s_chicken_cooked, label: 兩面煎熟透的牙買加香料雞腿排, role: intermediate}
+- {id: s_final, label: 牙買加煙燻香料烤雞, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 去骨帶皮雞腿排不沖洗，用餐巾紙徹底擦乾表面水分並在肉面厚處劃兩三刀（不切斷雞皮）；洋蔥去皮切塊、青蔥切段、蒜頭拍碎、薑切塊、萊姆榨汁備用（若要配辣可將新鮮紅辣椒去籽切末另放）
+  inputs: [i_chicken_leg, i_onion, i_scallion, i_garlic, i_ginger, i_lime, i_chili_fresh]
+  outputs: [s_chicken_prepped, s_aromatics_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿排與辛香料, target: 雞腿排表面乾爽無多餘水氣、肉面劃刀深約半公分，辛香料已切小塊便於攪打, method: 目測}
+  note: "補寫依據：來源未寫備料時間，依擦乾劃刀 4 片雞腿排及處理蔥薑蒜洋蔥估計約 10 分鐘。"
+- id: a2
+  technique: tech/combine
+  term: 將洋蔥、青蔥、蒜頭、薑、萊姆汁與多香果粉、肉桂粉、肉豆蔻粉、百里香、醬油、黑糖、黑胡椒、鹽及食用油放入調理機打成濃稠泥狀（手邊沒有調理機也可用研缽搗泥或全數切極細末在碗中拌勻），預設不放辣椒
+  inputs: [s_aromatics_chopped, i_allspice, i_cinnamon, i_nutmeg, i_thyme, i_soy_sauce, i_brown_sugar, i_black_pepper, i_salt, i_cooking_oil]
+  outputs: [s_marinade]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香料醃醬, target: 呈深褐色濃稠泥狀、顆粒細勻且飄出溫暖多香果與肉桂香氣, method: 目測與聞香}
+  note: "補寫依據：來源寫將醃醬材料打勻至滑順，處理與清洗器具估計約 5 分鐘。"
+- id: a3
+  technique: tech/marinate
+  term: 將香料醃醬均勻抹在雞腿排正反面、刀口與雞皮下方，放入碗中密封進冰箱冷藏醃漬過夜（至少 4 小時）；下鍋前先取出回溫約 15 分鐘，並輕輕撥掉表面過多濕醬粒以防煎焦噴油，剩餘生醃醬直接丟棄
+  inputs: [s_chicken_prepped, s_marinade]
+  outputs: [s_chicken_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 14400, max_s: 43200, raw: "Marinate for at least 4 hours, or up to 24 hours", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿排表面, target: 均勻裹附香料色澤、入鍋前無大片滴落的濕醬與水氣, method: 目測}
+  note: "補寫依據：主來源 S1 明寫至少醃 4 小時，對照來源 S2 建議冷藏過夜；依最短 4 小時（240 分鐘）計入步驟加總，實際家常可前一晚放冷藏過夜。"
+- id: a4
+  technique: tech/sear
+  term: 取厚底平底鍋不額外倒油，將雞腿排皮朝下平鋪入冷鍋（不要重疊），開中小火慢慢加熱煎出雞油與深褐焦香；若油花略微噴濺可將鍋蓋半蓋留縫擋油
+  inputs: [s_chicken_marinated]
+  outputs: [s_chicken_skin_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞皮面與鍋內油脂, target: 雞皮油脂大量逼出、表面轉為深棕焦香且微脆、不焦苦, method: 目測}
+  note: "補寫依據：依本菜厚底平底鍋慢煎做法，冷鍋皮朝下中小火煎出油脂與焦香約 6–8 分鐘（加總取 7 分鐘）。"
+- id: a5
+  technique: tech/pan_fry
+  term: 將雞腿排翻成肉面朝下，立刻轉小火並蓋上鍋蓋慢煎 10–12 分鐘至完全熟透；中途可開蓋看一次避免黑糖醃醬焦底，起鍋前用筷子戳最厚處測試並切一小口確認中心無粉紅
+  inputs: [s_chicken_skin_seared]
+  outputs: [s_chicken_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿排熟度與肉汁, target: 筷子能輕鬆穿透最厚處、切開中心不見粉紅且流出的肉汁清澈, method: 筷子測試與切開目測}
+  note: "補寫依據：去骨帶皮雞腿排厚約 2 公分，翻面後小火加蓋慢煎 10–12 分鐘可熟透不柴（加總取 11 分鐘）。"
+- id: a6
+  technique: tech/plate
+  term: 關火將雞腿排盛出靜置 5 分鐘讓肉汁回流，切適口厚條盛盤，搭配熱白飯與萊姆角趁熱上桌（嗜辣者可自行拌入先前切好的生辣椒）
+  inputs: [s_chicken_cooked, i_lime_wedge, i_steamed_rice]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: "Rest for 5 minutes before serving", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 盤面與溫度, target: 雞肉切面多汁油亮、趁熱搭配白飯與萊姆角端上桌, method: 目測}
+  note: "補寫依據：靜置 5 分鐘照主來源 S1 原文採用。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱食用風味最佳；未吃完的雞肉放涼後密封冷藏，兩天內徹底加熱再吃, method: null, evidence: null, note: "補寫依據：雞肉料理務必煮至全熟，剩菜冷藏保存並充分復熱。"}
+  sensory_target: {color: 雞皮深褐焦亮、內層肉色白嫩帶香料色澤, taste: 多香果與肉桂、肉豆蔻的溫暖辛香融合蔥蒜薑、醬油鹹香與黑糖微甜，佐萊姆汁清爽解膩, texture: 雞皮煎得酥香不膩、去骨雞腿肉厚實軟嫩多汁}
+notes: {total_min: '278', time_basis: "補寫依據：擦乾劃刀與切辛香料 10 分鐘、打製醃醬 5 分鐘、冷藏醃漬以最短 4 小時（240 分鐘，建議冷藏過夜）計、冷鍋煎皮 7 分鐘、翻面加蓋小火慢煎 11 分鐘、靜置切塊盛盤 5 分鐘，合計 278 分鐘，屬需提前醃漬的週末菜。"}

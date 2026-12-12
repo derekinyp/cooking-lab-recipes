@@ -1,0 +1,221 @@
+schema_version: '1.0'
+recipe:
+  id: pi_ai_meng_te_re_ti_yu_suan_jiang_pei_shu_cai.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/pi_ai_meng_te_re_ti_yu_suan_jiang_pei_shu_cai
+  name:
+    zh_hant: 皮埃蒙特熱鯷魚蒜醬配蔬菜
+    zh_hans: 皮埃蒙特热鳀鱼蒜酱配蔬菜
+    en: "Bagna Cauda with Vegetables, Home Style"
+  variant: 家常版
+  summary: 去芯蒜瓣先用全脂牛奶小火煮軟去辛味後壓成泥，再與油漬鯷魚魚柳在特級初榨橄欖油裡微火慢慢化開乳化，可依喜好拌入少許奶油增潤，連鍋保溫上桌，搭配生脆與煮燙好的時令蔬菜及切片法國麵包沾食。
+  cuisine:
+  - {id: cuisine/italian, basis: 義大利皮埃蒙特經典熱沾醬料理，以大蒜、鯷魚與特級初榨橄欖油微火慢煮乳化後沾食生熟蔬菜，屬典型義式菜餚, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 源自義大利西北部皮埃蒙特地區秋季採收聚會的傳統暖食，以牛奶煮軟大蒜降低辛辣感的家庭版做法在當地極為普及, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源原食譜為6人份，依4人份等比例（2/3）換算蒜頭、牛奶、橄欖油與鯷魚用量，並搭配4人份生熟蔬菜盤。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Bagna Cauda - GialloZafferano"
+    url: "https://www.giallozafferano.com/recipes/Bagna-cauda.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採用其牛奶煮蒜版配方與作法（原為6人份，等比例2/3換算為4人份；台灣家庭改採罐裝油漬鯷魚魚柳與常見蔬菜替代刺菜薊）。
+  - id: S2
+    title: "Ricetta Bagna Cauda - Il Cucchiaio d'Argento"
+    url: "https://www.cucchiaio.it/ricetta/ricetta-bagna-cauda/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 佐證：4人份傳統版本對照（4顆蒜頭、100公克淨鯷魚比例、150公克橄欖油），並佐證水煮馬鈴薯與高麗菜等蔬菜搭配；份量不混拼。
+  extracted_by: [gemini]
+ingredients:
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 主料
+  qty: {value: 380, unit: g, raw_text: "Garlic 1.25 lbs (570 g) - (6 heads)", evidence: S1, status: sourced, note: "補寫依據：主來源6人份用570公克（6顆），依4人份等比例（2/3）換算為380公克，約4大顆蒜頭（去膜去芯後份量）。"}
+- id: i_whole_milk
+  concept: ing/milk
+  label: 全脂牛奶
+  role: 液體
+  qty: {value: 235, unit: ml, raw_text: "Whole milk 1 ½ cup (350 g)", evidence: S1, status: sourced, note: "補寫依據：主來源6人份用1.5杯（350公克），依4人份等比例（2/3）換算約1杯（約235毫升）。"}
+- id: i_anchovy
+  concept: ing/anchovy
+  label: 油漬鯷魚魚柳
+  role: 主料
+  qty: {value: 100, unit: g, raw_text: "Salted anchovies 10.5 oz (300 g) - red from Spain", evidence: S1, status: inferred, note: "補寫依據：主來源6人份用300公克鹽漬整尾鯷魚，依4人份換算為200公克帶骨帶鹽整尾魚；台灣超市較難買整尾鹽漬鯷魚，改用進口超市常見罐裝油漬鯷魚魚柳瀝油後淨重約100公克（約2小罐，相當於去骨洗淨後淨肉重），也可以用原本的義大利鹽漬整尾鯷魚泡冷水去鹽去骨使用。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 100, unit: g, raw_text: "Extra virgin olive oil 10 tbsp (150 g)", evidence: S1, status: sourced, note: "補寫依據：主來源6人份用10大匙（150公克），依4人份等比例（2/3）換算為100公克，約6.5至7大匙。"}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  optional: true
+  qty: {value: 20, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源牛奶版未加奶油，依家常風味變化可於起鍋前拌入約1.5大匙（約20公克）無鹽奶油增香乳化，設為選用。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Potatoes to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫適量，依4人份蔬菜沾盤估中型馬鈴薯2顆（約300公克）。"}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源經典版與一般家常蔬菜盤常用紅蘿蔔，依4人份估中型紅蘿蔔1根（約150公克）。"}
+- id: i_cauliflower
+  concept: ing/cauliflower
+  label: 花椰菜
+  role: 輔料
+  qty: {value: 250, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依台灣常見十字花科沾菜與4人份配菜量估半顆花椰菜（約250公克）。"}
+- id: i_zucchini
+  concept: ing/zucchini
+  label: 櫛瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依台灣常見家常蔬菜盤4人份估中型櫛瓜1條（約180公克）。"}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 甜椒
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Bell peppers to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫適量，依4人份生食蔬菜估紅、黃甜椒各1顆（共2顆）。"}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹（附芹菜心）
+  role: 輔料
+  qty: {value: 3, unit: stalk, raw_text: "Thistles to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫適量刺菜薊（Thistles），台灣買不到，改以西洋芹3支連同嫩脆芹菜心替代（也可以用原本的刺菜薊或大白菜心替代）。"}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：佐證S2使用脆嫩甘藍葉，台灣家常改以高麗菜約1/4顆（約200公克）取脆嫩內葉替代，也可改用大白菜心。"}
+- id: i_water
+  concept: ing/water
+  label: 水（煮燙蔬菜用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：以湯鍋水煮馬鈴薯及汆燙蔬菜所需水量，約6杯（1500毫升）蓋過食材即可。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（煮燙蔬菜用）
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：僅供煮燙馬鈴薯與根莖蔬菜的鍋水提鮮用，約1小匙；鯷魚醬本身已足鹹，絕不額外加鹽。"}
+- id: i_baguette
+  concept: ing/baguette
+  label: 法國麵包
+  role: 輔料
+  optional: true
+  qty: {value: 100, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：傳統吃法搭配切片長棍麵包接取滴落的熱醬並沾食鍋底餘醬，4人份約半條（4至8片），設為選用。"}
+states:
+- {id: s_garlic_prepped, label: 剝皮去芯切片的蒜瓣, role: intermediate}
+- {id: s_raw_veg_platter, label: 洗淨切好的生食蔬菜組, role: intermediate}
+- {id: s_cook_veg_cut, label: 洗淨切塊切條的待煮蔬菜組, role: intermediate}
+- {id: s_garlic_milk_soft, label: 牛奶煮軟的蒜片與少量煮蒜牛奶, role: intermediate}
+- {id: s_garlic_puree, label: 壓成細泥的熟蒜泥, role: intermediate}
+- {id: s_cooked_veg_drained, label: 煮熟與汆燙後瀝乾的熟蔬菜組, role: intermediate}
+- {id: s_anchovy_oil_cream, label: 橄欖油中微火化開的鯷魚油泥, role: intermediate}
+- {id: s_bagna_cauda_emulsion, label: 蒜泥與鯷魚橄欖油乳化完成的熱沾醬, role: intermediate}
+- {id: s_final, label: 皮埃蒙特熱鯷魚蒜醬配蔬菜, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 蒜頭整顆剝出蒜瓣並去皮，每瓣縱向對半剖開挑除中間綠色蒜芯後切成薄片
+  inputs: [i_garlic]
+  outputs: [s_garlic_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜片, target: 外膜與中心芽芯已挑除乾淨，蒜瓣切成均勻薄片, method: 目測}
+  note: "補寫依據：主來源步驟寫剝皮、縱切對半去芽芯再切片，未寫準備秒數，4大顆蒜頭依一般家庭手速估8至10分鐘。"
+- id: a2
+  technique: tech/cut
+  term: 全部蔬菜洗淨瀝乾；甜椒去籽切寬條、西洋芹刨去粗絲連同嫩芹菜心切條、高麗菜內葉撕成片狀作生食蔬菜組；馬鈴薯去皮切一口塊、紅蘿蔔切粗條、花椰菜剝小朵、櫛瓜切厚條作待煮蔬菜組
+  inputs: [i_potato, i_carrot, i_cauliflower, i_zucchini, i_bell_pepper, i_celery, i_cabbage]
+  outputs: [s_raw_veg_platter, s_cook_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 生食與待煮蔬菜, target: 兩組蔬菜分開擺放，皆切成方便手拿或叉起沾醬的大小, method: 目測}
+  note: "補寫依據：主來源未寫切菜時間，依洗淨、刨絲與分組切配7種蔬菜估10至12分鐘。"
+- id: a3
+  technique: tech/simmer
+  term: 單柄小鍋放入蒜片與全脂牛奶，開火煮至鍋邊冒微泡即將滾沸時立刻轉微火，不加蓋小火慢煮至蒜片一壓就爛，離火撈出蒜片連同約二到三大匙煮蒜牛奶盛入碗中
+  inputs: [s_garlic_prepped, i_whole_milk]
+  outputs: [s_garlic_milk_soft]
+  tool: tool/saucepan
+  params:
+    heat: {level: heat/very_low, raw: "bring to a boil, then let it simmer on very low heat for 15/20 minutes", evidence: S1}
+    duration: {min_s: 900, max_s: 1200, raw: "15/20 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蒜片質地, target: 呈乳白半透明狀，用湯匙輕壓即化開且沒有煮焦, method: 湯匙壓測與目測}
+  note: "補寫依據：牛奶煮滾轉微火煮15至20分鐘照主來源；撈出熟蒜片僅留約2至3大匙煮蒜牛奶入碗，避免後續油水過多難以收濃或濺鍋。"
+- id: a4
+  technique: tech/crush
+  term: 趁熱在碗中用叉子背或湯匙把煮軟的蒜片連同少許煮蒜牛奶壓搗成細緻均勻的蒜泥
+  inputs: [s_garlic_milk_soft]
+  outputs: [s_garlic_puree]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜泥, target: 沒有大塊硬粒，呈滑順濕潤的泥狀, method: 目測與叉背觸感}
+  note: "補寫依據：依家庭手工具（碗與叉子）把煮軟蒜片壓成泥約需2至3分鐘。"
+- id: a5
+  technique: tech/boil
+  term: 另一口爐的湯鍋加六杯水與少許鹽煮滾，先放入馬鈴薯塊煮至筷子能輕鬆穿透中心，起鍋前兩三分鐘再依序投入紅蘿蔔條、花椰菜與櫛瓜汆燙至微脆斷生，全部撈起徹底瀝乾
+  inputs: [s_cook_veg_cut, i_water, i_salt]
+  outputs: [s_cooked_veg_drained]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 720, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯塊, target: 筷子能輕鬆穿透中心不卡硬芯, method: 筷子測試}
+  - {observe: 紅蘿蔔、花椰菜與櫛瓜, target: 色澤鮮亮、筷子能刺入且保有微脆口感，表面水分瀝乾, method: 筷子測試與目測}
+  note: "補寫依據：主來源提示馬鈴薯等硬根莖類需熟食，佐證S3邊熬醬邊燙菜；水滾後先煮馬鈴薯約10分鐘再燙其餘蔬菜2至3分鐘，合計約12至15分鐘。"
+- id: a6
+  technique: tech/simmer
+  term: 把單柄小鍋擦乾不留水滴防噴濺，冷鍋倒入一半特級初榨橄欖油與徹底瀝去罐頭油漬的鯷魚魚柳，開微火慢慢加熱並用木勺背壓散攪拌至鯷魚化開成泥
+  inputs: [i_anchovy, i_evoo]
+  outputs: [s_anchovy_oil_cream]
+  tool: tool/saucepan
+  params:
+    heat: {level: heat/very_low, raw: "continue cooking over low heat, making sure not to fry the oil, stir with a wooden spoon to melt the anchovies", evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油面與鯷魚, target: 鯷魚魚柳完全融化散開成均勻細泥，鍋內油面平靜微溫、沒有冒煙也沒有起炸泡, method: 目測}
+  note: "補寫依據：主來源未單獨列融化鯷魚時間，油漬鯷魚魚柳已去骨且軟嫩，微火壓散化開約需5至8分鐘；冷鍋下油防噴濺與焦苦。"
+- id: a7
+  technique: tech/emulsify
+  term: 將碗中蒜泥沿鍋邊輕滑入鯷魚油泥中防濺，拌開後再沿鍋邊緩緩倒入剩餘特級初榨橄欖油，維持微火持續攪拌慢煮至油醬完全乳化融合、濃稠滑順不沸騰不焦底；若想更潤口可關火後拌入無鹽奶油化開
+  inputs: [s_anchovy_oil_cream, s_garlic_puree, i_evoo, i_butter]
+  outputs: [s_bagna_cauda_emulsion]
+  tool: tool/saucepan
+  params:
+    heat: {level: heat/very_low, raw: "cook over low heat for 20-30 minutes, the oil should never fry and the sauce should have a creamy consistency", evidence: S1}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 熱沾醬質地與油溫, target: 蒜泥、鯷魚與橄欖油融合成淺褐色濃稠奶油狀醬汁，全程只見極微弱熱氣而無炸聲與焦味, method: 目測與聞香}
+  note: "補寫依據：主來源將整鍋牛奶倒入續煮20至30分鐘；本做法已在步驟四壓成細蒜泥並減去多餘牛奶，故改為微火慢煮乳化15至20分鐘至滑順濃稠即可，避免久煮油水分離。"
+- id: a8
+  technique: tech/plate
+  term: 將生食蔬菜組與瀝乾的熟蔬菜組整齊擺入大盤，旁放切片法國麵包；熱鯷魚蒜醬連同單柄小鍋放在隔熱墊上直接保溫上桌，或坐入裝有熱水的大碗中隔水保溫，趁熱沾食
+  inputs: [s_bagna_cauda_emulsion, s_raw_veg_platter, s_cooked_veg_drained, i_baguette]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與醬汁溫度, target: 蔬菜色澤鮮脆、熱沾醬溫熱流動不凝固，端上桌即可開動, method: 目測}
+  note: "補寫依據：擺盤與保溫配置估2至3分鐘；家庭未備燭火陶鍋時，直接以單柄小鍋保溫或用大碗裝熱水隔水保溫最穩妥。"
+serving:
+  completion:
+  - {observe: 溫度與保存, target: 趁熱沾食，若沾醬涼掉變稠可放回爐上微火攪拌十幾秒回溫；未吃完的醬汁待涼後裝密封盒冷藏，兩天內重新微火拌熱吃完, method: null, evidence: null, note: "補寫依據：含乳製品與魚類醬汁需冷藏保存並盡快復熱吃完，不可久放室溫。"}
+  sensory_target: {color: 醬汁呈溫潤淺駝褐色且帶油亮光澤，蔬菜紅黃綠白配色鮮明, taste: 鹹鮮濃郁中帶著煮熟大蒜的溫和甜香，不辛辣、不苦不焦, texture: 熱沾醬如濃稠奶油般滑順掛汁，搭配生菜的清脆與熟馬鈴薯、花椰菜的鬆軟微脆}
+notes: {total_min: '80', time_basis: "補寫依據：蒜頭剝皮去芯切片 9 分鐘＋全盤蔬菜洗淨切配 11 分鐘＋牛奶煮軟蒜片 18 分鐘＋壓成蒜泥 2 分鐘＋湯鍋煮馬鈴薯與汆燙蔬菜 13 分鐘＋微火化開鯷魚 6 分鐘＋慢煮乳化熱沾醬 18 分鐘＋排盤與保溫上桌 3 分鐘，合計 80 分鐘（雙口爐同步煮菜與熬醬時實際約 65 分鐘可完成），超過 30 分鐘，屬週末菜。"}

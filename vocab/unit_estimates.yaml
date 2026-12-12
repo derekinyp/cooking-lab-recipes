@@ -11,6 +11,22 @@ version: '1.0'
 updated: '2026-12-09'
 
 per_ingredient:
+  - {concept: ing/medium_grain_rice, unit: cup, g: 195, precision: usda, basis: 中粒生米 1 杯約 195 g（USDA medium-grain rice, raw）；約旦優格燉羊肉飯以杯計}
+  - {concept: ing/almond, unit: cup, g: 92, precision: usda, basis: 杏仁片 1 杯約 92 g（USDA almonds, sliced）；約旦優格燉羊肉飯以杯計}
+  - {concept: ing/celery, unit: piece, g: 1, precision: estimate, basis: 西洋芹葉 1 片約 1 g；匈牙利紅椒燉牛肉湯以片計，合併時換算}
+  - {concept: ing/mint, unit: piece, g: 0.1, precision: estimate, basis: 薄荷葉 1 片約 0.1 g（USDA spearmint 2 tbsp≈3.2 g 推估）；塔布勒香草沙拉以片計}
+  - {concept: ing/mint, unit: slice, g: 0.1, precision: estimate, basis: 薄荷葉 1 片約 0.1 g；英式豌豆濃湯以片計，與塔布勒香草沙拉合併時換算}
+  - {concept: ing/beef, unit: slice, g: 120, precision: estimate, basis: 小牛排薄片 1 片約 120 g；法蘭西斯三明治以片計，合併時換算}
+  - {concept: ing/ham, unit: slice, g: 15, precision: usda, basis: 火腿片 1 片約 15 g（USDA sliced ham）；法蘭西斯三明治以片計}
+  - {concept: ing/canned_diced_tomato, unit: can, g: 400, precision: estimate, basis: 罐頭番茄丁 1 罐約 400 g（市售常見規格）；法蘭西斯三明治以罐計}
+  - {concept: ing/pork_bone, unit: piece, g: 150, precision: estimate, basis: 豬脊骨 1 塊約 150 g；馬德里風鷹嘴豆燉肉鍋以塊計}
+  - {concept: ing/sea_bass, unit: piece, g: 600, precision: estimate, basis: 鱸魚 1 尾約 600 g；酸菜魚以尾計、海鮮卡塔普拉納銅鍋以公克計，合併時換算}
+  - {concept: ing/red_onion, unit: piece, g: 200, precision: estimate, basis: 紫洋蔥 1 顆約 200 g；希臘茄子肉醬焗烤、紙包慢烤羊肉以顆計}
+  - {concept: ing/beef_fillet, unit: piece, g: 150, precision: estimate, basis: 牛菲力排 1 塊約 150 g（黑胡椒牛排原文每塊 150 g）；威靈頓牛排以公克計，合併時換算}
+  - {concept: ing/baguette, unit: slice, g: 25, precision: usda, basis: 法國麵包 1 片約 25 g（USDA French bread slice）；熱鯷魚蒜醬配蔬菜以公克計，合併時換算}
+  - {concept: ing/beef_bone, unit: piece, g: 500, precision: estimate, basis: 市售牛大骨 1 塊約 500 g；波隆那高湯小肉餃以塊計}
+  - {concept: ing/parmesan_cheese, unit: tbsp, g: 5, precision: usda, basis: 帕瑪森起司粉 1 大匙約 5 g（USDA grated parmesan）；波隆那高湯小肉餃撒面用大匙計}
+  - {concept: ing/anchovy, unit: piece, g: 4, precision: usda, basis: 油漬鯷魚 1 片約 4 g（USDA anchovy fillet）；熱鯷魚蒜醬配蔬菜以公克計，合併時換算}
   - {concept: ing/jinhua_ham, unit: cup, g: 135, precision: usda, basis: 火腿切丁 1 杯約 135 g（USDA 火腿丁）；金華火腿比較乾，取同值}
   - {concept: ing/bird_chili, unit: piece, g: 1.5, precision: estimate, basis: 一條新鮮朝天椒約 1.5 g}
   - {concept: ing/celery, unit: handful, g: 100, precision: estimate, basis: 芹菜 1 把約 2–3 支細芹菜（中國芹菜），約 100 g}
@@ -21,14 +37,55 @@ per_ingredient:
   - {concept: ing/a_choy, unit: piece, g: 100, precision: estimate, basis: A 菜心 1 根約 100 g}
   - {concept: ing/beef, unit: piece, g: 600, precision: estimate, basis: 小牛肉 1 塊（德文 Stk.，Runder Mocken 小牛後腿肉）約 600 g（4 人份）}
   - {concept: ing/bok_choy, unit: slice, g: 15, precision: estimate, basis: 青江菜 1 片葉約 15 g（1 棵約 50 g，約 3–4 片）}
+  - {concept: ing/goose, unit: whole_bird, g: 1400, precision: estimate, basis: 廣東脆皮燒鵝寫「半隻鵝或鵝腿」，1 份＝半隻鵝約 1.4 公斤（整隻約 2.7 公斤）}
+  - {concept: ing/chicken_leg, unit: whole_bird_piece, g: 323, precision: usda, basis: 大雞腿 1 隻＝棒腿加大腿帶骨約 323 g（同 unit_conv.yaml 雞腿 piece，USDA）}
   - {concept: ing/abalone, unit: piece, g: 30, precision: estimate, basis: 南日鮑去殼淨肉每隻約 30 g}
   - {concept: ing/bacon, unit: tsp, g: 2.5, precision: usda, basis: 培根碎 1 大匙約 7.5 g（USDA 培根碎）÷ 3}
   - {concept: ing/scallion, unit: pack, g: 100, precision: estimate, basis: 市售蔥 1 包約 100 g（4 根）；同 shopping_merge.yaml 蔥那組的 pack 換算}
   - {concept: ing/scallion, unit: handful, g: 50, precision: estimate, basis: 蔥 1 小把約 50 g（2 根）；同 shopping_merge.yaml 蔥那組的 handful 換算}
+  - {concept: ing/dill_pickle, unit: piece, g: 65, precision: usda, basis: 酸小黃瓜 1 條（medium dill pickle）約 65 g（USDA）；德式牛肉捲以條計、拉可雷特烤起司以公克計，合併時換算}
+  - {concept: ing/leek, unit: stalk, g: 89, precision: usda, basis: 韭蔥 1 根約 89 g（同 unit_conv.yaml 韭蔥 piece，USDA）；根特奶油燉雞以根計}
+  - {concept: ing/parsley, unit: stalk, g: 1, precision: usda, basis: 巴西里 1 小枝約 1 g（USDA 10 sprigs＝10 g）；根特奶油燉雞以枝計}
   - {concept: ing/parsley, unit: handful, g: 30, precision: estimate, basis: 平葉巴西里 1 小把（small bunch）約 30 g（約 8 大匙切碎）}
   - {concept: ing/chive, unit: tbsp, g: 3, precision: usda, basis: 細香蔥切碎 1 大匙約 3 g（USDA）；用來把公克換成大匙}
   - {concept: ing/fresh_rosemary, unit: tbsp, g: 1.7, precision: usda, basis: 新鮮迷迭香 1 大匙約 1.7 g（USDA）}
   - {concept: ing/fresh_rosemary, unit: stalk, g: 1, precision: estimate, basis: 迷迭香 1 枝取葉約 1 g}
+  - {concept: ing/cornmeal, unit: cup, g: 157, precision: usda, basis: 粗玉米粉 1 杯約 157 g（USDA cornmeal, yellow）；低地鮮蝦起司玉米糊以杯計}
+  - {concept: ing/baguette, unit: piece, g: 250, precision: estimate, basis: 法國麵包 1 條約 250 g；舊金山義式海鮮燉湯以條計}
+  - {concept: ing/green_pepper, unit: cup, g: 149, precision: usda, basis: 青椒丁 1 杯約 149 g（USDA peppers, sweet, green, chopped）；路易斯安那濃汁燴螯蝦以杯計}
+  - {concept: ing/white_rice, unit: cup, g: 185, precision: usda, basis: 白米 1 杯約 185 g（USDA rice, white, long-grain, raw）；路易斯安那濃汁燴螯蝦以杯計}
+  - {concept: ing/large_shrimp, unit: piece, g: 30, precision: estimate, basis: 大白蝦 1 尾約 30 g；與舊金山義式海鮮燉湯（以公克計）合併時換算}
+  - {concept: ing/canned_chopped_tomatoes, unit: can, g: 400, precision: estimate, basis: 番茄碎罐頭 1 罐約 400 g；芝加哥深盤披薩以罐計，與英式咖哩雞（公克）合併時換算}
+  - {concept: ing/instant_yeast, unit: tsp, g: 3.1, precision: usda, basis: 速發乾酵母 1 小匙約 3.1 g（USDA yeast, baker's, active dry）；芝加哥深盤披薩以小匙計}
+  - {concept: ing/flour_tortilla, unit: piece, g: 40, precision: estimate, basis: 墨西哥餅皮（8 吋）1 片約 40 g（市售常見規格）；滋滋鐵板牛排法希達以片計}
+  - {concept: ing/avocado, unit: piece, g: 200, precision: usda, basis: 酪梨 1 顆約 200 g（USDA avocados, raw, 1 fruit 201 g）；滋滋鐵板牛排法希達以顆計}
+  - {concept: ing/pickled_jalapeno, unit: tbsp, g: 9, precision: estimate, basis: 醃墨西哥辣椒片 1 大匙約 9 g（瀝乾）；辣椒肉汁起司安吉拉捲以大匙計}
+  - {concept: ing/jalapeno, unit: piece, g: 14, precision: usda, basis: 墨西哥辣椒 1 根約 14 g（USDA peppers, jalapeno, raw, 1 pepper）；德州辣椒起司沾醬、那秋斯以根計}
+  - {concept: ing/tortilla_chips, unit: pack, g: 200, precision: estimate, basis: 原味玉米脆片 1 包約 200 g（市售常見規格）；德州辣椒起司沾醬以包計，與那秋斯（公克）合併時換算}
+  - {concept: ing/red_kidney_bean, unit: can, g: 400, precision: estimate, basis: 罐頭紅腰豆 1 罐約 400 g（市售常見規格，含湯汁）；那秋斯起司辣肉醬玉米脆片以罐計}
+  - {concept: ing/hominy, unit: can, g: 822, precision: estimate, basis: 白玉米粒罐頭大罐 1 罐約 822 g（市售 29 盎司規格）；波索勒紅湯以公克計，以罐購買時換算}
+  - {concept: ing/walnut, unit: cup, g: 117, precision: usda, basis: 核桃仁切碎 1 杯約 117 g（USDA walnuts, chopped）；核桃醬釀波布拉諾辣椒以杯計}
+  - {concept: ing/pomegranate_seeds, unit: piece, g: 175, precision: usda, basis: 紅石榴 1 顆取籽約 175 g（USDA pomegranate arils, 1 pomegranate 約 174 g）；核桃醬釀波布拉諾辣椒以顆計}
+  - {concept: ing/pear, unit: piece, g: 250, precision: estimate, basis: 水梨 1 顆約 250 g（取中型；USDA pear 1 medium 178 g，台灣水梨較大）；核桃醬釀波布拉諾辣椒以顆計}
+  - {concept: ing/tomato_passata, unit: tbsp, g: 16, precision: usda, basis: 番茄泥 1 大匙約 16 g（USDA tomato puree）；阿根廷肉餡餅以大匙計}
+  - {concept: ing/cilantro, unit: handful, g: 15, precision: estimate, basis: 香菜 1 把（一手抓）約 15 g；巴西黑豆燉肉、巴伊亞海鮮鍋、秘魯薄切生魚、那秋斯以把計}
+  - {concept: ing/orange, unit: piece, g: 140, precision: usda, basis: 柳橙 1 顆約 140 g（USDA oranges, raw, 1 fruit 140 g）；巴西黑豆燉肉、法式香煎鴨胸以顆計}
+  - {concept: ing/tomato, unit: cup, g: 180, precision: usda, basis: 番茄丁 1 杯約 180 g（USDA tomatoes, chopped）；巴西窯烤牛臀上蓋肉莎莎以杯計}
+  - {concept: ing/green_olive, unit: cup, g: 135, precision: estimate, basis: 青橄欖（去籽、瀝乾）1 杯約 135 g；古巴手撕燉牛肉以杯計}
+  - {concept: ing/mozzarella, unit: cup, g: 112, precision: usda, basis: 莫札瑞拉起司絲 1 杯約 112 g（USDA mozzarella, shredded）；哈利斯科紅辣椒香料燉肉以杯計}
+  - {concept: ing/cabbage, unit: cup, g: 70, precision: usda, basis: 高麗菜絲 1 杯約 70 g（USDA cabbage, shredded）；海地獨立南瓜湯以杯計}
+  - {concept: ing/macaroni, unit: cup, g: 105, precision: usda, basis: 彎管通心粉（乾）1 杯約 105 g（USDA macaroni, dry, elbow）；海地獨立南瓜湯以杯計}
+  - {concept: ing/raisin, unit: cup, g: 145, precision: usda, basis: 葡萄乾 1 杯約 145 g（USDA raisins）；核桃醬釀波布拉諾辣椒以杯計}
+  - {concept: ing/cheddar, unit: cup, g: 113, precision: usda, basis: 切達起司絲 1 杯約 113 g（USDA cheddar, shredded）；安吉拉捲、那秋斯以杯計}
+  - {concept: ing/black_olive, unit: tbsp, g: 8.4, precision: usda, basis: 黑橄欖片 1 大匙約 8.4 g（USDA olives, ripe, sliced）；利馬馬鈴薯泥冷千層以大匙計}
+  - {concept: ing/yellow_bell_pepper, unit: piece, g: 186, precision: usda, basis: 黃椒 1 顆約 186 g（USDA peppers, sweet, yellow, large）；與秘魯菜（公克）合併時換算}
+  - {concept: ing/lime, unit: cup, g: 240, precision: estimate, basis: 萊姆汁 1 杯約 240 g（約 8 顆萊姆榨汁）；秘魯酸橘汁醃魚以杯計}
+  - {concept: ing/lime, unit: piece, g: 67, precision: usda, basis: 萊姆 1 顆約 67 g（USDA limes, raw, 1 fruit）；與以杯計的萊姆汁合併時換算}
+  - {concept: ing/green_onion, unit: stalk, g: 15, precision: usda, basis: 蔥 1 根約 15 g（USDA onions, spring, 1 medium）；那秋斯起司辣肉醬玉米脆片以根計}
+  - {concept: ing/thyme, unit: tsp, g: 0.8, precision: usda, basis: 新鮮百里香葉 1 小匙約 0.8 g（USDA thyme, fresh）；牙買加煙燻香料烤雞以小匙計}
+  - {concept: ing/orange, unit: ml, g: 1.04, precision: usda, basis: 柳橙汁 1 毫升約 1.04 g（USDA orange juice, raw, 1 cup 248 g）；與以顆計的柳橙合併時換算}
+  - {concept: ing/black_olive, unit: piece, g: 4.4, precision: usda, basis: 黑橄欖 1 顆約 4.4 g（USDA olives, ripe, canned, large）；與以大匙計的黑橄欖片合併時換算}
+  - {concept: ing/green_onion, unit: cup, g: 100, precision: usda, basis: 蔥花 1 杯約 100 g（USDA onions, spring, chopped）；與以根計的蔥合併時換算}
 
 display:
   - unit: tbsp
@@ -54,4 +111,5 @@ count_word:
   ing/ginger: 塊
 
 # 這次檢查過、但不換算、清單照食譜原文留文字的行（目前沒有：歐芹根已改成自己的食材 ing/parsley_root，清單寫「1 個」）
-left_as_text: []
+left_as_text:
+  - {dish: bo_long_na_gao_tang_xiao_rou_jiao, concept: ing/chicken_leg_bone_in, note: "帶骨雞腿 1 隻；清單照食譜寫「1 隻」，不換成重量"}

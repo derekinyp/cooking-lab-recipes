@@ -1,0 +1,182 @@
+schema_version: '1.0'
+recipe:
+  id: xin_ying_ge_lan_long_xia_bao.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xin_ying_ge_lan_long_xia_bao
+  name:
+    zh_hant: 新英格蘭龍蝦堡
+    zh_hans: 新英格兰龙虾堡
+    en: "New England Lobster Roll"
+  variant: 家常版
+  summary: 冷凍熟龍蝦先在冷藏室退冰，入湯鍋滾水微燙回溫並剝殼切塊後分成兩半：冷版（緬因式）拌入美乃滋、檸檬汁、西洋芹末與細香蔥，熱版（康乃狄克式）用小鍋融化奶油拌熱龍蝦，分別夾入平底鍋兩面煎至金黃酥香的奶油熱狗麵包中，一次享受冷熱雙重口感。
+  cuisine:
+  - {id: cuisine/american, basis: "美國新英格蘭地區代表性海鮮三明治，結合緬因式冷沙拉與康乃狄克式熱奶油兩種經典做法。", claim: primary, evidence: S1}
+  - {id: region/usa, basis: "源自美國東北部新英格蘭沿岸的家常海味吃法，台灣家庭可用冷凍熟龍蝦或大隻熟草蝦搭配超商熱狗麵包製作。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源為 6 人份（500 公克熟龍蝦肉、6 個麵包），依台灣家庭 4 人份按三分之二比例換算為 4 個龍蝦堡，冷熱兩版各 2 個。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Lobster rolls recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/lobster-rolls"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，依其熟龍蝦、美乃滋、檸檬汁、西洋芹、融化奶油、熱狗麵包、細香蔥、鹽、卡宴辣椒粉與酸小黃瓜配方按 4 人份等比例換算。"
+  - id: S2
+    title: "The BEST Lobster Rolls (With Butter AND Mayonnaise) - FoodieCrush"
+    url: "https://www.foodiecrush.com/lobster-rolls/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其冷凍龍蝦肉解凍去水、以 2 大匙奶油在鍋中輕拌回溫 2 分鐘防過熟變韌，以及將熱狗麵包兩側煎至金黃的火候對照。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_lobster
+  concept: ing/lobster
+  label: 冷凍熟龍蝦肉（熟龍蝦尾或波士頓龍蝦）
+  role: 主料
+  qty: {value: 335, unit: g, raw_text: "500g cooked lobster", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 500 公克熟龍蝦肉，按 4 人份三分之二比例換算約 335 公克淨肉重（約 2 尾冷凍熟龍蝦尾或帶殼約 650 公克熟波士頓龍蝦去殼取肉）。"}
+- id: i_hot_dog_bun
+  concept: ing/hot_dog_bun
+  label: 熱狗麵包
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: "6 good-quality hot dog buns (brioche if you can get them)", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 6 個麵包，依 4 人份換算為 4 個（台灣超市或麵包店買得到的上開口熱狗堡麵包或大亨堡麵包）。"}
+- id: i_mayonnaise
+  concept: ing/mayonnaise
+  label: 美乃滋
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "5 tbsp mayonnaise", evidence: S1, status: inferred, note: "補寫依據：主來源 6 人份全做冷版用 5 大匙，換算 4 人份約 3.5 大匙；本食譜冷熱各半（冷版 2 份），故美乃滋取 2 大匙，若 4 份全做冷版可增至 3.5 大匙。"}
+- id: i_butter_warm
+  concept: ing/butter
+  label: 奶油（熱版拌龍蝦用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：主來源僅寫冷版，熱版（康乃狄克式）依 S2 奶油拌熱做法補入奶油 2 大匙（約 30 公克）供 2 份熱龍蝦肉使用。"}
+- id: i_butter_bun
+  concept: ing/butter
+  label: 奶油（煎麵包用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp melted butter", evidence: S1, status: inferred, note: "補寫依據：主來源 6 人份烤麵包用 1 大匙融化奶油，4 人份 4 個麵包兩側塗抹亦取 1 大匙（約 15 公克）較好刷勻。"}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: "2 celery sticks, stringed and diced", evidence: S1, status: inferred, note: "補寫依據：主來源 6 人份用 2 根西洋芹，依 4 人份換算約 1–1.5 根；因冷版只用半份龍蝦，取 1 根嫩梗去粗絲切細末即可。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬（擠汁用）
+  role: 調料
+  qty: {value: 0.5, unit: piece, raw_text: "1 tbsp lemon juice", evidence: S1, status: inferred, note: "補寫依據：主來源 6 人份用 1 大匙檸檬汁，依 4 人份換算約 2 小匙，約半顆檸檬擠汁；冷版先用約 1.5–2 小匙拌勻，熱版起鍋前亦可滴數滴提鮮。"}
+- id: i_chive
+  concept: ing/chive
+  label: 細香蔥
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: "snipped chives (optional)", evidence: S1, status: inferred, note: "補寫依據：主來源標示選用且未寫用量，依 4 人份冷熱兩版點綴估算細香蔥末約 1 大匙。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {qualitative: 少許, raw_text: "a small pinch of salt", evidence: S1, status: sourced, note: "補寫依據：主來源步驟寫一小撮，換算約 1/4 小匙，依龍蝦本身鹹度於拌料時微調。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：主來源未列黑胡椒，依 S2 配方補寫黑胡椒 1/4 小匙供冷熱兩版提香。"}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 香料
+  optional: true
+  qty: {qualitative: 少許, raw_text: "small pinch of cayenne plus extra to serve", evidence: S1, status: sourced, note: "補寫依據：預設不加，想吃微辣者於自己那份撒上少許即可。"}
+- id: i_dill_pickle
+  concept: ing/dill_pickle
+  label: 酸小黃瓜
+  role: 輔料
+  optional: true
+  qty: {value: 4, unit: piece, raw_text: "gherkins to serve", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份附酸小黃瓜佐餐未寫數量，4 人份估 4 條（可依喜好選用）。"}
+states:
+- {id: s_lobster_blanched, label: 微燙回溫後的熟龍蝦, role: intermediate}
+- {id: s_lobster_cold_half, label: 去殼壓乾切塊的冷版龍蝦肉, role: intermediate}
+- {id: s_lobster_warm_half, label: 去殼壓乾切塊的熱版龍蝦肉, role: intermediate}
+- {id: s_cold_aromatics, label: 西洋芹末、檸檬汁與半份細香蔥, role: intermediate}
+- {id: s_warm_chives, label: 剩餘半份細香蔥, role: intermediate}
+- {id: s_maine_filling, label: 緬因式冷拌龍蝦餡, role: intermediate}
+- {id: s_connecticut_filling, label: 康乃狄克式熱奶油龍蝦餡, role: intermediate}
+- {id: s_toasted_buns, label: 兩側煎至金黃酥香的奶油熱狗麵包, role: intermediate}
+- {id: s_final, label: 新英格蘭龍蝦堡（冷熱雙拼）, role: final}
+actions:
+- id: a1
+  technique: tech/blanch
+  term: 冷凍熟龍蝦事前放冰箱冷藏室退冰、不沖水，湯鍋燒水至大滾後沿鍋邊輕放龍蝦，微燙 1–2 分鐘回溫即撈起瀝乾
+  inputs: [i_lobster]
+  outputs: [s_lobster_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 龍蝦殼與肉溫, target: 表面溫熱不冰冷、肉質仍飽滿有彈性即可撈起, method: 目測}
+  note: "補寫依據：依家庭備料將冷凍熟龍蝦先冷藏退冰，煮水約 3–4 分鐘加微燙 1–2 分鐘回溫，合計約 5–6 分鐘；嚴禁久煮以免肉質變韌。"
+- id: a2
+  technique: tech/cut
+  term: 微燙好的龍蝦稍微放涼剝殼取肉、挑除腸泥並用餐巾紙壓乾水分，切成約 2 公分大塊分成兩半；同時將西洋芹去粗絲切細末、細香蔥切末分成兩份、檸檬對切擠汁
+  inputs: [s_lobster_blanched, i_celery, i_chive, i_lemon]
+  outputs: [s_lobster_cold_half, s_lobster_warm_half, s_cold_aromatics, s_warm_chives]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 龍蝦肉與蔬菜, target: 龍蝦切成約 2 公分大塊且表面乾爽不積水，西洋芹末細緻、細香蔥切勻, method: 目測}
+  note: "補寫依據：主來源寫剝殼切大塊及切細西洋芹與細香蔥未寫時長，依家庭剝殼與切配速度估 10–12 分鐘。"
+- id: a3
+  technique: tech/liangban
+  term: 【冷版／緬因式】取一半龍蝦肉放入調理碗，加入美乃滋、檸檬汁、西洋芹末、半份細香蔥與少許鹽、黑胡椒輕輕拌勻（預設不放卡宴辣椒粉，想吃微辣者可自加），蓋好放冰箱冷藏保鮮
+  inputs: [s_lobster_cold_half, s_cold_aromatics, i_mayonnaise, i_salt, i_black_pepper, i_cayenne]
+  outputs: [s_maine_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁與龍蝦塊, target: 美乃滋薄薄均勻裹住龍蝦肉與西洋芹末、碗底無水漬, method: 目測與試吃}
+  note: "補寫依據：主來源未寫拌醬時間，輕手翻拌避免龍蝦碎裂並試味約 3–4 分鐘。"
+- id: a4
+  technique: tech/reheat
+  term: 【熱版／康乃狄克式】單柄小鍋開小火融化奶油至起細小泡泡，放入另一半龍蝦肉與剩餘細香蔥，輕拌 1–2 分鐘至龍蝦均勻裹上奶油且中心溫熱，加少許鹽與黑胡椒拌勻即離火
+  inputs: [s_lobster_warm_half, s_warm_chives, i_butter_warm, i_salt, i_black_pepper]
+  outputs: [s_connecticut_filling]
+  tool: tool/saucepan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 奶油與龍蝦肉, target: 奶油未焦褐、龍蝦肉表面油亮且觸感溫熱、肉質保持飽滿, method: 目測}
+  note: "補寫依據：依 S2 康乃狄克式做法，小火融奶油約 1 分鐘、放入熟龍蝦輕拌加熱 1–2 分鐘，合計 2–3 分鐘防過熟。"
+- id: a5
+  technique: tech/pan_fry
+  term: 熱狗麵包由上方剖開（底部保留不斷），兩外側均勻抹上融化奶油；平底鍋中小火燒熱，將麵包兩側輪流下鍋各煎約 1 分鐘至金黃香酥後起鍋
+  inputs: [i_hot_dog_bun, i_butter_bun]
+  outputs: [s_toasted_buns]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 300, raw: "fry the buns for 1-2 mins on the cut sides until golden and toasted", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵包外側, target: 兩側呈均勻金黃色、觸感酥脆且內裡仍鬆軟, method: 目測與鍋鏟輕壓}
+  note: "補寫依據：主來源寫用烤盤鍋分批煎烤麵包各面，4 個麵包於家用平底鍋分兩批或同時煎約 4–5 分鐘。"
+- id: a6
+  technique: tech/assemble
+  term: 將煎好的熱狗麵包稍微撐開，兩個填入冰涼的緬因式美乃滋龍蝦餡、兩個填入溫熱的康乃狄克式奶油龍蝦餡，旁佐酸小黃瓜即可趁酥脆上桌
+  inputs: [s_toasted_buns, s_maine_filling, s_connecticut_filling, i_dill_pickle]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 龍蝦餡飽滿堆高、冷版冰涼爽口而熱版油亮溫熱，麵包酥脆未濕軟, method: 目測}
+  note: "補寫依據：主來源寫將餡料分裝入麵包與佐餐配菜上桌，依 4 個份量估組裝盛盤約 2–3 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 組裝後立刻享用，當餐吃完；尚未填入麵包的冷版龍蝦沙拉須蓋好全程冷藏並於當天吃完, method: null, evidence: null, note: "補寫依據：甲殼類海鮮與美乃滋涼拌餡易受室溫影響品質，且熱麵包久放會吸濕變軟，宜現夾現吃。"}
+  sensory_target: {color: 麵包兩側金黃酥香、龍蝦肉粉白橘紅鮮明、點綴翠綠細香蔥, taste: 冷版清爽酸甜帶芹菜脆香，熱版濃郁奶油鹹香襯出龍蝦海味鮮甜, texture: 麵包外酥內軟、龍蝦塊飽滿彈牙}
+notes: {total_min: '27', time_basis: "補寫依據：湯鍋燒水與微燙回溫 5 分鐘＋剝殼壓乾切塊與備料 11 分鐘＋冷版涼拌 3 分鐘＋熱版奶油拌熱 2 分鐘＋平底鍋煎熱狗麵包 4 分鐘＋填入餡料組裝 2 分鐘，合計 27 分鐘（不含事前放冰箱冷藏室退冰時間），屬平日快手菜。"}

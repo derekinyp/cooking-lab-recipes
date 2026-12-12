@@ -1,0 +1,204 @@
+schema_version: '1.0'
+recipe:
+  id: dan_mai_kai_fang_shi_hei_mai_mian_bao_san_ming_zhi.denmark.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/dan_mai_kai_fang_shi_hei_mai_mian_bao_san_ming_zhi
+  name:
+    zh_hant: 丹麥開放式黑麥麵包三明治
+    zh_hans: 丹麦开放式黑麦面包三明治
+    en: "Smørrebrød"
+  variant: 家常版
+  summary: 在切片全穀黑麥麵包上抹一層薄奶油鋪滿到邊，分別鋪上冷燻鮭魚片配滑嫩炒蛋，以及水煮蛋片配熟蝦仁、小黃瓜與美乃滋，再撒蒔蘿並擠檸檬汁享用的丹麥經典午餐三明治。
+  cuisine:
+  - {id: cuisine/danish, basis: 以黑麥麵包抹奶油鋪底，搭配水煮蛋、蝦仁、冷燻鮭魚、美乃滋與蒔蘿的開放式三明治，屬丹麥經典國民午餐做法, claim: primary, evidence: S1}
+  - {id: region/denmark, basis: 源自丹麥日常與節慶餐桌的經典開放式三明治拼盤，依台灣家庭常見食材微調呈現, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：共製作 8 片開放式三明治（煙燻鮭魚炒蛋口味 4 片＋水煮蛋蝦仁口味 4 片），依每人享用 2 片估算為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: Smørrebrød Opskrifter - her får du 5 skønne smørrebrød de luxe
+    url: "https://www.valdemarsro.dk/smoerrebroed-opskrifter/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，取其開放式黑麥麵包抹奶油鋪底與蝦仁水煮蛋口味之材料比例（原食譜每款為 2 人份 2 片，本案 4 人份 4 片依比例加倍，並擴展為雙口味共 8 片）。
+  - id: S2
+    title: Smørrebrød med æg og rejer | Arla
+    url: "https://www.arla.dk/opskrifter/smorrebrod-med-ag-og-rejer/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：佐證 4 片蝦仁水煮蛋黑麥三明治使用 200 公克蝦仁、水煮蛋煮熟冷卻剝殼及美乃滋搭配的步驟細節，份量仍以主來源 S1 換算為準。"
+  - id: S3
+    title: Rugbrødstoast med laks og røræg | Arla
+    url: "https://www.arla.dk/opskrifter/rugbrodstoast-med-laks-spinat-og-rorag/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：佐證黑麥麵包搭配冷燻鮭魚與平底鍋小火炒蛋的經典組合，將原本雙片夾餡改為開放式單片組裝並配蒔蘿與檸檬。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_rye_bread
+  concept: ing/rye_bread
+  label: 全穀黑麥麵包
+  role: 主料
+  qty: {value: 8, unit: slice, raw_text: "2 skiver rugbrød", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 每種口味 2 人份用 2 片黑麥麵包，4 人份共兩種口味（每人各 1 片）等比例換算為 8 片，切約 1 公分厚；台灣不易買到時可改歐式深色雜糧麵包。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（抹麵包用）
+  role: 油脂
+  qty: {value: 40, unit: g, qualitative: 適量, raw_text: "smør", evidence: S1, status: inferred, note: "補寫依據：主來源 S1 僅列 smør 未標克數，8 片麵包每片抹一層薄奶油鋪滿到邊約 5 公克，合計約 40 公克（約 3 大匙）。"}
+- id: i_shrimp
+  concept: ing/shrimp
+  label: 蝦仁（白蝦仁或草蝦仁）
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: "100 g håndpillede rejer", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 為 2 片用 100 公克去殼蝦仁，依 4 人份 4 片蝦仁口味等比例加倍為 200 公克（台灣可用白蝦仁或草蝦仁）。"}
+- id: i_egg_boiled
+  concept: ing/egg
+  label: 雞蛋（水煮蛋用）
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "1 æg", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 為 2 片用 1 顆蛋，依 4 人份 4 片蝦仁口味等比例加倍為 2 顆水煮蛋切片（湯鍋煮 9–10 分鐘至全熟）。"}
+- id: i_mayonnaise
+  concept: ing/mayonnaise
+  label: 美乃滋
+  role: 調料
+  qty: {value: 4, unit: tsp, raw_text: "2 tsk mayonnaise", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 為 2 片用 2 小匙美乃滋，依 4 人份 4 片蝦仁口味等比例加倍為 4 小匙（約 20 公克）。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: "1 citronbåd", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 為 2 片用 1 塊檸檬角，依 4 人份共 8 片兩種口味皆需配檸檬角與擠汁，換算取 1 顆檸檬切 8 塊檸檬角。"}
+- id: i_dill
+  concept: ing/dill
+  label: 新鮮蒔蘿
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: "2 kvist dild", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 為 2 片用 2 支蒔蘿，依 4 人份共 8 片兩種口味等比例換算為 8 支新鮮蒔蘿。"}
+- id: i_smoked_salmon
+  concept: ing/smoked_salmon
+  label: 冷燻鮭魚片
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源 S1 未含鮭魚口味，參考佐證 S3 每人 50 公克冷燻鮭魚，4 人份 4 片合計 200 公克（約 8–12 薄片，買現成冷燻鮭魚片）。"}
+- id: i_egg_scrambled
+  concept: ing/egg
+  label: 雞蛋（炒蛋用）
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源 S1 未含炒蛋，依 4 片煙燻鮭魚三明治每片鋪約 1 顆蛋份量的滑嫩炒蛋估算為 4 顆蛋。"}
+- id: i_butter_pan
+  concept: ing/butter
+  label: 奶油（炒蛋用）
+  role: 油脂
+  qty: {value: 10, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：平底鍋炒嫩蛋潤鍋防沾並添乳香，估算約 10 公克（約 2 小匙）。"}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：蛋液拌入 2 大匙牛奶小火慢炒，讓炒蛋維持濕潤滑嫩。"}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：台灣家常版在蝦仁水煮蛋口味加入小黃瓜 1 條（約 100 公克）切薄片鋪底，增加清爽脆口層次。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：冷燻鮭魚與奶油本身已有鹹度，僅在炒蛋蛋液加約 1 公克（約 1/4 小匙）鹽提味。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：組裝後表面現磨少許黑胡椒（約 1 公克，約 1/4 小匙）提香。"}
+- id: i_water
+  concept: ing/water
+  label: 水（煮蛋與燙蝦用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：湯鍋煮水煮蛋與汆燙蝦仁需水量能淹過食材，估約 1500 毫升（約 6 杯）。"}
+- id: i_cold_boiled_water
+  concept: ing/cold_boiled_water
+  label: 涼開水（降溫用）
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：水煮蛋與燙熟蝦仁泡入乾淨涼開水降溫，確保冷食衛生安全。"}
+states:
+- {id: s_bread_sliced, label: 切好的八片全穀黑麥麵包, role: intermediate}
+- {id: s_garnish_prepped, label: 切好的小黃瓜片、檸檬角與蒔蘿, role: intermediate}
+- {id: s_boiled_egg_peeled, label: 煮熟降溫並切片的水煮蛋, role: intermediate}
+- {id: s_shrimp_cooked, label: 燙熟放涼且擦乾的蝦仁, role: intermediate}
+- {id: s_scrambled_egg, label: 柔軟滑嫩的炒蛋, role: intermediate}
+- {id: s_bread_buttered, label: 抹滿薄奶油的八片黑麥麵包, role: intermediate}
+- {id: s_final, label: 丹麥開放式黑麥麵包三明治, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 全穀黑麥麵包切約一公分厚片取八片備用；小黃瓜洗淨切薄圓片；檸檬洗淨切八塊檸檬角；新鮮蒔蘿洗淨擦乾並拔成小嫩枝
+  inputs: [i_rye_bread, i_cucumber, i_lemon, i_dill]
+  outputs: [s_bread_sliced, s_garnish_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包與蔬菜, target: 麵包厚薄均勻約一公分、小黃瓜片薄脆完整，檸檬角與蒔蘿分開備齊, method: 目測}
+  note: "補寫依據：切麵包、小黃瓜、檸檬與整理蒔蘿約需 5–6 分鐘。"
+- id: a2
+  technique: tech/boil
+  term: 湯鍋放冷水淹過雞蛋，大火煮滾後轉中小火蓋鍋續煮九至十分鐘，撈出泡入涼開水降溫，涼透後剝殼並切成薄圓片
+  inputs: [i_egg_boiled, i_water, i_cold_boiled_water]
+  outputs: [s_boiled_egg_peeled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 840, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水煮蛋切面, target: 蛋白緊實、蛋黃完全凝固呈金黃色且無半生流心, method: 目測}
+  note: "補寫依據：冷水煮至水滾約 5 分鐘，轉中小火續煮 9–10 分鐘確保蛋黃全熟易切片，合計約 14–15 分鐘。"
+- id: a3
+  technique: tech/blanch
+  term: 生蝦仁用紙巾擦乾表面不沖水，湯鍋另煮一鍋滾水，沿鍋邊輕放蝦仁燙至完全轉紅捲曲、肉質不透明，撈出泡入涼開水降溫，再撈起用紙巾吸乾水分放涼（若買現成熟蝦仁則直接吸乾水分備用）
+  inputs: [i_shrimp, i_water, i_cold_boiled_water]
+  outputs: [s_shrimp_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蝦仁外觀, target: 蝦仁完全轉紅捲曲、肉質變白不透明，撈起吸乾後表面乾爽無積水, method: 目測}
+  note: "補寫依據：煮滾水約 3–4 分鐘，蝦仁下鍋汆燙 1–2 分鐘至熟透放涼，合計約 4–6 分鐘。"
+- id: a4
+  technique: tech/stir_fry
+  term: 雞蛋打入碗中加牛奶與少許鹽打散；平底鍋開小火融化炒蛋用奶油，倒入蛋液後用木鏟慢慢推炒至蛋液凝結成柔軟滑嫩且無生蛋液的狀態，起鍋放至微溫
+  inputs: [i_egg_scrambled, i_milk, i_salt, i_butter_pan]
+  outputs: [s_scrambled_egg]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 炒蛋質地, target: 蛋塊柔軟滑嫩、無流動生蛋液且不焦褐出水, method: 目測}
+  note: "補寫依據：打散蛋液並小火慢炒至全熟微溫約 3–4 分鐘。"
+- id: a5
+  technique: tech/spread
+  term: 將八片全穀黑麥麵包平鋪在大盤上，室溫軟化的奶油用刀背或抹刀均勻抹上一薄層，鋪滿到麵包邊緣以阻隔配料水氣
+  inputs: [s_bread_sliced, i_butter]
+  outputs: [s_bread_buttered]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包表面, target: 表面均勻覆蓋一層薄奶油且四邊都有抹到, method: 目測}
+  note: "補寫依據：八片麵包均勻抹上薄層軟化奶油約 2–3 分鐘。"
+- id: a6
+  technique: tech/liangban
+  term: 無火冷菜組裝：取四片抹好奶油的麵包，依序鋪上小黃瓜片、水煮蛋片與放涼擦乾的熟蝦仁，點上一小匙美乃滋；另四片抹好奶油的麵包，將冷藏取出的冷燻鮭魚片折疊鋪滿，再放上一大匙微溫炒蛋；八片都放上新鮮蒔蘿嫩枝、現磨少許黑胡椒與檸檬角，擠少許檸檬汁即可上桌
+  inputs: [s_bread_buttered, s_garnish_prepped, s_boiled_egg_peeled, s_shrimp_cooked, s_scrambled_egg, i_smoked_salmon, i_mayonnaise, i_black_pepper]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 三明治成品, target: 配料層次分明、麵包底部乾爽不濕塌，冷燻鮭魚與熟蝦仁保持冰涼鮮嫩, method: 目測}
+  note: "補寫依據：雙口味共八片分層擺盤組裝與點綴約 5–6 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與食安保存, target: 組裝完成後立即享用，當餐吃完不放隔夜；未組裝前的冷燻鮭魚片與熟蝦仁全程冷藏保存, method: null, evidence: null, note: "補寫依據：冷燻鮭魚與蝦仁屬冷食海鮮，放置過久會讓麵包濕軟且影響新鮮度，建議現組現吃、當餐食畢。"}
+  sensory_target: {color: 深褐麵包托底，橘紅鮭魚、金黃蛋品與粉紅蝦仁配翠綠蒔蘿、小黃瓜，色彩豐富, taste: 麵包帶全穀微酸麥香，奶油醇厚、鮭魚鹹香與蝦仁鮮甜搭配檸檬清酸和蒔蘿草本香, texture: 黑麥麵包扎實有嚼勁，小黃瓜爽脆、蝦仁彈牙，水煮蛋綿密且炒蛋滑嫩}
+notes: {total_min: '37', time_basis: "補寫依據：切配麵包與蔬果香草 5 分鐘＋湯鍋煮水煮蛋與降溫剝殼切片 15 分鐘＋湯鍋汆燙蝦仁放涼 5 分鐘＋平底鍋小火炒蛋 4 分鐘＋麵包抹奶油 3 分鐘＋雙口味冷食組裝 5 分鐘，合計 37 分鐘，屬週末菜。"}

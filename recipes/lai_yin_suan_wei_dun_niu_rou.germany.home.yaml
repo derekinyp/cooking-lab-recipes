@@ -1,0 +1,295 @@
+schema_version: '1.0'
+recipe:
+  id: lai_yin_suan_wei_dun_niu_rou.germany.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/lai_yin_suan_wei_dun_niu_rou
+  name:
+    zh_hant: 萊茵酸味燉牛肉
+    zh_hans: 莱茵酸味炖牛肉
+    en: "Rhenish Sauerbraten, Home Style"
+  variant: 家常版
+  summary: 整塊牛肩胛或牛腱在紅酒、紅酒醋與香料熬涼的醃汁中冷藏醃漬三天，取出擦乾進湯鍋各面煎出深褐焦香，再與炒香的根莖蔬菜、高湯及醃汁加蓋小火慢燉至筷子輕鬆穿透，最後濾出湯汁加入消化餅碎、肉桂粉與葡萄乾煮出酸甜濃郁的深色醬汁。
+  cuisine:
+  - {id: cuisine/german, basis: "德國萊茵地區經典「酸味燉牛肉」（Rheinischer Sauerbraten），先以酒醋香料醃汁低溫醃漬數日軟化肉質，再慢燉並以香料餅乾與葡萄乾收出酸甜醬汁。", claim: primary, evidence: S1}
+  - {id: region/germany, basis: "源自德國萊茵蘭一帶的傳統節慶與週末大菜，台灣家庭改以超市易購得的牛肩胛或牛腱、消化餅及西洋芹製作。", claim: primary, evidence: S1}
+  servings: {value: 6, status: sourced, note: "補寫依據：主來源寫「6 Personen」，主料為 1–1.2 公斤整塊牛肉（取 1000 公克），約 6 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Sauerbraten – Klassiker aus dem Rheinland | Emmi kocht einfach"
+    url: "https://emmikochteinfach.de/sauerbraten/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，份量、香料配比與爐上小火慢燉流程依此頁採用；歐陸不易取得食材依台灣超市常見品項替換。"
+  - id: S2
+    title: "Rheinischer Sauerbraten (Soorbrode) | koeln.de"
+    url: "https://www.koeln.de/leben/ll/koelsche-rezepte/rheinischer-sauerbraten-soorbrode/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證科隆傳統萊茵酸味燉牛肉做法：冷藏醃至少 3 天並多次翻面、取出徹底擦乾後熱鍋煎上色，並以葡萄乾及香料餅乾為醬汁增香收稠。"
+  - id: S3
+    title: "Rheinischer Sauerbraten Rezept | LECKER"
+    url: "https://www.lecker.de/rheinischer-sauerbraten-27161.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證先煎牛肉再炒香蔬菜與番茄糊、過濾醃汁後慢燉，最後加入葡萄乾與餅乾或黑麥麵包收濃醬汁的流程對照。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛肩胛或牛腱（整塊）
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: "1-1,2 kg magerer Rinderbraten - z. B. Rolle, Nuss", evidence: S1, status: sourced, note: "補寫依據：來源寫 1–1.2 公斤瘦牛腿肉塊，台灣超市取約 1000 公克（兩手掌大）整塊牛肩胛或牛腱製作。"}
+- id: i_red_wine
+  concept: ing/red_wine
+  label: 不甜紅酒
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: "250 ml Rotwein", evidence: S1, status: sourced}
+- id: i_red_wine_vinegar
+  concept: ing/red_wine_vinegar
+  label: 紅酒醋
+  role: 液體
+  qty: {value: 125, unit: ml, raw_text: "125 ml Rotweinessig", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 250, unit: ml, raw_text: "250 ml Wasser", evidence: S1, status: sourced}
+- id: i_onion_marinade
+  concept: ing/onion
+  label: 洋蔥（醃汁用）
+  role: 香料
+  qty: {value: 120, unit: g, raw_text: "120 g Zwiebel", evidence: S1, status: sourced}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: "3 Nelken", evidence: S1, status: sourced}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "1 Lorbeerblatt (Marinade), 1 Lorbeerblatt (Sauerbraten)", evidence: S1, status: sourced, note: "補寫依據：來源於醃汁與燉煮各用 1 片，共 2 片。"}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 15, unit: piece, raw_text: "5 Pfefferkörner (Marinade), 10 Pfefferkörner (Sauerbraten)", evidence: S1, status: sourced, note: "補寫依據：來源於醃汁用 5 顆、燉煮用 10 顆，共 15 顆；若買不到杜松子可額外多加 5 顆替代。"}
+- id: i_juniper_berry
+  concept: ing/juniper_berry
+  label: 杜松子
+  role: 香料
+  optional: true
+  qty: {value: 10, unit: piece, raw_text: "5 Wacholderbeeren (Marinade), 5 Wacholderbeeren (Sauerbraten)", evidence: S1, status: sourced, note: "補寫依據：來源於醃汁與燉煮各用 5 顆；台灣進口超市或中藥行若買不到可省略，或改用少許黑胡椒粒代替。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: "50 g Butterschmalz", evidence: S1, status: inferred, note: "補寫依據：來源用 50 公克澄清奶油（Butterschmalz），台灣超市較少見，改以 3 大匙（約 45 毫升）耐高溫食用油代替煎肉防焦；也可以用原本的澄清奶油。"}
+- id: i_onion_braise
+  concept: ing/onion
+  label: 洋蔥（燉煮用）
+  role: 輔料
+  qty: {value: 130, unit: g, raw_text: "130 g Zwiebeln", evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: "200 g Möhren", evidence: S1, status: sourced}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 90, unit: g, raw_text: "90 g Sellerie", evidence: S1, status: sourced, note: "補寫依據：來源使用歐陸根芹（Knollensellerie），台灣超市改用全聯或家樂福易買到的西洋芹 90 公克（約 2 支）；也可以用原本的根芹。"}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 輔料
+  qty: {value: 90, unit: g, raw_text: "90 g Lauch", evidence: S1, status: sourced, note: "補寫依據：來源使用歐陸韭蔥（Lauch），台灣超市改用青蔥 90 公克（約 3 支）代替；也可以用原本的韭蔥。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 7, unit: g, raw_text: "7 g Petersilie", evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "2 EL Tomatenmark", evidence: S1, status: sourced}
+- id: i_stock_light
+  concept: ing/stock_light
+  label: 牛高湯
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: "400 ml Rinderfond aus dem Glas - Alternativ Rinderbrühe", evidence: S1, status: sourced}
+- id: i_digestive_biscuit
+  concept: ing/digestive_biscuit
+  label: 消化餅
+  role: 芡粉
+  qty: {value: 90, unit: g, raw_text: "90 g Soßenkuchen - Printen, Honigkuchen", evidence: S1, status: inferred, note: "補寫依據：來源用 90 公克德國醬汁薑餅（Soßenkuchen／Printen），台灣超市不易購買，改以消化餅 90 公克（約 6 片）壓碎搭配肉桂粉收濃醬汁；也可以用原本的德國薑餅。"}
+- id: i_cinnamon_powder
+  concept: ing/cinnamon_powder
+  label: 肉桂粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：搭配消化餅模擬德國香料薑餅的辛香風味，補寫 0.5 小匙；若使用原本的德國薑餅則可省略。"}
+- id: i_raisin
+  concept: ing/raisin
+  label: 葡萄乾
+  role: 輔料
+  qty: {value: 40, unit: g, raw_text: "30-50 g Rosinen oder Sultaninen - nach Belieben", evidence: S1, status: sourced, note: "補寫依據：來源寫 30–50 公克葡萄乾，取中間值 40 公克（約 1 大把）。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "2 TL Salz", evidence: S1, status: sourced, note: "補寫依據：來源寫 2 小匙，煎肉前抹 1 小匙、入燉汁加 1 小匙，起鍋前試味道再微調。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 TL schwarzer Pfeffer aus der Mühle", evidence: S1, status: sourced}
+- id: i_honey
+  concept: ing/honey
+  label: 蜂蜜
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: "evlt. Rübenkraut oder Honig", evidence: S1, status: inferred, note: "補寫依據：來源寫若醬汁偏酸可用甜菜糖漿或蜂蜜調整，台灣家常改以蜂蜜 1 大匙為準，試吃酸甜度後再決定是否加入；也可以用原本的德國甜菜糖漿（Rübenkraut）。"}
+states:
+- {id: s_beef_prepped, label: 擦乾修筋的整塊牛肉, role: intermediate}
+- {id: s_onion_marinade_cut, label: 切圈的醃汁洋蔥, role: intermediate}
+- {id: s_marinade_cooled, label: 煮滾並徹底放涼的酒醋香料醃汁, role: intermediate}
+- {id: s_beef_marinated, label: 冷藏醃漬三天的牛肉與醃汁, role: intermediate}
+- {id: s_beef_seasoned, label: 擦乾並抹鹽與黑胡椒的牛肉, role: intermediate}
+- {id: s_marinade_strained, label: 濾出備用的醃汁, role: intermediate}
+- {id: s_biscuit_crumbs, label: 壓碎的消化餅乾屑, role: intermediate}
+- {id: s_braise_veg_cut, label: 切好的燉煮蔬菜與巴西里, role: intermediate}
+- {id: s_beef_seared, label: 四面煎出深褐焦香的牛肉, role: intermediate}
+- {id: s_pot_fond, label: 留有煎肉香氣與餘油的湯鍋底, role: intermediate}
+- {id: s_veg_sauteed, label: 炒香的蔬菜與番茄糊底, role: intermediate}
+- {id: s_braised_pot, label: 湯鍋慢燉軟嫩的牛肉與燉汁, role: intermediate}
+- {id: s_beef_rested, label: 靜置回潤的整塊熟牛肉, role: intermediate}
+- {id: s_sauce_thickened, label: 濾淨並以消化餅與葡萄乾收濃的酸甜醬汁, role: intermediate}
+- {id: s_final, label: 萊茵酸味燉牛肉, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 生牛肉不沖洗，直接以廚房紙巾擦乾表面血水並修除過厚筋膜；醃汁用洋蔥去皮切成厚圈
+  inputs: [i_beef, i_onion_marinade]
+  outputs: [s_beef_prepped, s_onion_marinade_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉與洋蔥, target: 牛肉表面乾爽、無過厚白筋膜，洋蔥切成均勻圈狀, method: 目測}
+  note: "補寫依據：主來源提及修去筋膜與洋蔥切圈但未寫時間，切配與擦乾依一般家庭速度估 5 分鐘；依食安規範生牛肉不沖洗。"
+- id: a2
+  technique: tech/boil
+  term: 湯鍋倒入紅酒、紅酒醋與水，放入洋蔥圈、1 片月桂葉、丁香、5 顆黑胡椒粒與 5 顆杜松子（若無可省），煮滾後離火靜置至徹底放涼
+  inputs: [i_red_wine, i_red_wine_vinegar, i_water, s_onion_marinade_cut, i_bay_leaf, i_clove, i_black_peppercorn, i_juniper_berry]
+  outputs: [s_marinade_cooled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "kochst alles zusammen kurz auf", evidence: S1}
+    duration: {min_s: 1800, max_s: 2400, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醃汁溫度, target: 煮滾散出醋與香料氣味後，放涼至手觸摸鍋壁完全不燙、毫無餘溫, method: 目測與手感測試}
+  note: "補寫依據：來源寫煮滾後稍微放涼，為確保生肉放入後不致外表變熟影響入味與衛生，改為徹底放涼；煮滾約 5 分鐘加放涼約 30 分鐘，取 35 分鐘。"
+- id: a3
+  technique: tech/marinate
+  term: 將擦乾的牛肉放入玻璃或陶瓷深碗（或厚密封袋），倒入完全放涼的醃汁與洋蔥香料盡量淹過肉面，加蓋或密封放入冰箱全程冷藏醃漬 3 天，每天翻面 1 次
+  inputs: [s_beef_prepped, s_marinade_cooled]
+  outputs: [s_beef_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 259200, max_s: 259200, raw: "für 3 bis 5 Tage in den Kühlschrank", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 醃好的牛肉, target: 肉塊表面轉為均勻的暗灰褐色、無鮮紅生色且散發酒醋酸香, method: 目測與聞香}
+  note: "補寫依據：來源寫冷藏 3–5 天並每天翻面，定為具體 3 天（72 小時／259200 秒），提醒全程冷藏與耐酸容器盛裝；此靜置時間不計入烹調當日爐上分鐘數。"
+- id: a4
+  technique: tech/drain
+  term: 醃滿 3 天後取出牛肉，以細濾網濾出醃汁留用（濾下的軟洋蔥與舊香料丟棄）；牛肉用廚房紙巾徹底擦乾，四面均勻抹上 1 小匙鹽與黑胡椒；同時將 6 片消化餅壓成細碎備用
+  inputs: [s_beef_marinated, i_salt, i_black_pepper, i_digestive_biscuit]
+  outputs: [s_beef_seasoned, s_marinade_strained, s_biscuit_crumbs]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉表面與消化餅屑, target: 牛肉用紙巾按壓已不滲水、均勻裹上鹽與胡椒，消化餅壓成無大硬塊的細粉狀, method: 目測}
+  note: "補寫依據：來源未寫濾汁擦乾與壓碎餅乾時間，依家庭操作估 5 分鐘；徹底擦乾是為了避免下鍋煎肉時油水爆濺。"
+- id: a5
+  technique: tech/cut
+  term: 將燉煮用的洋蔥切粗丁、紅蘿蔔去皮切厚片、西洋芹切丁、青蔥切段、巴西里洗淨瀝乾
+  inputs: [i_onion_braise, i_carrot, i_celery, i_scallion, i_parsley]
+  outputs: [s_braise_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 燉煮蔬菜, target: 切成大小適中的滾刀塊或粗丁，耐燉不致過早化散, method: 目測}
+  note: "補寫依據：來源在煎肉同時切配蔬菜，為讓家庭做菜手忙腳亂機率更低，獨立為切配步驟，依五種蔬菜處理速度估 10 分鐘。"
+- id: a6
+  technique: tech/sear
+  term: 湯鍋倒入食用油中大火燒熱至油紋出現，離身輕放進徹底擦乾的牛肉，四面各煎至深褐焦香（若怕噴濺可半蓋鍋蓋），煎好後先夾出置於深盤備用
+  inputs: [s_beef_seasoned, i_cooking_oil]
+  outputs: [s_beef_seared, s_pot_fond]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "brätst den Sauerbraten darin rundherum scharf an", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉各面與鍋底, target: 牛肉四面皆呈深褐色焦香脆殼、鍋底留有深色肉香焦痕但未焦黑, method: 目測}
+  note: "補寫依據：來源寫四面大火煎香但未寫分鐘數，1 公斤整塊牛肉四面及兩端煎透約需 10–12 分鐘，取中間值 11 分鐘。"
+- id: a7
+  technique: tech/stir_fry
+  term: 利用湯鍋內餘油先下洋蔥丁中大火炒上色，再放入紅蘿蔔、西洋芹與青蔥翻炒出香，最後加入番茄糊炒勻至顏色轉深紅
+  inputs: [s_pot_fond, s_braise_veg_cut, i_tomato_paste]
+  outputs: [s_veg_sauteed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "etwa 2 Minuten scharf an... für etwa 3 Minuten mit an", evidence: S1}
+    duration: {min_s: 360, max_s: 420, raw: "etwa 2 Minuten... etwa 3 Minuten", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蔬菜與番茄糊, target: 洋蔥邊緣轉褐、蔬菜表面沾油帶微焦色，番茄糊炒出酸甜香且無生青味, method: 目測與聞香}
+  note: "補寫依據：來源明寫洋蔥炒約 2 分鐘、其餘蔬菜炒約 3 分鐘，加上拌炒番茄糊約 1–2 分鐘，合計 6–7 分鐘（取 7 分鐘）。"
+- id: a8
+  technique: tech/simmer_covered
+  term: 將煎好的牛肉放回湯鍋，沿鍋邊緩緩倒入牛高湯與約 2/3 份濾過的醃汁（約 400 毫升），再加入剩餘 1 片月桂葉、10 顆黑胡椒粒、5 顆杜松子（可省）、巴西里與 1 小匙鹽；大火煮滾後蓋上鍋蓋轉小火慢燉 1.5 至 2 小時，中途將肉翻面一次並視湯汁高度補入剩餘醃汁
+  inputs: [s_beef_seared, s_veg_sauteed, s_marinade_strained, i_stock_light, i_bay_leaf, i_black_peppercorn, i_juniper_berry, i_salt]
+  outputs: [s_braised_pot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "für 1,5 Stunden bei kleiner Hitze schmoren lassen", evidence: S1}
+    duration: {min_s: 5400, max_s: 7200, raw: "1,5 Stunden", is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 牛肉熟軟度與肉汁, target: 用筷子從牛肉最厚處刺入能輕鬆穿透毫無阻力，撥開切面不見粉紅血水、肉汁清澈, method: 筷子穿透測試與目測}
+  note: "補寫依據：來源寫小火燉 1.5 小時，考量台灣常見牛肩胛或牛腱整塊筋絡較多，估為 1.5–2 小時（5400–7200 秒），取中間值 105 分鐘並以筷子輕鬆穿透為準。"
+- id: a9
+  technique: tech/reduce
+  term: 將燉軟的牛肉夾出加蓋靜置約 10 分鐘；鍋內燉汁過濾掉煮軟蔬菜與香料後倒回湯鍋，加入消化餅碎、肉桂粉與葡萄乾，中小火邊攪拌邊煮至消化餅完全化開、葡萄乾飽滿且醬汁濃稠，最後試味道並視酸甜度補入少許蜂蜜（可省）、鹽與黑胡椒
+  inputs: [s_braised_pot, s_biscuit_crumbs, i_cinnamon_powder, i_raisin, i_salt, i_black_pepper, i_honey]
+  outputs: [s_beef_rested, s_sauce_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁質地與味道, target: 餅乾碎完全融化無結塊，醬汁深褐油亮可滑順掛在湯匙背面，試吃呈現溫潤酸甜平衡、鹹淡適中, method: 目測與試吃}
+  note: "補寫依據：來源寫讓肉靜置保溫並把醬汁與餅乾、葡萄乾煮滾收濃，中小火攪拌煮滾收濃並試味調整約 10–15 分鐘（取 12 分鐘）。"
+- id: a10
+  technique: tech/plate
+  term: 將靜置回潤的牛肉逆著肉紋切成約 1.5 公分厚片排入深盤，確認切面中心全熟無粉紅，淋上滾燙酸甜醬汁與葡萄乾即可上桌
+  inputs: [s_beef_rested, s_sauce_thickened]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉片切面與擺盤, target: 肉片厚薄均勻、紋理軟嫩不碎散，切面無生紅色，深褐醬汁熱燙油亮地覆蓋肉片, method: 目測}
+  note: "補寫依據：來源未寫切片擺盤時間，依整塊牛肉切片淋醬速度估 5 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用；沒吃完的連同醬汁放涼後密封冷藏，兩三天內再次煮滾熱透再吃, method: null, evidence: null, note: "補寫依據：牛肉燉菜含醋與果汁，冷藏保存後需徹底煮滾再食用。"}
+  sensory_target: {color: 肉片呈深褐焦香、切面軟嫩，醬汁深琥珀褐色且油亮有光澤, taste: 紅酒醋的果酸與葡萄乾、肉桂消化餅的溫潤甜香交織，牛肉鹹鮮多汁, texture: 整塊牛肉軟嫩到用筷子或叉子輕壓即開，醬汁濃稠滑順不膩口}
+notes: {total_min: '195', time_basis: "補寫依據：冷藏醃漬 3 天不計入爐上時間；前置切料與擦乾 5 分鐘＋煮滾醃汁與徹底放涼 35 分鐘＋烹調當日濾汁擦乾與壓碎餅乾 5 分鐘＋切燉煮蔬菜 10 分鐘＋湯鍋煎肉上色 11 分鐘＋炒蔬菜與番茄糊 7 分鐘＋加蓋小火慢燉 105 分鐘（1.5–2 小時之中間值）＋靜置牛肉與收濃醬汁 12 分鐘＋切片盛盤 5 分鐘，合計 195 分鐘，屬週末菜（需提前 3 天開始冷藏醃漬）。"}

@@ -1,0 +1,207 @@
+schema_version: '1.0'
+recipe:
+  id: xiong_ya_li_zha_mian_bing.hungary.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiong_ya_li_zha_mian_bing
+  name:
+    zh_hant: 匈牙利炸麵餅
+    zh_hans: 匈牙利炸面饼
+    en: "Hungarian Fried Flatbread (Lángos), Home Style"
+  variant: 家常版
+  summary: 中筋麵粉揉入以溫水和砂糖活化的速發乾酵母、鹽與食用油，發酵膨脹至兩倍大後分份搓圓鬆弛，手沾油拉開成中間薄、邊緣微厚的圓餅，放入炒鍋熱油中炸至兩面金黃膨起，起鍋瀝油趁熱薄撒鹽、刷蒜泥油、抹酸奶油並撒上起司絲。
+  cuisine:
+  - {id: cuisine/hungarian, basis: "匈牙利街頭與家庭經典炸麵餅，以發酵軟麵團油炸成外酥內軟的圓餅，搭配蒜香、酸奶油與起司絲享用。", claim: primary, evidence: S1}
+  - {id: region/hungary, basis: "源自匈牙利各地浴場、市集與家庭常見的傳統炸麵餅做法。", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源頁面標示為 4 adag（4 人份，約可分成 8 片直徑 18 至 20 公分的炸麵餅，每人約 2 片）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Strandos lángos receptje | Mindmegette.hu"
+    url: "https://www.mindmegette.hu/recept/strandos-langos"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整匈牙利文食譜（4 人份），含麵粉、酵母、溫水、糖、鹽、食用油與蒜頭、酸奶油、起司配方，以及發酵 60 分鐘、分 8 份鬆弛 15 分鐘與單面炸 1.5 至 2 分鐘作法。"
+  - id: S2
+    title: "Klasszik lángos | Street Kitchen"
+    url: "https://streetkitchen.hu/receptek/klasszik-langos"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣以糖水活化酵母、揉麵發酵 1 小時後手沾油拉成薄圓餅油炸並抹酸奶油與起司絲，作為製程對照；份量不混用。"
+  - id: S3
+    title: "Klasszik lángos | Nosalty"
+    url: "https://www.nosalty.hu/recept/klasszik-langos"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：確認炸後紙巾吸油並搭配蒜頭、酸奶油與起司的傳統組合；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "50dkg liszt", evidence: S1, status: sourced, note: "補寫依據：50 dkg 即 500 公克，約一般烘焙量杯 4 杯；改用高筋麵粉亦可，口感會更帶嚼勁。"}
+- id: i_yeast
+  concept: ing/instant_yeast
+  label: 速發乾酵母
+  role: 輔料
+  qty: {value: 7, unit: g, raw_text: "2,5dkg élesztő", evidence: S1, status: inferred, note: "補寫依據：來源使用新鮮酵母 25 公克（2,5 dkg）；台灣家用改以一般超市買得到的速發乾酵母替代，依 3:1 換算約 7 公克（約 2 小匙），也可以用原本的新鮮酵母 25 公克。"}
+- id: i_water
+  concept: ing/water
+  label: 溫水
+  role: 液體
+  qty: {value: 350, unit: ml, raw_text: "3,5dl víz", evidence: S1, status: sourced, note: "補寫依據：3,5 dl 即 350 毫升，約 1.5 杯；先取約 50 毫升（約 3 大匙）活化酵母，其餘分次揉入麵團。"}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: "1dkg cukor", evidence: S1, status: sourced, note: "補寫依據：1 dkg 即 10 公克，約 2 小匙。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（麵團用）
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: "1dkg só", evidence: S1, status: sourced, note: "補寫依據：1 dkg 即 10 公克，約 1.5 小匙。"}
+- id: i_oil_dough
+  concept: ing/cooking_oil
+  label: 食用油（揉麵與抹手用）
+  role: 油脂
+  qty: {value: 100, unit: ml, raw_text: "1dl olaj", evidence: S1, status: sourced, note: "補寫依據：1 dl 即 100 毫升，約 6 大匙；其中約 4 大匙揉入麵團，另留約 2 大匙作抹手、抹盤防沾用。"}
+- id: i_oil_fry
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 600, unit: ml, raw_text: "A sütéshez: olaj", evidence: S1, status: inferred, note: "補寫依據：來源只寫炸用油未寫用量，依家用炒鍋倒入約 3 公分深（半煎炸高度）估算約 600 毫升（約 2.5 杯）。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: "A tálaláshoz: fokhagyma", evidence: S1, status: inferred, note: "補寫依據：來源僅列蒜頭未寫瓣數，依 8 片炸麵餅每片約用半瓣蒜泥估算 4 瓣。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油（調蒜泥油用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "fokhagymás olajjal", evidence: S1, status: inferred, note: "補寫依據：來源步驟提到刷蒜泥油未寫份量，估 2 大匙可直接生食的橄欖油拌蒜泥；也可改用 2 大匙冷開水調成蒜泥水。"}
+- id: i_salt_topping
+  concept: ing/salt
+  label: 鹽（起鍋撒用）
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: "só", evidence: S1, status: inferred, note: "補寫依據：來源只列撒鹽未寫克數，依 8 片起鍋薄撒少許提味換算約 1 公克（約四分之一小匙）。"}
+- id: i_sour_cream
+  concept: ing/sour_cream
+  label: 酸奶油
+  role: 調料
+  qty: {value: 200, unit: g, raw_text: "tejföl", evidence: S1, status: inferred, note: "補寫依據：來源未寫克數，依 8 片每片抹約 1.5 大匙估算約 200 公克（約 1 杯）；也可以改用無糖希臘優格或無糖原味優格。"}
+- id: i_shredded_cheese
+  concept: ing/shredded_cheese
+  label: 起司絲
+  role: 輔料
+  qty: {value: 150, unit: g, raw_text: "sajt", evidence: S1, status: inferred, note: "補寫依據：來源未寫起司克數，依 8 片每片鋪約 2 大匙估算約 150 公克（約 1.5 杯）。"}
+states:
+- {id: s_dough_kneaded, label: 揉勻光滑的柔軟麵團, role: intermediate}
+- {id: s_oiling_oil, label: 預留作抹手防沾的食用油, role: intermediate}
+- {id: s_dough_risen, label: 發酵至兩倍大的麵團, role: intermediate}
+- {id: s_dough_balls, label: 分八份抹油鬆弛好的圓麵球, role: intermediate}
+- {id: s_garlic_minced, label: 切末壓碎的蒜泥, role: intermediate}
+- {id: s_garlic_oil, label: 拌勻的蒜泥油, role: intermediate}
+- {id: s_hot_oil, label: 達到油炸溫度的炒鍋熱油, role: intermediate}
+- {id: s_fried_bread, label: 炸至金黃膨起並瀝乾的炸麵餅, role: intermediate}
+- {id: s_final, label: 匈牙利炸麵餅, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 取約三大匙微溫不燙手的溫水，加入砂糖與速發乾酵母拌勻靜置幾分鐘至表面冒出細密泡泡；另取大碗放入約四杯中筋麵粉、鹽置於碗邊，倒入酵母水、約四大匙食用油（預留約兩大匙抹手與抹盤用），再分次倒入剩餘溫水揉成光滑柔軟、不沾碗壁的麵團
+  inputs: [i_flour, i_yeast, i_water, i_sugar, i_salt, i_oil_dough]
+  outputs: [s_dough_kneaded, s_oiling_oil]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 840, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 酵母水與麵團狀態, target: "酵母水起泡成乳霜狀；麵團均勻光滑且略帶柔軟濕潤感，不黏碗壁", method: 目測與手感}
+  note: "補寫依據：來源寫酵母加糖與約半杯溫水靜置 5 至 10 分鐘起泡，再與麵粉、鹽、油和剩餘溫水揉至脫離碗壁；揉麵約 6 至 8 分鐘，合計估 10 至 14 分鐘（取 12 分鐘）。"
+- id: a2
+  technique: tech/rest
+  term: 麵團表面薄撒少許粉或抹點油，蓋上乾淨濕布或保鮮膜，放在室溫溫暖處發酵至膨脹為原本兩倍大
+  inputs: [s_dough_kneaded]
+  outputs: [s_dough_risen]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: "60 percig kelesztjük", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵團體積與彈性, target: "體積膨脹到約兩倍大，手指沾少許麵粉輕戳不會立刻回彈", method: 目測與指觸測試}
+  note: "補寫依據：發酵時間 60 分鐘（3600 秒）依來源原文採用。"
+- id: a3
+  technique: tech/cut
+  term: 雙手與大平盤抹上預留的食用油防沾，把發好的麵團分成八等份揉成光滑圓球，彼此留空隙擺上盤子，表面薄抹一層油後蓋布再靜置鬆弛
+  inputs: [s_dough_risen, s_oiling_oil]
+  outputs: [s_dough_balls]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 1200, raw: "még 15 percig kelesztjük", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 圓麵球外觀, target: "分成大小均等的八顆圓球，鬆弛後明顯再膨軟一圈", method: 目測}
+  note: "補寫依據：分份揉圓約 3 分鐘，依來源再蓋布鬆弛 15 分鐘，合計 15 至 20 分鐘（取 18 分鐘）。"
+- id: a4
+  technique: tech/mince
+  term: 趁麵團鬆弛空檔，將蒜頭去皮切細末後用刀面壓剁成細蒜泥
+  inputs: [i_garlic]
+  outputs: [s_garlic_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜泥細度, target: "蒜末細緻成泥狀，方便均勻刷開", method: 目測}
+  note: "補寫依據：來源僅列蒜頭並未說明處理時間，4 瓣蒜頭去皮剁泥估 2 至 3 分鐘（取 2 分鐘）。"
+- id: a5
+  technique: tech/liangban
+  term: 將蒜泥放入小碗中，倒入兩大匙橄欖油拌勻成蒜泥油備用
+  inputs: [s_garlic_minced, i_olive_oil]
+  outputs: [s_garlic_oil]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 60, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜泥油狀態, target: "蒜泥均勻散在橄欖油中、飄出濃郁蒜香", method: 目測與聞香}
+  note: "補寫依據：來源只寫刷蒜泥油，未寫拌合時間，拌勻約 1 分鐘；手邊沒有橄欖油也可用冷開水拌蒜泥。"
+- id: a6
+  technique: tech/heat_oil
+  term: 炒鍋擦乾確認無水氣，倒入約三公分深的食用油，開中火加熱至乾燥竹筷插入鍋底時周圍冒出密集細泡
+  inputs: [i_oil_fry]
+  outputs: [s_hot_oil]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油鍋與竹筷氣泡, target: "油面微微流動、竹筷插入鍋底立刻冒出連續密集細小氣泡且無冒煙", method: 竹筷測試與目測}
+  note: "補寫依據：來源寫用溫度計測熱油，依家庭無溫度計改寫為乾燥竹筷插入冒密集細泡測試，中火預熱約 600 毫升油估 3 至 5 分鐘（取 4 分鐘）。"
+- id: a7
+  technique: tech/deep_fry
+  term: 取一顆油潤的麵球，用指腹從中心向外慢慢拉壓成巴掌大、中間薄而邊緣微厚的圓餅；每次只放一片，沿鍋邊輕輕滑入熱油並稍退半步防油濺，炸至膨起且底面金黃後翻面，中間稍微輕壓讓中心熟透，兩面金黃酥脆即撈起放在廚房紙巾上瀝油；全部炸完後關火，鍋中餘油靜置放涼再濾淨處理
+  inputs: [s_dough_balls, s_hot_oil]
+  outputs: [s_fried_bread]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 960, max_s: 1440, raw: "mindkét oldalukat 1,5–2 perc alatt aranybarnára sütjük", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵餅色澤與膨脹度, target: "麵餅明顯膨起冒泡、外皮呈均勻金黃酥脆，中心熟透無生麵感", method: 目測與鍋鏟輕壓手感}
+  note: "補寫依據：來源為單面炸 1.5 至 2 分鐘，共 8 片分批一次一片炸，合計約 16 至 24 分鐘（取 20 分鐘）；全程中火維持油溫避免外焦內生或吸油。"
+- id: a8
+  technique: tech/assemble
+  term: 將瀝好油的炸麵餅擺上盤子，趁熱薄撒少許鹽，依序刷上蒜泥油、抹上一層酸奶油，最後鋪滿起司絲即可趁熱上桌
+  inputs: [s_fried_bread, s_garlic_oil, i_salt_topping, i_sour_cream, i_shredded_cheese]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 表面配料與溫度, target: "麵餅均勻沾上蒜油與酸奶油，起司絲受餘溫微軟散發奶香", method: 目測}
+  note: "補寫依據：來源未寫抹醬組裝時間，8 片依序刷醬抹酸奶油與撒起司估 3 至 4 分鐘（取 3 分鐘）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與回溫保存, target: "炸好抹料後立刻趁熱食用外酥內軟；未抹醬的餘餅放涼密封冷藏，兩天內以平底鍋乾烙回溫後再抹料享用", method: null, evidence: null, note: "補寫依據：油炸麵點冷掉易變韌，建議現炸現吃，已抹酸奶油與起司者當餐吃完為佳。"}
+  sensory_target: {color: "餅身金黃誘人，鋪上乳白酸奶油與金黃起司絲", taste: "麵香、濃郁蒜香與微酸滑順的酸奶油、鹹香起司交織", texture: "邊緣澎鬆有嚼勁、中心薄脆酥香"}
+notes: {total_min: '120', time_basis: "補寫依據：活化酵母與揉麵 12 分鐘、常溫發酵 60 分鐘、分割搓圓與二次鬆弛 18 分鐘、蒜頭切末壓泥 2 分鐘、拌蒜泥油 1 分鐘、炒鍋熱油 4 分鐘、分批油炸與瀝油 20 分鐘、趁熱抹醬撒料 3 分鐘，合計 120 分鐘，屬週末菜。"}

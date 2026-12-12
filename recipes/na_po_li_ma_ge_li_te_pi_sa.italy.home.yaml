@@ -1,0 +1,234 @@
+schema_version: '1.0'
+recipe:
+  id: na_po_li_ma_ge_li_te_pi_sa.italy.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/na_po_li_ma_ge_li_te_pi_sa
+  name:
+    zh_hant: 拿坡里瑪格麗特披薩
+    zh_hans: 拿坡里玛格丽特披萨
+    en: "Neapolitan Margherita Pizza (Stovetop), Home Style"
+  variant: 家常版
+  summary: 高筋麵粉與水先水合再拌入酵母與鹽，經發酵、分割鬆弛後手壓成圓餅，以大平底鍋不放油乾煎起泡，翻面抹上免煮手捏整顆番茄醬並鋪莫札瑞拉與帕瑪森乳酪，加蓋小火燜至起司融化，起鍋放羅勒葉與淋特級初榨橄欖油上桌。
+  cuisine:
+  - {id: cuisine/italian, basis: 源自義大利南部的經典拿坡里披薩做法，以純粹麵粉酵母麵團搭配免煮番茄、莫札瑞拉起司、羅勒與橄欖油呈現紅白綠經典風味, claim: primary, evidence: S1}
+  - {id: region/italy, basis: 瑪格麗特披薩為義大利最具代表性的家常與國民麵點，台灣家庭以市售高筋麵粉、去皮番茄罐頭及平底鍋乾煎加蓋法即可重現, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "補寫依據：主來源標示 Makes 4 pizzas（四片直徑約 24 至 25 公分披薩），依每人一片估算為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Next level Margherita pizza | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/next-level-margherita-pizza"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採用其免揉水合分段拌合法麵團（四片份量）、免煮手捏整顆去皮番茄醬配方與重底平底鍋煎烤起步流程，並將最後炙烤改為瓦斯爐加蓋小火燜融。
+  - id: S2
+    title: "Ricetta Pizza Margherita - La Ricetta di GialloZafferano"
+    url: "https://ricette.giallozafferano.it/Pizza-Margherita.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照義大利經典做法，採指腹由中心向外輕壓延展並保留較厚外圈餅邊的手法，以及起鍋再放新鮮羅勒葉維持清香的順序；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_flour
+  concept: ing/high_gluten_flour
+  label: 高筋麵粉
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "500g ‘00’ or strong white flour plus extra for dusting", evidence: S1, status: sourced}
+- id: i_flour_dust
+  concept: ing/high_gluten_flour
+  label: 高筋麵粉（手粉用）
+  role: 輔料
+  qty: {value: 30, unit: g, qualitative: 適量, raw_text: "plus extra for dusting", evidence: S1, status: inferred, note: "補寫依據：來源只寫 plus extra for dusting.，操作檯撒粉與防沾約需 30 公克（約兩大匙）。"}
+- id: i_water
+  concept: ing/water
+  label: 微溫開水（拌麵團用）
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: "add 300ml tepid water", evidence: S1, status: sourced}
+- id: i_water_yeast
+  concept: ing/water
+  label: 常溫開水（化酵母用）
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: "Dissolve the yeast in 2 tbsp water", evidence: S1, status: sourced}
+- id: i_yeast
+  concept: ing/instant_yeast
+  label: 速發乾酵母
+  role: 輔料
+  qty: {value: 7, unit: g, raw_text: "1 sachet (7g) fast-action dried yeast", evidence: S1, status: sourced}
+- id: i_salt_dough
+  concept: ing/salt
+  label: 鹽（麵團用）
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: "15g of salt", evidence: S1, status: sourced}
+- id: i_canned_tomato
+  concept: ing/canned_whole_peeled_tomato
+  label: 整顆去皮番茄罐頭
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: "400g can plum tomatoes (San Marzano are the best)", evidence: S1, status: sourced}
+- id: i_evoo_sauce
+  concept: ing/evoo
+  label: 特級初榨橄欖油（醬料用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp extra virgin olive oil plus extra to serve", evidence: S1, status: sourced}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1⁄2 tsp  dried oregano", evidence: S1, status: sourced}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（番茄醬用）
+  role: 調料
+  qty: {value: 3, unit: g, qualitative: 適量, raw_text: "a generous pinch of salt", evidence: S1, status: inferred, note: "補寫依據：來源寫 a generous pinch of salt，約半小匙（約 3 公克）。"}
+- id: i_basil
+  concept: ing/basil
+  label: 新鮮羅勒葉
+  role: 香料
+  qty: {value: 20, unit: g, qualitative: 1 小把, raw_text: "small bunch basil leaves picked, stalks reserved", evidence: S1, status: inferred, note: "補寫依據：來源寫 small bunch basil，含葉與梗約 20 公克；台灣超市或傳統市場可用等量九層塔替代。"}
+- id: i_mozzarella
+  concept: ing/mozzarella
+  label: 莫札瑞拉起司
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: "200g mozzarella from a block, cut into chunks", evidence: S1, status: sourced}
+- id: i_parmesan
+  concept: ing/parmesan
+  label: 帕瑪森乳酪
+  role: 輔料
+  qty: {value: 50, unit: g, raw_text: "50g parmesan (or vegetarian alternative), freshly grated", evidence: S1, status: sourced}
+- id: i_evoo_finish
+  concept: ing/evoo
+  label: 特級初榨橄欖油（淋面用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: "plus extra to serve", evidence: S1, status: inferred, note: "補寫依據：來源寫 plus extra to serve.，四片披薩起鍋後各淋少許合計約 1 大匙。"}
+states:
+- {id: s_autolyse_dough, label: 水合靜置完成的麵團, role: intermediate}
+- {id: s_mixed_dough, label: 拌勻酵母與鹽的光滑麵團, role: intermediate}
+- {id: s_bulk_fermented_dough, label: 發酵至兩倍大的麵團, role: intermediate}
+- {id: s_dough_balls, label: 分割滾圓並鬆弛好的四顆麵球, role: intermediate}
+- {id: s_tomato_sauce, label: 免煮手捏披薩番茄醬, role: intermediate}
+- {id: s_basil_leaves, label: 洗淨擦乾的新鮮羅勒葉, role: intermediate}
+- {id: s_cheeses_prepped, label: 切塊瀝乾的莫札瑞拉與現刨帕瑪森乳酪, role: intermediate}
+- {id: s_stretched_crusts, label: 手壓延展成圓餅的四片生餅皮, role: intermediate}
+- {id: s_seared_crusts, label: 單面乾煎上色起泡的披薩餅皮, role: intermediate}
+- {id: s_melted_pizzas, label: 翻面鋪料並加蓋燜融起司的披薩, role: intermediate}
+- {id: s_final, label: 拿坡里瑪格麗特披薩, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 約四杯高筋麵粉倒入大盆，加入約一碗半不燙手的微溫開水拌至無乾粉，加蓋在室溫靜置一小時讓麵粉水合
+  inputs: [i_flour, i_water]
+  outputs: [s_autolyse_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3780, max_s: 3780, raw: "Mix together and set aside at room temperature for 1 hr.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 盆中麵團, target: 無明顯乾粉結塊，靜置一小時後麵團質地變柔軟有延展性, method: 目測與觸摸}
+  note: "補寫依據：來源明寫靜置 1 小時（3600 秒），加上拌合麵粉與水約 3 分鐘（180 秒），合計 3780 秒。"
+- id: a2
+  technique: tech/combine
+  term: 將一小包速發乾酵母倒入兩大匙常溫開水拌勻化開，連同約兩小匙半的鹽倒入水合麵團中，用手壓摺揉勻至表面光滑且不沾手
+  inputs: [s_autolyse_dough, i_yeast, i_water_yeast, i_salt_dough]
+  outputs: [s_mixed_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵團表面與手感, target: 酵母水與鹽完全吃進麵團，表面光滑具彈性、輕壓會慢慢回彈, method: 目測與按壓}
+  note: "補寫依據：來源採先水合免大力揉法，將溶解酵母與鹽揉勻進已水合麵團約需 8 至 10 分鐘。"
+- id: a3
+  technique: tech/rest
+  term: 大盆蓋上保鮮膜或微濕布巾，放在室溫溫暖處發酵約兩小時至體積膨脹為兩倍大（若想隔天再做，也可蓋緊放進冰箱冷藏發酵八至二十四小時，做之前提前一小時拿出來回溫）
+  inputs: [s_mixed_dough]
+  outputs: [s_bulk_fermented_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: "leave somewhere warm to double in size for a few hours. For a sourer flavour, leave in the fridge for at least 8 hrs and up to 24 hrs", is_guide: true, status: inferred, evidence: S1}
+  completion:
+  - {observe: 麵團體積與氣孔, target: 膨脹至原本約兩倍大，輕晃盆子麵團表面略帶彈性氣感, method: 目測}
+  note: "補寫依據：來源寫常溫發酵幾小時至兩倍大（或冷藏 8 至 24 小時），依台灣室溫與速發酵母 7 公克估算常溫基礎發酵約 2 小時（7200 秒）。"
+- id: a4
+  technique: tech/cut
+  term: 工作檯撒少許手粉，輕手取出麵團避免過度排氣，用刀平均分割成四等份，各自整成圓球後保持間隔擺放並蓋上布巾或保鮮膜，靜置鬆弛一小時
+  inputs: [s_bulk_fermented_dough, i_flour_dust]
+  outputs: [s_dough_balls]
+  tool: tool/knife
+  params:
+    duration: {min_s: 3900, max_s: 3900, raw: "divide into four. Roll into balls and leave to rest, covered with a tea towel or cling film for another hour.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵球外觀, target: 四顆麵球再度膨潤柔軟、表面不乾裂, method: 目測}
+  note: "補寫依據：來源明寫靜置 1 小時（3600 秒），加上分割與滾圓約 5 分鐘（300 秒），合計 3900 秒。"
+- id: a5
+  technique: tech/crush
+  term: 倒掉整顆去皮番茄罐頭約半杯多餘湯汁，將番茄倒進大碗用手捏碎成帶果肉感的粗醬，拌入一大匙特級初榨橄欖油、半小匙乾奧勒岡與約半小匙鹽（不必開火煮）；羅勒洗淨摘下葉片擦乾，葉梗綁一起用刀背輕拍後放進醬汁中室溫浸泡提香
+  inputs: [i_canned_tomato, i_evoo_sauce, i_dried_oregano, i_salt_sauce, i_basil]
+  outputs: [s_tomato_sauce, s_basil_leaves]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄醬質地與香氣, target: 番茄塊捏成濃稠略帶顆粒的生醬汁，羅勒梗泡出清香、羅勒葉表面無水珠, method: 目測與聞香}
+  note: "補寫依據：來源未寫備醬時間，濾湯汁、捏碎番茄、拌香料與摘洗羅勒合計約 5 至 7 分鐘。"
+- id: a6
+  technique: tech/cut
+  term: 將莫札瑞拉起司切或撕成一口大小的小塊，鋪在餐巾紙或濾網上瀝乾多餘乳清水分；帕瑪森乳酪刨細備用
+  inputs: [i_mozzarella, i_parmesan]
+  outputs: [s_cheeses_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司表面, target: 莫札瑞拉起司塊大小均勻且表面乾爽不滴水，帕瑪森乳酪呈細絲或細末, method: 目測}
+  note: "補寫依據：來源未寫切起司時間，切塊瀝水與刨乳酪約需 4 至 5 分鐘；起司務必瀝乾才不會讓平底鍋煎餅出水軟塌。"
+- id: a7
+  technique: tech/assemble
+  term: 依序取鬆弛好的麵球放回撒有少許手粉的桌面，用指腹從中心向外輕輕壓開並延展成直徑約二十五公分、大小貼合大平底鍋底的圓餅，外圈留約兩公分厚邊（不要用擀麵棍壓平氣泡）
+  inputs: [s_dough_balls]
+  outputs: [s_stretched_crusts]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餅皮形狀與厚度, target: 中央薄而均勻不破洞，外圈保留一圈蓬鬆厚邊, method: 目測}
+  note: "補寫依據：四片麵餅在煎烤前逐片手壓開餅，每片約 2 分鐘，四片合計約 8 分鐘（480 秒）。"
+- id: a8
+  technique: tech/pan_fry
+  term: 大平底鍋開中火預熱約一到兩分鐘，鍋內不放油，放入第一片手壓好的圓餅乾煎約兩到三分鐘，直到餅底出現金黃焦斑、表面鼓起大小氣泡（四片分批依序進行）
+  inputs: [s_stretched_crusts]
+  outputs: [s_seared_crusts]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 600, max_s: 720, raw: "Cook for 2 mins", is_guide: true, status: inferred, evidence: S1}
+  completion:
+  - {observe: 餅皮底部與表面, target: 朝下餅底出現深金黃焦斑、朝上麵皮鼓起明顯氣泡且定型不軟塌, method: 目測與鍋鏟輕掀}
+  note: "補寫依據：來源寫熱鍋煎 2 分鐘後進炙烤，改為爐上平底鍋乾煎第一面約 2 至 3 分鐘／片，四片合計約 10 至 12 分鐘（600 至 720 秒）。"
+- id: a9
+  technique: tech/men
+  term: 用鍋鏟將單面定型的餅皮翻面並立即轉小火，在朝上已上色那面抹上四分之一份番茄醬（先挑除羅勒梗，外圈留邊不抹），撒上四分之一份帕瑪森乳酪與瀝乾的莫札瑞拉起司塊，蓋上鍋蓋以小火燜煎三到五分鐘至起司融化、底部上色微脆
+  inputs: [s_seared_crusts, s_tomato_sauce, s_cheeses_prepped]
+  outputs: [s_melted_pizzas]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 960, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 起司與餅邊熟度, target: 莫札瑞拉起司完全融化起泡、餅底呈金黃微焦香脆，手指輕按餅邊蓬鬆有彈性、無濕黏生粉漿, method: 目測與輕按測試}
+  note: "補寫依據：將來源的炙烤改為瓦斯爐翻面鋪料加蓋小火燜融，每片約 4 至 5 分鐘，四片分批合計約 16 至 20 分鐘（960 至 1200 秒）。"
+- id: a10
+  technique: tech/plate
+  term: 用鍋鏟將燜好的披薩滑入大盤，趁熱擺上新鮮羅勒葉（或九層塔）並淋上少許特級初榨橄欖油，切塊立即享用，同時接續煎烤下一片
+  inputs: [s_melted_pizzas, s_basil_leaves, i_evoo_finish]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 紅醬亮澤、白起司拉絲、綠羅勒翠綠散發清香，趁熱分切不回軟, method: 目測}
+  note: "補寫依據：四片披薩各自起鍋擺葉、淋油與切塊約需 1 分鐘／片，合計約 4 分鐘（240 秒）。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 煎好一片即趁熱切塊分食，餅底最酥脆；若沒吃完放涼後密封冷藏，兩天內用平底鍋乾烙加蓋回溫煮透再吃, method: null, evidence: null, note: "補寫依據：現煎披薩放涼會回潮變韌，現烤現吃最佳，冷藏復熱亦用平底鍋乾煎恢復酥脆。"}
+  sensory_target: {color: 餅邊金黃帶微焦斑、番茄醬鮮紅、莫札瑞拉奶白、羅勒葉翠綠, taste: 麥香微鹹帶酵母韻味，番茄鮮酸清甜與濃郁乳酪、羅勒橄欖油香氣平衡, texture: 餅底香脆薄韌、外圈餅邊蓬鬆帶嚼勁，融化起司滑順牽絲}
+notes: {total_min: '309', time_basis: "補寫依據：拌粉靜置水合 63 分鐘＋拌酵母與鹽揉勻 9 分鐘＋常溫基礎發酵 120 分鐘＋分割滾圓與鬆弛 65 分鐘＋手捏生番茄醬 6 分鐘＋切起司與刨乳酪 5 分鐘＋手壓四片圓餅 8 分鐘＋四片分批乾煎第一面 11 分鐘＋四片翻面鋪料加蓋小火燜融 18 分鐘＋起鍋擺羅勒淋油切塊 4 分鐘，合計約 309 分鐘，屬週末手作菜。"}

@@ -1,0 +1,223 @@
+schema_version: '1.0'
+recipe:
+  id: ba_xi_yao_kao_niu_tun_shang_gai_rou.brazil.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_xi_yao_kao_niu_tun_shang_gai_rou
+  name:
+    zh_hant: 巴西窯烤牛臀上蓋肉
+    zh_hans: 巴西窑烤牛臀上盖肉
+    en: "Churrasco de Picanha"
+  variant: 家常版
+  summary: 帶厚脂肪層的牛臀上蓋肉順紋切厚片，脂肪劃格紋並抹上粗鹽，先立在冷鍋中以中小火煸出牛油、煎至脂肪金黃酥脆，倒出多餘油脂後大火煎兩面上色並靜置鎖汁，最後逆紋切厚片搭配番茄青椒洋蔥香菜拌成的巴西油醋莎莎上桌。
+  cuisine:
+  - {id: cuisine/brazilian, basis: 巴西最具代表性的窯烤牛肉料理，選用帶脂肪層的牛臀上蓋肉只以粗鹽調味，搭配傳統巴西油醋莎莎解膩, claim: primary, evidence: S1}
+  - {id: region/brazil, basis: 源自巴西草原烤肉傳統，為當地家庭與聚會必吃的經典肉類主菜, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源 S1 原配方為 2 公斤（8 人份），本食譜依 4 人份等比例減半換算為 1000 公克牛臀上蓋肉，依每人約 250 公克生重（含脂肪層）估算。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Rump Cap Roast (Picanha) - RecipeTin Eats"
+    url: "https://www.recipetineats.com/rump-cap-roast-picanha-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，取牛臀上蓋肉與粗鹽、黑胡椒份量（原為 8 人份，本版等比例減半為 4 人份），以及脂肪劃菱格紋、擦乾表面、靜置與逆紋切片作法。"
+  - id: S2
+    title: "Picanha Roast - Brazilian Kitchen Abroad"
+    url: "https://braziliankitchenabroad.com/picanha-roast/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取冷鍋將脂肪面朝下中小火煎出牛油至金黃酥脆、倒出多餘油脂後再大火煎上色之平底鍋爐上手法。"
+  - id: S3
+    title: "Picanha: Brazilian Coulotte Steaks - Brazilian Kitchen Abroad"
+    url: "https://braziliankitchenabroad.com/picanha-brazilian-culotte-steaks/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取生肉順紋切厚片、煎熟靜置後再逆紋切片，以及傳統僅以粗鹽調味之巴西切肉原則。"
+  - id: S4
+    title: "Molho a Campanha – Brazilian Salsa Vinaigrette - Brazilian Kitchen Abroad"
+    url: "https://braziliankitchenabroad.com/brazilian-salsa/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：傳統搭配巴西窯烤牛肉的巴西油醋莎莎完整比例與作法。"
+  - id: S5
+    title: "Picanha assada com sal grosso - Panelinha"
+    url: "https://panelinha.com.br/receita/picanha-assada-com-sal-grosso"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：巴西權威食譜網站對牛臀上蓋肉以粗鹽帶出牛肉原味及靜置切片之對照。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_rump_cap
+  concept: ing/beef_rump_cap
+  label: 牛臀上蓋肉
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: "2 kg/ 4 lb beef rump cap / picanha (more names: sirloin cap, coulette), silver skin trimmed off", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 原為 2 公斤（8 人份），依 4 人份等比例減半為 1000 公克；台灣進口超市或肉舖可買到帶脂肪層牛臀上蓋肉，買不到可改用沙朗或肋眼厚片。"}
+- id: i_coarse_salt
+  concept: ing/coarse_salt
+  label: 粗鹽
+  role: 調料
+  qty: {value: 2.5, unit: tsp, raw_text: "5 tsp sea salt flakes (or 3 1/2 tsp cooking salt / kosher salt – Note 2)", evidence: S1, status: sourced, note: "補寫依據：主來源 S1 原為 5 小匙片狀海鹽（8 人份），依 4 人份等比例減半為 2.5 小匙粗鹽（約 15 公克）。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 1, unit: cup, raw_text: "1 cup tomatoes, cored and diced about 3 tomatoes", evidence: S4, status: sourced, note: "補寫依據：依 S4 巴西油醋莎莎配方，約 3 顆去蒂切丁的番茄（約 1 杯）。"}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 1, unit: cup, raw_text: "1 cup diced green bell pepper about 1 small bell pepper (cored, seeded and diced)", evidence: S4, status: sourced, note: "補寫依據：依 S4 約 1 顆小青椒去籽切丁（約 1 杯）；也可改用紅甜椒或黃甜椒。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: cup, raw_text: "1 cup diced onion about 1/2 an onion", evidence: S4, status: sourced, note: "補寫依據：依 S4 約半顆洋蔥切丁（約 1 杯）。"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 2, unit: tbsp, raw_text: "2 Tbsp of finely chopped cilantro", evidence: S4, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 0.5, unit: cup, raw_text: "½ cup of a good olive oil", evidence: S4, status: sourced}
+- id: i_white_wine_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白酒醋
+  role: 調料
+  qty: {value: 0.25, unit: cup, raw_text: "¼ cup white wine vinegar or more if you like it more vinegary", evidence: S4, status: sourced, note: "補寫依據：依 S4 取 1/4 杯白酒醋，買不到可改用白醋或現擠檸檬汁。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "Salt and pepper to taste", evidence: S4, status: inferred, note: "補寫依據：S4 原文寫適量（to taste），用於巴西油醋莎莎調味，依 3 杯蔬菜丁份量估約 0.5 小匙。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 適量, raw_text: "1/2 tsp black pepper", evidence: S1, status: inferred, note: "補寫依據：S1 原為 1/2 小匙（8 人份）用於牛肉、S4 亦寫適量黑胡椒用於莎莎；高溫煎肉時胡椒易焦苦，本版預設僅在莎莎或切片後依個人喜好撒上，4 人份估約 0.25 小匙。"}
+states:
+- {id: s_salsa_veg_cut, label: 切丁的番茄青椒洋蔥與香菜末, role: intermediate}
+- {id: s_vinagrete_ready, label: 拌勻冰鎮的巴西油醋莎莎, role: intermediate}
+- {id: s_beef_sliced_scored, label: 順紋厚切並劃好脂肪格紋的牛臀上蓋肉, role: intermediate}
+- {id: s_beef_salted, label: 抹上粗鹽的牛臀上蓋肉片, role: intermediate}
+- {id: s_beef_fat_rendered, label: 脂肪面煎至金黃酥脆且逼出牛油的牛排, role: intermediate}
+- {id: s_beef_seared, label: 兩面大火煎上色的牛臀上蓋肉片, role: intermediate}
+- {id: s_beef_rested, label: 離火靜置回汁的牛排, role: intermediate}
+- {id: s_beef_carved, label: 逆紋切片的牛臀上蓋肉, role: intermediate}
+- {id: s_final, label: 巴西窯烤牛臀上蓋肉佐油醋莎莎, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 將番茄去蒂去籽、青椒去籽、洋蔥去皮後全數切成約半公分細丁，香菜洗淨擦乾切細末
+  inputs: [i_tomato, i_green_pepper, i_onion, i_cilantro]
+  outputs: [s_salsa_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蔬菜丁與香菜末, target: 番茄、青椒與洋蔥丁大小均勻約半公分見方，香菜細碎不帶生水, method: 目測}
+  note: "補寫依據：S4 未標明切丁時間，依 3 顆番茄、1 顆青椒、半顆洋蔥與香菜之備料量估約 6–8 分鐘；切完生食蔬菜與香菜後需將砧板洗淨，或另用乾淨砧板處理生牛肉。"
+- id: a2
+  technique: tech/liangban
+  term: 把番茄丁、青椒丁、洋蔥丁與香菜末放入碗中，倒入橄欖油、白酒醋，加入鹽與少許黑胡椒拌勻，加蓋冷藏靜置入味
+  inputs: [s_salsa_veg_cut, i_olive_oil, i_white_wine_vinegar, i_salt, i_black_pepper]
+  outputs: [s_vinagrete_ready]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油醋莎莎, target: 蔬菜丁均勻裹上油醋汁、酸鹹清爽，蓋好先放冰箱冷藏, method: 目測與試吃}
+  note: "補寫依據：依 S4 拌勻與冷藏步驟，調拌與試味約 3–4 分鐘；後續煎肉與靜置期間剛好讓莎莎在冰箱冷藏入味。"
+- id: a3
+  technique: tech/cut
+  term: 生牛肉不沖洗，用廚房紙巾徹底擦乾表面；修除肉面硬筋膜並保留完整白色脂肪層，順著肌肉紋理切成約三公分厚片，在脂肪層表面輕劃菱格紋
+  inputs: [i_beef_rump_cap]
+  outputs: [s_beef_sliced_scored]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛排厚片與脂肪格紋, target: 表面乾爽無水氣，肉片厚約兩指寬、脂肪層切出菱格但未切斷下方瘦肉, method: 目測}
+  note: "補寫依據：依 S1 擦乾與脂肪劃菱格紋、S3 順紋切厚片（以便煮好後逆紋切片），並落實生肉不沖洗只擦乾，修切時間估約 4–6 分鐘。"
+- id: a4
+  technique: tech/season
+  term: 下鍋前在切好的牛排各面與脂肪層均勻抹壓上粗鹽，讓鹽粒附著於表面
+  inputs: [s_beef_sliced_scored, i_coarse_salt]
+  outputs: [s_beef_salted]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛排表面, target: 粗鹽均勻附著於肉面與脂肪切口，尚未大量出水, method: 目測}
+  note: "補寫依據：依 S1、S3 傳統只用粗鹽調味原則，抹壓粗鹽約 1–2 分鐘後即刻下鍋，避免靜置太久鹽粒融化滲水。"
+- id: a5
+  technique: tech/render
+  term: 厚底平底鍋不放油，冷鍋將牛排立起來讓脂肪面朝下貼住鍋底，開中小火慢煎逼出牛油至脂肪金黃酥脆，小心將多餘牛油倒入耐高溫碗中，鍋底僅留薄油
+  inputs: [s_beef_salted]
+  outputs: [s_beef_fat_rendered]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 脂肪層與鍋底油脂, target: 脂肪層轉金黃微焦酥脆、鍋底融出清亮牛油且已倒除多餘油脂, method: 目測}
+  note: "補寫依據：依 S2 冷鍋逼油與倒出多餘牛油作法改寫為厚切牛排立煎，中小火慢煎約 6–8 分鐘；倒油時小心高溫防燙防濺。"
+- id: a6
+  technique: tech/sear
+  term: 鍋中轉大火燒熱，將牛排平放進鍋並將鍋蓋半蓋防油噴濺，兩面各煎約兩至三分鐘至表面焦香上色
+  inputs: [s_beef_fat_rendered]
+  outputs: [s_beef_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉面色澤與彈性, target: 兩面呈深褐焦香，手指或夾子輕按肉面微有彈性且能緩慢回彈, method: 目測與按壓測試}
+  note: "補寫依據：依 S2 大火煎上色作法改為兩面各煎 2–3 分鐘（合計 4–6 分鐘），全程以鍋蓋半蓋防油噴濺，並改以按壓彈性判斷熟度；若偏愛全熟可轉中小火每面再多煎 1–2 分鐘。"
+- id: a7
+  technique: tech/rest
+  term: 將煎好的牛排夾出移至乾淨砧板或盤中，離火靜置五分鐘讓肉汁回流鎖在肉內
+  inputs: [s_beef_seared]
+  outputs: [s_beef_rested]
+  tool: tool/cutting_board
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛排表面與盤底, target: 靜置五分鐘後牛排內部溫度均勻，切開時肉汁不會大量流失, method: 目測與計時}
+  note: "補寫依據：依 S1、S2 與家常牛排作法靜置 5 分鐘；需使用與處理生肉分開或已徹底洗淨的乾淨熟食砧板。"
+- id: a8
+  technique: tech/cut
+  term: 輕撥去表面多餘粗鹽粒後，逆著肉紋切成約一點五公分厚片，確認切面熟度合宜
+  inputs: [s_beef_rested]
+  outputs: [s_beef_carved]
+  tool: tool/knife
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面顏色與肉汁, target: 切面呈粉嫩紅色、肉汁飽滿清澈無生血水滲流；若偏好全熟則確認中心不見粉紅, method: 目測切面}
+  note: "補寫依據：依 S1、S3 逆紋切片原則，切片並確認熟度約 2–3 分鐘；若切開覺得偏生可回平底鍋略煎幾十秒至喜愛熟度。"
+- id: a9
+  technique: tech/plate
+  term: 將切片牛臀上蓋肉排入大盤中，淋上或一旁附上冷藏好的巴西油醋莎莎，依個人喜好現磨少許黑胡椒即可上桌
+  inputs: [s_beef_carved, s_vinagrete_ready]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 牛肉切面油亮配酥脆金黃脂肪邊，油醋莎莎色澤鮮明、趁肉溫熱上桌, method: 目測}
+  note: "補寫依據：盛盤搭配油醋莎莎約 1–2 分鐘；剩餘莎莎分裝冷藏。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 牛排切片後趁溫熱搭配冰涼油醋莎莎當餐享用；未吃完的熟牛肉與油醋莎莎分開冷藏，熟牛肉兩天內徹底加熱再吃，莎莎當餐或隔日吃完, method: null, evidence: null, note: "補寫依據：牛排冷掉脂肪會變硬，趁溫熱吃口感最佳；生鮮蔬菜莎莎與熟肉分開冷藏較安全。"}
+  sensory_target: {color: 肉表深褐焦香、脂肪金黃酥脆，切面粉嫩、油醋莎莎紅綠白相間鮮亮, taste: 粗鹽烘托濃郁牛肉脂香，搭配酸爽清甜的油醋莎莎解膩開胃, texture: 外焦香酥脆、內裡軟嫩多汁，厚片逆紋切不費牙口}
+notes: {total_min: '36', time_basis: "補寫依據：切莎莎蔬菜 7 分鐘＋拌勻油醋莎莎 3 分鐘＋擦乾修切牛肉與劃格紋 5 分鐘＋抹粗鹽 1 分鐘＋冷鍋中小火逼油煎脆脂肪 7 分鐘＋大火兩面煎上色 5 分鐘＋靜置 5 分鐘＋逆紋切片 2 分鐘＋盛盤 1 分鐘，合計 36 分鐘（莎莎冷藏與牛肉靜置皆含於流程中，另牛排可於備莎莎時先置於室溫回溫不另計時）。"}

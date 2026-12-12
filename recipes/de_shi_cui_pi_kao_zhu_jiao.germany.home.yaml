@@ -1,0 +1,248 @@
+schema_version: '1.0'
+recipe:
+  id: de_shi_cui_pi_kao_zhu_jiao.germany.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/de_shi_cui_pi_kao_zhu_jiao
+  name:
+    zh_hant: 德式脆皮烤豬腳
+    zh_hans: 德式脆皮烤猪脚
+    en: "Bavarian Crispy Pork Knuckle (Schweinshaxe), Home Style"
+  variant: 家常版
+  summary: 整隻未醃漬生豬腳先以洋蔥、紅蘿蔔、葛縷子籽與月桂葉鹽水小火煮軟，徹底擦乾並風乾表皮後劃出菱格紋，再於炒鍋中以油半煎半炸逼出金黃脆皮，搭配煮豬腳原湯與黑啤酒收濃的深色肉汁醬汁及德式酸菜享用。
+  cuisine:
+  - {id: cuisine/german, basis: "德國巴伐利亞經典名菜 Schweinshaxe，以未醃漬帶皮帶骨豬腳搭配葛縷子籽、月桂葉及黑啤酒醬汁烹調，外皮酥脆、肉質軟嫩。", claim: primary, evidence: S1}
+  - {id: region/germany, basis: "源自德國南部巴伐利亞地區酒館與節慶餐桌的傳統豬腳料理，台灣家庭可以傳統市場買到的豬前腳或蹄膀製作。", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源 S1 明列 Servings: 4（2 隻整隻豬腳，約供 4 位成人分食）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "German Pork Hock (Schweinshaxe Recipe) - Plated Cravings"
+    url: "https://platedcravings.com/german-pork-hock/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採用其 4 人份配方與先於香料鹽水鍋煮軟再劃格上脆皮的兩段式架構。
+  - id: S2
+    title: "Schweinshaxe (Pork Knuckle) - Germany Travel"
+    url: "https://www.germany.travel/media/redaktion/erleben_geniessen_content/deutsche_rezepte/rezept_pdf/en_14/DZT_Culinary_Rezepte_EN_RZ_BY.pdf"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：德國國家旅遊局官方配方，取其 400 毫升德國黑啤酒作為深色肉汁醬汁基底之比例對照。"
+  - id: S3
+    title: "Crispy German Pork Knuckle (Schweinshaxe) with Beer Gravy - RecipeTin Eats"
+    url: "https://www.recipetineats.com/crispy-german-pork-knuckle-schweinshaxe-with-beer-gravy/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：參考其紅蘿蔔入湯底提甜、以及冷藏不蓋保鮮膜讓豬皮表面徹底乾燥以利起脆皮的做法。"
+  - id: S4
+    title: "Fränkische Bierhaxe - Tourismusverband Franken"
+    url: "https://www.frankentourismus.de/rezepte/fraenkische_bierhaxe-14/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：參考其以麵粉搭配高湯與啤酒收濃成深色肉汁醬汁的作法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_pork_trotter
+  concept: ing/pork_trotter
+  label: 豬腳（未醃漬帶皮生豬前腳或蹄膀）
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "2 pork knuckles, fresh, uncured, unsmoked", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 冷水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源僅寫需淹過豬腳（covered with water）未列毫升數，家用大湯鍋放入 2 隻豬腳約需 3000 毫升冷水（約 12 杯）才能完全沒過。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 large onion, peeled and quartered", evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源未列紅蘿蔔，參考巴伐利亞高湯底與 S3 補充 1 根紅蘿蔔，增添煮湯底與後續啤酒肉汁的甘甜。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 4, unit: piece, raw_text: "4 bay leaves", evidence: S1, status: sourced}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 tsp black peppercorns", evidence: S1, status: sourced}
+- id: i_rosemary
+  concept: ing/rosemary
+  label: 乾燥迷迭香
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源原用 4 juniper berries（杜松子），台灣一般超市不易購買，改以全聯或家樂福易買到的乾燥迷迭香 1 小匙替代木質清香；也可以用原本的杜松子 4 顆。"}
+- id: i_caraway_seed
+  concept: ing/caraway_seed
+  label: 葛縷子籽
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp caraway seeds", evidence: S1, status: sourced}
+- id: i_salt_broth
+  concept: ing/salt
+  label: 鹽（燉煮高湯用）
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "add 2 tsp salt", evidence: S1, status: sourced}
+- id: i_salt_skin
+  concept: ing/salt
+  label: 鹽（抹皮調味用）
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "salt", evidence: S1, status: inferred, note: "補寫依據：主來源於抹皮步驟僅寫 salt 未標份量，2 隻豬腳表面與劃痕抹勻約需 2 小匙鹽。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：改為炒鍋爐上半煎半炸逼出脆皮，鍋中需倒入約 2–3 公分油深（約 2 杯／500 毫升）才能均勻接觸彎曲豬皮。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：搭配麵粉炒成肉汁基底麵糊，取約 2 大匙（30 公克）奶油。"}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參考 S4 以麵粉勾濃啤酒肉汁的作法，與奶油 1:1 比例取 2 大匙中筋麵粉炒至淺褐色。"}
+- id: i_beer
+  concept: ing/beer
+  label: 黑啤酒
+  role: 液體
+  qty: {value: 400, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參考 S2 德國國家旅遊局配方之黑啤酒用量 400 毫升（約 1 又 2/3 杯），與豬腳原湯同煮收成深色肉汁醬汁。"}
+- id: i_sauerkraut
+  concept: ing/sauerkraut
+  label: 德式酸菜
+  role: 輔料
+  optional: true
+  qty: {value: 300, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：巴伐利亞傳統佐餐配菜，取市售罐裝或袋裝德式酸菜 1 份（約 1.5 碗／300 公克）加熱搭配解膩。"}
+states:
+- {id: s_pork_cleaned, label: 擦乾去毛的生豬腳, role: intermediate}
+- {id: s_veg_cut, label: 切塊的洋蔥與紅蘿蔔, role: intermediate}
+- {id: s_pork_simmered, label: 鹽水慢煮軟透的豬腳, role: intermediate}
+- {id: s_pork_broth, label: 過濾保留的豬腳香料高湯, role: intermediate}
+- {id: s_pork_dried, label: 徹底擦乾並風乾表皮的熟豬腳, role: intermediate}
+- {id: s_pork_scored, label: 皮面劃出菱格紋並抹鹽的豬腳, role: intermediate}
+- {id: s_pork_crispy, label: 半煎半炸至金黃酥脆的豬腳, role: intermediate}
+- {id: s_brown_roux, label: 炒至淺褐色的奶油麵糊, role: intermediate}
+- {id: s_beer_gravy, label: 收濃的深色黑啤肉汁醬汁, role: intermediate}
+- {id: s_sauerkraut_warm, label: 加熱回溫的德式酸菜, role: intermediate}
+- {id: s_final, label: 德式脆皮烤豬腳, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 生豬腳不需沖洗，直接以廚房紙巾徹底擦乾表面並檢查刮除殘餘細毛；洋蔥去皮切四瓣，紅蘿蔔洗淨去蒂切大塊
+  inputs: [i_pork_trotter, i_onion, i_carrot]
+  outputs: [s_pork_cleaned, s_veg_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: "Prep Time: 10 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 生豬腳與蔬菜, target: 豬皮乾淨無細毛且表面乾爽，洋蔥與紅蘿蔔切成大塊, method: 目測}
+  note: "補寫依據：備料時間依來源 S1 明列之 10 分鐘；依衛生原則生肉不沖洗改用擦乾，並請肉販先處理細毛。"
+- id: a2
+  technique: tech/simmer
+  term: 深湯鍋倒入蓋過豬腳的冷水，放入洋蔥、紅蘿蔔、月桂葉、黑胡椒粒、迷迭香、葛縷子籽與鹽，大火煮滾後撈除浮沫，放入生豬腳轉小火加蓋慢煮 1.5–2 小時至筷子能輕鬆穿透最厚處，過濾保留約 1.5 杯高湯備用
+  inputs: [s_pork_cleaned, s_veg_cut, i_water, i_bay_leaf, i_black_peppercorn, i_rosemary, i_caraway_seed, i_salt_broth]
+  outputs: [s_pork_simmered, s_pork_broth]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "cook at a low temperature", evidence: S1}
+    duration: {min_s: 5400, max_s: 7200, raw: "Let them cook at a low temperature for 90 minutes", is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬腳厚肉處, target: 竹筷或餐叉一戳就能輕鬆穿透至骨邊，肉皮軟化但未破散, method: 筷子測試}
+  - {observe: 湯面與高湯, target: 維持微微冒小泡的小火狀態，過濾留下的 1.5 杯高湯清澈有香料味, method: 目測}
+  note: "補寫依據：來源 S1 寫低溫煮 90 分鐘，因台灣市場豬前腳或蹄膀筋皮較厚，調整為 90–120 分鐘至筷子可輕鬆穿透；將葛縷子籽直接入鍋同煮，避免後續油炸時表皮香料焦苦。"
+- id: a3
+  technique: tech/rest
+  term: 用長夾撈起煮透的豬腳，立刻以厚廚房紙巾從頭到腳徹底吸乾表面水分，置於盤中靜置放涼約 30 分鐘讓表皮風乾（時間充裕可移入冰箱不蓋保鮮膜風乾數小時）
+  inputs: [s_pork_simmered]
+  outputs: [s_pork_dried]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬腳表皮, target: 表面摸起來乾爽不黏濕、無任何水珠殘留, method: 目測與觸摸}
+  note: "補寫依據：主來源於煮後直接劃皮，此處參考 S3 風乾原理增加擦乾與靜置風乾 30 分鐘步驟，大幅降低後續半煎半炸油爆風險並讓脆皮更酥。"
+- id: a4
+  technique: tech/score
+  term: 用利刀在完全乾爽的豬皮表面劃出約 1.5 公分見方的菱格紋（僅劃透皮層與表層脂肪，不切進瘦肉），將抹皮用鹽均勻抹進皮面與刀縫中，下鍋前再用紙巾輕按吸去滲出的微濕水氣
+  inputs: [s_pork_dried, i_salt_skin]
+  outputs: [s_pork_scored]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬皮刀紋, target: 菱格紋深淺均勻、未切傷裡層瘦肉，表面乾爽均勻沾鹽, method: 目測}
+  note: "補寫依據：來源 S1 寫將煮軟的豬皮劃菱格紋並抹鹽；不預估時間，依兩隻豬腳劃格與抹鹽速度估 5 分鐘。"
+- id: a5
+  technique: tech/pan_fry
+  term: 炒鍋倒入約 2–3 公分深的食用油（約 2 杯）中火加熱至竹筷插入冒細泡，先轉小火，用長夾夾住豬腳、皮朝下緩緩滑入鍋中，立刻鍋蓋半蓋並站離鍋邊防噴濺；轉中火分面半煎半炸約 15–20 分鐘（翻面前先轉小火待油泡稍緩再夾），至四面豬皮金黃起泡、輕敲有清脆聲即撈起瀝油
+  inputs: [s_pork_scored, i_cooking_oil]
+  outputs: [s_pork_crispy]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬皮色澤與質地, target: 全皮呈均勻金黃琥珀色並冒出細密脆泡，用長夾輕敲有喀喀清脆聲, method: 目測與聽覺}
+  - {observe: 豬腳熟度, target: 骨邊厚肉筷子能輕鬆穿過，切開中心無粉紅生肉色、肉汁清澈, method: 筷子測試與目測}
+  note: "補寫依據：主來源於此段採高溫烘烤上色，本家庭版改為炒鍋 2–3 公分油深分面半煎半炸 15–20 分鐘，全程強調擦乾、半蓋鍋蓋、轉小火翻面與長夾操作防油爆。"
+- id: a6
+  technique: tech/make_roux
+  term: 另一口爐取平底鍋小火融化奶油，倒入中筋麵粉持續攪拌炒至無粉粒、轉成淺褐色並散出堅果香氣
+  inputs: [i_butter, i_flour]
+  outputs: [s_brown_roux]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊狀態, target: 糊狀滑順無結塊、顏色轉淺褐色且帶烤堅果香而未焦黑, method: 目測與聞香}
+  note: "補寫依據：參考 S4 以麵粉勾稠肉汁，家用小火炒奶油麵糊 2–3 分鐘即可避免結塊與生粉味。"
+- id: a7
+  technique: tech/reduce
+  term: 平底鍋暫時轉微火，先沿鍋邊緩緩倒入少許黑啤酒與預留的豬腳高湯將麵糊拌開防噴濺，再倒入剩餘黑啤酒與高湯拌勻，轉中火煮滾後中小火收濃成深褐色滑順肉汁
+  inputs: [s_brown_roux, i_beer, s_pork_broth]
+  outputs: [s_beer_gravy]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 啤酒肉汁, target: 酒精氣味散去、醬汁呈現深褐油亮光澤，用湯匙舀起能薄薄掛在匙背, method: 目測與聞香}
+  note: "補寫依據：參考 S2 黑啤酒份量與 S4 麵粉收汁法，拌勻煮滾並收至適中濃稠度約需 6–8 分鐘。"
+- id: a8
+  technique: tech/reheat
+  term: 倒出醬汁後將平底鍋稍擦淨，放入德式酸菜以中小火拌炒加熱至冒熱氣，最後起鍋盛出
+  inputs: [i_sauerkraut]
+  outputs: [s_sauerkraut_warm]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 德式酸菜, target: 整體熱透冒蒸氣、酸香散出且未焦黃, method: 目測與聞香}
+  note: "補寫依據：市售德式酸菜多已熟製發酵，下鍋中小火拌熱 3–4 分鐘即可搭配上桌。"
+- id: a9
+  technique: tech/plate
+  term: 脆皮豬腳整隻或沿骨切塊擺入大盤（確認內部全熟不見血色），旁鋪溫熱的德式酸菜，淋上或另碗附上深色黑啤肉汁醬汁趁熱上桌
+  inputs: [s_pork_crispy, s_beer_gravy, s_sauerkraut_warm]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與熟度, target: 豬皮金黃脆亮、切開中心全熟無粉紅血水、酸菜與熱肉汁配齊趁熱上桌, method: 目測}
+  note: "補寫依據：切分擺盤與淋醬時間依一般家常操作估 2 分鐘。"
+serving:
+  completion:
+  - {observe: 熟度確認與保存, target: "豬腳中心全熟、骨邊肉汁清澈才可上桌；未吃完請先放涼再密封冷藏，兩三天內務必徹底加熱沸騰再食用。", method: null, evidence: null, note: "補寫依據：帶骨大型豬肉料理需確保中心完全熟透，剩菜不可久置室溫。"}
+  sensory_target: {color: 豬皮金黃琥珀帶脆泡、肉汁醬汁深褐油亮, taste: 葛縷子與月桂葉淡雅草本香融入肉裡，搭配微苦回甘的黑啤肉汁與微酸解膩的酸菜, texture: 外皮咬下喀滋酥脆，內層瘦肉軟嫩不柴、筋膜帶膠質黏潤}
+notes: {total_min: '200', time_basis: "補寫依據：備料處理 10 分鐘、湯鍋小火燉煮豬腳 120 分鐘、撈起擦乾與放涼風乾 30 分鐘、劃格抹鹽 5 分鐘、炒鍋半煎半炸出脆皮 18 分鐘、炒奶油麵糊 3 分鐘、收濃啤酒肉汁 8 分鐘、拌熱德式酸菜 4 分鐘、擺盤上桌 2 分鐘，合計 200 分鐘，屬週末菜。"}

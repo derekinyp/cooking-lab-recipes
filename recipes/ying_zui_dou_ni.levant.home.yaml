@@ -1,0 +1,204 @@
+schema_version: '1.0'
+recipe:
+  id: ying_zui_dou_ni.levant.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ying_zui_dou_ni
+  name:
+    zh_hant: 鷹嘴豆泥
+    zh_hans: 鹰嘴豆泥
+    en: "Hummus bi Tahini, Home Style"
+  variant: 家常版
+  summary: 乾燥鷹嘴豆泡水一夜後在湯鍋小火煮至一捏即爛，趁溫熱與白芝麻醬、蒜泥、檸檬汁、鹽及少許冰水、煮豆水攪打至蓬鬆滑順，盛盤畫溝淋上特級初榨橄欖油，再撒少許不辣的紅椒粉與巴西里碎，是黎凡特經典的開胃沾醬。
+  cuisine:
+  - {id: cuisine/levantine, basis: "黎凡特經典冷盤前菜，以煮軟的鷹嘴豆搭配大量白芝麻醬、檸檬汁、蒜泥與初榨橄欖油打成綿密豆泥，常見於黎巴嫩、敘利亞、約旦與巴勒斯坦餐桌", claim: primary, evidence: S1}
+  - {id: region/levant, basis: "配方與作法源自黎凡特傳統家常鷹嘴豆泥做法，搭配口袋餅或生菜條享用", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源以 200 公克乾燥鷹嘴豆（煮熟去水約 480 公克，相當於 2 罐去水重量）搭配 120 公克白芝麻醬，依每人約 120 至 150 公克前菜沾醬份量估算為 4 人份"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Hummus recipe | Ottolenghi Recipes"
+    url: "https://ottolenghi.co.uk/recipes/hummus-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整載明乾鷹嘴豆隔夜浸泡與小蘇打煮豆份量、白芝麻醬、檸檬汁、蒜瓣、孜然粉、冰塊與煮豆水打泥比例，以及也可改用 2 罐共 800 公克罐頭鷹嘴豆的替代方式"
+  - id: S2
+    title: "Hummus recipe | RecipeTin Eats"
+    url: "https://www.recipetineats.com/hummus/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣保留煮豆液體與部分整顆豆子作為表面點綴，並於盛盤時淋橄欖油及撒少許紅椒粉"
+  - id: S3
+    title: "基礎鷹嘴豆泥-中東Hummus by Janna - 愛料理"
+    url: "https://icook.tw/recipes/268808"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：繁體中文台灣家庭實作對照，確認加小蘇打煮豆後以檸檬汁中和、台灣超市白芝麻醬替代重點及盛盤畫溝淋油撒紅椒粉習慣"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chickpea
+  concept: ing/chickpea
+  label: 乾燥鷹嘴豆
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: "200g dried chickpeas, soaked overnight in plenty of water and ¾ tsp bicarbonate of soda", evidence: S1, status: sourced, note: "補寫依據：約 1 量米杯多一點；若想省去泡豆與久煮，也可直接改用 2 罐市售熟鷹嘴豆（去水約 480 公克）"}
+- id: i_water_soak
+  concept: ing/water_cold
+  label: 冷水（泡豆用）
+  role: 液體
+  qty: {value: 800, unit: ml, raw_text: "in plenty of water", evidence: S1, status: inferred, note: "補寫依據：主來源僅寫足量冷水浸泡，約 1 杯乾豆泡一夜會膨脹至兩倍大，以約 4 杯冷水完全淹過豆面"}
+- id: i_baking_soda_soak
+  concept: ing/baking_soda
+  label: 小蘇打（泡豆用）
+  role: 調料
+  optional: true
+  qty: {value: 0.75, unit: tsp, raw_text: "¾ tsp bicarbonate of soda", evidence: S1, status: sourced}
+- id: i_water_cook
+  concept: ing/water_cold
+  label: 冷水（煮豆用）
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: "enough water to cover by about 4cm", evidence: S1, status: inferred, note: "補寫依據：主來源寫冷水淹過豆面約 4 公分，泡發後約需 5 杯冷水入湯鍋慢煮"}
+- id: i_baking_soda_cook
+  concept: ing/baking_soda
+  label: 小蘇打（煮豆用）
+  role: 調料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "½ tsp bicarbonate of soda (if using dried)", evidence: S1, status: sourced}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: pinch, raw_text: "1 pinch ground cumin", evidence: S1, status: sourced}
+- id: i_salt_cook
+  concept: ing/salt
+  label: 鹽（煮豆用）
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: "Towards the last 15 minutes of cooking time, salt the water nicely", evidence: S1, status: inferred, note: "補寫依據：主來源乾豆步驟寫起鍋前 15 分鐘為煮豆水適度加鹽，罐頭豆煮法明寫 1 小匙鹽（1 teaspoon of salt），取 1 小匙"}
+- id: i_white_sesame_paste
+  concept: ing/white_sesame_paste
+  label: 白芝麻醬
+  role: 調料
+  qty: {value: 120, unit: g, raw_text: "120–150g tahini", evidence: S1, status: sourced, note: "補寫依據：主來源步驟先下 120 公克（約半杯），台灣超市買得到的中式無糖純白芝麻醬即可替代原本的中東白芝麻醬"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: "1 garlic clove, crushed, or more to taste", evidence: S1, status: sourced}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬（取汁）
+  role: 調料
+  qty: {value: 1.5, unit: tbsp, raw_text: "1½ tbsp lemon juice, or more to taste", evidence: S1, status: sourced, note: "補寫依據：1.5 大匙新鮮檸檬汁約半顆檸檬榨汁，打完試吃若喜酸可再多補半大匙"}
+- id: i_ice_water
+  concept: ing/ice_water
+  label: 冰水（或冰塊）
+  role: 液體
+  qty: {value: 25, unit: ml, raw_text: "a couple of ice cubes (25g worth)", evidence: S1, status: sourced, note: "補寫依據：主來源用約 2 顆小冰塊（約 25 毫升／約 2 大匙冰開水）讓溫豆泥快速打發乳化"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（調味用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "salt", evidence: S1, status: inferred, note: "補寫依據：主來源材料表寫 salt，步驟寫一大撮鹽（a good pinch of salt），約半小匙，試味後再微調"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: "Top with a generous glug of olive oil", evidence: S1, status: inferred, note: "補寫依據：主來源寫盛盤後淋上足量特級初榨橄欖油，換算約 2 大匙"}
+- id: i_paprika
+  concept: ing/paprika
+  label: 紅椒粉（非辣）
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：主來源僅寫自由搭配配料，依 S2 與 S3 盛盤撒少許不辣的甜紅椒粉增色提香"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源寫可依喜好撒香草，依黎凡特經典擺盤補寫可省的切碎新鮮巴西里約 1 大匙"}
+states:
+- {id: s_chickpeas_soaked, label: 泡發膨脹的鷹嘴豆, role: intermediate}
+- {id: s_garlic_lemon_prepped, label: 壓成泥的蒜末與檸檬汁, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的新鮮巴西里, role: intermediate}
+- {id: s_chickpeas_cooked_pot, label: 湯鍋煮軟的鷹嘴豆與湯汁, role: intermediate}
+- {id: s_chickpeas_drained, label: 濾出且略為去皮的溫熱鷹嘴豆, role: intermediate}
+- {id: s_chickpea_broth, label: 保留的溫熱煮豆水, role: intermediate}
+- {id: s_hummus_blended, label: 打發至滑順綿密的鷹嘴豆泥, role: intermediate}
+- {id: s_final, label: 鷹嘴豆泥, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 乾燥鷹嘴豆挑掉碎豆與雜質後洗淨，放入深碗倒入足量冷水蓋過豆面兩指節以上，拌入少許小蘇打粉，蓋好浸泡一夜讓豆子吸飽水分膨脹
+  inputs: [i_chickpea, i_water_soak, i_baking_soda_soak]
+  outputs: [s_chickpeas_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 43200, raw: "soaked overnight", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鷹嘴豆外觀, target: 豆粒膨脹至原本約兩倍大且飽滿無乾癟, method: 目測}
+  note: "補寫依據：主來源寫浸泡一夜，依家庭作息取 8 至 12 小時（28800 至 43200 秒）；若改用市售罐頭熟鷹嘴豆可跳過此步"
+- id: a2
+  technique: tech/cut
+  term: 蒜頭去皮剁碎壓成蒜泥；檸檬對切擠出新鮮檸檬汁並挑掉籽；新鮮巴西里洗淨擦乾後切細碎備用
+  inputs: [i_garlic, i_lemon, i_parsley]
+  outputs: [s_garlic_lemon_prepped, s_parsley_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜泥、檸檬汁與香草, target: 蒜泥細緻無大塊、檸檬汁已去籽、巴西里切細碎乾爽, method: 目測}
+  note: "補寫依據：來源未單獨計備料秒數，切蒜壓泥、擠檸檬與切巴西里合計估 5 分鐘"
+- id: a3
+  technique: tech/boil
+  term: 泡好的鷹嘴豆倒掉泡豆水並沖洗一遍，放入湯鍋加冷水淹過豆面約兩指節及少許小蘇打，中大火煮滾後撈除浮沫，加蓋轉中小火慢煮約三十分鐘後，拌入煮豆用鹽與少許孜然粉再續煮十五分鐘至豆粒軟爛
+  inputs: [s_chickpeas_soaked, i_water_cook, i_baking_soda_cook, i_salt_cook, i_cumin_powder]
+  outputs: [s_chickpeas_cooked_pot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "Bring to a simmer on a medium-high heat... turn the heat down to medium-low, cover with the lid and simmer", evidence: S1}
+    duration: {min_s: 2700, max_s: 3000, raw: "30 and 50 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鷹嘴豆軟爛度, target: 豆粒飽滿且部分脫皮，用拇指與食指輕輕一捏就碎散無硬芯, method: 手指輕捏測試與目測}
+  note: "補寫依據：主來源寫煮 30 至 50 分鐘且最後 15 分鐘加鹽與孜然粉，合計取約 45 分鐘；煮滾後加蓋轉中小火避免噴濺與溢鍋"
+- id: a4
+  technique: tech/drain
+  term: 關火後用漏勺在鍋中輕輕攪拌，讓脫落浮起的豆皮浮上水面撈除（不去皮也可），再架上濾盆把溫熱的鷹嘴豆濾出，下方用大碗接住保留溫熱的煮豆水
+  inputs: [s_chickpeas_cooked_pot]
+  outputs: [s_chickpeas_drained, s_chickpea_broth]
+  tool: tool/colander
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆粒與湯汁, target: 表面多數浮皮已撈除、鷹嘴豆仍帶溫熱、煮豆水已接妥備用, method: 目測}
+  note: "補寫依據：主來源於步驟中指示搖晃撈除浮皮並架碗濾水留湯，估約 5 分鐘"
+- id: a5
+  technique: tech/liangban
+  term: 將溫熱鷹嘴豆與白芝麻醬、蒜泥、檸檬汁及調味鹽放入果汁機或深碗中以手持調理棒攪打，先打成濃稠糊狀再分次加入冰水與二大匙溫熱煮豆水，持續攪打約三至五分鐘至蓬鬆滑順（若沒有機器，趁熱用大湯匙背壓成泥再過篩，分次拌入冰水與煮豆水調勻）
+  inputs: [s_chickpeas_drained, s_chickpea_broth, i_white_sesame_paste, s_garlic_lemon_prepped, i_ice_water, i_salt]
+  outputs: [s_hummus_blended]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: "a few minutes at least", is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆泥質地與顏色, target: 轉為淡乳白色、綿密滑順無粗糙顆粒，用湯匙舀起會緩緩滑落, method: 目測與湯匙測試}
+  - {observe: 味道, target: 芝麻堅果香濃郁、檸檬微酸解膩、鹹淡適中, method: 試吃}
+  note: "補寫依據：主來源寫至少打幾分鐘至非常滑順，參考 S2 與 S3 估 5 分鐘；溫熱豆泥遇冰水攪打最容易乳化蓬鬆，靜置後會更濃稠"
+- id: a6
+  technique: tech/plate
+  term: 將打好的鷹嘴豆泥盛入淺盤，用湯匙背面順時針畫出螺旋淺溝，在溝中淋滿特級初榨橄欖油，撒上少許不辣的紅椒粉與新鮮巴西里碎，可搭配口袋餅或生菜條一起享用
+  inputs: [s_hummus_blended, i_evoo, i_paprika, s_parsley_chopped]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與香氣, target: 豆泥表面平滑帶螺旋紋路、橄欖油光亮集中於溝中，紅椒粉與綠葉點綴鮮明, method: 目測}
+  note: "補寫依據：盛盤畫溝與淋油撒料約 2 至 3 分鐘，取 3 分鐘計算"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 室溫或微溫即可上桌沾食；沒吃完的密封冷藏並在兩天內吃完，吃前若變稠可拌入少許冷水調鬆, method: null, evidence: null, note: "補寫依據：主來源提示冷藏最多保存兩天，室溫回溫後風味最佳"}
+  sensory_target: {color: 豆泥呈溫潤的淡象牙乳白色，搭配金綠油亮的橄欖油、紅椒粉與翠綠巴西里, taste: 白芝麻醬的濃醇堅果香融合鷹嘴豆甘甜，帶清爽檸檬酸香與柔和蒜韻，不辣不麻, texture: 入口細緻綿密如絲絨般滑順，微帶空氣感而不黏口}
+notes: {total_min: '543', time_basis: "補寫依據：隔夜泡豆 480 分鐘（8 小時）＋備料切蒜擠檸檬切巴西里 5 分鐘＋湯鍋煮豆 45 分鐘＋去皮濾水留湯 5 分鐘＋打泥乳化 5 分鐘＋盛盤淋油 3 分鐘，合計 543 分鐘（實際動手與煮製約 63 分鐘），需提前一晚泡豆，屬週末菜"}

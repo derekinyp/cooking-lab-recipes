@@ -1,0 +1,257 @@
+schema_version: '1.0'
+recipe:
+  id: guang_dong_cui_pi_shao_e.guangdong.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/guang_dong_cui_pi_shao_e
+  name:
+    zh_hant: 廣東脆皮燒鵝
+    zh_hans: 广东脆皮烧鹅
+    en: "Cantonese Crispy-Skin Roast Goose (Stovetop Home Style)"
+  variant: 家常版
+  summary: 鵝肉以柱侯醬、海鮮醬、南乳與多種香料醃漬入味，湯鍋微滾浸煮至熟透，趁熱刷上麥芽糖醋皮水並徹底風乾，最後以炒鍋熱油反覆淋皮炸至棗紅酥脆，佐酸梅醬上桌。
+  cuisine:
+  - {id: cuisine/yue, basis: 廣東經典燒臘名菜，以南乳、柱侯醬、海鮮醬醃製並上麥芽糖醋皮水脆皮，為粵菜代表。, claim: primary, evidence: S1}
+  - {id: region/guangdong, basis: 燒鵝源自廣東廣州及珠三角一帶，為當地傳統節慶與日常燒臘名菜。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: inferred, note: 補寫依據：主來源全鵝約2.7公斤，家用爐上改以半隻鵝或鵝腿2至4隻（約1.3–1.5公斤）製作，約供4人享用。}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Bosch 食譜〈脆皮燒鵝〉"
+    url: "https://www.bosch-home.com.hk/zh/experience-bosch/bosch-recipes/main-course/_local_roastedgoose"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，材料分乾醃料、濕醃料、其他材料與上皮水四組，份量均照此頁。原做法使用焗爐烘烤，本食譜改寫為湯鍋浸煮搭配炒鍋熱油淋皮之爐上家常做法。
+  - id: S2
+    title: "燒臘技術大公開!! 獨家披露10款燒臘做法與實用配方!! | 尼克生活 | 痞客邦 | PIXNET"
+    url: "https://nicolas0831.pixnet.net/blog/posts/3045013118"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 輔助參考「極品燒鵝皇」與「燒味部跟料」，取其電風扇吹乾表皮時數（6小時）與燒鵝搭配冰花梅醬（酸梅醬）的傳統吃法。
+  extracted_by: [gemini]
+ingredients:
+- id: i_goose
+  concept: ing/goose
+  label: 鵝（半隻或鵝腿）
+  role: 主料
+  qty: {value: 1, unit: whole_bird, raw_text: "鵝 1隻 (約2.7KG)", evidence: S1, status: sourced, note: "補寫依據：主來源為全鵝1隻（約2.7公斤）；家庭爐上操作建議改買半隻鵝或鵝腿2至4隻（亦可用鴨腿替代），較易放入湯鍋浸煮與炒鍋淋油。"}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 5, unit: slice, raw_text: "薑片 5片", evidence: S1, status: sourced}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: "蔥 2棵", evidence: S1, status: sourced}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "乾蔥頭 2粒", evidence: S1, status: sourced}
+- id: i_sichuan_pepper
+  concept: ing/sichuan_pepper
+  label: 花椒粒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: "花椒粒 1茶匙", evidence: S1, status: sourced}
+- id: i_star_anise
+  concept: ing/star_anise
+  label: 八角
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "八角 1粒", evidence: S1, status: sourced}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "丁香 ½茶匙", evidence: S1, status: sourced}
+- id: i_cassia_bark
+  concept: ing/cassia_bark
+  label: 肉桂
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "肉桂 1小片", evidence: S1, status: sourced}
+- id: i_dried_tangerine_peel
+  concept: ing/dried_tangerine_peel
+  label: 陳皮
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "陳皮 1小片", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: "幼鹽 15克", evidence: S1, status: sourced}
+- id: i_white_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 10, unit: g, raw_text: "白砂糖 10克", evidence: S1, status: sourced}
+- id: i_chicken_powder
+  concept: ing/chicken_powder
+  label: 雞粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "雞粉 1茶匙", evidence: S1, status: sourced}
+- id: i_chu_hou_sauce
+  concept: ing/chu_hou_sauce
+  label: 柱侯醬
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: "柱侯醬 20克", evidence: S1, status: sourced}
+- id: i_hoisin_sauce
+  concept: ing/hoisin_sauce
+  label: 海鮮醬
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: "海鮮醬 20克", evidence: S1, status: sourced}
+- id: i_soybean_paste
+  concept: ing/soybean_paste
+  label: 麵豉醬
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: "麵豉醬 20克", evidence: S1, status: sourced}
+- id: i_red_fermented_tofu
+  concept: ing/red_fermented_tofu
+  label: 南乳
+  role: 調料
+  qty: {value: 20, unit: g, raw_text: "南乳 20克", evidence: S1, status: sourced}
+- id: i_oyster_sauce
+  concept: ing/oyster_sauce
+  label: 蠔油
+  role: 調料
+  qty: {value: 40, unit: g, raw_text: "蠔油 40克", evidence: S1, status: sourced}
+- id: i_soy_sauce
+  concept: ing/soy_sauce
+  label: 醬油
+  role: 調料
+  qty: {value: 12, unit: g, raw_text: "生抽 12克", evidence: S1, status: sourced}
+- id: i_cooking_wine
+  concept: ing/cooking_wine
+  label: 米酒
+  role: 調料
+  qty: {value: 12, unit: g, raw_text: "米酒 12克", evidence: S1, status: sourced}
+- id: i_water_poach
+  concept: ing/water
+  label: 清水（滷煮用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: "滾水約1 ½ 升", evidence: S1, status: sourced, note: "補寫依據：主來源1.5公升滾水原用於燙皮；爐上改為湯鍋浸煮，水量以能蓋過鵝肉為準。"}
+- id: i_baking_soda
+  concept: ing/baking_soda
+  label: 小蘇打粉
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "梳打粉 2湯匙", evidence: S1, status: sourced}
+- id: i_zhejiang_red_vinegar
+  concept: ing/zhejiang_red_vinegar
+  label: 大紅浙醋
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: "大紅浙 8克", evidence: S1, status: sourced}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 24, unit: g, raw_text: "白醋 24克", evidence: S1, status: sourced}
+- id: i_maltose
+  concept: ing/maltose
+  label: 麥芽糖
+  role: 調料
+  qty: {value: 5, unit: g, raw_text: "麥芽糖 5克", evidence: S1, status: sourced}
+- id: i_wine_skin
+  concept: ing/cooking_wine
+  label: 米酒（皮水用）
+  role: 調料
+  qty: {value: 8, unit: g, raw_text: "米酒 8克", evidence: S1, status: sourced}
+- id: i_water_skin
+  concept: ing/water
+  label: 熱水（調皮水用）
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源寫將上皮水材料隔熱水座溶，補寫約半碗（100毫升）熱水協助麥芽糖化開成刷皮液。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：爐上改用炒鍋熱油反覆淋皮或半浸炸，約需2杯（500毫升）食用油，油深不超過鍋深一半。"}
+- id: i_plum_sauce
+  concept: ing/plum_sauce
+  label: 酸梅醬
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依S2燒味部跟料記載燒鵝配冰花梅醬（酸梅醬），補寫約3大匙供佐餐沾食。"}
+states:
+- {id: s_marinated_goose, label: 醃入味的鵝肉, role: intermediate}
+- {id: s_poached_goose, label: 浸煮熟透的鵝肉, role: intermediate}
+- {id: s_glazed_goose, label: 刷好皮水的鵝肉, role: intermediate}
+- {id: s_dried_goose, label: 表皮乾爽的鵝肉, role: intermediate}
+- {id: s_fried_goose, label: 淋炸酥脆的燒鵝, role: intermediate}
+- {id: s_final, label: 廣東脆皮燒鵝, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 用紙巾將鵝肉內外徹底擦乾，乾醃料與濕醃料分別拌勻後均勻抹在肉面（避開外皮），放入薑片、青蔥段與拍碎紅蔥頭靜置醃漬入味
+  inputs: [i_goose, i_salt, i_white_sugar, i_chicken_powder, i_star_anise, i_clove, i_cassia_bark, i_dried_tangerine_peel, i_sichuan_pepper, i_chu_hou_sauce, i_hoisin_sauce, i_soybean_paste, i_red_fermented_tofu, i_oyster_sauce, i_soy_sauce, i_cooking_wine, i_ginger, i_scallion, i_shallot]
+  outputs: [s_marinated_goose]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鵝肉表面, target: 肉面均勻裹上醬料，外皮保持乾淨無水氣, method: 目測}
+  note: 補寫依據：生鵝肉不沖洗、以紙巾擦乾；預設不放花椒粒（若需微麻可另加）；主來源未寫靜置醃漬時間，補寫30分鐘使醬香附著。
+- id: a2
+  technique: tech/poach
+  term: 湯鍋加水與小蘇打粉煮至將滾未滾，放入醃好的鵝肉與剩餘醃料、香料，轉小火加蓋浸煮至熟透後撈起
+  inputs: [s_marinated_goose, i_water_poach, i_baking_soda]
+  outputs: [s_poached_goose]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 2100, max_s: 2700, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面狀態, target: 水面維持微冒小泡、不劇烈翻滾，鵝皮緊實完整不破皮, method: 目測}
+  - {observe: 鵝肉熟度, target: 用筷子戳入最厚肉處，流出清澈肉汁且無血水, method: 筷子試戳}
+  note: 補寫依據：將原烤箱烘烤改寫為湯鍋小火浸煮；半隻鵝或鵝腿以微滾水浸煮約35–45分鐘即可熟透且肉質不柴，後台禽肉中心熟透參考值為74°C。
+- id: a3
+  technique: tech/combine
+  term: 將麥芽糖、白醋、大紅浙醋、米酒與熱水拌勻至麥芽糖完全融化，趁鵝肉還溫熱時均勻刷滿整片鵝皮
+  inputs: [s_poached_goose, i_maltose, i_white_vinegar, i_zhejiang_red_vinegar, i_wine_skin, i_water_skin]
+  outputs: [s_glazed_goose]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鵝皮表面, target: 麥芽糖完全化開不結塊，鵝皮各處皆均勻覆蓋一層薄亮皮水, method: 目測}
+  note: 補寫依據：來源寫將上皮水材料隔熱水座溶塗勻，未寫操作時間，調勻與刷皮合計約5分鐘。
+- id: a4
+  technique: tech/rest
+  term: 將刷好皮水的鵝肉放在濾盆架高，用電風扇直吹4至6小時（或放入冷藏不加蓋風乾8至12小時），直到鵝皮完全乾燥緊繃
+  inputs: [s_glazed_goose]
+  outputs: [s_dried_goose]
+  tool: tool/colander
+  params:
+    duration: {min_s: 14400, max_s: 21600, raw: "用牛角扇吹幹表皮（6個小時）", is_guide: true, status: sourced, evidence: S2}
+  completion:
+  - {observe: 鵝皮乾爽度, target: 鵝皮摸起來像乾爽的硬紙般緊繃不沾手，表面與皺摺處皆無水氣, method: 目測與輕觸}
+  note: 補寫依據：風乾時數參照S2電風扇吹乾6小時及S1冷藏過夜；爐上熱油淋炸前表皮務必完全乾燥，否則極易噴油爆濺。
+- id: a5
+  technique: tech/deep_fry
+  term: 炒鍋倒入食用油（不超過鍋深一半），鍋蓋備在手邊，中大火燒至油面微冒細紋後，將風乾鵝肉下鍋反覆澆淋熱油或半浸炸至表皮棗紅酥脆
+  inputs: [s_dried_goose, i_cooking_oil]
+  outputs: [s_fried_goose]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鵝皮色澤與脆度, target: 外皮呈現均勻棗紅金黃色，鍋鏟輕敲有清脆聲響, method: 目測與聽聲}
+  note: 補寫依據：將原烤箱200°C/180°C烘烤改寫為炒鍋熱油反覆淋皮或半浸炸，約8–10分鐘上色酥脆；須提醒油量不超過鍋深一半並備好鍋蓋防噴濺。
+- id: a6
+  technique: tech/plate
+  term: 撈起瀝油靜置片刻鎖住肉汁，切塊擺盤，附上酸梅醬沾食
+  inputs: [s_fried_goose, i_plum_sauce]
+  outputs: [s_final]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面與擺盤, target: 切塊時皮脆不碎裂、肉汁飽滿不滲血水，附酸梅醬上桌, method: 目測}
+  note: 補寫依據：靜置約8分鐘加上斬件擺盤約2分鐘，合計10分鐘。
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 切塊後趁熱上桌，於30分鐘內享用完畢以保持外皮酥脆, method: null, evidence: null, note: 補寫依據：脆皮遇冷氣或水氣久放易回軟，建議當餐趁熱吃完。}
+  sensory_target: {color: 外皮棗紅金黃油亮, taste: 鹹香微甘中帶南乳與柱侯醬醇香，佐酸梅醬解膩, texture: 外皮薄脆化渣，鵝肉軟嫩多汁}
+notes: {total_min: '334', time_basis: "補寫依據：醃漬30分鐘（a1）＋湯鍋浸煮40分鐘（a2，取35–45分鐘中值）＋調皮水刷皮5分鐘（a3）＋電風扇風乾240分鐘（a4，取4小時）＋炒鍋熱油淋炸9分鐘（a5，取8–10分鐘中值）＋靜置切塊10分鐘（a6），合計約334分鐘；包含長時間風乾，屬週末菜。"}

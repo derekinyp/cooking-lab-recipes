@@ -131,7 +131,7 @@ def check_tree(pg, width):
     eight = '中華八大菜系'
     yue = '中華八大菜系/粵菜'
     chuan = '中華八大菜系/川菜'
-    west = '歐美料理'
+    west = '西式／異國料理'
     kids_e = [v for n, v in all_opts(pg) if n == 'grp' and v.startswith(eight + '/')]
     kids_w = [v for n, v in all_opts(pg) if n == 'grp' and v.startswith(west + '/')]
     if len(kids_e) < 8:
@@ -239,7 +239,7 @@ def check_preview_states(pg, width):
         fails.append(f'{width}px：沒有「豬肉」選項'); return
     if not time_wd:
         fails.append(f'{width}px：沒有時間選項'); return
-    ame = '歐美料理/美洲'
+    ame = '西式／異國料理/美洲'
     if not any(n == 'grp' and v == ame for n, v in opts):
         fails.append(f'{width}px：沒有「美洲」選項'); return
 
@@ -247,10 +247,10 @@ def check_preview_states(pg, width):
         ('未選', []),
         ('只選粵菜', [('grp', '中華八大菜系/粵菜')]),
         ('八大＋豬肉', [('grp', '中華八大菜系'), ('ing', ing_pork)]),
-        ('歐美＋平日可做', [('grp', '歐美料理'), ('time', time_wd)]),
+        ('歐美＋平日可做', [('grp', '西式／異國料理'), ('time', time_wd)]),
     ]
     focus = ['台灣家常', '中華八大菜系', '中華八大菜系/粵菜', '中華八大菜系/川菜',
-             '日式料理', '韓國料理', '歐美料理', '歐美料理/法國', '歐美料理/美洲']
+             '日式料理', '韓國料理', '西式／異國料理', '西式／異國料理/法國', '西式／異國料理/美洲']
     for sname, ticks in states:
         if not apply_state(pg, ticks):
             continue

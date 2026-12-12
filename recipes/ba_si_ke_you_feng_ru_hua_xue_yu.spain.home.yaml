@@ -1,0 +1,169 @@
+schema_version: '1.0'
+recipe:
+  id: ba_si_ke_you_feng_ru_hua_xue_yu.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_si_ke_you_feng_ru_hua_xue_yu
+  name:
+    zh_hant: 巴斯克油封乳化鱈魚
+    zh_hans: 巴斯克油封乳化鳕鱼
+    en: "Bacalao al Pil-Pil, Home Style"
+  variant: 家常版
+  summary: 帶皮鱈魚片前晚抹鹽冷藏醃漬，隔天沖去表面鹽並擦乾；以寬口平底鍋小火將蒜片煎至淡金撈出，待油溫略降後將魚皮朝下極小火油泡至魚肉轉白，再離火持續畫圈搖鍋或用濾網攪動，讓魚釋出的膠質與橄欖油乳化成濃白醬汁，放回魚片略溫熱後淋醬撒蒜片上桌。
+  cuisine:
+  - {id: cuisine/spanish, basis: 西班牙巴斯克地區經典名菜，僅以帶皮魚片、特級初榨橄欖油與蒜片低溫油泡並乳化魚膠質成濃白醬汁。, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 源自西班牙北部巴斯克地區傳統家常菜做法，台灣家庭改以帶皮生鮮鱈魚或扁鱈抹鹽冷藏醃一晚替代鹽漬鱈魚。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源 S1 與 S2 皆明確標示為 4 人份（para 4 personas / para 4 raciones）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Hogarmania〈Bacalao al pil-pil〉"
+    url: "https://www.hogarmania.com/cocina/recetas/pescados-mariscos/bacalao-9398.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，4人份配方與離鍋溫油乳化醬汁做法依此頁採用（材料原列：4 trozos de bacalao salado、5 dientes de ajo、1/2 guindilla、300 ml. de aceite virgen extra）。"
+  - id: S2
+    title: "ABC / Recetas de Rechupete〈Cómo hacer bacalao al pil pil. Receta tradicional vasca paso a paso〉"
+    url: "https://www.abc.es/recetasderechupete/bacalao-al-pil-pil-receta-tradicional-vasca/7762/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：交叉對照煎蒜後離火降溫、魚皮朝下極小火低溫油泡不滾沸，以及搖鍋乳化手法；份量不混拼。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_cod
+  concept: ing/cod
+  label: 帶皮鱈魚片
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: "4 trozos de bacalao salado", evidence: S1, status: sourced, note: "補寫依據：主來源為 4 塊鹽漬去鹽鱈魚；台灣家庭改用帶皮生鮮或冷凍鱈魚、扁鱈（大比目魚）片 4 塊（每塊約手掌心大小、厚約 2 公分，合計約 750–800 公克），抹鹽冷藏醃一晚替代。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：台灣市售多為未鹽漬之生鮮魚片，依每片魚正反面均勻薄抹約半小匙、4 片共約 2 小匙（約 10 公克）估算，冷藏醃一晚後隔天會沖去表面鹽粒。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 300, unit: ml, raw_text: "300 mililitros de aceite de oliva virgen extra", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 5, unit: clove, raw_text: "5 dientes de ajo", evidence: S1, status: sourced}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: piece, raw_text: "1/2 guindilla", evidence: S1, status: sourced, note: "補寫依據：主來源使用 1/2 根乾小辣椒；本菜預設不放辣味，僅供吃辣者另行佐餐或額外煎香擺盤。"}
+states:
+- {id: s_cod_cured, label: 抹鹽冷藏醃漬一晚的帶皮鱈魚片, role: intermediate}
+- {id: s_cod_prepped, label: 沖淨表面鹽分並徹底擦乾的帶皮鱈魚片, role: intermediate}
+- {id: s_garlic_sliced, label: 切好的蒜薄片, role: intermediate}
+- {id: s_garlic_chips, label: 煎至淡金的酥脆蒜片, role: intermediate}
+- {id: s_garlic_oil, label: 降溫至溫熱的蒜香橄欖油, role: intermediate}
+- {id: s_cod_poached, label: 極小火油泡至熟的帶皮鱈魚片, role: intermediate}
+- {id: s_gelatin_oil, label: 含有鱈魚膠質珠的橄欖油, role: intermediate}
+- {id: s_pilpil_sauce, label: 乳化成濃白滑順的蒜香橄欖油醬汁, role: intermediate}
+- {id: s_cod_glazed, label: 溫熱裹滿乳白醬汁的鱈魚片, role: intermediate}
+- {id: s_final, label: 巴斯克油封乳化鱈魚, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 帶皮魚片先不沖水，用紙巾輕壓吸乾表面水分並檢查拔除細刺，正反兩面均勻抹上一層薄鹽，放入碗中加蓋冷藏醃漬一晚（約八到十二小時）
+  inputs: [i_cod, i_salt]
+  outputs: [s_cod_cured]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 43200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚片表面與肉質, target: 魚肉摸起來略微緊實、碗底滲出少許水分, method: 目測與手感}
+  note: "補寫依據：改寫傳統鹽漬鱈魚泡水 24–48 小時之步驟，依任務規格以台灣常見帶皮魚片抹鹽冷藏醃 8–12 小時；生魚下鹽前不沖洗僅擦乾。"
+- id: a2
+  technique: tech/rinse
+  term: 隔天取出醃好的帶皮魚片，用冷水快速沖洗掉表面多餘鹽粒，再以廚房紙巾反覆按壓擦乾至表面完全不滴水
+  inputs: [s_cod_cured]
+  outputs: [s_cod_prepped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚片表面乾爽度, target: 表面鹽粒沖淨、以紙巾按壓完全乾燥不沾手且無水漬，防止下鍋油爆噴濺, method: 目測與觸摸}
+  note: "補寫依據：依一般家庭沖去醃鹽並以紙巾徹底擦乾四片厚魚肉時間估 4–5 分鐘。"
+- id: a3
+  technique: tech/cut
+  term: 蒜頭剝去外皮與蒂頭，切成厚薄均勻的薄片備用
+  inputs: [i_garlic]
+  outputs: [s_garlic_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜片厚度, target: 每片厚薄接近，才不會煎炸時有的焦黑有的未熟, method: 目測}
+  note: "補寫依據：主來源未寫切蒜時間，5 瓣蒜頭去皮切薄片依一般家庭速度估 3 分鐘。"
+- id: a4
+  technique: tech/aromatics
+  term: 寬口平底鍋倒入約一又四分之一標準量杯（或台灣量米杯約一又三分之二杯）的特級初榨橄欖油，冷油放入蒜片開小火慢煎至呈淡金黃色立刻撈出（預設不放辣；若想吃微辣可在此時另放選用的乾辣椒同煎後撈出），隨即關火讓油鍋靜置稍微降溫
+  inputs: [i_evoo, s_garlic_sliced, i_dried_chili]
+  outputs: [s_garlic_chips, s_garlic_oil]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: S2}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜片與油溫, target: 蒜片轉為淡金黃色且香氣飄出無焦味；關火靜置一兩分鐘至油面平靜、手背靠鍋上方只感溫熱不燙手, method: 目測與手感}
+  note: "補寫依據：S1 煎至金黃撈出，S2 明確寫出蒜片初上色即離火讓油降溫再下魚以免變成油炸；冷油小火慢煎約 3–4 分鐘加上靜置降溫約 1–2 分鐘，合計 4–6 分鐘。"
+- id: a5
+  technique: tech/poach
+  term: 確認魚片表面已徹底擦乾，輕輕滑入溫熱的橄欖油中、魚皮朝下單層平鋪不重疊，開極小火油泡，維持油面只冒出零星細小泡泡、絕對不可滾沸，中途偶爾舀油輕淋魚面並輕晃鍋身，約八到十分鐘至魚肉轉白熟透後小心盛出魚片，鍋中保留橄欖油與魚膠質
+  inputs: [s_garlic_oil, s_cod_prepped]
+  outputs: [s_cod_poached, s_gelatin_oil]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/very_low, raw: null, evidence: S2}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 油面狀態與魚肉熟度, target: 全程油面僅冒細小氣泡未曾滾沸；魚肉完全轉為不透明乳白色、筷子輕撥能呈蒜瓣狀剝開，中心無半透明生肉色, method: 目測與筷子測試}
+  - {observe: 鍋底油液, target: 鍋底出現魚皮與魚肉釋出的乳白色膠質小水珠, method: 目測}
+  note: "補寫依據：S1 寫兩面各煮 4 分鐘（合計 8 分鐘），S2 強調極低溫油泡不可油炸；依厚片帶皮魚片魚皮朝下極小火油泡約 8–10 分鐘估計。"
+- id: a6
+  technique: tech/emulsify
+  term: 將平底鍋離火讓油溫維持微溫不燙手，連同盛魚盤底滲出的魚汁一併倒回鍋內，握住鍋柄持續平穩畫圈搖鍋，或用細網濾網、打蛋器在油裡畫圈攪動，讓魚釋出的膠質與橄欖油乳化成濃白滑順的醬汁
+  inputs: [s_gelatin_oil]
+  outputs: [s_pilpil_sauce]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁顏色與濃稠度, target: 油與膠質完全融合，由清澈金黃油液轉為乳白帶淡黃、濃稠滑順能掛在湯匙背上且無油水分離, method: 目測}
+  note: "補寫依據：S1 採用油稍微放涼後以細濾網拌動乳化，S2 採畫圈搖鍋乳化；一般家庭離火以濾網或打蛋器畫圈乳化約需 5–8 分鐘。"
+- id: a7
+  technique: tech/reheat
+  term: 將油泡熟的鱈魚片輕輕放回乳化好的濃白醬汁中，開極微火輕晃平底鍋讓魚肉與醬汁稍為溫熱融合即關火，切勿煮滾以免油水分離
+  inputs: [s_pilpil_sauce, s_cod_poached]
+  outputs: [s_cod_glazed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/very_low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚肉溫度與醬汁狀態, target: 魚片溫熱且均勻裹上乳白醬汁，醬汁依然濃滑油亮不分離, method: 目測}
+  note: "補寫依據：S1 與 S2 皆在乳化完成後將魚放回鍋中略為回溫；為避免高溫破壞乳化，以極微火溫熱 1–2 分鐘。"
+- id: a8
+  technique: tech/plate
+  term: 將鱈魚片盛入淺深盤中，淋上鍋裡濃稠乳白的橄欖油蒜香醬汁，撒上炸好的淡金蒜片（吃辣者可另外佐餐搭配乾辣椒），趁溫熱上桌
+  inputs: [s_cod_glazed, s_garlic_chips]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 魚肉完整不碎、裹滿乳白濃稠醬汁，蒜片酥香不焦苦，趁溫熱端上桌, method: 目測}
+  note: "補寫依據：S1 寫盛盤淋醬並以炸蒜片與辣椒點綴，盛盤擺飾約 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁溫熱上桌、當餐吃完口感與乳化狀態最好；若有剩餘需放涼後密封冷藏，一兩天內以極微火邊晃鍋邊溫熱吃完，不可大火煮滾, method: null, evidence: null, note: "補寫依據：乳化醬汁遇高溫或久放易油水分離，且海鮮應完全煮熟並趁新鮮當餐食用完畢。"}
+  sensory_target: {color: 乳白微帶淡黃的濃稠油亮醬汁襯托雪白魚肉與淡金蒜片, taste: 溫潤蒜香與橄欖油果香交融，鹹鮮回甘不油膩, texture: 魚肉細嫩多汁成瓣，醬汁絲滑如濃湯般緊緊包覆魚塊}
+notes: {total_min: '633', time_basis: "補寫依據：帶皮魚片抹鹽冷藏醃漬 8–12 小時（取 600 分鐘）、隔天沖去表面鹽並擦乾 5 分鐘、切蒜片 3 分鐘、小火煎蒜片與離火降溫 5 分鐘、極小火油泡鱈魚 9 分鐘、離火乳化醬汁 7 分鐘、放回魚片略溫熱 2 分鐘、盛盤淋醬撒蒜片 2 分鐘，合計 633 分鐘（含跨夜醃漬，實際操作約 33 分鐘），屬週末菜。"}

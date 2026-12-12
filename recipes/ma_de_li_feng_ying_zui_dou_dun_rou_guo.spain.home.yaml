@@ -1,0 +1,265 @@
+schema_version: '1.0'
+recipe:
+  id: ma_de_li_feng_ying_zui_dou_dun_rou_guo.spain.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ma_de_li_feng_ying_zui_dou_dun_rou_guo
+  name:
+    zh_hant: 馬德里風鷹嘴豆燉肉鍋
+    zh_hans: 马德里风鹰嘴豆炖肉锅
+    en: "Cocido Madrileño, Home Style"
+  variant: 家常版
+  summary: 泡發的鷹嘴豆與牛腱、帶骨雞腿、五花肉及牛豬大骨冷水下鍋小火慢燉，另鍋煮熟德式香腸與煙燻培根並以蒜末炒香高麗菜，最後濾出金黃肉湯煮細麵，依序分成湯麵、豆與時蔬、燉肉三道上桌。
+  cuisine:
+  - {id: cuisine/spanish, basis: 西班牙馬德里冬季最具代表性的傳統家常燉鍋，以鷹嘴豆、多種肉骨與時蔬慢火熬出濃郁高湯並分三道享用。, claim: primary, evidence: S1}
+  - {id: region/spain, basis: 源自西班牙馬德里地區的經典家庭料理，依台灣常見食材調整肉腸與骨料配比。, claim: origin_claim, evidence: S1}
+  servings: {value: 6, status: sourced, note: "來源 S1 原文即標示為 6 人份（Para 6 personas），符合 4–6 人份家庭大鍋規格。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Directo al Paladar〈Cocido madrileño. La receta tradicional más fácil〉"
+    url: "https://www.directoalpaladar.com/recetas-de-legumbres-y-verduras/receta-de-cocido-madrileno"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，6 人份配方與三道吃法流程依此頁採用；將台灣少見的西班牙生鮮辣腸、血腸、醃肥豬肉與老母雞替換為台灣超市或傳統市場易購食材。"
+  - id: S2
+    title: "Platos Tradicionales〈Cocido Madrileno: la auténtica receta de España〉"
+    url: "https://platostradicionales.net/recetas/cocido-madrileno-la-autentica-receta-de-espana"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：對照其 6 人份冷水用量（約 3.5 公升）、鷹嘴豆浸泡 10–12 小時及中途需補熱水避免豆皮變硬之作法；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chickpea
+  concept: ing/chickpea
+  label: 乾燥鷹嘴豆
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "Garbanzos 300 g", evidence: S1, status: sourced}
+- id: i_beef_shank
+  concept: ing/beef_shank
+  label: 牛腱
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: "Morcillo 400 g", evidence: S1, status: sourced}
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 帶骨雞腿塊
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: "Gallina 150 g", evidence: S1, status: sourced, note: "台灣一般市場少見西班牙老母雞，改用帶骨雞腿塊替代；也可以用原本的老母雞。"}
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 200, unit: g, raw_text: "Tocino 200 g", evidence: S1, status: sourced, note: "台灣少見西班牙醃肥豬肉，改用帶皮五花肉替代；也可以用原本的西班牙醃肥豬肉。"}
+- id: i_beef_knuckle_bone
+  concept: ing/beef_bone
+  label: 牛膝骨（或牛大骨）
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Hueso de rodilla de ternera 2", evidence: S1, status: sourced}
+- id: i_beef_marrow_bone
+  concept: ing/beef_bone
+  label: 牛髓骨
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: "Hueso de caña con tuétano 3", evidence: S1, status: sourced}
+- id: i_pork_bone
+  concept: ing/pork_bone
+  label: 豬大骨（豬脊骨）
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: "Huesos de espinazo de cerdo salado 3", evidence: S1, status: sourced, note: "台灣少見預先鹽漬的西班牙豬脊骨，改用新鮮豬脊骨或豬大骨替代；也可以用原本的西班牙醃豬脊骨。"}
+- id: i_sausage
+  concept: ing/sausage
+  label: 德式香腸（不辣）
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Chorizo fresco (Para cocer aparte) 2", evidence: S1, status: sourced, note: "台灣超市較難購得西班牙生鮮臘腸，改用不辣的德式香腸替代，兼顧家人不吃辣的口味；也可以用原本的西班牙臘腸。"}
+- id: i_smoked_bacon
+  concept: ing/smoked_bacon
+  label: 煙燻培根（厚切）
+  role: 輔料
+  qty: {value: 100, unit: g, raw_text: "Morcilla de cebolla (Para cocer aparte) 1", evidence: S1, status: inferred, note: "補寫依據：來源原為 1 條洋蔥血腸（約 100–150 公克），台灣不易購得，改以約 100 公克厚切煙燻培根（約 3–4 片）替代增添燻香；也可以用原本的西班牙血腸。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: "Patatas 3", evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Zanahoria 2", evidence: S1, status: sourced}
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 輔料
+  qty: {value: 0.5, unit: piece, raw_text: "Repollo (Para cocer aparte) 0.5", evidence: S1, status: sourced}
+- id: i_wheat_noodle
+  concept: ing/wheat_noodle
+  label: 細麵
+  role: 主食
+  qty: {value: 150, unit: g, raw_text: "Fideos cabellín o gruesos 150 g", evidence: S1, status: sourced}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 提及高麗菜燙熟後需另行拌炒，未列出用油量，依半顆高麗菜拌炒所需估算橄欖油 2 大匙。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 步驟未標明拌炒高麗菜的辛香料，依傳統馬德里炒高麗菜作法補寫蒜頭 2 瓣。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: "Sal al gusto, calculad una cucharada sopera más o menos", evidence: S1, status: sourced, note: "來源估算約 1 大匙，但培根與香腸自帶鹹味，建議燉湯時先放約 2 小匙，煮細麵前試喝高湯再補鹽。"}
+- id: i_water
+  concept: ing/water
+  label: 冷水（燉湯用）
+  role: 液體
+  qty: {value: 3500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 僅指示冷水下鍋蓋過所有肉骨，未標明毫升數；對照 S2（6 人份約 3.5 公升）估算 3500 毫升。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水（中途補湯用）
+  role: 液體
+  optional: true
+  qty: {value: 500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 提醒燉煮期間依蒸發量補水，且必須補熱水以免鷹嘴豆遇冷收縮變硬，預備約 500 毫升備用。"}
+states:
+- {id: s_chickpeas_soaked, label: 浸泡一晚並瀝乾的鷹嘴豆, role: intermediate}
+- {id: s_meat_bones_prepped, label: 擦乾切整好的肉類與大骨, role: intermediate}
+- {id: s_root_veg_prepped, label: 去皮切大塊的馬鈴薯與紅蘿蔔, role: intermediate}
+- {id: s_cabbage_prepped, label: 洗淨切大塊的高麗菜, role: intermediate}
+- {id: s_garlic_prepped, label: 去皮拍碎切末的蒜頭, role: intermediate}
+- {id: s_broth_skimmed, label: 煮滾並撈淨浮沫的肉骨高湯鍋, role: intermediate}
+- {id: s_stew_chickpeas_simmered, label: 燉煮兩小時至豆軟肉鬆的燉鍋, role: intermediate}
+- {id: s_sausage_bacon_cooked, label: 另鍋煮熟並切片的德式香腸與煙燻培根, role: intermediate}
+- {id: s_stew_all_tender, label: 肉類、鷹嘴豆與根莖類皆燉透的整鍋好料, role: intermediate}
+- {id: s_cabbage_boiled, label: 另鍋燙軟並徹底瀝乾的高麗菜, role: intermediate}
+- {id: s_cabbage_sauteed, label: 蒜香炒好的油亮高麗菜, role: intermediate}
+- {id: s_noodle_soup, label: 第一道：金黃肉骨高湯細麵, role: intermediate}
+- {id: s_beans_root_veg, label: 第二道用的鷹嘴豆、馬鈴薯與紅蘿蔔, role: intermediate}
+- {id: s_meats_platter, label: 第三道用的牛腱、帶骨雞腿、五花肉與牛豬大骨, role: intermediate}
+- {id: s_final, label: 馬德里風鷹嘴豆燉肉鍋（三道上桌）, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 乾鷹嘴豆挑除壞豆並洗淨，前一晚用足量清水淹過豆面至少兩指節浸泡約 12 小時，隔天倒掉泡豆水再稍微沖洗瀝乾
+  inputs: [i_chickpea]
+  outputs: [s_chickpeas_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 43200, max_s: 43200, raw: "La noche anterior pondremos a remojo", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 鷹嘴豆外觀, target: 豆粒吸飽水分膨脹至原本兩倍大、表皮舒展無皺紋, method: 目測}
+  note: "補寫依據：S1 寫前一晚泡發，未標具體小時數，依 S2 標示 10–12 小時取 12 小時（43200 秒）。"
+- id: a2
+  technique: tech/cut
+  term: 牛腱、帶骨雞腿塊、五花肉與牛豬大骨不用水沖洗，用紙巾仔細擦乾表面血水，五花肉對半切大塊；馬鈴薯與紅蘿蔔削皮後切大塊；高麗菜洗淨去粗梗切大塊；蒜頭拍碎切末
+  inputs: [i_beef_shank, i_chicken_leg, i_pork_belly, i_beef_knuckle_bone, i_beef_marrow_bone, i_pork_bone, i_potato, i_carrot, i_cabbage, i_garlic]
+  outputs: [s_meat_bones_prepped, s_root_veg_prepped, s_cabbage_prepped, s_garlic_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 生肉與蔬果, target: 肉骨表面乾爽不滴水；馬鈴薯與紅蘿蔔切拳頭半大小不易煮散, method: 目測}
+  note: "補寫依據：來源未寫備料時間，依處理多種肉骨與削切蔬菜估算 15 分鐘；生肉與生禽依食安規範不沖洗改以紙巾擦乾。"
+- id: a3
+  technique: tech/boil
+  term: 準備一個深湯鍋，放入牛腱、帶骨雞腿塊、五花肉與牛豬大骨，倒入冷水蓋過食材並加約兩小匙鹽，開大火煮滾後轉中火，耐心地用湯勺撈淨表面所有灰褐色浮沫
+  inputs: [s_meat_bones_prepped, i_water, i_salt]
+  outputs: [s_broth_skimmed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "partiendo de agua fría... cuando el agua empiece a hervir", evidence: S1}
+    duration: {min_s: 1080, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面與色澤, target: 湯水煮沸且表面灰褐色浮沫撈除乾淨，湯色轉為清澈微黃, method: 目測}
+  note: "補寫依據：S1 強調冷水下鍋並徹底撈沫，未寫分鐘數，3.5 公升冷水連肉骨煮沸與撈沫合計估算約 18–20 分鐘。"
+- id: a4
+  technique: tech/simmer_covered
+  term: 等湯鍋維持滾沸狀態時放入瀝乾的鷹嘴豆，轉小火半蓋鍋蓋防溢鍋慢燉 2 小時；中途若水位低於豆面，沿鍋邊緩緩倒入少許熱水避免噴濺與豆皮變硬
+  inputs: [s_broth_skimmed, s_chickpeas_soaked, i_water_hot]
+  outputs: [s_stew_chickpeas_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "a fuego lento", evidence: S1}
+    duration: {min_s: 7200, max_s: 7200, raw: "entre dos y tres horas", is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 湯面滾度與鷹嘴豆, target: 鍋內保持細小微滾氣泡不劇烈翻騰，鷹嘴豆咬起來已漸鬆軟但還保留一點形狀, method: 目測與試吃}
+  note: "補寫依據：S1 寫小火慢燉 2–3 小時，本步驟先燉 2 小時（7200 秒），後續加上下根莖蔬菜續燉 25 分鐘合計近 2.5 小時，恰落於來源區間中段。"
+- id: a5
+  technique: tech/boil
+  term: 趁主鍋燉煮時，在另一口爐另起小湯鍋加水放入德式香腸與煙燻培根，以中小火煮熟逼出多餘油脂後撈起，放至不燙手時切片備用，這鍋油水直接倒掉不混入主湯
+  inputs: [i_sausage, i_smoked_bacon]
+  outputs: [s_sausage_bacon_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "en otra cacerola, cocemos chorizos y morcillas", evidence: S1}
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香腸與培根, target: 香腸膨脹熱透、培根熟透切開無生肉色，多餘紅油或浮油留在這鍋水裡, method: 目測}
+  note: "補寫依據：S1 寫另鍋水煮香腸血腸以免湯頭太油，未寫時間，中小火煮熟約 15 分鐘（900 秒）。"
+- id: a6
+  technique: tech/simmer_covered
+  term: 將切大塊的馬鈴薯與紅蘿蔔沿主湯鍋鍋邊輕輕滑入湯中防熱湯噴濺，繼續加蓋小火慢燉約 25 分鐘至蔬菜與所有肉類、鷹嘴豆皆徹底軟透
+  inputs: [s_stew_chickpeas_simmered, s_root_veg_prepped]
+  outputs: [s_stew_all_tender]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Cuando el cocido esté prácticamente hecho, incorporamos las patatas y las zanahorias", evidence: S1}
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛腱、五花肉與雞腿熟度, target: 筷子能輕鬆穿透牛腱、五花肉與雞腿，切開厚肉處中心不見粉紅且肉汁清澈, method: 筷子試戳與切開檢查}
+  - {observe: 鷹嘴豆與馬鈴薯紅蘿蔔, target: 鷹嘴豆用湯匙一壓即綿密化開，筷子可輕鬆戳穿馬鈴薯與紅蘿蔔中心, method: 筷子試戳與壓測}
+  note: "補寫依據：S1 指示快完成時加入馬鈴薯與紅蘿蔔，未標明分鐘數，大塊根莖類慢火煮透約 25–30 分鐘，取 25 分鐘（1500 秒）。"
+- id: a7
+  technique: tech/boil
+  term: 另一口爐起一鍋滾水放入高麗菜塊，中大火煮至菜葉軟嫩後撈出，放入濾盆徹底瀝乾水分備用
+  inputs: [s_cabbage_prepped]
+  outputs: [s_cabbage_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "En un puchero aparte, ponemos a cocer el repollo", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 高麗菜梗與葉片, target: 菜梗轉半透明、筷子能輕鬆夾斷，且已徹底瀝乾不滴水, method: 目測與筷子測試}
+  note: "補寫依據：S1 寫高麗菜另鍋煮熟再炒以免菜味混入高湯，未寫秒數，半顆切塊高麗菜煮軟約 10 分鐘（600 秒）。"
+- id: a8
+  technique: tech/stir_fry
+  term: 平底鍋下橄欖油中小火爆香蒜末至微金黃香氣散出，確認高麗菜已瀝乾水分再下鍋，轉中火拌炒均勻至表面油亮即可起鍋
+  inputs: [s_cabbage_boiled, s_garlic_prepped, i_olive_oil]
+  outputs: [s_cabbage_sauteed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: "Rehogamos el repollo", evidence: S1}
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜末與高麗菜, target: 蒜末呈淺金黃未焦黑，高麗菜均勻裹上橄欖油且油亮噴香, method: 目測與聞香}
+  note: "補寫依據：S1 寫拌炒高麗菜，未寫時間，蒜末爆香約 1 分鐘加拌炒高麗菜約 3 分鐘，合計 4 分鐘（240 秒）；特別提醒瀝乾防油爆。"
+- id: a9
+  technique: tech/boil
+  term: 從主燉鍋夾出所有肉類大骨與鷹嘴豆、馬鈴薯、紅蘿蔔分裝保溫；鍋中剩餘高湯濾去細渣並試喝調整鹹度，開中大火煮滾後下細麵煮約 3 分鐘成金黃湯麵
+  inputs: [s_stew_all_tender, i_wheat_noodle]
+  outputs: [s_noodle_soup, s_beans_root_veg, s_meats_platter]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "colamos el caldo y añadimos los fideos cuando el caldo empiece a hervir, siendo necesarios dos o tres minutos", evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: "dos o tres minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 高湯細麵, target: 湯頭金黃清亮不渾濁，細麵煮軟帶點彈性無硬芯、鹹淡適口, method: 目測與試吃}
+  note: "補寫依據：煮細麵時間依 S1 為 2–3 分鐘（180 秒），加上濾湯重新煮滾約 3 分鐘（180 秒），合計 6 分鐘（360 秒）。"
+- id: a10
+  technique: tech/plate
+  term: 依西班牙傳統分三道端上餐桌：先盛第一道金黃高湯細麵趁熱喝；第二道將鷹嘴豆、馬鈴薯、紅蘿蔔與蒜炒高麗菜擺入大深盤；第三道將牛腱切片連同雞腿、五花肉、德式香腸、煙燻培根與牛髓骨擺盤享用
+  inputs: [s_noodle_soup, s_beans_root_veg, s_cabbage_sauteed, s_meats_platter, s_sausage_bacon_cooked]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 三道餐點盤面, target: 湯麵滾燙、豆蔬盤色澤分明、肉盤切片整齊不乾柴，可依序開動, method: 目測}
+  note: "補寫依據：S1 說明傳統三道盛盤方式，分盤與切片擺盤估算約 3 分鐘（180 秒）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 湯麵與肉盤趁熱享用；若未吃完，肉料與湯底分開放涼後盡快冷藏，兩三天內務必徹底煮滾再吃, method: null, evidence: null, note: "補寫依據：燉煮多肉類的湯品室溫久放易變質，需迅速降溫冷藏並於復熱時煮沸。"}
+  sensory_target: {color: 高湯清亮金黃、紅蘿蔔與高麗菜色澤鮮明、肉塊油潤透亮, taste: 牛骨雞肉與鷹嘴豆融出的醇厚甘甜，搭上德式香腸與培根的淡雅燻香, texture: 鷹嘴豆綿密不硬心、牛腱與五花肉軟嫩一撥即開、細麵滑順不爛}
+notes: {total_min: '936', time_basis: "補寫依據：前一晚泡發鷹嘴豆 720 分鐘＋當日洗切擦乾備料 15 分鐘＋肉骨冷水煮滾撈浮沫 18 分鐘＋小火慢燉鷹嘴豆 120 分鐘＋另鍋煮德式香腸與培根 15 分鐘＋加入馬鈴薯紅蘿蔔續燉 25 分鐘＋另鍋煮高麗菜 10 分鐘＋蒜末炒高麗菜 4 分鐘＋濾湯煮細麵 6 分鐘＋三道擺盤 3 分鐘，各步驟加總 936 分鐘（當日烹調步驟合計 216 分鐘，若於慢燉期間同步使用第二口爐煮香腸與高麗菜，當日實際廚房耗時約 3 小時）；超過 30 分鐘，屬週末菜。"}

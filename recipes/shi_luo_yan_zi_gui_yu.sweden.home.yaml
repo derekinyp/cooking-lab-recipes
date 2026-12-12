@@ -1,0 +1,172 @@
+schema_version: '1.0'
+recipe:
+  id: shi_luo_yan_zi_gui_yu.sweden.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/shi_luo_yan_zi_gui_yu
+  name:
+    zh_hant: 蒔蘿醃漬鮭魚
+    zh_hans: 莳萝腌渍鲑鱼
+    en: Gravlax
+  variant: 家常版
+  summary: 生食級帶皮鮭魚排去刺擦乾後，抹上粗鹽、砂糖、碎白胡椒與大量新鮮蒔蘿，用保鮮膜包緊壓重物冷藏醃漬兩天，刮除醃料斜切薄片，搭配現調的芥末蒔蘿醬享用，是免開火的北歐經典冷菜。
+  cuisine:
+  - {id: cuisine/swedish, basis: 瑞典經典冷菜「蒔蘿醃漬鮭魚」，以粗鹽、砂糖、白胡椒與大量新鮮蒔蘿低溫醃漬鮭魚，搭配乳化芥末蒔蘿醬食用。, claim: primary, evidence: S1}
+  - {id: region/sweden, basis: 源自瑞典的傳統節慶與家常魚料理做法，在台灣使用生食級帶皮鮭魚排與超市常見調味料即可製作。, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源 S1 原為 1 公斤鮭魚（10 人份開胃冷盤），依台灣 4 人家庭冷盤主菜每人大約 125 公克生重等比例減半為 500 公克，定為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Gravad lax – steg för steg - Recept | Arla"
+    url: "https://www.arla.se/recept/gravad-lax/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，鮭魚與粗鹽、砂糖、胡椒、新鮮蒔蘿醃料份量依此頁配方等比例減半換算為 4 人份（500 公克鮭魚）。"
+  - id: S2
+    title: "How to make the perfect gravadlax | Food | The Guardian"
+    url: "https://www.theguardian.com/lifeandstyle/wordofmouth/2015/jan/07/how-to-make-perfect-gravadlax-cured-salmon-recipe"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "第二來源，提供壓重物冷藏 48 小時並每 12 小時翻面做法，以及芥末蒔蘿醬（第戎芥末醬、糖、白酒醋、鹽、植物油與蒔蘿碎）比例（配合 500 公克鮭魚減半）。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_salmon
+  concept: ing/salmon
+  label: 生食級帶皮鮭魚排
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "Färsk laxfilé med skinn, mittbiten 1 kg", evidence: S1, status: sourced, note: "補寫依據：S1 為 1 公斤帶皮中段鮭魚，配合 4 人份等比例減半為 500 公克（可買兩片各約 250 公克或一大片對半切開），務必購買標示生食級的魚排。"}
+- id: i_coarse_salt
+  concept: ing/coarse_salt
+  label: 粗鹽
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: "Salt ½ dl", evidence: S1, status: sourced, note: "補寫依據：S1 為 0.5 分升（50 毫升），減半為 25 毫升（約 1.5 大匙，粗鹽約 25 公克），與 S2 每公斤用 50 公克粗海鹽比例相符。"}
+- id: i_sugar_cure
+  concept: ing/white_sugar
+  label: 砂糖（醃魚用）
+  role: 調料
+  qty: {value: 45, unit: g, raw_text: "Strösocker 1 dl", evidence: S1, status: sourced, note: "補寫依據：S1 為 1 分升（100 毫升），減半為 50 毫升（約 3 大匙，砂糖約 45 公克）。"}
+- id: i_white_pepper
+  concept: ing/white_pepper
+  label: 白胡椒
+  role: 香料
+  qty: {value: 1.5, unit: tsp, raw_text: "Svart- eller vitpepparkorn 1 msk", evidence: S1, status: sourced, note: "補寫依據：S1 為 1 大匙（3 小匙），減半為 1.5 小匙，取整粒白胡椒搗碎或粗磨。"}
+- id: i_dill_cure
+  concept: ing/dill
+  label: 新鮮蒔蘿（醃魚用）
+  role: 香料
+  qty: {value: 1, unit: cup, raw_text: "Färsk dill 1 kruka", evidence: S1, status: sourced, note: "補寫依據：S1 為 1 盆栽株，減半取一大把（連嫩莖約 40 公克，手掌抓滿一把的量）。"}
+- id: i_dijon_mustard
+  concept: ing/dijon_mustard
+  label: 第戎芥末醬
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "2 tbsp Dijon mustard", evidence: S2, status: sourced, note: "補寫依據：S1 僅含醃鮭魚，依 S2 醬料配方配合 500 公克鮭魚減半採用 1 大匙；手邊沒有第戎芥末醬也可用一般黃芥末替代。"}
+- id: i_sugar_sauce
+  concept: ing/white_sugar
+  label: 砂糖（調醬用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "2 tbsp soft light brown sugar", evidence: S2, status: sourced, note: "補寫依據：依 S2 醬料配方減半採用 1 大匙，也可依喜好改用二砂糖。"}
+- id: i_white_wine_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白酒醋
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "2 tbsp cider or white wine vinegar", evidence: S2, status: sourced, note: "補寫依據：依 S2 醬料配方減半採用 1 大匙白酒醋。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "2 tbsp vegetable oil", evidence: S2, status: sourced, note: "補寫依據：依 S2 醬料配方減半採用 1 大匙無特殊氣味的植物食用油。"}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（調醬用）
+  role: 調料
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: "Pinch of salt", evidence: S2, status: sourced, note: "補寫依據：依 S2 寫法取一小撮少許（約 1 公克）提味。"}
+- id: i_dill_sauce
+  concept: ing/dill
+  label: 新鮮蒔蘿（調醬用）
+  role: 香料
+  qty: {value: 0.5, unit: cup, raw_text: "50g dill, stalks removed and finely chopped", evidence: S2, status: sourced, note: "補寫依據：依 S2 醬料用蒔蘿 50 公克減半取半把（去粗梗取嫩葉約 25 公克）。"}
+states:
+- {id: s_salmon_prepped, label: 去刺並擦乾的帶皮鮭魚排, role: intermediate}
+- {id: s_pepper_crushed, label: 搗碎的粗粒白胡椒, role: intermediate}
+- {id: s_dill_cure_cut, label: 洗淨吸乾並粗切的醃魚用蒔蘿, role: intermediate}
+- {id: s_dill_sauce_minced, label: 洗淨吸乾並切細碎的調醬用蒔蘿, role: intermediate}
+- {id: s_salmon_wrapped, label: 抹料鋪蒔蘿並包緊的鮭魚排, role: intermediate}
+- {id: s_salmon_cured, label: 冷藏壓重醃漬兩天熟成的鮭魚排, role: intermediate}
+- {id: s_mustard_dill_sauce, label: 乳化濃稠的芥末蒔蘿醬, role: intermediate}
+- {id: s_salmon_sliced, label: 刮除醃料並斜刀薄切的鮭魚片, role: intermediate}
+- {id: s_final, label: 蒔蘿醃漬鮭魚佐芥末蒔蘿醬, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 生食級帶皮鮭魚排不要沖水，用乾淨廚房紙巾把表面水分徹底擦乾，用手指輕摸魚肉檢查並拔除細刺，修掉邊緣過薄魚肉並對切成兩片大小相近的魚排；整粒白胡椒用刀面壓碎成粗粒；新鮮蒔蘿洗淨甩乾並用紙巾吸乾，醃魚用的切粗段、調醬用的去粗梗切細碎
+  inputs: [i_salmon, i_white_pepper, i_dill_cure, i_dill_sauce]
+  outputs: [s_salmon_prepped, s_pepper_crushed, s_dill_cure_cut, s_dill_sauce_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鮭魚表面與魚肉, target: 表面乾爽無生水、手指摸不到殘留魚刺且兩片厚度相近, method: 目測與手觸}
+  - {observe: 白胡椒與蒔蘿, target: 白胡椒呈粗碎顆粒、蒔蘿葉面吸乾不滴水並分成粗段與細碎兩份, method: 目測}
+  note: "補寫依據：來源未寫備料時間，擦乾魚肉、拔刺、切魚排與壓碎胡椒切蒔蘿合計約 5–7 分鐘（取 6 分鐘）；生食級鮭魚絕不沖水以降低生菌風險。"
+- id: a2
+  technique: tech/marinate
+  term: 將粗鹽、三大匙醃魚用砂糖與碎白胡椒拌勻；在平盤或保鮮盒內鋪一張大保鮮膜，先放一半粗切蒔蘿，放上一片鮭魚使魚皮朝下，魚肉面均勻抹上醃料並鋪上剩餘蒔蘿與醃料，再把另一片鮭魚魚肉朝下、魚皮朝上疊合（厚端對薄端），用保鮮膜緊緊包捲起來放進保鮮盒
+  inputs: [s_salmon_prepped, s_pepper_crushed, s_dill_cure_cut, i_coarse_salt, i_sugar_cure]
+  outputs: [s_salmon_wrapped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚肉包捲狀態, target: 兩片魚肉之間夾滿醃料與蒔蘿、厚薄互補平整，保鮮膜包緊不漏縫, method: 目測}
+  note: "補寫依據：來源寫明塗抹醃料與魚肉對疊方式，未寫操作時間，混合醃料、抹勻與包緊保鮮膜約 5 分鐘。"
+- id: a3
+  technique: tech/marinate
+  term: 將包好的鮭魚放入保鮮盒，上面蓋一個平盤或小砧板，再壓上重物（如裝半鍋水的湯鍋），放進冰箱冷藏醃漬兩天（四十八小時）；每隔約十二小時取出翻面一次，並倒掉保鮮盒裡滲出的鹽水汁液後再壓回重物繼續冷藏
+  inputs: [s_salmon_wrapped]
+  outputs: [s_salmon_cured]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 172800, max_s: 172800, raw: "2 dygn", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 魚肉色澤與彈性, target: 魚肉明顯變緊實有彈性、表面微透亮且顏色轉為深粉橘色，壓按不軟爛, method: 目測與指壓觸感}
+  note: "補寫依據：S1 明寫冷藏 2 天（48 小時 / 172800 秒），S2 補充壓重物、每 12 小時翻面與倒掉滲出汁液使鹹度均勻不死鹹。"
+- id: a4
+  technique: tech/liangban
+  term: 取乾淨小碗放入第戎芥末醬、一大匙砂糖、白酒醋與少許鹽拌勻至糖粒融化，接著一邊快速攪拌、一邊沿碗邊緩緩倒入食用油拌打至濃稠乳化，最後拌入切細的蒔蘿碎成芥末蒔蘿醬，加蓋冷藏備用
+  inputs: [i_dijon_mustard, i_sugar_sauce, i_white_wine_vinegar, i_salt_sauce, i_cooking_oil, s_dill_sauce_minced]
+  outputs: [s_mustard_dill_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁質地, target: 油醋與芥末完全乳化融合不油水分離、質地滑順帶光澤且均勻分布蒔蘿碎, method: 目測}
+  note: "補寫依據：來源 S2 未寫調醬秒數，拌溶糖粒並分次拌入食用油乳化約需 5 分鐘。"
+- id: a5
+  technique: tech/cut
+  term: 取出醃好的鮭魚拆開保鮮膜，用刀背或廚房紙巾把表面的蒔蘿與粗鹽、胡椒醃料徹底刮擦乾淨（不要用水沖洗），再用紙巾吸乾表面水分；魚皮朝下平放砧板上，用長刀呈四十五度斜角片下薄片，下刀貼近魚皮但不切斷魚皮，切完後魚皮捨棄不吃
+  inputs: [s_salmon_cured]
+  outputs: [s_salmon_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鮭魚薄片, target: 表面無殘留粗鹽顆粒、魚片薄厚均勻帶光澤、與魚皮分離完整, method: 目測}
+  note: "補寫依據：來源未寫刮除醃料與切片時間，刮淨、吸乾並斜刀薄切 500 公克鮭魚約 5–7 分鐘（取 6 分鐘）；刮除不沖水可避免生水影響口感與衛生。"
+- id: a6
+  technique: tech/plate
+  term: 將斜切的鮭魚薄片鋪排在冰涼的淺盤上，搭配冰鎮好的芥末蒔蘿醬即可上桌享用
+  inputs: [s_salmon_sliced, s_mustard_dill_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 魚片排盤舒展不堆疊、維持冰涼鮮度，旁邊搭配芥末蒔蘿醬即可開動, method: 目測}
+  note: "補寫依據：來源未寫擺盤時間，鋪排魚片與盛裝沾醬約 2–3 分鐘（取 3 分鐘）。"
+serving:
+  completion:
+  - {observe: 保存與食用時限, target: 全程放冰箱冷藏，醃好後請在 48 小時內吃完；切盤上桌後請當餐吃完、勿在室溫久放, method: null, evidence: null, note: "補寫依據：本菜為生食級低溫鹽漬冷菜，未經加熱殺菌，需嚴格遵守全程冷藏與期限內食畢原則。"}
+  sensory_target: {color: 鮭魚肉呈深粉橘帶半透明光澤、醬汁金黃點綴翠綠蒔蘿碎, taste: 魚肉鹹甜平衡帶清新蒔蘿草香與微辛白胡椒香，沾醬酸甜微嗆不膩口, texture: 魚片緊實滑嫩、入口如絲綢般柔潤，不死鹹也不軟爛}
+notes: {total_min: '2905', time_basis: "補寫依據：備料擦乾去刺與切蒔蘿壓胡椒 6 分鐘＋抹醃料包緊保鮮膜 5 分鐘＋冷藏壓重醃漬 48 小時（2880 分鐘）＋調製乳化芥末蒔蘿醬 5 分鐘＋刮除醃料斜刀薄切 6 分鐘＋擺盤上桌 3 分鐘，合計 2905 分鐘（實際動手操作約 25 分鐘，需提前兩天準備）。"}

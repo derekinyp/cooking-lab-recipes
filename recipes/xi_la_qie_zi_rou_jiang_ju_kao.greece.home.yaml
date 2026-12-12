@@ -1,0 +1,319 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_qie_zi_rou_jiang_ju_kao.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_qie_zi_rou_jiang_ju_kao
+  name:
+    zh_hant: 希臘茄子肉醬焗烤
+    zh_hans: 希腊茄子肉酱焗烤
+    en: "Greek Moussaka, Home Style"
+  variant: 家常版
+  summary: 茄子切片先鹽漬出水再少油煎軟，與肉桂、丁香及番茄慢燉濃稠的絞肉醬，加上滑順蛋黃起司白醬層層疊入深平底鍋，加蓋微火慢悶至起司融化冒泡、白醬凝固定型，離火靜置後再切塊上桌。
+  cuisine:
+  - {id: cuisine/greek, basis: "希臘經典層疊料理，以茄子、肉桂番茄絞肉醬與蛋黃起司白醬層層堆疊而成。", claim: primary, evidence: S1}
+  - {id: region/greece, basis: "源自希臘傳統家庭聚餐名菜，以地中海橄欖油與暖香辛香料為特色。", claim: origin_claim, evidence: S1}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源 S1 原為 8 人份，本食譜依 6 人份（×0.75）等比例換算各材料份量；週末家庭菜，適合分切六大份享用。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Traditional Moussaka recipe with eggplants (aubergines) and potatoes"
+    url: "https://www.mygreekdish.com/recipe/mousakas/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，份量依 8 人份 ×0.75 等比例換算為 6 人份；材料與燉煮步驟照此頁採用，茄子改以平底鍋少油煎軟，組裝與定型改用有蓋深平底鍋微火慢悶。"
+  - id: S2
+    title: "Moussaka (Greek Eggplant and Beef Bake)"
+    url: "https://www.recipetineats.com/moussaka-greek-eggplant-beef-bake/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣採用帕馬森起司粉替代希臘硬起司，並對照白醬離火冷卻數分鐘後再拌入蛋黃的防結塊做法；份量不混用。"
+  - id: S3
+    title: "Moussaka recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/moussaka"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照薄切馬鈴薯片鋪底與茄子、肉桂紅酒絞肉醬、蛋黃帕馬森白醬層疊順序；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_eggplant
+  concept: ing/eggplant
+  label: 茄子
+  role: 主料
+  qty: {value: 5, unit: piece, raw_text: "6 eggplants", evidence: S1, status: sourced, note: "補寫依據：主來源為 8 人份 6 顆圓茄，×0.75 換算約 4.5 顆；台灣市場以長條茄子最常見，取約 5 根。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  optional: true
+  qty: {value: 3, unit: piece, raw_text: "5 potatoes (optional)", evidence: S1, status: sourced, note: "補寫依據：主來源 5 顆（可省）×0.75 換算約 3.75 顆，取 3 顆中型馬鈴薯鋪底，亦可完全省略。"}
+- id: i_salt_eggplant
+  concept: ing/salt
+  label: 鹽（茄子去水用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, qualitative: 適量, raw_text: "Season with salt", evidence: S1, status: inferred, note: "補寫依據：主來源步驟一寫撒鹽置於濾盆半小時去水，依 5 根茄子片估算約 1 大匙鹽，後續會洗掉。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油（煎蔬菜用）
+  role: 油脂
+  qty: {value: 3, unit: tbsp, qualitative: 適量, raw_text: "vegetable oil (for frying the eggplants)", evidence: S1, status: inferred, note: "補寫依據：主來源原採油炸未標油量，台灣家用改為平底鍋少油分批煎軟，估計約 3 大匙食用油。"}
+- id: i_ground_meat
+  concept: ing/ground_meat
+  label: 牛絞肉或羊絞肉
+  role: 主料
+  qty: {value: 560, unit: g, raw_text: "750g beef or lamb mince (26 oz)", evidence: S1, status: sourced, note: "補寫依據：主來源 750 公克 ×0.75 = 562.5 公克，取整為 560 公克（約市售盒裝絞肉兩盒份量）。"}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 1.5, unit: piece, raw_text: "2 red onions (chopped)", evidence: S1, status: sourced, note: "補寫依據：主來源 2 顆 ×0.75 = 1.5 顆紫洋蔥；一般黃洋蔥亦可替代。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜瓣
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 cloves of garlic (chopped)", evidence: S1, status: sourced, note: "補寫依據：主來源 2 瓣 ×0.75 = 1.5 瓣，取整為 2 瓣。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: "1/4 of a cup olive oil", evidence: S1, status: sourced, note: "補寫依據：主來源 1/4 杯（約 60 毫升）×0.75 = 45 毫升，即 3 大匙。"}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 1.5, unit: tbsp, raw_text: "2 tbsp tomato paste", evidence: S1, status: sourced, note: "補寫依據：主來源 2 大匙 ×0.75 = 1.5 大匙濃縮番茄糊。"}
+- id: i_red_wine
+  concept: ing/red_wine
+  label: 紅酒
+  role: 液體
+  optional: true
+  qty: {value: 120, unit: ml, raw_text: "1 glass of red wine", evidence: S1, status: sourced, note: "補寫依據：主來源 1 杯紅酒（約 160 毫升）×0.75 = 120 毫升（約半量杯），若無亦可省略或改用高湯／水。"}
+- id: i_canned_chopped_tomato
+  concept: ing/canned_chopped_tomato
+  label: 罐裝切丁番茄
+  role: 輔料
+  qty: {value: 300, unit: g, raw_text: "1 tin chopped tomatoes (400g / 14oz)", evidence: S1, status: sourced, note: "補寫依據：主來源 400 公克 ×0.75 = 300 公克（約一罐的四分之三），亦可用新鮮去皮切碎番茄替代。"}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 0.75, unit: tsp, raw_text: "1 teaspoon sugar", evidence: S1, status: sourced, note: "補寫依據：主來源 1 小匙 ×0.75 = 0.75 小匙，用於平衡番茄酸度。"}
+- id: i_cinnamon_powder
+  concept: ing/cinnamon_powder
+  label: 肉桂粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: "A pinch of cinnamon or one cinnamon stick", evidence: S1, status: inferred, note: "補寫依據：主來源為一小撮肉桂粉或一根肉桂棒，取 0.5 小匙肉桂粉；亦可用 1 根肉桂棒同燉後挑出。"}
+- id: i_clove
+  concept: ing/clove
+  label: 整粒丁香
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: piece, raw_text: "3–4 whole cloves (optional)", evidence: S1, status: sourced, note: "補寫依據：主來源 3–4 粒 ×0.75 約 2–3 粒，取 2 粒，起鍋前挑出；亦可省略或改用極少許五香粉提香。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 bay leaf", evidence: S1, status: sourced}
+- id: i_sea_salt
+  concept: ing/sea_salt
+  label: 海鹽（肉醬用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: "Pinch of sea salt and freshly ground black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源為一小撮海鹽，依 560 公克絞肉估算約 0.5 小匙，起鍋前再試味微調。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: "Pinch of sea salt and freshly ground black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源為現磨黑胡椒一小撮，取約 0.5 小匙。"}
+- id: i_milk
+  concept: ing/milk
+  label: 牛奶
+  role: 液體
+  qty: {value: 675, unit: ml, raw_text: "900ml milk (31 fl.oz)", evidence: S1, status: sourced, note: "補寫依據：主來源 900 毫升 ×0.75 = 675 毫升（約 2 又 3/4 量杯）。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（白醬用）
+  role: 油脂
+  qty: {value: 90, unit: g, raw_text: "120g butter (4 oz)", evidence: S1, status: sourced, note: "補寫依據：主來源 120 公克 ×0.75 = 90 公克（約 6 大匙，即 200 公克塊狀無鹽奶油切近半塊）。"}
+- id: i_all_purpose_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 90, unit: g, raw_text: "120g flour (4 oz)", evidence: S1, status: sourced, note: "補寫依據：主來源 120 公克 ×0.75 = 90 公克（約 3/4 量杯或 9 平大匙）。"}
+- id: i_nutmeg
+  concept: ing/nutmeg
+  label: 肉豆蔻粉
+  role: 香料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: "a pinch of nutmeg", evidence: S1, status: inferred, note: "補寫依據：主來源為一小撮肉豆蔻粉，取約 0.25 小匙。"}
+- id: i_egg_yolk
+  concept: ing/egg_yolk
+  label: 蛋黃
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 egg yolks", evidence: S1, status: sourced, note: "補寫依據：主來源 2 顆 ×0.75 = 1.5 顆，為避免只用半顆蛋黃不易處理，仍取整數 2 顆蛋黃，白醬會更濃滑定型。"}
+- id: i_salt_bechamel
+  concept: ing/salt
+  label: 鹽（白醬用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "salt to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫鹽適量試味，因後續會拌入帶鹹度的起司粉，先加約 0.5 小匙即可。"}
+- id: i_parmesan_cheese
+  concept: ing/parmesan_cheese
+  label: 帕馬森起司粉
+  role: 調料
+  qty: {value: 75, unit: g, raw_text: "100g Parmigiano-Reggiano or Kefalotyri or your favourite hard cheese (3.5oz)", evidence: S1, status: sourced, note: "補寫依據：主來源 100 公克 ×0.75 = 75 公克（約 3/4 量杯）；台灣一般超市易購得帕馬森起司粉，亦可用希臘羊奶硬起司刨絲替代。"}
+- id: i_butter_pan
+  concept: ing/butter
+  label: 奶油（抹鍋底用）
+  role: 油脂
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: "Butter the bottom and sides of the pan", evidence: S1, status: inferred, note: "補寫依據：主來源步驟七寫抹奶油於鍋底與鍋壁防沾，約取 1 小匙。"}
+states:
+- {id: s_eggplant_salting, label: 抹鹽開始出水的茄子片, role: intermediate}
+- {id: s_potato_sliced, label: 去皮切薄片的馬鈴薯, role: intermediate}
+- {id: s_aromatics_chopped, label: 切碎的紫洋蔥與蒜末, role: intermediate}
+- {id: s_eggplant_dried, label: 洗淨擠乾並擦乾表面的茄子片, role: intermediate}
+- {id: s_potato_cooked, label: 少油煎熟的馬鈴薯片, role: intermediate}
+- {id: s_eggplant_fried, label: 少油煎軟上色的茄子片, role: intermediate}
+- {id: s_meat_browned, label: 炒熟上色並拌炒番茄糊的絞肉料, role: intermediate}
+- {id: s_meat_deglazed, label: 紅酒收乾酒氣的絞肉底料, role: intermediate}
+- {id: s_meat_sauce, label: 燉稠挑除香料的希臘香料肉醬, role: intermediate}
+- {id: s_bechamel_base, label: 煮至濃稠滑順的白醬基底, role: intermediate}
+- {id: s_bechamel_ready, label: 拌入蛋黃與起司的濃郁白醬, role: intermediate}
+- {id: s_meat_sauce_enriched, label: 拌入少許白醬的濃稠肉醬, role: intermediate}
+- {id: s_cheese_topping, label: 預留撒面用的帕馬森起司粉, role: intermediate}
+- {id: s_layered_pan, label: 層層疊入深平底鍋的茄子肉醬白醬鍋, role: intermediate}
+- {id: s_cooked_moussaka, label: 加蓋微火悶至融化定型的希臘茄子肉醬焗烤, role: intermediate}
+- {id: s_final, label: 希臘茄子肉醬焗烤, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 茄子去蒂斜切約一公分厚片，分層撒上鹽拌勻靜置開始出水；趁這時將紫洋蔥切丁、蒜瓣切末，馬鈴薯（若使用）去皮切約半公分薄片
+  inputs: [i_eggplant, i_salt_eggplant, i_potato, i_red_onion, i_garlic]
+  outputs: [s_eggplant_salting, s_potato_sliced, s_aromatics_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 茄子與馬鈴薯片, target: 茄子片厚度均勻沾上鹽粒，馬鈴薯切薄片且洋蔥蒜頭已切細碎, method: 目測}
+  note: "補寫依據：主來源寫茄子切 1 公分厚片、馬鈴薯切 0.5 公分薄片，切配備料時間估約 10 分鐘。"
+- id: a2
+  technique: tech/rinse
+  term: 茄子片靜置約半小時出盡苦水後，用清水徹底沖去表面鹽分，雙手輕輕擠掉水分，再用紙巾一張張壓乾表面
+  inputs: [s_eggplant_salting]
+  outputs: [s_eggplant_dried]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: "for about half an hour", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 茄子片表面, target: 鹽分已洗淨、擠水後不滴水且表面用紙巾擦乾無水珠, method: 目測與手觸}
+  note: "補寫依據：主來源明寫靜置約半小時後清水洗淨擠水並擦乾，表面擦乾可防止後續下鍋煎時噴油。"
+- id: a3
+  technique: tech/pan_fry
+  term: 平底鍋開中火燒熱後下適量食用油，先將馬鈴薯片（若使用）分批煎軟至筷子輕鬆刺穿後夾起；再將擦乾的茄子片分批平鋪下鍋，少油煎至兩面金黃軟熟後放紙巾上吸油
+  inputs: [s_potato_sliced, s_eggplant_dried, i_cooking_oil]
+  outputs: [s_potato_cooked, s_eggplant_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 720, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯片與茄子片, target: 馬鈴薯片雙面微金黃、筷子一戳就穿；茄子片表面金黃上色且軟熟不硬, method: 筷子試戳與目測}
+  note: "補寫依據：主來源採油炸，台灣家用改為平底鍋少油分批煎軟（約 3–4 批），每批每面煎約 2 分鐘，合計約 12–15 分鐘（取 13 分鐘計算）。"
+- id: a4
+  technique: tech/stir_fry
+  term: 另一口爐架炒鍋中火加熱橄欖油，先下紫洋蔥碎炒軟至微透明，倒入絞肉（生肉不沖洗，表面若有血水先用紙巾吸乾）炒散至全熟不見粉紅，再放蒜末與番茄糊炒勻出香
+  inputs: [i_olive_oil, s_aromatics_chopped, i_ground_meat, i_tomato_paste]
+  outputs: [s_meat_browned]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: "Heat a large pan to medium-high heat", evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 絞肉與洋蔥, target: 紫洋蔥軟透微甜、絞肉炒散呈褐熟色且中心全熟不見粉紅、番茄糊炒出紅亮香氣, method: 目測}
+  note: "補寫依據：主來源用中大火炒洋蔥、絞肉、蒜末與番茄糊，未寫分鐘數，依炒軟洋蔥與炒熟 560 公克絞肉估約 8–10 分鐘（取 9 分鐘）。"
+- id: a5
+  technique: tech/deglaze_reduce
+  term: 沿炒鍋鍋邊倒入紅酒（若省略可改加少許高湯或水），保持中大火翻拌並刮起鍋底焦香，煮至酒氣散盡、湯汁收去大半
+  inputs: [s_meat_browned, i_red_wine]
+  outputs: [s_meat_deglazed]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋中液體與氣味, target: 酒精刺鼻味散去、只留葡萄果香且液體收濃, method: 目測與聞氣味}
+  note: "補寫依據：主來源寫倒入紅酒將鍋底肉汁洗起並煮至揮發，估約 3–4 分鐘（取 3 分鐘）；沿鍋邊倒入可防高溫油面噴濺。"
+- id: a6
+  technique: tech/simmer_covered
+  term: 沿鍋邊倒入罐裝切丁番茄，加入砂糖、肉桂粉、整粒丁香（可省略）、月桂葉、海鹽與黑胡椒拌勻，煮滾後蓋上鍋蓋轉小火慢燉約三十分鐘至濃稠，關火挑出月桂葉與丁香
+  inputs: [s_meat_deglazed, i_canned_chopped_tomato, i_sugar, i_cinnamon_powder, i_clove, i_bay_leaf, i_sea_salt, i_black_pepper]
+  outputs: [s_meat_sauce]
+  tool: tool/wok
+  params:
+    heat: {level: heat/low, raw: "Bring to the boil then turn the heat down and simmer with the lid on for about 30 minutes", evidence: S1}
+    duration: {min_s: 1800, max_s: 1800, raw: "about 30 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉醬質地與香料, target: 多餘水分收乾成濃稠油亮的肉醬、無稀湯積水，月桂葉與丁香已挑除, method: 目測}
+  note: "補寫依據：主來源明寫蓋鍋小火慢燉約 30 分鐘至水分收乾，時間與蓋鍋作法依原文採用。"
+- id: a7
+  technique: tech/make_roux
+  term: 湯鍋先將牛奶加熱至邊緣冒小泡（溫熱不煮滾）後倒出碗中備用；擦乾湯鍋轉中小火融化白醬用奶油，下中筋麵粉持續攪勻成麵糊，再分次慢慢倒回溫牛奶並不斷攪拌，小火煮滾至濃稠如厚奶油糊
+  inputs: [i_milk, i_butter, i_all_purpose_flour]
+  outputs: [s_bechamel_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "melt the butter over low-medium heat", evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白醬濃稠度, target: 滑順無粉粒、煮至冒小泡且能厚厚掛在勺背上不滴落, method: 目測與攪動手感}
+  note: "補寫依據：主來源寫中小火融化奶油拌炒麵粉後分次倒入溫牛奶小火煮稠，溫奶與炒麵糊煮稠合計約 8–10 分鐘（取 9 分鐘）。"
+- id: a8
+  technique: tech/combine
+  term: 白醬離火稍微放涼二至三分鐘，迅速拌入蛋黃、肉豆蔻粉、白醬用鹽與三分之二的帕馬森起司粉至絲滑均勻；再舀一大匙白醬拌入肉醬裡增加黏稠融合感，剩餘三分之一留作鋪面
+  inputs: [s_bechamel_base, i_egg_yolk, i_nutmeg, i_salt_bechamel, i_parmesan_cheese, s_meat_sauce]
+  outputs: [s_bechamel_ready, s_meat_sauce_enriched, s_cheese_topping]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白醬與蛋黃, target: 蛋黃完全乳化融入白醬、滑順有光澤無結塊蛋花，肉醬拌入白醬後更濃稠, method: 目測與試味}
+  note: "補寫依據：主來源與佐證皆提醒離火放涼數分鐘再迅速拌入蛋黃防結塊，並取一匙白醬拌入肉醬，放涼拌勻估約 3–5 分鐘（取 4 分鐘）。"
+- id: a9
+  technique: tech/assemble
+  term: 將先前的平底鍋洗淨擦乾，鍋底與鍋壁均勻抹上一小匙奶油防沾，由下而上依序鋪滿馬鈴薯片（若使用）、一半茄子片、全部肉醬抹平、剩餘另一半茄子片，再倒上全部白醬抹平，均勻撒上預留的起司粉
+  inputs: [i_butter_pan, s_potato_cooked, s_eggplant_fried, s_meat_sauce_enriched, s_bechamel_ready, s_cheese_topping]
+  outputs: [s_layered_pan]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內層次與表面, target: 各層鋪放平整、白醬完全蓋住茄子與肉醬並撒滿起司粉, method: 目測}
+  note: "補寫依據：依家庭爐上改寫，以擦淨的有蓋深平底鍋取代烤盤進行層層堆疊，組裝抹平約 5 分鐘。"
+- id: a10
+  technique: tech/men
+  term: 蓋上鍋蓋開微火（最小火）慢悶十五至二十分鐘，至表層起司粉融化、鍋邊微微冒泡、白醬凝固定型且中心熱透
+  inputs: [s_layered_pan]
+  outputs: [s_cooked_moussaka]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/very_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 900, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白醬表面與鍋邊, target: 表面起司融化冒泡、輕晃鍋身時白醬不再流動且中心熱氣騰騰、鍋底無焦味, method: 目測與嗅覺}
+  note: "補寫依據：主來源為高溫慢烤定型，台灣無大爐家庭改為有蓋深平底鍋微火加蓋悶 15–20 分鐘（取 17 分鐘）讓蛋黃白醬凝固與起司融化。"
+- id: a11
+  technique: tech/rest
+  term: 關火後稍微掀開鍋蓋散出多餘水氣，離火靜置至少十五分鐘讓白醬降溫定型，再分切成六塊盛盤上桌
+  inputs: [s_cooked_moussaka]
+  outputs: [s_final]
+  tool: tool/frying_pan
+  params:
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 切面與溫度, target: 靜置後白醬與肉醬層次分明不塌散，切塊時能完整鏟起、趁溫熱享用, method: 目測}
+  note: "補寫依據：主來源寫需放涼至微溫再切，白醬才不會流出，離火靜置約 15 分鐘定型即可盛盤。"
+serving:
+  completion:
+  - {observe: 食用溫度與保存, target: 離火靜置定型後趁溫熱分切上桌；未吃完的放涼密封冷藏，兩三天內加熱至中心熱透再吃, method: null, evidence: null, note: "補寫依據：含肉類、牛奶與蛋黃的料理需充分加熱並妥善冷藏保存，隔夜風味會更融合。"}
+  sensory_target: {color: 上層乳白帶金黃起司色、中層番茄肉醬紅褐油亮、底層茄子與馬鈴薯層次分明, taste: 肉桂與丁香的暖香融入濃郁番茄肉醬，搭上滑順鹹香的蛋黃起司白醬與甘甜茄肉, texture: 茄子與馬鈴薯綿軟入口、肉醬紮實多汁、表層白醬滑嫩定型不鬆散}
+notes: {total_min: '145', time_basis: "補寫依據：備料切配 10 分鐘、茄子鹽漬出水與洗擦乾 30 分鐘、少油煎軟馬鈴薯與茄子 13 分鐘、炒洋蔥與絞肉 9 分鐘、嗆紅酒收乾 3 分鐘、小火慢燉肉醬 30 分鐘、煮白醬底 9 分鐘、離火拌蛋黃與起司 4 分鐘、層層組裝 5 分鐘、加蓋微火悶定型 17 分鐘、離火靜置定型 15 分鐘，合計 145 分鐘（若雙爐同步煎蔬菜與燉肉醬約可省 20 分鐘），屬週末菜。"}

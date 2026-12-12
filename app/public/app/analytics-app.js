@@ -3,7 +3,7 @@
   if (!window.ZDApp) return;
   var E = ZDApp.esc;
   var S = null;
-  var ST = { a: '中式全體', b: '歐美料理', prof: '川菜', f14: 'with', f14step: null, hm: null };
+  var ST = { a: '中式全體', b: '西式／異國料理', prof: '川菜', f14: 'with', f14step: null, hm: null };
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   function $(id) { return document.getElementById(id); }
@@ -476,7 +476,7 @@
         }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
     var combos = '';
-    ['中式', '歐美料理'].forEach(function (w) {
+    ['中式', '西式／異國料理'].forEach(function (w) {
       var list = F.combos.filter(function (c) { return c.where === w; });
       if (!list.length) return;
       combos += '<div class="ax-chips"><span class="ax-chips-l">' + E(w) + '常一起用：</span>' + list.map(function (c) {

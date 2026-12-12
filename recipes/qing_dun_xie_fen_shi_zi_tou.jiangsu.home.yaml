@@ -1,0 +1,194 @@
+schema_version: '1.0'
+recipe:
+  id: qing_dun_xie_fen_shi_zi_tou.jiangsu.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/qing_dun_xie_fen_shi_zi_tou
+  name:
+    zh_hant: 清燉蟹粉獅子頭
+    zh_hans: 清炖蟹粉狮子头
+    en: "Clear-Braised Lion's Head Meatballs with Crab Meat, Home Style"
+  variant: 家常版
+  summary: 淮揚名菜清燉做法，不放醬油上色；五花肉粗剁摔打上勁，拌入蟹肉捏成大肉丸，點上蟹黃，鋪菜葉墊底小火慢燉約兩小時，湯清味鮮、肉丸鬆軟入口即化。
+  cuisine:
+  - {id: cuisine/su, basis: "淮揚名菜，蘇菜代表作之一：清燉不放醬油，五花肉細切粗斬成石榴米狀、摔打上勁，與蟹粉、菜葉同燉。", claim: primary, evidence: S1}
+  - {id: region/jiangsu, basis: "清燉蟹粉獅子頭源自江蘇揚州一帶，是當地傳統名菜。", claim: origin_claim, evidence: S1}
+  servings: {value: 5, status: inferred, note: "補寫依據：主料五花肉 800 公克加蟹肉與蟹黃 175 公克，依每人約 150–180 公克計，約 5 人份（5 顆大肉丸）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: 食為天〈清燉蟹粉獅子頭 - 蘇菜〉
+    url: "https://china-food.siagoo.com/recipe/item/2271/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：主來源，完整列出清燉蟹粉獅子頭之材料份量與八個步驟（細切粗斬、蔥薑水、菜葉墊底蓋頂、微火燜約 2 小時）；份量與主要時間依此頁。"
+  - id: S2
+    title: 楊桃美食網〈清燉蟹粉獅子頭〉
+    url: "https://www.ytower.com.tw/recipe/A02-716"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：台灣常見家用對照來源，採肥瘦約三七比與摔肉上勁手法，並以蟹肉入餡、蟹黃點綴頂端；原頁用蒸籠與少許醬油，本食譜依主來源採清燉不放醬油、湯鍋小火慢燉（可改電鍋）。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 五花肉
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "豬肋條肉（五花肉）800克", evidence: S1, status: sourced, note: "補寫依據：選肥瘦約三比七的五花肉，手工粗剁不絞。"}
+- id: i_crab_meat
+  concept: ing/crab_roe_meat
+  label: 蟹肉
+  role: 主料
+  qty: {value: 125, unit: g, raw_text: "蟹肉125克", evidence: S1, status: sourced}
+- id: i_crab_roe
+  concept: ing/crab_roe_meat
+  label: 蟹黃
+  role: 主料
+  qty: {value: 50, unit: g, raw_text: "蟹黃50克", evidence: S1, status: sourced}
+- id: i_lettuce
+  concept: ing/lettuce
+  label: 結球生菜
+  role: 輔料
+  qty: {value: 200, unit: g, raw_text: "生菜（團葉）200克", evidence: S1, status: sourced, note: "補寫依據：亦可用大白菜心或青江菜心替代墊底與蓋頂。"}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 100, unit: g, raw_text: "小蔥100克", evidence: S1, status: sourced}
+- id: i_ginger
+  concept: ing/ginger
+  label: 薑
+  role: 香料
+  qty: {value: 30, unit: g, raw_text: "姜30克", evidence: S1, status: sourced}
+- id: i_water_ginger_scallion
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：來源只寫擠出蔥薑水，未列水量，800 公克肉餡依打水比例補 100 毫升清水揉泡蔥薑取汁。"}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯
+  role: 液體
+  qty: {value: 300, unit: ml, raw_text: "豬肉湯300毫升", evidence: S1, status: sourced}
+- id: i_shaoxing_wine
+  concept: ing/shaoxing_wine
+  label: 紹興酒
+  role: 調料
+  qty: {value: 100, unit: ml, raw_text: "料酒100克", evidence: S1, status: sourced, note: "補寫依據：依台灣家庭慣用改寫為紹興酒（亦可用米酒），液體以 100 毫升計。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 15, unit: g, raw_text: "鹽15克", evidence: S1, status: sourced}
+- id: i_potato_starch
+  concept: ing/potato_starch
+  label: 太白粉
+  role: 調料
+  qty: {value: 25, unit: g, raw_text: "澱粉(蠶豆)25克", evidence: S1, status: sourced, note: "補寫依據：依台灣家庭慣用改寫為太白粉。"}
+- id: i_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 50, unit: ml, raw_text: "豬油（煉制）50克", evidence: S1, status: sourced, note: "補寫依據：依家用規範改用食用油，約 50 毫升。"}
+- id: i_shrimp_roe
+  concept: ing/shrimp_roe
+  label: 蝦籽
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: g, raw_text: "蝦籽1克", evidence: S1, status: sourced, note: "補寫依據：台灣家庭較少常備蝦籽，標為可省略的提鮮配料。"}
+states:
+- {id: s_scallion_ginger_water, label: 蔥薑水, role: intermediate}
+- {id: s_greens_prepped, label: 切好的菜葉與菜心, role: intermediate}
+- {id: s_pork_minced, label: 粗剁五花絞肉, role: intermediate}
+- {id: s_meat_paste, label: 摔打上勁的蟹粉肉餡, role: intermediate}
+- {id: s_broth_base, label: 煸過菜葉的高湯底, role: intermediate}
+- {id: s_assembled_pot, label: 排入獅子頭並蓋菜葉的湯鍋, role: intermediate}
+- {id: s_final, label: 清燉蟹粉獅子頭, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 青蔥與薑洗淨拍碎，泡入半碗清水中揉擠出蔥薑水備用
+  inputs: [i_scallion, i_ginger, i_water_ginger_scallion]
+  outputs: [s_scallion_ginger_water]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 蔥薑水, target: 湯汁帶有明顯蔥薑辛香，濾除蔥薑渣只留清汁, method: 目測與聞香}
+  note: "補寫依據：來源只寫蔥、薑洗淨擠出蔥薑水備用，未寫時間，依家庭備料以 5 分鐘計。"
+- id: a2
+  technique: tech/cut
+  term: 菜葉洗淨，菜心在菜頭剖十字刀紋並修去過長葉尖，其餘外葉留作覆蓋用
+  inputs: [i_lettuce]
+  outputs: [s_greens_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 菜心與菜葉, target: 菜心大小一致、根部劃十字刀紋，外葉完整不碎, method: 目測}
+  note: "補寫依據：來源寫選用約 6 公分菜心剖十字刀紋、切去菜葉尖，未寫時間，以 4 分鐘計。"
+- id: a3
+  technique: tech/mince
+  term: 五花肉表面用餐巾紙擦乾不沖洗，先切薄片再切細絲，粗剁成石榴米大小
+  inputs: [i_pork_belly]
+  outputs: [s_pork_minced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 五花絞肉, target: 呈現米粒狀粗顆粒，肥瘦均勻不糊爛成泥, method: 目測}
+  note: "補寫依據：來源寫細切粗斬成石榴米狀，未寫時間，800 公克肉以家庭刀工約 10 分鐘。"
+- id: a4
+  technique: tech/pound_mince
+  term: 絞肉分次拌入蔥薑水，再加入蟹肉、蝦籽（可省）、鹽、紹興酒與兩大匙太白粉，同方向攪拌並摔打上勁
+  inputs: [s_pork_minced, s_scallion_ginger_water, i_crab_meat, i_shrimp_roe, i_salt, i_shaoxing_wine, i_potato_starch]
+  outputs: [s_meat_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 肉餡, target: 水分完全被肉吸收，整團黏稠有彈性、摔回盆中不散開, method: 目測}
+  note: "補寫依據：來源寫攪拌上勁，對照 S2 摔肉手法，以同方向攪拌摔打約 5 分鐘計。"
+- id: a5
+  technique: tech/sweat
+  term: 湯鍋倒入三大匙食用油潤鍋，中大火放入菜心煸至翠綠，倒入高湯煮沸
+  inputs: [i_oil, s_greens_prepped, i_stock]
+  outputs: [s_broth_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "置旺火上燒熱...置中火上燒沸", evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 菜心與高湯, target: 菜葉轉翠綠且高湯滾沸, method: 目測}
+  note: "補寫依據：來源先在炒鍋煸菜心再移砂鍋，改為直接在湯鍋抹油煸菜葉並煮滾高湯，減少換鍋；時間以 5 分鐘計。"
+- id: a6
+  technique: tech/assemble
+  term: 將肉餡分成五份，雙手交替拋甩成光滑大圓球，輕輕放在菜心上，頂端點上蟹黃並覆蓋外層菜葉
+  inputs: [s_broth_base, s_meat_paste, i_crab_roe]
+  outputs: [s_assembled_pot]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "同燒。燒沸後...", evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, evidence: null, status: inferred}
+  completion:
+  - {observe: 獅子頭與鍋面, target: 肉丸表面光滑不裂、穩穩坐於菜葉上，蟹黃點綴頂端並蓋好菜葉, method: 目測}
+  note: "補寫依據：來源寫雙手來回翻動 4–5 下捆成光滑肉圓、嵌蟹黃蓋菜葉再燒沸，未寫時間，捏丸排鍋與煮沸合計約 8 分鐘；下鍋後切勿翻動。"
+- id: a7
+  technique: tech/dun
+  term: 煮沸後立刻轉小火加蓋慢燉 1.5 至 2 小時，湯面保持微微冒泡不大滾且不翻動，起鍋前夾除上蓋菜葉
+  inputs: [s_assembled_pot]
+  outputs: [s_final]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "燒沸後移微火燜約2小時", evidence: S1}
+    duration: {min_s: 5400, max_s: 7200, raw: "約2小時", is_guide: false, evidence: S1, status: sourced}
+  completion:
+  - {observe: 湯面與肉丸, target: "湯面保持微微冒泡不大滾，全程不翻動肉丸；用筷子輕戳肉丸中心能輕鬆穿透並流出清澈肉汁，菜葉軟透", method: 目測與筷子測試}
+  note: "補寫依據：主來源寫微火燜約 2 小時，家用湯鍋以小火維持微滾燉 1.5–2 小時。若改用電鍋，外鍋加 2 杯水燉至跳起，再於外鍋加 2 杯水續燉一次（共約 1.5 小時）。生豬肉中心須完全熟透再食用。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: "連鍋趁熱上桌，當餐盡快吃完；未吃完須冷藏並在復熱時徹底煮滾", method: null, evidence: null, note: "補寫依據：清燉肉丸與蟹粉放涼易出腥味且泡久會軟散，建議現煮趁熱享用。"}
+  sensory_target: {color: 湯色清澈透亮、蟹黃橙紅點綴肉丸頂端, taste: 豬肉清甜融合蟹肉蟹黃鮮香，清爽不膩, texture: 肉丸外圓內鬆、入口即化，菜葉軟嫩}
+notes: {total_min: '157', time_basis: "補寫依據：備料與調味約 24 分鐘（蔥薑水 5 分鐘、菜葉 4 分鐘、粗剁肉 10 分鐘、拌餡摔打 5 分鐘），煸菜煮滾 5 分鐘，捏丸排鍋再煮沸 8 分鐘，小火慢燉 120 分鐘（1.5–2 小時），合計約 157 分鐘，屬週末菜。"}

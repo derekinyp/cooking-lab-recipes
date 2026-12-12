@@ -1,0 +1,196 @@
+schema_version: '1.0'
+recipe:
+  id: mi_lu_suan_ju_zhi_yan_yu.peru.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/mi_lu_suan_ju_zhi_yan_yu
+  name:
+    zh_hant: 秘魯酸橘汁醃魚
+    zh_hans: 秘鲁酸橘汁腌鱼
+    en: "Ceviche Peruano"
+  variant: 家常版
+  summary: 嚴選生食級白肉魚擦乾切丁後冷藏冰鎮，以新鮮萊姆汁搭配蒜頭、薑汁與香菜梗浸出香氣，再拌入冰塊短時間醃漬至魚肉表面轉白，最後與泡過冰水的紫洋蔥絲、香菜碎及湯鍋水煮放涼的地瓜片、玉米粒一同盛盤，酸爽鮮嫩且預設不辣，適合當餐冰涼享用。
+  cuisine:
+  - {id: cuisine/peruvian, basis: 秘魯國民代表菜酸橘汁醃魚，以新鮮萊姆汁短時間酸漬生魚，搭配紫洋蔥、香菜、水煮地瓜與玉米粒, claim: primary, evidence: S1}
+  - {id: region/peru, basis: 源自秘魯沿海傳統魚鮮料理，為當地最具代表性的家常冷盤菜餚, claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "來源 S1 標示為 3 至 4 人份（Porciones 3 a 4 porciones），依 4 人份採用。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Ceviche de lenguado: receta clásica | Buenazo!"
+    url: "https://buenazo.pe/recetas/entradas/ceviche-lenguado-receta-clasica-81"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，份量與作法依此頁採用，包含魚肉切丁、蒜頭與香菜梗及薑汁浸漬萊姆汁、加冰塊短醃 3 分鐘，以及搭配生菜、水煮地瓜與玉米粒。
+  - id: S2
+    title: "How to make perfect ceviche | The Guardian"
+    url: "https://www.theguardian.com/lifeandstyle/wordofmouth/2012/sep/13/how-to-make-perfect-ceviche"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：取其紫洋蔥泡冰水 5 分鐘去辛辣、魚肉切 1.5 至 2 公分均勻丁塊、先抹鹽靜置 1 分鐘再拌柑橘汁使表面轉白而中心柔嫩的作法對照。"
+  - id: S3
+    title: "Receta de ceviche peruano | RecetasGratis"
+    url: "https://www.recetasgratis.net/receta-de-ceviche-peruano-18147.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：佐證 4 人份配置，以及以水煮地瓜、水煮玉米與生菜葉為經典配菜的冷盤呈現。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_fish
+  concept: ing/white_fish_fillet
+  label: 生食級白肉魚片
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: "1 kilo de filete de pescado (de preferencia lenguado)", evidence: S1, status: sourced, note: "台灣家庭改用生食級鯛魚片、海鱺魚片或鱸魚片，務必確認生食級並全程冷藏。"}
+- id: i_lime
+  concept: ing/lime
+  label: 萊姆汁
+  role: 調料
+  qty: {value: 1, unit: cup, raw_text: "1 taza de jugo de limón recién exprimido", evidence: S1, status: sourced, note: "約 8 至 10 顆新鮮萊姆現榨濾籽（約 240 毫升）；若買不到萊姆也可改用一般檸檬。"}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 cebollas rojas", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: "3 dientes de ajo", evidence: S1, status: sourced}
+- id: i_ginger_juice
+  concept: ing/ginger_juice
+  label: 薑汁
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 cucharadita de jugo de kion (para obtener el jugo, rallar un trozo de kion y exprimirlo con la mano)", evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 1, unit: handful, qualitative: 適量, raw_text: "Culantro picado y en rama", evidence: S1, status: inferred, note: "補寫依據：S1 未寫克數，約 1 把，其中 3 支香菜梗用來浸潤萊姆汁，葉片切碎於拌勻時加入。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, qualitative: 適量, raw_text: "Sal", evidence: S1, status: inferred, note: "補寫依據：S1 寫適量，參照 S2 每 250 公克魚肉用半小匙細鹽之比例，取約 1.5 小匙並依試吃微調。"}
+- id: i_ice_cube
+  concept: ing/ice_cube
+  label: 冰塊
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 cubos de hielo", evidence: S1, status: sourced}
+- id: i_ice_water
+  concept: ing/ice_water
+  label: 冰水
+  role: 液體
+  qty: {value: 500, unit: ml, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依 S2 紫洋蔥切絲後浸泡冰水 5 分鐘去辛辣的做法，取約 2 碗冰水蓋過洋蔥絲。"}
+- id: i_sweet_potato
+  concept: ing/sweet_potato
+  label: 地瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "Camote amarillo cocido", evidence: S1, status: inferred, note: "補寫依據：S1 未寫地瓜個數，取 1 條中等大小黃肉或紅肉地瓜（約 300 公克）水煮後切片。"}
+- id: i_corn
+  concept: ing/corn
+  label: 玉米
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "Choclo desgranado y cocido", evidence: S1, status: inferred, note: "補寫依據：S1 未寫玉米份量，取 1 根甜玉米水煮後切下玉米粒；在秘魯當地還會配烤脆玉米粒，家常可用水煮玉米粒代替。"}
+- id: i_lettuce
+  concept: ing/lettuce
+  label: 生菜葉
+  role: 輔料
+  qty: {value: 4, unit: piece, qualitative: 適量, raw_text: "Hojas de lechuga", evidence: S1, status: inferred, note: "補寫依據：S1 未寫片數，取 4 片洗淨擦乾的蘿蔓或美生菜葉墊盤。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1200, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：湯鍋水煮地瓜與玉米所需水量，足以蓋過食材即可。"}
+- id: i_chili
+  concept: ing/chili_fresh
+  label: 新鮮紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "3 ajíes limo (considerar unos ajíes limo adicionales para decorar)", evidence: S1, status: inferred, note: "補寫依據：S1 用秘魯小紅辣椒，台灣改用 1 根新鮮紅辣椒去籽切細末並設為選用，不吃辣者可完全省略。"}
+states:
+- {id: s_sides_cooked, label: 煮熟放涼的地瓜片與玉米粒, role: intermediate}
+- {id: s_onion_sliced, label: 切好的紫洋蔥細絲, role: intermediate}
+- {id: s_lettuce_ready, label: 洗淨擦乾冷藏的生菜葉, role: intermediate}
+- {id: s_citrus_herb_base, label: 備好的萊姆汁與蒜薑香菜梗料, role: intermediate}
+- {id: s_cilantro_chopped, label: 切碎的香菜葉, role: intermediate}
+- {id: s_chili_optional, label: 去籽切末的選用紅辣椒, role: intermediate}
+- {id: s_onion_crisp, label: 泡過冰水擦乾冷藏的紫洋蔥絲, role: intermediate}
+- {id: s_fish_diced, label: 擦乾切丁並冷藏冰鎮的白肉魚丁, role: intermediate}
+- {id: s_fish_cured, label: 萊姆汁與冰塊短醃轉白的魚丁, role: intermediate}
+- {id: s_final, label: 秘魯酸橘汁醃魚, role: final}
+actions:
+- id: a1
+  technique: tech/boil
+  term: 湯鍋加水煮滾後放入去皮切厚片或整塊的地瓜與甜玉米，大火煮滾後轉中火煮至地瓜用筷子可輕鬆穿透、玉米粒熟透，撈起瀝乾放涼並送入冰箱冰涼（地瓜切約 1.5 公分厚片、玉米切下玉米粒）
+  inputs: [i_sweet_potato, i_corn, i_water]
+  outputs: [s_sides_cooked]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 1200, max_s: 1200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 地瓜與玉米, target: 筷子能輕鬆穿透地瓜塊且不散爛，玉米粒飽滿熟透並已放涼, method: 筷子測試與目測}
+  note: "補寫依據：S1 僅列熟地瓜與熟玉米（Choclo desgranado y cocido），未寫煮法；依台灣家庭湯鍋水煮並放涼約需 20 分鐘（含煮 15 分鐘與放涼 5 分鐘）。"
+- id: a2
+  technique: tech/cut
+  term: 紫洋蔥切細絲；生菜葉洗淨徹底擦乾後冷藏；香菜洗淨擦乾，挑出 3 支香菜梗折段、葉片切碎；蒜頭用刀背拍碎；薑磨泥擠出薑汁；萊姆對半切開輕壓榨汁並濾除果籽；若需辣味配料，將紅辣椒去籽切細末另外裝小碟
+  inputs: [i_red_onion, i_lettuce, i_cilantro, i_garlic, i_ginger_juice, i_lime, i_chili]
+  outputs: [s_onion_sliced, s_lettuce_ready, s_citrus_herb_base, s_cilantro_chopped, s_chili_optional]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 配料與萊姆汁, target: 紫洋蔥細絲均勻、香菜與生菜乾爽無生水、萊姆汁清澈無苦味且無果籽, method: 目測}
+  note: "補寫依據：S1 與 S2 皆提醒榨萊姆汁不可過度擠壓果皮白色內膜以免苦澀；備料時間依一般切配與手榨 8 至 10 顆萊姆估計約 8 分鐘。"
+- id: a3
+  technique: tech/wash_soak
+  term: 將紫洋蔥細絲放入冰水中浸泡 5 分鐘去除辛嗆味，撈起瀝乾並以廚房紙巾輕壓吸乾水分，連碗放入冰箱冷藏保持冰脆
+  inputs: [s_onion_sliced, i_ice_water]
+  outputs: [s_onion_crisp]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: "soak for 5 minutes", is_guide: false, status: sourced, evidence: S2}
+  completion:
+  - {observe: 紫洋蔥絲, target: 表面乾爽冰涼、折起脆口且嗆鼻味減輕, method: 目測與手觸}
+  note: "補寫依據：浸泡時間 5 分鐘直接採用 S2 作法。"
+- id: a4
+  technique: tech/cut
+  term: 從冰箱取出冰涼的生食級白肉魚片（不必沖洗），用廚房紙巾徹底擦乾表面水分，切成大小一致的 2 公分立方丁，放入預先冰鎮的深碗中
+  inputs: [i_fish]
+  outputs: [s_fish_diced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白肉魚丁, target: 表面乾爽冰涼、魚丁大小均勻約一口大小且無魚皮與細刺, method: 目測}
+  note: "補寫依據：S1 與 S2 強調魚塊大小均勻才會同步熟成，切約 2 公分丁約需 4 分鐘；依食安規範生魚不沖洗直接擦乾，調理碗先冷藏確保全程冰涼。"
+- id: a5
+  technique: tech/marinate
+  term: 先將現榨萊姆汁與拍碎蒜頭、香菜梗、薑汁在碗中拌勻靜置 3 分鐘出味後過濾掉固體；接著把鹽均勻撒在冰涼魚丁上輕拌靜置 1 分鐘，再加入冰塊與濾好的清香萊姆汁輕輕拌勻，冷藏短醃 3 分鐘直到魚丁表面轉成乳白色而中心仍柔嫩
+  inputs: [s_fish_diced, s_citrus_herb_base, i_salt, i_ice_cube]
+  outputs: [s_fish_cured]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 360, max_s: 360, raw: "Reservar por tres minutos", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 魚丁色澤與質地, target: 魚肉外層轉成不透明乳白色、輕按保有彈性且不碎散，湯汁冰涼酸香, method: 目測}
+  note: "補寫依據：萊姆汁浸香草 3 分鐘、魚丁抹鹽靜置 1 分鐘及加冰塊短醃 3 分鐘依 S1 與 S2 採用，作業可略重疊共約 6 分鐘；原 S1 用辣椒擦碗步驟因預設不辣故省略。"
+- id: a6
+  technique: tech/liangban
+  term: 挑出尚未融化的冰塊，將冰鎮脆口的紫洋蔥絲與香菜碎拌入醃好的魚丁與湯汁中輕柔涼拌均勻、試味微調鹹淡；在盤底鋪上冰涼生菜葉，盛入酸橘汁醃魚與湯汁，旁配放涼的地瓜厚片與水煮玉米粒即刻享用；嗜辣者可依個人口味於自己碗中撒上少許新鮮紅辣椒末
+  inputs: [s_fish_cured, s_onion_crisp, s_cilantro_chopped, s_lettuce_ready, s_sides_cooked, s_chili_optional]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品色澤與溫度, target: 魚肉乳白透亮、紫洋蔥絲脆口紫亮、香菜翠綠且整盤維持冰涼，配料分明不混濁, method: 目測與試吃}
+  note: "補寫依據：無火涼拌與盛盤約需 2 分鐘；全程冷藏且務必當餐吃完。"
+serving:
+  completion:
+  - {observe: 上桌溫度與時限, target: 全程保持冰涼狀態，拌好後立刻上桌並於當餐吃完，不可留至隔餐或隔夜, method: null, evidence: null, note: "補寫依據：生魚以酸性果汁短醃並未經過高溫殺菌，久放會讓魚肉變柴且有食安風險，務必購買生食級魚鮮、全程冷藏並當餐吃完。"}
+  sensory_target: {color: 魚丁外層乳白透亮，襯托紫洋蔥絲、翠綠香菜、橙黃地瓜與金黃玉米粒, taste: 萊姆酸香清亮、蒜薑提鮮不搶味，配著香甜地瓜與玉米入口酸甜平衡、預設溫和不辣, texture: 魚肉外緊實內軟嫩多汁，紫洋蔥絲冰脆爽口，地瓜綿密}
+notes: {total_min: '45', time_basis: "補寫依據：湯鍋煮地瓜與玉米並放涼 20 分鐘＋切配蔬菜香草與榨萊姆汁 8 分鐘＋紫洋蔥泡冰水去辛辣 5 分鐘＋生食級魚片擦乾切丁 4 分鐘＋萊姆汁浸香草與魚丁短醃 6 分鐘＋涼拌洋蔥香菜與盛盤 2 分鐘，合計 45 分鐘；實際操作時煮地瓜玉米的同時可備料，約 25 至 30 分鐘內即可完成上桌。"}

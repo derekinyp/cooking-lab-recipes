@@ -1,0 +1,245 @@
+schema_version: '1.0'
+recipe:
+  id: li_ba_nen_xiang_liao_xuan_zhuan_kao_rou.levant.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/li_ba_nen_xiang_liao_xuan_zhuan_kao_rou
+  name:
+    zh_hant: 黎巴嫩香料旋轉烤肉
+    zh_hans: 黎巴嫩香料旋转烤肉
+    en: "Chicken Shawarma, Home Style"
+  variant: 家常版
+  summary: 去骨雞腿肉拌入香菜籽粉、孜然粉、綠豆蔻粉、紅椒粉、蒜泥、檸檬汁與橄欖油冷藏醃漬入味，用平底鍋中大火分批煎至兩面焦香熟透後切條，搭配希臘優格蒜味醬、生菜、番茄、小黃瓜與紫洋蔥片捲入口袋餅享用。
+  cuisine:
+  - {id: cuisine/levantine, basis: "以香菜籽粉、孜然粉、綠豆蔻粉與檸檬橄欖油醃製雞腿肉，搭配蒜味優格醬與生菜夾入口袋餅，屬黎凡特代表性街頭料理家常做法", claim: primary, evidence: S1}
+  - {id: region/levant.lebanon, basis: "源自黎巴嫩等黎凡特地區經典的雞肉沙威瑪風味組合與夾餅吃法", claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: sourced, note: "補寫依據：主來源標示 4–5 人份（去骨雞腿肉 1 公斤、餅皮 4–5 張），取 4 人份為主，材料份量照主來源原比例採用。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Chicken Shawarma (Middle Eastern) - RecipeTin Eats"
+    url: "https://www.recipetineats.com/chicken-sharwama-middle-eastern/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，雞腿肉醃料配方、優格醬比例、平底鍋煎法與捲餅搭配依此頁採用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_chicken_leg
+  concept: ing/chicken_leg
+  label: 去骨雞腿肉
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: "1 kg / 2 lb chicken thigh fillets , skinless and boneless (Note 3)", evidence: S1, status: sourced}
+- id: i_garlic_marinade
+  concept: ing/garlic
+  label: 蒜瓣（醃料用）
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: "1 large garlic clove , minced (or 2 small cloves)", evidence: S1, status: sourced}
+- id: i_ground_coriander
+  concept: ing/ground_coriander
+  label: 香菜籽粉
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp ground coriander", evidence: S1, status: sourced}
+- id: i_cumin_marinade
+  concept: ing/cumin_powder
+  label: 孜然粉（醃料用）
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp ground cumin", evidence: S1, status: sourced}
+- id: i_green_cardamom
+  concept: ing/green_cardamom
+  label: 綠豆蔻粉
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp ground cardamon", evidence: S1, status: sourced, note: "補寫依據：可在進口超市或烘焙香料行購得；若無可用少許肉桂粉或五香粉替代，或酌量減半。"}
+- id: i_paprika
+  concept: ing/paprika
+  label: 煙燻紅椒粉
+  role: 香料
+  qty: {value: 2, unit: tsp, raw_text: "2 tsp smoked paprika", evidence: S1, status: sourced}
+- id: i_cayenne
+  concept: ing/cayenne
+  label: 卡宴辣椒粉
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "1 tsp ground cayenne pepper (reduce to 1/2 tsp to make it not spicy)", evidence: S1, status: sourced, note: "補寫依據：預設不辣不麻故設為選用；不吃辣者完全省略，吃微辣者可依個人份量灑少許或拌入半小匙。"}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽（醃料用）
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "2 tsp salt", evidence: S1, status: sourced}
+- id: i_black_pepper_marinade
+  concept: ing/black_pepper
+  label: 黑胡椒（醃料用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "Black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源寫 Black pepper 未定定量，依 1000 公克雞腿肉估算約半小匙現磨黑胡椒。"}
+- id: i_lemon_marinade
+  concept: ing/lemon
+  label: 檸檬汁（醃料用）
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "2 tbsp lemon juice", evidence: S1, status: sourced}
+- id: i_olive_oil_marinade
+  concept: ing/olive_oil
+  label: 橄欖油（醃料用）
+  role: 油脂
+  qty: {value: 3, unit: tbsp, raw_text: "3 tbsp olive oil", evidence: S1, status: sourced}
+- id: i_olive_oil_pan
+  concept: ing/olive_oil
+  label: 橄欖油（煎雞肉用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟敘明平底鍋先加 1 大匙油中大火加熱，另列於材料欄方便備料。"}
+- id: i_greek_yogurt
+  concept: ing/greek_yogurt
+  label: 無糖希臘優格
+  role: 輔料
+  qty: {value: 1, unit: cup, raw_text: null, evidence: S1, status: inferred}
+- id: i_garlic_sauce
+  concept: ing/garlic
+  label: 蒜瓣（優格醬用）
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: null, evidence: S1, status: inferred}
+- id: i_cumin_sauce
+  concept: ing/cumin_powder
+  label: 孜然粉（優格醬用）
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 tsp cumin", evidence: S1, status: sourced}
+- id: i_lemon_sauce
+  concept: ing/lemon
+  label: 檸檬汁（優格醬用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源寫擠入適量檸檬汁，依 1 杯優格醬取約半顆檸檬擠汁換算 1 大匙。"}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（優格醬用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源寫 Salt and pepper，1 杯優格醬估算取四分之一小匙鹽並試味調整。"}
+- id: i_black_pepper_sauce
+  concept: ing/black_pepper
+  label: 黑胡椒（優格醬用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源寫 Salt and pepper，1 杯優格醬估算取四分之一小匙黑胡椒。"}
+- id: i_pita_bread
+  concept: ing/pita_bread
+  label: 口袋餅
+  role: 主食
+  qty: {value: 4, unit: piece, raw_text: "4 – 5 flatbreads (Lebanese or pita bread orhomemade soft flatbreads)", evidence: S1, status: sourced, note: "補寫依據：主來源寫 4–5 張，依 4 人份取 4 張口袋餅；台灣買不到可改用墨西哥餅皮或煎熟的蔥抓餅。"}
+- id: i_lettuce
+  concept: ing/lettuce
+  label: 生菜
+  role: 輔料
+  qty: {value: 4, unit: handful, qualitative: 適量, raw_text: "Sliced lettuce (cos or iceberg)", evidence: S1, status: inferred, note: "補寫依據：主來源未寫生菜重量，依 4 份捲餅每份抓 1 把切絲蘿蔓或美生菜估算。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, qualitative: 適量, raw_text: "Tomato slices", evidence: S1, status: inferred, note: "補寫依據：主來源未寫顆數，依 4 份捲餅估算 2 顆牛番茄切片。"}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 0.5, unit: piece, qualitative: 適量, raw_text: "Red onion , finely sliced", evidence: S1, status: inferred, note: "補寫依據：主來源未寫洋蔥顆數，取半顆紫洋蔥切細絲供 4 份夾餅搭配。"}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：常見吃法搭配小黃瓜增加爽脆感，依台灣家庭常見夾餅配料補入 1 條小黃瓜切片或切絲。"}
+- id: i_chili_sauce
+  concept: ing/chili_sauce
+  label: 辣椒醬
+  role: 調料
+  optional: true
+  qty: {qualitative: 適量, raw_text: "Hot sauce of choice (optional)", evidence: S1, status: sourced, note: "補寫依據：預設完全不辣，吃辣者可在組裝捲餅時自行加少許辣椒醬。"}
+states:
+- {id: s_chicken_prepped, label: 擦乾切好備用的去骨雞腿肉, role: intermediate}
+- {id: s_garlic_marinade_minced, label: 醃料用蒜泥, role: intermediate}
+- {id: s_garlic_sauce_crushed, label: 優格醬用蒜泥, role: intermediate}
+- {id: s_veggies_prepped, label: 洗淨切好的生菜番茄小黃瓜與紫洋蔥, role: intermediate}
+- {id: s_chicken_marinated, label: 冷藏醃漬入味的雞腿肉, role: intermediate}
+- {id: s_yogurt_sauce, label: 拌勻冷藏的蒜味優格醬, role: intermediate}
+- {id: s_chicken_cooked, label: 兩面焦香熟透的雞腿肉, role: intermediate}
+- {id: s_chicken_sliced, label: 靜置後切成小條的香料雞腿肉, role: intermediate}
+- {id: s_pita_warmed, label: 乾烙回溫的口袋餅, role: intermediate}
+- {id: s_final, label: 黎巴嫩香料旋轉烤肉捲餅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 生菜洗淨瀝乾切絲，番茄與小黃瓜切片，紫洋蔥切細絲並擠出蒜泥；另將去骨雞腿肉用紙巾徹底擦乾（不沖洗），修除多餘厚脂並切成大小相近的片或條狀
+  inputs: [i_chicken_leg, i_garlic_marinade, i_garlic_sauce, i_lettuce, i_tomato, i_cucumber, i_red_onion]
+  outputs: [s_chicken_prepped, s_garlic_marinade_minced, s_garlic_sauce_crushed, s_veggies_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: "10 mins", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 蔬菜與雞腿肉, target: 蔬菜瀝乾切絲切片、生菜先冷藏保鮮；雞腿肉表面乾爽無多餘水分、厚薄均勻，生熟砧板刀具分開或確實洗淨, method: 目測}
+  note: "補寫依據：主來源備料時間寫 10 分鐘；依衛生原則生蔬菜先切、生雞肉最後處理且不沖洗，擦乾表面能減少下鍋噴濺並幫助上色。"
+- id: a2
+  technique: tech/marinate
+  term: 將香菜籽粉、孜然粉、綠豆蔻粉、煙燻紅椒粉、鹽、黑胡椒、檸檬汁、橄欖油與醃料蒜泥在大碗中拌成香料糊，放入去骨雞腿肉抓拌均勻（不辣版不放辣椒粉），蓋好放冰箱冷藏醃至少 1 小時或隔夜
+  inputs: [s_chicken_prepped, s_garlic_marinade_minced, i_ground_coriander, i_cumin_marinade, i_green_cardamom, i_paprika, i_cayenne, i_salt_marinade, i_black_pepper_marinade, i_lemon_marinade, i_olive_oil_marinade]
+  outputs: [s_chicken_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 3600, max_s: 3600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿肉表面, target: 每片雞腿肉均勻裹滿濕潤香料醬料，密封冷藏入味至少一小時, method: 目測}
+  note: "補寫依據：主來源建議冷藏醃 3 小時至隔夜，一般做法寫至少 1 小時；家用時間取最短有效入味時間 60 分鐘（3600 秒）計入總時間，可前一晚先醃好更省事。"
+- id: a3
+  technique: tech/liangban
+  term: 取乾淨深碗放入無糖希臘優格、優格醬蒜泥、孜然粉、檸檬汁、少許鹽與黑胡椒拌勻，試味後加蓋冷藏靜置備用
+  inputs: [i_greek_yogurt, s_garlic_sauce_crushed, i_cumin_sauce, i_lemon_sauce, i_salt_sauce, i_black_pepper_sauce]
+  outputs: [s_yogurt_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 優格醬質地與味道, target: 質地滑順無結塊、蒜香與檸檬酸度均衡且鹹淡適中, method: 目測與試吃}
+  note: "補寫依據：主來源未寫拌醬分鐘數，拌勻與試味估 3–5 分鐘；可在雞肉冷藏醃漬期間做好冰鎮。"
+- id: a4
+  technique: tech/pan_fry
+  term: 平底鍋加橄欖油開中大火燒熱至油面起紋，將雞腿肉抖掉多餘醃汁後單層分批輕放入鍋，先不動它煎到貼鍋面焦香上色，翻面續煎至兩面微焦、筷子輕鬆穿透且流出清澈肉汁、切開中心不見粉紅後起鍋
+  inputs: [s_chicken_marinated, i_olive_oil_pan]
+  outputs: [s_chicken_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: "on medium high", evidence: S1}
+    duration: {min_s: 720, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 雞腿肉熟度與色澤, target: 兩面呈金黃帶微焦香料脆皮，筷子輕鬆穿透最厚處、流出清澈肉汁且中心不見粉紅, method: 筷子試戳與目測}
+  note: "補寫依據：主來源每面 4–5 分鐘加翻面 3–4 分鐘（單批約 8 分鐘），家用平底鍋一次鋪不完 1 公斤雞腿肉，分兩批煎熟合計約 12–15 分鐘（720–900 秒）；單層留空隙防出水。"
+- id: a5
+  technique: tech/rest
+  term: 煎熟的雞腿肉盛盤鬆蓋一張乾淨餐盤或錫箔紙靜置五分鐘鎖住肉汁，再放在熟食砧板上切成好入口的小條
+  inputs: [s_chicken_cooked]
+  outputs: [s_chicken_sliced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: "Set aside to rest for 5 minutes", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 雞腿肉切面, target: 肉汁保留在肉裡不亂流、切條後中心完全熟透呈乳白多汁, method: 目測}
+  note: "補寫依據：主來源明寫靜置 5 分鐘再切片，加切條約 1 分鐘共 300–360 秒；切雞肉時使用乾淨熟食砧板。"
+- id: a6
+  technique: tech/reheat
+  term: 趁雞肉靜置時用另一口爐的乾淨平底鍋開中小火，不放油將口袋餅兩面各乾烙約半分鐘至餅皮溫熱柔軟、表面略帶淺褐烙紋（若改用蔥抓餅則小火乾煎至兩面金黃酥脆）
+  inputs: [i_pita_bread]
+  outputs: [s_pita_warmed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 120, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餅皮軟硬度, target: 餅皮溫熱柔軟有彈性、微帶焦香烙紋且不焦黑變硬, method: 目測與觸感}
+  note: "補寫依據：主來源提示餅皮加熱後再包捲，4 張餅皮分次乾烙每張約 45–60 秒合計約 2–4 分鐘。"
+- id: a7
+  technique: tech/assemble
+  term: 溫熱的口袋餅攤平或撐開，抹一層蒜味優格醬，依序鋪上生菜絲、番茄片、小黃瓜片、紫洋蔥絲與香料雞腿肉條，再淋少許優格醬捲緊（吃辣者可自行淋少許辣椒醬）即可上桌
+  inputs: [s_pita_warmed, s_yogurt_sauce, s_veggies_prepped, s_chicken_sliced, i_chili_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 捲餅外觀, target: 餅皮包緊不破、餡料與醬料分布均勻、外熱內爽脆, method: 目測}
+  note: "補寫依據：主來源建議把料擺盤各自組裝，4 份捲餅組裝約 3–4 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 趁熱現包現吃餅皮最香軟；未包完的熟雞肉與優格醬分開密封冷藏，兩三天內雞肉徹底加熱再吃, method: null, evidence: null, note: "補寫依據：熱雞肉配冷生菜與冷優格醬若放久易讓餅皮濕軟，建議上桌前才組裝。"}
+  sensory_target: {color: 雞腿肉金黃帶深褐香料焦邊、搭配乳白優格醬與鮮綠生菜番茄, taste: 孜然、香菜籽與綠豆蔻香氣濃郁，優格檸檬蒜香清爽解膩, texture: 雞腿肉外微焦脆、內裡嫩而多汁，配上爽脆生菜與軟韌餅皮}
+notes: {total_min: '100', time_basis: "補寫依據：切備蔬菜與擦乾切雞肉 10 分鐘＋拌醃料與冷藏醃漬 60 分鐘＋拌蒜味優格醬 3 分鐘＋平底鍋分批煎熟雞肉 15 分鐘＋靜置切條 5 分鐘＋乾烙口袋餅 3 分鐘＋組裝捲餅 4 分鐘，合計 100 分鐘（含冷藏醃漬時間），屬週末或提前備料菜。"}

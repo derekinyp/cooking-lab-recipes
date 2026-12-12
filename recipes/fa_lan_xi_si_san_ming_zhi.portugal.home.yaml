@@ -1,0 +1,287 @@
+schema_version: '1.0'
+recipe:
+  id: fa_lan_xi_si_san_ming_zhi.portugal.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/fa_lan_xi_si_san_ming_zhi
+  name:
+    zh_hant: 法蘭西斯三明治
+    zh_hans: 法兰西斯三明治
+    en: "Francesinha, Home Style"
+  variant: 家常版
+  summary: 平底鍋乾煎吐司夾入煎熟的牛排薄片、火腿片與香腸，外層鋪滿起司片後放回平底鍋加蓋小火燜至融化，再淋上以洋蔥、蒜頭、番茄、啤酒與月桂葉熬煮勾芡的滾燙醬汁，頂端放上荷包蛋趁熱上桌。
+  cuisine:
+  - {id: cuisine/portuguese, basis: "葡萄牙波多代表性經典熱三明治，以吐司夾入牛排、火腿與香腸，外覆融化起司並淋上熱啤酒番茄醬汁為特色。", claim: primary, evidence: S1}
+  - {id: region/portugal, basis: "源自葡萄牙波多地區的經典家常料理，調整為台灣家用平底鍋與湯鍋即可完成的做法。", claim: primary, evidence: S1}
+  servings: {value: 2, status: inferred, note: "補寫依據：主來源 S1 為 1 人份，本食譜依需求等比例換算為 2 人份（2 份），每份份量飽足。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Francesinha | Receitas | Pingo Doce"
+    url: "https://www.pingodoce.pt/receitas/francesinha/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，完整 1 人份材料與步驟，依此等比例換算為 2 人份，並改寫為平底鍋加蓋燜融起司。
+  - id: S2
+    title: "Francesinha | Receitas | Continente"
+    url: "https://feed.continente.pt/receitas/francesinha"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：作為 2 人份配方與醬汁過篩、煎吐司順序對照；份量數字不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_toast
+  concept: ing/toast
+  label: 厚片吐司
+  role: 主料
+  qty: {value: 4, unit: slice, raw_text: "2 unid. pão de forma torrado", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 2 片等比例換算為 2 人份 4 片，選厚片白吐司較能吸汁不散。"}
+- id: i_beef
+  concept: ing/beef
+  label: 牛排薄片
+  role: 主料
+  qty: {value: 2, unit: slice, raw_text: "1 unid. bife de vitela", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 片等比例換算為 2 人份 2 片（每片約 100–120 公克）；台灣超市一般薄切牛排肉片即可，也可以用原本的小牛排。"}
+- id: i_ham
+  concept: ing/ham
+  label: 火腿片
+  role: 主料
+  qty: {value: 2, unit: slice, raw_text: "1 fatia fiambre", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 片等比例換算為 2 人份 2 片，台灣超市常見熟火腿片即可。"}
+- id: i_sausage
+  concept: ing/sausage
+  label: 香腸（熱狗或德式香腸）
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "1 unid. salsicha tipo hotdog", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 條等比例換算為 2 人份 2 條，可用熱狗或德式香腸替代，也可以用原本的葡式香腸。"}
+- id: i_cheese_slice
+  concept: ing/cheese_slice
+  label: 起司片
+  role: 主料
+  qty: {value: 8, unit: slice, raw_text: "4 unid. queijo fatiado", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 4 片等比例換算為 2 人份 8 片，用一般原味或切達起司片即可，也可以用原本的葡式弗拉門戈起司片。"}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "1 unid. ovo", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 顆等比例換算為 2 人份 2 顆，煎熟放頂上，不吃蛋者亦可省略。"}
+- id: i_olive_oil_egg
+  concept: ing/olive_oil
+  label: 橄欖油（煎蛋用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "1 c. de sopa azeite", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 大匙等比例換算為 2 人份 2 大匙。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 2, unit: tsp, raw_text: "1 c. de chá manteiga", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 小匙等比例換算為 2 人份 2 小匙，煎香腸與牛排用。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "q.b. pimenta preta", evidence: S1, status: inferred, note: "補寫依據：來源寫適量，2 人份牛排兩面均勻撒上約半小匙。"}
+- id: i_salt_meat
+  concept: ing/salt
+  label: 鹽（煎牛排用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "½ c. de chá sal", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1/2 小匙等比例換算為 2 人份 1 小匙。"}
+- id: i_olive_oil_sauce
+  concept: ing/olive_oil
+  label: 橄欖油（煮醬汁用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "1 c. de sopa azeite", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 大匙等比例換算為 2 人份 2 大匙，用於炒香洋蔥與蒜末。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "1 unid. cebola pequena", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 顆小洋蔥等比例換算為 2 人份 2 顆小洋蔥（若買到大顆洋蔥可用 1 顆）。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "1 dente alho", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 瓣等比例換算為 2 人份 2 瓣。"}
+- id: i_chili_fresh
+  concept: ing/chili_fresh
+  label: 紅辣椒
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "½ unid. malagueta vermelha", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1/2 根等比例換算為 2 人份 1 根；依不吃辣家人口味設為選用，預設不進鍋煮，想吃辣可切碎後於個人份另外添加。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "1 folha louro", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 片等比例換算為 2 人份 2 片。"}
+- id: i_canned_tomato
+  concept: ing/canned_diced_tomato
+  label: 罐裝切丁番茄
+  role: 輔料
+  qty: {value: 1, unit: can, raw_text: "½ lata tomate pelado em cubos", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1/2 罐等比例換算為 2 人份 1 罐（約 400 公克）；也可改用番茄糊或市售番茄泥。"}
+- id: i_beer
+  concept: ing/beer
+  label: 啤酒
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: "100 ml cerveja", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 100 毫升等比例換算為 2 人份 200 毫升，一般拉格或皮爾森啤酒皆可。"}
+- id: i_white_wine
+  concept: ing/white_wine
+  label: 白葡萄酒
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: "50 ml vinho branco", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 50 毫升等比例換算為 2 人份 100 毫升。"}
+- id: i_water
+  concept: ing/water
+  label: 水（煮醬汁用）
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: "100 ml + q.b. água", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 100 毫升等比例換算為 2 人份 200 毫升。"}
+- id: i_worcestershire
+  concept: ing/worcestershire_sauce
+  label: 梅林辣醬油
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "1 c. de chá molho inglês", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 小匙等比例換算為 2 人份 2 小匙；其實不辣主要是酸香提鮮，手邊沒有可用少許烏醋加醬油替代。"}
+- id: i_bouillon_cube
+  concept: ing/bouillon_cube
+  label: 牛肉濃湯塊
+  role: 調料
+  qty: {value: 2, unit: piece, raw_text: "1 unid. cubo de caldo de carne", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 顆等比例換算為 2 人份 2 顆；台灣超市買得到牛肉風味濃湯塊，也可將水和湯塊改用 200 毫升牛高湯。"}
+- id: i_salt_sauce
+  concept: ing/salt
+  label: 鹽（醬汁調味用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "½ c. de chá sal", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1/2 小匙等比例換算為 2 人份 1 小匙；濃湯塊已有鹹度，起鍋前試味道再酌量加。"}
+- id: i_starch
+  concept: ing/starch
+  label: 玉米粉（或太白粉）
+  role: 芡粉
+  qty: {value: 2, unit: tsp, raw_text: "1 c. de chá amido de milho", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 小匙等比例換算為 2 人份 2 小匙，玉米粉或太白粉皆可。"}
+- id: i_water_cold
+  concept: ing/water_cold
+  label: 冷水（調芡用）
+  role: 液體
+  qty: {value: 2, unit: tbsp, raw_text: "100 ml + q.b. água", evidence: S1, status: sourced, note: "補寫依據：主來源寫以適量冷水調開玉米粉，2 人份 2 小匙粉約需 2 大匙冷水。"}
+- id: i_brandy
+  concept: ing/brandy
+  label: 白蘭地（可省）
+  role: 液體
+  optional: true
+  qty: {value: 2, unit: tsp, raw_text: "1 c. de chá vinho do Porto", evidence: S1, status: sourced, note: "補寫依據：依主來源 1 人份 1 小匙等比例換算為 2 人份 2 小匙；台灣一般超市較易買到白蘭地，也可以用原本的波特酒，不放亦可。"}
+states:
+- {id: s_aromatics_minced, label: 切細末的洋蔥與蒜頭, role: intermediate}
+- {id: s_sausage_halved, label: 縱向對半切開的香腸, role: intermediate}
+- {id: s_beef_seasoned, label: 擦乾並撒上鹽與黑胡椒的牛排薄片, role: intermediate}
+- {id: s_slurry, label: 調勻的太白粉或玉米粉水, role: intermediate}
+- {id: s_chili_prepped, label: 另盛小碟備用的切碎紅辣椒, role: intermediate}
+- {id: s_sauce_aromatics, label: 炒軟出香的洋蔥蒜末月桂葉底, role: intermediate}
+- {id: s_sauce_simmered, label: 熬煮入味的番茄啤酒醬汁, role: intermediate}
+- {id: s_sauce_ready, label: 勾芡濃稠且過篩滑順的熱醬汁, role: intermediate}
+- {id: s_toast_crisped, label: 兩面乾煎金黃微脆的厚片吐司, role: intermediate}
+- {id: s_meats_cooked, label: 煎熟上色的香腸與牛排薄片, role: intermediate}
+- {id: s_sandwich_melted, label: 外層起司片燜融的組裝三明治, role: intermediate}
+- {id: s_eggs_fried, label: 煎好的荷包蛋, role: intermediate}
+- {id: s_final, label: 法蘭西斯三明治, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 洋蔥與蒜頭切細末；香腸縱向對半切開；牛排薄片不要沖洗，用餐巾紙徹底擦乾表面水分後兩面均勻撒鹽與黑胡椒；在碗中將玉米粉或太白粉加冷水調勻；吃辣者另將紅辣椒切細末放小碟備用
+  inputs: [i_onion, i_garlic, i_sausage, i_beef, i_salt_meat, i_black_pepper, i_starch, i_water_cold, i_chili_fresh]
+  outputs: [s_aromatics_minced, s_sausage_halved, s_beef_seasoned, s_slurry, s_chili_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 備料與牛排表面, target: 洋蔥與蒜頭成細末、香腸對半切開、牛排表面乾爽無水珠、粉水無結塊, method: 目測}
+  note: "補寫依據：來源未單獨列備料秒數，依切末、剖半香腸、擦乾生肉調味與調芡水估 6–8 分鐘。"
+- id: a2
+  technique: tech/aromatics
+  term: 湯鍋倒入煮醬汁用的橄欖油中火燒熱，放入洋蔥末、蒜末與月桂葉拌炒至洋蔥變軟透明、散出香氣
+  inputs: [i_olive_oil_sauce, s_aromatics_minced, i_bay_leaf]
+  outputs: [s_sauce_aromatics]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與蒜末, target: 洋蔥轉軟呈半透明、邊緣微金黃且未焦黑, method: 目測與聞香}
+  note: "補寫依據：來源未寫爆香時間，2 顆小洋蔥細末以中火炒軟約 3–4 分鐘。"
+- id: a3
+  technique: tech/simmer
+  term: 沿鍋邊緩慢倒入罐裝切丁番茄、啤酒、白葡萄酒與水防噴濺，加入梅林辣醬油與牛肉濃湯塊拌開，煮滾後轉小火續煮並用湯勺背面將番茄丁壓碎，試味道後再酌量補鹽
+  inputs: [s_sauce_aromatics, i_canned_tomato, i_beer, i_white_wine, i_water, i_worcestershire, i_bouillon_cube, i_salt_sauce]
+  outputs: [s_sauce_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: Deixe ferver durante 10 minutos, evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: 10 minutos, is_guide: false, status: sourced}
+  completion:
+  - {observe: 湯汁與番茄, target: 濃湯塊完全化開、酒氣煮散、番茄軟爛融入湯底，試吃鹹淡適中, method: 目測與試吃}
+  note: "補寫依據：小火煮 10 分鐘照主來源 S1；因濃湯塊已有鹹味，提醒試味後再加鹽。"
+- id: a4
+  technique: tech/thicken
+  term: 將芡水重新攪勻後沿鍋內邊轉圈倒入並持續攪拌，若使用白蘭地也一併加入，小火續煮至醬汁濃稠滑順；熄火夾除月桂葉，以湯勺壓過細濾網濾出滑順醬汁保溫備用
+  inputs: [s_sauce_simmered, s_slurry, i_brandy]
+  outputs: [s_sauce_ready]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: deixe ferver 5 minutos, evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: 5 minutos, is_guide: false, status: sourced}
+  completion:
+  - {observe: 醬汁質地, target: 呈橘紅濃稠狀、能薄薄掛在湯勺背面且無明顯結塊, method: 目測與攪動手感}
+  note: "補寫依據：煮 5 分鐘照主來源 S1；主來源用手持攪拌棒打勻，台灣家用改以壓碎過篩取代（約多 1–2 分鐘，合計 5–7 分鐘）。"
+- id: a5
+  technique: tech/pan_fry
+  term: 另起一口爐加熱平底鍋，不放油以中小火將四片厚片吐司兩面乾煎至金黃微脆、內部仍柔軟後先盛盤備用
+  inputs: [i_toast]
+  outputs: [s_toast_crisped]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 吐司兩面, target: 表面帶淺金黃微酥感、指壓仍有彈性不乾硬, method: 目測與指觸}
+  note: "補寫依據：主來源直接寫先將吐司備成微酥，改用平底鍋乾煎每面約 1.5–2 分鐘，合計 3–4 分鐘。"
+- id: a6
+  technique: tech/pan_fry
+  term: 平底鍋開中火放入奶油融化，先下剖半香腸兩面煎至微焦上色盛出；利用鍋中油脂轉中大火放入擦乾的牛排薄片（防噴濺），兩面煎至焦香、切開邊角確認中心熟透不見粉紅且肉汁清澈後盛出
+  inputs: [s_sausage_halved, s_beef_seasoned, i_butter]
+  outputs: [s_meats_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香腸與牛排熟度, target: 香腸表面微焦起泡；牛排兩面焦香，切開厚處中心不見粉紅、肉汁清澈, method: 目測與切開確認}
+  note: "補寫依據：來源未寫煎製秒數，香腸兩面煎熟約 3 分鐘，兩片牛排薄片分煎每面約 1.5–2 分鐘，合計 6–8 分鐘。"
+- id: a7
+  technique: tech/assemble
+  term: 平底鍋用紙巾擦去多餘焦渣，先將兩份三明治疊好：底層吐司依序鋪火腿片、煎香腸、牛排薄片，蓋上第二片吐司後在頂端各鋪四片起司片；放回平底鍋蓋上鍋蓋轉小火燜至起司完全融化服貼吐司
+  inputs: [s_toast_crisped, i_ham, s_meats_cooked, i_cheese_slice]
+  outputs: [s_sandwich_melted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 頂層起司片, target: 完全融化垂貼在吐司邊緣並微微冒泡，底部吐司未焦黑, method: 目測}
+  note: "補寫依據：取代主來源高溫上火 5 分鐘的做法，改以平底鍋加蓋小火聚熱燜融起司，約 3–4 分鐘。"
+- id: a8
+  technique: tech/pan_fry
+  term: 將起司融化的三明治用寬鍋鏟移入深盤，原平底鍋倒入煎蛋用橄欖油以中小火燒熱，打入兩顆雞蛋煎至蛋白完全凝固、蛋黃依喜好煎至半熟或全熟後起鍋
+  inputs: [i_olive_oil_egg, i_egg]
+  outputs: [s_eggs_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 荷包蛋蛋白與蛋黃, target: 蛋白完全凝固轉白不透明，蛋黃成型熟度符合家人需求, method: 目測}
+  note: "補寫依據：來源未寫煎蛋時間，中小火煎兩顆荷包蛋約 2–3 分鐘。"
+- id: a9
+  technique: tech/plate
+  term: 確認湯鍋內的醬汁重新加熱至微滾滾燙，大量淋在盤中起司三明治表面與盤底，頂端擺上煎好的荷包蛋，嗜辣者另在個人份旁加上切碎紅辣椒即可趁熱上桌
+  inputs: [s_sandwich_melted, s_sauce_ready, s_eggs_fried, s_chili_prepped]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 滾燙醬汁均勻覆蓋融化起司、吐司與肉層飽含醬汁，趁熱上桌, method: 目測}
+  note: "補寫依據：淋醬擺蛋盛盤約 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱切塊配醬汁當餐吃完；未用完的醬汁放涼冷藏，兩三天內煮滾再配麵包或白飯食用, method: null, evidence: null, note: "補寫依據：吐司浸泡熱醬汁久放會過軟，建議現做當餐趁熱吃完。"}
+  sensory_target: {color: 橘紅油亮的啤酒番茄醬汁包覆金黃融化的起司片, taste: 濃郁番茄啤酒鮮香融合肉汁與奶香、鹹香帶微酸解膩, texture: 外層起司滑軟牽絲、吐司吸飽熱醬汁微酥帶軟、牛排與香腸多汁有嚼感}
+notes: {total_min: '45', time_basis: "補寫依據：備料與調芡水 7 分鐘＋炒香洋蔥蒜末 3 分鐘＋小火熬煮醬汁 10 分鐘＋勾芡與過篩 6 分鐘＋乾煎吐司 3 分鐘＋煎香腸與牛排 7 分鐘＋平底鍋加蓋燜融起司 4 分鐘＋煎荷包蛋 3 分鐘＋淋醬盛盤 2 分鐘，各步驟加總為 45 分鐘（兩口爐並行製作時實際經過時間約 35 分鐘），超過 30 分鐘屬週末菜。"}

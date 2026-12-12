@@ -1,0 +1,233 @@
+schema_version: '1.0'
+recipe:
+  id: zi_zi_tie_ban_niu_pai_fa_xi_da.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/zi_zi_tie_ban_niu_pai_fa_xi_da
+  name:
+    zh_hant: 滋滋鐵板牛排法希達
+    zh_hans: 滋滋铁板牛排法希达
+    en: "Beef Fajitas"
+  variant: 家常版
+  summary: 翼板或沙朗牛排逆紋切薄片，以柳橙汁、檸檬汁、蒜末、孜然粉與紅甜椒粉醃漬入味，再用雙口爐分別以平底鍋大火快煎牛肉、炒鍋快炒洋蔥絲與紅黃甜椒絲，搭配乾烙溫熱的墨西哥餅皮與酸奶油、香菜上桌，免專用鐵板也能做出焦香多汁的德州墨西哥風味。
+  cuisine:
+  - {id: cuisine/american, basis: "德州墨西哥風味經典代表菜，以柑橘香料醃牛排搭配快炒甜椒洋蔥與墨西哥餅皮捲食", claim: primary, evidence: S1}
+  - {id: region/usa, basis: "源自美國德州牧場的家常料理，以台灣家庭雙口瓦斯爐的平底鍋與炒鍋復刻鐵板焦香風味", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "主來源 S1 明確標示為 4 人份，牛排 500 公克、2 顆甜椒、1 顆大洋蔥與 12 片小餅皮皆依此 4 人份採計。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Beef Steak Fajitas - RecipeTin Eats"
+    url: "https://www.recipetineats.com/beef-fajitas/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整份量與材料逐字原文均依此頁；依台灣超市與家用雙口爐改為檸檬汁代萊姆汁、紅甜椒粉為預設不辣底味，並以平底鍋乾烙餅皮與雙鍋分炒呈現。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef
+  concept: ing/beef
+  label: 牛排（翼板、沙朗或牛臀肉）
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "1 lb / 500g beef steak (rump and skirt are ideal) (Note 1)", evidence: S1, status: sourced}
+- id: i_orange
+  concept: ing/orange
+  label: 新鮮柳橙汁
+  role: 調料
+  qty: {value: 60, unit: ml, raw_text: "4 tbsp / 1/4 cup orange juice , fresh (1 orange)", evidence: S1, status: sourced}
+- id: i_lemon_juice
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "2 tbsp lime juice", evidence: S1, status: sourced, note: "補寫依據：主來源用萊姆汁，台灣一般超市改以新鮮檸檬汁替代。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜末
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 garlic cloves , minced", evidence: S1, status: sourced}
+- id: i_cumin
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp cumin powder", evidence: S1, status: sourced}
+- id: i_coriander_powder
+  concept: ing/ground_coriander
+  label: 香菜籽粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp coriander powder", evidence: S1, status: sourced}
+- id: i_onion_powder
+  concept: ing/onion_powder
+  label: 洋蔥粉
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp onion powder (optional)", evidence: S1, status: sourced}
+- id: i_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 0.75, unit: tsp, raw_text: "1 tsp chipotle powder (Note 2)", evidence: S1, status: sourced, note: "補寫依據：主來源註解二提到若買不到墨西哥煙燻辣椒粉，可用 3/4 小匙煙燻紅椒粉加 1/4 小匙卡宴辣椒粉替代；台灣家常不辣版預設取 3/4 小匙超市常見紅甜椒粉（也可改煙燻紅椒粉），辣味分開另加。"}
+- id: i_salt_marinade
+  concept: ing/salt
+  label: 鹽（醃肉用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp salt", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "Black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源未寫明確克數，500 公克牛肉與蔬菜合計取約半小匙現磨黑胡椒。"}
+- id: i_oil_beef
+  concept: ing/cooking_oil
+  label: 食用油（醃煎牛肉用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "2 – 3 tbsp oil", evidence: S1, status: sourced, note: "補寫依據：主來源總油量為 2–3 大匙，其中 1 大匙先拌入醃料兼顧煎肉潤鍋，其餘 1.5 大匙留給炒蔬菜。"}
+- id: i_oil_veg
+  concept: ing/cooking_oil
+  label: 食用油（炒蔬菜用）
+  role: 油脂
+  qty: {value: 1.5, unit: tbsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：自 S1 總用油量 2–3 大匙中撥出 1.5 大匙供另一口爐快炒洋蔥與甜椒。"}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 紅黃甜椒
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 bell peppers/capsicum , sliced (Note 3)", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 large onion , halved and sliced (brown, yellow, white)", evidence: S1, status: sourced}
+- id: i_salt_veg
+  concept: ing/salt
+  label: 鹽（炒蔬菜用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, qualitative: 適量, raw_text: "Salt and pepper", evidence: S1, status: inferred, note: "補寫依據：主來源炒蔬菜寫 Salt and pepper，依 1 顆大洋蔥配 2 顆甜椒估計 1/4 小匙鹽。"}
+- id: i_flour_tortilla
+  concept: ing/flour_tortilla
+  label: 墨西哥餅皮
+  role: 主食
+  qty: {value: 12, unit: piece, raw_text: "12 tortillas , small", evidence: S1, status: sourced}
+- id: i_sour_cream
+  concept: ing/sour_cream
+  label: 酸奶油
+  role: 調料
+  qty: {value: 4, unit: tbsp, qualitative: 適量, raw_text: "Sour cream", evidence: S1, status: inferred, note: "補寫依據：主來源配料未標示用量，4 人份估約 4 大匙（可改用無糖優格）。"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 香料
+  qty: {value: 1, unit: handful, qualitative: 適量, raw_text: "Cilantro/coriander", evidence: S1, status: inferred, note: "補寫依據：主來源未標明用量，4 人份取 1 小把洗淨切段供捲餅搭配。"}
+- id: i_lemon_wedge
+  concept: ing/lemon
+  label: 檸檬角
+  role: 調料
+  qty: {value: 1, unit: piece, raw_text: "Lime wedges", evidence: S1, status: sourced, note: "補寫依據：台灣以黃檸檬或綠檸檬切角替代萊姆角，1 顆切 4–8 瓣。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: "Tomatoes , sliced, or Pico de gallo", evidence: S1, status: inferred, note: "補寫依據：主來源選配料，取 1 顆牛番茄去籽切丁或切片增清爽口感。"}
+- id: i_avocado
+  concept: ing/avocado
+  label: 酪梨
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: "Avocado", evidence: S1, status: inferred, note: "補寫依據：主來源選配料，取 1 顆熟酪梨切片或切丁搭配。"}
+- id: i_chili_powder
+  concept: ing/chili_powder
+  label: 辣椒粉
+  role: 調料
+  optional: true
+  qty: {value: 0.25, unit: tsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源註解二之辣粉，預設不拌入，另置小碟供嗜辣者自行取用（也可用卡宴辣椒粉）。"}
+- id: i_chili_fresh
+  concept: ing/chili_fresh
+  label: 新鮮辣椒（可改墨西哥辣椒）
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: piece, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源註解六拌配料時可加切碎辣椒，預設不混入主菜，另切小碟給吃辣家人搭配。"}
+states:
+- {id: s_beef_sliced, label: 擦乾後逆紋切薄片的牛排, role: intermediate}
+- {id: s_veg_sliced, label: 切絲的洋蔥與紅黃甜椒, role: intermediate}
+- {id: s_aromatics_prepped, label: 蒜末與柳橙檸檬汁, role: intermediate}
+- {id: s_toppings_prepped, label: 洗淨切好的香菜、檸檬角與選用鮮料, role: intermediate}
+- {id: s_beef_marinated, label: 柑橘香料醃漬入味的牛排薄片, role: intermediate}
+- {id: s_tortillas_warmed, label: 乾烙溫熱並蓋布保溫的墨西哥餅皮, role: intermediate}
+- {id: s_beef_seared, label: 大火快煎表面焦香的牛排薄片, role: intermediate}
+- {id: s_veg_charred, label: 快炒微軟帶焦邊的洋蔥甜椒絲, role: intermediate}
+- {id: s_final, label: 滋滋鐵板牛排法希達, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 先將香菜洗淨擦乾切段、檸檬切角，選用的番茄、酪梨與辣椒分別切好備用（即食配料先處理）；接著將洋蔥對半切後順紋切絲、紅黃甜椒去籽切長條絲、蒜頭切末，並擠出柳橙汁與檸檬汁；最後處理生牛排，表面不沖洗、用紙巾徹底擦乾水分，看清肉絲紋路後逆紋切成約半公分厚薄片
+  inputs: [i_beef, i_onion, i_bell_pepper, i_garlic, i_orange, i_lemon_juice, i_cilantro, i_lemon_wedge, i_tomato, i_avocado, i_chili_fresh]
+  outputs: [s_beef_sliced, s_veg_sliced, s_aromatics_prepped, s_toppings_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 即食配料與蔬菜, target: 生食配料與待炒洋蔥甜椒分開盛放，菜刀與砧板不交叉混用, method: 目測}
+  - {observe: 牛排薄片, target: 表面乾爽無血水、每片厚度相近且為逆紋切斷纖維, method: 目測}
+  note: "補寫依據：來源未寫備料分鐘數，依切洋蔥甜椒、擠果汁、備配料與擦乾切肉估算 10 分鐘；採即食先切、生肉最後切以確保衛生。"
+- id: a2
+  technique: tech/marinate
+  term: 取大碗放入柳橙汁、檸檬汁、蒜末、孜然粉、香菜籽粉、紅甜椒粉、鹽、黑胡椒、牛肉用食用油及選用洋蔥粉拌勻成醃料，放入牛排薄片抓揉均勻，封好放入冷藏醃漬 30 分鐘以上
+  inputs: [s_beef_sliced, s_aromatics_prepped, i_cumin, i_coriander_powder, i_paprika, i_onion_powder, i_salt_marinade, i_black_pepper, i_oil_beef]
+  outputs: [s_beef_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 7200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛排薄片, target: 肉片均勻裹上橘紅色香料醃汁、表面帶微潤光澤, method: 目測}
+  note: "補寫依據：主來源寫冷藏醃 2 小時至隔夜；本家常版切薄片後更易入味，取 30 分鐘以上（30–120 分鐘皆可）。"
+- id: a3
+  technique: tech/reheat
+  term: 下鍋煎炒前先取出醃好的牛排稍微回溫；同時一口爐架上乾平底鍋開中火燒熱，不放油放入墨西哥餅皮，每面乾烙 20–30 秒至餅面微鼓起、帶淡淡烙痕後取出，疊放在盤上蓋上乾淨棉布保溫
+  inputs: [i_flour_tortilla]
+  outputs: [s_tortillas_warmed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 墨西哥餅皮, target: 餅皮溫熱柔軟有彈性、表面微帶淡褐色斑點，蓋布後不變乾硬, method: 目測與觸感}
+  note: "補寫依據：依一般餅皮數量 12 片估算，每片兩面共烙約 40–60 秒（分批乾烙），合計約 4–6 分鐘。"
+- id: a4
+  technique: tech/sear
+  term: 用剛才的平底鍋開大火燒至鍋面微冒煙，把牛排薄片抖掉多餘醃汁並用餐巾紙輕壓表面防油濺，平鋪鍋中留出空隙大火快煎至底面焦香，翻面再煎至喜愛熟度後起鍋盛盤，剩餘醃汁丟棄不用
+  inputs: [s_beef_marinated]
+  outputs: [s_beef_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/high, raw: "Heat the BBQ or a skillet on high heat", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛排表面與切面, target: 表面焦褐上色，切開看中心呈微粉紅且無生血水（喜愛全熟可多煎至切面無粉紅、肉汁清澈）, method: 目測與切開試看}
+  note: "補寫依據：主來源為整塊牛排每面大火煎 1.5 分鐘；本版改切薄片快煎，500 公克分兩批不疊壓共約 3–4 分鐘，先擦乾多餘醃汁可避免油爆並煎出梅納焦香。"
+- id: a5
+  technique: tech/stir_fry_quick
+  term: 另一口爐同時架上炒鍋，倒入蔬菜用食用油大火燒熱，下洋蔥絲與紅黃甜椒絲，沿鍋邊撒鹽大火快炒，炒至洋蔥半透明、甜椒微軟帶焦邊且仍保有脆度後起鍋
+  inputs: [s_veg_sliced, i_oil_veg, i_salt_veg]
+  outputs: [s_veg_charred]
+  tool: tool/wok
+  params:
+    heat: {level: heat/high, raw: "still on high heat", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥絲與甜椒絲, target: 洋蔥轉半透明帶微焦、甜椒邊緣有炙焦斑點但咬起來依然清甜微脆, method: 目測}
+  note: "補寫依據：主來源寫大火炒至軟且帶焦痕但未給秒數，1 顆洋蔥加 2 顆甜椒大火快炒約 3–4 分鐘。"
+- id: a6
+  technique: tech/plate
+  term: 將快炒好的洋蔥甜椒鋪入大深盤（或預熱的深平盤）當底，上方放上大火快煎好的牛排薄片，趁熱與蓋布保溫的墨西哥餅皮、酸奶油、香菜段、檸檬角及選用配料一同上桌，辣椒粉與辣椒末另用小碟分裝
+  inputs: [s_beef_seared, s_veg_charred, s_tortillas_warmed, s_toppings_prepped, i_sour_cream, i_chili_powder]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 整份擺盤與溫度, target: 牛肉與蔬菜熱氣騰騰、色澤紅黃鮮明，餅皮柔軟溫熱、辣味配料獨立分碟, method: 目測}
+  note: "補寫依據：盛盤整理與分碟擺上約 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 趁熱取一張溫熱墨西哥餅皮，夾入牛肉、甜椒洋蔥、香菜與酸奶油，擠一點檸檬汁捲起當餐吃完；未吃完的熟牛肉與熟蔬菜放涼後密封冷藏，兩天內徹底加熱復熱再吃, method: null, evidence: null, note: "補寫依據：捲餅與即食生鮮配料現吃口感最佳，熟食剩菜需冷藏並在復熱完全後食用。"}
+  sensory_target: {color: 牛肉焦褐油亮、紅黃甜椒鮮艷、洋蔥微焦琥珀色, taste: 柳橙與檸檬清香襯托孜然與紅甜椒粉的溫暖辛香，鹹香開胃且完全不辣, texture: 逆紋牛排薄片軟嫩多汁不卡牙、甜椒洋蔥外焦內脆、餅皮柔軟溫熱}
+notes: {total_min: '55', time_basis: "補寫依據：切菜備料 10 分鐘＋牛肉冷藏醃漬 30 分鐘＋乾烙餅皮 5 分鐘＋平底鍋煎牛排 4 分鐘＋炒鍋快炒洋蔥甜椒 4 分鐘＋盛盤上桌 2 分鐘，合計 55 分鐘（雙口爐同時煎肉與炒蔬菜可再省約 4 分鐘）；含醃漬時間超過 30 分鐘，屬週末或提前備料的家常菜。"}

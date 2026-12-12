@@ -1,0 +1,289 @@
+schema_version: '1.0'
+recipe:
+  id: ba_xi_hei_dou_dun_rou.brazil.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_xi_hei_dou_dun_rou
+  name:
+    zh_hant: 巴西黑豆燉肉
+    zh_hans: 巴西黑豆炖肉
+    en: "Feijoada à brasileira"
+  variant: 家常版
+  summary: 泡發一夜的乾燥黑豆與冷水汆燙煎香的豬五花、豬肋排、培根、德式香腸、洋蔥蒜末、月桂葉及半顆柳橙一同入湯鍋小火慢燉兩小時以上，起鍋前撈出一勺黑豆壓碎回鍋煮出濃稠湯汁，搭配白飯、蒜炒羽衣甘藍與新鮮柳橙片上桌。
+  cuisine:
+  - {id: cuisine/brazilian, basis: "巴西經典代表菜黑豆燉肉，以黑豆搭配多部位豬肉、香腸、月桂葉慢燉，佐白飯、炒甘藍與柳橙片食用。", claim: primary, evidence: S1}
+  - {id: region/brazil, basis: "源自巴西家庭與週末聚餐的傳統黑豆燉肉做法，改以台灣超市及傳統市場容易買到的豬肉部位與香腸調整。", claim: primary, evidence: S2}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源為 4 人份，依 6 人份需求將主材料等比例放大 1.5 倍換算，黑豆 375 公克配豬五花與豬肋排共 1500 公克、培根 150 公克與德式香腸 4 條。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Black bean & meat stew - feijoada recipe | Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/black-bean-meat-stew-feijoada"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，原為 4 人份配方；本食譜依 6 人份將主要食材份量按 1.5 倍等比例換算，raw_text 逐字複製此頁材料清單原文。"
+  - id: S2
+    title: "Feijoada - Panelinha"
+    url: "https://www.panelinha.com.br/receita/Feijoada"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：巴西權威食譜網站，取其肉類預先煮燙去多餘油脂與雜質、以及搭配白飯與蒜炒甘藍上桌的傳統組合；份量不混用。"
+  - id: S3
+    title: "Feijoada (Brazilian Black Bean Stew) - The Daring Gourmet"
+    url: "https://www.daringgourmet.com/feijoada/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其最後開蓋收汁增稠與試味補鹽的做法，以及配白飯與柳橙片解膩的說明；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_black_bean
+  concept: ing/black_bean
+  label: 黑豆
+  role: 主料
+  qty: {value: 375, unit: g, raw_text: "250g dried black bean soaked overnight, then drained", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 250 公克，依 6 人份 1.5 倍換算為 375 公克（約兩杯半乾燥黑豆，可在雜糧行或超市雜糧區購買，不要買成黑豆豉）。"}
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 豬五花肉
+  role: 主料
+  qty: {value: 750, unit: g, raw_text: "500g pork shoulder, cut into 5cm cubes", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 500 公克豬肩胛肉，依 6 人份 1.5 倍換算為 750 公克（約一斤四兩）；台灣家庭改用帶油花的豬五花肉切約 5 公分塊，也可以用原本的豬梅花肉。"}
+- id: i_pork_rib
+  concept: ing/pork_ribs
+  label: 豬肋排
+  role: 主料
+  qty: {value: 750, unit: g, raw_text: "500g pork rib", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 500 公克，依 6 人份 1.5 倍換算為 750 公克（約一斤四兩），請肉攤切塊。"}
+- id: i_bacon
+  concept: ing/bacon
+  label: 培根
+  role: 主料
+  qty: {value: 150, unit: g, raw_text: "100g streaky smoked bacon cut into slices", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 100 公克，依 6 人份 1.5 倍換算為 150 公克（約市售一盒培根）。"}
+- id: i_sausage
+  concept: ing/sausage
+  label: 德式香腸
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: "3 chorizo cooking sausages", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 3 條西班牙辣腸，依 6 人份 1.5 倍換算約 4.5 條；為符合台灣超市包裝且預設不辣，取 4 條煙燻原味德式香腸代替，也可以用原本的西班牙辣腸或巴西煙燻香腸。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: "3 onions chopped", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 3 顆，依 6 人份 1.5 倍換算約 4.5 顆，取 4 顆中等洋蔥切丁。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 6, unit: clove, raw_text: "4 garlic cloves finely chopped", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 4 瓣，依 6 人份 1.5 倍換算為 6 瓣切末燉湯用。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: "2 bay leaves", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 2 片，依 6 人份 1.5 倍換算為 3 片。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: "olive oil for cooking", evidence: S1, status: inferred, note: "補寫依據：主來源僅寫煮菜用橄欖油未標克數，因前面培根會逼出不少油脂，炒洋蔥蒜末僅需補約 1 大匙即可；也可以用一般食用油代替。"}
+- id: i_white_wine_vinegar
+  concept: ing/white_wine_vinegar
+  label: 白酒醋
+  role: 調料
+  qty: {value: 3, unit: tbsp, raw_text: "2 tbsp white wine vinegar", evidence: S1, status: sourced, note: "補寫依據：主來源 4 人份用 2 大匙，依 6 人份 1.5 倍換算為 3 大匙；買不到白酒醋也可以用白醋或蘋果醋代替。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 3 寫加水淹過食材約 650 毫升，依 6 人份 1.5 倍換算約 1000 毫升（約 4 杯），以剛好淹過黑豆與肉塊約 2 公分為準。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水
+  role: 液體
+  optional: true
+  qty: {value: 1, unit: bowl, raw_text: null, evidence: null, status: inferred, note: "補寫依據：慢燉 2–2.5 小時期間若湯汁收乾太快，準備 1 碗熱水方便沿鍋邊補充防黏底。"}
+- id: i_orange
+  concept: ing/orange
+  label: 柳橙
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 4 寫配柳橙片上桌未寫顆數，補寫 2 顆：半顆洗淨帶皮對切入鍋同燉解膩，其餘一顆半切片擺盤配著吃。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 1 與 2 寫以鹽調味但未列份量；因培根與德式香腸本身含鹽，留待燉好試味道後再補約 1 小匙或酌量增減。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 1 與 2 寫以胡椒調味未列份量，起鍋前試味加入約半小匙研磨黑胡椒。"}
+- id: i_kale
+  concept: ing/kale
+  label: 羽衣甘藍
+  role: 輔料
+  optional: true
+  qty: {value: 300, unit: g, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依巴西經典配菜與佐證來源 S2 蒜炒甘藍，6 人份約一大把（約 300 公克）；傳統市場若買不到羽衣甘藍，可改用青江菜或芥藍菜。"}
+- id: i_garlic_greens
+  concept: ing/garlic
+  label: 蒜末（炒青菜用）
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: clove, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依佐證來源 S2 炒青菜所需蒜香補寫 2 瓣切末。"}
+- id: i_olive_oil_greens
+  concept: ing/olive_oil
+  label: 橄欖油（炒青菜用）
+  role: 油脂
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：炒一大把羽衣甘藍或青江菜用約 1 大匙橄欖油（可改用一般食用油）。"}
+- id: i_steamed_rice
+  concept: ing/steamed_rice
+  label: 白飯
+  role: 輔料
+  qty: {value: 6, unit: bowl, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 4 寫配米飯上桌未寫份量，依 6 人份補寫 6 碗熟白飯。"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: handful, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 4 寫撒香菜或巴西里碎，台灣家庭常用一把香菜切碎點綴，不愛吃可省。"}
+- id: i_chili_flakes
+  concept: ing/chili_flakes
+  label: 辣椒碎
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: "pinch of chilli flakes", evidence: S1, status: sourced, note: "補寫依據：主來源使用少許辣椒碎，為配合不吃辣的家人，預設不放進鍋裡，嗜辣者上桌前自行撒在碗中。"}
+- id: i_hot_sauce
+  concept: ing/hot_sauce
+  label: 辣醬
+  role: 調料
+  optional: true
+  qty: {qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟 4 寫上桌搭配辣醬，列為選用，想吃辣時另外滴在自己碗裡。"}
+states:
+- {id: s_beans_soaked, label: 泡發一夜並瀝乾的黑豆, role: intermediate}
+- {id: s_pork_prepped, label: 擦乾切塊的豬五花與豬肋排, role: intermediate}
+- {id: s_bacon_sausage_prepped, label: 切好的培根與德式香腸, role: intermediate}
+- {id: s_aromatics_stew, label: 切好的洋蔥丁與燉煮蒜末, role: intermediate}
+- {id: s_garlic_greens, label: 炒青菜用的蒜末, role: intermediate}
+- {id: s_orange_halved, label: 洗淨對切的半顆帶皮柳橙, role: intermediate}
+- {id: s_orange_slices, label: 切好的擺盤柳橙片, role: intermediate}
+- {id: s_greens_cut, label: 洗淨切絲或切段的羽衣甘藍, role: intermediate}
+- {id: s_cilantro_chopped, label: 切碎的香菜, role: intermediate}
+- {id: s_pork_blanched, label: 冷水汆燙去沫瀝乾的豬五花與豬肋排, role: intermediate}
+- {id: s_meats_seared, label: 煎至金黃上色的培根、豬五花、肋排與香腸, role: intermediate}
+- {id: s_pan_drippings, label: 湯鍋裡的培根煎肉底油, role: intermediate}
+- {id: s_aromatics_base, label: 炒軟透香的洋蔥蒜末底, role: intermediate}
+- {id: s_stew_simmered, label: 小火慢燉至豆爛肉軟的黑豆燉肉, role: intermediate}
+- {id: s_stew_thickened, label: 壓豆回鍋增稠並調好味的黑豆燉肉, role: intermediate}
+- {id: s_greens_cooked, label: 蒜炒羽衣甘藍, role: intermediate}
+- {id: s_final, label: 巴西黑豆燉肉套餐, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 乾燥黑豆先挑除碎豆與雜質後沖洗乾淨，放入大碗加冷水淹過豆面約兩指節，浸泡一夜至豆粒脹大兩倍，隔天把泡豆水倒掉瀝乾備用（動手挑洗與瀝水約 5 分鐘，泡豆一夜時間另計）
+  inputs: [i_black_bean]
+  outputs: [s_beans_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 黑豆外觀, target: 豆粒吸飽水份膨脹至原本約兩倍大、泡豆水已倒掉瀝乾, method: 目測}
+  note: "補寫依據：主來源寫 soaked overnight, then drained，前一晚需浸泡 8–12 小時；本步驟時間僅計入挑洗與隔天瀝水實際動手約 5 分鐘。"
+- id: a2
+  technique: tech/cut
+  term: 生豬五花肉與豬肋排不沖洗，直接用餐巾紙擦乾表面水分後切成約五公分大塊；培根切條片、德式香腸斜切厚片；洋蔥切丁、蒜頭切末並分出炒青菜份量；半顆柳橙刷洗外皮對切，其餘柳橙切片；羽衣甘藍（或青江菜）洗淨去粗梗切細絲，香菜切碎
+  inputs: [i_pork_belly, i_pork_rib, i_bacon, i_sausage, i_onion, i_garlic, i_garlic_greens, i_orange, i_kale, i_cilantro]
+  outputs: [s_pork_prepped, s_bacon_sausage_prepped, s_aromatics_stew, s_garlic_greens, s_orange_halved, s_orange_slices, s_greens_cut, s_cilantro_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 900, max_s: 900, raw: "Prep: 15 mins", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 肉塊與蔬菜, target: 肉塊大小一致、生肉表面已擦乾；洋蔥蒜末與擺盤柳橙片分開放好, method: 目測}
+  note: "補寫依據：備料總時間依主來源 15 分鐘；生肉改以餐巾紙擦乾不沖洗以維持廚面衛生。"
+- id: a3
+  technique: tech/blanch
+  term: 大湯鍋放切好的豬五花肉與豬肋排，倒入足量冷水淹過肉塊，開大火煮滾後續燙三到五分鐘去血水浮沫，撈起瀝乾並用餐巾紙稍微擦乾表面；湯鍋倒掉汆燙水後擦乾
+  inputs: [s_pork_prepped]
+  outputs: [s_pork_blanched]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋面浮沫與肉色, target: 水滾後血水浮沫浮起、肉塊表面轉白定型，撈起擦乾不帶水珠, method: 目測}
+  note: "補寫依據：依佐證來源 S2 預煮去油除沫做法並考量家庭防油濺需求補寫；冷水煮滾連同續燙合計約 8–10 分鐘。"
+- id: a4
+  technique: tech/pan_fry
+  term: 擦乾的湯鍋開中火，先放入培根煸炒出油至微酥金黃後盛起；留著培根底油，分批下擦乾水分的豬五花、豬肋排與德式香腸煎到表面金黃上色後一併盛出備用（下肉時輕放防油噴濺）
+  inputs: [s_bacon_sausage_prepped, s_pork_blanched]
+  outputs: [s_meats_seared, s_pan_drippings]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 培根與肉塊色澤, target: 培根逼出油脂微酥，豬五花、肋排與德式香腸表面煎上金黃焦香, method: 目測}
+  note: "補寫依據：主來源步驟 1 先煸培根再分批煎香肉類與香腸；約 1.5 公斤肉類分批煎香約需 10–12 分鐘，不事先加鹽以免肉汁流失與最後過鹹。"
+- id: a5
+  technique: tech/aromatics
+  term: 原鍋補入橄欖油，中火倒入洋蔥丁翻炒約七到八分鐘至軟甜透亮（若鍋底焦香太深可沿鍋邊淋一匙清水刮開），接著放入燉煮用蒜末再炒一分鐘飄出蒜香
+  inputs: [s_pan_drippings, s_aromatics_stew, i_olive_oil]
+  outputs: [s_aromatics_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "fry for 8 mins or until soft", is_guide: false, status: sourced, evidence: S1}
+    duration: {min_s: 480, max_s: 540, raw: "8 mins", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 洋蔥與蒜末, target: 洋蔥丁軟化呈現半透明淡金黃，蒜末香氣出來且沒有焦黑, method: 目測與聞香}
+  note: "補寫依據：洋蔥炒軟 8 分鐘依主來源步驟 2，加蒜末後多抓 1 分鐘；原本的辣椒碎改到上桌時再選用，維持整鍋不辣。"
+- id: a6
+  technique: tech/simmer_covered
+  term: 把煎香的培根、豬五花、豬肋排、德式香腸與瀝乾的黑豆全部放回湯鍋，加入月桂葉、白酒醋與半顆帶皮柳橙，沿鍋邊倒入清水至剛淹過食材約兩公分；大火煮滾後轉小火，蓋上鍋蓋慢燉兩小時到兩小時半，每隔約四十分鐘開蓋輕拌一次防黏底，若湯汁變少就沿鍋邊補少許熱水
+  inputs: [s_aromatics_base, s_meats_seared, s_beans_soaked, s_orange_halved, i_bay_leaf, i_white_wine_vinegar, i_water, i_water_hot]
+  outputs: [s_stew_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Bring to a boil and reduce the heat to a low simmer. Cover and cook for 2 hrs", is_guide: false, status: sourced, evidence: S1}
+    duration: {min_s: 7200, max_s: 9000, raw: "2 hrs", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 黑豆軟硬度, target: 撈一顆黑豆用手指或湯匙背輕壓即爛、豆皮不硬, method: 試壓}
+  - {observe: 豬五花與豬肋排熟度, target: 筷子能輕鬆穿透肉塊、切開中心不見粉紅且肉汁清澈，肋排骨肉易分離, method: 筷子測試}
+  note: "補寫依據：主來源寫小火加蓋煮 2 小時（依肉量放大至 6 人份與豆況抓 2–2.5 小時）。若改用電鍋代替瓦斯爐慢燉，將全部材料移入電鍋內鍋、加清水淹過食材約兩公分，外鍋加 2 杯水按下煮熟後先燜 20 分鐘，再於外鍋補 2 杯水按下第二次並燜 20–30 分鐘至豆爛肉透。"
+- id: a7
+  technique: tech/crush
+  term: 挑起鍋中的月桂葉與半顆柳橙丟棄；用大湯勺從鍋裡撈出約一勺黑豆放入小碗，用叉子或湯匙背壓成泥狀再倒回湯鍋拌勻，轉中小火不蓋鍋續煮約十分鐘讓湯汁自然變濃稠，最後試味道再酌量加入鹽與現磨黑胡椒拌勻
+  inputs: [s_stew_simmered, i_salt, i_black_pepper]
+  outputs: [s_stew_thickened]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁濃稠度, target: 湯色深褐發亮、濃稠度能裹住豆粒與肉塊而不會水水的, method: 目測}
+  - {observe: 鹹淡風味, target: 試吃一口鹹香醇厚、帶微微果酸解膩, method: 試吃}
+  note: "補寫依據：撈一勺黑豆壓泥回鍋增稠與最後試味補鹽依巴西傳統做法及佐證來源 S3 補寫，開蓋續煮約 10–15 分鐘。"
+- id: a8
+  technique: tech/stir_fry_quick
+  term: 另一口爐架平底鍋，中大火熱一匙橄欖油，下炒青菜用蒜末爆香十秒，倒入切好的羽衣甘藍（或青江菜）大火快炒三到四分鐘至翠綠軟熟即起鍋
+  inputs: [s_greens_cut, s_garlic_greens, i_olive_oil_greens]
+  outputs: [s_greens_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, evidence: null}
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜葉色澤與口感, target: 葉片翠綠油亮、梗軟脆不生澀且無苦味, method: 目測}
+  note: "補寫依據：依佐證來源 S2 蒜炒甘藍配菜做法補寫；可在最後一步增稠燉鍋時用另一口爐同步快炒，約 3–4 分鐘，不額外加鹽直接配燉肉吃更爽口。"
+- id: a9
+  technique: tech/plate
+  term: 大碗或深盤盛入熱白飯，舀上滿滿的黑豆燉肉、豬五花、豬肋排與德式香腸，旁邊擺上蒜炒羽衣甘藍與新鮮柳橙片，撒少許香菜碎；不吃辣直接趁熱吃，想吃辣可各自在碗裡另外撒辣椒碎或滴幾滴辣醬
+  inputs: [s_stew_thickened, s_greens_cooked, s_orange_slices, s_cilantro_chopped, i_steamed_rice, i_chili_flakes, i_hot_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 擺盤與溫度, target: 燉肉湯汁濃郁熱燙，配飯、炒青菜與柳橙片同盤上桌, method: 目測}
+  note: "補寫依據：依主來源步驟 4 與佐證來源 S2 配菜擺盤估算盛盤約 3 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: "趁熱配白飯與柳橙片一起吃；沒吃完的燉肉放涼後密封冷藏，兩三天內加熱到徹底滾沸再吃", method: null, evidence: null, note: "補寫依據：豆肉類燉菜復熱後風味更融洽，務必冷藏保存並充分煮滾後再食用。"}
+  sensory_target: {color: 湯汁深紫褐油亮，搭配翠綠炒菜與鮮橘色柳橙片, taste: 黑豆醇厚豆香與培根煙燻、豬肉脂香融合，白酒醋與柳橙微酸解膩、鹹淡適中, texture: 黑豆綿密化沙、豬五花與肋排用筷子一撥即開、德式香腸彈脆多汁}
+notes: {total_min: '202', time_basis: "補寫依據：黑豆挑洗動手時間 5 分鐘（前一夜浸泡 8–12 小時另計）＋切配 15 分鐘＋冷水汆燙 9 分鐘＋煎香肉類 11 分鐘＋炒洋蔥蒜末 8 分鐘＋加蓋小火慢燉 135 分鐘＋壓豆增稠調味 12 分鐘＋蒜炒羽衣甘藍 4 分鐘＋盛盤 3 分鐘，合計 202 分鐘，屬週末慢燉菜。"}

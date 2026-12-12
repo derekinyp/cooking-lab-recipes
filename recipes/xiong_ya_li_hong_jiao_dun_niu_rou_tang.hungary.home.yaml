@@ -1,0 +1,311 @@
+schema_version: '1.0'
+recipe:
+  id: xiong_ya_li_hong_jiao_dun_niu_rou_tang.hungary.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiong_ya_li_hong_jiao_dun_niu_rou_tang
+  name:
+    zh_hant: 匈牙利紅椒燉牛肉湯
+    zh_hans: 匈牙利红椒炖牛肉汤
+    en: "Hungarian Goulash Soup (Gulyásleves), Home Style"
+  variant: 家常版
+  summary: 牛腱切塊搭配炒軟的洋蔥與離火拌入的紅甜椒粉，加葛縷子籽、番茄、青椒與月桂葉小火慢燉一個半小時，再放紅蘿蔔、馬鈴薯及白蘿蔔煮透，最後可加入手撕小麵疙瘩，是一道湯鮮肉嫩的匈牙利家常國民湯。
+  cuisine:
+  - {id: cuisine/hungarian, basis: "匈牙利國民湯（Gulyásleves），以牛腱、洋蔥、紅甜椒粉、葛縷子籽、根莖蔬菜與小麵疙瘩慢燉成湯，有別於濃稠燉菜 pörkölt。", claim: primary, evidence: S1}
+  - {id: region/hungary, basis: "源自匈牙利大平原牧人傳統湯品，現為匈牙利家庭與餐桌代表湯品。", claim: primary, evidence: S1}
+  servings: {value: 6, status: sourced, note: "主來源頁面標示為 6 人份（6 adag），含牛腱 600 公克、馬鈴薯 400 公克與約 2.5 公升水量，直接沿用原比例不另外縮放。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Tradicionális gulyásleves | NOSALTY"
+    url: "https://www.nosalty.hu/recept/tradicionalis-gulyasleves"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，匈牙利食譜網完整配方，含 6 人份材料重量、離火拌紅甜椒粉、先加 1.5 dl 水收乾炒底料、慢燉 90 分鐘後下蔬菜續燉 50 分鐘及 csipetke 做法。"
+  - id: S2
+    title: "Hungarian Goulash Recipe, Gulyásleves-Culinary Hungary"
+    url: "https://budapestcookingclass.com/hungarian-goulash-soup-recipe-3/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同樣採用牛腱、洋蔥、離火拌紅甜椒粉防焦苦、葛縷子與手撕小麵疙瘩，並補充以食用油替代豬油及蔬菜分段下鍋的火候對照。"
+  - id: S3
+    title: "Authentic Hungarian Goulash (Gulyás) - The Daring Gourmet"
+    url: "https://www.daringgourmet.com/traditional-hungarian-goulash-gulyas/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照先炒洋蔥、牛肉略上色後離火拌入紅甜椒粉與葛縷子籽，再分階段燉煮牛肉與根莖蔬菜的流程。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_shank
+  concept: ing/beef_shank
+  label: 牛腱
+  role: 主料
+  qty: {value: 600, unit: g, raw_text: "60 dkg marhalábszár", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 香料
+  qty: {value: 300, unit: g, raw_text: "30 dkg vöröshagyma", evidence: S1, status: sourced}
+- id: i_lard
+  concept: ing/lard
+  label: 豬油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 ek sertészsír (mangalica)", evidence: S1, status: sourced, note: "也可以用食用油替代。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 1, unit: tbsp, raw_text: "1 ek fűszerpaprika (csapott, édesnemes)", evidence: S1, status: sourced}
+- id: i_water_base
+  concept: ing/water
+  label: 水（炒底料用）
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: "1,5 dl vízzel", evidence: S1, status: sourced, note: "補寫依據：主來源步驟寫加入 1.5 公合（150 毫升）水煮乾釋放洋蔥甜味，從總水量 2.5 公升中先分出使用。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: "3 gerezd fokhagyma (magyar)", evidence: S1, status: sourced}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 kis db paradicsom", evidence: S1, status: sourced}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 db tv-paprika", evidence: S1, status: inferred, note: "補寫依據：主來源為匈牙利淺色甜椒（tv paprika），台灣一般超市不易取得，改用青椒替代；也可以用原本的匈牙利淺色甜椒。"}
+- id: i_caraway_seed
+  concept: ing/caraway_seed
+  label: 葛縷子籽
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 teáskanál őrölt fűszerkömény", evidence: S1, status: sourced, note: "也可以用原本的研磨葛縷子粉，或整粒葛縷子籽入鍋前先壓碎。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: "2 db babérlevél", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 teáskanál fekete bors (frissen őrölt)", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（湯底用）
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "1 ek só (csapott)", evidence: S1, status: sourced}
+- id: i_carrot
+  concept: ing/carrot
+  label: 紅蘿蔔
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 nagy db sárgarépa", evidence: S1, status: sourced}
+- id: i_white_radish
+  concept: ing/white_radish
+  label: 白蘿蔔
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "1 nagy db fehérrépa", evidence: S1, status: inferred, note: "補寫依據：主來源為歐芹根（fehérrépa），台灣一般超市難購得，改用約半條小條白蘿蔔替代並設為可省；也可以用原本的歐芹根。"}
+- id: i_celery
+  concept: ing/celery
+  label: 西洋芹
+  role: 輔料
+  qty: {value: 1, unit: stalk, raw_text: "1 kis db zeller", evidence: S1, status: inferred, note: "補寫依據：主來源為根芹（zeller），台灣市場不易取得，改用 1 大支西洋芹替代；也可以用原本的根芹。"}
+- id: i_celery_leaf
+  concept: ing/celery
+  label: 芹菜葉
+  role: 香料
+  optional: true
+  qty: {value: 5, unit: piece, raw_text: "5 db zellerlevél", evidence: S1, status: inferred, note: "補寫依據：主來源為根芹葉，改取西洋芹或台灣芹菜葉片替代；也可以用原本的根芹葉。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 400, unit: g, raw_text: "40 dkg burgonya (tisztított)", evidence: S1, status: sourced}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  qty: {value: 0.5, unit: handful, raw_text: "0.5 csokor petrezselyem", evidence: S1, status: sourced}
+- id: i_water
+  concept: ing/water
+  label: 水（燉湯用）
+  role: 液體
+  qty: {value: 2.35, unit: l, raw_text: "2.5 l víz", evidence: S1, status: inferred, note: "補寫依據：主來源總水量 2.5 公升扣除先前炒底料用的 150 毫升，剩餘約 2.35 公升於下根莖蔬菜時加入。"}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋（小麵疙瘩用）
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "1 db tojás", evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉（小麵疙瘩用）
+  role: 輔料
+  optional: true
+  qty: {value: 80, unit: g, raw_text: "80 g finomliszt", evidence: S1, status: sourced}
+- id: i_salt_dough
+  concept: ing/salt
+  label: 鹽（小麵疙瘩用）
+  role: 調料
+  optional: true
+  qty: {value: 1, unit: tsp, raw_text: "1 teáskanál só", evidence: S1, status: sourced, note: "補寫依據：實際揉麵時可視口味減為一小撮，避免整鍋湯偏鹹。"}
+- id: i_chili_powder
+  concept: ing/chili_powder
+  label: 辣紅椒粉（分碗加辣用）
+  role: 調料
+  optional: true
+  qty: {value: 0.5, unit: tbsp, raw_text: "0.5 ek csípős fűszerpaprika", evidence: S1, status: sourced, note: "補寫依據：依家庭不辣預設設為可選，於盛碗後依個人口味另加。"}
+states:
+- {id: s_onion_diced, label: 切細丁的洋蔥, role: intermediate}
+- {id: s_beef_cubed, label: 擦乾切塊的生牛腱, role: intermediate}
+- {id: s_aromatics_prepped, label: 切好的蒜末、番茄丁與青椒塊, role: intermediate}
+- {id: s_onion_sweated, label: 炒軟半透明的洋蔥丁, role: intermediate}
+- {id: s_paprika_base, label: 離火拌勻紅甜椒粉的洋蔥底, role: intermediate}
+- {id: s_reduced_base, label: 收乾水份逼出紅油的濃郁洋蔥紅椒底, role: intermediate}
+- {id: s_beef_seared, label: 翻炒上色裹滿紅椒油的牛腱塊, role: intermediate}
+- {id: s_beef_braised, label: 加蓋慢燉軟化的牛腱肉底, role: intermediate}
+- {id: s_veg_cut, label: 切塊的紅蘿蔔、馬鈴薯、白蘿蔔與西洋芹, role: intermediate}
+- {id: s_herbs_chopped, label: 切碎的巴西里與芹菜葉, role: intermediate}
+- {id: s_pinched_dough, label: 手撕成小粒的麵疙瘩（可略過）, role: intermediate}
+- {id: s_soup_simmered, label: 蔬菜與牛肉燉透的紅椒牛肉湯, role: intermediate}
+- {id: s_soup_finished, label: 煮熟麵疙瘩且調味完成的湯鍋, role: intermediate}
+- {id: s_final, label: 匈牙利紅椒燉牛肉湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 生牛腱不用水沖洗，用紙巾擦乾表面水份後切成約二到三公分見方的小塊；洋蔥切細丁，蒜頭拍碎切末，番茄切小丁，青椒去籽切塊備用
+  inputs: [i_onion, i_beef_shank, i_garlic, i_tomato, i_green_pepper]
+  outputs: [s_onion_diced, s_beef_cubed, s_aromatics_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛腱與蔬菜, target: 牛腱擦乾不見表面水珠並切成約一口大小均勻塊狀，洋蔥切細丁，番茄與青椒切塊, method: 目測}
+  note: "補寫依據：主來源備料總時長約 15 分鐘，此步先切牛腱、洋蔥與第一階段辛香料約 8–10 分鐘；依食安規範生肉不沖洗改以紙巾擦乾。"
+- id: a2
+  technique: tech/sweat
+  term: 深湯鍋放豬油開中小火融化，下洋蔥丁慢慢拌炒至半透明金黃、邊緣微軟
+  inputs: [i_lard, s_onion_diced]
+  outputs: [s_onion_sweated]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "A zsírt felhevítjük, megfonnyasztjuk benne a hagymát", evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥丁, target: 體積縮小、呈半透明略帶淺金黃且沒有焦黑, method: 目測}
+  note: "補寫依據：主來源未寫炒洋蔥秒數，300 公克洋蔥細丁以中小火炒軟出甜約 8–10 分鐘。"
+- id: a3
+  technique: tech/combine
+  term: 將湯鍋整個離火（或暫時關火），趁餘溫撒入紅甜椒粉快速拌勻，讓每顆洋蔥都裹上紅亮椒粉而不燒焦
+  inputs: [s_onion_sweated, i_sweet_paprika]
+  outputs: [s_paprika_base]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 30, max_s: 60, raw: "majd félrehúzzuk, a fűszerpaprikákkal összekeverjük", evidence: S1}
+  completion:
+  - {observe: 鍋底色澤與氣味, target: 紅甜椒粉完全溶入油脂呈深紅色，散出甜香且無焦苦味, method: 目測與聞香}
+  note: "補寫依據：主來源強調離火拌紅甜椒粉，未寫秒數，拌勻約 30–60 秒；此步離火不開火故省略 heat。"
+- id: a4
+  technique: tech/reduce
+  term: 沿鍋邊慢慢倒入約半碗清水防噴濺，放回瓦斯爐開中火拌煮到水份收乾、只剩紅亮油脂與軟化洋蔥底
+  inputs: [s_paprika_base, i_water_base]
+  outputs: [s_reduced_base]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "felöntjük 1,5 dl vízzel, majd a vizet elfőzve, zsírjára pirítjuk", evidence: S1}
+    duration: {min_s: 420, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋底狀態, target: 水氣收乾、冒泡聲轉成油煎細響，洋蔥化成濃稠紅亮底醬, method: 目測與聽聲}
+  note: "補寫依據：主來源寫加 1.5 dl 水煮乾回油（zsírjára pirítjuk），依 150 毫升水分中火收乾估算約 7–10 分鐘。"
+- id: a5
+  technique: tech/stir_fry
+  term: 轉中大火放入擦乾的牛腱塊，不斷翻炒至牛肉表面全部轉白定型並裹滿紅椒底油
+  inputs: [s_reduced_base, s_beef_cubed]
+  outputs: [s_beef_seared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "hozzáadjuk a marhahúst, és kevergetve fehéredésig pirítjuk", evidence: S1}
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛腱塊表面, target: 外表不見生紅色、表面微收緊並均勻裹上紅油, method: 目測}
+  note: "補寫依據：主來源未寫炒肉時間，600 公克牛腱塊翻炒至表面變白約 5–6 分鐘；先擦乾表面防噴濺。"
+- id: a6
+  technique: tech/simmer_covered
+  term: 加入鹽、黑胡椒、葛縷子籽、蒜末、番茄丁、青椒塊與月桂葉拌勻，蓋上鍋蓋轉小火以自身肉汁慢燉 1.5 小時；每隔二十分鐘開蓋輕拌防黏底
+  inputs: [s_beef_seared, s_aromatics_prepped, i_salt, i_black_pepper, i_caraway_seed, i_bay_leaf]
+  outputs: [s_beef_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Fedővel lefedve saját levében 90 percet főzzük", evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: "90 percet főzzük", is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛腱與湯汁, target: 番茄化開與肉汁融合，牛腱已開始變軟且鍋底無燒焦, method: 目測與鍋鏟翻動手感}
+  note: "補寫依據：時間與蓋鍋小火在自身肉汁中慢燉 90 分鐘完全照主來源；提醒定期輕拌防家用不鏽鋼湯鍋黏底。"
+- id: a7
+  technique: tech/cut
+  term: 趁燉肉空檔將紅蘿蔔與可選用的白蘿蔔去皮切厚圓片、西洋芹切小塊、馬鈴薯去皮切約二公分見方小塊，巴西里與芹菜葉切碎備用
+  inputs: [i_carrot, i_white_radish, i_celery, i_celery_leaf, i_potato, i_parsley]
+  outputs: [s_veg_cut, s_herbs_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 360, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 根莖與香草, target: 根莖切塊大小相近以利同時煮軟，香草葉切碎備用, method: 目測}
+  note: "補寫依據：於 a6 慢燉期間平行備料，切蔬菜與香草約 6–7 分鐘，不另重複計入總時間。"
+- id: a8
+  technique: tech/combine
+  term: 若要加手撕小麵疙瘩，在碗中打散雞蛋加一小撮鹽，分次拌入中筋麵粉揉成偏硬不黏手的小麵糰，掐成檸檬籽大小的小麵粒攤放撒粉盤中備用（不加麵疙瘩可略過）
+  inputs: [i_egg, i_flour, i_salt_dough]
+  outputs: [s_pinched_dough]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 420, raw: "Elkészítjük a csipetkét", is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糰與麵粒, target: 麵糰結實不黏手，掐出的小麵粒顆粒分明不沾黏成團, method: 目測與手觸}
+  note: "補寫依據：於 a6 慢燉期間平行製作，打蛋揉麵與捏小麵粒約 5–7 分鐘；此項為可選步驟，略過不影響湯品完成。"
+- id: a9
+  technique: tech/simmer_covered
+  term: 鍋中加入切好的根莖蔬菜與香草碎，沿鍋邊慢慢倒入清水防燙防噴濺，大火煮滾後蓋鍋轉小火再燉 50 分鐘至牛肉軟嫩、蔬菜熟透
+  inputs: [s_beef_braised, s_veg_cut, s_herbs_chopped, i_water]
+  outputs: [s_soup_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "felöntjük 2l -2.5 l vízzel. Letakarva további 50 percet főzzük", evidence: S1}
+    duration: {min_s: 3000, max_s: 3300, raw: "50 percet főzzük", is_guide: false, status: sourced}
+  completion:
+  - {observe: 牛腱熟度, target: 筷子能輕鬆穿透牛腱塊、切開中心不見粉紅且肉汁清澈, method: 筷子試戳與目測}
+  - {observe: 馬鈴薯與紅蘿蔔, target: 筷子一戳即穿、邊緣微軟但未糊爛散開, method: 筷子試戳}
+  note: "補寫依據：加蓋續燉 50 分鐘照主來源，加上約 5 分鐘大火煮滾共約 50–55 分鐘。"
+- id: a10
+  technique: tech/boil
+  term: 開蓋轉中火保持微滾，撥散投入手撕小麵疙瘩續煮 10 分鐘至熟透（若未做麵疙瘩則略過直接試味確認鹹淡）
+  inputs: [s_soup_simmered, s_pinched_dough]
+  outputs: [s_soup_finished]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "Beletesszük a csipetkét, és 10 perc alatt készre főzzük", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "10 perc alatt készre főzzük", is_guide: false, status: sourced}
+  completion:
+  - {observe: 小麵疙瘩與湯味, target: 麵疙瘩全數浮起、咬開中心熟透沒有白色硬芯，湯頭鹹香適口, method: 目測與試吃}
+  note: "補寫依據：煮麵疙瘩 10 分鐘照主來源，中火保持微滾避免沾黏鍋底。"
+- id: a11
+  technique: tech/plate
+  term: 關火挑出月桂葉，將湯與料盛入深湯碗趁熱上桌；想吃微辣的人再依個人口味在自己碗裡撒少許辣紅椒粉
+  inputs: [s_soup_finished, i_chili_powder]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗內湯品, target: 已挑除月桂葉、湯色紅亮清澈帶油光，肉塊與根莖料均勻分配, method: 目測}
+  note: "補寫依據：挑月桂葉盛碗約 1–2 分鐘；辣紅椒粉採分碗自加，確保整鍋湯維持不辣預設。"
+serving:
+  completion:
+  - {observe: 上桌與保存, target: 牛肉完全熟透後趁熱享用；未吃完的放涼後密封冷藏，兩三天內再次煮滾沸騰後再吃, method: null, evidence: null, note: "補寫依據：牛肉與蛋麵類湯品需徹底煮熟趁熱吃，冷藏復熱務必煮至大滾；若隔餐再加熱，馬鈴薯口感會略鬆軟屬正常現象。"}
+  sensory_target: {color: 湯面紅亮清澈帶紅椒油光澤，紅蘿蔔與蔬菜色澤鮮明, taste: 洋蔥與紅甜椒粉的溫潤甜香融合牛肉鮮味與葛縷子特殊草本辛香，鹹淡適中不辣, texture: 牛腱軟嫩入味一抿即散，馬鈴薯與紅蘿蔔綿軟不碎，小麵疙瘩彈牙}
+notes: {total_min: '188', time_basis: "補寫依據：備肉與辛香料 8 分鐘＋炒軟洋蔥 9 分鐘＋離火拌紅甜椒粉 1 分鐘＋加水煮乾出紅油 8 分鐘＋炒牛腱變色 5 分鐘＋加蓋小火慢燉牛腱 90 分鐘（期間平行完成 a7 切蔬菜約 6 分鐘與 a8 麵疙瘩約 6 分鐘，不重複計時）＋加水煮滾及下蔬菜燉煮 55 分鐘＋煮熟小麵疙瘩 10 分鐘＋挑葉盛碗 2 分鐘，合計 188 分鐘，屬週末菜。"}

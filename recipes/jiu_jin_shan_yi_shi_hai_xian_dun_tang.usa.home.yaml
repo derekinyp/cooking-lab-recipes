@@ -1,0 +1,267 @@
+schema_version: '1.0'
+recipe:
+  id: jiu_jin_shan_yi_shi_hai_xian_dun_tang.usa.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/jiu_jin_shan_yi_shi_hai_xian_dun_tang
+  name:
+    zh_hant: 舊金山義式海鮮燉湯
+    zh_hans: 旧金山意式海鲜炖汤
+    en: "Cioppino"
+  variant: 家常版
+  summary: 源自舊金山漁人碼頭的家常海鮮燉湯，用特級初榨橄欖油炒香紅蔥頭與蒜末，下白酒收半後與切丁番茄、高湯、奧勒岡及百里香慢燉成濃郁湯底，再煮開蛤蜊與鮮蝦，淋在平底鍋煎至金黃的鱸魚塊上，配蒜香法國麵包沾湯享用。
+  cuisine:
+  - {id: cuisine/american, basis: "舊金山漁人碼頭最具代表性的義裔美式海鮮燉湯，以當地漁獲搭配番茄、白酒與香草燉煮而成。", claim: primary, evidence: S1}
+  - {id: region/usa, basis: "發源於美國加州舊金山漁人碼頭的經典地方料理，常搭配切片法國長棍麵包或酸種麵包沾食湯汁。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源原食譜為 6 人份，本版依台灣家庭常見 4 人份將各材料份量等比例換算為三分之二（2/3）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Cioppino (Fisherman's Stew) - Once Upon a Chef"
+    url: "https://www.onceuponachef.com/recipes/cioppino.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整材料份量與步驟數字依此頁並換算為 4 人份（2/3 比例）；原做法以烤箱烤魚，本版改為平底鍋煎熟。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 4, unit: tbsp, raw_text: "¼ cup + 2 tablespoons extra-virgin olive oil, divided", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份共 6 大匙，換算 4 人份取 2/3 為 4 大匙，分兩次使用（2.5 大匙炒香料、1.5 大匙煎魚塊）。"}
+- id: i_shallot
+  concept: ing/shallot
+  label: 紅蔥頭
+  role: 香料
+  qty: {value: 0.5, unit: cup, raw_text: "⅔ cup finely chopped shallots, from about 3 shallots", evidence: S1, status: sourced, note: "補寫依據：主來源 2/3 杯切碎紅蔥頭（約 3 顆進口大紅蔥頭），換算 4 人份約半杯（進口大紅蔥頭約 2 顆或台灣小紅蔥頭 6–8 瓣）。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜（燉湯用）
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "3 cloves garlic, minced", evidence: S1, status: sourced, note: "補寫依據：主來源 3 瓣蒜，換算 4 人份為 2 瓣。"}
+- id: i_white_wine
+  concept: ing/dry_white_wine
+  label: 不甜的白葡萄酒
+  role: 液體
+  qty: {value: 160, unit: ml, raw_text: "1 cup white wine", evidence: S1, status: sourced, note: "補寫依據：主來源 1 杯（約 240 毫升），換算 4 人份為 160 毫升（約 2/3 杯）。"}
+- id: i_canned_tomato
+  concept: ing/canned_chopped_tomato
+  label: 罐裝切丁番茄
+  role: 主料
+  qty: {value: 530, unit: g, raw_text: "1 (28-oz) can crushed tomatoes", evidence: S1, status: sourced, note: "補寫依據：主來源 28 盎司（約 794 公克）番茄碎罐頭，換算 4 人份約 530 公克（市售 400 公克罐頭約 1 又 1/3 罐，或用 1 大罐亦可）。"}
+- id: i_stock
+  concept: ing/stock_light
+  label: 高湯（魚高湯或清高湯）
+  role: 液體
+  qty: {value: 320, unit: ml, raw_text: "2 (8-oz) bottles clam juice", evidence: S1, status: sourced, note: "補寫依據：台灣一般超市不易購得瓶裝蛤蜊汁，依 4 人份換算 2/3（約 320 毫升）改用魚高湯或無鹽清雞高湯替代；也可以用原本的瓶裝蛤蜊汁。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 160, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源步驟 4 加入 1 杯水（約 240 毫升），換算 4 人份為 160 毫升（約 2/3 杯）。"}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: "2 teaspoons sugar", evidence: S1, status: sourced, note: "補寫依據：主來源 2 小匙，換算 4 人份為 1 又 1/3 小匙，取約 1.5 小匙。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1¾ teaspoons salt, divided", evidence: S1, status: sourced, note: "補寫依據：主來源 1 又 3/4 小匙，換算 4 人份約 1 又 1/6 小匙取 1 小匙，分兩次使用（2/3 小匙入湯底、1/3 小匙抹魚塊）。"}
+- id: i_chili_flakes
+  concept: ing/dried_chili_flakes
+  label: 乾辣椒碎
+  role: 香料
+  optional: true
+  qty: {value: 0.25, unit: tsp, raw_text: "½ teaspoon crushed red pepper flakes", evidence: S1, status: sourced, note: "補寫依據：主來源 1/2 小匙，換算 4 人份約 1/3 至 1/4 小匙；依家人不吃辣需求改為選用，起鍋後由吃辣者自行加在碗裡。"}
+- id: i_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "½ teaspoon dried oregano", evidence: S1, status: sourced, note: "補寫依據：主來源 1/2 小匙，換算 4 人份取約 1/4 至 1/3 小匙。"}
+- id: i_thyme
+  concept: ing/dried_thyme
+  label: 乾百里香
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "7 sprigs fresh thyme, plus 1 teaspoon fresh chopped thyme", evidence: S1, status: sourced, note: "補寫依據：台灣一般超市較常販售瓶裝乾百里香，換算 4 人份改用 1 小匙乾百里香；也可以用原本的新鮮百里香 5 支。"}
+- id: i_sea_bass
+  concept: ing/sea_bass
+  label: 鱸魚塊
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: "1½ lbs firm-fleshed fish fillets, such as halibut, cod, salmon, snapper", evidence: S1, status: sourced, note: "補寫依據：主來源 1.5 磅（約 680 公克）白肉魚菲力，換算 4 人份為 450 公克，選台灣市場與超市易購得的去刺鱸魚塊或鱈魚塊。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（入湯用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "3 tablespoons unsalted butter", evidence: S1, status: sourced, note: "補寫依據：主來源 3 大匙無鹽奶油，換算 4 人份為 2 大匙。"}
+- id: i_clam
+  concept: ing/clam
+  label: 蛤蜊
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: "1½ lbs (about 18) littleneck clams, scrubbed (see clam preparation above)", evidence: S1, status: sourced, note: "補寫依據：主來源 1.5 磅（約 680 公克），換算 4 人份為 450 公克（約 12–15 顆文蛤）。"}
+- id: i_large_shrimp
+  concept: ing/large_shrimp
+  label: 大白蝦
+  role: 主料
+  qty: {value: 450, unit: g, raw_text: "1½ lbs extra large raw shrimp, peeled and deveined", evidence: S1, status: sourced, note: "補寫依據：主來源 1.5 磅（約 680 公克），換算 4 人份為 450 公克（去殼去腸泥後使用）。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: tbsp, raw_text: "Fresh chopped Italian parsley, for garnish (optional)", evidence: S1, status: inferred, note: "補寫依據：主來源只列裝飾用切碎義式巴西里且未寫用量，依 4 人份估切碎約 2 大匙，買不到可省略或改用少許九層塔葉。"}
+- id: i_baguette
+  concept: ing/baguette
+  label: 法國麵包
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源步驟 7 建議搭配法國長棍麵包沾湯食用，依 4 人份估 1 條（約 200 公克）切片煎酥。"}
+- id: i_butter_bread
+  concept: ing/butter
+  label: 奶油（煎麵包用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：搭配平底鍋煎香蒜味法國麵包片，估用 1 大匙無鹽奶油。"}
+- id: i_garlic_bread
+  concept: ing/garlic
+  label: 蒜（煎麵包用）
+  role: 香料
+  qty: {value: 1, unit: clove, raw_text: null, evidence: null, status: inferred, note: "補寫依據：搭配平底鍋煎香蒜味法國麵包片，估用 1 瓣蒜切細末。"}
+states:
+- {id: s_clams_cleaned, label: 吐沙並刷洗乾淨的蛤蜊, role: intermediate}
+- {id: s_aromatics_prepped, label: 切末的紅蔥頭與燉湯用蒜頭, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的巴西里, role: intermediate}
+- {id: s_fish_cut, label: 擦乾切塊的鱸魚, role: intermediate}
+- {id: s_shrimp_prepped, label: 去殼除腸泥並擦乾的大白蝦仁, role: intermediate}
+- {id: s_bread_garlic_prepped, label: 切片的法國麵包與麵包用蒜末, role: intermediate}
+- {id: s_aromatics_sauteed, label: 炒軟出香的紅蔥頭與蒜末, role: intermediate}
+- {id: s_wine_reduced, label: 煮至收半的白酒芳香底, role: intermediate}
+- {id: s_broth_simmered, label: 慢燉濃郁的番茄香草湯底, role: intermediate}
+- {id: s_garlic_bread_toasted, label: 煎至金黃酥香的蒜香法國麵包片, role: intermediate}
+- {id: s_fish_seared, label: 兩面煎熟保溫的鱸魚塊, role: intermediate}
+- {id: s_stew_with_clams, label: 蛤蜊初步開口的奶油海高湯, role: intermediate}
+- {id: s_stew_with_seafood, label: 蝦仁熟透且蛤蜊全開的海鮮燉湯, role: intermediate}
+- {id: s_final, label: 舊金山義式海鮮燉湯, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 蛤蜊放入大碗中，加蓋過蛤蜊的清水與一小匙另備的鹽泡水吐沙約三十分鐘，逐顆刷洗外殼並挑除破裂或合不起來的蛤蜊，瀝乾備用
+  inputs: [i_clam]
+  outputs: [s_clams_cleaned]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蛤蜊外殼與碗底, target: 碗底吐出泥沙，蛤蜊外殼乾淨、拍打會緊閉, method: 目測}
+  note: "補寫依據：台灣市場活蛤蜊需泡淡鹽水吐沙並刷洗，估約 30 分鐘（期間可同步切菜備料）。"
+- id: a2
+  technique: tech/cut
+  term: 紅蔥頭、燉湯用蒜頭與麵包用蒜頭分別切細末，巴西里切碎，法國麵包斜切厚片；生鱸魚塊與大白蝦仁不沖水，直接用紙巾擦乾表面，鱸魚切約五公分大塊、大白蝦去殼去頭並挑除腸泥後再擦乾
+  inputs: [i_shallot, i_garlic, i_parsley, i_sea_bass, i_large_shrimp, i_baguette, i_garlic_bread]
+  outputs: [s_aromatics_prepped, s_parsley_chopped, s_fish_cut, s_shrimp_prepped, s_bread_garlic_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 所有生鮮與辛香料, target: 辛香料切碎均勻，魚塊約一口大、蝦仁表面乾爽無多餘水氣, method: 目測}
+  note: "補寫依據：來源寫明魚肉切約 5 公分塊、蝦去殼去腸泥；生鮮魚蝦不沖水直接紙巾擦乾，估切配約 10 分鐘。"
+- id: a3
+  technique: tech/aromatics
+  term: 大湯鍋中火燒熱約兩大匙半特級初榨橄欖油，先下紅蔥頭末炒至軟透，再下燉湯用蒜末拌炒出香而不焦黑
+  inputs: [i_evoo, s_aromatics_prepped]
+  outputs: [s_aromatics_sauteed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "heat 4 tablespoons of the oil over medium heat. Add the shallots and cook... about 5 minutes. Add the garlic and cook... for 1 minute more.", evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: "5 minutes + 1 minute", is_guide: false, status: sourced}
+  completion:
+  - {observe: 紅蔥頭與蒜末, target: 紅蔥頭軟化呈半透明、蒜香散出且未焦黃, method: 目測與聞香}
+  note: "補寫依據：主來源炒紅蔥頭 5 分鐘加炒蒜 1 分鐘共 6 分鐘；橄欖油留約 1.5 大匙後續煎魚用。"
+- id: a4
+  technique: tech/deglaze_reduce
+  term: 沿鍋邊慢慢倒入不甜的白葡萄酒防噴濺，轉旺火滾煮至酒液收至約剩一半
+  inputs: [s_aromatics_sauteed, i_white_wine]
+  outputs: [s_wine_reduced]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "Add the wine and increase the heat to high. Boil until the wine is reduced by about half, 3 to 4 minutes.", evidence: S1}
+    duration: {min_s: 180, max_s: 240, raw: "3 to 4 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 鍋內白酒, target: 酒精氣味散去、液體濃縮剩約一半, method: 目測與聞氣味}
+  note: "補寫依據：主來源明寫轉大火煮至白酒收半，時間為 3 至 4 分鐘。"
+- id: a5
+  technique: tech/simmer_covered
+  term: 沿鍋邊倒入罐裝切丁番茄、高湯與水，加入砂糖、約三分之二小匙鹽、乾奧勒岡與乾百里香拌勻，煮滾後蓋上鍋蓋轉小火慢燉二十五分鐘
+  inputs: [s_wine_reduced, i_canned_tomato, i_stock, i_water, i_sugar, i_salt, i_oregano, i_thyme]
+  outputs: [s_broth_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Bring to a boil; reduce the heat and simmer, covered, for 25 minutes.", evidence: S1}
+    duration: {min_s: 1500, max_s: 1500, raw: "25 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 番茄湯底, target: 湯汁表面冒細小滾泡、番茄與香草融合成濃香紅湯, method: 目測與聞香}
+  note: "補寫依據：主來源明寫加蓋小火慢煮 25 分鐘；此時可在另一口爐同步進行煎麵包與煎魚塊。"
+- id: a6
+  technique: tech/pan_fry
+  term: 另一口爐平底鍋中小火融化麵包用奶油並拌入麵包用蒜末炒香，放入法國麵包片，兩面各煎到金黃酥脆後盛盤備用
+  inputs: [s_bread_garlic_prepped, i_butter_bread]
+  outputs: [s_garlic_bread_toasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 法國麵包切面, target: 雙面呈金黃微焦、用夾子輕敲表面酥脆且帶蒜香, method: 目測}
+  note: "補寫依據：主來源建議搭配法國麵包，改為利用第二口爐平底鍋製作蒜香煎麵包，約 4–6 分鐘。"
+- id: a7
+  technique: tech/pan_fry
+  term: 同一個平底鍋擦淨後下剩餘約一大匙半橄欖油中火燒熱，鱸魚塊先與約三分之一小匙鹽拌勻，手離鍋稍遠輕輕放入防油濺，兩面煎到金黃、魚肉完全轉白不透明且用筷子輕撥能輕鬆剝開後盛盤加蓋保溫
+  inputs: [s_fish_cut, i_evoo, i_salt]
+  outputs: [s_fish_seared]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鱸魚塊表面與中心, target: 表面金黃微焦，中心完全轉為不透明白色、筷子輕撥即成片剝開且無生透明感, method: 筷子測試與目測}
+  note: "補寫依據：主來源原步驟以剩餘 2 大匙油及 3/4 小匙鹽拌魚進烤箱烤 10 分鐘，本版改用平底鍋中火兩面煎熟約 5–7 分鐘並加蓋保溫。"
+- id: a8
+  technique: tech/simmer
+  term: 湯底煮滿二十五分鐘後拌入兩大匙入湯用奶油融化，放入吐沙乾淨的蛤蜊，中小火再次煮滾並蓋上鍋蓋燜煮約六分鐘至大多數蛤蜊開口
+  inputs: [s_broth_simmered, i_butter, s_clams_cleaned]
+  outputs: [s_stew_with_clams]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "Add the clams and bring the stew back to a simmer. Cover and cook for about 6 minutes, until the clams have mostly opened.", evidence: S1}
+    duration: {min_s: 360, max_s: 360, raw: "about 6 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 鍋內蛤蜊, target: 奶油完全融進湯中，大部分蛤蜊殼開始張開, method: 目測}
+  note: "補寫依據：主來源明寫拌入奶油後下蛤蜊加蓋煮約 6 分鐘至大多數開口。"
+- id: a9
+  technique: tech/simmer
+  term: 輕輕拌入擦乾的大白蝦仁，保持中小火微滾並蓋上鍋蓋再煮約五分鐘，至蝦仁轉紅捲曲、中心不透明且蛤蜊全部開口即關火；沒開口的蛤蜊直接挑掉不吃，試喝湯底依鹹淡微調
+  inputs: [s_stew_with_clams, s_shrimp_prepped]
+  outputs: [s_stew_with_seafood]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "cover and cook until the shrimp are just cooked through and the clams are completely opened, about 5 minutes. Discard any unopened clams.", evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: "about 5 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 蝦仁與蛤蜊, target: 蝦身轉紅捲曲、肉質緊實不透明，蛤蜊全部開口（未開者已挑除）, method: 目測與試吃}
+  note: "補寫依據：主來源明寫下蝦後加蓋續煮約 5 分鐘至熟透與蛤蜊全開，並挑除未開蛤蜊。"
+- id: a10
+  technique: tech/plate
+  term: 把保溫的煎鱸魚塊分裝到四個深湯碗中，連湯帶蛤蜊和鮮蝦均勻舀進碗裡，撒上巴西里碎並配上蒜香法國麵包片上桌；吃辣的人可在自己碗裡另撒少許乾辣椒碎
+  inputs: [s_fish_seared, s_stew_with_seafood, s_parsley_chopped, s_garlic_bread_toasted, i_chili_flakes]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 碗中配置與溫度, target: 魚塊、蛤蜊、蝦仁與濃湯份量均勻，趁熱搭配麵包與吐殼空碗上桌, method: 目測}
+  note: "補寫依據：主來源明寫將溫熱魚塊分裝湯碗再淋熱湯料與撒巴西里，估盛盤約 2–3 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 海鮮料理趁熱當餐吃完；若湯底有剩需放涼後密封冷藏，兩天內重新煮滾再吃, method: null, evidence: null, note: "補寫依據：海鮮久放易老且影響鮮度，未開口貝類務必挑棄，剩餘湯品需冷藏保存並徹底煮沸。"}
+  sensory_target: {color: 湯汁呈濃郁橘紅色，襯托鮮紅蝦仁、白嫩魚塊與翠綠巴西里, taste: 番茄酸甜與白酒果香融合海味鮮甜，蒜香麵包沾湯溫潤開胃, texture: 鱸魚外微焦內細嫩、蝦仁彈牙、蛤蜊飽滿多汁、麵包外酥內軟}
+notes: {total_min: '78', time_basis: "補寫依據：蛤蜊泡鹽水吐沙 30 分鐘（期間同步切菜備料 10 分鐘不重複計時）＋炒香紅蔥頭與蒜 6 分鐘＋白酒收半 3.5 分鐘＋加蓋慢燉湯底 25 分鐘（期間另一口爐同步煎蒜香麵包 5 分鐘與煎鱸魚塊 6 分鐘不重複計時）＋下蛤蜊燜開 6 分鐘＋下鮮蝦煮熟 5 分鐘＋盛盤 2.5 分鐘，合計約 78 分鐘，屬週末菜。"}

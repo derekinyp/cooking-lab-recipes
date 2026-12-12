@@ -1,0 +1,233 @@
+schema_version: '1.0'
+recipe:
+  id: xi_la_zhi_bao_man_kao_yang_rou.greece.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xi_la_zhi_bao_man_kao_yang_rou
+  name:
+    zh_hant: 希臘紙包慢烤羊肉
+    zh_hans: 希腊纸包慢烤羊肉
+    en: "Lamb Kleftiko, Home Style"
+  variant: 家常版
+  summary: 帶骨羊腿或羊肩切大塊先以檸檬汁、橄欖油、蒜泥、奧勒岡與香料冷藏醃漬入味，再與馬鈴薯、紫洋蔥及蔬菜一同包入烘焙紙中，放入鍋底墊盤隔水的厚底湯鍋小火慢燜至肉軟離骨，淋上濃郁檸檬蒜香肉汁上桌。
+  cuisine:
+  - {id: cuisine/greek, basis: 希臘傳統名菜，以檸檬汁、橄欖油、蒜頭與奧勒岡醃漬羊肉後包入紙中慢燜至離骨，搭配馬鈴薯同烹吸滿肉汁。, claim: primary, evidence: S1}
+  - {id: region/greece, basis: 源自希臘山區傳統燜羊做法，台灣家庭改以超市及市場易取得的帶骨羊腿或羊肩切塊與厚底湯鍋完成。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: sourced, note: "補寫依據：主來源為 6 人份，本版依台灣小家庭 4 人份（約三分之二比例）等比例換算，肉與配料份量剛好可裝入一般家用厚底湯鍋。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Lamb Kleftiko: Greek Lamb Cooked in Parchment Paper - Dimitras Dishes"
+    url: "https://www.dimitrasdishes.com/lamb-kleftiko-greek-lamb-cooked-in-parchment-paper/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，含完整材料清單、醃料比例與冷藏醃漬、紙包、靜置步驟；原食譜為 6 人份，本版依 4 人份約三分之二比例換算，並改寫為厚底湯鍋墊盤隔水小火慢燜做法。"
+  - id: S2
+    title: "Lamb Kleftiko Recipe (Greek Lamb Cooked In Parchment Paper) - My Greek Dish"
+    url: "https://www.mygreekdish.com/recipe/lamb-kleftiko-recipe-greek-lamb-cooked-in-parchment-paper/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：同為希臘傳統紙包羊肉，確認帶骨羊肉切大塊、馬鈴薯切大塊防煮散、兩張以上烘焙紙交疊包緊與棉繩綁牢的做法；份量不混用。"
+  - id: S3
+    title: "Lamb kleftiko recipe - BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/lamb-kleftiko"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照其紙包慢燉羊肉、大蒜奧勒岡迷迭香檸檬醃料及冷藏醃漬入味的手法。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_lamb
+  concept: ing/lamb
+  label: 帶骨羊腿或羊肩塊
+  role: 主料
+  qty: {value: 1200, unit: g, raw_text: "4-5 pounds boneless legg of lamb or shoulder", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 4–5 磅（取 4 磅約 1800 公克），依 4 人份三分之二換算為約 1200 公克（約 2 台斤）；S1 內文亦說明可選帶骨羊腿或羊肩肉切大塊。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 輔料
+  qty: {value: 3, unit: piece, raw_text: "4-5 Potatoes, peeled", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 4–5 顆，依 4 人份三分之二比例換算為 3 顆（約 450 公克）。"}
+- id: i_red_onion
+  concept: ing/red_onion
+  label: 紫洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 red onion, sliced or diced", evidence: S1, status: sourced, note: "補寫依據：主來源為 1 顆，4 人份選用 1 顆中型紫洋蔥。"}
+- id: i_garlic_whole
+  concept: ing/garlic
+  label: 蒜瓣（整顆去皮）
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: "6 garlic cloves, peeled", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 6 瓣，依 4 人份三分之二換算為 4 瓣整顆去皮入包同燜。"}
+- id: i_garlic_marinade
+  concept: ing/garlic
+  label: 蒜泥（醃料用）
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 garlic cloves, grated", evidence: S1, status: sourced, note: "補寫依據：依主來源保留 2 瓣磨成蒜泥拌入醃料，蒜香更足。"}
+- id: i_bell_pepper
+  concept: ing/bell_pepper
+  label: 甜椒
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "2 bell peppers, cubed", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 顆，依 4 人份換算為 1 顆青椒或紅黃甜椒，可依喜好省略。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: "2 tomatoes, diced", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 顆，依 4 人份換算為 1 顆牛番茄，可依喜好省略。"}
+- id: i_feta_cheese
+  concept: ing/feta_cheese
+  label: 菲達起司
+  role: 輔料
+  optional: true
+  qty: {value: 100, unit: g, raw_text: "feta cheese cubed", evidence: S1, status: inferred, note: "補寫依據：主來源材料表未寫明克數，依 4 人份估算約 100 公克切丁；大型進口超市可買到，亦可改用莫札瑞拉起司塊或省略。"}
+- id: i_olive_oil
+  concept: ing/olive_oil
+  label: 橄欖油
+  role: 油脂
+  qty: {value: 40, unit: ml, raw_text: "1/4 cup olive oil", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1/4 杯（60 毫升），依 4 人份三分之二換算為約 40 毫升（約 2.5 至 3 大匙）。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬（榨汁用）
+  role: 調料
+  qty: {value: 40, unit: ml, raw_text: "1/4 cup (or more) lemon juice", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1/4 杯（60 毫升），依 4 人份三分之二換算為約 40 毫升（約 1 顆大檸檬榨汁）。"}
+- id: i_water_marinade
+  concept: ing/water
+  label: 水（醃料用）
+  role: 液體
+  qty: {value: 50, unit: ml, raw_text: "1/3 cup water", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1/3 杯（80 毫升），依 4 人份三分之二換算為約 50 毫升（約 3 大匙）。"}
+- id: i_rosemary
+  concept: ing/rosemary
+  label: 迷迭香
+  role: 香料
+  qty: {value: 1, unit: stalk, raw_text: "1 sprig rosemary", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: "2 teaspoons salt or to taste", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 小匙，依 4 人份三分之二換算為約 1.5 小匙，若加菲達起司可略減少許鹽。"}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 1.5, unit: tbsp, raw_text: "2 tablespoons dried crushed oregano", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 2 大匙，依 4 人份三分之二換算為約 1.5 大匙。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "freshly cracked black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源只寫現磨黑胡椒，依 1200 公克羊肉估算約半小匙。"}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "1 teaspoon ground cumin", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 小匙，依 4 人份三分之二取半小匙，提香而不壓過檸檬草本味。"}
+- id: i_ground_coriander
+  concept: ing/ground_coriander
+  label: 香菜籽粉
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "1 teaspoon ground coriander", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 小匙，依 4 人份三分之二取半小匙；台灣家庭若不易購得可省略。"}
+- id: i_parchment_paper
+  concept: ing/parchment_paper
+  label: 烘焙紙
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟提及使用大張烘焙紙包緊，依家用湯鍋口徑估兩大張十字交疊折封，防止肉汁漏出。"}
+- id: i_kitchen_twine
+  concept: ing/kitchen_twine
+  label: 棉繩
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟提及可用棉繩固定紙包，取約 60 公分一段綁緊；若紙邊已反覆摺緊可省略。"}
+- id: i_water_pot
+  concept: ing/water
+  label: 水（鍋底墊盤用）
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: null, evidence: null, status: inferred, note: "補寫依據：改寫為厚底湯鍋墊盤隔水慢燜，鍋底先加約 1 杯（約 240 毫升）水產生水蒸氣保濕防乾燒。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水（中途補水用）
+  role: 液體
+  optional: true
+  qty: {value: 1, unit: cup, raw_text: null, evidence: null, status: inferred, note: "補寫依據：小火慢燜 1.5–2 小時期間防燒乾，中途檢查鍋底水快見底時沿鍋邊補充熱水。"}
+states:
+- {id: s_lamb_marinated, label: 冷藏醃漬入味的帶骨羊腿或羊肩塊, role: intermediate}
+- {id: s_veg_prepped, label: 切大塊備用的馬鈴薯與蔬菜料, role: intermediate}
+- {id: s_parcel_sealed, label: 用烘焙紙包緊封口的羊肉蔬菜包, role: intermediate}
+- {id: s_lamb_braised, label: 厚底湯鍋慢燜至肉軟離骨的羊肉紙包, role: intermediate}
+- {id: s_lamb_rested, label: 關火靜置回吸肉汁的紙包羊肉, role: intermediate}
+- {id: s_final, label: 希臘紙包慢烤羊肉, role: final}
+actions:
+- id: a1
+  technique: tech/marinate
+  term: 帶骨羊腿或羊肩塊不沖洗，直接用紙巾擦乾表面血水；在大碗中把橄欖油、檸檬汁、蒜泥、少許水、鹽、乾奧勒岡、黑胡椒、孜然粉與香菜籽粉拌勻，放入羊肉抓醃均勻後密封放入冰箱冷藏至少兩小時或過夜
+  inputs: [i_lamb, i_olive_oil, i_lemon, i_garlic_marinade, i_water_marinade, i_salt, i_dried_oregano, i_black_pepper, i_cumin_powder, i_ground_coriander]
+  outputs: [s_lamb_marinated]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 7200, raw: "Cover and refrigerate for at least 4 hours, preferably overnight.", is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊肉表面與碗中醃料, target: 每塊羊肉均勻裹上香草蒜泥油汁，密封冷藏至少兩小時入味, method: 目測}
+  note: "補寫依據：主來源建議冷藏醃至少 4 小時或過夜，考量家用備餐彈性改為至少 2 小時（7200 秒），若前一晚先醃風味更佳；操作抓醃約 10 分鐘。"
+- id: a2
+  technique: tech/cut
+  term: 開煮前將馬鈴薯去皮切大塊、紫洋蔥切大塊或厚片，去皮蒜瓣保留整顆，有加甜椒或番茄也切成大塊備用；同時取出醃好的羊肉放在室溫略回溫
+  inputs: [i_potato, i_red_onion, i_garlic_whole, i_bell_pepper, i_tomato]
+  outputs: [s_veg_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯與蔬菜, target: 皆切成約四至五公分的大塊，久燜仍能保持完整形狀不化泥, method: 目測}
+  note: "補寫依據：主來源未寫切配分鐘數，依切配 3 顆馬鈴薯及配料估 10 分鐘（600 秒）；開煮前才切馬鈴薯可防氧化變黑。"
+- id: a3
+  technique: tech/assemble
+  term: 取兩大張烘焙紙十字交疊鋪在深碗上，先鋪入馬鈴薯、紫洋蔥、整顆蒜瓣、甜椒與番茄，上面擺上帶骨羊肉並連同碗底檸檬醃汁一起倒入，放上迷迭香與切塊菲達起司，把烘焙紙四角收攏反覆摺緊封口，必要時用棉繩綁牢
+  inputs: [s_lamb_marinated, s_veg_prepped, i_rosemary, i_feta_cheese, i_parchment_paper, i_kitchen_twine]
+  outputs: [s_parcel_sealed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 紙包封口與底部, target: 四周摺邊壓緊無縫隙，肉汁與蔬菜妥善包在紙內不滲漏, method: 目測與手感}
+  note: "補寫依據：主來源未寫包紙時間，兩張烘焙紙交疊鋪料並反覆封緊約 5 分鐘（300 秒）。"
+- id: a4
+  technique: tech/men
+  term: 厚底湯鍋底倒扣一個耐熱瓷盤或小碟墊高，倒入約一杯水，放入包緊的羊肉紙包；開大火煮滾鍋底水後立刻轉小火、蓋緊鍋蓋慢燜一個半至兩小時，每半小時掀蓋一角留意水量，水快乾時沿鍋邊緩緩補入熱水防乾鍋
+  inputs: [s_parcel_sealed, i_water_pot, i_water_hot]
+  outputs: [s_lamb_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 5400, max_s: 7200, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 羊肉熟度與離骨狀態, target: 拆開紙包一角以筷子試戳，最厚處能輕鬆穿透、肉能離骨且流出的肉汁清澈無血水, method: 筷子測試與目測}
+  - {observe: 馬鈴薯與菜料, target: 筷子輕戳即入、軟透並吸滿檸檬蒜香湯汁, method: 筷子測試}
+  note: "補寫依據：由原版爐具慢烤改寫為台灣家用厚底湯鍋墊盤隔水小火慢燜；帶骨羊腿或羊肩切大塊在密封紙包中約需 90–120 分鐘（5400–7200 秒，取中間值 105 分鐘）加上煮滾底水約 5 分鐘。"
+- id: a5
+  technique: tech/rest
+  term: 羊肉熟軟後關火，先不拆開紙包，原封留在鍋內或連盤小心移出靜置十分鐘，讓肉質回吸紙包內的檸檬蒜香肉汁
+  inputs: [s_lamb_braised]
+  outputs: [s_lamb_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: "Let the lamb rest for 10 minutes before slicing or shredding.", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 紙包溫度與狀態, target: 靜置滿十分鐘，紙包略降溫、肉汁收穩不易一夾就散碎, method: 目測與計時}
+  note: "補寫依據：靜置 10 分鐘直接採用主來源步驟 5。"
+- id: a6
+  technique: tech/plate
+  term: 雙手避開紙包正上方冒出的熱蒸氣，從側邊小心剪開或攤開烘焙紙，將軟爛的羊肉塊、馬鈴薯與蔬菜盛入深盤，再把紙包底部留下的檸檬蒜香肉汁全數淋在肉上即可上桌
+  inputs: [s_lamb_rested]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與肉汁, target: 羊肉帶油潤色澤、馬鈴薯吸飽湯汁，檸檬蒜香肉汁均勻淋在表面趁熱上桌, method: 目測}
+  note: "補寫依據：拆紙包、防蒸氣燙手並盛盤淋汁估 2–3 分鐘（120–180 秒）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用；未吃完的連同肉汁放涼後密封冷藏，兩三天內加熱至完全滾透再吃, method: null, evidence: null, note: "補寫依據：羊肉含高湯汁油脂，放涼後會凝結，建議趁熱享用並注意剩菜冷藏保存與復熱安全。"}
+  sensory_target: {color: 羊肉呈淺褐油亮色、馬鈴薯微帶金黃醬汁色澤, taste: 檸檬清香解膩，融合蒜香、奧勒岡與迷迭香的草本風味，鹹鮮回甘, texture: 羊肉軟嫩離骨、用筷子一撥即開，馬鈴薯綿密入味}
+notes: {total_min: '268', time_basis: "補寫依據：抓醃操作 10 分鐘＋冷藏醃漬 120 分鐘＋開煮前切配蔬菜 10 分鐘＋十字包紙封口 5 分鐘＋湯鍋大火煮滾底水 5 分鐘＋小火慢燜 105 分鐘＋關火靜置 10 分鐘＋開包盛盤淋汁 3 分鐘，合計 268 分鐘（含 2 小時冷藏醃漬），屬週末菜。"}

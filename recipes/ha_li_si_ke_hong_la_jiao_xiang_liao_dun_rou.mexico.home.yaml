@@ -1,0 +1,278 @@
+schema_version: '1.0'
+recipe:
+  id: ha_li_si_ke_hong_la_jiao_xiang_liao_dun_rou.mexico.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ha_li_si_ke_hong_la_jiao_xiang_liao_dun_rou
+  name:
+    zh_hant: 哈利斯科紅辣椒香料燉肉
+    zh_hans: 哈利斯科红辣椒香料炖肉
+    en: "Birria de Res"
+  variant: 家常版
+  summary: 以台灣易買的紅甜椒粉搭配乾煎番茄、洋蔥、蒜頭、白醋與肉桂丁香打成紅椒香料醬，將牛腱與牛腩煎上色後小火慢燉至一撥即散；既可單喝濃郁紅湯配洋蔥末、香菜與檸檬，也能將玉米餅沾湯面紅油夾起司與手撕牛肉煎到酥脆沾湯吃。
+  cuisine:
+  - {id: cuisine/mexican, basis: "源自墨西哥哈利斯科州代表性紅椒香料慢燉牛肉名菜（Birria de Res），以乾紅椒香料醬慢燉牛腱與牛腩，兼作濃湯與酥脆夾餅食用。", claim: primary, evidence: S1}
+  - {id: region/mexico, basis: "墨西哥哈利斯科地區傳統慶典與假日家常燉肉料理，台灣家庭以紅甜椒粉與牛腱牛腩做在地化調整。", claim: origin_claim, evidence: S1}
+  servings: {value: 6, status: inferred, note: "補寫依據：主來源為 8 人份（共 5 磅牛肉，約 2268 公克），本食譜依 0.75 倍等比例換算為 6 人份（牛腱 850 公克＋牛腩 850 公克）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Beef Birria Recipe (Birria de Res) - Mexico In My Kitchen"
+    url: "https://www.mexicoinmykitchen.com/beef-birria-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，8 人份完整配方與作法；依 0.75 倍換算為 6 人份，並將難買的墨西哥乾辣椒與馬鬱蘭替換為台灣超市易得食材，且將烘烤步驟改為瓦斯爐湯鍋慢燉。"
+  - id: S2
+    title: "Birria Tacos - RecipeTin Eats"
+    url: "https://www.recipetineats.com/birria-tacos/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證，參考其先煎牛塊上色、燉煮加入月桂葉、手撕後拌入少許紅湯，以及撇取湯面紅油沾玉米餅夾起司煎脆的步驟。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_beef_shank
+  concept: ing/beef_shank
+  label: 牛腱
+  role: 主料
+  qty: {value: 850, unit: g, raw_text: "2.5 lbs. Beef Shanck or Short Ribs", evidence: S1, status: inferred, note: "補寫依據：主來源為 2.5 磅（約 1134 公克）帶骨牛腱或牛肋排，依 0.75 倍換算為 850 公克牛腱，買約一大條帶筋牛腱切大塊即可。"}
+- id: i_beef_brisket
+  concept: ing/beef_brisket
+  label: 牛腩塊
+  role: 主料
+  qty: {value: 850, unit: g, raw_text: "2.5 lbs. Beef Chuck roast cut into large cubes", evidence: S1, status: inferred, note: "補寫依據：主來源為 2.5 磅（約 1134 公克）牛肩胛肉切大塊，依 0.75 倍換算為 850 公克台灣常見牛腩塊，亦可全用牛肩胛或帶筋牛肉塊。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 Large roasted tomatoes", evidence: S1, status: inferred, note: "補寫依據：主來源為 2 顆大番茄，依 0.75 倍取 2 顆台灣常見中型牛番茄。"}
+- id: i_onion_sauce
+  concept: ing/onion
+  label: 洋蔥（香料醬用）
+  role: 香料
+  qty: {value: 0.5, unit: piece, raw_text: "½ Medium-size white onion sliced", evidence: S1, status: inferred, note: "補寫依據：主來源香料醬用半顆中型白洋蔥切片，取半顆洋蔥。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: "4 Garlic Cloves", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 瓣蒜，依 0.75 倍換算為 3 瓣。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 3, unit: tbsp, raw_text: "6 Guajillo Peppers", evidence: S1, status: inferred, note: "補寫依據：主來源使用 6 根瓜希柳乾辣椒與 3 根安秋乾辣椒；台灣極難買且須配合不吃辣口味，改以不辣的紅甜椒粉 3 大匙提供濃郁甜椒香與紅亮色澤，若買得到原本的瓜希柳與安秋乾辣椒也可以用。"}
+- id: i_dried_chili
+  concept: ing/dried_chili
+  label: 乾辣椒（去籽）
+  role: 香料
+  optional: true
+  qty: {value: 2, unit: piece, raw_text: "6 piece Arbol peppers(optional)", evidence: S1, status: inferred, note: "補寫依據：主來源另列可選的 6 根樹椒，依 0.75 倍並顧及不吃辣者需求改為選用 2 根不辣或微辣的大紅乾辣椒去籽泡軟；預設可完全省略，想帶點辣度再加。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水（泡香料用）
+  role: 液體
+  qty: {value: 1, unit: cup, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源寫浸泡辣椒後視果汁機情況補數大匙水，換算 1 杯（約 240 毫升）熱水用以泡開紅甜椒粉與選用乾辣椒並協助攪打成醬。"}
+- id: i_clove
+  concept: ing/clove
+  label: 丁香
+  role: 香料
+  qty: {value: 3, unit: piece, raw_text: "4 Whole cloves", evidence: S1, status: inferred, note: "補寫依據：主來源為 4 粒整粒丁香，依 0.75 倍換算為 3 粒。"}
+- id: i_black_peppercorn
+  concept: ing/black_peppercorn
+  label: 黑胡椒粒
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "½ Teaspoon black peppercorns", evidence: S1, status: inferred, note: "補寫依據：主來源香料醬用 1/2 小匙黑胡椒粒，依 0.75 倍取約 1/2 小匙（略平匙）。"}
+- id: i_cinnamon_stick
+  concept: ing/cinnamon_stick
+  label: 肉桂棒
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1- inch of stick of Mexican cinnamon", evidence: S1, status: inferred, note: "補寫依據：主來源為 1 吋（約 2.5 公分）墨西哥肉桂棒，取約 2.5 公分小段肉桂棒（約半根）；也可以用 1/4 小匙肉桂粉替代。"}
+- id: i_white_vinegar
+  concept: ing/white_vinegar
+  label: 白醋
+  role: 調料
+  qty: {value: 6, unit: tbsp, raw_text: "½ Cup white vinegar", evidence: S1, status: inferred, note: "補寫依據：主來源為 1/2 杯（約 120 毫升）白醋，依 0.75 倍換算為 6 大匙（約 90 毫升）。"}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 香料
+  qty: {value: 0.5, unit: tsp, raw_text: "½ Teaspoon cumin seeds", evidence: S1, status: inferred, note: "補寫依據：主來源為 1/2 小匙孜然粒，依 0.75 倍並改用台灣超市常見的孜然粉取約 1/2 小匙。"}
+- id: i_dried_oregano
+  concept: ing/dried_oregano
+  label: 乾奧勒岡
+  role: 香料
+  qty: {value: 1, unit: tsp, raw_text: "1 Teaspoon Mexican oregano", evidence: S1, status: inferred, note: "補寫依據：主來源為 1 小匙墨西哥奧勒岡與 1/2 小匙馬鬱蘭，依 0.75 倍合併改用台灣易取得的乾奧勒岡 1 小匙（買得到馬鬱蘭也可各半使用）。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 2, unit: tsp, raw_text: "Salt and pepper to taste", evidence: S1, status: inferred, note: "補寫依據：主來源於抹肉與調湯皆寫鹽適量，以 1700 公克牛肉與 4.5 杯水估算共 2 小匙（1 小匙抹肉、1 小匙入湯並於起鍋前試味微調）。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: "Salt and pepper to taste", evidence: S1, status: inferred, note: "補寫依據：主來源寫撒鹽與黑胡椒適量，依 1700 公克牛肉估算 1/2 小匙現磨黑胡椒抹肉用。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：本案依第二來源於湯鍋先煎牛肉上色，補 2 大匙食用油防沾鍋。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 2, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依第二來源燉煮時加入月桂葉增香，6 人份取 2 片。"}
+- id: i_water
+  concept: ing/water
+  label: 水（燉肉用）
+  role: 液體
+  qty: {value: 4.5, unit: cup, raw_text: "6 cups water", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 杯水，依 0.75 倍換算為 4.5 杯（約 1080 毫升）。"}
+- id: i_onion_garnish
+  concept: ing/onion
+  label: 洋蔥（配料用）
+  role: 輔料
+  qty: {value: 0.75, unit: cup, raw_text: "1 Cup chopped white onion", evidence: S1, status: inferred, note: "補寫依據：主來源配料用 1 杯切碎白洋蔥，依 0.75 倍換算為 3/4 杯（約半顆中型洋蔥切細末）。"}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 香菜
+  role: 輔料
+  qty: {value: 0.75, unit: cup, raw_text: "1 Cup chopped Cilantro or ¼ Cup of dried oregano", evidence: S1, status: inferred, note: "補寫依據：主來源配料用 1 杯香菜末，依 0.75 倍換算為 3/4 杯（約 1 小把）。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "Lime wedges", evidence: S1, status: inferred, note: "補寫依據：主來源佐以萊姆角，台灣超市改用 2 顆檸檬切瓣（買得到綠萊姆也可以用）。"}
+- id: i_corn_tortilla
+  concept: ing/corn_tortilla
+  label: 玉米餅
+  role: 輔料
+  qty: {value: 12, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依第二來源玉米餅煎夾餅作法並按 6 人份兼作主食與配湯取 12 片；台灣若不易買到玉米餅，也可用市售墨西哥麵粉餅皮代替。"}
+- id: i_mozzarella
+  concept: ing/mozzarella
+  label: 莫札瑞拉起司
+  role: 輔料
+  qty: {value: 2, unit: cup, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：依第二來源 3.5 杯起司絲並按 12 片餅皮換算為 2 杯刨絲莫札瑞拉起司；若有瓦哈卡起司或切達起司也適用。"}
+states:
+- {id: s_beef_cut, label: 擦乾切大塊的牛腱與牛腩, role: intermediate}
+- {id: s_sauce_veg_cut, label: 切好的番茄、洋蔥片與蒜瓣, role: intermediate}
+- {id: s_garnish_ready, label: 切末的洋蔥香菜與檸檬瓣, role: intermediate}
+- {id: s_pepper_soaked, label: 熱水泡開的紅椒香料液, role: intermediate}
+- {id: s_veg_spices_toasted, label: 乾煎上色的番茄洋蔥蒜與烘香香料, role: intermediate}
+- {id: s_adobo_sauce, label: 打勻的紅椒香料醬, role: intermediate}
+- {id: s_beef_seared, label: 抹鹽煎香上色的牛肉塊, role: intermediate}
+- {id: s_beef_braised, label: 小火燉至一撥即散的紅湯牛肉, role: intermediate}
+- {id: s_shredded_beef, label: 拌入紅湯的手撕牛肉絲, role: intermediate}
+- {id: s_red_oil, label: 撇出的湯面紅油, role: intermediate}
+- {id: s_consome, label: 撇去浮油保溫中的紅椒燉牛肉湯, role: intermediate}
+- {id: s_crispy_tacos, label: 沾紅油夾起司牛肉煎脆的對折餅, role: intermediate}
+- {id: s_final, label: 哈利斯科紅辣椒香料燉肉與酥脆起司夾餅, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: 牛腱與牛腩塊不沖洗，用紙巾擦乾表面水分後切成約拳頭大小塊；牛番茄切半、香料醬用洋蔥切片、蒜頭去皮拍鬆；配料用洋蔥切細末、香菜切碎、檸檬切瓣
+  inputs: [i_beef_shank, i_beef_brisket, i_tomato, i_onion_sauce, i_garlic, i_onion_garnish, i_cilantro, i_lemon]
+  outputs: [s_beef_cut, s_sauce_veg_cut, s_garnish_ready]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉與蔬菜, target: 牛肉表面擦乾且大小均勻，配料切末與檸檬瓣擺盤備用, method: 目測}
+  note: "補寫依據：主來源標示備料 10 分鐘（600 秒），依生肉不沖洗改以紙巾擦乾防煎肉油濺補寫處理。"
+- id: a2
+  technique: tech/wash_soak
+  term: 紅甜椒粉放入碗中，若想帶點辣度可把乾辣椒去蒂剪開去籽一併放入（不吃辣則省略乾辣椒），沖入熱水攪拌浸泡至紅甜椒粉完全化開、乾辣椒回軟
+  inputs: [i_sweet_paprika, i_dried_chili, i_water_hot]
+  outputs: [s_pepper_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 900, max_s: 900, raw: "soak them in a medium bowl with hot water for 20 minutes", is_guide: false, status: inferred}
+  completion:
+  - {observe: 碗內紅椒液, target: 紅甜椒粉完全融散成深紅色、選用的乾辣椒吸水變軟, method: 目測}
+  note: "補寫依據：主來源乾辣椒浸泡熱水 20 分鐘，因改以紅甜椒粉為主、選用少量乾辣椒，浸泡軟化時間取 15 分鐘（900 秒）。"
+- id: a3
+  technique: tech/dry_fry
+  term: 平底鍋不放油開中火燒熱，放入切半牛番茄、洋蔥片與蒜頭乾煎至表面帶焦斑變軟，盛入碗中；原鍋再放入丁香、黑胡椒粒與肉桂棒乾烘至飄出香氣即盛出
+  inputs: [s_sauce_veg_cut, i_clove, i_black_peppercorn, i_cinnamon_stick]
+  outputs: [s_veg_spices_toasted]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: "heat a skillet over medium-high heat", evidence: S1}
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄洋蔥與香料, target: 番茄與洋蔥邊緣微焦軟化、丁香與肉桂烘出暖香且不焦黑, method: 目測與聞香}
+  note: "補寫依據：主來源先烘烤番茄洋蔥蒜，再快烘整粒香料數秒防焦苦；家中無烤箱改用乾平底鍋中火乾煎約 7 分鐘＋烘香料約 1 分鐘，合計 8 分鐘（480 秒）。"
+- id: a4
+  technique: tech/grind
+  term: 將泡好的紅椒香料液（連浸泡熱水）、乾煎番茄洋蔥蒜頭、烘香香料，以及白醋、孜然粉、乾奧勒岡放入果汁機打至完全滑順無顆粒，倒回碗中成紅椒香料醬
+  inputs: [s_pepper_soaked, s_veg_spices_toasted, i_white_vinegar, i_cumin_powder, i_dried_oregano]
+  outputs: [s_adobo_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香料醬質地, target: 濃稠滑順、呈現飽滿磚紅色且無明顯殘渣, method: 目測}
+  note: "補寫依據：主來源將泡軟辣椒、烘烤蔬果與香料醋放入果汁機打勻，補水協助攪打；家庭果汁機攪打至細緻約 3 分鐘（180 秒）。"
+- id: a5
+  technique: tech/sear
+  term: 牛肉塊均勻抹上鹽與黑胡椒；深湯鍋放食用油開中大火燒熱，再次確認牛肉表面無多餘水氣後分批下鍋，將各面煎至金黃焦香（注意遠離鍋口防油濺）
+  inputs: [s_beef_cut, i_salt, i_black_pepper, i_cooking_oil]
+  outputs: [s_beef_seared]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: null, is_guide: true, evidence: S2}
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉表面, target: 各面均已煎出金黃褐色焦香, method: 目測}
+  note: "補寫依據：主來源未煎肉直接醃烤，依第二來源與家庭燉肉做法先在深湯鍋中大火分批煎上色約 10 分鐘（600 秒），鎖住肉香。"
+- id: a6
+  technique: tech/simmer_covered
+  term: 將煎香的牛肉全數放回深湯鍋，沿鍋邊緩慢倒入紅椒香料醬與水防熱鍋噴濺，放入月桂葉拌勻，大火煮滾後蓋上鍋蓋轉小火慢燉約二個半小時至三小時，中途每隔四十分鐘開蓋輕拌鍋底防燒焦，直到牛肉用筷子一撥即散
+  inputs: [s_beef_seared, s_adobo_sauce, i_bay_leaf, i_water]
+  outputs: [s_beef_braised]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "once it comes to a boil, reduce the heat and cover the pot. Cook on low heat, gently simmering", evidence: S1}
+    duration: {min_s: 9600, max_s: 10800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛腱與牛腩熟度, target: 筷子或叉子可輕鬆穿透肉塊、輕撥即成絲，切開中心不見粉紅、湯汁紅潤濃香, method: 筷子測試與目測}
+  note: "補寫依據：主來源爐上慢燉約 2 小時（烤箱 4 小時），為使帶筋牛腱與牛腩徹底軟爛一撥即散，取煮滾約 10 分鐘加上小火慢燉 150 分鐘（合計 160 分鐘 / 9600 秒，可視肉質延至 180 分鐘）。"
+- id: a7
+  technique: tech/drain
+  term: 關火把燉軟的牛肉夾到大碗中稍微放涼，用手或兩支叉子撕成粗絲（挑除月桂葉與粗筋膜），淋入一大勺紅湯拌濕保味；同時用湯勺將燉鍋湯面浮出的橘紅油脂撇入小碗留用，鍋內剩餘紅湯開微火保溫
+  inputs: [s_beef_braised]
+  outputs: [s_shredded_beef, s_red_oil, s_consome]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 牛肉絲與紅湯, target: 牛肉全數撕成濕潤肉絲、湯面浮油已撇入小碗、紅湯清亮濃郁, method: 目測}
+  note: "補寫依據：依主來源雙叉撕肉與第二來源撇取紅油及拌湯防乾做法，手撕與撇油約 10 分鐘（600 秒）。"
+- id: a8
+  technique: tech/pan_fry
+  term: 平底鍋開中火預熱，取玉米餅兩面輕沾撇出的紅油平鋪鍋面（下鍋時防熱油噴濺），半邊鋪上莫札瑞拉起司與手撕牛肉絲，對折輕壓，兩面各煎約二分鐘至餅皮酥脆金黃、起司融化牽絲後起鍋
+  inputs: [s_shredded_beef, s_red_oil, i_corn_tortilla, i_mozzarella]
+  outputs: [s_crispy_tacos]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: S2}
+    duration: {min_s: 720, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 對折餅皮與起司, target: 餅皮呈紅亮酥脆、起司完全融化牽絲且包住牛肉, method: 目測與鍋鏟輕壓手感}
+  note: "補寫依據：依第二來源分批煎 12 片酥脆起司肉餅，每鍋煎 3–4 片約 3 分鐘，共 3–4 鍋約 12 分鐘（720 秒）。"
+- id: a9
+  technique: tech/plate
+  term: 將保溫中的紅椒燉牛肉湯舀入深碗，撒上洋蔥末、香菜並配檸檬瓣（也可依個人口味另外加洋蔥香菜進夾餅裡），連同煎好的酥脆起司牛肉餅趁熱上桌沾湯享用
+  inputs: [s_consome, s_crispy_tacos, s_garnish_ready]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯碗與夾餅, target: 紅湯滾燙帶香料清香，酥脆夾餅與配料齊備趁熱上桌, method: 目測}
+  note: "補寫依據：盛湯撒配料擺盤約 2 分鐘（120 秒）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 夾餅趁酥脆、紅湯趁熱沾食；沒吃完的肉絲與湯汁放涼後分裝密封冷藏，兩三天內煮滾再吃，餅皮現吃現煎最酥脆。, method: null, evidence: null, note: "補寫依據：依主來源冷藏 4–5 天與家常食安原則，提醒徹底復熱並分開保存餅皮與湯肉。"}
+  sensory_target: {color: 湯汁紅亮清潤，煎餅金黃帶紅油光澤, taste: 紅甜椒、烤番茄與肉桂丁香交織的溫潤酸香，鹹香微酸不死辣, texture: 牛肉一撥即散多汁不柴，起司融化牽絲配酥脆玉米餅皮}
+notes: {total_min: '230', time_basis: "補寫依據：切配擦乾 10 分鐘＋泡紅椒粉 15 分鐘＋乾煎番茄與烘香料 8 分鐘＋果汁機打醬 3 分鐘＋煎牛肉上色 10 分鐘＋湯鍋煮滾與小火慢燉 160 分鐘＋手撕肉與撇紅油 10 分鐘＋煎酥脆起司夾餅 12 分鐘＋盛碗擺盤 2 分鐘，合計 230 分鐘，屬假日慢燉菜。"}
