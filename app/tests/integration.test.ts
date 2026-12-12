@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { handleRequest } from '../src/index.ts';
+import { NAV_ITEMS } from '../src/lib/layout.ts';
+import { EXPLORE_PAGES, renderExplorePage } from '../scripts/explore-pages.ts';
 import { dishPeopleFromPlan, normalizeDayMeta } from '../src/routes/weekly.ts';
 import type { D1Database, D1PreparedStatement, Env } from '../src/types.ts';
 
@@ -117,10 +119,41 @@ function extractCookie(headers: Headers): string {
 
 async function runTests() {
   console.log('1) 測試所有動態頁面 SSR 與 noindex...');
-  for (const p of ['/', '/shopping', '/week-menu', '/fridge', '/cuisine-report', '/seasonings', '/conversions', '/account']) {
+  for (const p of ['/', '/shopping', '/week-menu', '/fridge', '/analytics', '/seasonings', '/conversions', '/account']) {
     const r = await req('GET', p);
     assert.equal(r.status, 200, `頁面 ${p} 應回傳 200`);
     assert.ok(r.text.includes('name="robots" content="noindex,nofollow"'), `頁面 ${p} 必須含 noindex`);
+  }
+  // /explore/ 菜系研究三頁：靜態檔（Cloudflare 靜態資源直接送出，不經 Worker、不碰 D1）
+  {
+    const exploreDir = path.resolve(__dirname, '..', 'public', 'explore');
+    for (const pg of EXPLORE_PAGES) {
+      const onDisk = fs.readFileSync(path.join(exploreDir, pg.file), 'utf8');
+      assert.equal(onDisk, renderExplorePage(pg), pg.file + ' 與 scripts/explore-pages.ts 產生的內容不一致，請重跑產生器');
+      assert.ok(onDisk.includes('name="robots" content="noindex,nofollow"'), pg.file + ' 必須含 noindex');
+      assert.ok(onDisk.includes('/assets/zd-1.2.1/fonts/fonts.css'), pg.file + ' 字型要沿用網站字型');
+      for (const n of NAV_ITEMS) assert.ok(onDisk.includes('href="' + n.href + '"') && onDisk.includes('>' + n.label + '<'), pg.file + ' 頂欄缺 ' + n.label);
+      assert.equal((onDisk.match(/aria-current="page"/g) || []).length, 1, pg.file + ' 頂欄只能有一個目前頁');
+    }
+    assert.ok(NAV_ITEMS.some((n) => n.href === '/explore/' && n.label === '菜系分析'), '頂欄「菜系分析」要指向 /explore/');
+    assert.ok(!NAV_ITEMS.some((n) => n.href.includes('cuisine-report')));
+    const css = fs.readFileSync(path.join(exploreDir, 'css', 'atlas-theme.css'), 'utf8');
+    assert.ok(!css.includes('@font-face'), 'explore CSS 不可另帶字型（沿用 /assets/zd-1.2.1/fonts/）');
+    // 所有靜態資料與 SVG 都要在；JS 內寫的 /explore/ 路徑都要對得到檔案；食譜連結的 slug 都要在資料庫
+    for (const f of fs.readdirSync(path.join(exploreDir, 'js'))) {
+      const code = fs.readFileSync(path.join(exploreDir, 'js', f), 'utf8');
+      for (const m of code.matchAll(/'(\/explore\/(?:data|assets)\/[\w.-]+)'/g)) assert.ok(fs.existsSync(path.join(exploreDir, '..', m[1])), f + ' 引用不存在的檔案 ' + m[1]);
+    }
+    const dbSlugs = new Set((sqlite.prepare('SELECT slug FROM recipes').all() as Array<{ slug: string }>).map((r) => r.slug));
+    const linked = new Set<string>();
+    const collect = (o: any) => {
+      if (Array.isArray(o)) o.forEach(collect);
+      else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if ((k === 'slug' || k === 's') && typeof v === 'string') linked.add(v); else if (k === 'names' && v && typeof v === 'object' && !Array.isArray(v)) Object.keys(v as object).forEach((x) => linked.add(x)); else collect(v); }
+    };
+    for (const f of ['cn8', 'west20', 'overview-recipes']) collect(JSON.parse(fs.readFileSync(path.join(exploreDir, 'data', f + '.json'), 'utf8')));
+    const missing = [...linked].filter((s) => /^[a-z0-9_]+$/.test(s) && !dbSlugs.has(s));
+    assert.equal(missing.length, 0, '菜系研究連到不存在的食譜：' + missing.slice(0, 5).join(','));
+    console.log('   /explore/ 靜態三頁、頂欄、字型、資料檔與 ' + linked.size + ' 個食譜代號檢查通過');
   }
   // 「最新食譜」已移除：舊網址轉回首頁、導覽列不再出現
   for (const p of ['/new', '/new.html']) {
@@ -316,10 +349,16 @@ async function runTests() {
   for (const s of refd) assert.ok(allSlugs.has(s), '快照引用了不存在的食譜：' + s);
   const only = await req('GET', '/api/analytics/snapshot?keys=overview,f14');
   assert.deepEqual(Object.keys(only.json).sort(), ['f14', 'meta', 'overview']);
-  for (const path of ['/analytics', '/cuisine-report']) {
-    const page = await req('GET', path);
+  {
+    const page = await req('GET', '/analytics');
     assert.equal(page.status, 200);
     assert.ok(page.text.includes('id="ax-app"') && page.text.includes('/app/analytics-app.js'));
+  }
+  // 舊網址 /cuisine-report 改導向靜態模組 /explore/（菜系研究三頁）
+  for (const old of ['/cuisine-report', '/cuisine-report.html']) {
+    const rd = await req('GET', old);
+    assert.equal(rd.status, 301, old + ' 應導向 /explore/');
+    assert.equal(rd.headers.get('location'), '/explore/');
   }
   console.log('   快照：' + S.overview.total + ' 道、' + S.f13.groups.length + ' 個相近群組、引用食譜 ' + refd.size + ' 道全部存在');
 

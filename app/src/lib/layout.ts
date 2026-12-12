@@ -1,7 +1,7 @@
 import type { AuthContext } from '../types.ts';
 import { esc } from './escape.ts';
 
-const BRAND_MARK =
+export const BRAND_MARK =
   '<svg class="brand-mark" viewBox="0 0 120 88" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
   '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
   '<g transform="rotate(-20 62 30)">' +
@@ -31,13 +31,13 @@ export interface PageOptions {
   ogImage?: string;
 }
 
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   { href: '/week-menu', label: '一週菜單' },
   { href: '/shopping', label: '買菜清單' },
   { href: '/fridge', label: '冰箱找菜' },
   { href: '/seasonings', label: '調味料' },
   { href: '/conversions', label: '量匙換算' },
-  { href: '/cuisine-report', label: '菜系分析' },
+  { href: '/explore/', label: '菜系分析' },
 ];
 
 export function renderPage(opts: PageOptions): string {

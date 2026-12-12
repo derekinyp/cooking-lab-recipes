@@ -83,7 +83,7 @@ export function registerPageRoutes(router: Router): void {
   router.get('/shopping.html', () => redirect('/shopping', 301));
   router.get('/week-menu.html', () => redirect('/week-menu', 301));
   router.get('/fridge.html', () => redirect('/fridge', 301));
-  router.get('/cuisine-report.html', () => redirect('/cuisine-report', 301));
+  router.get('/cuisine-report.html', () => redirect('/explore/', 301));
   // 「最新食譜」已移除：舊網址一律轉回首頁
   router.get('/new.html', () => redirect('/', 301));
   router.get('/new', () => redirect('/', 301));
@@ -656,14 +656,15 @@ ${cookLogPanel}
     return html(
       renderPage({
         title: '菜系分析｜振達廚房',
-        activePath: '/cuisine-report',
+        activePath: '/analytics',
         auth,
         body,
         scripts: ['/app/analytics-app.js'],
       })
     );
   };
-  router.get('/cuisine-report', analyticsPage);
+  // 「菜系分析」改由靜態模組 /explore/（菜系研究三頁）承接；舊網址導過去。D1 快照版保留在 /analytics。
+  router.get('/cuisine-report', () => redirect('/explore/', 301));
   router.get('/analytics', analyticsPage);
 
   // 7. 調味料頁
