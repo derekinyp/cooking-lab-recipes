@@ -27,6 +27,9 @@ per_ingredient:
   - {concept: ing/bacon, unit: tsp, g: 2.5, precision: usda, basis: 培根碎 1 大匙約 7.5 g（USDA 培根碎）÷ 3}
   - {concept: ing/scallion, unit: pack, g: 100, precision: estimate, basis: 市售蔥 1 包約 100 g（4 根）；同 shopping_merge.yaml 蔥那組的 pack 換算}
   - {concept: ing/scallion, unit: handful, g: 50, precision: estimate, basis: 蔥 1 小把約 50 g（2 根）；同 shopping_merge.yaml 蔥那組的 handful 換算}
+  - {concept: ing/dill_pickle, unit: piece, g: 65, precision: usda, basis: 酸小黃瓜 1 條（medium dill pickle）約 65 g（USDA）；德式牛肉捲以條計、拉可雷特烤起司以公克計，合併時換算}
+  - {concept: ing/leek, unit: stalk, g: 89, precision: usda, basis: 韭蔥 1 根約 89 g（同 unit_conv.yaml 韭蔥 piece，USDA）；根特奶油燉雞以根計}
+  - {concept: ing/parsley, unit: stalk, g: 1, precision: usda, basis: 巴西里 1 小枝約 1 g（USDA 10 sprigs＝10 g）；根特奶油燉雞以枝計}
   - {concept: ing/parsley, unit: handful, g: 30, precision: estimate, basis: 平葉巴西里 1 小把（small bunch）約 30 g（約 8 大匙切碎）}
   - {concept: ing/chive, unit: tbsp, g: 3, precision: usda, basis: 細香蔥切碎 1 大匙約 3 g（USDA）；用來把公克換成大匙}
   - {concept: ing/fresh_rosemary, unit: tbsp, g: 1.7, precision: usda, basis: 新鮮迷迭香 1 大匙約 1.7 g（USDA）}

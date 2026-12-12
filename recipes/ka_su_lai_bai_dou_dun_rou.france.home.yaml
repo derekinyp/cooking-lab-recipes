@@ -1,0 +1,266 @@
+schema_version: '1.0'
+recipe:
+  id: ka_su_lai_bai_dou_dun_rou.france.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ka_su_lai_bai_dou_dun_rou
+  name:
+    zh_hant: 卡蘇萊白豆燉肉
+    zh_hans: 卡苏莱白豆炖肉
+    en: "Cassoulet, Home Style"
+  variant: 家常版
+  summary: 乾白腰豆隔夜泡發後與豬五花肉塊、帶皮蒜球、百里香與月桂葉在厚底湯鍋慢燉至豆芯軟綿，再將乾煎逼油的鴨腿肉、香腸與蒜香鴨油膏拌入湯鍋，淋上白酒小火續燉超過兩小時，最後撒上平底鍋奶油炒脆的麵包粉趁熱享用。
+  cuisine:
+  - {id: cuisine/french, basis: "法國西南部朗格多克地區代表名菜「卡蘇萊」，以白豆、鴨肉、香腸與豬肉慢燉而成，屬經典法式燉菜。", claim: primary, evidence: S1}
+  - {id: region/france, basis: "源自法國西南部的傳統家常燉鍋料理，以當地材料與台灣超市易取得的食材調整為湯鍋與平底鍋版本。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源為 6–8 人份（800g 乾豆、1kg 豬五花），考量台灣家庭湯鍋容量與 4 人份食量，白豆、豬五花、白酒與麵包粉等比例取半量換算為 4 人份；鴨腿肉與香腸則依 4 人分食需求調整為 2 支帶皮鴨腿與 4 條生香腸。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "How to make cassoulet – recipe | Felicity Cloake's Masterclass"
+    url: "https://www.theguardian.com/food/2025/feb/05/how-to-make-cassoulet-recipe-felicity-cloake"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整列有乾白腰豆、豬五花、油封鴨腿、土魯斯香腸、洋蔥、整顆蒜球與蒜瓣、百里香、月桂葉、白酒與麵包粉份量及步驟；本食譜依 4 人份換算並改為全程瓦斯爐湯鍋與平底鍋做法。"
+  - id: S2
+    title: "French cassoulet (Raymond Blanc) | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/raymond-blancs-cassoulet"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其煮豆煮滾後撈除表面浮沫（skim off the scum）去雜質的手法，以及燉豆需隨時保持濃稠濕潤狀態的細節；份量不混用。"
+  - id: S3
+    title: "How to cook the perfect cassoulet | The Guardian"
+    url: "https://www.theguardian.com/lifeandstyle/wordofmouth/2014/mar/19/how-to-cook-perfect-cassoulet"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其若忘記隔夜泡豆時可煮滾後浸泡 40 分鐘的應急法，以及炒香麵包粉後鋪於表面增添酥脆口感的作法；份量不混用。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_dried_white_beans
+  concept: ing/dried_white_beans
+  label: 乾白腰豆（大白豆）
+  role: 主料
+  qty: {value: 400, unit: g, raw_text: "800g dried haricot beans", evidence: S1, status: inferred, note: "補寫依據：主來源為 6–8 人份（800g），依 4 人份取半量換算為 400 公克（約 2 量米杯）；台灣雜糧行或進口超市可買到乾白腰豆或大白豆，亦可改用 2 罐（瀝乾重約 800 公克）罐頭白腰豆省去泡豆。"}
+- id: i_pork_belly
+  concept: ing/pork_belly
+  label: 豬五花肉（或豬肩肉）
+  role: 主料
+  qty: {value: 500, unit: g, raw_text: "1kg bone-in pork belly, or lamb breast", evidence: S1, status: inferred, note: "補寫依據：主來源為 6–8 人份（1kg），依 4 人份取半量換算為 500 公克去骨豬五花肉或豬肩肉切塊（約 1 斤多一點、兩個手掌大小）。"}
+- id: i_duck_leg
+  concept: ing/duck_leg
+  label: 帶皮鴨腿肉
+  role: 主料
+  qty: {value: 2, unit: piece, raw_text: "2 confit duck legs, plus their fat", evidence: S1, status: inferred, note: "補寫依據：主來源 6–8 人份使用 2 支油封鴨腿與鴨油；台灣超市買不到現成油封鴨腿，改用 2 支帶皮生鮮鴨腿肉（約 450 公克）先小火乾煎逼出鴨油並煎熟，亦可改用 2 片去骨雞腿肉加 2 大匙食用油替代，或用原本的油封鴨腿。"}
+- id: i_sausage
+  concept: ing/sausage
+  label: 豬肉生香腸（德式或義式）
+  role: 主料
+  qty: {value: 4, unit: piece, raw_text: "4 garlicky Toulouse sausages", evidence: S1, status: inferred, note: "補寫依據：主來源 6–8 人份使用 4 條較粗大的法國土魯斯香腸，台灣超市常見的德式或義式無煙燻生香腸較細小，4 人份正好用 4 條（約 250–300 公克，每人 1 條）；亦可用原本的土魯斯香腸。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 onion, peeled and halved", evidence: S1, status: sourced}
+- id: i_garlic_head
+  concept: ing/garlic
+  label: 整顆蒜球（帶皮）
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 head of garlic, left whole and unpeeled, plus 4 peeled garlic cloves, roughly chopped", evidence: S1, status: sourced}
+- id: i_garlic_cloves
+  concept: ing/garlic
+  label: 蒜瓣（去皮切碎用）
+  role: 香料
+  qty: {value: 4, unit: clove, raw_text: "1 head of garlic, left whole and unpeeled, plus 4 peeled garlic cloves, roughly chopped", evidence: S1, status: sourced}
+- id: i_thyme
+  concept: ing/thyme
+  label: 新鮮百里香
+  role: 香料
+  qty: {value: 2, unit: stalk, raw_text: "2 fresh thyme sprigs", evidence: S1, status: sourced, note: "補寫依據：若超市買不到新鮮百里香，可改用 1 小匙乾百里香。"}
+- id: i_bay_leaf
+  concept: ing/bay_leaf
+  label: 月桂葉
+  role: 香料
+  qty: {value: 1, unit: piece, raw_text: "1 bay leaf", evidence: S1, status: sourced}
+- id: i_white_wine
+  concept: ing/dry_white_wine
+  label: 不甜白酒
+  role: 液體
+  qty: {value: 150, unit: ml, raw_text: "300ml white wine", evidence: S1, status: inferred, note: "補寫依據：主來源為 6–8 人份（300ml），依 4 人份取半量換算為 150 毫升（約大半杯）。"}
+- id: i_breadcrumbs
+  concept: ing/breadcrumbs
+  label: 細麵包粉
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: "120g dried breadcrumbs", evidence: S1, status: inferred, note: "補寫依據：主來源為 6–8 人份（120g），依 4 人份取半量換算為 60 公克（約半碗）。"}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油（炒麵包粉用）
+  role: 油脂
+  qty: {value: 20, unit: g, raw_text: null, evidence: null, status: inferred, note: "補寫依據：台灣家庭不進烤箱烤脆殼，改在平底鍋用約 1.5 大匙（20 公克）奶油將麵包粉炒到金黃酥脆。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: "Salt and black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源只寫「Salt and black pepper」，因香腸本身帶鹹味，先估 1 小匙，起鍋前試味道再增減。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 適量, raw_text: "Salt and black pepper", evidence: S1, status: inferred, note: "補寫依據：主來源只寫「Salt and black pepper」，依 4 人份估算約半小匙現磨黑胡椒。"}
+- id: i_water_soak
+  concept: ing/water_cold
+  label: 冷水（泡豆用）
+  role: 液體
+  qty: {qualitative: 蓋過豆面約三倍水量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源要求用冷水蓋過乾豆浸泡至少 8 小時，豆子會吸水膨脹至兩倍大，需用足量冷水。"}
+- id: i_water_cook
+  concept: ing/water_cold
+  label: 冷水（燉豆用）
+  role: 液體
+  qty: {value: 1200, unit: ml, qualitative: 蓋過豆面約3公分, raw_text: "Pour in cold water to cover by about 3cm", evidence: S1, status: inferred, note: "補寫依據：主來源寫冷水蓋過豆面約 3 公分，依 400 公克泡發後白豆在深湯鍋的液面高度估約 1200 毫升（約 5 碗）。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水（防焦底補充用）
+  role: 液體
+  optional: true
+  qty: {value: 1, unit: bowl, raw_text: null, evidence: null, status: inferred, note: "補寫依據：後段長時間在湯鍋小火慢燉時，若湯汁收得過乾或快見底，沿鍋邊補入半碗至一碗熱水防焦底。"}
+states:
+- {id: s_beans_soaked, label: 隔夜泡發並瀝乾的白腰豆, role: intermediate}
+- {id: s_pork_prepped, label: 擦乾切塊的豬五花肉, role: intermediate}
+- {id: s_aromatics_prepped, label: 備好的洋蔥、整顆蒜球與香草, role: intermediate}
+- {id: s_garlic_chopped, label: 切碎的生蒜末, role: intermediate}
+- {id: s_beans_pork_simmered, label: 第一段燉熟的白豆與豬五花, role: intermediate}
+- {id: s_duck_seared, label: 煎至皮脆熟透的鴨腿肉, role: intermediate}
+- {id: s_duck_fat, label: 鍋中逼出的熱鴨油, role: intermediate}
+- {id: s_meats_browned_cut, label: 煎香切塊的鴨腿肉與香腸, role: intermediate}
+- {id: s_rendered_duck_fat, label: 盛出備用的鴨油, role: intermediate}
+- {id: s_beans_pork_drained, label: 挑除香料並瀝出的白豆與豬五花, role: intermediate}
+- {id: s_bean_broth, label: 保留的原鍋燉豆高湯, role: intermediate}
+- {id: s_garlic_cooked, label: 燉軟的整顆蒜球, role: intermediate}
+- {id: s_garlic_fat_paste, label: 燉蒜與生蒜混合的蒜香鴨油膏, role: intermediate}
+- {id: s_cassoulet_simmered, label: 湯鍋慢燉濃稠的卡蘇萊白豆燉肉, role: intermediate}
+- {id: s_toasted_breadcrumbs, label: 奶油炒至金黃酥脆的麵包粉, role: intermediate}
+- {id: s_final, label: 卡蘇萊白豆燉肉, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 乾白腰豆簡單淘洗挑掉壞豆後放入深碗，倒入蓋過豆面約三倍高度的冷水浸泡隔夜（至少 8 小時）至豆粒膨脹飽滿，隔天倒掉泡豆水瀝乾備用
+  inputs: [i_dried_white_beans, i_water_soak]
+  outputs: [s_beans_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 28800, raw: "soak for at least eight hours", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 白腰豆大小與飽滿度, target: 吸飽水分膨脹至原本兩倍大，豆皮舒展沒有皺褶, method: 目測}
+  note: "補寫依據：主來源明確寫泡豆至少 8 小時；若使用罐頭白腰豆可省略此步，直接瀝乾沖去罐頭黏液備用。"
+- id: a2
+  technique: tech/cut
+  term: 豬五花肉不沖洗，用廚房紙巾徹底擦乾表面後切成約 4 公分大塊；洋蔥去皮對切；整顆蒜球拍去最外層鬆散老皮保留完整；另外 4 瓣蒜頭去皮切粗末；百里香與月桂葉洗淨備用
+  inputs: [i_pork_belly, i_onion, i_garlic_head, i_garlic_cloves, i_thyme, i_bay_leaf]
+  outputs: [s_pork_prepped, s_aromatics_prepped, s_garlic_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豬肉表面與切塊大小, target: 肉塊表面乾爽不濕滑、大小均勻好入口，蒜末與香料分開放妥, method: 目測}
+  note: "補寫依據：來源未標備料切菜時間，依一般家庭擦乾切塊、剝蒜與切洋蔥估約 10 分鐘。"
+- id: a3
+  technique: tech/simmer_covered
+  term: 將泡發白豆放入厚底湯鍋，加入洋蔥、整顆帶皮蒜球、百里香、月桂葉與豬五花肉塊，倒入冷水蓋過豆面約 3 公分；開大火煮滾後撈除表面浮沫，蓋上鍋蓋轉小火慢燉 1.5 小時，中途約 45 分鐘開蓋輕拌一次鍋底防黏鍋
+  inputs: [s_beans_soaked, s_pork_prepped, s_aromatics_prepped, i_water_cook]
+  outputs: [s_beans_pork_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Cover and simmer for about two hours, until the beans are just tender", evidence: S1}
+    duration: {min_s: 5400, max_s: 5400, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 白腰豆與豬五花, target: 白豆咬下軟綿但外型仍完整不爛糊，筷子能輕鬆穿透豬五花肉塊、切開中心不見粉紅, method: 試吃一顆與筷子測試}
+  note: "補寫依據：主來源 800 公克乾豆與帶骨大塊五花肉燉約 2 小時；本案減半為 400 公克乾豆且豬肉已切塊，第一段先煮滾撇浮沫並加蓋小火燉 90 分鐘（1.5 小時），再加上後續合燉 45 分鐘，總燉煮時間達 2 小時 15 分鐘；撈浮沫細節取自 S2。"
+- id: a4
+  technique: tech/render
+  term: 燉豆期間，帶皮鴨腿肉不沖洗、用紙巾徹底擦乾；平底鍋冷鍋將鴨皮朝下放入，開中小火慢慢逼出鴨油，為防油花噴濺可將鍋蓋斜靠半蓋擋油；煎至鴨皮金黃酥脆後翻面續煎至肉面金黃熟透，夾起鴨腿放入盤中，鍋內保留鴨油
+  inputs: [i_duck_leg]
+  outputs: [s_duck_seared, s_duck_fat]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 900, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鴨皮色澤與鴨肉熟度, target: 鴨皮呈金黃酥脆且逼出約半碗鴨油，筷子能輕鬆穿透鴨腿最厚處、切開中心不見粉紅且肉汁清澈, method: 目測與筷子測試}
+  note: "補寫依據：主來源直接將現成油封鴨腿中大火煎脆皮；台灣版改用生鮮帶皮鴨腿，需冷鍋中小火慢煎約 15 分鐘才能充分逼油並確保鴨肉全熟，並加入擦乾與鍋蓋半蓋防噴濺提醒。"
+- id: a5
+  technique: tech/pan_fry
+  term: 生香腸不沖洗、用紙巾擦乾並用牙籤輕刺兩三個小孔防爆裂，放入同一個平底鍋借鍋中熱鴨油中火煎至表面金黃焦香且中心熟透後夾起，並將鍋內多餘鴨油倒入碗中備用；鴨腿與香腸稍涼後，鴨腿肉剝切大塊（去骨）、香腸切成約 3 公分厚段
+  inputs: [s_duck_seared, s_duck_fat, i_sausage]
+  outputs: [s_meats_browned_cut, s_rendered_duck_fat]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 480, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香腸表面與肉類切塊, target: 香腸外皮上色微焦、切開中心已熟透不見生肉粉紅，鴨肉與香腸都切分好大小, method: 目測}
+  note: "補寫依據：主來源於步驟 4 煎香腸並待涼切塊剝肉，未寫秒數；香腸煎熟與稍涼切塊合計約 8 分鐘。"
+- id: a6
+  technique: tech/drain
+  term: 白豆燉好後，先夾除丟棄鍋中的洋蔥、百里香與月桂葉，夾出整顆燉軟的蒜球放到碗裡；接著用濾盆架在大碗上將白豆與豬五花瀝乾，底下過濾出的燉豆高湯完整保留備用
+  inputs: [s_beans_pork_simmered]
+  outputs: [s_beans_pork_drained, s_bean_broth, s_garlic_cooked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 豆料與高湯, target: 香草與洋蔥已挑除，豆肉與燉豆高湯分開盛妥，整顆熟蒜球已取出, method: 目測}
+  note: "補寫依據：主來源步驟 5 挑料與保留煮豆湯汁，依實際操作估約 3 分鐘。"
+- id: a7
+  technique: tech/crush
+  term: 將整顆燉軟的蒜球從蒂頭擠出軟綿蒜肉放入碗中，加入 4 瓣生蒜末與 3 大匙備用的鴨油，用湯匙背壓碎拌勻成濃香的蒜香鴨油膏
+  inputs: [s_garlic_cooked, s_garlic_chopped, s_rendered_duck_fat]
+  outputs: [s_garlic_fat_paste]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 蒜膏質地, target: 熟蒜完全壓成泥並與生蒜末、鴨油均勻融合, method: 目測}
+  note: "補寫依據：主來源步驟 6 將熟蒜擠出與 4 瓣生蒜、4 大匙鴨油壓成膏，因 4 人份取 3 大匙鴨油即可，壓拌約 3 分鐘。"
+- id: a8
+  technique: tech/dun
+  term: 空湯鍋底部先抹一小匙蒜香鴨油膏，放入白豆、豬五花、鴨肉塊、香腸段與剩餘蒜香鴨油膏輕輕拌勻，沿鍋邊倒入白酒防噴濺，再倒入保留的燉豆高湯至剛好淹過豆面，撒入鹽與黑胡椒；中火煮到微微冒泡後轉最小火，不蓋鍋或半蓋慢燉 45 分鐘，每 15 分鐘輕輕翻攪鍋底一次防焦底，若湯汁收乾低於豆面就沿鍋邊補半碗熱水或餘下高湯
+  inputs: [s_beans_pork_drained, s_meats_browned_cut, s_garlic_fat_paste, s_bean_broth, i_white_wine, i_salt, i_black_pepper, i_water_hot]
+  outputs: [s_cassoulet_simmered]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: "you can cook this on a low heat on the hob, if you prefer", evidence: S1}
+    duration: {min_s: 2700, max_s: 2700, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯汁濃稠度與鍋底, target: 湯汁收濃成乳白帶金奶油亮的稠汁、剛好包裹住豆粒，鍋底滑順沒有沾黏焦痕, method: 目測與鍋鏟刮底手感}
+  - {observe: 肉類與白豆口感, target: 肉塊軟嫩一撥即開、中心全熟無粉紅，白豆綿密濃香, method: 筷子測試與試吃}
+  note: "補寫依據：主來源寫可改在爐上小火慢燉（取代進烤箱兩小時），考量家用湯鍋瓦斯爐直火蒸發較快，設定微火慢燉 45 分鐘並補寫每 15 分鐘刮底攪拌與補熱水防焦底，合計兩段共燉煮 135 分鐘（2 小時 15 分鐘）。"
+- id: a9
+  technique: tech/stir_fry
+  term: 燉鍋起鍋前 5 分鐘，另取乾淨平底鍋開中小火融化奶油，倒入細麵包粉持續翻炒至呈均勻金黃酥脆、飄出奶香後立即離火
+  inputs: [i_butter, i_breadcrumbs]
+  outputs: [s_toasted_breadcrumbs]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 240, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵包粉色澤與鬆散度, target: 均勻呈金黃褐色、粒粒酥鬆乾爽且無焦黑苦味, method: 目測與聞香}
+  note: "補寫依據：主來源於烤箱烤出表面脆殼，台灣家庭無烤箱改以平底鍋用奶油炒脆麵包粉約 4 分鐘。"
+- id: a10
+  technique: tech/plate
+  term: 湯鍋關火後靜置約 5 分鐘讓湯汁略為收穩，試吃確認鹹度後盛入深盤或直接整鍋上桌，表面撒滿剛炒好的金黃奶油麵包粉趁熱享用
+  inputs: [s_cassoulet_simmered, s_toasted_breadcrumbs]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 表面鋪滿金黃酥脆麵包粉，內層豆肉溫熱濃稠、湯汁油亮, method: 目測}
+  note: "補寫依據：主來源步驟 9 寫出鍋稍放涼至溫熱再上桌，靜置與撒料盛盤約 5 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 溫熱上桌搭配清爽生菜沙拉或歐式麵包；未吃完放涼後密封冷藏，兩天內重新加熱煮滾並適度補水再吃, method: null, evidence: null, note: "補寫依據：含肉類與豆類的濃稠燉菜放涼後易更稠，復熱時建議加少許水小火攪拌煮滾。"}
+  sensory_target: {color: 乳白微金的濃稠豆汁裹著焦香肉塊，表面點綴金黃酥脆麵包粉, taste: 蒜香與鴨油醇厚濃郁，帶白酒清香與百里香草本韻味，鹹香順口, texture: 白腰豆綿密化口卻不散爛，豬五花與鴨腿軟嫩多汁、香腸彈牙，配上頂層酥脆麵包粉層次分明}
+notes: {total_min: '663', time_basis: "補寫依據：隔夜泡豆 480 分鐘（8 小時）＋擦乾切肉與備料 10 分鐘＋第一段加蓋燉豆與五花肉 90 分鐘＋平底鍋煎鴨腿逼油 15 分鐘＋煎香腸與切肉 8 分鐘＋挑除香料瀝湯 3 分鐘＋壓拌蒜香鴨油膏 3 分鐘＋第二段湯鍋合燉 45 分鐘＋奶油炒脆麵包粉 4 分鐘＋靜置撒料盛盤 5 分鐘，合計 663 分鐘；其中煎鴨腿與香腸（23 分鐘）及炒麵包粉（4 分鐘）可在燉煮期間同步並行，當天實際開伙操作約 2.5 小時，屬週末慢燉菜。"}

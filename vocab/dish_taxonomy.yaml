@@ -7,6 +7,7 @@ dishes:
   an_qing_shan_fen_yuan_zi_shao_rou: {course: 主菜}  # 安慶山粉圓子燒肉
   ao_di_li_ping_guo_chao_ma_ling_shu_zuo_pei_gen: {course: 配菜}  # 奧地利蘋果炒馬鈴薯佐培根
   ba_bao_dong_gua_zhong: {course: 湯品}  # 八寶冬瓜盅
+  ba_fa_li_ya_bai_xiang_chang: {course: 主菜}  # 巴伐利亞白香腸
   ba_gong_shan_dou_fu: {course: 配菜}  # 八公山豆腐
   bai_jiu_nai_you_dan_cai: {course: 主菜}  # 白酒奶油淡菜
   bai_zhan_he_tian_ji: {course: 主菜}  # 白斬土雞（閩西做法）
@@ -46,6 +47,7 @@ dishes:
   dan_jiao: {course: 點心}  # 蛋餃
   dan_zao_xia_ren: {course: 主菜}  # 淡糟蝦仁
   danchao_fan: {course: 主食}  # 蛋炒飯
+  de_shi_cui_pi_kao_zhu_jiao: {course: 主菜}  # 德式脆皮烤豬腳
   de_shi_dun_niu_rou: {course: 主菜}  # 德式燉牛肉
   de_shi_ma_ling_shu_sha_la: {course: 涼菜}  # 德式馬鈴薯沙拉
   de_shi_niu_rou_juan: {course: 主菜}  # 德式牛肉捲
@@ -79,6 +81,7 @@ dishes:
   fen_zheng_rou: {course: 主菜}  # 粉蒸肉
   feng_li_xia_qiu: {course: 主菜}  # 鳳梨蝦球
   fengli_kugua_ji: {course: 主菜}  # 鳳梨苦瓜雞
+  fo_lan_de_pi_jiu_dun_niu_rou: {course: 主菜}  # 佛蘭德啤酒燉牛肉
   fo_tiao_qiang: {course: 湯品}  # 佛跳牆
   fu_ding_rou_pian: {course: 湯品}  # 福鼎肉片
   fu_qi_fei_pian: {course: 涼菜}  # 夫妻肺片
@@ -96,6 +99,7 @@ dishes:
   ganguo_huacai: {course: 配菜}  # 乾鍋花椰菜
   gaolicai_fan: {course: 主食}  # 高麗菜飯
   gela_zhengdan: {course: 主菜}  # 蛤蜊蒸蛋
+  gen_te_nai_you_dun_ji: {course: 湯品}  # 根特奶油燉雞
   gongbao_jiding: {course: 主菜}  # 宮保雞丁
   gu_lao_rou: {course: 主菜}  # 咕咾肉
   guan_dong_zhu: {course: 主菜}  # 關東煮
@@ -159,6 +163,7 @@ dishes:
   jirou_fan: {course: 主食}  # 雞肉飯
   jiu_cai_he_zi: {course: 主食}  # 韭菜盒子
   jiu_zhuan_da_chang: {course: 主菜}  # 九轉大腸
+  ka_su_lai_bai_dou_dun_rou: {course: 主菜}  # 卡蘇萊白豆燉肉
   kai_sa_sha_la: {course: 涼菜}  # 凱薩沙拉
   kai_shui_bai_cai: {course: 主菜}  # 開水白菜
   ke_jia_pen_cai: {course: 主菜}  # 客家盆菜
@@ -168,8 +173,10 @@ dishes:
   kong_fu_yi_pin_guo: {course: 主菜}  # 孔府一品鍋
   kun_shan_ao_zao_mian: {course: 主食}  # 紅油爆魚麵（昆山奧灶麵）
   la_jiao_chao_rou: {course: 主菜}  # 辣椒炒肉
+  la_ke_lei_te_kao_qi_si: {course: 主菜}  # 拉可雷特烤起司
   la_wei_he_zheng: {course: 主菜}  # 臘味合蒸
   la_zi_ji: {course: 主菜}  # 辣子雞
+  lai_yin_suan_wei_dun_niu_rou: {course: 主菜}  # 萊茵酸味燉牛肉
   lan_hu_shan_si: {course: 主菜}  # 爛糊鱔絲
   le_shan_bo_bo_ji: {course: 涼菜}  # 樂山缽缽雞
   lei_gong_ya: {course: 主菜}  # 雷公鴨
@@ -254,6 +261,7 @@ dishes:
   ruan_dou_chang_yu: {course: 主菜}  # 軟兜長魚
   rui_dian_rou_wan: {course: 主菜}  # 瑞典肉丸
   rui_shi_qi_si_guo: {course: 主菜}  # 瑞士起司鍋
+  rui_shi_shu_bing: {course: 配菜}  # 瑞士薯餅
   rui_shi_su_li_shi_xiao_niu_rou: {course: 主菜}  # 瑞士蘇黎世小牛肉
   san_he_mi_jiao: {course: 主食}  # 三河米餃
   sanbei_ji: {course: 主菜}  # 三杯雞

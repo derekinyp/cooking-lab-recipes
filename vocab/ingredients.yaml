@@ -861,3 +861,8 @@ concepts:
   - {id: ing/native_chicken, zh: 土雞, note: "石耳燉土雞 2026-12-12；放山雞、仿土雞，買不到可用一般雞腿或半隻雞"}
   - {id: ing/mucor_starter_powder, zh: 腐乳麴, alt: [毛黴菌粉, 毛霉菌粉], note: "徽州毛豆腐 2026-12-12；毛霉菌種，網路或發酵材料行可買"}
   - {id: ing/licorice_water, zh: 甘草水, note: "醉糟雞 2026-12-12；甘草片煮成的水"}
+  - {id: ing/weisswurst, zh: 德式白香腸, alt: [慕尼黑白香腸, Weißwurst], note: "巴伐利亞白香腸 2026-12-12；德國香腸專賣店或進口超市冷凍櫃有賣，買不到可改德式原味香腸"}
+  - {id: ing/pretzel, zh: 德式扭結麵包, alt: [德式結麵包, Brezel], note: "巴伐利亞白香腸 2026-12-12；麵包店或進口超市有賣，買不到可改小餐包"}
+  - {id: ing/digestive_biscuit, zh: 消化餅, alt: [消化餅乾], note: "萊茵酸味燉牛肉 2026-12-12；代替德國醬汁用薑餅（Printen），超市餅乾區"}
+  - {id: ing/pickled_silverskin_onion, zh: 醃漬小洋蔥, alt: [醃小洋蔥, 珍珠洋蔥醃漬], note: "拉可雷特烤起司 2026-12-12；進口超市罐頭區，買不到可省略或多放酸小黃瓜"}
+  - {id: ing/belgian_dark_beer, zh: 比利時深色啤酒, alt: [比利時黑啤酒, 修道院啤酒], broader: ing/beer, note: "佛蘭德啤酒燉牛肉 2026-12-12；量販店進口啤酒區，買不到可用一般黑啤酒加 1 小匙黑糖"}

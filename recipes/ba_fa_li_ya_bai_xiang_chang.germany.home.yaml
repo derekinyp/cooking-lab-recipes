@@ -1,0 +1,126 @@
+schema_version: '1.0'
+recipe:
+  id: ba_fa_li_ya_bai_xiang_chang.germany.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ba_fa_li_ya_bai_xiang_chang
+  name:
+    zh_hant: 巴伐利亞白香腸
+    zh_hans: 巴伐利亚白香肠
+    en: "Munich Weisswurst Breakfast, Home Style"
+  variant: 家常版
+  summary: 買現成德式白香腸不沖洗、不刺破腸衣，直接放入燒至將滾未滾、停止翻騰的微鹽熱水中微火泡熱約十分鐘至整條鼓起、中心燙口，搭配德式甜芥末醬與德式扭結麵包趁熱享用，吃時劃開腸衣只吃細嫩內餡。
+  cuisine:
+  - {id: cuisine/german, basis: "慕尼黑傳統白香腸早餐（Weißwurstfrühstück），以熱水泡熱白香腸配甜芥末與扭結麵包，屬經典巴伐利亞飲食", claim: primary, evidence: S1}
+  - {id: region/germany, basis: "源自德國慕尼黑一帶的家常早午餐吃法，家庭版採用台灣買得到的現成德式白香腸", claim: primary, evidence: S1}
+  servings: {value: 4, status: sourced, note: "主來源標示 Portionen4 Personen，4人份依每人2條白香腸、1個扭結麵包估算"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Weißwurstfrühstück – Weißwürste richtig zubereiten und essen | Oberpfalz Beef"
+    url: "https://www.oberpfalz-beef.de/magazin/weisswurstfruehstueck/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整列出4人份材料與做法（8–12 Weißwürste、4–8 Brezn frisch、süßer Senf、1 TL Salz fürs Wasser，燒水後離火待不冒泡再泡約10分鐘）"
+  - id: S2
+    title: "Weißwurst kochen: So gelingt die bayerische Weißwurst garantiert | Bayernpur"
+    url: "https://bayernpur.de/weisswurst-kochen-2/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照用水量（1.5公升水配1–2小匙鹽）、半蓋鍋蓋與不可刺破腸衣的細節"
+  - id: S3
+    title: "Weißwürste zubereiten – Tipps für das bayerische Weißwurstfrühstück | eat.de"
+    url: "https://eat.de/magazin/weisswurst-zubereiten/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照腸衣鼓起飽滿的完成判斷、不可下鍋煎以及刀叉縱切剝除腸衣的吃法"
+  extracted_by: [gemini]
+ingredients:
+- id: i_weisswurst
+  concept: ing/weisswurst
+  label: 德式白香腸
+  role: 主料
+  qty: {value: 8, unit: piece, raw_text: "8–12 Weißwürste", evidence: S1, status: sourced, note: "主來源4人份寫8–12條，取每人2條共8條；台灣若找不到白香腸，可改用超市賣的德式原味香腸替代"}
+- id: i_brezel
+  concept: ing/pretzel
+  label: 德式扭結麵包
+  role: 輔料
+  qty: {value: 4, unit: piece, raw_text: "4–8 Brezn frisch", evidence: S1, status: sourced, note: "主來源4人份寫4–8個，取每人1個共4個；買不到時可用台灣麵包店的小餐包替代"}
+- id: i_sweet_mustard
+  concept: ing/german_mustard
+  label: 德式甜芥末醬
+  role: 調料
+  qty: {value: 4, unit: tbsp, qualitative: 適量, raw_text: "süßer Senf", evidence: S1, status: inferred, note: "補寫依據：主來源僅寫 süßer Senf 未標明確份量，依4人份每人約1大匙估算4大匙；買不到可用顆粒芥末加少許蜂蜜調勻"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: "Reichlich Wasser in einem großen Topf zum Kochen bringen", evidence: S1, status: inferred, note: "補寫依據：主來源只寫足量清水，依8條香腸放入湯鍋需完全淹過腸身，參考對照來源S2估算約1500毫升（約6杯水）"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 TL Salz fürs Wasser", evidence: S1, status: sourced}
+states:
+- {id: s_simmering_water, label: 將滾未滾的平靜微鹽熱水, role: intermediate}
+- {id: s_poached_sausage, label: 泡熱鼓起的德式白香腸, role: intermediate}
+- {id: s_bread_mustard_ready, label: 回溫的扭結麵包與分裝好的甜芥末醬, role: intermediate}
+- {id: s_final, label: 巴伐利亞白香腸早餐, role: final}
+actions:
+- id: a1
+  technique: tech/boil_water
+  term: 湯鍋倒入能完全淹過香腸的水並加鹽，開中大火燒到鍋底冒出細小氣泡、水面將滾未滾時，立刻轉成微火讓水面平靜；若不小心煮到沸騰，先關火靜置讓水面停止翻滾
+  inputs: [i_water, i_salt]
+  outputs: [s_simmering_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_high, raw: "zum Kochen bringen", evidence: S1}
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 鍋內水面, target: 鍋底冒細泡、水面冒熱氣但完全不翻滾冒泡, method: 目測}
+  note: "補寫依據：來源未寫燒水秒數，6杯水（約1500毫升）中大火燒至將滾未滾約需5–7分鐘；家常瓦斯爐不用溫度計，改以目測鍋底細泡與水面平靜控制水溫"
+- id: a2
+  technique: tech/poach
+  term: 德式白香腸不沖洗、不刺破腸衣，輕輕放入平靜的熱水中（水位須蓋過香腸），鍋蓋半蓋保持微火泡熱約10分鐘，全程不可讓水沸騰
+  inputs: [s_simmering_water, i_weisswurst]
+  outputs: [s_poached_sausage]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/very_low, raw: "Das Wasser darf nicht kochen", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "etwa 10 Minuten ziehen lassen", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 水面與腸衣, target: 全程不冒泡翻滾，腸衣完整沒有裂開, method: 目測}
+  - {observe: 白香腸外觀與中心熱度, target: 香腸整條鼓起飽滿、呈乳白微亮，先取一條切一小角確認中心燙口無冷芯, method: 目測與試切}
+  note: "補寫依據：浸泡10分鐘取自S1；半蓋鍋蓋與不刺破腸衣參考S2，微火控溫與完整鼓起外觀參考S3；若香腸從冷藏直接下鍋可多泡2–3分鐘"
+- id: a3
+  technique: tech/reheat
+  term: 泡香腸期間在另一口爐用平底鍋不放油、開小火，將德式扭結麵包乾烙回溫（剛買來的常溫新鮮麵包可省略），同時將德式甜芥末醬分裝到小沾碟
+  inputs: [i_brezel, i_sweet_mustard]
+  outputs: [s_bread_mustard_ready]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, is_guide: true, status: inferred}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 扭結麵包, target: 外層微溫帶脆、內部柔軟不乾焦, method: 手觸與目測}
+  - {observe: 甜芥末醬, target: 已分裝進個人沾碟, method: 目測}
+  note: "補寫依據：家常廚房無烤箱，改在另一口爐用平底鍋乾烙回溫約2–3分鐘，與泡香腸步驟平行進行"
+- id: a4
+  technique: tech/plate
+  term: 將泡好的德式白香腸連同少許原鍋熱水盛入深湯碗保溫，搭配德式扭結麵包與甜芥末醬一起趁熱上桌
+  inputs: [s_poached_sausage, s_bread_mustard_ready]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餐碗配置, target: 白香腸浸在深碗熱水中保溫、腸衣完整，與麵包及甜芥末一同端上桌, method: 目測}
+  note: "補寫依據：S1寫連同熱水盛入深碗搭配麵包與甜芥末上桌，盛碗約1–2分鐘"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱剝除腸衣食用；泡完熱水未吃完的放涼後密封冷藏，一兩天內用微滾以下熱水泡熱燙口再吃, method: null, evidence: null, note: "補寫依據：白香腸放涼後腸衣會緊貼肉餡且較難剝，建議趁熱連同原鍋熱水盛碗保溫；剩餘香腸須冷藏並徹底加熱"}
+  sensory_target: {color: 香腸乳白微亮、扭結麵包深褐帶粗鹽粒, taste: 肉餡淡雅清香帶巴西里與檸檬辛香，配甜芥末微甜開胃, texture: 內餡細嫩多汁不乾柴，扭結麵包外韌內軟}
+notes: {total_min: '16', time_basis: "補寫依據：湯鍋燒水至將滾未滾約 5 分鐘＋微火泡熱白香腸 10 分鐘（期間另一口爐同步以平底鍋回溫扭結麵包並分裝甜芥末醬約 2 分鐘，平行操作不重複加總）＋盛碗上桌 1 分鐘，合計約 16 分鐘，屬 20 分鐘內的快手週末早餐。"}

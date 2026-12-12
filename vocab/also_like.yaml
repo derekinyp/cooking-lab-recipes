@@ -53,6 +53,10 @@ dishes:
     recs:
     - slug: dong_gua_wan_zi_tang
       score: 0.349
+  ba_fa_li_ya_bai_xiang_chang:
+    layer: supplementary
+    group: 9
+    recs: []
   ba_gong_shan_dou_fu:
     layer: supplementary
     group: 4
@@ -2415,6 +2419,12 @@ dishes:
       score: 4
     - slug: gaolicai_fan
       score: 4
+  de_shi_cui_pi_kao_zhu_jiao:
+    layer: supplementary
+    group: 3
+    recs:
+    - slug: zhu_jiao_jiang
+      score: 0.321
   de_shi_dun_niu_rou:
     layer: supplementary
     group: 1
@@ -3529,6 +3539,20 @@ dishes:
       score: 5
     - slug: mayou_ji
       score: 5
+  fo_lan_de_pi_jiu_dun_niu_rou:
+    layer: supplementary
+    group: 1
+    recs:
+    - slug: steak_au_poivre
+      score: 0.573
+    - slug: de_shi_dun_niu_rou
+      score: 0.54
+    - slug: shou_xi_shao
+      score: 0.535
+    - slug: wei_ye_na_niu_rou_tang_zhu_niu_rou
+      score: 0.525
+    - slug: yi_shi_dun_niu_rou
+      score: 0.487
   fo_tiao_qiang:
     layer: supplementary
     group: 13
@@ -4539,6 +4563,20 @@ dishes:
       score: 4
     - slug: dan_jiao
       score: 4
+  gen_te_nai_you_dun_ji:
+    layer: supplementary
+    group: 5
+    recs:
+    - slug: ying_shi_jiu_cong_ji_rou_dun_guo
+      score: 0.552
+    - slug: ma_la_zai_ji
+      score: 0.487
+    - slug: zhe_zhe_ji
+      score: 0.487
+    - slug: dong_an_zi_ji
+      score: 0.462
+    - slug: fa_shi_dun_ji
+      score: 0.462
   gongbao_jiding:
     layer: main
     group: 5
@@ -7735,6 +7773,12 @@ dishes:
       score: 0.368
     - slug: luo_han_zhai
       score: 0.345
+  ka_su_lai_bai_dou_dun_rou:
+    layer: supplementary
+    group: 9
+    recs:
+    - slug: ying_shi_xiang_chang_ma_ling_shu_ni
+      score: 0.408
   kai_sa_sha_la:
     layer: supplementary
     group: 6
@@ -8081,6 +8125,20 @@ dishes:
       score: 0.442
     - slug: ma_yi_shang_shu
       score: 0.438
+  la_ke_lei_te_kao_qi_si:
+    layer: supplementary
+    group: 9
+    recs:
+    - slug: fa_shi_ju_kao_ma_ling_shu
+      score: 0.45
+    - slug: bi_li_shi_dan_cai_shu_tiao
+      score: 0.432
+    - slug: mei_shi_ma_ling_shu_sha_la
+      score: 0.39
+    - slug: ao_di_li_ping_guo_chao_ma_ling_shu_zuo_pei_gen
+      score: 0.367
+    - slug: yi_shi_ma_ling_shu_mian_ge_da
+      score: 0.345
   la_wei_he_zheng:
     layer: supplementary
     group: 21
@@ -8099,6 +8157,20 @@ dishes:
       score: 0.478
     - slug: sanbei_ji
       score: 0.436
+  lai_yin_suan_wei_dun_niu_rou:
+    layer: supplementary
+    group: 1
+    recs:
+    - slug: yi_shi_dun_niu_rou
+      score: 0.61
+    - slug: hong_jiu_dun_niu_rou
+      score: 0.598
+    - slug: mei_shi_han_bao_pai_zuo_qi_si
+      score: 0.59
+    - slug: de_shi_niu_rou_juan
+      score: 0.585
+    - slug: de_shi_dun_niu_rou
+      score: 0.564
   lan_hu_shan_si:
     layer: supplementary
     group: 0
@@ -12023,6 +12095,20 @@ dishes:
     recs:
     - slug: xi_ban_ya_suan_tang
       score: 0.321
+  rui_shi_shu_bing:
+    layer: supplementary
+    group: 9
+    recs:
+    - slug: ma_ling_shu_ni
+      score: 0.675
+    - slug: ao_di_li_ping_guo_chao_ma_ling_shu_zuo_pei_gen
+      score: 0.667
+    - slug: fa_shi_ju_kao_ma_ling_shu
+      score: 0.625
+    - slug: mei_shi_la_rou_jiang
+      score: 0.575
+    - slug: mei_shi_ma_ling_shu_sha_la
+      score: 0.546
   rui_shi_su_li_shi_xiao_niu_rou:
     layer: supplementary
     group: 0

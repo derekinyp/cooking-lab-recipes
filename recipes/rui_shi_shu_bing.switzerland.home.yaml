@@ -1,0 +1,171 @@
+schema_version: '1.0'
+recipe:
+  id: rui_shi_shu_bing.switzerland.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/rui_shi_shu_bing
+  name:
+    zh_hant: 瑞士薯餅
+    zh_hans: 瑞士薯饼
+    en: "Swiss Rösti, Home Style"
+  variant: 家常版
+  summary: 選用結實的馬鈴薯前一天帶皮水煮至七八分熟，放涼後冷藏一夜讓澱粉定型；隔天去皮刨成粗絲，拌入鹽與少許黑胡椒，在平底鍋中以奶油搭配少許食用油鋪平壓成大圓餅，中小火慢煎至單面金黃酥脆後用大平盤倒扣翻面，再把另一面煎香酥脆。
+  cuisine:
+  - {id: cuisine/swiss, basis: 瑞士國民馬鈴薯料理，伯恩式做法以隔夜帶皮半熟馬鈴薯刨粗絲油煎成外酥內鬆軟的大圓餅。, claim: primary, evidence: S1}
+  - {id: region/switzerland, basis: 源自瑞士伯恩一帶農家傳統餐桌做法，現為瑞士各地代表性家常主食或配菜。, claim: origin_claim, evidence: S1}
+  servings: {value: 4, status: sourced, note: "依 S1 標示 4 人份（作配菜為 4 人份；若搭配煎蛋當主餐約 2–3 人份）。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Rösti - Rezept | Swissmilk"
+    url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/SM2024_DIVE_74/roesti/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，瑞士乳業協會標準食譜，提供 4 人份帶皮預煮馬鈴薯份量、用油與鹽調味比例、盤扣翻面與兩面煎製時間。
+  - id: S2
+    title: "How to cook perfect rösti | The Guardian"
+    url: "https://www.theguardian.com/lifeandstyle/wordofmouth/2011/oct/13/how-to-cook-perfect-rosti"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 佐證：提供馬鈴薯帶皮鹽水煮至微熟後放涼冷藏、再刨粗絲以奶油混合耐高溫油脂煎製與盤扣翻面流程。
+  extracted_by: [gemini]
+ingredients:
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 1000, unit: g, raw_text: "1 kg, Gschwellti vom Vortag", evidence: S1, status: sourced, note: "台灣超市選用質地較結實的褐皮或黃肉馬鈴薯約 5–6 顆中型尺寸（約 1 公斤），全顆帶皮先煮再冷藏。"}
+- id: i_water
+  concept: ing/water
+  label: 水（煮馬鈴薯用）
+  role: 液體
+  qty: {value: 1500, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：S1 直接使用前一天煮好的帶皮熟馬鈴薯；依 S2 帶皮水煮步驟，取可淹過整鍋馬鈴薯的冷水約 1.5 公升。"}
+- id: i_salt_boil
+  concept: ing/salt
+  label: 鹽（煮馬鈴薯用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：依 S2 在冷水煮馬鈴薯時加鹽讓薯肉帶底味，約 1.5 公升水配 1 小匙鹽。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（拌薯絲用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 TL, Salz", evidence: S1, status: sourced}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 調料
+  optional: true
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: Pfeffer, evidence: S1, status: inferred, note: "補寫依據：S1 列 Pfeffer 未寫具體量，1 公斤馬鈴薯絲估約 1/4 小匙現磨黑胡椒，不喜辣味刺激可減量或省略。"}
+- id: i_butter
+  concept: ing/butter
+  label: 無鹽奶油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "3 EL, Bratbutter", evidence: S1, status: inferred, note: "補寫依據：台灣超市不易買到瑞士澄清奶油，改用 2 大匙無鹽奶油搭配 1.5 大匙食用油分兩次下鍋，既保留奶香又不易燒焦；也可直接用原本的澄清奶油。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 1.5, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：搭配無鹽奶油提高發煙點並補足翻面後第二面所需油脂，分兩次各下約 3/4 大匙。"}
+- id: i_butter_finish
+  concept: ing/butter
+  label: 無鹽奶油（起鍋添香用）
+  role: 油脂
+  optional: true
+  qty: {value: 1, unit: tbsp, qualitative: 少許, raw_text: "Butter, zum Verfeinern", evidence: S1, status: inferred, note: "補寫依據：S1 標註起鍋可加奶油小塊添香但未寫份量，估約 1 大匙切成小薄片鋪在剛煎好的薯餅表面，也可省略。"}
+states:
+- {id: s_potato_parboiled, label: 帶皮水煮至七八分熟的馬鈴薯, role: intermediate}
+- {id: s_potato_chilled, label: 放涼並冷藏過夜的熟馬鈴薯, role: intermediate}
+- {id: s_potato_shredded, label: 去皮刨粗絲並拌勻調味的馬鈴薯絲, role: intermediate}
+- {id: s_potato_tossed, label: 在油鍋中拌炒受熱的馬鈴薯絲, role: intermediate}
+- {id: s_rosti_one_side, label: 壓成圓餅煎至底面金黃酥脆的薯餅, role: intermediate}
+- {id: s_rosti_both_sides, label: 倒扣翻面煎至雙面金黃酥脆的薯餅, role: intermediate}
+- {id: s_final, label: 瑞士薯餅, role: final}
+actions:
+- id: a1
+  technique: tech/boil
+  term: 馬鈴薯洗淨表面泥土但不去皮，放入湯鍋中加冷水淹過並加入鹽，中火煮滾後轉中火續煮至七八分熟（筷子可刺入外層但中心仍帶微硬阻力）即關火
+  inputs: [i_potato, i_water, i_salt_boil]
+  outputs: [s_potato_parboiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 1200, max_s: 1500, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯熟度, target: 筷子或竹籤能刺入表層約半公分、中心仍微微帶硬且外皮未裂開糊爛, method: 筷子試刺與目測}
+  note: "補寫依據：S1 直接使用隔夜帶皮熟馬鈴薯；依 S2 帶皮水煮至微熟做法與家庭 5–6 顆中型馬鈴薯大小，中火水煮時間估 20–25 分鐘（取 22 分鐘）。"
+- id: a2
+  technique: tech/rest
+  term: 倒掉熱水把馬鈴薯撈出放入大碗或濾盆攤開晾乾散熱，完全放涼後加蓋放進冰箱冷藏一夜（至少冷藏 2 小時）讓澱粉回凝定型
+  inputs: [s_potato_parboiled]
+  outputs: [s_potato_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 7200, max_s: 28800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯溫度與表面, target: 表面水氣散盡不濕黏、整顆冰涼緊實好握持, method: 目測與手觸}
+  note: "補寫依據：依 S2 冷藏至少 2 小時（7200 秒）與伯恩式傳統冷藏過夜（約 8 小時 / 28800 秒）估算靜置時間。"
+- id: a3
+  technique: tech/cut
+  term: 隔天取出冷藏馬鈴薯用手或小刀輕輕剝去外皮，用大孔刨絲器刨成粗絲放入大碗中，撒上鹽與少許黑胡椒輕手拌勻，不要用力揉捏以免斷碎
+  inputs: [s_potato_chilled, i_salt, i_black_pepper]
+  outputs: [s_potato_shredded]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯絲狀態, target: 呈條條分明的粗絲狀、不結塊成泥，鹽與胡椒均勻分布, method: 目測}
+  note: "補寫依據：S1 未寫刨絲備料時間，依 1 公斤冷馬鈴薯去皮刨絲拌勻速度估 5–8 分鐘（取 6 分鐘）。"
+- id: a4
+  technique: tech/stir_fry
+  term: 平底鍋擦乾後開中小火，放入一半份量的無鹽奶油與食用油融化至微微起泡，倒入馬鈴薯絲鬆散鋪開，邊翻拌邊炒至薯絲均勻沾油微溫
+  inputs: [s_potato_shredded, i_butter, i_cooking_oil]
+  outputs: [s_potato_tossed]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: "bei kleiner bis mittlerer Hitze", evidence: S1}
+    duration: {min_s: 300, max_s: 300, raw: "ca. 5 Minuten", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 馬鈴薯絲受熱, target: 薯絲均勻沾附奶油與油、表面轉亮微熱但不焦黑, method: 目測}
+  note: "補寫依據：火候與時間 5 分鐘直接採用 S1；加入馬鈴薯絲前確認鍋內無生水且冷藏馬鈴薯已晾乾，可避免熱油噴濺。"
+- id: a5
+  technique: tech/pan_fry
+  term: 用鍋鏟把鍋邊散開的薯絲往內推整、輕輕壓平成厚度一致的大圓餅，維持中小火不蓋鍋也不再翻動，耐心煎到底部邊緣焦香金黃酥脆且整塊可隨晃鍋滑動
+  inputs: [s_potato_tossed]
+  outputs: [s_rosti_one_side]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: "bei kleiner bis mittlerer Hitze", evidence: S1}
+    duration: {min_s: 600, max_s: 600, raw: "weitere 10 Minuten", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 薯餅底面與邊緣, target: 鍋緣薯絲呈深金黃色、用鍋鏟輕掀底角呈脆硬金黃餅皮，輕晃平底鍋整塊可滑動不沾黏, method: 目測與晃鍋測試}
+  note: "補寫依據：不蓋鍋再煎 10 分鐘直接採用 S1；輕壓整圓即可，勿壓死成泥以保留內部鬆軟口感。"
+- id: a6
+  technique: tech/pan_fry
+  term: 先將平底鍋暫時離火，取比鍋面稍大的平盤倒蓋在薯餅上，一手戴隔熱手套壓緊盤底、一手穩握鍋柄快速翻轉把薯餅倒扣到盤上；鍋內開小火放進剩下的奶油與食用油融化後，將薯餅從盤面沿鍋邊輕輕滑回鍋中（未煎面朝下），小火不蓋鍋續煎至底面同樣金黃酥脆
+  inputs: [s_rosti_one_side, i_butter, i_cooking_oil]
+  outputs: [s_rosti_both_sides]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "bei kleiner Hitze", evidence: S1}
+    duration: {min_s: 720, max_s: 900, raw: "12-15 Minuten", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 翻面後第二面餅皮, target: 另一面也煎出均勻深金黃色脆殼、輕敲表面發出微脆聲且中心溫熱鬆軟, method: 目測與鍋鏟輕觸}
+  note: "補寫依據：第二面小火續煎 12–15 分鐘直接採用 S1（取 14 分鐘）；依任務安全規範補寫離火蓋盤、一手壓盤一手握柄快速翻轉防燙，以及小火補油後沿鍋邊滑回防噴濺細節。"
+- id: a7
+  technique: tech/plate
+  term: 若想更香醇，關火前在薯餅表面擺上少許奶油薄片融化添香，再將整塊瑞士薯餅滑入大盤中，切塊分食或直接當配菜、配太陽蛋當主食趁熱上桌
+  inputs: [s_rosti_both_sides, i_butter_finish]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 雙面金奶油亮、外皮酥脆內裡鬆軟，趁熱上桌享用, method: 目測}
+  note: "補寫依據：S1 寫起鍋可加奶油小塊再滑上盤面趁熱上桌，盛盤估 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌時機與保存, target: 起鍋後趁酥脆馬上享用；沒吃完的放涼後裝入保鮮盒冷藏，兩天內用平底鍋小火乾煎回熱即可恢復酥脆, method: null, evidence: null, note: "補寫依據：煎好的薯餅放久水氣會讓外殼回軟，現煎現吃最酥香；剩餘冷藏復熱建議用平底鍋乾煎。"}
+  sensory_target: {color: 雙面呈均勻深金黃琥珀色、邊緣微帶焦脆光澤, taste: 馬鈴薯清甜與奶油堅果焦香融合、鹹度適中帶微許黑胡椒香, texture: 外層酥脆咔滋、內層條理分明且鬆軟濕潤}
+notes: {total_min: '179', time_basis: "補寫依據：前一天帶皮水煮馬鈴薯 22 分鐘（20–25 分鐘）＋放涼與冷藏至少 120 分鐘（建議冷藏過夜）＋隔天去皮刨絲拌調味 6 分鐘＋炒鬆薯絲 5 分鐘＋壓餅煎第一面 10 分鐘＋倒扣翻面續煎另一面 14 分鐘（12–15 分鐘）＋添香盛盤 2 分鐘，合計約 179 分鐘；若前一天晚上已煮好冷藏，隔天實際烹調約 37 分鐘，屬週末或隔夜備料家常菜。"}

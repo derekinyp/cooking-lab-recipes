@@ -16,6 +16,10 @@ ba_bao_dong_gua_zhong:
   依據: 總菜單
   細分: 粵菜
   階段: ②
+ba_fa_li_ya_bai_xiang_chang:
+  依據: 批次清單
+  細分: 德國
+  階段: ③
 ba_gong_shan_dou_fu:
   依據: 總菜單
   細分: 徽菜
@@ -232,6 +236,10 @@ dang_gui_ya:
   依據: 批次清單
   細分: ''
   階段: ①
+de_shi_cui_pi_kao_zhu_jiao:
+  依據: 批次清單
+  細分: 德國
+  階段: ③
 de_shi_dun_niu_rou:
   依據: 總菜單
   細分: 德國
@@ -404,6 +412,10 @@ fengli_kugua_ji:
   依據: 總菜單
   細分: ''
   階段: ①
+fo_lan_de_pi_jiu_dun_niu_rou:
+  依據: 批次清單
+  細分: 比利時
+  階段: ③
 fo_tiao_qiang:
   依據: 總菜單
   細分: 閩菜
@@ -476,6 +488,10 @@ gela_zhengdan:
   依據: 總菜單
   細分: ''
   階段: ①
+gen_te_nai_you_dun_ji:
+  依據: 批次清單
+  細分: 比利時
+  階段: ③
 gong_wan_tang:
   依據: 批次清單
   細分: ''
@@ -828,6 +844,10 @@ ka_li_niu_rou:
   依據: 批次清單
   細分: ''
   階段: ①
+ka_su_lai_bai_dou_dun_rou:
+  依據: 批次清單
+  細分: 法國
+  階段: ③
 kai_sa_sha_la:
   依據: 總菜單
   細分: 美國
@@ -880,6 +900,10 @@ la_jiao_chao_rou:
   依據: 批次清單
   細分: 湘菜
   階段: ②
+la_ke_lei_te_kao_qi_si:
+  依據: 批次清單
+  細分: 瑞士
+  階段: ③
 la_wei_he_zheng:
   依據: 總菜單
   細分: 湘菜
@@ -888,6 +912,10 @@ la_zi_ji:
   依據: 總菜單
   細分: 川菜
   階段: ②
+lai_yin_suan_wei_dun_niu_rou:
+  依據: 批次清單
+  細分: 德國
+  階段: ③
 lan_hu_shan_si:
   依據: 總菜單
   細分: 浙菜
@@ -1346,6 +1374,10 @@ rui_dian_rou_wan:
   階段: ③
 rui_shi_qi_si_guo:
   依據: 總菜單
+  細分: 瑞士
+  階段: ③
+rui_shi_shu_bing:
+  依據: 批次清單
   細分: 瑞士
   階段: ③
 rui_shi_su_li_shi_xiao_niu_rou:
