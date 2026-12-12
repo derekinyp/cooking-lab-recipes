@@ -123,7 +123,7 @@ print('== A 資料')
 exp = {s for s, m in models.items() if o_eligible(m)}
 got = {d['s'] for d in data['dishes']}
 ok(got == exp, f'可排的菜和獨立重算不同：多 {sorted(got - exp)[:3]}、缺 {sorted(exp - got)[:3]}')
-print(f'  386 道裡可排 {len(got)} 道（平日 ≤20 分鐘：{sum(1 for d in data["dishes"] if d["t"] <= 20)}；湯 {sum(1 for d in data["dishes"] if d["k"] == "s")}）')
+print(f'  465 道裡可排 {len(got)} 道（平日 ≤20 分鐘：{sum(1 for d in data["dishes"] if d["t"] <= 20)}；湯 {sum(1 for d in data["dishes"] if d["k"] == "s")}）')
 rows = {d['s']: d for d in data['dishes']}
 fam_names = data['fam']
 badf = badk = badp = 0

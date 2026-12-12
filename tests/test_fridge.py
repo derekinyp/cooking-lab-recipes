@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """冰箱找菜頁（F7）驗收：
- A 資料：每道菜的必備主料（含可擇一、可省略、常備不算）與食譜原文逐道比對（386 道）。
+ A 資料：每道菜的必備主料（含可擇一、可省略、常備不算）與食譜原文逐道比對（465 道）。
  B 10 組食材組合：用另一套寫法（直接讀詞表與家族對照檔）算出預期的「可以做／只差 1 樣／差 2 樣」，與網頁的比對結果逐道相同，順序也要符合規則。
  C 人工抽查：照食譜原文手查過的結果，直接寫死在這裡。
  D 同義詞：蕃茄、番茄、西紅柿找到同一個選項、結果完全相同；甘藍＝高麗菜；蛋＝雞蛋。
@@ -244,7 +244,7 @@ with sync_playwright() as p:
         ok('fanqie_chaodan' in dishes_in(pg, 0), f'{label}: 雞蛋＋番茄應該能做番茄炒蛋')
         ok(pg.locator('#fr-quick button', has_text='雞蛋').first.get_attribute('aria-pressed') == 'true', f'{label}: 已加入的常用食材要顯示選取')
         ok('還差：馬鈴薯' in sec(pg, 1).inner_text(), f'{label}: 只差 1 樣的卡片要寫缺什麼')
-        ok('5 道' in sec(pg, 0).locator('h2').inner_text(), f'{label}: 現在就能做應為 5 道：{sec(pg, 0).locator("h2").inner_text()}')
+        ok('6 道' in sec(pg, 0).locator('h2').inner_text(), f'{label}: 現在就能做應為 6 道：{sec(pg, 0).locator("h2").inner_text()}')
         # 結果和程式算的一致
         want = cli('match', json.dumps(['番茄', '雞蛋'], ensure_ascii=False))
         for lv in range(3):
@@ -255,7 +255,10 @@ with sync_playwright() as p:
         ok('已移除' in pg.locator('#fr-msg').inner_text(), f'{label}: 移除後沒提示')
         # 找不到、已加入
         pg.fill('#fr-q', '花椒'); ok('找不到' in pg.locator('#fr-msg').inner_text() and '調味料不用輸入' in pg.locator('#fr-msg').inner_text(), f'{label}: 找不到時沒說明')
-        pg.fill('#fr-q', '番茄'); ok(pg.locator('#fr-sug button').count() == 0 and '已經加入' in pg.locator('#fr-msg').inner_text(), f'{label}: 已加入的食材不該再出現在選項')
+        pg.fill('#fr-q', '番茄'); ok(all(t != '番茄' for t in pg.locator('#fr-sug button').all_inner_texts()), f'{label}: 已加入的番茄不該再出現在選項（罐頭番茄等其他食材可以出現）')
+        pg.fill('#fr-q', '洋蔥'); pg.press('#fr-q', 'Enter'); pg.fill('#fr-q', '洋蔥')
+        ok(pg.locator('#fr-sug button').count() == 0 and '已經加入' in pg.locator('#fr-msg').inner_text(), f'{label}: 已加入的食材不該再出現在選項')
+        pg.locator('#fr-chips .fr-rm[aria-label="移除 洋蔥"]').click()
         pg.locator('#fr-qclear').click(); ok(pg.locator('#fr-q').input_value() == '' and pg.locator('#fr-sug button').count() == 0, f'{label}: 清除輸入沒清乾淨')
         # Enter 加入第一個
         pg.fill('#fr-q', '豆腐'); pg.press('#fr-q', 'Enter')
@@ -317,8 +320,8 @@ with sync_playwright() as p:
         pg.locator('#fr-quick button', has_text='雞蛋').first.click()
         pg.fill('#fr-q', '蕃茄'); pg.locator('#fr-sug button').first.click()
         ok(pg.locator('#fr-chips li').count() == 2, f'{label}: 番茄＋雞蛋應有 2 個食材')
-        ok('5 道' in sec(pg, 0).locator('h2').inner_text() and '13 道' in sec(pg, 1).locator('h2').inner_text() and '7 道' in sec(pg, 2).locator('h2').inner_text(),
-           f'{label}: 三區標題數量應為 5／13／7 道：{[sec(pg, k).locator("h2").inner_text() for k in range(3)]}')
+        ok('6 道' in sec(pg, 0).locator('h2').inner_text() and '13 道' in sec(pg, 1).locator('h2').inner_text() and '9 道' in sec(pg, 2).locator('h2').inner_text(),
+           f'{label}: 三區標題數量應為 6／13／9 道：{[sec(pg, k).locator("h2").inner_text() for k in range(3)]}')
         for slug, txt in SPOT1.items():
             ok(dish_li(pg, slug).count() == 1 and sec(pg, 1).locator(f'.fr-dish:has(a[href="recipes/{slug}.html"])').count() == 1, f'{label}: {slug} 應在「只差 1 樣」')
             ok(dish_li(pg, slug).locator('.fr-dish-m').inner_text() == txt, f'{label}: {slug} 缺的料應寫「{txt}」，實際 {dish_li(pg, slug).locator(".fr-dish-m").inner_text()!r}')

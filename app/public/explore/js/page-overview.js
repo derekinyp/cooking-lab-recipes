@@ -130,7 +130,7 @@ Atlas.ready(function () {
     });
 
     // 常見組合
-    var CB = [['cn', '中式常一起用'], ['west', '歐美料理常一起用'], ['seq', '常見做菜順序']];
+    var CB = [['cn', '中式常一起用'], ['west', '西式／異國料理常一起用'], ['seq', '常見做菜順序']];
     app.querySelector('#cbody').innerHTML = CB.map(function (k) {
       return '<div class="next-row"><div class="lbl">' + E(k[1]) + '</div><div class="pills">' + RC.combos[k[0]].map(function (c, i) {
         return '<button type="button" class="pill" data-cb="' + k[0] + '-' + i + '" aria-pressed="false">' + E(c.name) + '・' + c.count + ' 道</button>';

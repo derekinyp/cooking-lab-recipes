@@ -1,7 +1,7 @@
 /**
  * 端到端整合測試：使用 Node 22 內建 node:sqlite 模擬 Cloudflare D1，
  * 直接呼叫 app/src/index.ts（實際部署到 Cloudflare Workers 的程式碼），
- * 針對真實同步進來的 386 道食譜驗證所有動態功能與帳號／家庭隔離規則。
+ * 針對真實同步進來的 465 道食譜驗證所有動態功能與帳號／家庭隔離規則。
  */
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -178,7 +178,7 @@ async function runTests() {
   console.log('2) 測試動態找菜 API（繁體、別名、多維篩選與分頁）...');
   const all = await req('GET', '/api/recipes?pageSize=24');
   assert.equal(all.status, 200);
-  assert.equal(all.json.total, 386);
+  assert.equal(all.json.total, 465);
   assert.equal(all.json.items.length, 24);
   assert.ok(all.json.totalPages >= 16);
 
@@ -188,7 +188,7 @@ async function runTests() {
 
   const facet1 = await req('GET', '/api/recipes?grp=' + encodeURIComponent('台灣家常') + '&time=' + encodeURIComponent('平日可做（30 分鐘內）'));
   assert.equal(facet1.status, 200);
-  assert.ok(facet1.json.total > 10 && facet1.json.total < 386);
+  assert.ok(facet1.json.total > 10 && facet1.json.total < 465);
 
   console.log('3) 測試食譜詳情頁與舊網址 301 相容...');
   const detail = await req('GET', '/recipes/baicai_lu');
@@ -284,7 +284,7 @@ async function runTests() {
   console.log('8) 測試動態菜系分析 API（直接查 D1 即時計算）...');
   const an = await req('GET', '/api/analytics');
   assert.equal(an.status, 200);
-  assert.equal(an.json.overview.total_recipes, 386);
+  assert.equal(an.json.overview.total_recipes, 465);
   assert.ok(an.json.byFamily.length >= 3);
   assert.ok(an.json.byRegion.length >= 10);
   assert.ok(Object.keys(an.json.topSeasonings).length >= 2);
@@ -548,10 +548,10 @@ async function runTests() {
   const rdVar = await req('GET', '/recipes/kele_jichi');
   assert.equal(rdVar.status, 301);
   assert.equal(rdVar.headers.get('location'), '/recipes/lu_jitui#also-h', '變化形舊網址應導向代表菜頁底 #also-h');
-  // 確認菜系分析嚴格維持 386 道代表菜、零變化形重複計入，且做法「其他」為 0 道
+  // 確認菜系分析嚴格維持 465 道代表菜、零變化形重複計入，且做法「其他」為 0 道
   const snapRes = await req('GET', '/api/analytics/snapshot');
   assert.equal(snapRes.status, 200);
-  assert.equal(snapRes.json.overview.total, 386, '分析總數嚴格維持 386 道代表菜');
+  assert.equal(snapRes.json.overview.total, 465, '分析總數嚴格維持 465 道代表菜');
   assert.equal(snapRes.json.overview.variants.merged, 117, '總覽標明 117 道歸併變化形不重複計入');
   const cnMainOther = (snapRes.json.groups.stats['中式全體'].main || []).find((x: any) => x.name === '其他');
   assert.equal(cnMainOther?.count ?? 0, 0, '中式全體主做法「其他」應降為 0 道');
@@ -615,9 +615,9 @@ async function runTests() {
   assert.equal(noPick.status, 200);
   assert.ok(!noPick.text.includes('tag-pick-link') && !noPick.text.includes('>家常精選<'), 'xue_dong_shao_bai 不應顯示家常精選');
 
-  // 單道菜頁純動態套版：D1 只存 detail_json（無 HTML），386 道全部由 Worker 即時渲染且零錯誤
+  // 單道菜頁純動態套版：D1 只存 detail_json（無 HTML），465 道全部由 Worker 即時渲染且零錯誤
   const dyn = sqlite.prepare('SELECT slug, detail_json, detail_html FROM recipes WHERE is_published = 1 AND is_dish = 1').all() as Array<{ slug: string; detail_json: string; detail_html: string }>;
-  assert.equal(dyn.length, 386, '應有 386 道上架食譜');
+  assert.equal(dyn.length, 465, '應有 465 道上架食譜');
   for (const r of dyn) {
     assert.equal(r.detail_html, '', r.slug + ' D1 不應再存預烤 HTML');
     assert.ok(!/<[a-z][^>]*>|class=/.test(r.detail_json), r.slug + ' detail_json 不應含 HTML 標籤或 CSS class');
