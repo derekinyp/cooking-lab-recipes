@@ -851,7 +851,7 @@ with sync_playwright() as p:
         pg.fill('#q', 'ㄅㄆㄇㄈ嗡嗡嗡'); pg.wait_for_timeout(300)
         ok(pg.locator('.none-hit').is_visible() and pg.locator('#dish-grid li:not([hidden])').count() == 0, f'{label}: 搜尋不到時沒有說明')
         pg.locator('#finder .search-clear').click(); pg.wait_for_timeout(300)
-        ok(pg.locator('#q').input_value() == '' and pg.locator('#dish-grid li:not([hidden])').count() == 419, f'{label}: 清除搜尋沒有清掉結果')
+        ok(pg.locator('#q').input_value() == '' and pg.locator('#dish-grid li:not([hidden])').count() == 431, f'{label}: 清除搜尋沒有清掉結果')
         # 全部清空
         pg.locator('#sl-clear').click()
         ok(pg.locator('#sl-chips li').count() == 0 and not pg.locator('#sl-listbox').is_visible() and '#d=' not in pg.url, f'{label}: 全部清空沒清乾淨')

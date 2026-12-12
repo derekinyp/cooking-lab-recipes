@@ -1,0 +1,269 @@
+schema_version: '1.0'
+recipe:
+  id: bo_lan_fan_qie_gao_li_cai_juan.poland.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_lan_fan_qie_gao_li_cai_juan
+  name:
+    zh_hant: 波蘭番茄高麗菜捲
+    zh_hans: 波兰番茄高丽菜卷
+    en: "Polish Cabbage Rolls (Gołąbki), Home Style"
+  variant: 家常版
+  summary: 整顆高麗菜去芯燙軟後剝下大片菜葉削薄粗梗，包入豬絞肉、半熟白米與炒軟洋蔥蒜末捲緊，在鋪了碎菜葉的湯鍋中以雞高湯小火慢燉至軟透熟潤，最後淋上以燉湯與番茄泥慢煮而成的濃郁番茄醬汁。
+  cuisine:
+  - {id: cuisine/polish, basis: 波蘭傳統國民家常菜，以燙軟高麗菜葉包裹豬絞肉與米飯捲緊慢燉，搭配濃郁番茄醬汁享用, claim: primary, evidence: S1}
+  - {id: region/poland, basis: 源自波蘭經典家庭料理做法，在台灣改用容易買到的初秋高麗菜、豬絞肉與現成番茄泥在瓦斯爐湯鍋製作, claim: primary, evidence: S1}
+  servings: {value: 5, status: sourced, note: "主來源標示可做 10 捲、每份 2 捲，即 5 人份，符合 4–6 人家庭份量。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Gołąbki: Polish Stuffed Cabbage Rolls with Tomato Sauce"
+    url: "https://www.polonist.com/golabki-polish-stuffed-cabbage-rolls/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採用其 10 捲份量、食材比例、高麗菜去芯剝葉及湯鍋加蓋燉煮、另起小鍋以燉湯加番茄泥煮醬汁之流程。
+  - id: S2
+    title: "Stuffed Cabbage Leaves Gołąbki"
+    url: "https://polishhousewife.com/stuffed-cabbage-leaves/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照高麗菜葉削薄粗葉脈、鍋底鋪碎菜葉、接縫朝下排列以及肉餡可拌入雞蛋增加黏合度之作法；份量不與主來源混拼。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_cabbage
+  concept: ing/cabbage
+  label: 高麗菜
+  role: 主料
+  qty: {value: 1, unit: piece, raw_text: "1 head white cabbage (3-3.3 lb, 1.3-1.5 kg) or savoy cabbage", evidence: S1, status: sourced}
+- id: i_pork_minced
+  concept: ing/pork_minced
+  label: 豬絞肉
+  role: 主料
+  qty: {value: 800, unit: g, raw_text: "1.7 lb (800 g) ground pork (e.g. pork shoulder)", evidence: S1, status: sourced}
+- id: i_white_rice
+  concept: ing/white_rice
+  label: 白米
+  role: 主料
+  qty: {value: 33, unit: g, raw_text: "½ cup (100 g) cooked rice - cooked ‘al dente’; that’s roughly 1.2 oz/33 g of uncooked rice", evidence: S1, status: sourced}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "1 large onion (7 oz, 200 g), yellow or white", evidence: S1, status: sourced}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 3, unit: clove, raw_text: "3 garlic cloves", evidence: S1, status: sourced}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: "2 tbsp neutral oil, e.g. canola", evidence: S1, status: sourced}
+- id: i_marjoram
+  concept: ing/marjoram
+  label: 乾馬鬱蘭
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp dried marjoram", evidence: S1, status: sourced}
+- id: i_egg
+  concept: ing/egg
+  label: 雞蛋
+  role: 輔料
+  optional: true
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：主來源未放蛋，依佐證來源 S2 與台灣家常拌肉餡防散做法列為可選 1 顆，加入後口感更緊實不易散開。"}
+- id: i_chicken_stock
+  concept: ing/chicken_stock
+  label: 雞高湯
+  role: 液體
+  qty: {value: 1000, unit: ml, raw_text: "1 qt (1 litre) chicken stock", evidence: S1, status: sourced}
+- id: i_butter
+  concept: ing/butter
+  label: 奶油
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: "⅓ stick (30 g) butter", evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 芡粉
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp all-purpose flour", evidence: S1, status: sourced}
+- id: i_tomato_passata
+  concept: ing/tomato_passata
+  label: 番茄泥
+  role: 調料
+  qty: {value: 500, unit: g, raw_text: "2 cups (500 g) tomato passata / purée", evidence: S1, status: sourced}
+- id: i_tomato_paste
+  concept: ing/tomato_paste
+  label: 番茄糊
+  role: 調料
+  qty: {value: 1, unit: tbsp, raw_text: "1 tbsp tomato paste / concentrate", evidence: S1, status: sourced}
+- id: i_sugar
+  concept: ing/white_sugar
+  label: 砂糖
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: "A pinch of sugar", evidence: S1, status: inferred, note: "補寫依據：主來源於燙高麗菜水及番茄醬汁各加一小撮砂糖，合計換算約 1 小匙，煮醬汁時可依番茄酸度微調。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, qualitative: 適量, raw_text: "Salt, to season", evidence: S1, status: inferred, note: "補寫依據：主來源標示依口味調味（含燙菜水、肉餡與醬汁）；800 公克豬絞肉約需 1 小匙鹽，燙菜水與醬汁依高湯鹹度補約半小匙。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.75, unit: tsp, qualitative: 適量, raw_text: "Ground black pepper, to season", evidence: S1, status: inferred, note: "補寫依據：主來源標示依口味調味；肉餡約半小匙、番茄醬汁約四分之一小匙。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 香料
+  optional: true
+  qty: {value: 1, unit: handful, raw_text: "Handful of chopped dill or parsley, to garnish (optional)", evidence: S1, status: sourced}
+- id: i_sour_cream
+  concept: ing/sour_cream
+  label: 酸奶油
+  role: 調料
+  optional: true
+  qty: {value: 3, unit: tbsp, raw_text: null, evidence: null, status: inferred, note: "補寫依據：主來源未列酸奶油，依波蘭家常吃法補充可選配料約 3 大匙，上桌淋於菜捲與醬汁上增添滑順微酸風味。"}
+- id: i_water
+  concept: ing/water
+  label: 水
+  role: 液體
+  qty: {value: 3000, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源指示注水於大湯鍋煮米及燙軟整顆高麗菜但未列水量，依家用大湯鍋能淹過半顆以上高麗菜估約 3000 毫升。"}
+states:
+- {id: s_parboiled_rice, label: 煮至七分熟並放涼的白米, role: intermediate}
+- {id: s_cabbage_leaves, label: 燙軟剝下且削薄粗梗的十片完整高麗菜葉, role: intermediate}
+- {id: s_cabbage_scraps, label: 剩餘的小片與碎高麗菜葉, role: intermediate}
+- {id: s_aromatics_cut, label: 切細丁的洋蔥與蒜末, role: intermediate}
+- {id: s_parsley_chopped, label: 切碎的巴西里, role: intermediate}
+- {id: s_onion_garlic_cooked, label: 炒軟出香並放涼的洋蔥蒜末, role: intermediate}
+- {id: s_meat_filling, label: 拌勻帶黏性的豬絞肉米飯內餡, role: intermediate}
+- {id: s_cabbage_rolls_raw, label: 包緊成型的十捲高麗菜捲, role: intermediate}
+- {id: s_rolls_simmered, label: 燉至高麗菜軟透、肉餡全熟的高麗菜捲, role: intermediate}
+- {id: s_braising_stock, label: 舀出的燉菜熱高湯, role: intermediate}
+- {id: s_roux, label: 奶油炒麵糊, role: intermediate}
+- {id: s_tomato_sauce, label: 濃稠滑順的番茄醬汁, role: intermediate}
+- {id: s_final, label: 波蘭番茄高麗菜捲, role: final}
+actions:
+- id: a1
+  technique: tech/boil
+  term: 白米洗淨後加足量水在湯鍋中煮至七分熟（米心仍帶一點白芯硬度），倒掉多餘米湯瀝乾放涼（若改用電鍋煮好的半碗冷白飯可略過此步）
+  inputs: [i_white_rice, i_water]
+  outputs: [s_parboiled_rice]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 米粒, target: 外層膨脹變白、咬開米心還有一點微硬且無多餘水分, method: 目測與試咬}
+  note: "補寫依據：主來源標示使用煮至微帶米心口感的半熟米約半杯，生米下鍋滾水煮約 8–10 分鐘即可達七分熟。"
+- id: a2
+  technique: tech/blanch
+  term: 高麗菜摘掉最外層老葉，用刀沿菜心斜切挖除硬芯；大湯鍋裝水加少許鹽與糖大火煮滾，將高麗菜芯洞朝下放入燙軟後用夾子逐片剝下十片完整大葉放涼，再削薄葉背粗梗，剩餘碎葉留用
+  inputs: [i_cabbage, i_water, i_salt, i_sugar]
+  outputs: [s_cabbage_leaves, s_cabbage_scraps]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "Pour water in and bring it to boil", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "After a few minutes (2-3), the leaves should peel off easily", is_guide: true, status: inferred}
+  completion:
+  - {observe: 高麗菜葉片, target: 整片變軟可輕鬆對折而不裂開，葉背粗梗已削平與葉面同厚, method: 目測與手感折彎}
+  note: "補寫依據：主來源寫入滾水 2–3 分鐘後即可逐片剝葉，加上分批剝取十片大葉、沖涼或放涼及削梗，合計估 10–12 分鐘。"
+- id: a3
+  technique: tech/cut
+  term: 洋蔥剝皮切細丁、蒜頭切細末，巴西里（可省）洗淨擦乾切碎備用
+  inputs: [i_onion, i_garlic, i_parsley]
+  outputs: [s_aromatics_cut, s_parsley_chopped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 辛香料, target: 洋蔥呈細小丁狀、蒜末與香草碎均勻細緻, method: 目測}
+  note: "補寫依據：主來源未寫切菜時間，切一顆大洋蔥、三瓣蒜與一把香草約估 5–6 分鐘。"
+- id: a4
+  technique: tech/sweat
+  term: 平底鍋下食用油中火燒熱，放入洋蔥丁炒軟至透明微呈金黃，再加蒜末拌炒出香後盛出放涼
+  inputs: [s_aromatics_cut, i_cooking_oil]
+  outputs: [s_onion_garlic_cooked]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, evidence: null}
+    duration: {min_s: 360, max_s: 480, raw: "fry for another 1-2 minutes", is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥與蒜末, target: 洋蔥軟透呈淺金黃色、蒜香出來且沒有焦黑, method: 目測與聞香}
+  note: "補寫依據：主來源寫炒洋蔥至金黃後加蒜炒 1–2 分鐘；大顆洋蔥炒軟至微金黃約 5–6 分鐘，合計 6–8 分鐘。"
+- id: a5
+  technique: tech/combine
+  term: 豬絞肉不沖洗直接放入大碗，加入放涼的七分熟白飯、炒軟洋蔥蒜末、乾馬鬱蘭（可省）、打散的雞蛋（可省）、鹽與黑胡椒，用手順著同一方向抓拌均勻至略帶黏性
+  inputs: [i_pork_minced, s_parboiled_rice, s_onion_garlic_cooked, i_marjoram, i_egg, i_salt, i_black_pepper]
+  outputs: [s_meat_filling]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 肉餡狀態, target: 肉餡、米粒與香料均勻融合，手感略帶黏性且能捏成團狀, method: 目測與手感}
+  note: "補寫依據：主來源僅寫用手充分拌勻，未寫秒數，拌勻並略為整分成十等份約估 4–5 分鐘；接觸生豬絞肉前後務必洗手並清潔器具。"
+- id: a6
+  technique: tech/assemble
+  term: 將高麗菜葉平鋪在砧板上，取十分之一肉餡捏成短圓條放在靠近葉梗一端，從底部往上捲一圈後將左右兩側葉片向內折起，再緊實往前捲成十捲菜捲
+  inputs: [s_cabbage_leaves, s_meat_filling]
+  outputs: [s_cabbage_rolls_raw]
+  tool: tool/cutting_board
+  params:
+    duration: {min_s: 600, max_s: 900, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 菜捲外觀, target: 菜葉兩側完整包覆內餡不露餡、捲身緊實不鬆散, method: 目測}
+  note: "補寫依據：主來源未寫包捲耗時，包捲十個高麗菜捲約估 10–15 分鐘。"
+- id: a7
+  technique: tech/simmer_covered
+  term: 湯鍋底鋪一層剩餘碎菜葉防黏鍋底，將高麗菜捲接縫朝下緊密排好，上方再蓋剩餘菜葉；沿鍋邊慢慢倒入雞高湯防噴濺，大火煮滾後蓋上鍋蓋轉小火慢燉 45–50 分鐘至高麗菜軟透、肉餡中心全熟，再從鍋中舀出約一碗熱燉湯備用
+  inputs: [s_cabbage_scraps, s_cabbage_rolls_raw, i_chicken_stock]
+  outputs: [s_rolls_simmered, s_braising_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Cook on a medium heat, covered for about 40-50 minutes until the cabbage is tender", is_guide: true, status: inferred}
+    duration: {min_s: 2700, max_s: 3300, raw: "40-50 minutes", is_guide: true, status: inferred}
+  completion:
+  - {observe: 高麗菜捲與肉餡, target: 筷子能輕鬆穿透菜葉，切開其中一捲確認肉餡中心全熟不見粉紅且肉汁清澈, method: 筷子試戳與切開目測}
+  note: "補寫依據：主來源為加蓋中火煮 40–50 分鐘，改以台灣家用湯鍋大火煮滾約 5 分鐘後轉小火慢燉 45–50 分鐘防焦底，合計 45–55 分鐘。"
+- id: a8
+  technique: tech/make_roux
+  term: 菜捲快燉好前，另取平底鍋小火融化奶油，倒入中筋麵粉快速攪拌炒勻約 1 分鐘至滑順且略呈淺金黃色麵糊
+  inputs: [i_butter, i_flour]
+  outputs: [s_roux]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: null, evidence: null}
+    duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 麵糊顏色與質地, target: 奶油與麵粉融合成滑順糊狀、無乾粉顆粒且呈淺金黃色, method: 目測}
+  note: "補寫依據：主來源寫融化奶油後加麵粉攪拌炒至上色，未寫火力與秒數；奶油麵糊易焦，以小火炒約 1–1.5 分鐘。"
+- id: a9
+  technique: tech/simmer
+  term: 沿平底鍋邊分次慢慢倒入舀出的熱燉湯與麵糊拌開防噴濺並煮滾，接著倒入番茄泥與番茄糊拌勻煮滾後轉小火，加少許砂糖、鹽與黑胡椒慢煮至濃稠滑順
+  inputs: [s_roux, s_braising_stock, i_tomato_passata, i_tomato_paste, i_sugar, i_salt, i_black_pepper]
+  outputs: [s_tomato_sauce]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/low, raw: "reduce the heat to a minimum", evidence: S1}
+    duration: {min_s: 300, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 番茄醬汁, target: 麵糊完全化開無結塊，醬汁呈紅亮濃稠可薄薄掛在湯匙背面，試吃酸甜鹹度平衡, method: 目測與試吃}
+  note: "補寫依據：主來源寫煮滾後轉最小火煮至理想濃稠度但未寫分鐘數，依 500 公克番茄泥與 250 毫升燉湯收稠約估 5–8 分鐘。"
+- id: a10
+  technique: tech/plate
+  term: 夾掉蓋在表面的碎菜葉，將高麗菜捲盛入深盤，淋上滾熱的番茄醬汁，撒上巴西里碎（可省），依喜好在旁加上一匙酸奶油（可省）趁熱上桌
+  inputs: [s_rolls_simmered, s_tomato_sauce, s_parsley_chopped, i_sour_cream]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盛盤與溫度, target: 菜捲形狀完整、表面均勻覆蓋紅亮濃郁番茄醬汁並趁熱上桌, method: 目測}
+  note: "補寫依據：挑葉盛盤與淋醬點綴約估 2–3 分鐘；若想更入味，也可把醬汁直接倒回湯鍋開小火略煨 2–3 分鐘再盛盤。"
+serving:
+  completion:
+  - {observe: 上桌溫度與食安保存, target: 確認肉餡中心已全熟且肉汁清澈後趁熱上桌；沒吃完的菜捲連醬汁放涼密封冷藏，兩三天內回鍋煮滾再吃, method: null, evidence: null, note: "補寫依據：絞肉料理務必煮至中心熟透並趁熱食用，剩菜冷藏保存並徹底復熱沸騰。"}
+  sensory_target: {color: 淡黃微透的高麗菜捲淋上紅亮番茄醬汁與翠綠香草碎, taste: 肉鮮米香融合馬鬱蘭草本氣息，醬汁酸甜濃郁帶奶油滑順感, texture: 高麗菜葉柔嫩好入口，肉餡鬆軟多汁且米粒帶微彈口感}
+notes: {total_min: '110', time_basis: "補寫依據：煮半熟白米 9 分鐘＋高麗菜燙軟剝葉削梗 11 分鐘＋切洋蔥蒜頭香草 5 分鐘＋炒軟洋蔥蒜末 7 分鐘＋拌肉餡 5 分鐘＋包捲十捲 12 分鐘＋湯鍋煮滾與小火慢燉 50 分鐘＋炒奶油麵糊 1 分鐘＋熬煮番茄醬汁 7 分鐘＋盛盤淋醬 3 分鐘，合計 110 分鐘（若於燉菜後段同步炒醬汁約 100 分鐘），屬週末菜。"}

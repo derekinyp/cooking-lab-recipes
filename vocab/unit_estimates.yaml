@@ -11,6 +11,11 @@ version: '1.0'
 updated: '2026-12-09'
 
 per_ingredient:
+  - {concept: ing/medium_grain_rice, unit: cup, g: 195, precision: usda, basis: 中粒生米 1 杯約 195 g（USDA medium-grain rice, raw）；約旦優格燉羊肉飯以杯計}
+  - {concept: ing/almond, unit: cup, g: 92, precision: usda, basis: 杏仁片 1 杯約 92 g（USDA almonds, sliced）；約旦優格燉羊肉飯以杯計}
+  - {concept: ing/celery, unit: piece, g: 1, precision: estimate, basis: 西洋芹葉 1 片約 1 g；匈牙利紅椒燉牛肉湯以片計，合併時換算}
+  - {concept: ing/mint, unit: piece, g: 0.1, precision: estimate, basis: 薄荷葉 1 片約 0.1 g（USDA spearmint 2 tbsp≈3.2 g 推估）；塔布勒香草沙拉以片計}
+  - {concept: ing/mint, unit: slice, g: 0.1, precision: estimate, basis: 薄荷葉 1 片約 0.1 g；英式豌豆濃湯以片計，與塔布勒香草沙拉合併時換算}
   - {concept: ing/beef, unit: slice, g: 120, precision: estimate, basis: 小牛排薄片 1 片約 120 g；法蘭西斯三明治以片計，合併時換算}
   - {concept: ing/ham, unit: slice, g: 15, precision: usda, basis: 火腿片 1 片約 15 g（USDA sliced ham）；法蘭西斯三明治以片計}
   - {concept: ing/canned_diced_tomato, unit: can, g: 400, precision: estimate, basis: 罐頭番茄丁 1 罐約 400 g（市售常見規格）；法蘭西斯三明治以罐計}

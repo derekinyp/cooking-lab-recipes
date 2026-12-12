@@ -1,0 +1,256 @@
+schema_version: '1.0'
+recipe:
+  id: you_zha_ying_zui_dou_wan_zi.levant.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/you_zha_ying_zui_dou_wan_zi
+  name:
+    zh_hant: 油炸鷹嘴豆丸子
+    zh_hans: 油炸鹰嘴豆丸子
+    en: "Falafel, Home Style"
+  variant: 家常版
+  summary: 乾燥鷹嘴豆泡水一夜後瀝乾不煮，生豆與蔥白、蒜頭、巴西里、香菜及孜然粉、香菜籽粉打成粗粒並冷藏定型，拌入少許泡打粉捏成小圓餅，入炒鍋分批炸至外酥內鬆軟，搭配白芝麻醬汁享用。
+  cuisine:
+  - {id: cuisine/levantine, basis: 以生鷹嘴豆、大量新鮮巴西里與香菜、孜然與香菜籽粉油炸成丸，配白芝麻醬汁食用，為黎凡特代表街頭小吃。, claim: primary, evidence: S1}
+  - {id: region/levant, basis: 黎凡特地區經典素食炸豆丸做法，台灣家庭可在雜糧行購得乾鷹嘴豆並以中式白芝麻醬調出地道風味。, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源標示約製作 20 顆鷹嘴豆丸子，並建議每盤 4 至 5 顆，依 20 顆除以每人 5 顆換算為 4 人份。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Falafel Recipe - RecipeTin Eats"
+    url: "https://www.recipetineats.com/falafel-recipe/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，鷹嘴豆丸子與白芝麻醬汁配方及份量、冷藏 30 分鐘與油炸約 4 分鐘做法依此頁採用。
+  - id: S2
+    title: "Tahini Sauce - RecipeTin Eats"
+    url: "https://www.recipetineats.com/tahini-sauce/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 佐證：白芝麻醬汁補入蒜泥提味的份量與拌合方式。
+  - id: S3
+    title: "Palestinian Falafel Recipe – by Reem Kassis | Bayyāra"
+    url: "https://bayyara.co.nz/en-au/blogs/palestinian-recipes/palestinian-falafel-recipe-reem-kassis"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 佐證：巴勒斯坦家常做法，確認可用洋蔥替代蔥白並於炸前拌入泡打粉使內部更鬆軟。
+  - id: S4
+    title: "炸鷹嘴豆丸(五辛素食)-中東國民小吃 by Janna - 愛料理"
+    url: "https://icook.tw/recipes/281988"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 佐證：繁體中文家庭操作對照，確認乾豆泡水漲大倍數、先試炸一顆與中小火熱油防焦做法。
+  extracted_by: [gemini]
+ingredients:
+- id: i_chickpea
+  concept: ing/chickpea
+  label: 乾燥鷹嘴豆
+  role: 主料
+  qty: {value: 225, unit: g, raw_text: "225 g / 8 oz dried chick peas (Note 1)", evidence: S1, status: sourced}
+- id: i_soak_water
+  concept: ing/water_cold
+  label: 泡豆用冷水
+  role: 液體
+  qty: {qualitative: 足量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫倒入足量冷水浸泡一夜，水量需高過乾豆約兩指節讓豆子漲至 2 至 3 倍大。"}
+- id: i_parsley
+  concept: ing/parsley
+  label: 新鮮巴西里葉
+  role: 香料
+  qty: {value: 1, unit: cup, raw_text: "1 cup parsley leaves , roughly chopped", evidence: S1, status: sourced}
+- id: i_cilantro
+  concept: ing/cilantro
+  label: 新鮮香菜葉
+  role: 香料
+  qty: {value: 1, unit: cup, raw_text: "1 cup coriander/cilantro leaves , roughly chopped", evidence: S1, status: sourced}
+- id: i_scallion_white
+  concept: ing/scallion_white
+  label: 蔥白（含淡綠段）
+  role: 香料
+  qty: {value: 6, unit: stalk, raw_text: "6 scallions/shallots , white and light green part only finely chopped (Note 2)", evidence: S1, status: sourced, note: "也可以用半顆洋蔥替代，帶來相似的清甜辛香。"}
+- id: i_garlic
+  concept: ing/garlic
+  label: 蒜頭
+  role: 香料
+  qty: {value: 2, unit: clove, raw_text: "2 cloves of garlic , minced", evidence: S1, status: sourced}
+- id: i_cumin_powder
+  concept: ing/cumin_powder
+  label: 孜然粉
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "1 tsp cumin", evidence: S1, status: sourced}
+- id: i_ground_coriander
+  concept: ing/ground_coriander
+  label: 香菜籽粉
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp coriander", evidence: S1, status: sourced}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 1.5, unit: tsp, raw_text: "1 1/2 tsp salt", evidence: S1, status: sourced}
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 輔料
+  qty: {value: 4, unit: tsp, raw_text: "4 tsp flour (plain/all purpose) OR chickpea flour", evidence: S1, status: sourced, note: "也可以用原本的鷹嘴豆粉，幫助粗粒豆泥在油炸時更容易凝聚成型。"}
+- id: i_water
+  concept: ing/water
+  label: 飲用水（拌豆泥用）
+  role: 液體
+  qty: {value: 5, unit: tbsp, raw_text: "5 tbsp water", evidence: S1, status: sourced}
+- id: i_baking_powder
+  concept: ing/baking_powder
+  label: 泡打粉
+  role: 輔料
+  optional: true
+  qty: {value: 0.5, unit: tsp, raw_text: "1/2 tsp baking powder (Note 3)", evidence: S1, status: sourced, note: "可省略；炸前拌入能讓豆丸子中心口感更蓬鬆濕潤。"}
+- id: i_cooking_oil
+  concept: ing/cooking_oil
+  label: 食用油（油炸用）
+  role: 油脂
+  qty: {value: 600, unit: ml, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫倒油入鍋至少 1.7 公分深，依台灣家庭炒鍋放半鍋耐高溫食用油約 600 毫升估算。"}
+- id: i_tahini
+  concept: ing/white_sesame_paste
+  label: 白芝麻醬
+  role: 調料
+  qty: {value: 4, unit: tbsp, raw_text: "4 tbsp tahini", evidence: S1, status: sourced, note: "台灣超市或雜糧行買得到的中式純白芝麻醬即可，也可以用原本的中東白芝麻醬。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 2, unit: tbsp, raw_text: "2 tbsp lemon juice", evidence: S1, status: sourced}
+- id: i_sauce_water
+  concept: ing/cold_boiled_water
+  label: 涼開水（調醬用）
+  role: 液體
+  qty: {value: 4, unit: tbsp, raw_text: "4 tbsp water", evidence: S1, status: sourced}
+- id: i_sauce_garlic
+  concept: ing/garlic
+  label: 蒜泥（調醬用）
+  role: 香料
+  qty: {value: 0.5, unit: clove, raw_text: "1/2 garlic clove , pressed through garlic crusher or grated using microplane (to make sauce smooth)", evidence: S2, status: sourced}
+- id: i_sauce_salt
+  concept: ing/salt
+  label: 鹽（調醬用）
+  role: 調料
+  qty: {value: 0.25, unit: tsp, raw_text: "1/4 tsp salt (adjust to taste)", evidence: S1, status: sourced}
+states:
+- {id: s_chickpeas_soaked, label: 泡水一夜並徹底瀝乾的生鷹嘴豆, role: intermediate}
+- {id: s_aromatics_prepped, label: 切好的蔥白蒜末與香草葉, role: intermediate}
+- {id: s_falafel_mix, label: 打成粗粒的鷹嘴豆香料泥, role: intermediate}
+- {id: s_falafel_chilled, label: 冷藏定型後的鷹嘴豆泥, role: intermediate}
+- {id: s_falafel_shaped, label: 拌入泡打粉並捏好的小圓餅, role: intermediate}
+- {id: s_tahini_sauce, label: 滑順的白芝麻蒜香醬汁, role: intermediate}
+- {id: s_oil_hot, label: 冒細泡的半鍋熱油, role: intermediate}
+- {id: s_falafel_fried, label: 炸至深金黃酥脆的鷹嘴豆丸子, role: intermediate}
+- {id: s_final, label: 油炸鷹嘴豆丸子佐白芝麻醬汁, role: final}
+actions:
+- id: a1
+  technique: tech/wash_soak
+  term: 乾燥鷹嘴豆先挑去壞豆洗淨，放入大碗加足量冷水蓋過豆面約兩指節，浸泡一夜讓豆子漲大兩至三倍後徹底瀝乾備用，不要水煮
+  inputs: [i_chickpea, i_soak_water]
+  outputs: [s_chickpeas_soaked]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 28800, max_s: 43200, raw: "Leave to soak 12 + hours", is_guide: true, status: inferred}
+  completion:
+  - {observe: 鷹嘴豆體積與軟度, target: 體積膨脹兩至三倍、用手指用力一捏可裂開，表面水氣已充分瀝乾, method: 目測與指壓測試}
+  note: "補寫依據：主來源寫浸泡 12 小時以上，依家庭備料習慣取 8 至 12 小時（28800 至 43200 秒），確保泡發完全並瀝乾不水煮。"
+- id: a2
+  technique: tech/cut
+  term: 巴西里與香菜去粗梗並擦乾葉面水氣後粗切，蔥白含淡綠段切碎，蒜頭去皮切末
+  inputs: [i_parsley, i_cilantro, i_scallion_white, i_garlic]
+  outputs: [s_aromatics_prepped]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 葉菜與辛香料, target: 香草葉表面無積水、蔥白與蒜頭均勻切碎, method: 目測}
+  note: "補寫依據：主來源未單獨標記切配時間，依家庭清洗擦乾香草並切碎蔥蒜速度估 5 至 6 分鐘。"
+- id: a3
+  technique: tech/grind
+  term: 將生鷹嘴豆、切好的香草蔥蒜、孜然粉、香菜籽粉、鹽、中筋麵粉與飲用水放入食物調理機或果汁機，用點按方式分次打成類似粗沙的顆粒狀再倒入大碗，切忌打成軟爛泥狀
+  inputs: [s_chickpeas_soaked, s_aromatics_prepped, i_cumin_powder, i_ground_coriander, i_salt, i_flour, i_water]
+  outputs: [s_falafel_mix]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 300, raw: "Blitz for 2 to 3 minutes on high", is_guide: true, status: sourced}
+  completion:
+  - {observe: 豆泥質地, target: 呈現翠綠色粗粒狀，抓一小撮在掌心輕捏能成團不散開、也不會黏糊出水, method: 目測與手捏測試}
+  note: "補寫依據：主來源寫攪打 2 至 3 分鐘，改以家常點按與刮邊操作估約 3 至 5 分鐘；詞表無食物調理機，tool 採 tool/bowl 並於公開步驟說明放入調理機或果汁機攪打。"
+- id: a4
+  technique: tech/rest
+  term: 大碗蓋上保鮮膜或盤子，放入冰箱冷藏三十分鐘讓澱粉吸水定型
+  inputs: [s_falafel_mix]
+  outputs: [s_falafel_chilled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: "Refrigerate for 30 minutes", is_guide: false, status: sourced}
+  completion:
+  - {observe: 豆泥緊實度, target: 豆泥冰涼微硬、更容易捏塑成形, method: 手觸測試}
+  note: "補寫依據：冷藏定型 30 分鐘照主來源與常見做法採用，未另行調整。"
+- id: a5
+  technique: tech/combine
+  term: 取出冷藏好的鷹嘴豆泥，炸前拌入少許泡打粉（可省），用湯匙挖取並以微濕雙手捏成約二十顆小圓餅狀，排在盤中備用
+  inputs: [s_falafel_chilled, i_baking_powder]
+  outputs: [s_falafel_shaped]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 360, max_s: 480, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 小圓餅形狀, target: 捏成約兩指寬、厚度均勻的小圓餅，表面緊實不鬆散且無多餘水珠, method: 目測與手感}
+  note: "補寫依據：依主來源約 20 顆估算捏塑時間約 6 至 8 分鐘；依 S3 與家常做法於炸前再拌入泡打粉。"
+- id: a6
+  technique: tech/liangban
+  term: 取小碗放入白芝麻醬、檸檬汁、蒜泥與鹽拌開，再分次慢慢加入涼開水攪拌均勻，調成滑順可淋的白芝麻醬汁
+  inputs: [i_tahini, i_lemon, i_sauce_garlic, i_sauce_salt, i_sauce_water]
+  outputs: [s_tahini_sauce]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 醬汁質地與味道, target: 攪拌至乳白滑順無結塊，酸香帶蒜味且濃稠度可順暢淋下, method: 目測與試吃}
+  note: "補寫依據：調醬不用開火，依一般拌醬時間估 3 至 4 分鐘；剛加水時芝麻醬會短暫變稠，持續加水拌勻即會滑順。"
+- id: a7
+  technique: tech/heat_oil
+  term: 炒鍋擦乾水分，倒入約半鍋食用油開中大火加熱，將木筷插入油中觀察筷尖冒出密集細泡即達油溫
+  inputs: [i_cooking_oil]
+  outputs: [s_oil_hot]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: "Heat on medium high", evidence: S1}
+    duration: {min_s: 180, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 木筷周圍油泡, target: 插入乾燥木筷後筷尖立刻穩定冒出細小氣泡，油面平靜未冒煙, method: 筷子測試}
+  note: "補寫依據：主來源以溫度計量油溫，改為家庭廚房常用的炒鍋半鍋油與乾燥木筷冒細泡判斷，熱油約 3 至 5 分鐘。"
+- id: a8
+  technique: tech/deep_fry
+  term: 先確認豆餅表面無多餘水氣，用湯匙盛起沿炒鍋鍋邊輕輕滑入油中、身體略退半步防油濺，一次放五至七顆分批油炸三至四分鐘，定型後再輕輕翻面炸到外表呈深金黃酥脆、中心熟透無生豆味，撈起放廚房紙巾瀝油；炸完後整鍋油放涼再處理
+  inputs: [s_oil_hot, s_falafel_shaped]
+  outputs: [s_falafel_fried]
+  tool: tool/wok
+  params:
+    heat: {level: heat/medium_high, raw: "Cook in batches for around 4 minutes", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "around 4 minutes", is_guide: true, status: inferred}
+  completion:
+  - {observe: 外皮色澤與中心熟度, target: 外殼呈深金黃色且敲起來酥脆，先夾起一顆切開確認中心已熟透鬆軟、沒有生豆粉味, method: 目測與切開試吃}
+  note: "補寫依據：主來源每批炸約 4 分鐘，20 顆分 3 批油炸約需 10 至 12 分鐘；補入擦乾防噴濺、沿鍋邊輕放與炸完油放涼處理之安全提示。"
+- id: a9
+  technique: tech/plate
+  term: 將瀝乾油份的鷹嘴豆丸子盛盤，淋上或附上白芝麻醬汁趁熱享用
+  inputs: [s_falafel_fried, s_tahini_sauce]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 丸子外酥熱燙、醬汁滑順擺盤整齊，趁熱端上桌, method: 目測}
+  note: "補寫依據：盛盤搭配醬汁約需 1 至 2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 剛起鍋外皮最酥脆，建議趁熱當餐吃完；未炸完的生豆泥可密封冷藏一天或冷凍保存，炸好的丸子冷藏後可再入平底鍋乾烙回酥, method: null, evidence: null, note: "補寫依據：油炸豆丸子放涼後外皮易回軟，建議現炸現吃，剩餘醬汁密封冷藏可放三至五天。"}
+  sensory_target: {color: 外殼深金黃帶焦香，切開內部呈鮮亮青綠色, taste: 鷹嘴豆堅果清甜融合孜然與香草清香，佐白芝麻醬微酸帶蒜香, texture: 外皮香脆不油膩，中心鬆軟帶粗粒口感}
+notes: {total_min: '547', time_basis: "補寫依據：乾鷹嘴豆浸泡一夜取最短 8 小時（480 分鐘）＋清洗切配香草蔥蒜 5 分鐘＋攪打成粗粒 4 分鐘＋冷藏定型 30 分鐘＋拌泡打粉與捏餅 7 分鐘＋調白芝麻醬汁 4 分鐘＋熱油鍋 4 分鐘＋分三批油炸 11 分鐘＋盛盤 2 分鐘，合計 547 分鐘（其中當日實際備料與烹調約 67 分鐘），需提前一晚泡豆，屬週末菜。"}

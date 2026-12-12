@@ -1,0 +1,182 @@
+schema_version: '1.0'
+recipe:
+  id: ta_bu_lei_xiang_cao_sha_la.levant.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/ta_bu_lei_xiang_cao_sha_la
+  name:
+    zh_hant: 塔布勒香草沙拉
+    zh_hans: 塔布勒香草沙拉
+    en: "Tabbouleh, Home Style"
+  variant: 家常版
+  summary: 以大量細切巴西里與新鮮薄荷葉為主體，搭配去籽番茄丁、小黃瓜丁、蔥花與熱水泡軟放涼的庫斯庫斯，拌入新鮮檸檬汁、特級初榨橄欖油與鹽，清爽酸香又解膩。
+  cuisine:
+  - {id: cuisine/levantine, basis: 黎凡特地區代表性涼拌香草沙拉，以大量切碎巴西里與薄荷搭配穀物、番茄、檸檬汁與橄欖油拌成。, claim: primary, evidence: S1}
+  - {id: region/levant.lebanon, basis: 源自黎巴嫩的經典開胃涼菜，台灣家庭改以超市常見的庫斯庫斯替代細布格麥並加入小黃瓜增添脆口度。, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源原為 6 人份，本食譜依 4 人份等比例乘以 2/3 換算各材料份量。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Authentic Tabouli Salad (The OG Recipe!) - Hungry Paprikas"
+    url: "https://www.hungrypaprikas.com/best-tabouli-salad/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: 主來源，採其黎巴嫩傳統以巴西里為主角的比例與檸檬橄欖油調味，依 4 人份等比例乘以 2/3 換算。
+  - id: S2
+    title: "Tabbouleh recipe | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/tabbouleh-0"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "補寫依據：取其以庫斯庫斯替代細布格麥、沖入滾水加蓋靜置 5 分鐘泡軟並撥鬆，以及搭配小黃瓜丁的做法對照。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_parsley
+  concept: ing/parsley
+  label: 巴西里
+  role: 主料
+  qty: {value: 120, unit: g, raw_text: "2 large bunches parsley , roughly 6 1/2 cups chopped", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 2 大把（切碎約 6.5 杯），按 4 人份乘以 2/3 約為去粗梗後 120 公克（切碎約 4 杯）；手邊巴西里不夠可部分改用香菜。"}
+- id: i_couscous
+  concept: ing/couscous
+  label: 庫斯庫斯
+  role: 主料
+  qty: {value: 60, unit: g, raw_text: "1/2 cup fine bulgur", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 1/2 杯細布格麥，按 4 人份乘以 2/3 約 1/3 杯（約 60 公克），台灣超市較易取得庫斯庫斯故改用之，也可以用原本的細布格麥。"}
+- id: i_water
+  concept: ing/water
+  label: 清水
+  role: 液體
+  qty: {value: 100, unit: ml, raw_text: null, evidence: null, status: inferred, note: "補寫依據：參照 S2 庫斯庫斯浸泡法，取約庫斯庫斯 1.5 倍體積的清水煮滾（約 100 毫升）用來沖泡燜軟。"}
+- id: i_mint
+  concept: ing/mint
+  label: 新鮮薄荷葉
+  role: 香料
+  qty: {value: 14, unit: piece, raw_text: "20 mint leaves, picked off the stem", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 20 片薄荷葉，按 4 人份乘以 2/3 取約 14 片（約一小把）。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 牛番茄
+  role: 輔料
+  qty: {value: 2, unit: piece, raw_text: "2 large roma tomatoes", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 2 顆大羅馬番茄，按 4 人份乘以 2/3 改取台灣常見中等大小牛番茄 2 顆。"}
+- id: i_cucumber
+  concept: ing/cucumber
+  label: 小黃瓜
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：參照 S2 搭配小黃瓜的清爽口感，取 1 條台灣小黃瓜（約 150 公克）去籽切小丁。"}
+- id: i_scallion
+  concept: ing/scallion
+  label: 青蔥
+  role: 香料
+  qty: {value: 5, unit: stalk, raw_text: "8 green onions or scallions, substitute with 1/2 white onion", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 8 根青蔥，按 4 人份乘以 2/3 取 5 根切細蔥花；也可改用約三分之一顆洋蔥切細末。"}
+- id: i_lemon
+  concept: ing/lemon
+  label: 檸檬汁
+  role: 調料
+  qty: {value: 120, unit: ml, raw_text: "3/4 cup lemon juice , approximately 3 large lemons", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 3/4 杯檸檬汁，按 4 人份乘以 2/3 約 1/2 杯（120 毫升，約 2 顆檸檬榨汁）。"}
+- id: i_evoo
+  concept: ing/evoo
+  label: 特級初榨橄欖油
+  role: 油脂
+  qty: {value: 80, unit: ml, raw_text: "1/2 cup olive oil", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 1/2 杯橄欖油，按 4 人份乘以 2/3 約 1/3 杯（80 毫升，約 5 大匙多），涼拌選用特級初榨橄欖油香氣最佳。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: "3/4 teaspoon salt", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 3/4 小匙鹽，按 4 人份乘以 2/3 取 1/2 小匙，拌勻後依口味增減。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒粉
+  role: 調料
+  optional: true
+  qty: {value: 0.25, unit: tsp, raw_text: "1/4 teaspoon black pepper, more per preference", evidence: S1, status: inferred, note: "補寫依據：主來源為 6 人份 1/4 小匙黑胡椒，按 4 人份換算約 1/6 至 1/4 小匙；為維持預設完全不辣，改為選用或上桌後依個人喜好撒上。"}
+states:
+- {id: s_boiling_water, label: 煮滾的熱開水, role: intermediate}
+- {id: s_couscous_cooled, label: 泡軟撥鬆並放涼的庫斯庫斯, role: intermediate}
+- {id: s_herbs_dried, label: 洗淨並徹底吸乾水分的巴西里與薄荷葉, role: intermediate}
+- {id: s_veg_herbs_cut, label: 切碎的香草與番茄、小黃瓜丁、蔥花, role: intermediate}
+- {id: s_dressing, label: 檸檬橄欖油調味汁, role: intermediate}
+- {id: s_salad_tossed, label: 拌勻靜置入味的塔布勒香草沙拉, role: intermediate}
+- {id: s_final, label: 塔布勒香草沙拉, role: final}
+actions:
+- id: a1
+  technique: tech/boil_water
+  term: 湯鍋倒入約半杯清水，開大火煮至大滾後關火
+  inputs: [i_water]
+  outputs: [s_boiling_water]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: null, evidence: null}
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 水面與鍋底, target: 冒出大量滾沸氣泡即可關火, method: 目測}
+  note: "補寫依據：約 100 毫升清水在瓦斯爐大火下約 2–3 分鐘煮滾。"
+- id: a2
+  technique: tech/wash_soak
+  term: 庫斯庫斯放入大碗，沿碗邊緩緩倒入熱開水拌勻並蓋上盤子靜置五分鐘，開蓋用筷子撥鬆放涼至室溫
+  inputs: [i_couscous, s_boiling_water]
+  outputs: [s_couscous_cooled]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 420, raw: "leave to stand for 5 mins", is_guide: false, status: sourced, evidence: S2}
+  completion:
+  - {observe: 庫斯庫斯顆粒與溫度, target: 水分完全吸收、顆粒膨脹鬆散不結塊且摸起來降回室溫不燙手, method: 目測與手觸}
+  note: "補寫依據：依 S2 庫斯庫斯加蓋泡 5 分鐘（300 秒），加上開蓋撥鬆放涼約 1–2 分鐘合計 300–420 秒；先讓它完全放涼才不會燙萎香草。"
+- id: a3
+  technique: tech/rinse
+  term: 巴西里與薄荷葉浸入冷水輕輕漂洗去掉泥沙，再用冷開水沖一次後放入濾盆徹底瀝乾，最後攤在乾淨廚房紙巾上輕壓吸乾水氣
+  inputs: [i_parsley, i_mint]
+  outputs: [s_herbs_dried]
+  tool: tool/colander
+  params:
+    duration: {min_s: 240, max_s: 300, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 香草葉片與紙巾, target: 葉片乾淨無泥沙且表面乾爽、紙巾輕壓不再滲出明顯水漬, method: 目測與手觸}
+  note: "補寫依據：參照其他常見做法 生食香草徹底洗淨並以紙巾吸乾水分以免切碎出水，估計約 4–5 分鐘。"
+- id: a4
+  technique: tech/cut
+  term: 巴西里摘除粗硬底梗並捲緊成束，用利刀單向細切成碎末；薄荷葉疊起捲緊細切；青蔥切細蔥花；牛番茄與小黃瓜分別洗淨擦乾去籽後切成半公分小丁
+  inputs: [s_herbs_dried, i_tomato, i_cucumber, i_scallion]
+  outputs: [s_veg_herbs_cut]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 720, raw: "Prep: 30 mins", is_guide: true, status: inferred}
+  completion:
+  - {observe: 切好的香草與蔬果丁, target: 巴西里與薄荷葉細碎翠綠且未出水發黑，番茄與小黃瓜大小均勻約半公分小丁, method: 目測}
+  note: "補寫依據：S1 寫全套備料共 30 分鐘；換算為 4 人份並只計切配步驟約需 10–12 分鐘，強調單向利刀細切不來回剁碎以免壓傷葉片出水。"
+- id: a5
+  technique: tech/combine
+  term: 檸檬對切擠出半杯新鮮檸檬汁並濾除果籽，在小碗中加入特級初榨橄欖油與鹽攪拌均勻成調味汁
+  inputs: [i_lemon, i_evoo, i_salt, i_black_pepper]
+  outputs: [s_dressing]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 120, max_s: 180, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 調味汁, target: 檸檬汁無果籽、與橄欖油及鹽拌合均勻, method: 目測}
+  note: "補寫依據：擠 2 顆檸檬榨汁並濾籽、調勻醬汁約 2–3 分鐘；預設不放黑胡椒，若想微辛可在此步加入選用的黑胡椒粉。"
+- id: a6
+  technique: tech/liangban
+  term: 取大沙拉碗放入放涼的庫斯庫斯、切碎的巴西里、薄荷葉、蔥花與番茄、小黃瓜丁，淋上檸檬橄欖油調味汁從碗底由下往上輕輕翻拌均勻，靜置十分鐘讓味道融合
+  inputs: [s_couscous_cooled, s_veg_herbs_cut, s_dressing]
+  outputs: [s_salad_tossed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 600, max_s: 720, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 沙拉色澤與風味, target: 翠綠香草與紅番茄、小黃瓜丁均勻沾附油亮醬汁，庫斯庫斯吸飽檸檬酸香而不濕爛, method: 目測與試吃}
+  note: "補寫依據：輕柔翻拌約 2 分鐘加上靜置讓庫斯庫斯與香草吃進檸檬橄欖油風味約 8–10 分鐘，合計 10–12 分鐘。"
+- id: a7
+  technique: tech/plate
+  term: 試吃一口確認酸度與鹹度並微調後，盛入沙拉盤或深碗即可上桌
+  inputs: [s_salad_tossed]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與口味, target: 沙拉蓬鬆翠綠、番茄紅潤點綴其間，酸香爽口鹹淡適中, method: 目測與試吃}
+  note: "補寫依據：試味與盛盤約 1–2 分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與食安保存, target: 常溫或冰涼上桌皆宜；未吃完的放入密封盒冷藏，兩天內吃完以免香草出水變黃, method: null, evidence: null, note: "補寫依據：生鮮涼拌香草菜餚應使用生熟分開的砧板與乾淨冷開水洗淨，未食用完畢需密封冷藏並儘快吃完。"}
+  sensory_target: {color: 翠綠香草為主體，點綴紅潤番茄丁、青脆小黃瓜丁與淡金黃庫斯庫斯, taste: 檸檬果酸明亮、特級初榨橄欖油滑順清香，伴隨巴西里與薄荷的草本沁涼感, texture: 香草細碎鬆爽不軟爛，小黃瓜與番茄丁爽脆多汁，庫斯庫斯粒粒彈潤}
+notes: {total_min: '38', time_basis: "補寫依據：燒開水 2 分鐘＋庫斯庫斯泡軟放涼 6 分鐘＋清洗與吸乾香草 5 分鐘＋細切香草與蔬果丁 11 分鐘＋榨汁調醬 3 分鐘＋涼拌與靜置入味 10 分鐘＋試味盛盤 1 分鐘，合計 38 分鐘，屬週末菜。"}

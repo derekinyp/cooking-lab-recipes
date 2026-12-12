@@ -577,6 +577,46 @@ dishes:
       score: 0.523
     - slug: ao_di_li_ping_guo_chao_ma_ling_shu_zuo_pei_gen
       score: 0.425
+  bo_lan_fan_qie_gao_li_cai_juan:
+    layer: supplementary
+    group: 8
+    recs:
+    - slug: shui_jiao
+      score: 0.34
+  bo_lan_jiao_zi:
+    layer: supplementary
+    group: 9
+    recs:
+    - slug: la_ke_lei_te_kao_qi_si
+      score: 0.483
+    - slug: rui_shi_shu_bing
+      score: 0.402
+    - slug: bi_li_shi_dan_cai_shu_tiao
+      score: 0.389
+    - slug: fa_shi_ju_kao_ma_ling_shu
+      score: 0.362
+    - slug: zha_you_gong_shi_gan_lan_you_kao_zhang_yu
+      score: 0.347
+  bo_lan_ma_ling_shu_mian_ge_da:
+    layer: supplementary
+    group: 9
+    recs:
+    - slug: rui_shi_shu_bing
+      score: 0.508
+    - slug: tortilla_de_patatas
+      score: 0.492
+    - slug: bi_li_shi_dan_cai_shu_tiao
+      score: 0.467
+    - slug: la_ke_lei_te_kao_qi_si
+      score: 0.44
+    - slug: fa_shi_ju_kao_ma_ling_shu
+      score: 0.433
+  bo_lan_niu_du_tang:
+    layer: supplementary
+    group: 5
+    recs:
+    - slug: ying_shi_jiu_cong_ji_rou_dun_guo
+      score: 0.323
   bo_lan_suan_cai_dun_rou:
     layer: supplementary
     group: 3
@@ -8281,6 +8321,20 @@ dishes:
       score: 0.35
     - slug: yan_tai_men_zi
       score: 0.34
+  li_ba_nen_xiang_liao_xuan_zhuan_kao_rou:
+    layer: supplementary
+    group: 5
+    recs:
+    - slug: xi_la_chuan_kao_rou
+      score: 0.622
+    - slug: yi_shi_ning_meng_nai_you_ji_pai
+      score: 0.572
+    - slug: ke_jia_yan_ju_ji
+      score: 0.557
+    - slug: ying_shi_ka_li_ji
+      score: 0.542
+    - slug: zhao_shao_ji
+      score: 0.533
   li_hong_zhang_za_hui:
     layer: supplementary
     group: 22
@@ -14115,6 +14169,10 @@ dishes:
       score: 5
     - slug: hongshao_yu
       score: 5
+  ta_bu_lei_xiang_cao_sha_la:
+    layer: supplementary
+    group: 2
+    recs: []
   tagliatelle_al_ragu:
     layer: supplementary
     group: 27
@@ -16285,6 +16343,20 @@ dishes:
       score: 0.463
     - slug: mei_shi_la_rou_jiang
       score: 0.444
+  xiong_ya_li_hong_jiao_dun_niu_rou_tang:
+    layer: supplementary
+    group: 1
+    recs:
+    - slug: lai_yin_suan_wei_dun_niu_rou
+      score: 0.662
+    - slug: hong_jiu_dun_niu_rou
+      score: 0.59
+    - slug: mi_lu_chao_niu_rou
+      score: 0.537
+    - slug: zhu_hou_niu_nan
+      score: 0.53
+    - slug: yi_shi_dun_niu_rou
+      score: 0.527
   xiong_ya_li_la_jiao_dun_ji:
     layer: supplementary
     group: 5
@@ -16299,6 +16371,22 @@ dishes:
       score: 0.413
     - slug: fa_shi_dun_ji
       score: 0.413
+  xiong_ya_li_yu_fu_tang:
+    layer: supplementary
+    group: 33
+    recs:
+    - slug: ying_shi_wan_dou_nong_tang
+      score: 0.35
+    - slug: pi_ai_meng_te_re_ti_yu_suan_jiang_pei_shu_cai
+      score: 0.31
+  xiong_ya_li_zha_mian_bing:
+    layer: supplementary
+    group: 34
+    recs:
+    - slug: tang_cu_huang_he_li_yu
+      score: 0.373
+    - slug: ying_shi_zha_yu_shu_tiao
+      score: 0.318
   xu_yi_xiao_long_xia:
     layer: supplementary
     group: 5
@@ -17133,6 +17221,14 @@ dishes:
     layer: supplementary
     group: 34
     recs: []
+  ying_zui_dou_ni:
+    layer: supplementary
+    group: 10
+    recs:
+    - slug: ma_jiang_mian
+      score: 0.385
+    - slug: zhen_jiang_guo_gai_mian
+      score: 0.325
   yong_ding_yu_zi_bao:
     layer: supplementary
     group: 2
@@ -17453,6 +17549,14 @@ dishes:
       score: 5
     - slug: zhajiang_mian
       score: 5
+  you_zha_ying_zui_dou_wan_zi:
+    layer: supplementary
+    group: 34
+    recs:
+    - slug: tang_cu_huang_he_li_yu
+      score: 0.366
+    - slug: ying_shi_zha_yu_shu_tiao
+      score: 0.313
   yu_tou_dou_fu_tang:
     layer: main
     group: 4
@@ -17583,6 +17687,14 @@ dishes:
       score: 5
     - slug: qingzheng_yu
       score: 4
+  yue_dan_you_ge_dun_yang_rou_fan:
+    layer: supplementary
+    group: 2
+    recs:
+    - slug: pu_shi_hai_xian_dun_fan
+      score: 0.365
+    - slug: lu_yi_si_an_na_hai_xian_qiu_kui_tang
+      score: 0.348
   yumi_dandan:
     layer: main
     group: 4

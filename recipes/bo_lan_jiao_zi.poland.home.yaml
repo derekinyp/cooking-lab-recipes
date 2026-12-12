@@ -1,0 +1,272 @@
+schema_version: '1.0'
+recipe:
+  id: bo_lan_jiao_zi.poland.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/bo_lan_jiao_zi
+  name:
+    zh_hant: 波蘭餃子
+    zh_hans: 波兰饺子
+    en: "Polish Pierogi Ruskie, Home Style"
+  variant: 家常版
+  summary: 中筋麵粉用熱水與奶油揉成光滑麵糰，包入煮軟壓泥的馬鈴薯、奶油炒香洋蔥丁與奶油乳酪內餡，滾水煮熟浮起後再以平底鍋奶油煎到微焦金黃，盛盤淋炒洋蔥、配酸奶油享用。
+  cuisine:
+  - {id: cuisine/polish, basis: "波蘭經典國民家常菜「馬鈴薯白起司餃」（pierogi ruskie），以燙麵麵皮包入馬鈴薯、白起司與炒洋蔥餡，水煮後拌炒洋蔥或奶油煎香食用。", claim: primary, evidence: S1}
+  - {id: region/poland, basis: "源自波蘭與東歐加利西亞一帶的傳統家庭料理，台灣家庭以市售奶油乳酪或瑞可達起司替代波蘭農夫起司製作。", claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源原配方製作75個，依4人份約40個（每人約10個作主食）取1/2倍等比例換算。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Pierogi ruskie | Kwestia Smaku"
+    url: "https://www.kwestiasmaku.com/kuchnia_polska/pierogi/pierogi_ruskie/przepis.html"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，份量與作法依此頁原配方等比例取1/2倍（由75個換算約40個、4人份）；包含燙麵麵糰比例、馬鈴薯煮軟壓泥與白起司拌餡、水煮浮起後再煮時間。"
+  - id: S2
+    title: "Pierogi recipe | BBC Good Food"
+    url: "https://www.bbcgoodfood.com/recipes/pierogi-ruskie"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其煮熟後再用平底鍋奶油把兩面煎至微焦金黃，以及洋蔥先用奶油炒軟分作餡料與盛盤淋面的對照做法。"
+  - id: S3
+    title: "Pierogi Ruskie (Polish Dumplings) | RecipeTin Eats"
+    url: "https://www.recipetineats.com/pierogi-ruskie-polish-dumplings/"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：取其馬鈴薯冷水下鍋煮勻、薯泥需徹底放涼才不易讓餃子皮出水變軟，以及包製時沾少許水封口防開口的細節提醒。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉
+  role: 主料
+  qty: {value: 300, unit: g, raw_text: "600 g mąki pszennej", evidence: S1, status: sourced, note: "補寫依據：主來源75個份量為600公克，取1/2倍換算為300公克（約一般量米杯兩杯半）。"}
+- id: i_dough_salt
+  concept: ing/salt
+  label: 鹽（麵皮用）
+  role: 調料
+  qty: {value: 1, unit: pinch, raw_text: "2 szczypty soli", evidence: S1, status: sourced, note: "補寫依據：主來源為2撮，取1/2倍換算為1撮（約1/4小匙）。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水（揉麵用）
+  role: 液體
+  qty: {value: 200, unit: ml, raw_text: "400 ml wrzącej wody", evidence: S1, status: sourced, note: "補寫依據：主來源為400毫升滾水，取1/2倍換算為200毫升（約一般飯碗八分滿）；拌入奶油後略降成溫熱燙手即可揉麵。"}
+- id: i_dough_butter
+  concept: ing/butter
+  label: 奶油（麵皮用）
+  role: 油脂
+  qty: {value: 30, unit: g, raw_text: "60 g masła lub oleju roślinnego", evidence: S1, status: sourced, note: "補寫依據：主來源為60公克奶油或植物油，取1/2倍換算為30公克（約2大匙）；也可用等量食用油替代。"}
+- id: i_dusting_flour
+  concept: ing/all_purpose_flour
+  label: 中筋麵粉（手粉用）
+  role: 輔料
+  qty: {value: 2, unit: tbsp, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫桌面撒麵粉擀皮防沾，約需2大匙手粉，依濕度酌量使用。"}
+- id: i_potato
+  concept: ing/potato
+  label: 馬鈴薯
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: "500 g ziemniaków", evidence: S1, status: sourced, note: "補寫依據：主來源為500公克，取1/2倍換算為250公克（約中型馬鈴薯2顆）。"}
+- id: i_potato_water
+  concept: ing/water
+  label: 水（煮馬鈴薯用）
+  role: 液體
+  qty: {value: 1000, unit: ml, qualitative: 適量, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫以冷水蓋過馬鈴薯，依250公克切塊馬鈴薯在湯鍋內淹過表面估算約1000毫升（約四杯）。"}
+- id: i_potato_boil_salt
+  concept: ing/salt
+  label: 鹽（煮馬鈴薯用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫煮馬鈴薯時加鹽，依1000毫升水量取1/2小匙。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 1, unit: piece, raw_text: "opcjonalnie: 1 mała cebula", evidence: S1, status: sourced, note: "補寫依據：主來源餡料選用1顆小洋蔥（半量約半顆），另佐料用炒洋蔥；合併取中型洋蔥1顆切丁炒香，一半拌入餡料、一半留作盛盤淋面。"}
+- id: i_pan_butter
+  concept: ing/butter
+  label: 奶油（炒洋蔥用）
+  role: 油脂
+  qty: {value: 2, unit: tbsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：主來源步驟寫用奶油炒洋蔥但未寫份量，參照佐證來源 S2 取奶油2大匙。"}
+- id: i_cream_cheese
+  concept: ing/cream_cheese
+  label: 奶油乳酪
+  role: 主料
+  qty: {value: 250, unit: g, raw_text: "500 g twarogu", evidence: S1, status: sourced, note: "補寫依據：主來源為500公克波蘭農夫起司（twaróg），取1/2倍換算為250公克（約市售盒裝奶油乳酪1盒）；台灣超市較難買到農夫起司，改以奶油乳酪或瑞可達起司替代，也可以用原本的波蘭農夫起司。"}
+- id: i_filling_salt
+  concept: ing/salt
+  label: 鹽（餡料用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: "ok. 2 łyżeczki soli", evidence: S1, status: sourced, note: "補寫依據：主來源為約2小匙，取1/2倍換算為1小匙；因奶油乳酪已有微鹹度，拌勻後可試吃微調。"}
+- id: i_black_pepper
+  concept: ing/black_pepper
+  label: 黑胡椒
+  role: 香料
+  qty: {value: 0.25, unit: tsp, raw_text: "1/2 łyżeczki zmielonego pieprzu ziołowego lub czarnego", evidence: S1, status: sourced, note: "補寫依據：主來源為1/2小匙，取1/2倍換算為1/4小匙研磨黑胡椒。"}
+- id: i_boil_water
+  concept: ing/water
+  label: 水（煮餃子用）
+  role: 液體
+  qty: {value: 2000, unit: ml, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：主來源步驟寫大鍋煮大量鹽水，參照佐證來源 S2 取約2000毫升（約湯鍋八分滿）。"}
+- id: i_boil_salt
+  concept: ing/salt
+  label: 鹽（煮餃子用）
+  role: 調料
+  qty: {value: 1, unit: tsp, raw_text: null, evidence: S1, status: inferred, note: "補寫依據：主來源步驟寫大鍋滾水加鹽，依2000毫升水量取1小匙。"}
+- id: i_fry_butter
+  concept: ing/butter
+  label: 奶油（煎餃用）
+  role: 油脂
+  qty: {value: 1, unit: tbsp, raw_text: null, evidence: S2, status: inferred, note: "補寫依據：參照佐證來源 S2 用平底鍋融化奶油將水煮熟的餃子兩面煎至微焦金黃，取約1大匙。"}
+- id: i_sour_cream
+  concept: ing/sour_cream
+  label: 酸奶油
+  role: 調料
+  optional: true
+  qty: {value: 100, unit: g, raw_text: "gęsta śmietana 12%", evidence: S1, status: inferred, note: "補寫依據：主來源佐料列濃稠酸奶油但未寫重量，4人份依每人約1.5大匙估算約100公克（約半飯碗），手邊沒有也可用無糖希臘優格替代。"}
+states:
+- {id: s_dough_kneaded, label: 揉至光滑有彈性的麵糰, role: intermediate}
+- {id: s_dough_rested, label: 鬆弛完成的柔軟麵糰, role: intermediate}
+- {id: s_potato_cut, label: 去皮切塊的馬鈴薯, role: intermediate}
+- {id: s_onion_diced, label: 切細丁的洋蔥, role: intermediate}
+- {id: s_potato_boiled, label: 煮軟瀝乾的馬鈴薯塊, role: intermediate}
+- {id: s_potato_mashed, label: 壓泥並徹底放涼的馬鈴薯泥, role: intermediate}
+- {id: s_onion_filling, label: 拌餡用的金黃炒洋蔥丁, role: intermediate}
+- {id: s_onion_topping, label: 留作淋面的金黃炒洋蔥與奶油, role: intermediate}
+- {id: s_filling_ready, label: 拌勻的馬鈴薯乳酪洋蔥餡, role: intermediate}
+- {id: s_pierogi_raw, label: 包好捏緊的半月形生波蘭餃子, role: intermediate}
+- {id: s_pierogi_boiled, label: 水煮浮起熟透瀝乾的波蘭餃子, role: intermediate}
+- {id: s_pierogi_pan_fried, label: 平底鍋雙面煎至微焦金黃的波蘭餃子, role: intermediate}
+- {id: s_final, label: 波蘭餃子, role: final}
+actions:
+- id: a1
+  technique: tech/combine
+  term: 將奶油放入熱水中融化，分次倒入拌有鹽的中筋麵粉大碗內先用筷子攪成絮狀，倒到桌面揉五至八分鐘成光滑不黏手的麵糰
+  inputs: [i_flour, i_dough_salt, i_water_hot, i_dough_butter]
+  outputs: [s_dough_kneaded]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 300, max_s: 480, raw: "Zagniatać ciasto przez około 5 - 10 minut", is_guide: true, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糰表面與手感, target: 揉成均勻光滑、微溫柔軟且不黏手黏桌的圓球, method: 目測與手感}
+  note: "補寫依據：主來源為5–10分鐘（600公克），半量300公克約揉5–8分鐘；剛拌入熱水時先用湯匙或筷子拌勻以免燙手，略降溫再手揉。"
+- id: a2
+  technique: tech/rest
+  term: 用保鮮膜包緊或蓋濕布放在室溫靜置鬆弛，讓麵筋放鬆更好擀開
+  inputs: [s_dough_kneaded]
+  outputs: [s_dough_rested]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 1800, max_s: 1800, raw: "odstawić na ok. 30 minut", is_guide: false, status: sourced, evidence: S1}
+  completion:
+  - {observe: 麵糰延展度, target: 靜置滿三十分鐘後手指輕壓不會立刻回彈，質地柔軟, method: 手指輕壓測試}
+  note: "補寫依據：時間依主來源原文30分鐘；趁鬆弛期間可同時處理馬鈴薯與洋蔥內餡。"
+- id: a3
+  technique: tech/cut
+  term: 馬鈴薯削皮洗淨切成大小相近的小塊；洋蔥去皮切細丁備用
+  inputs: [i_potato, i_onion]
+  outputs: [s_potato_cut, s_onion_diced]
+  tool: tool/knife
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 食材形狀, target: 馬鈴薯塊大小均勻以便同時煮熟，洋蔥切成細小丁狀, method: 目測}
+  note: "補寫依據：來源未寫切菜時間，依2顆馬鈴薯削皮切塊與1顆洋蔥切細丁估5–7分鐘。"
+- id: a4
+  technique: tech/boil
+  term: 馬鈴薯塊放入湯鍋，加冷水蓋過表面與煮馬鈴薯用鹽，大火煮滾後轉中小火半蓋鍋蓋煮至軟透，倒掉熱水後回鍋開小火晃動約半分鐘烘乾多餘水氣
+  inputs: [s_potato_cut, i_potato_water, i_potato_boil_salt]
+  outputs: [s_potato_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium_low, raw: "Gotować pod uchyloną pokrywą przez około pół godziny lub do miękkości", evidence: S1}
+    duration: {min_s: 1200, max_s: 1500, raw: "około pół godziny", is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯塊與表面水氣, target: 筷子一戳就輕鬆穿透中心不帶硬芯，倒水烘乾後表面呈乾爽粉白, method: 筷子試戳與目測}
+  note: "補寫依據：主來源500公克煮約30分鐘，半量250公克切小塊煮滾轉中小火約20–25分鐘即可軟透；倒水時以鍋蓋半擋防熱湯濺出燙傷。"
+- id: a5
+  technique: tech/crush
+  term: 趁熱將馬鈴薯壓成細緻無顆粒的薯泥，平鋪在大碗或盤中靜置徹底放涼
+  inputs: [s_potato_boiled]
+  outputs: [s_potato_mashed]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 馬鈴薯泥質地與溫度, target: 滑順無硬塊，手觸摸已降至室溫不冒熱氣, method: 目測與觸摸碗底}
+  note: "補寫依據：來源強調薯泥必須完全放涼蒸發水氣以免包製時出水弄濕麵皮，壓泥與攤開放涼估8–10分鐘。"
+- id: a6
+  technique: tech/brown
+  term: 另一口爐平底鍋開中小火融化奶油，放入洋蔥丁拌炒至軟透並帶金黃焦香，盛出一半入小碗留作盛盤淋面，另一半留作拌餡
+  inputs: [s_onion_diced, i_pan_butter]
+  outputs: [s_onion_filling, s_onion_topping]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium_low, raw: null, is_guide: true, evidence: S2}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 洋蔥丁色澤與香氣, target: 體積縮小軟透、邊緣轉成焦糖金黃且飄出甜香，無焦黑苦味, method: 目測與聞香}
+  note: "補寫依據：主來源未寫炒洋蔥時間，參照佐證來源 S2 小火慢炒約8–10分鐘至軟甜金黃；炒前確認鍋面與洋蔥無生水以免噴油。"
+- id: a7
+  technique: tech/combine
+  term: 碗中先將奶油乳酪用叉子壓散拌軟，加入完全放涼的薯泥、一半炒香洋蔥丁、餡料用鹽與黑胡椒充分拌勻成紮實內餡
+  inputs: [s_potato_mashed, s_onion_filling, i_cream_cheese, i_filling_salt, i_black_pepper]
+  outputs: [s_filling_ready]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 180, max_s: 240, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 內餡稠度與味道, target: 乳酪、薯泥與洋蔥融合均勻成團不稀軟，試吃一小口鹹香微帶胡椒氣息, method: 目測與試吃}
+  note: "補寫依據：拌餡與試味約3–4分鐘；主來源提醒勿過度攪打以免質地過稀。"
+- id: a8
+  technique: tech/assemble
+  term: 桌面撒少許手粉，麵糰分四等份（未用麵糰蓋著防乾），取一份擀成比水餃皮略薄的薄片，用直徑約八公分玻璃杯口壓出圓皮（邊角餘料揉合再擀）；中央放約一大匙餡料對摺成半月形，手指沾極少清水沿邊緣仔細捏緊封口，共約四十個
+  inputs: [s_dough_rested, s_filling_ready, i_dusting_flour]
+  outputs: [s_pierogi_raw]
+  tool: tool/cutting_board
+  params:
+    duration: {min_s: 1500, max_s: 1800, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 包好的波蘭餃子外觀, target: 半月形飽滿不漏餡，封口處密實緊貼無裂縫、不沾粉不卡餡料, method: 目測與輕拉封口確認}
+  note: "補寫依據：約40個波蘭餃子的擀皮壓圓與手工包製捏緊時間，依家庭操作速度估25–30分鐘。"
+- id: a9
+  technique: tech/boil
+  term: 湯鍋裝水加煮餃子用鹽大火煮滾，沿鍋邊分批輕放十至十五個餃子並輕推防黏底，待水再滾轉中火，餃子全部浮起水面後再續煮二至三分鐘撈起瀝乾，攤開擺放不重疊
+  inputs: [s_pierogi_raw, i_boil_water, i_boil_salt]
+  outputs: [s_pierogi_boiled]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/medium, raw: "Po ponownym zagotowaniu zmniejszyć ogień do średniego", evidence: S1}
+    duration: {min_s: 600, max_s: 720, raw: "Po wypłynięciu pierogów gotować je jeszcze przez około 1,5 minuty", is_guide: true, status: inferred}
+  completion:
+  - {observe: 餃子浮沉與麵皮熟度, target: 餃子膨脹浮起水面並續煮兩三分鐘，撈起一個輕壓邊緣麵皮柔軟熟透無硬生白芯, method: 目測與指腹輕壓}
+  note: "補寫依據：約40個分3批煮，每批入鍋復滾浮起後續煮2–3分鐘（綜合主來源與佐證來源做法），每批約3.5–4分鐘合計約10–12分鐘；貼近水面沿鍋邊滑入防滾水濺傷。"
+- id: a10
+  technique: tech/pan_fry
+  term: 煮好的餃子表面若帶水珠先用紙巾輕拭吸乾，平底鍋開中火融化奶油，放入餃子鋪平煎至兩面微焦金黃酥香
+  inputs: [s_pierogi_boiled, i_fry_butter]
+  outputs: [s_pierogi_pan_fried]
+  tool: tool/frying_pan
+  params:
+    heat: {level: heat/medium, raw: null, is_guide: true, evidence: S2}
+    duration: {min_s: 240, max_s: 360, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 餃子兩面色澤, target: 外皮轉為金黃微焦香脆，邊緣帶奶油焦香但不焦黑, method: 目測}
+  note: "補寫依據：參照佐證來源 S2 煎至微焦做法，兩面各煎約2–3分鐘合計約4–6分鐘；入鍋前先拭去餃子表面多餘水分防奶油噴濺。"
+- id: a11
+  technique: tech/plate
+  term: 將煎好的波蘭餃子盛盤，淋上留著的金黃炒洋蔥與奶油，旁配一碟酸奶油即可趁熱上桌
+  inputs: [s_pierogi_pan_fried, s_onion_topping, i_sour_cream]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 盤面與溫度, target: 金黃餃子表面均勻裹著炒洋蔥奶油，趁熱端上桌配酸奶油食用, method: 目測}
+  note: "補寫依據：盛盤與淋面擺盤約1–2分鐘。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌享用；沒吃完的餃子放涼後密封冷藏，兩三天內回鍋煎熱或水煮加熱再吃，也可把生餃子撒粉冷凍保存, method: null, evidence: null, note: "補寫依據：含乳酪內餡建議當餐趁熱吃口感最佳，剩餘熟食須密封冷藏並徹底復熱。"}
+  sensory_target: {color: 餃子兩面金黃帶微焦斑紋，點綴焦糖色炒洋蔥丁與乳白酸奶油, taste: 外皮奶香微脆、內餡薯泥綿密交織奶油乳酪微酸鹹香與焦糖洋蔥甜味，搭配冰涼酸奶油更爽口, texture: 燙麵外皮柔軟帶嚼勁且表面微酥，內餡滑順紮實不鬆散}
+notes: {total_min: '90', time_basis: "補寫依據：揉麵約7分鐘＋麵糰鬆弛30分鐘期間同步切配煮薯壓泥放涼炒洋蔥拌餡共38分鐘（較鬆弛多8分鐘）＋擀皮壓圓包製約40個估28分鐘＋湯鍋分批水煮11分鐘＋平底鍋雙面煎香5分鐘＋盛盤1分鐘，合計約90分鐘，屬週末菜。"}

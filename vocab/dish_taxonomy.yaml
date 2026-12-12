@@ -22,6 +22,10 @@ dishes:
   bao_zai_fan: {course: 主食}  # 臘味煲仔飯
   bi_feng_tang_chao_xie: {course: 主菜}  # 避風塘炒蟹
   bi_li_shi_dan_cai_shu_tiao: {course: 主菜}  # 比利時淡菜薯條
+  bo_lan_fan_qie_gao_li_cai_juan: {course: 主菜}  # 波蘭番茄高麗菜捲
+  bo_lan_jiao_zi: {course: 主食}  # 波蘭餃子
+  bo_lan_ma_ling_shu_mian_ge_da: {course: 主食}  # 波蘭馬鈴薯麵疙瘩
+  bo_lan_niu_du_tang: {course: 湯品}  # 波蘭牛肚湯
   bo_lan_suan_cai_dun_rou: {course: 主菜}  # 波蘭酸菜燉肉
   bo_long_na_gao_tang_xiao_rou_jiao: {course: 湯品}  # 波隆那高湯小肉餃
   bo_shan_dou_fu_xiang: {course: 主菜}  # 博山豆腐箱
@@ -187,6 +191,7 @@ dishes:
   le_shan_bo_bo_ji: {course: 涼菜}  # 樂山缽缽雞
   lei_gong_ya: {course: 主菜}  # 雷公鴨
   lei_la_jiao_pi_dan: {course: 主菜}  # 擂辣椒皮蛋
+  li_ba_nen_xiang_liao_xuan_zhuan_kao_rou: {course: 主食}  # 黎巴嫩香料旋轉烤肉
   li_hong_zhang_za_hui: {course: 主菜}  # 李鴻章雜燴
   li_zhi_rou: {course: 主菜}  # 荔枝肉
   liang_ban_dou_gan_si: {course: 涼菜}  # 涼拌豆干絲
@@ -306,6 +311,7 @@ dishes:
   suanni_bairou: {course: 涼菜}  # 蒜泥白肉
   sun_qian_shao_rou: {course: 主菜}  # 筍乾燒肉
   sungan_kongrou: {course: 主菜}  # 筍乾焢肉
+  ta_bu_lei_xiang_cao_sha_la: {course: 涼菜}  # 塔布勒香草沙拉
   tagliatelle_al_ragu: {course: 主食}  # 波隆那肉醬寬麵
   tai_cai_tuo_huang_yu: {course: 主菜}  # 苔菜拖黃魚
   tai_he_yang_rou_ban_mian: {course: 主食}  # 太和羊肉板麵
@@ -365,7 +371,10 @@ dishes:
   xiaohuanggua_chao_jiding: {course: 主菜}  # 小黃瓜炒雞丁
   xin_hua_san_he_tang: {course: 湯品}  # 新化三合湯
   xin_ying_ge_lan_ge_li_qiao_da_nong_tang: {course: 湯品}  # 新英格蘭蛤蜊巧達濃湯
+  xiong_ya_li_hong_jiao_dun_niu_rou_tang: {course: 湯品}  # 匈牙利紅椒燉牛肉湯
   xiong_ya_li_la_jiao_dun_ji: {course: 主菜}  # 匈牙利辣椒燉雞
+  xiong_ya_li_yu_fu_tang: {course: 湯品}  # 匈牙利漁夫湯
+  xiong_ya_li_zha_mian_bing: {course: 點心}  # 匈牙利炸麵餅
   xu_yi_xiao_long_xia: {course: 主菜}  # 盱眙小龍蝦
   xu_zhou_di_guo_ji: {course: 主菜}  # 徐州地鍋雞
   xue_cai_bai_ye_mao_dou: {course: 配菜}  # 雪菜百頁毛豆
@@ -395,6 +404,7 @@ dishes:
   ying_shi_wan_dou_nong_tang: {course: 湯品}  # 英式豌豆濃湯
   ying_shi_xiang_chang_ma_ling_shu_ni: {course: 主菜}  # 英式香腸馬鈴薯泥
   ying_shi_zha_yu_shu_tiao: {course: 主菜}  # 英式炸魚薯條
+  ying_zui_dou_ni: {course: 涼菜}  # 鷹嘴豆泥
   yong_ding_yu_zi_bao: {course: 點心}  # 永定芋子包
   yong_zhou_xue_ya: {course: 主菜}  # 永州血鴨
   you_bao_shuang_cui: {course: 主菜}  # 油爆雙脆
@@ -402,7 +412,9 @@ dishes:
   you_men_chun_sun: {course: 配菜}  # 油燜春筍
   you_men_da_xia: {course: 主菜}  # 油燜大蝦
   you_po_mian: {course: 主食}  # 油潑麵
+  you_zha_ying_zui_dou_wan_zi: {course: 點心}  # 油炸鷹嘴豆丸子
   yu_tou_dou_fu_tang: {course: 湯品}  # 魚頭豆腐湯
+  yue_dan_you_ge_dun_yang_rou_fan: {course: 主食}  # 約旦優格燉羊肉飯
   yumi_dandan: {course: 湯品}  # 玉米蛋花湯
   yuxiang_rousi: {course: 主菜}  # 魚香肉絲
   zao_liu_xia_ren: {course: 主菜}  # 糟溜蝦仁

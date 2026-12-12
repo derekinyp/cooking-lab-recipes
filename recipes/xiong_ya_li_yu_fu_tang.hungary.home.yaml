@@ -1,0 +1,191 @@
+schema_version: '1.0'
+recipe:
+  id: xiong_ya_li_yu_fu_tang.hungary.home
+  version: '1.0'
+  kind: dish
+  dish_concept: dish/xiong_ya_li_yu_fu_tang
+  name:
+    zh_hant: 匈牙利漁夫湯
+    zh_hans: 匈牙利渔夫汤
+    en: "Hungarian Fisherman's Soup (Halászlé), Home Style"
+  variant: 家常版
+  summary: 鯉魚頭骨、魚尾與大量洋蔥、青椒、番茄在湯鍋小火熬煮出鮮味，以濾網壓擠過濾出濃郁湯底，離火拌入紅甜椒粉再放入鯉魚塊小火慢煮至魚肉軟嫩不散，湯色鮮紅香濃。
+  cuisine:
+  - {id: cuisine/hungarian, basis: 匈牙利經典河魚湯菜式，以淡水魚骨熬底壓濾並大量使用紅甜椒粉著色提味，屬典型匈牙利家常漁夫湯做法。, claim: primary, evidence: S1}
+  - {id: region/hungary, basis: 源自匈牙利多瑙河與蒂薩河流域的傳統料理，家常版本改於瓦斯爐湯鍋熬煮並以台灣常見鯉魚或草魚製作。, claim: primary, evidence: S1}
+  servings: {value: 4, status: inferred, note: "補寫依據：主來源 S1 原為 6 人份（1 尾約 2 公斤鯉魚），依 4 人份等比例（2/3）換算為約 1.3 公斤全魚（取魚肉切塊與魚頭魚骨熬湯），其餘蔬菜、水與紅甜椒粉亦同步按 2/3 比例換算。"}
+  status: cross_checked
+  sources:
+  - id: S1
+    title: "Karácsonyi halászlé recept ponttyal | Street Kitchen"
+    url: "https://streetkitchen.hu/receptek/karacsonyi-halaszle"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "主來源，完整匈牙利文食譜，含鯉魚、鯽魚、洋蔥、青椒、番茄、紅甜椒粉、鹽與水量（原為 6 人份，本食譜等比例換算為 4 人份）；調整生魚不沖洗改紙巾擦乾，並改為壓濾後離火拌入紅甜椒粉，辣椒改選用另附。"
+  - id: S3
+    title: "Harcsahalászlé receptje | Street Kitchen"
+    url: "https://streetkitchen.hu/receptek/harcsahalaszle"
+    level: C
+    type: web
+    accessed: '2026-12-12'
+    note: "佐證：對照其洋蔥、青椒與番茄熬煮約 40 分鐘後過濾壓泥，再將魚塊放入熱湯底小火煮 10–12 分鐘至魚肉鬆軟的火候與時間。"
+  extracted_by: [gemini]
+ingredients:
+- id: i_carp
+  concept: ing/carp
+  label: 鯉魚（含魚身切塊與魚頭、魚骨、魚尾）
+  role: 主料
+  qty: {value: 1300, unit: g, raw_text: "1 db ponty (kb. 2 kg/db)", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份為 1 尾約 2 公斤鯉魚，依 4 人份等比例（2/3）換算約 1300 公克（約 1 尾中型鯉魚，請魚販去鱗去內臟去鰓與苦齒，魚身分切厚塊並留下魚頭、魚骨與魚尾；亦可用草魚替代）。"}
+- id: i_crucian_carp
+  concept: ing/crucian_carp
+  label: 鯽魚（熬湯底增鮮用）
+  role: 輔料
+  optional: true
+  qty: {value: 180, unit: g, raw_text: "1 db kárász vagy keszeg", evidence: S1, status: inferred, note: "補寫依據：主來源 6 人份使用 1 尾鯽魚或歐鯿同魚頭熬湯；4 人份可選用 1 小尾約 180 公克鯽魚增鮮，若市場買不到亦可省略，改請魚販多留少許魚骨同熬。"}
+- id: i_onion
+  concept: ing/onion
+  label: 洋蔥
+  role: 輔料
+  qty: {value: 90, unit: g, raw_text: "1 fej vöröshagyma (130 g/fej)", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份用 1 顆 130 公克洋蔥，依 4 人份等比例（2/3）換算約 90 公克（約 1 小顆洋蔥）。"}
+- id: i_green_pepper
+  concept: ing/green_pepper
+  label: 青椒
+  role: 輔料
+  qty: {value: 70, unit: g, raw_text: "1 db tv-paprika (100 g/db)", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份用 1 條 100 公克匈牙利甜椒，台灣以容易買到的青椒替代，依 4 人份（2/3 比例）換算約 70 公克（約半顆至 1 小顆青椒）。"}
+- id: i_tomato
+  concept: ing/tomato
+  label: 番茄
+  role: 輔料
+  qty: {value: 60, unit: g, raw_text: "1 db paradicsom (90 g/db)", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份用 1 顆 90 公克番茄，依 4 人份等比例（2/3）換算約 60 公克（約 1 顆小番茄或半顆大番茄）。"}
+- id: i_sweet_paprika
+  concept: ing/sweet_paprika
+  label: 紅甜椒粉
+  role: 香料
+  qty: {value: 2.5, unit: tbsp, raw_text: "4 ek fűszerpaprika", evidence: S1, status: sourced, note: "補寫依據：主來源 6 人份用 4 大匙匈牙利紅甜椒粉，依 4 人份等比例（2/3）換算約 2.5 大匙（選用不辣、非煙燻的甜紅椒粉最能呈現傳統亮紅色澤）。"}
+- id: i_salt_fish
+  concept: ing/salt
+  label: 鹽（抹魚塊用）
+  role: 調料
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: "só", evidence: S1, status: inferred, note: "補寫依據：主來源寫魚塊預先抹鹽靜置但未標克數，依約 800 公克魚肉塊估算先抹約半小匙鹽提味。"}
+- id: i_salt
+  concept: ing/salt
+  label: 鹽（湯底調味用）
+  role: 調料
+  qty: {value: 1, unit: tsp, qualitative: 適量, raw_text: "só", evidence: S1, status: inferred, note: "補寫依據：主來源僅寫「só」（鹽），依 4 人份約 1350 毫升水量估算先放約 1 小匙，煮熟魚塊後試喝再微調。"}
+- id: i_water
+  concept: ing/water
+  label: 冷水
+  role: 液體
+  qty: {value: 1350, unit: ml, raw_text: "kb. 2 l vízzel", evidence: S1, status: sourced, note: "補寫依據：主來源步驟寫 6 人份倒入約 2 公升水，依 4 人份等比例（2/3）換算約 1350 毫升（約 5 杯半至 6 量米杯）。"}
+- id: i_water_hot
+  concept: ing/water_hot
+  label: 熱水（調整濃稠度用）
+  role: 液體
+  optional: true
+  qty: {value: 120, unit: ml, qualitative: 少許, raw_text: "ha túl sűrűnek találnánk, egy kevés vízzel hígítjuk", evidence: S1, status: inferred, note: "補寫依據：主來源步驟提及過濾後若湯底過稠可補少量水調勻，預備約半碗熱水（約 120 毫升）視湯面濃稠度補充。"}
+- id: i_chili_fresh
+  concept: ing/chili_fresh
+  label: 新鮮辣椒
+  role: 香料
+  optional: true
+  qty: {value: 0.5, unit: piece, raw_text: "0.5 db hegyes-erős paprika", evidence: S1, status: sourced, note: "補寫依據：主來源用尖辣椒增辣，為配合不吃辣家人，本食譜設為選用且不入鍋同煮，改於上桌時切圈另盛小碟自取。"}
+states:
+- {id: s_fish_steaks_salted, label: 擦乾抹鹽冷藏備用的鯉魚塊, role: intermediate}
+- {id: s_fish_bones_prepped, label: 擦乾切塊的魚頭、魚骨與魚尾, role: intermediate}
+- {id: s_veg_cut, label: 切好的洋蔥、青椒與番茄, role: intermediate}
+- {id: s_chili_garnish, label: 另盛小碟的辣椒圈, role: intermediate}
+- {id: s_fish_stock_skimmed, label: 煮滾並撈淨浮沫的魚骨湯, role: intermediate}
+- {id: s_unstrained_stock, label: 熬至軟爛化開的魚骨蔬菜湯, role: intermediate}
+- {id: s_strained_broth, label: 壓濾去骨後的濃稠魚湯底, role: intermediate}
+- {id: s_paprika_broth, label: 拌勻紅甜椒粉的鮮紅湯底, role: intermediate}
+- {id: s_cooked_soup, label: 煮熟魚塊的匈牙利漁夫湯, role: intermediate}
+- {id: s_final, label: 匈牙利漁夫湯, role: final}
+actions:
+- id: a1
+  technique: tech/cut
+  term: "確認魚販已清淨魚鰓、內臟、魚鱗與魚頭苦齒，生魚帶回家不沖洗，用廚房紙巾徹底擦乾；魚身切約兩指寬厚塊，均勻抹上少許鹽先放進冷藏備用，魚頭對剖與魚骨、魚尾（及選用的鯽魚塊）分放一旁；洋蔥切細絲、青椒切小塊、番茄切瓣；新鮮辣椒（選用）去蒂切圈另裝小碟"
+  inputs: [i_carp, i_crucian_carp, i_onion, i_green_pepper, i_tomato, i_salt_fish, i_chili_fresh]
+  outputs: [s_fish_steaks_salted, s_fish_bones_prepped, s_veg_cut, s_chili_garnish]
+  tool: tool/knife
+  params:
+    duration: {min_s: 600, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 魚肉與魚骨, target: 魚身表面乾爽無多餘血水，魚塊厚薄相近並已抹鹽冷藏，魚頭魚骨無殘留內臟與魚鰓, method: 目測}
+  - {observe: 蔬菜與辣椒, target: 洋蔥、青椒與番茄皆已切散備齊，辣椒圈獨立盛放小碟未混入備料, method: 目測}
+  note: "補寫依據：主來源未寫切配時間，依擦乾魚身、切配蔬菜與分別備置時間估約 10 分鐘；依食安原則生魚不沖水直接紙巾擦乾。"
+- id: a2
+  technique: tech/boil
+  term: "將擦乾的魚頭、魚骨、魚尾放入深湯鍋，倒入冷水淹過魚骨，開大火煮滾後隨即仔細撈淨表面浮起的灰白泡沫"
+  inputs: [s_fish_bones_prepped, i_water]
+  outputs: [s_fish_stock_skimmed]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/high, raw: "Nagyobb lángon felforraljuk, majd közepes lángra kapcsolunk és leszedjük a keletkező habot", evidence: S1}
+    duration: {min_s: 480, max_s: 600, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯面浮沫, target: 湯水滾沸且表面灰白血水浮沫已撈除乾淨，湯色轉清亮, method: 目測}
+  note: "補寫依據：主來源寫大火煮滾後撈除浮沫，未寫分鐘數；約 1350 毫升冷水連魚骨煮滾與撈沫共估 8–10 分鐘（取 9 分鐘）。冷水下鍋逐漸升溫可避免油水噴濺。"
+- id: a3
+  technique: tech/simmer_covered
+  term: "鍋內放入切好的洋蔥、青椒、番茄與湯底用鹽，半蓋鍋蓋留一點縫隙，轉小火慢慢熬煮至魚肉與魚骨完全脫離、蔬菜軟爛一壓就化"
+  inputs: [s_fish_stock_skimmed, s_veg_cut, i_salt]
+  outputs: [s_unstrained_stock]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "kb. 1 órán keresztül főzzük", evidence: S1}
+    duration: {min_s: 2700, max_s: 3600, raw: "kb. 1 órán keresztül", is_guide: false, status: sourced}
+  completion:
+  - {observe: 魚骨與蔬菜, target: 魚骨上的碎肉自然散落、洋蔥與番茄煮到軟糊，湯頭呈現濃郁乳黃色並飄出鮮魚甜香, method: 目測與湯勺輕壓測試}
+  note: "補寫依據：主來源 S1 熬煮約 1 小時、其他常見做法 約 40 分鐘、S3 約 40 分鐘，本食譜 4 人份設定小火半蓋鍋熬 45–60 分鐘（取 50 分鐘計入總時數），避免大滾蒸發過快。"
+- id: a4
+  technique: tech/crush
+  term: "湯鍋離火，將細網濾盆架在大碗上，連湯帶料分批舀入濾盆，用湯勺背面用力壓擠軟爛的洋蔥、番茄與魚肉精華使其透入碗底，只留下魚骨與粗皮丟棄，再把濾出的濃湯底倒回洗淨的湯鍋（若過濃可補半碗熱水拌勻）"
+  inputs: [s_unstrained_stock, i_water_hot]
+  outputs: [s_strained_broth]
+  tool: tool/colander
+  params:
+    duration: {min_s: 300, max_s: 420, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯底質地, target: 湯汁滑順帶自然濃稠度、完全摸不到或看不到魚刺與硬骨渣, method: 目測與湯勺攪動檢查}
+  note: "補寫依據：主來源採用傳統先粗篩再細篩過濾（並可用手壓或攪拌），其他常見做法 用硬刮刀或湯勺壓過濾網，台灣家庭改以單層細網濾盆壓擠，壓濾與倒回鍋中約需 5–7 分鐘（取 6 分鐘）。"
+- id: a5
+  technique: tech/combine
+  term: "趁湯鍋離火仍有餘溫時倒入紅甜椒粉，用湯勺迅速畫圈攪拌至完全融散無結塊，使湯底轉為鮮亮濃紅色"
+  inputs: [s_strained_broth, i_sweet_paprika]
+  outputs: [s_paprika_broth]
+  tool: tool/stock_pot
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 湯色與粉粒, target: 紅甜椒粉完全融入湯汁中無浮粉結塊，整鍋湯色澤紅亮均勻, method: 目測}
+  note: "補寫依據：主來源將甜椒粉一起熬煮，本食譜依傳統家庭與防苦焦做法改於過濾後離火拌入甜紅椒粉，可保留香氣且避免粉粒貼鍋燒苦；拌勻約需 1–2 分鐘（取 2 分鐘）。"
+- id: a6
+  technique: tech/simmer
+  term: "湯鍋放回爐上開小火煮至邊緣微冒泡，從冷藏取出鯉魚塊，貼近湯面沿鍋邊輕輕單層平鋪滑入湯中（防湯汁噴濺），全程不拿湯勺翻攪以免魚肉碎裂，改為偶爾雙手握鍋耳輕輕晃動鍋身，小火煮 10–15 分鐘至魚肉不透明、筷子輕碰就能撥開即可，起鍋前試喝鹹度調整"
+  inputs: [s_paprika_broth, s_fish_steaks_salted]
+  outputs: [s_cooked_soup]
+  tool: tool/stock_pot
+  params:
+    heat: {level: heat/low, raw: "Közepes lángra kapcsolunk és óvatosan beletesszük az átmosott halszeleteket. 10 percig főzzük", evidence: S1}
+    duration: {min_s: 600, max_s: 900, raw: "10 percig főzzük", is_guide: false, status: sourced}
+  completion:
+  - {observe: 魚肉熟度, target: 魚肉最厚處完全轉白不透明、沒有太白粉紅或透明膠狀，用筷子輕碰就鬆軟散開, method: 筷子測試與目測}
+  - {observe: 魚塊完整度與味道, target: 魚塊維持完整塊狀不碎糊，湯頭鮮香鹹淡適中, method: 目測與試喝}
+  note: "補寫依據：主來源 S1 寫煮 10 分鐘、S3 寫 10–12 分鐘，依台灣家庭常見魚塊厚薄定為小火煮 10–15 分鐘（取 12 分鐘計入總時數）；下鍋前魚塊已擦乾且沿鍋邊貼面輕放以防噴濺。"
+- id: a7
+  technique: tech/plate
+  term: "先用湯勺將煮熟的鯉魚塊完整撈入深湯碗中，再舀入滾燙濃紅的漁夫湯底，切好的辣椒圈放小碟隨桌端上，提醒家人吃魚塊時小心細刺"
+  inputs: [s_cooked_soup, s_chili_garnish]
+  outputs: [s_final]
+  tool: tool/bowl
+  params:
+    duration: {min_s: 60, max_s: 120, raw: null, is_guide: true, status: inferred}
+  completion:
+  - {observe: 成品外觀與溫度, target: 魚塊完整浸泡在濃紅熱湯中，辣味配料分碟擺放不混入全鍋, method: 目測}
+  note: "補寫依據：盛碗與隨附小碟約需 1–2 分鐘（取 2 分鐘）。"
+serving:
+  completion:
+  - {observe: 上桌溫度與保存, target: 趁熱上桌並於當餐吃完；若有剩餘請放涼後儘快密封冷藏，兩天內重新煮滾再吃, method: null, evidence: null, note: "補寫依據：魚肉料理復熱多次容易碎散變柴，建議當餐享用完畢；剩湯與魚塊勿室溫久放。"}
+  sensory_target: {color: 湯色鮮紅油亮、魚肉潔白帶紅湯色澤, taste: 鮮魚與洋蔥甜椒慢熬出的醇厚甘甜，帶溫潤甜椒粉香與微酸番茄底韻、不辣不嗆, texture: 湯底自然濃滑無粉感，鯉魚塊細嫩一夾即散、外皮滑潤}
+notes: {total_min: '91', time_basis: "補寫依據：擦乾切配與抹鹽備料 10 分鐘＋魚骨冷水煮滾撈沫 9 分鐘＋加蔬菜小火熬湯底 50 分鐘＋濾網壓擠過濾 6 分鐘＋離火拌入紅甜椒粉 2 分鐘＋下魚塊小火煮熟 12 分鐘＋盛碗上桌 2 分鐘，合計 91 分鐘，屬週末菜。"}
