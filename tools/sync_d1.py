@@ -713,11 +713,15 @@ def collect_dataset() -> dict:
 SNAPSHOT_PART_BYTES = 60_000  # D1 單一 SQL 敘述上限 100 KB，快照每段留在 60 KB 內
 
 
-def split_utf8(s: str, max_bytes: int) -> list[str]:
-    """把字串切成每段 UTF-8 不超過 max_bytes 的片段（不切斷字元）。"""
+def split_utf8(s: str, max_bytes: int, sql_escape: bool = False) -> list[str]:
+    """把字串切成每段 UTF-8 不超過 max_bytes 的片段（不切斷字元）。
+
+    sql_escape=True 時以「寫進 SQL 字串後」的長度計算（sql_val 會把每個 ' 變成 ''，多 1 byte），
+    因此切開點只會落在字元之間，不會把 SQL 跳脫的 '' 拆成兩段。
+    """
     out, cur, size = [], [], 0
     for ch in s:
-        b = len(ch.encode("utf-8"))
+        b = len(ch.encode("utf-8")) + (1 if sql_escape and ch == "'" else 0)
         if size + b > max_bytes and cur:
             out.append("".join(cur))
             cur, size = [], 0
@@ -726,6 +730,58 @@ def split_utf8(s: str, max_bytes: int) -> list[str]:
     if cur or not out:
         out.append("".join(cur))
     return out
+
+
+def blob_upsert_statements(k: str, j: str, h: str, ts: str) -> list[str]:
+    """寫入一個 app_blobs 共用資料。
+
+    單句不超過 SNAPSHOT_PART_BYTES 就照舊一句 INSERT OR REPLACE；超過時拆成多句：
+    第一句 INSERT OR REPLACE 寫入第一段（同時蓋掉舊值），之後每段用 UPDATE … json = json || '<片段>' 依序串接，
+    最後資料庫裡仍是完整 JSON，讀取端不用改。2026-12-12：穩定食材代號讓 fridge_data 單句達 113,173 bytes，
+    超過 D1 單一敘述 100 KB 上限（SQLITE_TOOBIG）。
+    """
+    insert = (
+        f"INSERT OR REPLACE INTO app_blobs (key, json, content_hash, updated_at) VALUES "
+        f"({sql_val(k)}, {sql_val(j)}, {sql_val(h)}, {sql_val(ts)});"
+    )
+    if len(insert.encode("utf-8")) <= SNAPSHOT_PART_BYTES:
+        return [insert]
+    head = "INSERT OR REPLACE INTO app_blobs (key, json, content_hash, updated_at) VALUES ("
+    tail = f", {sql_val(h)}, {sql_val(ts)});"
+    first_fixed = len((head + f"{sql_val(k)}, ''" + tail).encode("utf-8"))  # 不含 JSON 內容的固定部分
+    upd_head = "UPDATE app_blobs SET json = json || "
+    upd_tail = f" WHERE key = {sql_val(k)};"
+    upd_fixed = len((upd_head + "''" + upd_tail).encode("utf-8"))
+    budget = SNAPSHOT_PART_BYTES - max(first_fixed, upd_fixed)
+    pieces = split_utf8(j, budget, sql_escape=True)
+    out = [head + f"{sql_val(k)}, {sql_val(pieces[0])}" + tail]
+    for piece in pieces[1:]:
+        out.append(upd_head + sql_val(piece) + upd_tail)
+    return out
+
+
+def iter_statements(sql: str):
+    """把一個 SQL 檔拆成單句（字串值裡可能有換行，用 sqlite3.complete_statement 湊滿一句）。"""
+    buf = ""
+    for line in sql.split("\n"):
+        buf = buf + "\n" + line if buf else line
+        if sqlite3.complete_statement(buf):
+            if buf.strip():
+                yield buf.strip()
+            buf = ""
+    if buf.strip():
+        yield buf.strip()
+
+
+def oversized_statements(chunks: list[str], limit: int = SNAPSHOT_PART_BYTES) -> list[tuple[int, int, int, str]]:
+    """找出超過安全大小的單句，回傳 (chunk 序號, 句序號, bytes, 開頭摘要)。"""
+    bad = []
+    for ci, ch in enumerate(chunks, start=1):
+        for si, st in enumerate(iter_statements(ch), start=1):
+            n = len(st.encode("utf-8"))
+            if n > limit:
+                bad.append((ci, si, n, st[:120].replace("\n", " ")))
+    return bad
 
 
 # 維度表：資料集鍵、主鍵、欄位（依序寫入）、有沒有 updated_at 欄
@@ -963,10 +1019,7 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         new_state["blobs"][k] = h
         if prev_blobs.get(k) != h:
             j = json.dumps(v, ensure_ascii=False, separators=(",", ":"))
-            blob_stmts.append(
-                f"INSERT OR REPLACE INTO app_blobs (key, json, content_hash, updated_at) VALUES "
-                f"({sql_val(k)}, {sql_val(j)}, {sql_val(h)}, {sql_val(dataset['generated_at'])});"
-            )
+            blob_stmts.extend(blob_upsert_statements(k, j, h, dataset["generated_at"]))
             stats["blobs_upserted"] += 1
     if blob_stmts:
         chunks.append("\n".join(blob_stmts))
@@ -981,7 +1034,14 @@ def generate_sql_chunks(dataset: dict, prev_state: dict | None, chunk_size: int 
         if prev_an.get(k) == h:
             continue
         an_stmts.append(f"DELETE FROM analytics_snapshots WHERE key = {sql_val(k)};")
-        for part, piece in enumerate(split_utf8(json.dumps(v, ensure_ascii=False, separators=(",", ":")), SNAPSHOT_PART_BYTES)):
+        payload = json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+        # 以前只限制片段本身 ≤ 60,000 bytes，加上 INSERT 固定部分後單句可到 60,176 bytes；改成連固定部分一起算，確保單句 ≤ 60,000
+        snap_fixed = len((
+            "INSERT INTO analytics_snapshots (key, part, json, content_hash, repo_sha, generated_at) VALUES ("
+            + ", ".join(sql_val(x) for x in (k, 9999, "", h, dataset["repo_sha"], dataset["generated_at"]))
+            + ");"
+        ).encode("utf-8"))
+        for part, piece in enumerate(split_utf8(payload, SNAPSHOT_PART_BYTES - snap_fixed, sql_escape=True)):
             an_stmts.append(
                 "INSERT INTO analytics_snapshots (key, part, json, content_hash, repo_sha, generated_at) VALUES ("
                 + ", ".join(sql_val(x) for x in (k, part, piece, h, dataset["repo_sha"], dataset["generated_at"]))
@@ -1030,6 +1090,14 @@ def main():
     print("[sync_d1] 正在讀取 recipes/*.yaml、site/content/*.yaml 與 vocab/*.yaml...")
     dataset = collect_dataset()
     chunks, new_state, stats = generate_sql_chunks(dataset, prev_state, chunk_size=args.chunk_size)
+
+    # 安全檢查：任何單句超過 SNAPSHOT_PART_BYTES（60,000 bytes，D1 上限 100 KB）就在寫檔與套用前停止，並指出是哪一句
+    too_big = oversized_statements(chunks)
+    if too_big:
+        for ci, si, n, head in too_big:
+            print(f"[sync_d1] 錯誤：chunk_{ci:03d}.sql 第 {si} 句 {n} bytes，超過單句安全上限 {SNAPSHOT_PART_BYTES} bytes：{head}", file=sys.stderr)
+        print("[sync_d1] 已停止：沒有寫出 SQL 檔、沒有套用任何資料庫、沒有更新同步狀態。", file=sys.stderr)
+        sys.exit(2)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for old in args.out_dir.glob("chunk_*.sql"):
