@@ -26,17 +26,22 @@
   function buildBannerHtml(au) {
     var msg = '';
     var tone = 'info';
-    if (googleParam === 'disabled') {
-      msg = 'Google 帳號登入尚未啟用（待管理員設定 Google 憑證後即可使用）。';
+    if (googleParam === 'linked') {
+      tone = 'ok';
+      msg = '已成功綁定 Google 帳號！之後可直接以 Google 帳號登入振達廚房。';
+    } else if (googleParam === 'disabled') {
+      msg = 'Google 帳號登入與綁定尚未啟用（待管理員設定 Google 憑證後即可使用）。';
       tone = 'warn';
     } else if (googleParam === 'error') {
       tone = 'err';
-      if (reasonParam === 'state') msg = 'Google 登入驗證逾時或狀態不符，請重新點擊登入。';
-      else if (reasonParam === 'email_unverified') msg = '您的 Google 帳號 Email 尚未通過驗證，無法登入。';
+      if (reasonParam === 'link_conflict') msg = '這個 Google 帳號或 Email 已被其他帳號使用，無法重複綁定。';
+      else if (reasonParam === 'link_session') msg = '綁定驗證失敗：目前登入狀態已變更或失效，請重新登入後再試。';
+      else if (reasonParam === 'state') msg = 'Google 驗證逾時或狀態不符，請重新操作。';
+      else if (reasonParam === 'email_unverified' || reasonParam === 'unverified') msg = '您的 Google 帳號 Email 尚未通過驗證，無法完成登入或綁定。';
       else if (reasonParam === 'registration_closed') msg = '目前暫停開放新帳號註冊，請聯絡管理員。';
       else if (reasonParam === 'invite_invalid') msg = '註冊邀請碼無效、已過期或已用完，請確認後再試。';
       else if (reasonParam === 'denied') msg = '已取消 Google 帳號授權。';
-      else msg = 'Google 登入過程發生錯誤，請稍後再試。';
+      else msg = 'Google 驗證過程發生錯誤，請稍後再試。';
     } else if (reasonParam === 'disabled') {
       tone = 'err';
       msg = '此帳號已被管理員停用，如有疑問請聯絡管理員。';
@@ -91,10 +96,75 @@
     });
   }
 
+  function renderGoogleLinkCard(me, meta) {
+    var googleOn = Boolean(
+      typeof me.googleEnabled === 'boolean' ? me.googleEnabled : meta && meta.googleEnabled
+    );
+    var linked = Boolean(me.googleLinked || (me.user && me.user.has_google));
+    var linkedEmail = me.googleEmail || (me.user && me.user.email) || '';
+
+    if (linked) {
+      var statusText = linkedEmail
+        ? '已綁定 Google 帳號（' + linkedEmail + '）'
+        : '已綁定 Google 帳號';
+      return (
+        '<section class="card app-panel acct-google-link-card" id="google-link-sec">' +
+        '<div class="app-between app-wrap">' +
+        '<div>' +
+        '<p class="zd-kicker">第三方登入方式</p>' +
+        '<h2 class="h2">Google 帳號綁定</h2>' +
+        '</div>' +
+        '<span class="adm-badge adm-badge--ok">已綁定</span>' +
+        '</div>' +
+        '<p class="acct-google-status" id="google-link-status">' +
+        GOOGLE_ICON +
+        '<span>' + ZDApp.esc(statusText) + '</span>' +
+        '</p>' +
+        '<p class="zd-small">之後可使用這個 Google 帳號直接登入振達廚房，既有的家庭群組、個人收藏與做菜紀錄都會完整保留。</p>' +
+        '</section>'
+      );
+    }
+
+    return (
+      '<section class="card app-panel acct-google-link-card" id="google-link-sec">' +
+      '<div class="app-between app-wrap">' +
+      '<div>' +
+      '<p class="zd-kicker">第三方登入方式</p>' +
+      '<h2 class="h2">Google 帳號綁定</h2>' +
+      '</div>' +
+      '<span class="adm-badge adm-badge--off">未綁定</span>' +
+      '</div>' +
+      '<p class="zd-small">將目前登入的帳號與 Google 帳號綁定後，下次即可一鍵登入；不會更動您既有的家庭群組、個人收藏與做菜紀錄。</p>' +
+      '<div class="acct-google-wrap acct-google-link-actions">' +
+      renderGoogleButtonHtml('btn-google-link', googleOn, '綁定 Google 帳號') +
+      '</div>' +
+      '</section>'
+    );
+  }
+
+  function bindGoogleLinkBtn(me, meta) {
+    var btn = document.getElementById('btn-google-link');
+    if (!btn) return;
+    var googleOn = Boolean(
+      typeof me.googleEnabled === 'boolean' ? me.googleEnabled : meta && meta.googleEnabled
+    );
+    btn.addEventListener('click', function () {
+      if (!googleOn) {
+        ZDApp.toast('Google 帳號綁定尚未啟用（待管理員設定 Google 憑證）');
+        return;
+      }
+      location.assign('/api/auth/google/start?mode=link');
+    });
+  }
+
   function renderFromBoot(boot) {
     var h1 = document.getElementById('acct-h1');
     var au = boot && boot.auth;
     var meta = (boot && boot.meta) || { hasUsers: true, registrationEnabled: true, googleEnabled: false };
+
+    if (googleParam === 'linked' && ZDApp.clearSnap) {
+      ZDApp.clearSnap();
+    }
 
     if (!au || !au.authenticated || !au.user) {
       if (h1) h1.textContent = '登入或建立帳號';
@@ -106,11 +176,11 @@
     var banner = buildBannerHtml(au);
 
     if (au.user.status === 'pending') {
-      renderPending(au, banner);
+      renderPending(au, meta, banner);
     } else if (!au.household) {
-      renderFamilyOnboarding(au, banner);
+      renderFamilyOnboarding(au, meta, banner);
     } else {
-      renderLoggedIn(au, banner);
+      renderLoggedIn(au, meta, banner);
     }
   }
 
@@ -231,7 +301,7 @@
     });
   }
 
-  function renderPending(me, bannerHtml) {
+  function renderPending(me, meta, bannerHtml) {
     var u = me.user;
     root.innerHTML =
       bannerHtml +
@@ -254,9 +324,11 @@
       '<a class="zd-btn zd-btn--primary" href="/">先逛逛食譜庫</a>' +
       '<button type="button" class="zd-btn zd-btn--secondary" id="btn-refresh-status">重新整理審核狀態</button>' +
       '</div>' +
-      '</section>';
+      '</section>' +
+      renderGoogleLinkCard(me, meta);
 
     bindLogout();
+    bindGoogleLinkBtn(me, meta);
     var refBtn = document.getElementById('btn-refresh-status');
     if (refBtn) {
       refBtn.addEventListener('click', function () {
@@ -278,7 +350,7 @@
     );
   }
 
-  function renderFamilyOnboarding(me, bannerHtml) {
+  function renderFamilyOnboarding(me, meta, bannerHtml) {
     var u = me.user;
     root.innerHTML =
       bannerHtml +
@@ -291,6 +363,7 @@
       '</div>' +
       '<p class="intro" style="margin-top:10px">您現在已經可以使用<strong>料理學、個人收藏與做菜紀錄</strong>。若要使用<strong>菜單卡</strong>與<strong>清冰箱</strong>，請先選擇建立新家庭群組，或輸入家人分享的<strong>家庭邀請碼</strong>加入既有群組。</p>' +
       '</section>' +
+      renderGoogleLinkCard(me, meta) +
 
       '<div class="app-two-col">' +
       '<section class="card app-panel"><h2 class="h2">建立新家庭群組</h2>' +
@@ -311,10 +384,11 @@
       '</div>';
 
     bindLogout();
+    bindGoogleLinkBtn(me, meta);
     bindHouseholdForms();
   }
 
-  function renderLoggedIn(me, bannerHtml) {
+  function renderLoggedIn(me, meta, bannerHtml) {
     var hh = me.household;
     var u = me.user;
     var membersHtml = (me.members || [])
@@ -351,6 +425,7 @@
       '<h3 class="h3" style="margin-top:16px">群組成員（' + (me.members || []).length + ' 人）</h3>' +
       '<ul class="app-member-list">' + membersHtml + '</ul>' +
       '</section>' +
+      renderGoogleLinkCard(me, meta) +
 
       '<div class="app-two-col">' +
       '<section class="card app-panel"><h2 class="h2">加入另一個家庭群組</h2>' +
@@ -367,6 +442,7 @@
       '</div>';
 
     bindLogout();
+    bindGoogleLinkBtn(me, meta);
     document.getElementById('btn-copy-inv').addEventListener('click', function () {
       if (navigator.clipboard) navigator.clipboard.writeText(hh.invite_code);
       ZDApp.toast('已複製家庭邀請碼：' + hh.invite_code);

@@ -1538,6 +1538,11 @@ body.zd main.wrap {
   font-size: var(--text-sm);
   font-weight: 600;
 }
+.acct-banner--ok {
+  border-left-color: #203c35;
+  background: #e6f1eb;
+  color: #203c35;
+}
 .acct-banner--warn {
   border-left-color: #b46d18;
   background: #fdf4e3;
@@ -1636,6 +1641,28 @@ body.zd main.wrap {
 .acct-admin-card {
   border: 1.5px solid #203c35;
   background: #f2f7f4;
+}
+.acct-google-link-card {
+  border: 1px solid #d5d9cf;
+  background: #fffefa;
+}
+.acct-google-link-actions {
+  margin-top: 12px;
+  max-width: 360px;
+}
+.acct-google-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #eef5f0;
+  border: 1px solid #c5d9ce;
+  color: #203c35;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  word-break: break-word;
 }
 .acct-legal {
   text-align: center;

@@ -904,6 +904,363 @@ async function runTests() {
     }
   });
 
+  await testSection('8) 測試已登入帳號綁定 Google（mode=link、舊帳號升級 super_admin、衝突防護、關註冊可綁、session 驗證）...', async () => {
+    function makeLinkGoogleEnv(userinfo: Record<string, unknown>, extra: Partial<Env> = {}): Env {
+      return {
+        ...baseEnv,
+        GOOGLE_CLIENT_ID: 'mock-link-client-id',
+        GOOGLE_CLIENT_SECRET: 'mock-link-client-secret',
+        ...extra,
+        __fetch: async (input: RequestInfo | URL) => {
+          const u = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+          if (u.includes('oauth2.googleapis.com/token')) {
+            return new Response(JSON.stringify({ access_token: 'mock_link_access_tok' }), {
+              status: 200,
+              headers: { 'content-type': 'application/json' },
+            });
+          }
+          if (u.includes('openidconnect.googleapis.com/v1/userinfo')) {
+            return new Response(JSON.stringify(userinfo), {
+              status: 200,
+              headers: { 'content-type': 'application/json' },
+            });
+          }
+          throw new Error('Unexpected fetch in link test: ' + u);
+        },
+      };
+    }
+
+    async function startLink(customEnv: Env, sessionCookie: string) {
+      const st = await req('GET', '/api/auth/google/start?mode=link', { cookie: sessionCookie, customEnv });
+      assert.equal(st.status, 302);
+      const loc = new URL(st.headers.get('location')!);
+      assert.equal(loc.origin, 'https://accounts.google.com');
+      const stateVal = loc.searchParams.get('state')!;
+      const oauthCookie = extractCookie(st, 'zd_google_oauth');
+      assert.ok(oauthCookie.startsWith('zd_google_oauth='));
+      return { stateVal, oauthCookie };
+    }
+
+    // (g) 未設憑證 start?mode=link → 302 /account?google=disabled，絕不 500，且不設 state cookie
+    const noCredLink = await req('GET', '/api/auth/google/start?mode=link', {
+      cookie: adminCookie,
+      envOverride: { GOOGLE_CLIENT_ID: '', GOOGLE_CLIENT_SECRET: '' },
+    });
+    assert.equal(noCredLink.status, 302);
+    assert.equal(noCredLink.headers.get('location'), '/account?google=disabled');
+    assert.equal(
+      noCredLink.setCookies.some((c) => c.startsWith('zd_google_oauth=')),
+      false,
+      '未設憑證不應建立 state cookie'
+    );
+
+    // (e) 未登入 start?mode=link → 302 /account?reason=login&next=/account 且不得建立 state cookie
+    const guestLinkEnv = makeLinkGoogleEnv({ sub: 'g-unused', email: 'unused@example.com', email_verified: true });
+    const guestLinkStart = await req('GET', '/api/auth/google/start?mode=link', { customEnv: guestLinkEnv });
+    assert.equal(guestLinkStart.status, 302);
+    assert.equal(guestLinkStart.headers.get('location'), '/account?reason=login&next=/account');
+    assert.equal(
+      guestLinkStart.setCookies.some((c) => c.startsWith('zd_google_oauth=')),
+      false,
+      '未登入呼叫 start?mode=link 不得建立 state cookie'
+    );
+
+    // 建立舊帳號（無 email、已有家庭、收藏 user_recipe_state 與做菜紀錄 cook_logs）
+    const legacyUserId = 'u_legacy_link_01';
+    const legacyHhId = 'hh_legacy_link_01';
+    const legacyPwHash = await hashPassword('legacypass123');
+    const legacyNow = '2026-01-15T00:00:00.000Z';
+    sqlite
+      .prepare(
+        `INSERT INTO users (id, username, display_name, email, password_hash, google_sub, role, status, active_household_id, created_at)
+         VALUES (?, ?, ?, NULL, ?, NULL, 'user', 'active', ?, ?)`
+      )
+      .run(legacyUserId, 'legacy_derek', '老帳號振達', legacyPwHash, legacyHhId, legacyNow);
+    sqlite
+      .prepare('INSERT INTO households (id, name, invite_code, created_by, created_at) VALUES (?, ?, ?, ?, ?)')
+      .run(legacyHhId, '老振達廚房家', 'LEGC-7788', legacyUserId, legacyNow);
+    sqlite
+      .prepare('INSERT INTO household_members (household_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)')
+      .run(legacyHhId, legacyUserId, 'owner', legacyNow);
+    sqlite
+      .prepare(
+        `INSERT INTO user_recipe_state (user_id, recipe_slug, scale, checked_steps_json, personal_note, is_favorite, updated_at)
+         VALUES (?, ?, 2.0, '[1,3]', '老帳號收藏秘方', 1, ?)`
+      )
+      .run(legacyUserId, 'sanbei_ji', legacyNow);
+    sqlite
+      .prepare(
+        `INSERT INTO cook_logs (id, user_id, recipe_slug, cooked_date, rating, notes, servings_used, created_at, updated_at)
+         VALUES (?, ?, ?, '2026-02-01', 5, '老紀錄香氣十足', 2, ?, ?)`
+      )
+      .run('log_legacy_01', legacyUserId, 'sanbei_ji', legacyNow, legacyNow);
+
+    const legacyLogin = await req('POST', '/api/auth/login', {
+      body: { identifier: 'legacy_derek', password: 'legacypass123' },
+    });
+    assert.equal(legacyLogin.status, 200);
+    const legacyCookie = extractCookie(legacyLogin);
+
+    // (h) 綁定前 /api/auth/me 回傳 googleLinked=false
+    const meBefore = await req('GET', '/api/auth/me', {
+      cookie: legacyCookie,
+      customEnv: makeLinkGoogleEnv({}, { SUPER_ADMIN_EMAIL: 'derekinyp@gmail.com' }),
+    });
+    assert.equal(meBefore.status, 200);
+    assert.equal(meBefore.json.googleLinked, false);
+    assert.equal(meBefore.json.googleEmail, null);
+    assert.equal(meBefore.json.googleEnabled, true);
+    assert.equal(meBefore.json.user.role, 'user');
+    assert.equal((await req('GET', '/admin', { cookie: legacyCookie, envOverride: { SUPER_ADMIN_EMAIL: 'derekinyp@gmail.com' } })).status, 403);
+
+    // (a) 舊帳號以 SUPER_ADMIN_EMAIL=derekinyp@gmail.com 環境、mock Google 回傳該 email（故意混大小寫）走 mode=link
+    const derekEnv = makeLinkGoogleEnv(
+      { sub: 'g-sub-derek-001', email: 'DerekInYP@Gmail.com', email_verified: true, name: 'Derek Chen' },
+      { SUPER_ADMIN_EMAIL: 'other@example.com, derekinyp@gmail.com' }
+    );
+    const sDerek = await startLink(derekEnv, legacyCookie);
+    const cbDerek = await req('GET', `/api/auth/google/callback?code=ok_derek&state=${sDerek.stateVal}`, {
+      cookie: `${legacyCookie}; ${sDerek.oauthCookie}`,
+      customEnv: derekEnv,
+    });
+    assert.equal(cbDerek.status, 302);
+    assert.equal(cbDerek.headers.get('location'), '/account?google=linked');
+
+    // 驗證資料庫與 API：google_sub 與小寫 email 寫入、升 super_admin + active、家庭與收藏與做菜日誌完整保留、可進 /admin
+    const derekRow = sqlite
+      .prepare('SELECT id, username, email, google_sub, role, status, active_household_id FROM users WHERE id = ?')
+      .get(legacyUserId) as any;
+    assert.equal(derekRow.google_sub, 'g-sub-derek-001');
+    assert.equal(derekRow.email, 'derekinyp@gmail.com');
+    assert.equal(derekRow.role, 'super_admin');
+    assert.equal(derekRow.status, 'active');
+    assert.equal(derekRow.active_household_id, legacyHhId);
+
+    const hmRow = sqlite
+      .prepare('SELECT household_id, role FROM household_members WHERE user_id = ?')
+      .get(legacyUserId) as any;
+    assert.equal(hmRow.household_id, legacyHhId);
+    assert.equal(hmRow.role, 'owner');
+
+    const favRow = sqlite
+      .prepare('SELECT is_favorite, personal_note, scale FROM user_recipe_state WHERE user_id = ? AND recipe_slug = ?')
+      .get(legacyUserId, 'sanbei_ji') as any;
+    assert.equal(favRow.is_favorite, 1);
+    assert.equal(favRow.personal_note, '老帳號收藏秘方');
+    assert.equal(favRow.scale, 2);
+
+    const logRow = sqlite
+      .prepare('SELECT id, notes, rating FROM cook_logs WHERE user_id = ?')
+      .get(legacyUserId) as any;
+    assert.equal(logRow.id, 'log_legacy_01');
+    assert.equal(logRow.notes, '老紀錄香氣十足');
+
+    // (h) 綁定後 /api/auth/me 回傳 googleLinked=true 與已綁定 Email、原 session 直接可進 /admin
+    const meAfter = await req('GET', '/api/auth/me', { cookie: legacyCookie, customEnv: derekEnv });
+    assert.equal(meAfter.status, 200);
+    assert.equal(meAfter.json.googleLinked, true);
+    assert.equal(meAfter.json.googleEmail, 'derekinyp@gmail.com');
+    assert.equal(meAfter.json.user.role, 'super_admin');
+    assert.equal(meAfter.json.user.status, 'active');
+    assert.equal(meAfter.json.user.auth_method, 'both');
+    assert.equal(meAfter.json.household.id, legacyHhId);
+    assert.equal((await req('GET', '/admin', { cookie: legacyCookie, customEnv: derekEnv })).status, 200);
+    assert.equal((await req('GET', '/api/admin/overview', { cookie: legacyCookie, customEnv: derekEnv })).status, 200);
+
+    // 準備另一組普通已登入帳號供衝突／關註冊／session 不符測試
+    const otherUserId = 'u_legacy_link_02';
+    const otherPwHash = await hashPassword('otherpass123');
+    sqlite
+      .prepare(
+        `INSERT INTO users (id, username, display_name, email, password_hash, google_sub, role, status, active_household_id, created_at)
+         VALUES (?, ?, ?, ?, ?, NULL, 'user', 'active', NULL, ?)`
+      )
+      .run(otherUserId, 'other_cook_link', '另一位主廚', 'other_cook@example.com', otherPwHash, legacyNow);
+    const otherLogin = await req('POST', '/api/auth/login', {
+      body: { identifier: 'other_cook_link', password: 'otherpass123' },
+    });
+    assert.equal(otherLogin.status, 200);
+    const otherCookie = extractCookie(otherLogin);
+
+    // (b) google_sub 已被另一帳號使用 → 拒絕 link_conflict，且兩帳號皆未被改
+    const subConflictEnv = makeLinkGoogleEnv({
+      sub: 'g-sub-derek-001',
+      email: 'brand_new_email@example.com',
+      email_verified: true,
+      name: '撞 sub',
+    });
+    const sSubConf = await startLink(subConflictEnv, otherCookie);
+    const cbSubConf = await req('GET', `/api/auth/google/callback?code=subconf&state=${sSubConf.stateVal}`, {
+      cookie: `${otherCookie}; ${sSubConf.oauthCookie}`,
+      customEnv: subConflictEnv,
+    });
+    assert.equal(cbSubConf.status, 302);
+    assert.equal(cbSubConf.headers.get('location'), '/account?google=error&reason=link_conflict');
+
+    const otherAfterSub = sqlite.prepare('SELECT email, google_sub, role FROM users WHERE id = ?').get(otherUserId) as any;
+    assert.equal(otherAfterSub.email, 'other_cook@example.com');
+    assert.equal(otherAfterSub.google_sub, null);
+    assert.equal(otherAfterSub.role, 'user');
+    const derekAfterSub = sqlite.prepare('SELECT email, google_sub, role FROM users WHERE id = ?').get(legacyUserId) as any;
+    assert.equal(derekAfterSub.email, 'derekinyp@gmail.com');
+    assert.equal(derekAfterSub.google_sub, 'g-sub-derek-001');
+
+    // (c) email（不分大小寫）已被另一帳號使用 → 拒絕 link_conflict，且兩帳號皆未被改
+    const emailConflictEnv = makeLinkGoogleEnv({
+      sub: 'g-sub-brand-new-999',
+      email: 'DEREKINYP@GMAIL.COM',
+      email_verified: true,
+      name: '撞 email',
+    });
+    const sEmailConf = await startLink(emailConflictEnv, otherCookie);
+    const cbEmailConf = await req('GET', `/api/auth/google/callback?code=emconf&state=${sEmailConf.stateVal}`, {
+      cookie: `${otherCookie}; ${sEmailConf.oauthCookie}`,
+      customEnv: emailConflictEnv,
+    });
+    assert.equal(cbEmailConf.status, 302);
+    assert.equal(cbEmailConf.headers.get('location'), '/account?google=error&reason=link_conflict');
+
+    const otherAfterEmail = sqlite.prepare('SELECT email, google_sub, role FROM users WHERE id = ?').get(otherUserId) as any;
+    assert.equal(otherAfterEmail.email, 'other_cook@example.com');
+    assert.equal(otherAfterEmail.google_sub, null);
+    const derekAfterEmail = sqlite.prepare('SELECT email, google_sub, role FROM users WHERE id = ?').get(legacyUserId) as any;
+    assert.equal(derekAfterEmail.google_sub, 'g-sub-derek-001');
+
+    // (f) state.user_id 與目前 session 不符（或無 session）→ 拒絕 reason=link_session，帳號不被改
+    const mismatchEnv = makeLinkGoogleEnv({
+      sub: 'g-sub-mismatch-01',
+      email: 'mismatch_ok@example.com',
+      email_verified: true,
+      name: '換人測試',
+    });
+    const sMismatch = await startLink(mismatchEnv, otherCookie);
+    // 用 legacyCookie（不同 user_id）帶 otherCookie 建出來的 state 回呼
+    const cbMismatch = await req('GET', `/api/auth/google/callback?code=mis&state=${sMismatch.stateVal}`, {
+      cookie: `${legacyCookie}; ${sMismatch.oauthCookie}`,
+      customEnv: mismatchEnv,
+    });
+    assert.equal(cbMismatch.status, 302);
+    assert.equal(cbMismatch.headers.get('location'), '/account?google=error&reason=link_session');
+    // 完全不帶 session cookie 回呼
+    const sNoSess = await startLink(mismatchEnv, otherCookie);
+    const cbNoSess = await req('GET', `/api/auth/google/callback?code=nosess&state=${sNoSess.stateVal}`, {
+      cookie: sNoSess.oauthCookie,
+      customEnv: mismatchEnv,
+    });
+    assert.equal(cbNoSess.status, 302);
+    assert.equal(cbNoSess.headers.get('location'), '/account?google=error&reason=link_session');
+    const otherAfterMis = sqlite.prepare('SELECT email, google_sub FROM users WHERE id = ?').get(otherUserId) as any;
+    assert.equal(otherAfterMis.google_sub, null);
+
+    // (d) 關閉全站註冊時，既有登入帳號仍可完成 Google 綁定
+    const closeReg = await req('POST', '/api/admin/settings/registration', {
+      cookie: adminCookie,
+      body: { enabled: false },
+    });
+    assert.equal(closeReg.status, 200);
+    try {
+      const closedLinkEnv = makeLinkGoogleEnv({
+        sub: 'g-sub-other-ok-02',
+        email: 'Other_Linked_OK@Example.com',
+        email_verified: true,
+        name: '關註冊照樣綁定',
+      });
+      const sClosedOk = await startLink(closedLinkEnv, otherCookie);
+      const cbClosedOk = await req('GET', `/api/auth/google/callback?code=closedok&state=${sClosedOk.stateVal}`, {
+        cookie: `${otherCookie}; ${sClosedOk.oauthCookie}`,
+        customEnv: closedLinkEnv,
+      });
+      assert.equal(cbClosedOk.status, 302);
+      assert.equal(cbClosedOk.headers.get('location'), '/account?google=linked');
+
+      const otherLinked = sqlite.prepare('SELECT email, google_sub, role, status FROM users WHERE id = ?').get(otherUserId) as any;
+      assert.equal(otherLinked.google_sub, 'g-sub-other-ok-02');
+      assert.equal(otherLinked.email, 'other_linked_ok@example.com');
+      assert.equal(otherLinked.role, 'user');
+      assert.equal(otherLinked.status, 'active');
+
+      const meOther = await req('GET', '/api/auth/me', { cookie: otherCookie, customEnv: closedLinkEnv });
+      assert.equal(meOther.json.googleLinked, true);
+      assert.equal(meOther.json.googleEmail, 'other_linked_ok@example.com');
+    } finally {
+      await req('POST', '/api/admin/settings/registration', {
+        cookie: adminCookie,
+        body: { enabled: true },
+      });
+    }
+
+    // 補充邊界：disabled 帳號拒絕 start?mode=link 且不設 state cookie；email_verified=false 拒絕綁定；pending 帳號可綁定
+    const disLinkId = 'u_disabled_link_01';
+    sqlite
+      .prepare(
+        `INSERT INTO users (id, username, display_name, email, password_hash, google_sub, role, status, active_household_id, created_at)
+         VALUES (?, ?, ?, ?, ?, NULL, 'user', 'disabled', NULL, ?)`
+      )
+      .run(disLinkId, 'disabled_link_u', '停用測試', 'disabled_link@example.com', otherPwHash, legacyNow);
+    sqlite
+      .prepare(
+        "INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, '2099-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')"
+      )
+      .run(await sha256Hex('tok_dis_link'), disLinkId);
+    const disLinkStart = await req('GET', '/api/auth/google/start?mode=link', {
+      cookie: 'zd_session=tok_dis_link',
+      customEnv: guestLinkEnv,
+    });
+    assert.equal(disLinkStart.status, 302);
+    assert.equal(disLinkStart.headers.get('location'), '/account?reason=disabled');
+    assert.equal(
+      disLinkStart.setCookies.some((c) => c.startsWith('zd_google_oauth=')),
+      false,
+      'disabled 帳號不得建立 state cookie'
+    );
+
+    const pendLinkId = 'u_pending_link_01';
+    sqlite
+      .prepare(
+        `INSERT INTO users (id, username, display_name, email, password_hash, google_sub, role, status, active_household_id, created_at)
+         VALUES (?, ?, ?, ?, ?, NULL, 'user', 'pending', NULL, ?)`
+      )
+      .run(pendLinkId, 'pending_link_u', '待審綁定', 'pending_link@example.com', otherPwHash, legacyNow);
+    const pendLogin = await req('POST', '/api/auth/login', {
+      body: { identifier: 'pending_link_u', password: 'otherpass123' },
+    });
+    assert.equal(pendLogin.status, 200);
+    const pendCookie = extractCookie(pendLogin);
+
+    const unvLinkEnv = makeLinkGoogleEnv({
+      sub: 'g-sub-unv-link',
+      email: 'unv_link@example.com',
+      email_verified: false,
+      name: '未驗證信箱',
+    });
+    const sUnvLink = await startLink(unvLinkEnv, pendCookie);
+    const cbUnvLink = await req('GET', `/api/auth/google/callback?code=unv&state=${sUnvLink.stateVal}`, {
+      cookie: `${pendCookie}; ${sUnvLink.oauthCookie}`,
+      customEnv: unvLinkEnv,
+    });
+    assert.equal(cbUnvLink.status, 302);
+    assert.equal(cbUnvLink.headers.get('location'), '/account?google=error&reason=email_unverified');
+    assert.equal((sqlite.prepare('SELECT google_sub FROM users WHERE id = ?').get(pendLinkId) as any).google_sub, null);
+
+    const pendOkEnv = makeLinkGoogleEnv({
+      sub: 'g-sub-pend-ok-01',
+      email: 'pending_linked_ok@example.com',
+      email_verified: true,
+      name: '待審綁定成功',
+    });
+    const sPendOk = await startLink(pendOkEnv, pendCookie);
+    const cbPendOk = await req('GET', `/api/auth/google/callback?code=pok&state=${sPendOk.stateVal}`, {
+      cookie: `${pendCookie}; ${sPendOk.oauthCookie}`,
+      customEnv: pendOkEnv,
+    });
+    assert.equal(cbPendOk.status, 302);
+    assert.equal(cbPendOk.headers.get('location'), '/account?google=linked');
+    const pendRow = sqlite.prepare('SELECT email, google_sub, status FROM users WHERE id = ?').get(pendLinkId) as any;
+    assert.equal(pendRow.google_sub, 'g-sub-pend-ok-01');
+    assert.equal(pendRow.email, 'pending_linked_ok@example.com');
+    assert.equal(pendRow.status, 'pending', '非 SUPER_ADMIN 的 pending 帳號綁定後仍應維持 pending');
+  });
+
   console.log(`\n✅ 全部 ${passedCount} 大項端到端整合測試通過！`);
 }
 

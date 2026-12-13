@@ -34,6 +34,8 @@ export async function queryAuthPayload(env: Env, auth: AuthContext | null) {
       hasUsers: (userCount?.n || 0) > 0,
       registrationEnabled,
       googleEnabled,
+      googleLinked: false,
+      googleEmail: null as string | null,
     };
   }
 
@@ -51,17 +53,23 @@ export async function queryAuthPayload(env: Env, auth: AuthContext | null) {
     members = res.results || [];
   }
 
+  const googleLinked = Boolean(auth.user.has_google);
+  const googleEmail = googleLinked ? auth.user.email : null;
+
   return {
     authenticated: true as const,
     user: {
       ...auth.user,
       auth_method: deriveAuthMethod(auth.user.has_password, auth.user.has_google),
+      googleLinked,
     },
     household: auth.user.status === 'active' ? auth.household : null,
     households: auth.user.status === 'active' ? auth.households : [],
     members,
     registrationEnabled,
     googleEnabled,
+    googleLinked,
+    googleEmail,
   };
 }
 

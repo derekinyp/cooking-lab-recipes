@@ -498,6 +498,31 @@ def main() -> int:
                     )
 
                 run_case("8. 刪除人員後原瀏覽器重新整理 /explore/ 立即被踢回登入", case_admin_delete_user_revokes_session)
+
+                # 9) 已登入帳號在 /account 看到「Google 帳號綁定」區塊、未設憑證顯示「尚未啟用」且點擊不報錯並截圖
+                def case_logged_in_google_link_ui():
+                    user1_page.goto(f"{BASE}/account", wait_until="load")
+                    wait_ready(user1_page)
+                    link_sec = user1_page.locator("#google-link-sec")
+                    assert link_sec.count() == 1, "已登入 /account 應顯示「Google 帳號綁定」區塊"
+                    sec_txt = link_sec.inner_text()
+                    assert "Google 帳號綁定" in sec_txt, f"區塊應包含標題「Google 帳號綁定」：{sec_txt}"
+                    link_btn = user1_page.locator("#btn-google-link")
+                    assert link_btn.count() == 1, "未綁定時應顯示「綁定 Google 帳號」按鈕"
+                    btn_txt = link_btn.inner_text()
+                    assert "綁定 Google 帳號" in btn_txt and "尚未啟用" in btn_txt, (
+                        f"未設憑證時綁定按鈕應標示「尚未啟用」：{btn_txt}"
+                    )
+                    assert link_btn.get_attribute("aria-disabled") == "true", "未設憑證時按鈕應標示 aria-disabled=true"
+                    link_btn.click(force=True)
+                    user1_page.wait_for_timeout(200)
+                    assert "/account" in user1_page.url, f"未啟用時點擊綁定按鈕應停留在 /account：{user1_page.url}"
+                    user1_page.screenshot(
+                        path=str(SHOT_DIR / "account-google-link-desktop.png"),
+                        full_page=True,
+                    )
+
+                run_case("9. 已登入 /account 顯示「Google 帳號綁定」區塊、未設憑證停用點擊不報錯與截圖", case_logged_in_google_link_ui)
             finally:
                 admin_ctx.close()
                 user1_ctx.close()
@@ -523,6 +548,7 @@ def main() -> int:
         "family-onboarding-desktop.png",
         "admin-mobile-390.png",
         "privacy-desktop.png",
+        "account-google-link-desktop.png",
     ]
     missing_shots = [s for s in expected_shots if not (SHOT_DIR / s).exists() or (SHOT_DIR / s).stat().st_size == 0]
     if missing_shots:

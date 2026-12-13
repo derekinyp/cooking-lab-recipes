@@ -84,7 +84,10 @@ npx wrangler secret put GOOGLE_CLIENT_SECRET
 # npx wrangler secret put GOOGLE_REDIRECT_URI
 ```
 
-4. 既有使用者升級：套用 `0006_auth_rbac_admin.sql` 後，既有帳號會自動保留為 `active` 與既有家庭群組；當帳號的 Email（或既有舊帳號的 username）命中 `SUPER_ADMIN_EMAIL` 時，於下次存取或登入自動升級為 `super_admin`。
+4. 既有使用者升級與 Google 帳號綁定：套用 `0006_auth_rbac_admin.sql` 後，既有帳號會自動保留為 `active` 與既有家庭群組；當帳號的 Email（或既有舊帳號的 username）命中 `SUPER_ADMIN_EMAIL` 時，於下次存取或登入自動升級為 `super_admin`。若既有舊帳號當初未填 Email，也可先以原本的帳號密碼登入，於 `/account` 的「Google 帳號綁定」區塊點擊「綁定 Google 帳號」（走 `GET /api/auth/google/start?mode=link`）：
+   - 系統會驗證目前登入 session 與 OAuth `state` 一致，並確認該 Google 帳號的 `google_sub` 與 Email（不分大小寫）皆未被其他帳號使用，才將 `google_sub` 與小寫 Email 寫入目前帳號。
+   - 若綁定的 Google Email 命中 `SUPER_ADMIN_EMAIL`（逗號分隔、不分大小寫），帳號會立即升級為 `super_admin` 並開通（`active`）。
+   - 綁定過程完全不動既有的家庭群組、菜單卡、冰箱庫存、個人收藏與做菜日誌，且不受全站「關閉註冊」設定影響；若未設定 Google 憑證，按鈕會自動停用並提示「尚未啟用」，不影響一般帳密使用。
 
 ### 步驟 4：設定 GitHub Actions 全自動同步（以後只需 `git push`）
 

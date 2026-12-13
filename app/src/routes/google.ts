@@ -1,5 +1,6 @@
 import { sanitizeNextPath } from '../lib/access.ts';
 import {
+  clearSessionCookieHeader,
   consumeRegistrationInvite,
   createSession,
   getCookie,
@@ -26,6 +27,8 @@ interface OAuthCookieState {
   state: string;
   next: string;
   invite: string;
+  mode?: 'login' | 'link';
+  user_id?: string;
 }
 
 function encodeBase64Url(input: string): string {
@@ -88,15 +91,35 @@ async function generateUniqueUsername(env: Env, email: string): Promise<string> 
 }
 
 export function registerGoogleAuthRoutes(router: Router): void {
-  router.get('/api/auth/google/start', async ({ request, env, url }) => {
+  router.get('/api/auth/google/start', async ({ request, env, url, auth }) => {
     if (!isGoogleEnabled(env)) {
       return oauthRedirect('/account?google=disabled');
     }
 
-    const next = sanitizeNextPath(url.searchParams.get('next'), '/account');
-    const invite = String(url.searchParams.get('invite') || '').trim().toUpperCase();
+    const isLinkMode = url.searchParams.get('mode') === 'link';
+    let payload: OAuthCookieState;
     const state = randomId(24);
-    const payload: OAuthCookieState = { state, next, invite };
+
+    if (isLinkMode) {
+      if (!auth) {
+        return oauthRedirect('/account?reason=login&next=/account');
+      }
+      if (auth.user.status === 'disabled') {
+        return oauthRedirect('/account?reason=disabled', [clearSessionCookieHeader(request)]);
+      }
+      payload = {
+        state,
+        next: '/account',
+        invite: '',
+        mode: 'link',
+        user_id: auth.user.id,
+      };
+    } else {
+      const next = sanitizeNextPath(url.searchParams.get('next'), '/account');
+      const invite = String(url.searchParams.get('invite') || '').trim().toUpperCase();
+      payload = { state, next, invite, mode: 'login' };
+    }
+
     const encoded = encodeBase64Url(JSON.stringify(payload));
 
     const redirectUri = buildRedirectUri(env, url);
@@ -111,7 +134,7 @@ export function registerGoogleAuthRoutes(router: Router): void {
     return oauthRedirect(authUrl.toString(), [oauthCookieHeader(encoded, request, 600)]);
   });
 
-  router.get('/api/auth/google/callback', async ({ request, env, url }) => {
+  router.get('/api/auth/google/callback', async ({ request, env, url, auth }) => {
     const clearCookie = clearOAuthCookieHeader(request);
 
     if (!isGoogleEnabled(env)) {
@@ -139,6 +162,16 @@ export function registerGoogleAuthRoutes(router: Router): void {
 
     if (!code || !state || !stored || !stored.state || stored.state !== state) {
       return oauthRedirect('/account?google=error&reason=state', [clearCookie]);
+    }
+
+    const isLinkMode = stored.mode === 'link';
+    if (isLinkMode) {
+      if (!stored.user_id || !auth || auth.user.id !== stored.user_id) {
+        return oauthRedirect('/account?google=error&reason=link_session', [clearCookie]);
+      }
+      if (auth.user.status === 'disabled') {
+        return oauthRedirect('/account?reason=disabled', [clearCookie, clearSessionCookieHeader(request)]);
+      }
     }
 
     const fetcher = env.__fetch || fetch;
@@ -198,6 +231,45 @@ export function registerGoogleAuthRoutes(router: Router): void {
 
     if (!sub || !email || !emailVerified) {
       return oauthRedirect('/account?google=error&reason=email_unverified', [clearCookie]);
+    }
+
+    if (isLinkMode) {
+      const currentUser = auth!.user;
+      const subConflict = await env.DB.prepare('SELECT id FROM users WHERE google_sub = ? AND id != ? LIMIT 1')
+        .bind(sub, currentUser.id)
+        .first<{ id: string }>();
+      if (subConflict) {
+        return oauthRedirect('/account?google=error&reason=link_conflict', [clearCookie]);
+      }
+
+      const emailConflict = await env.DB.prepare('SELECT id FROM users WHERE LOWER(email) = ? AND id != ? LIMIT 1')
+        .bind(email, currentUser.id)
+        .first<{ id: string }>();
+      if (emailConflict) {
+        return oauthRedirect('/account?google=error&reason=link_conflict', [clearCookie]);
+      }
+
+      try {
+        await env.DB.prepare('UPDATE users SET google_sub = ?, email = ? WHERE id = ?')
+          .bind(sub, email, currentUser.id)
+          .run();
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg.includes('UNIQUE')) {
+          return oauthRedirect('/account?google=error&reason=link_conflict', [clearCookie]);
+        }
+        throw err;
+      }
+
+      await promoteSuperAdminIfNeeded(env, {
+        id: currentUser.id,
+        email,
+        username: currentUser.username,
+        role: currentUser.role,
+        status: currentUser.status,
+      });
+
+      return oauthRedirect('/account?google=linked', [clearCookie]);
     }
 
     if (!displayName) {
