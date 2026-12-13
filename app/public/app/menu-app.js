@@ -1,6 +1,7 @@
 /* 菜單卡：檢視已挑好的菜、調整每道菜份數、合併依賣場分區的採買清單。
  * 沒有挑菜器或搜尋篩選（挑菜回首頁）。
- * 登入：沿用家庭共享 /api/shopping/state 與 /api/shopping/custom；未登入：localStorage（zd_menu_card_v1）。 */
+ * 登入：沿用家庭共享 /api/shopping/state 與 /api/shopping/custom；未登入：localStorage（zd_menu_card_v1）。
+ * 同時將 shopping_meta、單菜資料快取於 localStorage，離線（如超市地下室）時仍可完整呈現。 */
 (function () {
   var root = document.getElementById('mc-app');
   var Z = window.ZDShop;
@@ -12,9 +13,10 @@
   var clearBtn = $('mc-clear');
   var countEl = $('mc-n');
   var statusEl = $('mc-status');
-  var shopSec = $('mc-shop');
   var shopCountEl = $('mc-shopn');
   var syncMetaEl = $('mc-sync-meta');
+  var hideWrapEl = $('mc-hide-wrap');
+  var hideBoughtEl = $('mc-hide-bought');
   var scaleEl = $('mc-scale');
   var groupsEl = $('mc-groups');
   var stapBox = $('mc-stapbox');
@@ -30,15 +32,56 @@
   var copyBtn = $('mc-copy');
   var clearBoughtBtn = $('mc-clear-bought');
   var copyMsgEl = $('mc-copymsg');
+  var hhKickerEl = $('mc-hh-kicker');
+  var syncIntroEl = $('mc-sync-intro');
 
-  var meta = null;
-  var shopDishMap = {};
-  var cardMap = {};
+  var META_CACHE_KEY = 'zd_mc_meta_cache_v1';
+  var DISHES_CACHE_KEY = 'zd_mc_dishes_cache_v1';
+  var CARDS_CACHE_KEY = 'zd_mc_cards_cache_v1';
+  var FRIDGE_LS_KEY = 'zd_fridge_v2';
+
+  var meta = ZDApp.store.json(META_CACHE_KEY, null);
+  var shopDishMap = ZDApp.store.json(DISHES_CACHE_KEY, {}) || {};
+  var cardMap = ZDApp.store.json(CARDS_CACHE_KEY, {}) || {};
   var lastMerged = null;
-  var lastBoughtKeys = [];
+  var lastBoughtFreshKeys = [];
+  var hideBought = false;
+  var cachedFridgeData = null;
 
   function say(msg) {
     if (statusEl) statusEl.textContent = msg || '';
+  }
+
+  function saveDishCaches() {
+    ZDApp.store.set(DISHES_CACHE_KEY, JSON.stringify(shopDishMap));
+    ZDApp.store.set(CARDS_CACHE_KEY, JSON.stringify(cardMap));
+  }
+
+  // 判斷是否為生鮮品項：排除家裡常備（con.s）、調味料／油品／香辛料／湯底等（mode === 1）以及乾貨
+  function isFreshItem(metaData, group, row) {
+    if (!metaData || !group || !row) return false;
+    if (group.mode === 1) return false;
+    if (group.cat === '乾貨') return false;
+    var con = Z.conOf(metaData, row.ci);
+    if (con && con.s) return false;
+    return true;
+  }
+
+  // 同後端 fridge.ts 的 entryForKey：未登入時把生鮮食材代號對應到清冰箱項目名稱
+  function entryForKey(fdata, key) {
+    if (!fdata || !Array.isArray(fdata.con) || !Array.isArray(fdata.entries)) return null;
+    var con = null;
+    for (var i = 0; i < fdata.con.length; i++) {
+      if (fdata.con[i].k === key) { con = fdata.con[i]; break; }
+    }
+    if (!con) return null;
+    var cands = fdata.entries.filter(function (e) { return e.cv && e.cv.indexOf(key) >= 0; });
+    if (!cands.length) return null;
+    for (var j = 0; j < cands.length; j++) {
+      if (cands[j].n === con.n) return cands[j].n;
+    }
+    cands.sort(function (a, b) { return a.cv.length - b.cv.length || b.p - a.p; });
+    return cands[0].n;
   }
 
   function peopleOf(st, slug) {
@@ -58,12 +101,16 @@
       if (!cardMap[s]) missCard.push(s);
     });
     var jobs = [];
+    var updated = false;
     if (missShop.length) {
       jobs.push(
         ZDApp.api('/api/shopping/dishes?slugs=' + encodeURIComponent(missShop.join(',')))
           .then(function (res) {
             (res.dishes || []).forEach(function (d) {
-              if (d && d.s) shopDishMap[d.s] = d;
+              if (d && d.s) {
+                shopDishMap[d.s] = d;
+                updated = true;
+              }
             });
           })
           .catch(function () {})
@@ -74,13 +121,17 @@
         ZDApp.api('/api/recipes?pageSize=60&slugs=' + encodeURIComponent(missCard.join(',')))
           .then(function (res) {
             (res.items || []).forEach(function (it) {
-              if (it && it.slug) cardMap[it.slug] = it;
+              if (it && it.slug) {
+                cardMap[it.slug] = it;
+                updated = true;
+              }
             });
           })
           .catch(function () {})
       );
     }
     if (jobs.length) await Promise.all(jobs);
+    if (updated) saveDishCaches();
   }
 
   function renderDishes(st) {
@@ -126,19 +177,32 @@
 
   function renderShopping(st) {
     var slugs = st.slugs || [];
+    var au = ZDApp.getAuth ? ZDApp.getAuth() : { authenticated: false, offline: false };
     if (syncMetaEl) {
-      syncMetaEl.textContent = ZDApp.isLoggedIn() ? '家庭雲端同步中' : '存在本機瀏覽器';
+      if (au.offline) syncMetaEl.textContent = '離線模式（本機清單）';
+      else syncMetaEl.textContent = ZDApp.isLoggedIn() ? '家庭雲端同步中' : '存在本機瀏覽器';
     }
-    if (!meta || !slugs.length) {
+    if (!slugs.length) {
       lastMerged = null;
-      lastBoughtKeys = [];
+      lastBoughtFreshKeys = [];
       if (shopCountEl) shopCountEl.textContent = '';
+      if (hideWrapEl) hideWrapEl.hidden = true;
       if (scaleEl) scaleEl.hidden = true;
       if (groupsEl) {
         groupsEl.innerHTML = '<p class="finder-tip">菜單卡目前沒有菜色；先到<a href="/">食譜庫</a>挑幾道菜，就會自動整理出採買清單。</p>';
       }
       if (stapBox) stapBox.hidden = true;
       if (stapListEl) stapListEl.innerHTML = '';
+      if (restockEl) restockEl.hidden = true;
+      return;
+    }
+
+    if (!meta) {
+      lastMerged = null;
+      lastBoughtFreshKeys = [];
+      if (groupsEl) {
+        groupsEl.innerHTML = '<p class="finder-tip">目前離線且尚未快取食材字典，連上網路後會自動補齊採買清單。</p>';
+      }
       if (restockEl) restockEl.hidden = true;
       return;
     }
@@ -159,31 +223,47 @@
     }
 
     var totalItems = 0;
+    var visibleGroups = 0;
     var boughtFreshKeys = [];
     var boughtFreshCount = 0;
     var boughtMap = st.bought || {};
 
     var groupsHtml = merged.res.groups
       .map(function (g) {
-        var rowsHtml = g.items
-          .map(function (r) {
-            totalItems++;
-            var checked = !!boughtMap[r.ci];
-            if (checked) {
-              boughtFreshCount++;
-              ZDApp.rowKeys(merged.data, r).forEach(function (k) {
-                if (boughtFreshKeys.indexOf(k) < 0) boughtFreshKeys.push(k);
-              });
-            }
+        // 已勾選品項自動排到該分區最後（沉底），未勾選保持原順序
+        var unchecked = [];
+        var checked = [];
+        g.items.forEach(function (r) {
+          totalItems++;
+          var isDone = !!boughtMap[r.ci];
+          var fresh = isFreshItem(meta, g, r);
+          if (isDone && fresh) {
+            boughtFreshCount++;
+            ZDApp.rowKeys(merged.data, r).forEach(function (k) {
+              if (boughtFreshKeys.indexOf(k) < 0) boughtFreshKeys.push(k);
+            });
+          }
+          (isDone ? checked : unchecked).push({ r: r, checked: isDone, fresh: fresh });
+        });
+
+        var ordered = unchecked.concat(checked);
+        var visibleInGroup = ordered.filter(function (entry) { return !(hideBought && entry.checked); }).length;
+        if (visibleInGroup > 0) visibleGroups++;
+
+        var rowsHtml = ordered
+          .map(function (entry) {
+            var r = entry.r;
+            var isDone = entry.checked;
             var ut = Z.usesText(r);
             var sub = ut
               ? '<span class="sl-uses">' + ZDApp.esc(ut) + '</span>'
               : '<span class="sl-for">用在：' + ZDApp.esc(r.dishes.join('、')) + '</span>';
             var amt = Z.amountText(merged.data, r);
+            var rowHide = hideBought && isDone ? ' hidden' : '';
             return (
-              '<li class="sl-row">' +
+              '<li class="sl-row' + (isDone ? ' is-bought' : '') + '" data-fresh="' + (entry.fresh ? '1' : '0') + '"' + rowHide + '>' +
               '<label>' +
-              '<input type="checkbox" data-bought="' + ZDApp.esc(r.ci) + '"' + (checked ? ' checked' : '') + '>' +
+              '<input type="checkbox" data-bought="' + ZDApp.esc(r.ci) + '"' + (isDone ? ' checked' : '') + '>' +
               '<span class="sl-name">' +
               '<span class="sl-nm">' + ZDApp.esc(r.name + (r.opt ? '（可省）' : '')) + '</span>' +
               sub +
@@ -194,16 +274,24 @@
             );
           })
           .join('');
-        return '<div class="shop-g"><h3 class="ing-h">' + ZDApp.esc(g.cat) + '</h3><ul class="shop-list">' + rowsHtml + '</ul></div>';
+        var groupHide = visibleInGroup === 0 ? ' hidden' : '';
+        return '<div class="shop-g" data-cat="' + ZDApp.esc(g.cat) + '"' + groupHide + '><h3 class="ing-h">' + ZDApp.esc(g.cat) + '</h3><ul class="shop-list">' + rowsHtml + '</ul></div>';
       })
       .join('');
 
+    if (hideWrapEl) hideWrapEl.hidden = totalItems === 0;
     if (groupsEl) {
-      groupsEl.innerHTML = groupsHtml ? '<div class="shop-groups">' + groupsHtml + '</div>' : '<p class="finder-tip">這幾道菜的材料都在下方常備調味料裡。</p>';
+      if (!groupsHtml) {
+        groupsEl.innerHTML = '<p class="finder-tip">這幾道菜的材料都在下方常備調味料裡。</p>';
+      } else if (hideBought && visibleGroups === 0) {
+        groupsEl.innerHTML = '<div class="shop-groups">' + groupsHtml + '</div><p class="finder-tip">這一輪採買項目都已勾選買齊。</p>';
+      } else {
+        groupsEl.innerHTML = '<div class="shop-groups">' + groupsHtml + '</div>';
+      }
     }
     if (shopCountEl) shopCountEl.textContent = totalItems ? '（' + totalItems + ' 種）' : '';
 
-    // 常備調味料
+    // 常備調味料（保留「⊕ 家裡常備的先不列（N 樣）」語感）
     var staples = merged.res.staples || [];
     if (stapBox) stapBox.hidden = staples.length === 0;
     if (stapCountEl) stapCountEl.textContent = staples.length ? '（' + staples.length + ' 樣）' : '';
@@ -226,13 +314,23 @@
         .join('');
     }
 
-    // 採買回補冰箱（登入可用）
-    lastBoughtKeys = boughtFreshKeys;
-    if (restockEl) {
-      var showRestock = ZDApp.isLoggedIn() && boughtFreshCount > 0;
-      restockEl.hidden = !showRestock;
-      if (showRestock && restockMsgEl) {
-        restockMsgEl.textContent = '已勾選 ' + boughtFreshCount + ' 樣買好的材料，可以把其中的生鮮主料一次放進家庭冰箱。';
+    // 生鮮入庫主按鈕（帶動態數字；N=0 時 disabled；不含常備調味與乾貨）
+    lastBoughtFreshKeys = boughtFreshKeys;
+    if (restockEl && restockBtn) {
+      restockEl.hidden = false;
+      restockBtn.dataset.freshCount = String(boughtFreshCount);
+      if (boughtFreshCount > 0) {
+        restockBtn.disabled = false;
+        restockBtn.textContent = '把已買的 ' + boughtFreshCount + ' 樣生鮮入庫';
+        if (restockMsgEl) {
+          restockMsgEl.textContent = '只會把已勾選的 ' + boughtFreshCount + ' 樣生鮮收進清冰箱（不含常備調味與乾貨）。';
+        }
+      } else {
+        restockBtn.disabled = true;
+        restockBtn.textContent = '先勾選買到的生鮮';
+        if (restockMsgEl) {
+          restockMsgEl.textContent = '勾選買到的生鮮品項後，就能一次收進清冰箱（不含常備調味與乾貨）。';
+        }
       }
     }
   }
@@ -248,13 +346,17 @@
       customListEl.innerHTML = '';
       return;
     }
-    customListEl.innerHTML = items
+    var unchecked = items.filter(function (it) { return !it.checked; });
+    var checked = items.filter(function (it) { return Boolean(it.checked); });
+    customListEl.innerHTML = unchecked
+      .concat(checked)
       .map(function (it) {
-        var checked = Boolean(it.checked);
+        var isDone = Boolean(it.checked);
+        var rowHide = hideBought && isDone ? ' hidden' : '';
         return (
-          '<li class="sl-row app-custom-row' + (checked ? ' is-checked' : '') + '" data-cid="' + ZDApp.esc(it.id) + '">' +
+          '<li class="sl-row app-custom-row' + (isDone ? ' is-checked is-bought' : '') + '" data-cid="' + ZDApp.esc(it.id) + '"' + rowHide + '>' +
           '<label>' +
-          '<input type="checkbox" data-custom-chk="' + ZDApp.esc(it.id) + '"' + (checked ? ' checked' : '') + '>' +
+          '<input type="checkbox" data-custom-chk="' + ZDApp.esc(it.id) + '"' + (isDone ? ' checked' : '') + '>' +
           '<span class="sl-name"><span class="sl-nm">' + ZDApp.esc(it.name) + '</span></span>' +
           '</label>' +
           (it.qty ? '<span class="ing-qty sl-amt">' + ZDApp.esc(it.qty) + '</span>' : '') +
@@ -295,11 +397,30 @@
     });
   }
 
+  // 清空菜單卡：先清空，底部浮動條提供 8 秒內「復原」（完整還原菜色、份數與勾選）
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
+      var prev = ZDApp.menuCard.get();
+      if (!prev.slugs.length) return;
       ZDApp.menuCard.clear().then(function () {
         say('已清空菜單卡。');
+        ZDApp.showToast('已清空菜單卡', {
+          actionLabel: '復原',
+          timeout: 8000,
+          onAction: function () {
+            ZDApp.menuCard.restore(prev).then(function () {
+              say('已復原菜單卡。');
+            });
+          },
+        });
       });
+    });
+  }
+
+  if (hideBoughtEl) {
+    hideBoughtEl.addEventListener('change', function () {
+      hideBought = Boolean(hideBoughtEl.checked);
+      renderAll(ZDApp.menuCard.get());
     });
   }
 
@@ -335,9 +456,9 @@
           customName.value = '';
           customQty.value = '';
           await ZDApp.menuCard.refresh();
-          ZDApp.toast('已加入「' + name + '」');
+          ZDApp.showToast('已加入「' + name + '」');
         } catch (err) {
-          ZDApp.toast(err.message);
+          ZDApp.showToast(err.message);
         }
       } else {
         var st = ZDApp.menuCard.get();
@@ -346,7 +467,7 @@
         customName.value = '';
         customQty.value = '';
         renderCustom(ZDApp.menuCard.get());
-        ZDApp.toast('已加入「' + name + '」');
+        ZDApp.showToast('已加入「' + name + '」');
       }
     });
   }
@@ -361,7 +482,7 @@
           await ZDApp.api('/api/shopping/custom/' + encodeURIComponent(id), { method: 'PATCH', body: { checked: cb.checked } });
           await ZDApp.menuCard.refresh();
         } catch (err) {
-          ZDApp.toast(err.message);
+          ZDApp.showToast(err.message);
         }
       } else {
         var next = (ZDApp.menuCard.get().custom || []).map(function (it) {
@@ -380,7 +501,7 @@
           await ZDApp.api('/api/shopping/custom/' + encodeURIComponent(id), { method: 'DELETE' });
           await ZDApp.menuCard.refresh();
         } catch (err) {
-          ZDApp.toast(err.message);
+          ZDApp.showToast(err.message);
         }
       } else {
         var next = (ZDApp.menuCard.get().custom || []).filter(function (it) { return it.id !== id; });
@@ -390,21 +511,47 @@
     });
   }
 
+  // 把已買的生鮮入庫（僅生鮮，不含常備調味／乾貨；登入同步家庭冰箱，未登入存本機並寫入時間）
   if (restockBtn) {
     restockBtn.addEventListener('click', async function () {
-      if (!ZDApp.isLoggedIn() || !lastBoughtKeys.length) return;
+      if (!lastBoughtFreshKeys.length) return;
       restockBtn.disabled = true;
       try {
-        var res = await ZDApp.api('/api/fridge/restock', { method: 'POST', body: { keys: lastBoughtKeys } });
-        if (res.added && res.added.length) {
-          ZDApp.toast('已放進家庭冰箱：' + res.added.join('、'));
+        if (ZDApp.isLoggedIn()) {
+          var res = await ZDApp.api('/api/fridge/restock', { method: 'POST', body: { keys: lastBoughtFreshKeys } });
+          var added = res.added || [];
+          if (added.length) {
+            ZDApp.fridgeTimes.touchMany(added);
+            ZDApp.showToast('已收進家庭冰箱：' + added.join('、'), { actionLabel: '看清冰箱', actionHref: '/fridge' });
+          } else {
+            ZDApp.showToast('這幾樣生鮮都已經在冰箱裡了。', { actionLabel: '看清冰箱', actionHref: '/fridge' });
+          }
         } else {
-          ZDApp.toast('買到的生鮮主料都已經在冰箱裡了。');
+          if (!cachedFridgeData) {
+            var frRes = await ZDApp.api('/api/fridge/state');
+            cachedFridgeData = frRes && frRes.data ? frRes.data : null;
+          }
+          if (!cachedFridgeData) throw new Error('暫時無法載入冰箱食材資料');
+          var curItems = ZDApp.store.json(FRIDGE_LS_KEY, []);
+          if (!Array.isArray(curItems)) curItems = [];
+          var localAdded = [];
+          lastBoughtFreshKeys.forEach(function (k) {
+            var nm = entryForKey(cachedFridgeData, k);
+            if (nm && curItems.indexOf(nm) < 0 && localAdded.indexOf(nm) < 0) localAdded.push(nm);
+          });
+          if (localAdded.length) {
+            var nextItems = curItems.concat(localAdded).slice(0, 80);
+            ZDApp.store.set(FRIDGE_LS_KEY, JSON.stringify(nextItems));
+            ZDApp.fridgeTimes.touchMany(localAdded);
+            ZDApp.showToast('已收進冰箱：' + localAdded.join('、'), { actionLabel: '看清冰箱', actionHref: '/fridge' });
+          } else {
+            ZDApp.showToast('這幾樣生鮮已在冰箱，或屬辛香料無須入庫。', { actionLabel: '看清冰箱', actionHref: '/fridge' });
+          }
         }
       } catch (err) {
-        ZDApp.toast(err.message);
+        ZDApp.showToast(err.message || '生鮮入庫失敗');
       } finally {
-        restockBtn.disabled = false;
+        renderShopping(ZDApp.menuCard.get());
       }
     });
   }
@@ -445,16 +592,16 @@
         try {
           await ZDApp.api('/api/shopping/clear-bought', { method: 'POST' });
           await ZDApp.menuCard.refresh();
-          ZDApp.toast('已清除已買勾選');
+          ZDApp.showToast('已清除已買勾選');
         } catch (err) {
-          ZDApp.toast(err.message);
+          ZDApp.showToast(err.message);
         }
       } else {
         var st = ZDApp.menuCard.get();
         var nextCustom = (st.custom || []).filter(function (it) { return !it.checked; });
         ZDApp.menuCard.saveLocalCustom(nextCustom);
         await ZDApp.menuCard.clearBought();
-        ZDApp.toast('已清除已買勾選');
+        ZDApp.showToast('已清除已買勾選');
       }
     });
   }
@@ -467,11 +614,30 @@
 
   async function init() {
     try {
-      var res = await Promise.all([ZDApp.menuCard.ready(), ZDApp.api('/api/shopping/meta')]);
-      meta = res[1];
+      await ZDApp.menuCard.ready();
+      var au = ZDApp.getAuth ? ZDApp.getAuth() : { authenticated: false };
+      if (au.authenticated && au.household) {
+        if (hhKickerEl) hhKickerEl.textContent = '・' + au.household.name + '共享';
+        if (syncIntroEl) syncIntroEl.textContent = '菜單卡已啟用家庭雲端同步：家人用各自的手機打勾，這裡會一起更新。';
+      }
+      // 先嘗試抓最新 shopping_meta，離線時沿用 localStorage 快取
+      try {
+        var freshMeta = await ZDApp.api('/api/shopping/meta');
+        if (freshMeta && freshMeta.cats) {
+          meta = freshMeta;
+          ZDApp.store.set(META_CACHE_KEY, JSON.stringify(meta));
+        }
+      } catch (e) {}
+
+      var updatedDishes = false;
       (ZDApp.menuCard.dishes() || []).forEach(function (d) {
-        if (d && d.s) shopDishMap[d.s] = d;
+        if (d && d.s) {
+          shopDishMap[d.s] = d;
+          updatedDishes = true;
+        }
       });
+      if (updatedDishes) saveDishCaches();
+
       var st = ZDApp.menuCard.get();
       await ensureDishData(st.slugs || []);
       renderAll(st);

@@ -1,4 +1,4 @@
-import type { AuthContext } from '../types.ts';
+import type { AuthContext, Env } from '../types.ts';
 import { esc } from './escape.ts';
 
 export const BRAND_MARK =
@@ -20,11 +20,18 @@ export const BRAND_MARK =
   '<ellipse cx="92" cy="74" rx="18" ry="3.2"/>' +
   '</g></svg>';
 
+export const ACCT_ICON =
+  '<svg class="top-acct-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<circle cx="12" cy="8" r="4"/>' +
+  '<path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"/>' +
+  '</svg>';
+
 export interface PageOptions {
   title: string;
   description?: string;
   activePath?: string;
-  auth: AuthContext | null;
+  /** 保留欄位以維持呼叫介面相容；HTML 輸出不帶任何個人狀態，登入態由前端 /api/auth/me 接手 */
+  auth?: AuthContext | null;
   body: string;
   scripts?: string[];
   ogImage?: string;
@@ -41,7 +48,7 @@ export interface NavItem {
   badge?: boolean;
 }
 
-// 頂部導覽：4 個主入口（另有帳號膠囊）。/explore/ 靜態三頁的頂欄（scripts/explore-pages.ts）共用這份清單。
+// 全站頂部導覽：4 個主入口（另有品牌列右側帳號鈕）。Worker 動態頁與 /explore/ 靜態頁共用 renderTopBar。
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: '食譜庫' },
   { href: '/explore/', label: '料理學' },
@@ -51,17 +58,48 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const NAV_BADGE_HTML = '<span class="nav-badge" data-menu-count hidden>0</span>';
 
-export function renderPage(opts: PageOptions): string {
-  const desc = opts.description || '一桌家常，溫暖日常';
+export const NO_STORE_HEADERS: Record<string, string> = {
+  'cache-control': 'private, no-store',
+};
+
+export function pageCacheHeaders(env: Env): Record<string, string> {
+  const requireLogin = String(env.REQUIRE_LOGIN || '').toLowerCase() === 'true';
+  return requireLogin
+    ? NO_STORE_HEADERS
+    : { 'cache-control': 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400' };
+}
+
+/**
+ * 全站單一共用頂欄元件（Worker 動態頁與 /explore/ 靜態三頁都呼叫此函式）。
+ * 一律輸出無個人狀態的未登入佔位，登入後由 /app/common.js 呼叫 /api/auth/me 即時改寫 [data-acct]。
+ */
+export function renderTopBar(activePath?: string): string {
   const navLinks = NAV_ITEMS.map((item) => {
-    const cur = opts.activePath === item.href ? ' aria-current="page"' : '';
-    return `<a class="top-conv" href="${item.href}"${cur}>${esc(item.label)}${item.badge ? NAV_BADGE_HTML : ''}</a>`;
+    const cur = activePath === item.href ? ' aria-current="page"' : '';
+    const extra = item.badge ? ' zd-top-pill--menu' : '';
+    return `<a class="zd-top-pill${extra}" href="${item.href}"${cur}>${esc(item.label)}${item.badge ? NAV_BADGE_HTML : ''}</a>`;
   }).join('');
 
-  const accountPill = opts.auth
-    ? `<a class="top-conv top-acct is-in" href="/account" title="帳號與家庭群組設定">${esc(opts.auth.user.display_name)}・${esc(opts.auth.household.name)}</a>`
-    : `<a class="top-conv top-acct" href="/account">登入／家庭同步</a>`;
+  const acctBtn =
+    `<a class="top-acct" href="/account" data-acct title="登入／家庭同步">` +
+    `${ACCT_ICON}<span class="top-acct-txt"><span class="top-acct-short">登入</span><span class="top-acct-full">／家庭同步</span></span>` +
+    `</a>`;
 
+  return `<header class="zd-top"><div class="zd-top-in">
+  <a class="zd-top-brand" href="/">
+    ${BRAND_MARK}
+    <span class="zd-brand-text">
+      <span class="zd-brand-name">振達廚房</span>
+      <span class="zd-brand-en">ChenTa&#39;s Kitchen</span>
+    </span>
+  </a>
+  <nav class="zd-top-nav" aria-label="主選單">${navLinks}</nav>
+  ${acctBtn}
+</div></header>`;
+}
+
+export function renderPage(opts: PageOptions): string {
+  const desc = opts.description || '一桌家常，溫暖日常';
   const scripts = (opts.scripts || []).map((src) => `<script src="${esc(src)}"></script>`).join('\n');
   const ogImg = opts.ogImage || '/assets/icons/og-image.png';
 
@@ -69,7 +107,7 @@ export function renderPage(opts: PageOptions): string {
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(opts.title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -86,20 +124,11 @@ export function renderPage(opts: PageOptions): string {
 <link rel="stylesheet" href="/assets/zd-1.2.1/tokens.css">
 <link rel="stylesheet" href="/assets/zd-1.2.1/components.css">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/app/topbar.css">
 <link rel="stylesheet" href="/app/app.css">
 </head>
-<body class="zd${opts.bodyClass ? ' ' + esc(opts.bodyClass) : ''}" data-logged-in="${opts.auth ? '1' : '0'}" data-user="${esc(opts.auth?.user.display_name || '')}" data-household="${esc(opts.auth?.household.name || '')}">
-<header class="top"><div class="top-in">
-  <a class="brand-lockup" href="/">
-    ${BRAND_MARK}
-    <span class="brand-text">
-      <span class="brand-name">振達廚房</span>
-      <span class="brand-en">ChenTa&#39;s Kitchen</span>
-    </span>
-  </a>
-  <div class="top-navwrap"><nav class="top-nav" aria-label="主選單">${navLinks}${accountPill}</nav></div>
-  <script src="/assets/nav.js" defer></script>
-</div></header>
+<body class="zd${opts.bodyClass ? ' ' + esc(opts.bodyClass) : ''}">
+${renderTopBar(opts.activePath)}
 ${opts.belowHeader || ''}
 ${opts.body}
 <footer class="zd-footer">振達廚房・職人飲食誌｜食譜整理自公開來源，各頁底部附參考連結</footer>

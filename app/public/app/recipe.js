@@ -265,7 +265,7 @@
     body.appendChild(wrap);
   });
 
-  // ---------------- 廚房工具列（#kt-dock）：保持螢幕恆亮／收藏／加入菜單卡 ----------------
+  // ---------------- 廚房工具列（#kt-dock）：螢幕常亮／收藏／加入菜單卡 ----------------
   // 三顆按鈕的 aria-pressed 與 class is-on 永遠同步；文字放在 .kt-label 裡（電腦版收合時只顯示圖示）。
   var dock = document.getElementById('kt-dock');
   var wakeBtn = document.getElementById('btn-wakelock');
@@ -274,17 +274,19 @@
 
   function setBtn(btn, on, textOn, textOff) {
     if (!btn) return;
+    var labelText = on ? textOn : textOff;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.classList.toggle('is-on', !!on);
+    btn.setAttribute('title', labelText);
     var lab = btn.querySelector('.kt-label');
-    if (lab) lab.textContent = on ? textOn : textOff;
+    if (lab) lab.textContent = labelText;
   }
 
-  // 保持螢幕恆亮（Wake Lock API）。恆亮開著時整條工具列加 is-awake，維持高對比實色。
+  // 螢幕常亮（Wake Lock API）。常亮開著時整條工具列加 is-awake，維持高對比實色。
   var wakeLock = null;
   var wakeWanted = false;
   function renderWake() {
-    setBtn(wakeBtn, wakeWanted, '螢幕恆亮中', '保持螢幕恆亮');
+    setBtn(wakeBtn, wakeWanted, '螢幕常亮中', '螢幕常亮');
     if (dock) dock.classList.toggle('is-awake', wakeWanted);
   }
   function requestWake() {
@@ -305,7 +307,7 @@
   if (wakeBtn) {
     wakeBtn.addEventListener('click', async function () {
       if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
-        ZDApp.toast('這個瀏覽器不支援螢幕恆亮');
+        ZDApp.showToast('這個瀏覽器不支援螢幕常亮');
         return;
       }
       try {
@@ -315,17 +317,17 @@
           wakeLock = null;
           if (cur && cur.release) await cur.release();
           renderWake();
-          ZDApp.toast('已關閉螢幕恆亮');
+          ZDApp.showToast('已關閉螢幕常亮');
         } else {
           await requestWake();
           wakeWanted = true;
           renderWake();
-          ZDApp.toast('廚房模式：螢幕將保持恆亮');
+          ZDApp.showToast('已開啟螢幕常亮');
         }
       } catch (e) {
         wakeWanted = false;
         renderWake();
-        ZDApp.toast('這個裝置目前無法啟用螢幕恆亮');
+        ZDApp.showToast('這個裝置目前無法啟用螢幕常亮');
       }
     });
     document.addEventListener('visibilitychange', function () {
@@ -337,7 +339,7 @@
 
   // 加入菜單卡（再按一次移除）
   function renderMenuBtn() {
-    setBtn(menuBtn, ZDApp.menuCard.has(KEY), '已在菜單卡', '加入菜單卡');
+    setBtn(menuBtn, ZDApp.menuCard.has(KEY), '✓ 已在菜單卡', '加入菜單卡');
   }
   if (menuBtn) {
     ZDApp.menuCard.ready().then(renderMenuBtn);
@@ -348,13 +350,13 @@
         await ZDApp.menuCard.ready();
         if (ZDApp.menuCard.has(KEY)) {
           await ZDApp.menuCard.remove(KEY);
-          ZDApp.toast('已從菜單卡移除');
+          ZDApp.showToast('已從菜單卡移除', { timeout: 2800 });
         } else {
           await ZDApp.menuCard.add(KEY);
-          ZDApp.toast('已加入菜單卡', { href: '/menu', text: '看菜單卡' });
+          ZDApp.showToast('已加入菜單卡（共 ' + ZDApp.menuCard.count() + ' 道）', { actionLabel: '看菜單卡', actionHref: '/menu', timeout: 5000 });
         }
       } catch (e) {
-        ZDApp.toast(e.message || '菜單卡暫時無法使用');
+        ZDApp.showToast(e.message || '菜單卡暫時無法使用');
       } finally {
         menuBtn.disabled = false;
         renderMenuBtn();
@@ -389,11 +391,11 @@
     });
   }
 
-  // ---------------- 複製單道菜購物清單 ----------------
+  // ---------------- 複製單道菜採買清單 ----------------
   var cp = document.querySelector('.copy-shop');
   if (cp) {
     cp.addEventListener('click', function () {
-      var lines = [document.querySelector('.dish-name').textContent + ' 購物清單'];
+      var lines = [document.querySelector('.dish-name').textContent + ' 採買清單'];
       document.querySelectorAll('.shop-list li').forEach(function (li) {
         var inp = li.querySelector('input');
         if (inp && !inp.checked) {
@@ -422,7 +424,7 @@
   }
 
   function renderFav() {
-    setBtn(favBtn, isFav, '已收藏', '加入收藏');
+    setBtn(favBtn, isFav, '★ 已收藏', '收藏');
   }
 
   function queueSyncState() {
@@ -564,11 +566,18 @@
     var localScale = parseFloat(store.get('zd-scale-' + KEY) || '1');
     if (localScale !== 1) applyScale(localScale, false);
 
-    if (!ZDApp.isLoggedIn()) {
+    var au = await ZDApp.authReady();
+    var authBox = document.getElementById('cook-log-auth');
+    var guestBox = document.getElementById('cook-log-guest');
+    if (authBox) authBox.hidden = !au.authenticated;
+    if (guestBox) guestBox.hidden = Boolean(au.authenticated);
+
+    if (!au.authenticated) {
       isFav = ZDApp.favLocal.has(KEY);
       renderFav();
       return;
     }
+    loadFridgeUsed();
     try {
       var res = await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/state');
       if (res.state) {
@@ -592,5 +601,4 @@
   }
 
   initState();
-  loadFridgeUsed();
 })();

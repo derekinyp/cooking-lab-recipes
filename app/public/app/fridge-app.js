@@ -1,6 +1,7 @@
 /* 清冰箱：上半部是「我的冰箱」食材資料表，按「看看能煮什麼」才比對，下半部用首頁同一份菜色卡片列出結果。
  * 食材比對規則在 /assets/fridge.js（ZDFridge）；卡片在 /app/common.js（ZDApp.cardHtml）。
- * 登入：冰箱清單存家庭雲端（/api/fridge/state）；未登入：存這支瀏覽器 localStorage（zd_fridge_v2）。 */
+ * 登入：冰箱清單存家庭雲端（/api/fridge/state）；未登入：存這支瀏覽器 localStorage（zd_fridge_v2）。
+ * 入庫時間另存於 localStorage 獨立 key（zd_fridge_times_v1）並整合伺服器 added_at，向下相容舊資料。 */
 (function () {
   var F = window.ZDFridge;
   if (!F || !window.ZDApp || !document.getElementById('fr-app')) return;
@@ -9,8 +10,11 @@
   var PAGE = 24;
   var $ = function (id) { return document.getElementById(id); };
   var q = $('fr-q'), sug = $('fr-sug'), msg = $('fr-msg'), tbody = $('fr-tbody'), out = $('fr-out');
+  var hhKickerEl = $('fr-hh-kicker');
+  var syncIntroEl = $('fr-sync-intro');
   var data = null;
   var chosen = [];            // 冰箱裡的食材（entries 的編號）
+  var serverTimes = {};       // 伺服器端 added_at（登入時由 /api/fridge/state 回傳）
   var results = null;         // 上次「看看能煮什麼」的結果：[{d, miss}]，依 直接開煮 → 缺 1 樣 → 缺 2 樣
   var shown = 0;
   var stale = false;          // 食材有變動、結果還是舊的
@@ -30,25 +34,28 @@
   function names() {
     return chosen.map(function (i) { return data.entries[i].n; });
   }
+  function getItemTime(name) {
+    return ZDApp.fridgeTimes.get(name) || serverTimes[name] || '';
+  }
 
   // ---------- 儲存 ----------
   function save() {
     if (ZDApp.isLoggedIn()) {
       ZDApp.api('/api/fridge/state', { method: 'PUT', body: { items: names() } }).catch(function (e) {
-        ZDApp.toast(e.message);
+        ZDApp.showToast(e.message);
       });
     } else {
       ZDApp.store.set(LS_KEY, JSON.stringify(names()));
     }
   }
   function namesToChosen(list) {
-    var out = [];
+    var res = [];
     (list || []).forEach(function (nm) {
       data.entries.forEach(function (e, i) {
-        if (e.n === nm && out.indexOf(i) < 0) out.push(i);
+        if (e.n === nm && res.indexOf(i) < 0) res.push(i);
       });
     });
-    return out;
+    return res;
   }
 
   // ---------- 畫面 ----------
@@ -92,14 +99,24 @@
   function renderTable() {
     tbody.textContent = '';
     chosen.forEach(function (i) {
+      var name = data.entries[i].n;
+      var age = ZDApp.fridgeTimes.formatAge(getItemTime(name));
       var tr = el('tr');
       tr.dataset.i = i;
-      tr.appendChild(el('td', 'fr-td-n', data.entries[i].n));
+      var tdName = el('td', 'fr-td-n');
+      var cell = el('div', 'fr-item-cell');
+      cell.appendChild(el('span', 'fr-item-name', name));
+      if (age) cell.appendChild(el('span', 'fr-item-age', age));
+      tdName.appendChild(cell);
+      tr.appendChild(tdName);
+
       var td = el('td', 'fr-td-act');
-      var b = el('button', 'app-del-btn', '刪除');
+      var b = el('button', 'fr-del-btn');
       b.type = 'button';
       b.dataset.del = i;
-      b.setAttribute('aria-label', '刪除 ' + data.entries[i].n);
+      b.setAttribute('aria-label', '刪除 ' + name);
+      b.title = '刪除 ' + name;
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       td.appendChild(b);
       tr.appendChild(td);
       tbody.appendChild(tr);
@@ -124,9 +141,7 @@
     try {
       var res = await ZDApp.api('/api/recipes?pageSize=60&slugs=' + encodeURIComponent(need.join(',')));
       (res.items || []).forEach(function (it) { cardCache[it.slug] = it; });
-    } catch (e) {
-      // 抓不到卡片詳細資料時，退回只有菜名的簡單卡片
-    }
+    } catch (e) {}
   }
 
   function renderStaleNote() {
@@ -184,20 +199,37 @@
     if (text) msg.textContent = text;
   }
 
-  function add(i) {
+  function add(i, customIso) {
     i = Number(i);
     if (chosen.indexOf(i) >= 0) return;
     chosen.push(i);
+    ZDApp.fridgeTimes.touch(data.entries[i].n, customIso);
     q.value = '';
     markChanged('已加入 ' + data.entries[i].n + '。');
     sug.textContent = '';
   }
+
+  // 一點即刪，不跳確認框；底部浮動條提供「復原」
   function remove(i) {
     i = Number(i);
     var k = chosen.indexOf(i);
     if (k < 0) return;
+    var name = data.entries[i].n;
+    var prevTime = getItemTime(name);
     chosen.splice(k, 1);
-    markChanged('已刪除 ' + data.entries[i].n + '。');
+    ZDApp.fridgeTimes.remove(name);
+    markChanged('已刪除 ' + name + '。');
+    ZDApp.showToast('已從冰箱移除「' + name + '」', {
+      actionLabel: '復原',
+      timeout: 6000,
+      onAction: function () {
+        if (chosen.indexOf(i) < 0) {
+          chosen.splice(Math.min(k, chosen.length), 0, i);
+          if (prevTime) ZDApp.fridgeTimes.touch(name, prevTime);
+          markChanged('已復原 ' + name + '。');
+        }
+      },
+    });
   }
 
   // 輸入框「新增」：用打的字找最符合的食材；沒有符合的就提示
@@ -258,8 +290,22 @@
   $('fr-add').addEventListener('click', addTyped);
   $('fr-go').addEventListener('click', go);
   $('fr-clear').addEventListener('click', function () {
+    var prevChosen = chosen.slice();
+    var prevTimes = ZDApp.fridgeTimes.all();
     chosen = [];
+    ZDApp.fridgeTimes.clear();
     markChanged('已清空冰箱清單。');
+    if (prevChosen.length) {
+      ZDApp.showToast('已清空冰箱清單', {
+        actionLabel: '復原',
+        timeout: 6000,
+        onAction: function () {
+          chosen = prevChosen.slice();
+          Object.keys(prevTimes).forEach(function (nm) { ZDApp.fridgeTimes.touch(nm, prevTimes[nm]); });
+          markChanged('已復原冰箱清單。');
+        },
+      });
+    }
   });
   q.addEventListener('input', renderSug);
   q.addEventListener('keydown', function (e) {
@@ -268,12 +314,18 @@
 
   async function init() {
     try {
-      var res = await ZDApp.api('/api/fridge/state');
+      var both = await Promise.all([ZDApp.authReady(), ZDApp.api('/api/fridge/state')]);
+      var au = both[0];
+      var res = both[1];
+      if (au && au.authenticated && au.household) {
+        if (hhKickerEl) hhKickerEl.textContent = '・' + au.household.name + '共享庫存';
+        if (syncIntroEl) syncIntroEl.textContent = '冰箱清單會自動雲端保存，全家同步。';
+      }
       data = res.data;
+      serverTimes = res.item_times || {};
       var saved;
       if (ZDApp.isLoggedIn()) {
         saved = res.items || [];
-        // 雲端是空的、這支手機有本機冰箱清單：上傳一次，之後只用雲端
         var local = ZDApp.store.json(LS_KEY, []);
         if (!saved.length && Array.isArray(local) && local.length) {
           saved = local;

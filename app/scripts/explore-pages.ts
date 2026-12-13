@@ -1,13 +1,13 @@
 /**
  * 產生 /explore/ 三頁（public/explore/*.html）。頁面是靜態檔，由 Cloudflare 靜態資源直接送出、不經 Worker、不碰 D1。
- * 頂部「網站頂欄」與其他頁共用同一份導覽清單（src/lib/layout.ts 的 NAV_ITEMS），改導覽後重跑本檔即可：
+ * 頂部「網站頂欄」與 Worker 動態頁共用同一份 renderTopBar（src/lib/layout.ts）與樣式（/app/topbar.css），改頂欄後重跑本檔即可：
  *   node --experimental-strip-types scripts/explore-pages.ts
  * tests/integration.test.ts 會檢查磁碟上的三頁和這裡產生的內容一致。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND_MARK, NAV_BADGE_HTML, NAV_ITEMS } from '../src/lib/layout.ts';
+import { renderTopBar } from '../src/lib/layout.ts';
 import { esc } from '../src/lib/escape.ts';
 import { renderExploreTabs, type ExploreTab } from '../src/lib/explore_tabs.ts';
 
@@ -17,37 +17,28 @@ export const EXPLORE_PAGES = [
   { id: 'west20', file: 'west20.html', script: 'page-west20.js', title: '歐美與其他 20 菜系互動地圖｜振達廚房 · 料理學' },
 ] as const;
 
-export function renderSiteBar(): string {
-  const links = NAV_ITEMS.map((n) => {
-    const cur = n.href === '/explore/' ? ' aria-current="page"' : '';
-    return `<a class="sb-pill" href="${n.href}"${cur}>${esc(n.label)}${n.badge ? NAV_BADGE_HTML : ''}</a>`;
-  }).join('');
-  return `<header class="sb"><div class="sb-in">
-  <a class="sb-brand" href="/">${BRAND_MARK.replace('class="brand-mark"', 'class="sb-mark"')}<span class="sb-name">振達廚房</span><span class="sb-en">ChenTa&#39;s Kitchen</span></a>
-  <div class="sb-navwrap"><nav class="sb-nav" id="sb-nav" aria-label="主選單">${links}<a class="sb-pill sb-acct" href="/account">登入／家庭同步</a></nav></div>
-</div></header>`;
-}
-
 export function renderExplorePage(p: (typeof EXPLORE_PAGES)[number]): string {
   return `<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(p.title)}</title>
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/assets/zd-1.2.1/fonts/fonts.css">
+<link rel="stylesheet" href="/app/topbar.css">
 <link rel="stylesheet" href="/explore/css/atlas-theme.css">
 </head>
 <body>
-${renderSiteBar()}
+${renderTopBar('/explore/')}
 ${renderExploreTabs(p.id as ExploreTab)}
 <div id="atlas-top" data-page="${p.id}"></div>
 <main class="wrap" id="app"></main>
 <noscript><p class="wrap">這一頁需要啟用 JavaScript。</p></noscript>
+<script src="/app/common.js"></script>
 <script src="/explore/js/atlas-shell.js"></script>
 <script src="/explore/js/${p.script}"></script>
 </body>

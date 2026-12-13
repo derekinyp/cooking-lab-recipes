@@ -88,12 +88,44 @@ for (const tbl of [
   sqlite.exec(`DELETE FROM ${tbl}`);
 }
 
-const env: Env = { DB: createSqliteD1Adapter(sqlite) };
+const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+};
+
+function createAssetsFetcher() {
+  return {
+    async fetch(input: RequestInfo | URL): Promise<Response> {
+      const u = new URL(typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url);
+      const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
+      let full = path.resolve(PUBLIC_DIR, rel);
+      if (full.startsWith(PUBLIC_DIR) && fs.existsSync(full) && fs.statSync(full).isDirectory()) {
+        full = path.join(full, 'index.html');
+      }
+      if (!full.startsWith(PUBLIC_DIR) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+        return new Response('Not Found', { status: 404 });
+      }
+      const ext = path.extname(full).toLowerCase();
+      return new Response(fs.readFileSync(full), {
+        status: 200,
+        headers: { 'content-type': MIME[ext] || 'application/octet-stream' },
+      });
+    },
+  };
+}
+
+const env: Env = { DB: createSqliteD1Adapter(sqlite), ASSETS: createAssetsFetcher() };
 
 async function req(
   method: string,
   urlPath: string,
-  opts: { cookie?: string; body?: unknown } = {}
+  opts: { cookie?: string; body?: unknown; envOverride?: Partial<Env> } = {}
 ): Promise<{ status: number; headers: Headers; text: string; json: any }> {
   const headers: Record<string, string> = {};
   if (opts.cookie) headers.cookie = opts.cookie;
@@ -102,7 +134,8 @@ async function req(
     headers['content-type'] = 'application/json';
     body = JSON.stringify(opts.body);
   }
-  const res = await handleRequest(new Request(`https://kitchen.test${urlPath}`, { method, headers, body }), env);
+  const reqEnv: Env = opts.envOverride ? { ...env, ...opts.envOverride } : env;
+  const res = await handleRequest(new Request(`https://kitchen.test${urlPath}`, { method, headers, body }), reqEnv);
   const text = await res.text();
   let parsed: any = null;
   try {
@@ -133,34 +166,46 @@ async function runTests() {
     const r = await req('GET', p);
     assert.equal(r.status, 200, `頁面 ${p} 應回傳 200`);
     assert.ok(r.text.includes('name="robots" content="noindex,nofollow"'), `頁面 ${p} 必須含 noindex`);
+    assert.ok(r.text.includes('viewport-fit=cover'), `頁面 ${p} viewport 應含 viewport-fit=cover`);
+    assert.ok(r.text.includes('/app/topbar.css'), `頁面 ${p} 應載入共用 /app/topbar.css`);
     assert.ok(r.text.includes('data-menu-count'), `頁面 ${p} 導覽必須帶菜單卡徽章 data-menu-count`);
+    assert.ok(!r.text.includes('data-logged-in') && !r.text.includes('data-user='), `頁面 ${p} HTML 不得含個人狀態屬性`);
     {
-      const navHtml = (r.text.match(/<nav class="top-nav"[\s\S]*?<\/nav>/) || [''])[0];
-      const labels = [...navHtml.matchAll(/<a class="top-conv[^"]*"[^>]*>([^<]*)/g)].map((m) => m[1]);
-      assert.deepEqual(labels.slice(0, 4), ['食譜庫', '料理學', '清冰箱', '菜單卡'], `頁面 ${p} 頂欄順序與名稱不正確：${labels.join('、')}`);
-      assert.equal(labels.length, 5, `頁面 ${p} 頂欄應為 4 主入口＋帳號膠囊`);
+      const headerHtml = (r.text.match(/<header class="zd-top">[\s\S]*?<\/header>/) || [''])[0];
+      assert.ok(headerHtml.length > 0, `頁面 ${p} 必須使用共用 <header class="zd-top">`);
+      const navHtml = (headerHtml.match(/<nav class="zd-top-nav"[\s\S]*?<\/nav>/) || [''])[0];
+      const labels = [...navHtml.matchAll(/<a class="zd-top-pill[^"]*"[^>]*>([^<]*)/g)].map((m) => m[1]);
+      assert.deepEqual(labels, ['食譜庫', '料理學', '清冰箱', '菜單卡'], `頁面 ${p} 頂欄主入口順序與名稱不正確：${labels.join('、')}`);
+      assert.ok(!navHtml.includes('top-acct'), `頁面 ${p} 帳號鈕不應放在 .zd-top-nav 內`);
+      assert.ok(/<a class="top-acct" href="\/account" data-acct/.test(headerHtml), `頁面 ${p} 頂欄應在品牌列外側帶帳號佔位鈕`);
       assert.ok(/<span class="nav-badge" data-menu-count hidden>0<\/span>/.test(navHtml), `頁面 ${p} 菜單卡角標初始應隱藏`);
-      for (const old of ['菜餚', '好菜', '發動配適', '冰箱出菜', '菜餚總覽']) assert.ok(!r.text.includes(old), `頁面 ${p} 不應殘留「${old}」`);
+      for (const old of ['菜餚', '好菜', '發動配適', '冰箱出菜', '菜餚總覽', '保持螢幕恆亮']) assert.ok(!r.text.includes(old), `頁面 ${p} 不應殘留「${old}」`);
+      assert.ok(!headerHtml.includes('全部菜色') && !r.text.includes('top-back'), `頁面 ${p} 頂欄不應有「← 全部菜色」`);
     }
-    assert.ok(r.text.includes('登入／家庭同步'), `頁面 ${p} 導覽必須含帳號膠囊`);
-    assert.ok(!r.text.includes('top-back') && !((r.text.match(/<header class="top">[\s\S]*?<\/header>/) || [''])[0]).includes('全部菜色'), `頁面 ${p} 頂欄不應有「← 全部菜色」`);
     for (const n of NAV_ITEMS) {
       assert.ok(r.text.includes(`href="${n.href}"`) && r.text.includes(n.label), `頁面 ${p} 導覽缺 ${n.label}`);
     }
   }
 
-  // 職人飲食誌文案：各區塊新標題
+  // 職人飲食誌文案：各區塊新標題與細修文案
   {
     const home = await req('GET', '/');
     assert.ok(home.text.includes('>尋味</label>') && home.text.includes('道家常菜'), '食譜庫應有「尋味」與「道家常菜」');
+    assert.ok(home.text.includes('placeholder="搜尋菜名、食材或拼音，如：高麗菜"'), '首頁搜尋框 placeholder 應縮短為 390px 完整顯示版');
+    assert.ok(home.text.includes('分類篩選') && !home.text.includes('用分類找'), '首頁篩選應改為「分類篩選」');
     const fr2 = await req('GET', '/fridge');
     assert.ok(fr2.text.includes('>現有食材</th>') && !fr2.text.includes('發動配適'), '清冰箱應有「現有食材」表頭，且不再有「發動配適搜尋」');
     const mc = await req('GET', '/menu');
-    for (const t of ['這一餐，想煮哪幾道？', '這次要煮的', '採買清單', '另外要添購的', '買齊了，生鮮入庫']) assert.ok(mc.text.includes(t), '菜單卡應有「' + t + '」');
+    for (const t of ['這一餐，想煮哪幾道？', '這次要煮的', '採買清單', '另外要添購的', '先勾選買到的生鮮', '家裡常備的先不列', '隱藏已買']) assert.ok(mc.text.includes(t), '菜單卡應有「' + t + '」');
     const bs2 = await req('GET', '/explore/basics');
     assert.ok(bs2.text.includes('一、菜系總覽') && bs2.text.includes('二、基礎構成') && bs2.text.includes('>食材結構</h2>'), '料理學分頁與段落名稱應為新文案');
     const dt = await req('GET', '/recipes/sanbei_ji');
-    assert.ok(dt.text.includes('id="shop-h">這道菜的購物清單</h2>'), '詳頁購物清單標題應為「這道菜的購物清單」');
+    assert.ok(dt.text.includes('id="shop-h">採買</h2>'), '詳頁採買標題應為「採買」');
+    assert.ok(!dt.text.includes('這道菜的購物清單'), '詳頁不應再使用「這道菜的購物清單」');
+    assert.ok(dt.text.includes('螢幕常亮') && !dt.text.includes('保持螢幕恆亮'), '詳頁應統一為「螢幕常亮」');
+    const jumpHtml = (dt.text.match(/<nav class="jump"[\s\S]*?<\/nav>/) || [''])[0];
+    const jumpLabels = [...jumpHtml.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    assert.deepEqual(jumpLabels, ['材料', '採買', '流程', '步驟', '參考'], '詳頁分頁標籤應為精簡 5 項');
   }
 
   // /fridge：清冰箱結構（資料表、發動配適搜尋、結果區、無一週菜單連結）
@@ -198,18 +243,23 @@ async function runTests() {
       const onDisk = fs.readFileSync(path.join(exploreDir, pg.file), 'utf8');
       assert.equal(onDisk, renderExplorePage(pg), pg.file + ' 與 scripts/explore-pages.ts 產生的內容不一致，請重跑產生器');
       assert.ok(onDisk.includes('name="robots" content="noindex,nofollow"'), pg.file + ' 必須含 noindex');
+      assert.ok(onDisk.includes('viewport-fit=cover'), pg.file + ' viewport 應含 viewport-fit=cover');
       assert.ok(onDisk.includes('/assets/zd-1.2.1/fonts/fonts.css'), pg.file + ' 字型要沿用網站字型');
+      assert.ok(onDisk.includes('/app/topbar.css'), pg.file + ' 應載入共用 /app/topbar.css');
+      assert.ok(onDisk.includes('/app/common.js'), pg.file + ' 應載入共用 /app/common.js');
       assert.ok(onDisk.includes('振達廚房 · 料理學'), pg.file + ' title 應含「振達廚房 · 料理學」');
       assert.ok(onDisk.includes('id="explore-tabs"'), pg.file + ' 應含兩層分頁列');
       assert.ok(onDisk.includes('data-menu-count'), pg.file + ' 應含菜單卡徽章');
-      assert.ok(!onDisk.includes('全部菜色') && !onDisk.includes('sb-back'), pg.file + ' 頂欄不應有「← 全部菜色」');
+      assert.ok(!onDisk.includes('全部菜色') && !onDisk.includes('sb-back') && !onDisk.includes('sb-pill'), pg.file + ' 不應殘留舊 .sb-* 頂欄');
       for (const n of NAV_ITEMS) {
         assert.ok(onDisk.includes('href="' + n.href + '"') && onDisk.includes(n.label), pg.file + ' 頂欄缺 ' + n.label);
       }
       {
-        const navHtml = (onDisk.match(/<nav class="sb-nav"[\s\S]*?<\/nav>/) || [''])[0];
-        const labels = [...navHtml.matchAll(/<a class="sb-pill[^"]*"[^>]*>([^<]*)/g)].map((m) => m[1]);
-        assert.deepEqual(labels, ['食譜庫', '料理學', '清冰箱', '菜單卡', '登入／家庭同步'], pg.file + ' 頂欄順序與名稱不正確：' + labels.join('、'));
+        const headerHtml = (onDisk.match(/<header class="zd-top">[\s\S]*?<\/header>/) || [''])[0];
+        const navHtml = (headerHtml.match(/<nav class="zd-top-nav"[\s\S]*?<\/nav>/) || [''])[0];
+        const labels = [...navHtml.matchAll(/<a class="zd-top-pill[^"]*"[^>]*>([^<]*)/g)].map((m) => m[1]);
+        assert.deepEqual(labels, ['食譜庫', '料理學', '清冰箱', '菜單卡'], pg.file + ' 頂欄主入口順序與名稱不正確：' + labels.join('、'));
+        assert.ok(/<a class="top-acct" href="\/account" data-acct/.test(headerHtml), pg.file + ' 頂欄應帶統一帳號鈕');
         for (const old of ['菜餚', '好菜', '發動配適', '冰箱出菜', '菜餚總覽']) assert.ok(!onDisk.includes(old), pg.file + ' 不應殘留「' + old + '」');
       }
       assert.equal((onDisk.match(/aria-current="page"/g) || []).length, 1, pg.file + ' 頂欄只能有一個目前頁');
@@ -516,6 +566,50 @@ async function runTests() {
     assert.ok(!rp.text.includes('id="sv-h"') && !rp.text.includes('上桌：成品該有的樣子'), r.slug + ' 不應包含上桌區塊');
     for (const id of ['id="ing-h"', 'id="btn-conv"', 'id="conv-dialog"', 'id="shop-h"', 'id="flow-h"', 'id="steps-h"', 'id="src-h"', 'id="kt-dock"', 'id="btn-wakelock"', 'id="btn-fav"', 'id="btn-add-menu"', 'class="scale-btn"', '<svg viewBox=', 'class="cook-phases"', 'class="step-tog"']) {
       assert.ok(rp.text.includes(id), r.slug + ' 動態渲染缺 ' + id);
+    }
+  }
+
+  console.log('11) 測試快取標頭（Cache-Control）、HTML 無個人狀態、以及 /sw.js...');
+  {
+    // 建立一個名稱獨一無二的使用者，驗證登入後抓頁面 HTML 完全不帶個人狀態
+    const regC = await req('POST', '/api/auth/register', {
+      body: { username: 'chef_lin', display_name: '林小廚', password: 'password789', household_name: '林家小館' },
+    });
+    assert.equal(regC.status, 201);
+    const cookieC = extractCookie(regC.headers);
+
+    for (const p of ['/recipes/baicai_lu', '/', '/menu', '/fridge', '/explore/basics', '/conversions']) {
+      const r = await req('GET', p, { cookie: cookieC });
+      assert.equal(r.status, 200, `${p} 應回 200`);
+      const cc = r.headers.get('cache-control') || '';
+      assert.ok(cc.includes('public') && cc.includes('max-age=60') && cc.includes('s-maxage=3600') && cc.includes('stale-while-revalidate=86400'), `${p} Cache-Control 異常：${cc}`);
+      assert.ok(!r.text.includes('林小廚') && !r.text.includes('林家小館'), `${p} HTML 不得包含登入使用者或家庭名稱`);
+      assert.ok(!r.text.includes('data-logged-in') && !r.text.includes('data-user=') && !r.text.includes('data-household='), `${p} HTML 不得包含個人狀態 data-* 屬性`);
+    }
+
+    // REQUIRE_LOGIN=true 時 /recipes/:slug 應為 private, no-store
+    const rPriv = await req('GET', '/recipes/baicai_lu', { cookie: cookieC, envOverride: { REQUIRE_LOGIN: 'true' } });
+    assert.equal(rPriv.status, 200);
+    assert.equal(rPriv.headers.get('cache-control'), 'private, no-store', 'REQUIRE_LOGIN=true 時詳頁不得公開快取');
+
+    // /account 與 /api/* 一律 no-store
+    const rAcct = await req('GET', '/account', { cookie: cookieC });
+    assert.ok((rAcct.headers.get('cache-control') || '').includes('no-store'), '/account 必須 no-store');
+    for (const apiPath of ['/api/auth/me', '/api/shopping/meta', '/api/shopping/state', '/api/fridge/state', '/api/recipes?pageSize=6']) {
+      const ra = await req('GET', apiPath, { cookie: cookieC });
+      assert.ok((ra.headers.get('cache-control') || '').includes('no-store'), `${apiPath} 必須 no-store`);
+    }
+
+    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，且 precache 檔案全存在
+    const sw = await req('GET', '/sw.js');
+    assert.equal(sw.status, 200, '/sw.js 應回 200');
+    assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'), '/sw.js content-type 應為 application/javascript');
+    assert.equal(sw.headers.get('cache-control'), 'no-cache', '/sw.js Cache-Control 應為 no-cache');
+    assert.ok(sw.text.includes('CACHE_VERSION') && sw.text.includes('skipWaiting') && sw.text.includes('clients.claim'), '/sw.js 缺核心生命週期');
+    const preUrls = [...sw.text.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]).filter((u) => u !== '/api/' && u !== '/sw.js' && u !== '/account' && u !== '/app/' && u !== '/assets/' && u !== '/explore/');
+    for (const u of preUrls) {
+      const pr = await req('GET', u);
+      assert.equal(pr.status, 200, `sw.js precache 路徑 ${u} 應回 200，實得 ${pr.status}`);
     }
   }
 

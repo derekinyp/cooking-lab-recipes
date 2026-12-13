@@ -55,7 +55,7 @@ export function registerShoppingRoutes(router: Router): void {
     return new Response(row.json, {
       headers: {
         'content-type': 'application/json; charset=utf-8',
-        'cache-control': 'public, max-age=300',
+        'cache-control': 'no-store',
       },
     });
   });

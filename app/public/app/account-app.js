@@ -4,9 +4,12 @@
 
   async function render() {
     var me = await ZDApp.api('/api/auth/me');
+    var h1 = document.getElementById('acct-h1');
     if (!me.authenticated) {
+      if (h1) h1.textContent = '登入或建立帳號';
       renderLoggedOut(me);
     } else {
+      if (h1) h1.textContent = '你好，' + me.user.display_name;
       renderLoggedIn(me);
     }
   }

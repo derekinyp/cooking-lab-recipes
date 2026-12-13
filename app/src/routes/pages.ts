@@ -1,5 +1,5 @@
-import { esc, fmtMin, parseJson, safeJsonForScript } from '../lib/escape.ts';
-import { renderPage } from '../lib/layout.ts';
+import { esc, parseJson, safeJsonForScript } from '../lib/escape.ts';
+import { NO_STORE_HEADERS, pageCacheHeaders, renderPage } from '../lib/layout.ts';
 import { renderRecipeDetail, type DetailData } from '../lib/recipe_detail.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
@@ -133,8 +133,8 @@ export function registerPageRoutes(router: Router): void {
   for (const old of ['/shopping', '/shopping.html', '/week-menu', '/week-menu.html']) router.get(old, () => redirect('/menu', 301));
   for (const old of ['/seasonings', '/seasonings.html']) router.get(old, () => redirect('/explore/basics#seasonings', 301));
 
-  // 1. 首頁：動態找菜（D1 查詢 + 分頁，告別 490 KB 肥大頁面）
-  router.get('/', async ({ env, auth }) => {
+  // 1. 首頁：動態找菜（D1 查詢 + 分頁，HTML 不帶個人狀態）
+  router.get('/', async ({ env }) => {
     const facetsMeta = await getBlob<{ groups: FacetGroup[]; total: number }>(env, 'facets_meta', { groups: [], total: 0 });
     const firstPage = await env.DB.prepare(
       `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.has_photo, r.thumb_file,
@@ -189,12 +189,12 @@ export function registerPageRoutes(router: Router): void {
 <header class="hero card home-hero">
   <p class="zd-kicker">${facetsMeta.total} 道家常菜</p>
   <h1 class="dish-name">今天做哪一道？</h1>
-  <p class="intro">從白菜滷、三杯雞到一盤義大利麵，都是台灣家庭餐桌上的日常。每道都附材料、購物清單、流程圖、步驟計時與你的做菜筆記。</p>
+  <p class="intro">從白菜滷、三杯雞到一盤義大利麵，都是台灣家庭餐桌上的日常。每道都附材料、採買清單、流程圖、步驟計時與你的做菜筆記。</p>
 </header>
 <section class="finder card" id="dyn-finder" aria-label="尋味">
   <label class="finder-h" for="q">尋味</label>
   <div class="search-row">
-    <input id="q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="輸入菜名、別名、變化做法、食材或拼音，例如：高麗菜、可樂雞翅、luroufan">
+    <input id="q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="搜尋菜名、食材或拼音，如：高麗菜">
     <button type="button" class="search-clear" id="q-clear" hidden>清除</button>
   </div>
   <div class="app-toolbar">
@@ -204,13 +204,12 @@ export function registerPageRoutes(router: Router): void {
         <option value="hands_asc">動手時間：短到長</option>
         <option value="time_asc">總時間：短到長</option>
         <option value="time_desc">總時間：長到短</option>
-        ${auth ? '<option value="cooked">我最常煮</option>' : ''}
       </select>
     </label>
     ${pickChip}
     ${favFilterBtn}
   </div>
-  <details class="fbox" id="fbox"><summary class="fbox-s"><span>用分類找</span><span class="fbox-n" id="fbox-n"></span></summary>
+  <details class="fbox fbox-filter" id="fbox"><summary class="fbox-s fbox-s--filter"><svg class="fbox-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span class="fbox-title">分類篩選</span><span class="fbox-caret-closed" aria-hidden="true">▾</span><span class="fbox-caret-open" aria-hidden="true">▴</span><span class="fbox-n" id="fbox-n"></span></summary>
     ${renderFacetHtml(facetsMeta.groups)}
     <div class="f-acts">
       <button type="button" class="zd-btn zd-btn--primary" id="f-go">看結果</button>
@@ -228,15 +227,16 @@ export function registerPageRoutes(router: Router): void {
       renderPage({
         title: "振達廚房｜ChenTa's Kitchen",
         activePath: '/',
-        auth,
         body,
         scripts: ['/app/home.js'],
-      })
+      }),
+      200,
+      pageCacheHeaders(env)
     );
   });
 
-  // 2. 食譜詳情頁（含步驟計時器、螢幕恆亮廚房模式、個人收藏與做菜日誌）
-  router.get('/recipes/:slug', async ({ params, env, auth }) => {
+  // 2. 食譜詳情頁（HTML 完全不帶個人狀態，供邊緣快取；登入／收藏／菜單卡／筆記由前端接手）
+  router.get('/recipes/:slug', async ({ params, env }) => {
     let slug = params.slug;
     if (slug.endsWith('.html')) {
       return redirect(`/recipes/${slug.slice(0, -5)}`, 301);
@@ -265,10 +265,10 @@ export function registerPageRoutes(router: Router): void {
       return html(
         renderPage({
           title: '找不到這道食譜｜振達廚房',
-          auth,
           body: '<main class="wrap"><div class="card hero"><h1 class="dish-name">找不到這道食譜</h1><p class="intro">這道菜可能已經改名或下架，請回到<a href="/">全部菜色</a>找找看。</p></div></main>',
         }),
-        404
+        404,
+        NO_STORE_HEADERS
       );
     }
 
@@ -295,11 +295,11 @@ export function registerPageRoutes(router: Router): void {
 
     const convBlob = await getBlob<ConvBlob>(env, 'conversions', {});
     const kt = (id: string, icon: string, label: string, pressed = 'false') =>
-      `<button type="button" class="kt-btn" id="${id}" aria-pressed="${pressed}">${ktIcon(icon)}<span class="kt-label">${label}</span></button>`;
+      `<button type="button" class="kt-btn" id="${id}" aria-pressed="${pressed}" title="${esc(label)}">${ktIcon(icon)}<span class="kt-label">${label}</span></button>`;
     // 廚房工具列：電腦版是右側迷你浮動條（只顯示圖示，滑過去展開字樣），手機版是螢幕底部常駐三鍵列（樣式見 app.css）
     const kitchenDock = `<nav class="kt-dock" id="kt-dock" aria-label="廚房工具">
-  ${kt('btn-wakelock', KT_ICONS.wake, '保持螢幕恆亮')}
-  ${kt('btn-fav', KT_ICONS.fav, '加入收藏')}
+  ${kt('btn-wakelock', KT_ICONS.wake, '螢幕常亮')}
+  ${kt('btn-fav', KT_ICONS.fav, '收藏')}
   ${kt('btn-add-menu', KT_ICONS.menu, '加入菜單卡')}
 </nav>`;
     const convDialog = `<dialog class="conv-dialog" id="conv-dialog" aria-labelledby="conv-dialog-h">
@@ -317,38 +317,39 @@ export function registerPageRoutes(router: Router): void {
     const cookLogPanel = `<section class="block" id="cook-log-sec" aria-labelledby="cook-log-h">
   <h2 class="h2" id="cook-log-h">我的做菜筆記與紀錄</h2>
   <div class="card app-panel">
-    ${
-      auth
-        ? `<div class="app-note-box">
-      <label class="app-label" for="personal-note">常駐個人備註（只有自己看得到，例如：醬油減半、蒜末加倍）</label>
-      <textarea id="personal-note" class="app-textarea" rows="2" placeholder="寫下你做這道菜的微調心得..."></textarea>
-      <div class="app-actions"><button type="button" class="zd-btn zd-btn--secondary" id="btn-save-note">儲存備註</button><span class="zd-small" id="note-status"></span></div>
-    </div>
-    <hr class="app-hr">
-    <form id="cook-log-form" class="app-form-grid">
-      <h3 class="h3">新增一次做菜紀錄</h3>
-      <div class="app-row">
-        <label class="app-field"><span>日期</span><input type="date" id="log-date" class="app-input"></label>
-        <label class="app-field"><span>評分</span>
-          <select id="log-rating" class="app-select">
-            <option value="">不評分</option>
-            <option value="5">★★★★★ 超好吃（5）</option>
-            <option value="4">★★★★☆ 很不錯（4）</option>
-            <option value="3">★★★☆☆ 普通（3）</option>
-            <option value="2">★★☆☆☆ 需調整（2）</option>
-            <option value="1">★☆☆☆☆ 不合胃口（1）</option>
-          </select>
-        </label>
-        <label class="app-field"><span>份數倍數</span><input type="number" step="0.5" min="0.5" max="10" id="log-servings" class="app-input" placeholder="1"></label>
+    <div id="cook-log-auth" hidden>
+      <div class="app-note-box">
+        <label class="app-label" for="personal-note">常駐個人備註（只有自己看得到，例如：醬油減半、蒜末加倍）</label>
+        <textarea id="personal-note" class="app-textarea" rows="2" placeholder="寫下你做這道菜的微調心得..."></textarea>
+        <div class="app-actions"><button type="button" class="zd-btn zd-btn--secondary" id="btn-save-note">儲存備註</button><span class="zd-small" id="note-status"></span></div>
       </div>
-      <label class="app-field"><span>本次實作心得</span><textarea id="log-notes" class="app-textarea" rows="2" placeholder="火候、調味、家人反應..."></textarea></label>
-      <label class="app-toggle app-log-fridge" id="log-fridge-row" hidden><input type="checkbox" id="log-fridge-used"> <span>這道菜的主料用完了，從冰箱移除（<span id="log-fridge-items"></span>）</span></label>
-      <div class="app-actions"><button type="submit" class="zd-btn zd-btn--primary">記錄這次做菜</button></div>
-    </form>
-    <div id="cook-log-list" class="app-log-list"></div>`
-        : `<p class="intro">登入帳號後，可以在每道食譜記錄<strong>專屬自己的做菜日誌、星級評分、調味微調備註</strong>，並跨手機與平板同步步驟勾選與常用份量。</p>
-           <p><a class="zd-btn zd-btn--primary" href="/account">前往登入／註冊</a></p>`
-    }
+      <hr class="app-hr">
+      <form id="cook-log-form" class="app-form-grid">
+        <h3 class="h3">新增一次做菜紀錄</h3>
+        <div class="app-row">
+          <label class="app-field"><span>日期</span><input type="date" id="log-date" class="app-input"></label>
+          <label class="app-field"><span>評分</span>
+            <select id="log-rating" class="app-select">
+              <option value="">不評分</option>
+              <option value="5">★★★★★ 超好吃（5）</option>
+              <option value="4">★★★★☆ 很不錯（4）</option>
+              <option value="3">★★★☆☆ 普通（3）</option>
+              <option value="2">★★☆☆☆ 需調整（2）</option>
+              <option value="1">★☆☆☆☆ 不合胃口（1）</option>
+            </select>
+          </label>
+          <label class="app-field"><span>份數倍數</span><input type="number" step="0.5" min="0.5" max="10" id="log-servings" class="app-input" placeholder="1"></label>
+        </div>
+        <label class="app-field"><span>本次實作心得</span><textarea id="log-notes" class="app-textarea" rows="2" placeholder="火候、調味、家人反應..."></textarea></label>
+        <label class="app-toggle app-log-fridge" id="log-fridge-row" hidden><input type="checkbox" id="log-fridge-used"> <span>這道菜的主料用完了，從冰箱移除（<span id="log-fridge-items"></span>）</span></label>
+        <div class="app-actions"><button type="submit" class="zd-btn zd-btn--primary">記錄這次做菜</button></div>
+      </form>
+      <div id="cook-log-list" class="app-log-list"></div>
+    </div>
+    <div id="cook-log-guest">
+      <p class="intro">登入帳號後，可以在每道食譜記錄<strong>專屬自己的做菜日誌、星級評分、調味微調備註</strong>，並跨手機與平板同步步驟勾選與常用份量。</p>
+      <p><a class="zd-btn zd-btn--primary" href="/account">前往登入／註冊</a></p>
+    </div>
   </div>
 </section>`;
 
@@ -364,26 +365,23 @@ ${convDialog}
       renderPage({
         title: `${row.name}｜振達廚房`,
         description: row.card_text || row.intro,
-        auth,
         body,
         ogImage: row.photo_file ? `/assets/photos/${row.slug}.og.jpg` : undefined,
         scripts: ['/app/recipe.js'],
         bodyClass: 'has-dock',
-      })
+      }),
+      200,
+      pageCacheHeaders(env)
     );
   });
 
   // 3. 菜單卡：像購物車。挑好的菜、每道的份數、合併後的採買清單都在這一頁（沒有挑菜器，挑菜回首頁）。
-  router.get('/menu', ({ auth }) => {
+  router.get('/menu', ({ env }) => {
     const body = `<main class="wrap mc-main" id="mc-app">
 <header class="hero card">
-  <p class="zd-kicker">菜單卡${auth ? `・${esc(auth.household.name)}共享` : ''}</p>
+  <p class="zd-kicker">菜單卡<span id="mc-hh-kicker"></span></p>
   <h1 class="dish-name">這一餐，想煮哪幾道？</h1>
-  <p class="intro">在食譜庫或食譜頁按「加入菜單卡」，這裡會把挑好的菜收成一張採買清單，相同的食材自動合併，依賣場分區排好。${
-    auth
-      ? '菜單卡已啟用家庭雲端同步：家人用各自的手機打勾，這裡會一起更新。'
-      : `目前存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能和家人共用同一張菜單卡。`
-  }</p>
+  <p class="intro">在食譜庫或食譜頁按「加入菜單卡」，這裡會把挑好的菜收成一張採買清單，相同的食材自動合併，依賣場分區排好。<span id="mc-sync-intro">目前存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能和家人共用同一張菜單卡。</span></p>
 </header>
 
 <section class="card mc-card" id="mc-dishes" aria-labelledby="mc-dishes-h">
@@ -400,9 +398,12 @@ ${convDialog}
 </section>
 
 <section class="card mc-card" id="mc-shop" aria-labelledby="mc-shop-h">
-  <div class="app-between">
+  <div class="app-between mc-shop-head">
     <h2 class="finder-h" id="mc-shop-h">採買清單<span class="sl-n" id="mc-shopn"></span></h2>
-    <span class="zd-small" id="mc-sync-meta"></span>
+    <div class="mc-shop-tools">
+      <label class="app-toggle mc-hide-bought" id="mc-hide-wrap" hidden><input type="checkbox" id="mc-hide-bought"> <span>隱藏已買</span></label>
+      <span class="zd-small" id="mc-sync-meta"></span>
+    </div>
   </div>
   <p class="finder-tip" id="mc-scale" hidden></p>
   <div id="mc-groups"></div>
@@ -424,13 +425,13 @@ ${convDialog}
   </div>
 
   <div class="sl-restock" id="mc-restock" hidden>
-    <p class="finder-tip" id="mc-restock-msg"></p>
-    <button type="button" class="zd-btn zd-btn--primary" id="mc-restock-btn">買齊了，生鮮入庫</button>
+    <p class="finder-tip" id="mc-restock-msg">勾選買到的生鮮品項後，就能一次收進冰箱清單（不含常備調味與乾貨）。</p>
+    <button type="button" class="zd-btn zd-btn--primary mc-restock-btn" id="mc-restock-btn" disabled>先勾選買到的生鮮</button>
   </div>
 
-  <div class="shop-actions">
+  <div class="shop-actions mc-sub-actions">
     <button type="button" class="zd-btn zd-btn--secondary" id="mc-copy">複製未買清單</button>
-    <button type="button" class="zd-btn zd-btn--secondary" id="mc-clear-bought">清除已買勾選</button>
+    <button type="button" class="mc-text-btn" id="mc-clear-bought">清除已買勾選</button>
     <span class="shop-msg" id="mc-copymsg" role="status" aria-live="polite"></span>
   </div>
 </section>
@@ -440,22 +441,21 @@ ${convDialog}
       renderPage({
         title: '菜單卡｜振達廚房',
         activePath: '/menu',
-        auth,
         body,
         scripts: ['/assets/shopping.js', '/app/menu-app.js'],
-      })
+      }),
+      200,
+      pageCacheHeaders(env)
     );
   });
 
-  // 4. 清冰箱：先把冰箱裡有的食材記在資料表，按「發動配適搜尋」才比對
-  router.get('/fridge', async ({ auth }) => {
+  // 4. 清冰箱：先把冰箱裡有的食材記在資料表，按「看看能煮什麼」才比對
+  router.get('/fridge', async ({ env }) => {
     const body = `<main class="wrap">
 <header class="hero card">
-  <p class="zd-kicker">清冰箱${auth ? `・${esc(auth.household.name)}共享庫存` : ''}</p>
+  <p class="zd-kicker">清冰箱<span id="fr-hh-kicker"></span></p>
   <h1 class="dish-name">冰箱裡有什麼？</h1>
-  <p class="intro">把手邊的肉、魚、蛋、豆腐、主食和主要蔬菜記在下面的清單，按「看看能煮什麼」，就會列出現在能直接開煮、只缺 1 樣、缺 2 樣的菜，還會告訴你缺的是什麼。${
-    auth ? '冰箱清單會自動雲端保存，全家同步。' : '清單先存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能全家共用、換手機也在。'
-  }</p>
+  <p class="intro">把手邊的肉、魚、蛋、豆腐、主食和主要蔬菜記在下面的清單，按「看看能煮什麼」，就會列出現在能直接開煮、只缺 1 樣、缺 2 樣的菜，還會告訴你缺的是什麼。<span id="fr-sync-intro">清單先存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能全家共用、換手機也在。</span></p>
 </header>
 <div id="fr-app">
   <section class="card fr-card" aria-labelledby="fr-have-h">
@@ -471,7 +471,7 @@ ${convDialog}
     <p class="finder-tip" id="fr-haveempty">冰箱還是空的，先加幾樣食材吧。</p>
     <div class="zd-table-wrap card fr-table-wrap">
       <table class="zd-table fr-table" id="fr-table">
-        <thead><tr><th scope="col">現有食材</th><th scope="col" class="fr-th-act">操作</th></tr></thead>
+        <thead><tr><th scope="col">現有食材</th><th scope="col" class="fr-th-act">移除</th></tr></thead>
         <tbody id="fr-tbody"></tbody>
       </table>
     </div>
@@ -488,15 +488,16 @@ ${convDialog}
       renderPage({
         title: '清冰箱｜振達廚房',
         activePath: '/fridge',
-        auth,
         body,
         scripts: ['/assets/fridge.js', '/app/fridge-app.js'],
-      })
+      }),
+      200,
+      pageCacheHeaders(env)
     );
   });
 
   // 5. 量匙換算：保留可直接開的頁面（導覽列不放；食譜頁用彈窗呈現同一份資料）
-  router.get('/conversions', async ({ env, auth }) => {
+  router.get('/conversions', async ({ env }) => {
     const conv = await getBlob<ConvBlob>(env, 'conversions', {});
     const body = `<main class="wrap">
 <header class="hero card"><p class="zd-kicker">量匙換算</p><h1 class="dish-name">湯匙與目測換算表</h1>
@@ -506,15 +507,19 @@ ${convTableHtml(conv)}</section>
 ${convSourcesHtml(conv, true)}
 </main>`;
 
-    return html(renderPage({ title: '湯匙與目測換算表｜振達廚房', activePath: '/conversions', auth, body }));
+    return html(
+      renderPage({ title: '湯匙與目測換算表｜振達廚房', activePath: '/conversions', body }),
+      200,
+      pageCacheHeaders(env)
+    );
   });
 
-  // 9. 帳號與家庭群組管理頁
-  router.get('/account', async ({ auth }) => {
+  // 9. 帳號與家庭群組管理頁（一律不快取）
+  router.get('/account', async () => {
     const body = `<main class="wrap">
 <header class="hero card">
   <p class="zd-kicker">帳號與家庭同步</p>
-  <h1 class="dish-name">${auth ? `你好，${esc(auth.user.display_name)}` : '登入或建立帳號'}</h1>
+  <h1 class="dish-name" id="acct-h1">登入或建立帳號</h1>
   <p class="intro">每個家庭成員可擁有獨立帳號：<strong>菜單卡（含採買清單）與冰箱庫存</strong>會與同一個家庭群組即時共享；<strong>食譜做菜日誌、評分、個人備註與收藏</strong>則各自獨立保存。</p>
 </header>
 <div id="account-app" class="app-stack"></div>
@@ -524,10 +529,11 @@ ${convSourcesHtml(conv, true)}
       renderPage({
         title: '帳號與家庭群組｜振達廚房',
         activePath: '/account',
-        auth,
         body,
         scripts: ['/app/account-app.js'],
-      })
+      }),
+      200,
+      NO_STORE_HEADERS
     );
   });
 }

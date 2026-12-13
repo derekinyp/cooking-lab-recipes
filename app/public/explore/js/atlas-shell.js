@@ -124,41 +124,6 @@
   function closeGlossary() { if (gl && !gl.hidden) { gl.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); } }
 
   renderTop();
-  // 網站頂欄：目前頁的按鈕捲進畫面；已登入就把「登入／家庭同步」換成帳號與家庭名（只讀、不寫入）
-  (function () {
-    var nav = document.getElementById('sb-nav'); if (!nav) return;
-    var cur = nav.querySelector('[aria-current="page"]');
-    if (cur && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
-    // 菜單卡數量徽章：未登入讀本機 zd_menu_card_v1；已登入讀家庭共享的菜單卡（只讀，不寫入）
-    function setBadge(n) {
-      nav.querySelectorAll('[data-menu-count]').forEach(function (b) { b.textContent = String(n); b.hidden = !(n > 0); });
-    }
-    function localCount() {
-      try { var m = JSON.parse(localStorage.getItem('zd_menu_card_v1') || 'null'); return m && Array.isArray(m.slugs) ? m.slugs.length : 0; } catch (e) { return 0; }
-    }
-    setBadge(localCount());
-    var exploreLoggedIn = false;
-    window.addEventListener('storage', function (e) {
-      if (e.key && e.key !== 'zd_menu_card_v1' && e.key !== 'zd_menu_card_rev_v1') return;
-      if (!exploreLoggedIn) { setBadge(localCount()); return; }
-      fetch('/api/shopping/state', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
-        if (st && st.state && Array.isArray(st.state.selected_slugs)) setBadge(st.state.selected_slugs.length);
-      }).catch(function () {});
-    });
-    document.addEventListener('cooking:menu-updated', function (e) {
-      if (e.detail && typeof e.detail.count === 'number') setBadge(e.detail.count);
-    });
-    fetch('/api/auth/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      var a = nav.querySelector('.sb-acct');
-      if (d && d.authenticated && d.user && d.household && a) {
-        exploreLoggedIn = true;
-        a.textContent = d.user.display_name + '・' + d.household.name; a.classList.add('is-in');
-        return fetch('/api/shopping/state', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
-          if (st && st.state && Array.isArray(st.state.selected_slugs)) setBadge(st.state.selected_slugs.length);
-        });
-      }
-    }).catch(function () {});
-  })();
   var glReady = loadJSON('/explore/data/glossary.json').then(buildIndex);
   window.Atlas = {
     esc: esc, loadJSON: loadJSON, loadSVG: loadSVG, markTerms: markTerms, openGlossary: openGlossary,

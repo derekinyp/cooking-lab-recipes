@@ -1,57 +1,98 @@
-/* 振達廚房動態網站 v2 補充樣式（沿用 zd-1.2.1 semantic tokens 與 site.css 松綠紙本圖鑑風） */
+/* 振達廚房動態網站 v2 補充樣式（沿用 zd-1.2.1 semantic tokens 與 site.css 松綠紙本圖鑑風；頂欄樣式統一在 /app/topbar.css） */
 
-.top-acct {
-  border: 1px solid var(--color-border-default);
-  background: var(--color-surface-default);
-  color: var(--color-text-default);
-  font-weight: 700;
-}
-.top-acct.is-in {
-  background: var(--color-brand-tint);
-  border-color: var(--color-brand-default);
-  color: var(--color-brand-default);
-}
-
-/* 導覽列菜單卡數量徽章（0 時隱藏，由 common.js 更新；與 atlas-theme.css 同款） */
-.nav-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  margin-left: 8px;
-  border-radius: 999px;
-  background: var(--accent, #a93f37);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.nav-badge[hidden] {
-  display: none;
-}
-
+/* 全站統一底部浮動條（桌機置中底部、手機左右留邊；食譜頁避開底部固定三鍵列） */
 .zd-toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 900;
-  background: var(--color-text-default);
-  color: var(--color-surface-default);
-  padding: 10px 18px;
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #203c35;
+  color: #fff9e9;
+  padding: 12px 18px;
+  border-radius: 14px;
   font-size: var(--text-sm);
-  box-shadow: 0 6px 20px rgba(42, 33, 26, 0.25);
-  max-width: min(92vw, 460px);
-  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 8px 26px rgba(24, 38, 33, 0.32);
+  min-width: 260px;
+  max-width: min(92vw, 480px);
+  box-sizing: border-box;
 }
-.zd-toast-link {
+.zd-toast[hidden] {
+  display: none !important;
+}
+.zd-toast-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.zd-toast-act {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 235, 226, 0.5);
+  background: rgba(220, 235, 226, 0.16);
   color: #dcebe2;
+  font: inherit;
   font-weight: 700;
-  text-decoration: underline;
-  margin-left: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.zd-toast-act:hover {
+  background: #dcebe2;
+  color: #203c35;
+}
+@media (max-width: 600px) {
+  .zd-toast {
+    left: 12px;
+    right: 12px;
+    transform: none;
+    min-width: 0;
+    max-width: none;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* 首頁搜尋框與分類篩選（漏斗圖示＋「分類篩選 ▾」） */
+.fbox-s--filter {
+  gap: 8px;
+}
+.fbox-s--filter::before {
+  content: none;
+  display: none;
+}
+.fbox-ic {
+  color: var(--color-brand-default);
+  flex: 0 0 auto;
+}
+.fbox-caret-closed,
+.fbox-caret-open {
+  color: var(--color-brand-default);
+  font-size: 0.9em;
+  line-height: 1;
+}
+.fbox-filter .fbox-caret-open {
+  display: none;
+}
+.fbox-filter[open] > .fbox-s--filter .fbox-caret-closed {
+  display: none;
+}
+.fbox-filter[open] > .fbox-s--filter .fbox-caret-open {
+  display: inline;
+}
+@media (max-width: 600px) {
+  .search-in {
+    font-size: 16px;
+    padding: 0 12px;
+  }
 }
 
 .app-toolbar,
@@ -277,7 +318,7 @@ a.tag-pick-link:focus-visible {
     border-color: var(--color-brand-default);
     color: var(--color-brand-default);
   }
-  /* 恆亮開啟時：整條維持高對比不透明實色（深松綠底、象牙白字） */
+  /* 螢幕常亮開啟時：整條維持高對比不透明實色（深松綠底、象牙白字） */
   .kt-dock.is-awake {
     opacity: 1;
     background: #203c35;
@@ -316,7 +357,7 @@ a.tag-pick-link:focus-visible {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    height: calc(46px + env(safe-area-inset-bottom, 0px));
+    height: calc(54px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: var(--color-surface-default);
     border-top: 2px solid var(--color-border-strong);
@@ -326,16 +367,16 @@ a.tag-pick-link:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     height: 100%;
     min-width: 0;
-    padding: 0 4px;
+    padding: 0 6px;
     border: 0;
     border-right: 1px solid var(--color-border-default);
     border-radius: 0;
     background: transparent;
     color: var(--color-text-default);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: var(--weight-bold);
   }
   .kt-dock .kt-btn:last-child {
@@ -368,11 +409,65 @@ a.tag-pick-link:focus-visible {
     color: #203c35;
   }
   body.has-dock {
-    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
   body.has-dock .zd-toast {
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* 食譜詳頁手機版分頁／錨點標籤：單行不折行，不夠寬時單行橫滑 */
+.hero .jump {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px;
+}
+.hero .jump::-webkit-scrollbar {
+  display: none;
+}
+.hero .jump a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0 12px;
+  min-height: 38px;
+}
+
+/* 食譜詳頁：單一採買清單與常備摺疊區 */
+.shop-list--single {
+  margin-top: var(--space-2);
+}
+.shop-pantry {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-grid);
+}
+.shop-pantry-s {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  cursor: pointer;
+  font-size: var(--zd-font-label);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-muted);
+  list-style: none;
+}
+.shop-pantry-s::-webkit-details-marker {
+  display: none;
+}
+.shop-pantry-s::before {
+  content: "⊕";
+  color: var(--color-brand-default);
+  font-size: 1.05em;
+}
+.shop-pantry[open] .shop-pantry-s::before {
+  content: "⊖";
+}
+.shop-list--pantry input:checked + span {
+  text-decoration: none;
+  color: var(--color-text-muted);
 }
 
 /* 食譜詳頁：標題列量匙按鈕、量匙換算彈窗、購物清單提示、步驟計時器 */
@@ -432,7 +527,7 @@ a.tag-pick-link:focus-visible {
 .shop-menu-hint {
   color: var(--color-brand-default);
   font-weight: var(--weight-bold);
-  margin: var(--space-2) 0 0;
+  margin: 0 0 var(--space-3);
 }
 
 .step-timer {
@@ -640,13 +735,69 @@ a.tag-pick-link:focus-visible {
   color: var(--color-signal-off-text);
 }
 .sl-restock {
-  margin: 12px 0;
-  padding: 12px 14px;
+  margin: 20px 0 0;
+  padding: 14px 16px;
   border-radius: 12px;
   background: var(--color-signal-ok-bg);
 }
 .sl-restock .finder-tip {
-  margin-top: 0;
+  margin: 0 0 10px;
+}
+.mc-restock-btn {
+  min-height: 46px;
+}
+.mc-restock-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.mc-shop-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mc-hide-bought {
+  cursor: pointer;
+  user-select: none;
+  font-weight: var(--weight-bold);
+  color: var(--color-text-default);
+}
+.mc-hide-bought input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-brand-default);
+}
+/* 已勾選品項：劃線、半透明（JS 已自動沉底至該分區最後） */
+.sl-row.is-bought {
+  opacity: 0.52;
+  transition: opacity 0.16s ease;
+}
+.sl-row.is-bought .sl-nm,
+.sl-row.is-bought .sl-amt {
+  text-decoration: line-through;
+  color: var(--color-text-subtle);
+}
+.mc-sub-actions {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-grid);
+  gap: 12px 24px;
+}
+.mc-text-btn {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--zd-font-small);
+  font-weight: var(--weight-bold);
+  padding: 8px 6px;
+  min-height: 36px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mc-text-btn:hover {
+  color: var(--color-signal-off-text);
 }
 
 /* ───────── 清冰箱（/fridge）───────── */
@@ -662,8 +813,48 @@ a.tag-pick-link:focus-visible {
 }
 .fr-th-act,
 .fr-td-act {
-  width: 88px;
+  width: 68px;
   text-align: right;
+}
+.fr-item-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.fr-item-name {
+  font-weight: var(--weight-bold);
+  color: var(--color-text-default);
+}
+.fr-item-age {
+  font-size: var(--zd-font-caption);
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunken);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fr-del-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  background: var(--color-surface-default);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.fr-del-btn:hover,
+.fr-del-btn:focus-visible {
+  background: #f9ebe8;
+  border-color: #C2553A;
+  color: #C2553A;
 }
 .fr-go-row {
   margin-top: var(--space-4);
@@ -898,7 +1089,10 @@ a.tag-pick-link:focus-visible {
 .app-log-fridge[hidden],
 .sl-restock[hidden],
 .mc-empty[hidden],
+.mc-hide-bought[hidden],
 .mc-card [hidden],
-.fr-stale[hidden] {
+.fr-stale[hidden],
+#cook-log-auth[hidden],
+#cook-log-guest[hidden] {
   display: none !important;
 }

@@ -237,4 +237,21 @@
 
   restoreFromUrl();
   run(false);
+  ZDApp.authReady().then(function (au) {
+    if (au && au.authenticated && sortSel && !sortSel.querySelector('option[value="cooked"]')) {
+      var opt = document.createElement('option');
+      opt.value = 'cooked';
+      opt.textContent = '我最常煮';
+      sortSel.appendChild(opt);
+      var p = new URLSearchParams(location.search);
+      if (p.get('sort') === 'cooked') {
+        sortSel.value = 'cooked';
+        run(false);
+        return;
+      }
+    }
+    if (au && au.authenticated && favBox && favBox.checked) {
+      run(false);
+    }
+  });
 })();

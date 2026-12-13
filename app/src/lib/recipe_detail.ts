@@ -309,26 +309,33 @@ function twoHtml(t: TwoData | undefined): string {
 // ------------------------------------------------------------------ 購物清單
 
 function shoppingHtml(groups: ShopGroup[]): string {
-  const out: string[] = [];
+  const buyLis: string[] = [];
+  const famLis: string[] = [];
   for (const g of groups) {
     if (g.items.length === 0) continue;
     const fam = !!g.fam;
-    const lis = g.items.map((e) => {
+    for (const e of g.items) {
       const qty = shopQtyHtml(e.q) + (e.sug ?? []).map((s) => `<span class="sug">${pyEsc(s)}</span>`).join('');
       const opt = e.opt ? '（可省）' : '';
       const ck = fam ? ' checked' : '';
-      return `<li><label><input type="checkbox"${ck}><span>${pyEsc(e.name)}${opt}</span></label><span class="ing-qty">${qty}</span></li>`;
-    });
-    const note = fam ? '<p class="zd-small shop-g-note">家裡通常都有，已先打勾；用完了再取消勾選。</p>' : '';
-    out.push(
-      `<div class="shop-g${fam ? ' shop-g-family' : ''}"><h3 class="ing-h">${g.g}</h3>${note}<ul class="shop-list">${lis.join('')}</ul></div>`,
-    );
+      const li = `<li><label><input type="checkbox"${ck}><span>${pyEsc(e.name)}${opt}</span></label><span class="ing-qty">${qty}</span></li>`;
+      if (fam) famLis.push(li);
+      else buyLis.push(li);
+    }
   }
+  const buyHtml = buyLis.length
+    ? `<ul class="shop-list shop-list--single">${buyLis.join('')}</ul>`
+    : '<p class="zd-small">這道菜用到的都是家裡常備材料。</p>';
+  const famHtml = famLis.length
+    ? `<details class="shop-pantry"><summary class="shop-pantry-s">家裡常備的先不列（${famLis.length} 樣）</summary><ul class="shop-list shop-list--pantry">${famLis.join('')}</ul></details>`
+    : '';
   return (
-    '<div class="card shop"><div class="shop-groups">' + out.join('') + '</div>' +
-    '<div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary copy-shop">複製清單</button><span class="shop-msg" role="status" aria-live="polite"></span></div>' +
-    '<p class="zd-small">同一樣材料在不同步驟用到的量已經加總；選幾人份也會一起換算。複製清單只會帶走還沒打勾的項目。肉、魚請攤商或看包裝上的重量，不用秤。</p>' +
-    '<p class="zd-small shop-menu-hint">想一次備齊好幾道菜？加入菜單卡，合併後的清單都在那裡。</p></div>'
+    '<div class="card shop">' +
+    '<p class="zd-small shop-menu-hint">要一次買好幾道菜，加進菜單卡就會幫你合併成一張清單。</p>' +
+    buyHtml +
+    famHtml +
+    '<div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary copy-shop">複製未買項目</button><span class="shop-msg" role="status" aria-live="polite"></span></div>' +
+    '</div>'
   );
 }
 
@@ -619,10 +626,10 @@ const PICK_CHIP =
 
 const JUMP: [string, string][] = [
   ['ing-h', '材料'],
-  ['shop-h', '這道菜的購物清單'],
-  ['flow-h', '流程圖'],
-  ['steps-h', '做菜步驟'],
-  ['src-h', '參考食譜'],
+  ['shop-h', '採買'],
+  ['flow-h', '流程'],
+  ['steps-h', '步驟'],
+  ['src-h', '參考'],
 ];
 
 export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): string {
@@ -668,11 +675,11 @@ export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): stri
     '</header>',
     '<section class="block" aria-labelledby="ing-h"><div class="h2-row"><h2 class="h2" id="ing-h">準備材料</h2><button type="button" class="zd-btn zd-btn--secondary conv-btn" id="btn-conv" aria-haspopup="dialog" aria-controls="conv-dialog">量匙換算</button></div>',
     `  <div class="scale" role="group" aria-label="要做幾人份"><span class="scale-k">份量</span>${scaleBtns}</div>`,
-    '  <p class="zd-small scale-note">選幾人份會一起換算材料和購物清單；火候和時間不變，份量變多時記得換大一點的鍋。公克數旁的「約…」是不用秤也能抓的目測量，<button type="button" class="linkish" data-open-conv>看量匙換算</button>。</p>',
+    '  <p class="zd-small scale-note">選幾人份會一起換算材料和採買量；火候和時間不變，份量變多時記得換大一點的鍋。公克數旁的「約…」是不用秤也能抓的目測量，<button type="button" class="linkish" data-open-conv>看量匙換算</button>。</p>',
     `  ${ingredientsHtml(d.ings)}`,
     '</section>',
     `${twoHtml(d.two)}`,
-    `<section class="block" aria-labelledby="shop-h"><h2 class="h2" id="shop-h">這道菜的購物清單</h2>${shoppingHtml(d.shop)}</section>`,
+    `<section class="block" aria-labelledby="shop-h"><h2 class="h2" id="shop-h">採買</h2>${shoppingHtml(d.shop)}</section>`,
     '<section class="block" aria-labelledby="flow-h"><h2 class="h2" id="flow-h">流程圖：材料怎麼變成一道菜</h2>',
     '  <p class="lead">由上往下看。每個方塊是一個步驟（點方塊可以跳到那一步），線表示做好的東西交給下一步。<span class="legend"><span class="lg lg-step">主菜步驟</span><span class="lg lg-sub">醬料或配料（子食譜）</span></span></p>',
     `  <figure class="card flow"><p class="flow-hint">← 左右滑動看完整流程圖 →</p><div class="flow-scroll" style="--flow-min:${Math.trunc(W)}px">${svg}</div></figure>`,

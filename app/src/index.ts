@@ -25,6 +25,17 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   const url = new URL(request.url);
   const pathname = url.pathname.length > 1 && url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
 
+  // Service Worker 根路徑：永遠以 application/javascript + Cache-Control: no-cache 送出
+  if (pathname === '/sw.js' && env.ASSETS) {
+    const assetRes = await env.ASSETS.fetch(request);
+    if (assetRes.status === 200) {
+      const headers = new Headers(assetRes.headers);
+      headers.set('content-type', 'application/javascript; charset=utf-8');
+      headers.set('cache-control', 'no-cache');
+      return new Response(assetRes.body, { status: 200, headers });
+    }
+  }
+
   // 靜態資源優先交給 Cloudflare Workers Static Assets（不消耗 Worker 動態邏輯）
   if ((pathname.startsWith('/assets/') || pathname.startsWith('/app/')) && env.ASSETS) {
     return env.ASSETS.fetch(request);

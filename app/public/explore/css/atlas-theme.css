@@ -223,29 +223,6 @@ table.mx td{padding:0;text-align:center}
 .next-row{margin-top:8px}
 .next-row .lbl{font-size:.82rem;font-weight:700;color:var(--muted);margin:6px 0 4px}
 
-/* ---- 網站頂欄（與其他頁同一份導覽；class 前綴 sb- 避免和菜系研究頂欄 .top 衝突） ---- */
-.sb{background:#203c35;color:#fff9e9;border-bottom:1px solid #34554b;position:relative;z-index:6}
-.sb-in{display:flex;align-items:center;gap:12px;padding:8px 24px;flex-wrap:nowrap}
-.sb-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;flex:0 0 auto;color:#fff9e9;text-decoration:none;white-space:nowrap}
-.sb-mark{width:48px;height:auto;display:block;flex:0 0 auto}
-.sb-name{font-size:1.2rem;font-weight:700;letter-spacing:.04em}
-.sb-en{font-size:.75rem;font-weight:700;color:#b8c8ae}
-.sb-brand:hover .sb-name,.sb-brand:focus-visible .sb-name{color:#fff}
-.sb-pill{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid #5f8478;background:transparent;color:#fff9e9;font-size:.9rem;font-weight:700;text-decoration:none}
-.sb-pill:hover{background:#2c4f46;color:#fff}
-.sb-pill[aria-current="page"]{background:#dcebe2;border-color:#dcebe2;color:#235749}
-.sb a:focus-visible{outline:3px solid #b8c8ae;outline-offset:2px}
-.sb-navwrap{display:flex;min-width:0;flex:0 1 auto}
-.sb-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.sb-nav::-webkit-scrollbar{display:none}
-.sb-acct.is-in{background:#dcebe2;border-color:#dcebe2;color:#235749}
-@media (max-width:760px){
-  .sb-in{padding:6px 12px;gap:6px;flex-wrap:wrap}
-  .sb-en{display:none}
-  .sb-mark{width:40px}
-  .sb-navwrap{flex:1 1 100%}
-}
-
 /* ---- 料理學：兩層分頁列（和 /explore/basics 共用同一份樣式，app/public/app/app.css 內有相同一段） ---- */
 .xt{background:#e8efe6;border-bottom:1px solid var(--line,#dddfd4)}
 .xt-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;flex-direction:column;gap:8px}
@@ -258,6 +235,3 @@ table.mx td{padding:0;text-align:center}
 .xt-s[aria-current]{background:#dcebe2;border-color:#235749;color:#235749}
 .xt a:focus-visible{outline:3px solid #236e63;outline-offset:2px}
 @media (max-width:760px){.xt-in{padding:8px 12px}.xt-t{flex:1;justify-content:center;padding:0 10px}}
-/* 菜單卡數量徽章（0 時隱藏，由 atlas-shell.js 更新） */
-.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;margin-left:8px;border-radius:999px;background:#a93f37;color:#fff;font-size:.78rem;font-weight:700;line-height:1}
-.nav-badge[hidden]{display:none}

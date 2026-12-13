@@ -1,6 +1,6 @@
 import { esc } from '../lib/escape.ts';
 import { renderExploreTabs, EXPLORE_BASICS_SECTIONS } from '../lib/explore_tabs.ts';
-import { renderPage } from '../lib/layout.ts';
+import { pageCacheHeaders, renderPage } from '../lib/layout.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
 
@@ -165,7 +165,7 @@ async function techniquesSection(env: Env): Promise<string> {
 
 export function registerExploreRoutes(router: Router): void {
   router.get('/explore/basics.html', () => redirect('/explore/basics', 301));
-  router.get('/explore/basics', async ({ env, auth }) => {
+  router.get('/explore/basics', async ({ env }) => {
     const [ing, sea, tech] = await Promise.all([ingredientsSection(env), seasoningsSection(env), techniquesSection(env)]);
     const toc = EXPLORE_BASICS_SECTIONS.map((t) => `<a href="${t.href}">${esc(t.label)}</a>`).join('');
     const body = `<main class="wrap" id="basics">
@@ -183,10 +183,11 @@ ${tech}
       renderPage({
         title: '基礎構成：食材、調味料、刀工與做法｜振達廚房 · 料理學',
         activePath: '/explore/',
-        auth,
         body,
         belowHeader: renderExploreTabs('basics'),
-      })
+      }),
+      200,
+      pageCacheHeaders(env)
     );
   });
 }
