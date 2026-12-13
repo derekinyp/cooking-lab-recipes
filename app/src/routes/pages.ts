@@ -228,7 +228,6 @@ export function registerPageRoutes(router: Router): void {
       renderPage({
         title: "振達廚房｜ChenTa's Kitchen",
         activePath: '/',
-        backLink: false,
         auth,
         body,
         scripts: ['/app/home.js'],

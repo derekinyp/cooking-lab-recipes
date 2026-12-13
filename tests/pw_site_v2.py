@@ -94,6 +94,9 @@ def check_nav_on_page(page, url_path: str) -> None:
         })""",
         nav_sel,
     )
+    header_text = page.evaluate("() => { const h = document.querySelector('header.top, header.sb'); return h ? h.textContent : ''; }")
+    assert "全部菜色" not in header_text, f"{url_path} 頂欄不應有「← 全部菜色」膠囊"
+    assert page.locator(".top-back, .sb-back").count() == 0, f"{url_path} 不應有返回鍵元素"
     main_items = [x for x in items if not x["acct"]]
     acct_items = [x for x in items if x["acct"]]
     got_labels = [x["text"] for x in main_items]

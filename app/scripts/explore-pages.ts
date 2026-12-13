@@ -24,7 +24,6 @@ export function renderSiteBar(): string {
   }).join('');
   return `<header class="sb"><div class="sb-in">
   <a class="sb-brand" href="/">${BRAND_MARK.replace('class="brand-mark"', 'class="sb-mark"')}<span class="sb-name">振達廚房</span><span class="sb-en">ChenTa&#39;s Kitchen</span></a>
-  <a class="sb-pill sb-back" href="/">← 全部菜色</a>
   <div class="sb-navwrap"><nav class="sb-nav" id="sb-nav" aria-label="主選單">${links}<a class="sb-pill sb-acct" href="/account">登入／家庭同步</a></nav></div>
 </div></header>`;
 }

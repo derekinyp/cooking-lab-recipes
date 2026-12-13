@@ -24,7 +24,6 @@ export interface PageOptions {
   title: string;
   description?: string;
   activePath?: string;
-  backLink?: boolean;
   auth: AuthContext | null;
   body: string;
   scripts?: string[];
@@ -54,7 +53,6 @@ export const NAV_BADGE_HTML = '<span class="nav-badge" data-menu-count hidden>0<
 
 export function renderPage(opts: PageOptions): string {
   const desc = opts.description || '成就一桌好菜，溫暖全家的胃';
-  const back = opts.backLink !== false ? '<a class="top-back" href="/">← 全部菜色</a>' : '';
   const navLinks = NAV_ITEMS.map((item) => {
     const cur = opts.activePath === item.href ? ' aria-current="page"' : '';
     return `<a class="top-conv" href="${item.href}"${cur}>${esc(item.label)}${item.badge ? NAV_BADGE_HTML : ''}</a>`;
@@ -99,7 +97,6 @@ export function renderPage(opts: PageOptions): string {
       <span class="brand-en">ChenTa&#39;s Kitchen</span>
     </span>
   </a>
-  ${back}
   <div class="top-navwrap"><nav class="top-nav" aria-label="主選單">${navLinks}${accountPill}</nav></div>
   <script src="/assets/nav.js" defer></script>
 </div></header>

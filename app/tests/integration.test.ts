@@ -135,6 +135,7 @@ async function runTests() {
     assert.ok(r.text.includes('name="robots" content="noindex,nofollow"'), `頁面 ${p} 必須含 noindex`);
     assert.ok(r.text.includes('data-menu-count'), `頁面 ${p} 導覽必須帶菜單卡徽章 data-menu-count`);
     assert.ok(r.text.includes('登入／家庭同步'), `頁面 ${p} 導覽必須含帳號膠囊`);
+    assert.ok(!r.text.includes('top-back') && !((r.text.match(/<header class="top">[\s\S]*?<\/header>/) || [''])[0]).includes('全部菜色'), `頁面 ${p} 頂欄不應有「← 全部菜色」`);
     for (const n of NAV_ITEMS) {
       assert.ok(r.text.includes(`href="${n.href}"`) && r.text.includes(n.label), `頁面 ${p} 導覽缺 ${n.label}`);
     }
@@ -179,6 +180,7 @@ async function runTests() {
       assert.ok(onDisk.includes('振達廚房 · 菜餚的秘密'), pg.file + ' title 應含「振達廚房 · 菜餚的秘密」');
       assert.ok(onDisk.includes('id="explore-tabs"'), pg.file + ' 應含兩層分頁列');
       assert.ok(onDisk.includes('data-menu-count'), pg.file + ' 應含菜單卡徽章');
+      assert.ok(!onDisk.includes('全部菜色') && !onDisk.includes('sb-back'), pg.file + ' 頂欄不應有「← 全部菜色」');
       for (const n of NAV_ITEMS) {
         assert.ok(onDisk.includes('href="' + n.href + '"') && onDisk.includes(n.label), pg.file + ' 頂欄缺 ' + n.label);
       }
@@ -275,6 +277,7 @@ async function runTests() {
   assert.ok(!detail.text.includes('id="sv-h"') && !detail.text.includes('href="#sv-h"') && !detail.text.includes('上桌：成品該有的樣子'), '詳頁不應再有「上桌」區塊');
   assert.ok(!detail.text.includes('app-kitchen-bar') && !detail.text.includes('btn-add-week'), '詳頁應移除舊 kitchenBar 與排進本週');
   assert.ok(detail.text.includes('id="kt-dock"'), '詳頁應有 #kt-dock 廚房工具列');
+  assert.ok(!detail.text.includes('top-back') && !detail.text.includes('← 全部菜色'), '詳頁頂欄不應有「← 全部菜色」');
   const iWake = detail.text.indexOf('id="btn-wakelock"');
   const iFav = detail.text.indexOf('id="btn-fav"');
   const iMenu = detail.text.indexOf('id="btn-add-menu"');
