@@ -131,6 +131,7 @@ def main() -> int:
     env = os.environ.copy()
     env["PORT"] = str(PORT)
     env["LOCAL_SQLITE_DB"] = str(tmp_db)
+    env["SUPER_ADMIN_EMAIL"] = "fav-desktop@example.com,fav-mobile@example.com,fav-auth@example.com"
     proc = subprocess.Popen(
         ["node", "--experimental-strip-types", "app/scripts/local-preview.ts"],
         cwd=str(ROOT),
@@ -186,11 +187,23 @@ def main() -> int:
                 )
                 return errs
 
+            def setup_active_user(ctx, username: str, email: str, display_name: str, hh_name: str):
+                reg = ctx.request.post(
+                    f"{BASE}/api/auth/register",
+                    data={"username": username, "email": email, "display_name": display_name, "password": "password123"},
+                )
+                assert reg.status == 201, f"註冊測試帳號失敗：{reg.status} {reg.text()}"
+                hh = ctx.request.post(f"{BASE}/api/household/create", data={"name": hh_name})
+                assert hh.status == 201, f"建立測試家庭失敗：{hh.status} {hh.text()}"
+
             def verify_viewport(mode_label: str, mobile: bool, shot_filename: str):
                 ctx = new_ctx(mobile=mobile)
                 page = ctx.new_page()
                 errs = attach_errors(page, mode_label)
                 try:
+                    u_email = "fav-mobile@example.com" if mobile else "fav-desktop@example.com"
+                    u_name = "pw_fav_mob" if mobile else "pw_fav_desk"
+                    setup_active_user(ctx, u_name, u_email, "星廚測試", "星廚測試家")
                     page.goto(f"{BASE}/", wait_until="load")
                     wait_ready(page)
 
@@ -236,9 +249,9 @@ def main() -> int:
                     assert info1["ariaLabel"] == f"取消收藏 {info1['nameText']}", f"[{mode_label}] 已收藏 aria-label 異常：{info1}"
                     assert info1["fill"] != "none" and info1["fill"] != "", f"[{mode_label}] 已收藏應為實心星：{info1['fill']}"
 
-                    # 檢查 localStorage 寫入既有 zd_fav_local_v1（不另立新儲存）
-                    stored = page.evaluate("() => JSON.parse(localStorage.getItem('zd_fav_local_v1') || '[]')")
-                    assert slug1 in stored, f"[{mode_label}] zd_fav_local_v1 應含 {slug1}：{stored}"
+                    # 檢查快照 zd-snap-v1 同步寫入收藏
+                    snap_on = page.evaluate("() => JSON.parse(localStorage.getItem('zd-snap-v1') || 'null')")
+                    assert snap_on and slug1 in (snap_on.get("favorites") or []), f"[{mode_label}] zd-snap-v1 應含 {slug1}：{snap_on}"
 
                     # 截圖（第 1 張卡為實心星，第 2、3 張卡為空心星，清楚呈現實心與空心對比）
                     if not mobile:
@@ -276,8 +289,8 @@ def main() -> int:
                     assert page.url == url_before, f"[{mode_label}] 取消收藏不應跳頁"
                     info_off = check_star_visual(page, slug1)
                     assert info_off["fill"] == "none" and info_off["ariaLabel"] == f"收藏 {info_off['nameText']}", f"[{mode_label}] 取消後應恢復空心：{info_off}"
-                    stored_after = page.evaluate("() => JSON.parse(localStorage.getItem('zd_fav_local_v1') || '[]')")
-                    assert slug1 not in stored_after, f"[{mode_label}] 取消後 zd_fav_local_v1 不應再含 {slug1}"
+                    snap_after = page.evaluate("() => JSON.parse(localStorage.getItem('zd-snap-v1') || 'null')")
+                    assert slug1 not in ((snap_after or {}).get("favorites") or []), f"[{mode_label}] 取消後 zd-snap-v1 不應再含 {slug1}"
 
                     # 4. 先收藏兩道後切到「我的收藏」篩選，取消其中一道後該卡即時消失、計數更新；再取消最後一道顯示空狀態
                     page.locator(f'#dish-grid .dc-fav[data-fav-toggle="{slug1}"]').click()
@@ -362,11 +375,7 @@ def main() -> int:
                 page = ctx.new_page()
                 errs = attach_errors(page, "auth-and-fridge")
                 try:
-                    reg = ctx.request.post(
-                        f"{BASE}/api/auth/register",
-                        data={"username": "pw_fav_star_u", "display_name": "星廚", "password": "password123", "household_name": "星廚家"},
-                    )
-                    assert reg.status == 201
+                    setup_active_user(ctx, "pw_fav_star_u", "fav-auth@example.com", "星廚", "星廚家")
 
                     page.goto(f"{BASE}/", wait_until="load")
                     wait_ready(page)

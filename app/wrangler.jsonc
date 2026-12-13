@@ -5,7 +5,10 @@
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // 受保護路徑必須先進 Worker 做登入／權限門禁，避免靜態檔（如 /explore/*）繞過驗證；
+    // 其餘公開照片、字型、前端腳本仍直接由 Cloudflare 免費靜態資源提供。
+    "run_worker_first": ["/explore", "/explore/*", "/admin", "/admin/*"]
   },
   "d1_databases": [
     {
@@ -15,9 +18,15 @@
       "migrations_dir": "migrations"
     }
   ],
+  // 機密與管理員設定請勿寫死於本檔，請改用 wrangler secret put 設定：
+  //   npx wrangler secret put GOOGLE_CLIENT_ID
+  //   npx wrangler secret put GOOGLE_CLIENT_SECRET
+  // （選填）npx wrangler secret put GOOGLE_REDIRECT_URI
   "vars": {
     "SITE_NAME": "振達廚房",
     "SITE_SLOGAN": "成就一桌好菜，溫暖全家的胃",
-    "REQUIRE_LOGIN": "false"
+    "REQUIRE_LOGIN": "false",
+    // 預設超級管理員（逗號分隔多個、不分大小寫；可用同名 secret 覆寫）
+    "SUPER_ADMIN_EMAIL": "derekinyp@gmail.com"
   }
 }

@@ -121,6 +121,11 @@ export function registerPageRoutes(router: Router): void {
 
   // 舊靜態網址相容導向
   router.get('/index.html', () => redirect('/', 301));
+  router.get('/login', ({ url }) => redirect(`/account${url.search}`, 302));
+  router.get('/recipe/:slug', ({ params }) => {
+    const clean = params.slug.endsWith('.html') ? params.slug.slice(0, -5) : params.slug;
+    return redirect(`/recipes/${encodeURIComponent(clean)}`, 301);
+  });
   router.get('/fridge.html', () => redirect('/fridge', 301));
   router.get('/cuisine-report.html', () => redirect('/explore/', 301));
   router.get('/cuisine-report', () => redirect('/explore/', 301));
@@ -176,8 +181,8 @@ export function registerPageRoutes(router: Router): void {
       })
       .join('');
 
-    // 首屏 SSR 菜卡於首次繪製前同步讀取 zd-snap-v1／zd_fav_local_v1，立即套上已收藏實心星避免閃爍
-    const homeFavPrepaintScript = `<script>(function(){try{var s=null;try{s=JSON.parse(localStorage.getItem('zd-snap-v1')||'null');}catch(e){}var list=s&&s.auth&&Array.isArray(s.favorites)?s.favorites:null;if(!list){try{var loc=JSON.parse(localStorage.getItem('zd_fav_local_v1')||'null');if(Array.isArray(loc))list=loc;}catch(e){}}if(!list||!list.length)return;var set={};for(var i=0;i<list.length;i++)if(typeof list[i]==='string')set[list[i]]=1;var g=document.getElementById('dish-grid');if(!g)return;g.querySelectorAll('.dc-fav[data-fav-toggle]').forEach(function(b){var slug=b.getAttribute('data-fav-toggle');if(slug&&set[slug]){b.classList.add('is-on');b.setAttribute('aria-pressed','true');var nm=b.getAttribute('data-fav-name')||'';var lb=nm?'取消收藏 '+nm:'取消收藏';b.setAttribute('aria-label',lb);b.title=lb;}});}catch(e){}})();</script>`;
+    // 首屏 SSR 菜卡於首次繪製前同步讀取已登入快照 zd-snap-v1，立即套上已收藏實心星避免閃爍
+    const homeFavPrepaintScript = `<script>(function(){try{var s=null;try{s=JSON.parse(localStorage.getItem('zd-snap-v1')||'null');}catch(e){}var list=s&&s.auth&&s.auth.st!=='pending'&&Array.isArray(s.favorites)?s.favorites:null;if(!list||!list.length)return;var set={};for(var i=0;i<list.length;i++)if(typeof list[i]==='string')set[list[i]]=1;var g=document.getElementById('dish-grid');if(!g)return;g.querySelectorAll('.dc-fav[data-fav-toggle]').forEach(function(b){var slug=b.getAttribute('data-fav-toggle');if(slug&&set[slug]){b.classList.add('is-on');b.setAttribute('aria-pressed','true');var nm=b.getAttribute('data-fav-name')||'';var lb=nm?'取消收藏 '+nm:'取消收藏';b.setAttribute('aria-label',lb);b.title=lb;}});}catch(e){}})();</script>`;
 
     const quickBtn =
       '<button type="button" class="tool-pill" id="f-quick" aria-pressed="false" title="總時間 30 分鐘內即可上桌">' +
@@ -381,11 +386,12 @@ ${convDialog}
   // 個人頁一律 private, no-store；有有效 session 時內嵌 #zd-boot 避免初次載入閃跳。
   router.get('/menu', async ({ env, auth }) => {
     const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
+    const hhName = auth && auth.household ? auth.household.name : '';
     const body = `<main class="wrap mc-main" id="mc-app">
 <header class="hero card hero--compact">
   <div class="hero-compact-row">
     <div>
-      <p class="zd-kicker">菜單卡<span id="mc-hh-kicker">${auth ? `・${esc(auth.household.name)}共享` : ''}</span></p>
+      <p class="zd-kicker">菜單卡<span id="mc-hh-kicker">${hhName ? `・${esc(hhName)}共享` : ''}</span></p>
       <h1 class="dish-name">這一餐，想煮哪幾道？</h1>
     </div>
     <p class="hero-sync-note" id="mc-sync-intro"${auth ? ' hidden' : ''}>存在本機；<a href="/account">登入</a>可全家共用</p>
@@ -533,11 +539,12 @@ ${convDialog}
       ? ''
       : `<script>(function(){try{var raw=localStorage.getItem('zd_fridge_v2');var items=raw?JSON.parse(raw):[];if(!Array.isArray(items)||!items.length)return;var times={};try{var tm=JSON.parse(localStorage.getItem('zd_fridge_times_v1')||'{}');if(tm&&typeof tm==='object')times=tm;}catch(e){}var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();function fmt(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d.getTime()))return '';var diff=Math.round((today-new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime())/86400000);return diff<=0?'今天入庫':diff===1?'昨天入庫':diff+' 天前入庫';}var tb=document.getElementById('fr-tbody'),hn=document.getElementById('fr-haven'),em=document.getElementById('fr-haveempty'),tw=document.getElementById('fr-table-wrap'),cl=document.getElementById('fr-clear'),qk=document.getElementById('fr-quick');if(!tb)return;var seen={},clean=[];items.forEach(function(x){var s=String(x||'').trim();if(s&&!seen[s]){seen[s]=1;clean.push(s);}});if(!clean.length)return;var frag=document.createDocumentFragment();clean.forEach(function(nm){var tr=document.createElement('tr');tr.dataset.name=nm;var td1=document.createElement('td');td1.className='fr-td-n';var cell=document.createElement('div');cell.className='fr-item-cell';var sp=document.createElement('span');sp.className='fr-item-name';sp.textContent=nm;cell.appendChild(sp);var age=fmt(times[nm]);if(age){var sa=document.createElement('span');sa.className='fr-item-age';sa.textContent=age;cell.appendChild(sa);}td1.appendChild(cell);tr.appendChild(td1);var td2=document.createElement('td');td2.className='fr-td-act';var btn=document.createElement('button');btn.type='button';btn.className='fr-del-btn';btn.dataset.delName=nm;btn.setAttribute('aria-label','刪除 '+nm);btn.title='刪除 '+nm;btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';td2.appendChild(btn);tr.appendChild(td2);frag.appendChild(tr);});tb.appendChild(frag);if(hn)hn.textContent='（'+clean.length+' 樣）';if(em)em.hidden=true;if(tw)tw.hidden=false;if(cl)cl.hidden=false;if(qk){qk.querySelectorAll('.fr-q-b[data-name]').forEach(function(b){if(seen[b.dataset.name]){b.classList.add('on');b.setAttribute('aria-pressed','true');}});}}catch(e){}})();</script>`;
 
+    const hhName = auth && auth.household ? auth.household.name : '';
     const body = `<main class="wrap">
 <header class="hero card hero--compact">
   <div class="hero-compact-row">
     <div>
-      <p class="zd-kicker">清冰箱<span id="fr-hh-kicker">${auth ? `・${esc(auth.household.name)}共享庫存` : ''}</span></p>
+      <p class="zd-kicker">清冰箱<span id="fr-hh-kicker">${hhName ? `・${esc(hhName)}共享庫存` : ''}</span></p>
       <h1 class="dish-name">冰箱裡有什麼？</h1>
     </div>
     <p class="hero-sync-note" id="fr-sync-intro"${auth ? ' hidden' : ''}>存在本機；<a href="/account">登入</a>可全家共用</p>
@@ -601,9 +608,10 @@ ${convSourcesHtml(conv, true)}
     );
   });
 
-  // 9. 帳號與家庭群組管理頁（一律 private, no-store；有 session 時內嵌 #zd-boot）
+  // 9. 帳號與家庭群組管理頁（一律 private, no-store；有有效 session 時內嵌 #zd-boot）
   router.get('/account', async ({ env, auth }) => {
-    const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
+    const validAuth = auth && auth.user.status !== 'disabled' ? auth : null;
+    const bootData = validAuth ? await buildBootstrapPayload(env, validAuth) : undefined;
     const body = `<main class="wrap">
 <header class="hero card">
   <p class="zd-kicker">帳號與家庭同步</p>
@@ -611,6 +619,7 @@ ${convSourcesHtml(conv, true)}
   <p class="intro">每個家庭成員可擁有獨立帳號：<strong>菜單卡（含採買清單）與冰箱庫存</strong>會與同一個家庭群組即時共享；<strong>食譜做菜日誌、評分、個人備註與收藏</strong>則各自獨立保存。</p>
 </header>
 <div id="account-app" class="app-stack"></div>
+<p class="acct-legal zd-small"><a href="/privacy">隱私權政策</a>・<a href="/terms">使用條款</a></p>
 </main>`;
 
     return html(
@@ -623,6 +632,92 @@ ${convSourcesHtml(conv, true)}
       }),
       200,
       NO_STORE_HEADERS
+    );
+  });
+
+  // 10. 公開隱私權政策（免登入 HTTP 200，供 Google OAuth 驗證與使用者查閱）
+  router.get('/privacy', async ({ env }) => {
+    const body = `<main class="wrap legal-main">
+<header class="hero card">
+  <p class="zd-kicker">隱私權政策</p>
+  <h1 class="dish-name">振達廚房隱私權政策</h1>
+  <p class="intro">最後更新日期：2026-12-13。本頁說明「振達廚房」如何蒐集、使用與保護您的帳號與家庭同步資料。</p>
+</header>
+<section class="card app-panel legal-card">
+  <h2 class="h2">一、資料蒐集範圍</h2>
+  <p>「振達廚房」為私人家庭食譜與日常烹調整理網站。未登入訪客僅能唯讀瀏覽食譜庫與食譜內容，不須提供個人資料。</p>
+  <p>當您選擇建立帳號或透過 Google 帳號登入時，本網站僅會取得與保存以下必要資訊：</p>
+  <ul class="legal-list">
+    <li><strong>基本帳號識別資料</strong>：顯示名稱、使用者帳號、Email 電子郵件（若使用 Google OAuth 登入，僅向 Google 請求 <code>openid email profile</code> 範圍，取得您的 Email、顯示名稱與唯一識別碼）。</li>
+    <li><strong>個人與家庭使用資料</strong>：您主動建立的個人收藏、步驟勾選、常用份量倍數、做菜紀錄與備註，以及所屬家庭群組共享的菜單卡、採買清單與冰箱庫存。</li>
+  </ul>
+
+  <h2 class="h2">二、資料使用方式</h2>
+  <p>上述資料僅用於帳號登入驗證、管理員帳號開通審核，以及跨裝置與家庭成員之間的食譜與廚房資料同步。本網站<strong>絕不將您的資料用於廣告追蹤、商業推銷，亦不對外販售、出租或分享給任何第三方</strong>。</p>
+
+  <h2 class="h2">三、帳號與資料刪除</h2>
+  <p>您可隨時聯繫網站管理員申請停用或刪除您的帳號。帳號刪除後，系統將立即清除您的登入工作階段、帳號紀錄、個人收藏與做菜日誌；若您為該家庭群組的唯一成員，該群組的共享清單資料也會一併移除。</p>
+
+  <h2 class="h2">四、相關文件</h2>
+  <p>請一併參閱<a href="/terms">使用條款</a>。若對隱私權政策有任何疑問，請聯繫網站管理員。</p>
+  <div class="app-actions" style="margin-top:16px">
+    <a class="zd-btn zd-btn--secondary" href="/terms">閱讀使用條款</a>
+    <a class="zd-btn zd-btn--secondary" href="/account">前往登入頁</a>
+    <a class="zd-btn zd-btn--secondary" href="/">回食譜庫</a>
+  </div>
+</section>
+</main>`;
+
+    return html(
+      renderPage({
+        title: '隱私權政策｜振達廚房',
+        activePath: '/privacy',
+        body,
+      }),
+      200,
+      pageCacheHeaders(env)
+    );
+  });
+
+  // 11. 公開使用條款（免登入 HTTP 200）
+  router.get('/terms', async ({ env }) => {
+    const body = `<main class="wrap legal-main">
+<header class="hero card">
+  <p class="zd-kicker">使用條款</p>
+  <h1 class="dish-name">振達廚房使用條款</h1>
+  <p class="intro">最後更新日期：2026-12-13。使用「振達廚房」網站與帳號功能前，請先了解以下約定。</p>
+</header>
+<section class="card app-panel legal-card">
+  <h2 class="h2">一、網站性質與內容說明</h2>
+  <p>「振達廚房」為私人家庭食譜整理站，站內食譜步驟、份量換算與料理學整理均源自公開資料與日常實作筆記，僅供個人與家庭烹調參考。各道食譜頁底均附原始參考連結；實際烹調時請依自身飲食習慣、過敏原與廚房安全自行斟酌。</p>
+
+  <h2 class="h2">二、帳號審核與分級使用</h2>
+  <ul class="legal-list">
+    <li>未登入訪客可自由瀏覽公開食譜庫、食譜內頁與量匙換算表。</li>
+    <li>新註冊帳號預設須經網站管理員審核開通（或持管理員核發之有效註冊邀請碼立即開通），開通後方可使用料理學、個人收藏與做菜紀錄，並在建立或加入家庭群組後使用菜單卡與清冰箱同步功能。</li>
+  </ul>
+
+  <h2 class="h2">三、使用規範與管理權限</h2>
+  <p>請妥善保管您的帳號密碼與家庭邀請碼，勿將私人邀請碼公開散播或進行干擾網站運作之行為。網站管理員保留依實際需求調整註冊開放狀態，以及停用或刪除違規或不再使用帳號之權利。</p>
+
+  <h2 class="h2">四、隱私保護</h2>
+  <p>關於個人資料與 Google 登入之蒐集與使用，請詳閱<a href="/privacy">隱私權政策</a>。</p>
+  <div class="app-actions" style="margin-top:16px">
+    <a class="zd-btn zd-btn--secondary" href="/privacy">閱讀隱私權政策</a>
+    <a class="zd-btn zd-btn--secondary" href="/account">前往登入頁</a>
+    <a class="zd-btn zd-btn--secondary" href="/">回食譜庫</a>
+  </div>
+</section>
+</main>`;
+
+    return html(
+      renderPage({
+        title: '使用條款｜振達廚房',
+        activePath: '/terms',
+        body,
+      }),
+      200,
+      pageCacheHeaders(env)
     );
   });
 }

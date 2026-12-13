@@ -27,18 +27,18 @@ async function loadItems(env: Env, householdId: string): Promise<string[]> {
   return rows.map((r) => r.entry_name);
 }
 
-async function saveItems(env: Env, auth: AuthContext, items: string[]) {
-  const prevRows = await loadItemsWithTime(env, auth.household.id);
+async function saveItems(env: Env, householdId: string, displayName: string, items: string[]) {
+  const prevRows = await loadItemsWithTime(env, householdId);
   const prevTime = new Map(prevRows.map((r) => [r.entry_name, r.added_at]));
   const baseMs = Date.now();
-  const stmts = [env.DB.prepare('DELETE FROM fridge_items WHERE household_id = ?').bind(auth.household.id)];
+  const stmts = [env.DB.prepare('DELETE FROM fridge_items WHERE household_id = ?').bind(householdId)];
   items.forEach((name, idx) => {
     const ts = prevTime.get(name) || new Date(baseMs + idx).toISOString();
     stmts.push(
       env.DB.prepare('INSERT INTO fridge_items (household_id, entry_name, added_by, added_at) VALUES (?, ?, ?, ?)').bind(
-        auth.household.id,
+        householdId,
         name,
-        auth.user.display_name,
+        displayName,
         ts
       )
     );
@@ -73,7 +73,7 @@ export function fridgeItemsUsedBy(data: FridgeData, slug: string, items: string[
 export async function queryFridgeUserState(env: Env, auth: AuthContext | null) {
   let items: string[] = [];
   const item_times: Record<string, string> = {};
-  if (auth) {
+  if (auth && auth.user.status === 'active' && auth.household) {
     const rows = await loadItemsWithTime(env, auth.household.id);
     items = rows.map((r) => r.entry_name);
     for (const r of rows) {
@@ -85,6 +85,8 @@ export async function queryFridgeUserState(env: Env, auth: AuthContext | null) {
 
 export function registerFridgeRoutes(router: Router): void {
   router.get('/api/fridge/state', async ({ env, auth }) => {
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const [blobRow, userState] = await Promise.all([
       env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'fridge_data'").first<{ json: string }>(),
       queryFridgeUserState(env, auth),
@@ -92,7 +94,7 @@ export function registerFridgeRoutes(router: Router): void {
     if (!blobRow) return json({ error: '尚未同步冰箱找菜資料。' }, 503);
 
     return json({
-      authenticated: Boolean(auth),
+      authenticated: true,
       items: userState.items,
       item_times: userState.item_times,
       data: parseJson(blobRow.json, {}),
@@ -100,19 +102,21 @@ export function registerFridgeRoutes(router: Router): void {
   });
 
   router.put('/api/fridge/state', async ({ request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入以跨裝置保存冰箱庫存。' }, 401);
+    if (!auth) return json({ error: '請先登入以跨裝置保存冰箱庫存。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const body = await readBody<{ items?: string[] }>(request);
     const items = Array.isArray(body.items)
       ? Array.from(new Set(body.items.map((x) => String(x).trim()).filter(Boolean))).slice(0, 80)
       : [];
     const now = nowIso();
-    await saveItems(env, auth, items);
+    await saveItems(env, auth.household.id, auth.user.display_name, items);
     return json({ ok: true, items, updated_at: now });
   });
 
   // 採買回補：把這次買到的生鮮主料（材料鍵）加進家庭冰箱，已經有的不重複
   router.post('/api/fridge/restock', async ({ request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。' }, 401);
+    if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const body = await readBody<{ keys?: string[] }>(request);
     const keys = Array.isArray(body.keys) ? body.keys.map(String).slice(0, 200) : [];
     const data = await loadFridgeData(env);
@@ -124,25 +128,27 @@ export function registerFridgeRoutes(router: Router): void {
       if (name && !items.includes(name) && !added.includes(name)) added.push(name);
     }
     const next = [...items, ...added].slice(0, 80);
-    if (added.length) await saveItems(env, auth, next);
+    if (added.length) await saveItems(env, auth.household.id, auth.user.display_name, next);
     return json({ ok: true, added, items: next });
   });
 
   // 做完菜：把用完的主料從冰箱移除
   router.post('/api/fridge/remove', async ({ request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。' }, 401);
+    if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const body = await readBody<{ items?: string[] }>(request);
     const drop = new Set(Array.isArray(body.items) ? body.items.map(String) : []);
     const items = await loadItems(env, auth.household.id);
     const next = items.filter((x) => !drop.has(x));
     const removed = items.filter((x) => drop.has(x));
-    if (removed.length) await saveItems(env, auth, next);
+    if (removed.length) await saveItems(env, auth.household.id, auth.user.display_name, next);
     return json({ ok: true, removed, items: next });
   });
 
   // 食譜頁用：這道菜的主料裡，冰箱現在有哪幾樣
   router.get('/api/fridge/for-recipe/:slug', async ({ params, env, auth }) => {
-    if (!auth) return json({ authenticated: false, items: [] });
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const data = await loadFridgeData(env);
     if (!data) return json({ authenticated: true, items: [] });
     const items = await loadItems(env, auth.household.id);

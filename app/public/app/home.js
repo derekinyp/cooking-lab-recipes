@@ -262,11 +262,11 @@
     }
 
     try {
-      // 「我的收藏」：登入看帳號收藏；未登入看這支手機上收藏的菜（用 slugs 指定）
+      // 「我的收藏」：僅限已開通登入者
       var apiParams = new URLSearchParams(params);
-      if (state.fav && !ZDApp.isLoggedIn()) {
+      if (state.fav && !(ZDApp.isActive && ZDApp.isActive())) {
         apiParams.delete('fav');
-        apiParams.set('slugs', ZDApp.favLocal.list().join(','));
+        apiParams.set('slugs', '');
       }
       var data = await ZDApp.api('/api/recipes?' + apiParams.toString());
       // 競態保護：若使用者在請求回來前已切換條件，丟棄舊結果
@@ -441,9 +441,12 @@
   }
   if (favBtn) {
     favBtn.addEventListener('click', function () {
-      state.fav = !state.fav;
-      syncPills();
-      resetAndRun(true);
+      ZDApp.authReady().then(function () {
+        if (!state.fav && ZDApp.requireActive && !ZDApp.requireActive('查看我的收藏')) return;
+        state.fav = !state.fav;
+        syncPills();
+        resetAndRun(true);
+      });
     });
   }
   if (appliedBar) {
@@ -497,12 +500,9 @@
     btn.disabled = true;
     ZDApp.toggleFav(slug)
       .then(function (on) {
+        if (on === null) return;
         if (on) {
-          ZDApp.toast(
-            ZDApp.isLoggedIn()
-              ? '已加入個人收藏'
-              : '已收藏（存在這支手機，登入後可跨裝置同步）'
-          );
+          ZDApp.toast('已加入個人收藏');
         } else {
           ZDApp.toast('已取消收藏');
           if (state.fav) {
@@ -534,7 +534,8 @@
   restoreFromUrl();
   resetAndRun(false);
   ZDApp.authReady().then(function (au) {
-    if (au && au.authenticated && sortSel && !sortSel.querySelector('option[value="cooked"]')) {
+    var active = ZDApp.isActive ? ZDApp.isActive() : Boolean(au && au.authenticated);
+    if (active && sortSel && !sortSel.querySelector('option[value="cooked"]')) {
       var opt = document.createElement('option');
       opt.value = 'cooked';
       opt.textContent = '我最常煮';
@@ -546,7 +547,7 @@
         return;
       }
     }
-    if (au && au.authenticated && state.fav) {
+    if (active && state.fav) {
       resetAndRun(false);
     }
   });

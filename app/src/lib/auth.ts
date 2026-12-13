@@ -1,4 +1,4 @@
-import type { AuthContext, Env, HouseholdRecord, UserRecord } from '../types.ts';
+import type { AuthContext, Env, HouseholdRecord, UserRecord, UserRole, UserStatus } from '../types.ts';
 import { nowIso } from './escape.ts';
 
 export const SESSION_COOKIE = 'zd_session';
@@ -36,6 +36,10 @@ export function generateInviteCode(): string {
   return code;
 }
 
+export function generateRegistrationInviteCode(): string {
+  return `ZD-${generateInviteCode()}`;
+}
+
 export async function sha256Hex(input: string): Promise<string> {
   const data = new TextEncoder().encode(input);
   const digest = await crypto.subtle.digest('SHA-256', data);
@@ -55,9 +59,11 @@ export async function hashPassword(password: string): Promise<string> {
 }
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  if (!password || !stored) return false;
   const parts = stored.split('$');
   if (parts.length !== 4 || parts[0] !== 'pbkdf2') return false;
   const iter = Number(parts[1]);
+  if (!Number.isFinite(iter) || iter <= 0) return false;
   const salt = fromHex(parts[2]);
   const expected = parts[3];
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
@@ -81,7 +87,13 @@ export function getCookie(request: Request, name: string): string | null {
     const idx = part.indexOf('=');
     if (idx < 0) continue;
     const k = part.slice(0, idx).trim();
-    if (k === name) return decodeURIComponent(part.slice(idx + 1).trim());
+    if (k === name) {
+      try {
+        return decodeURIComponent(part.slice(idx + 1).trim());
+      } catch {
+        return part.slice(idx + 1).trim();
+      }
+    }
   }
   return null;
 }
@@ -112,6 +124,122 @@ export async function revokeSession(env: Env, token: string): Promise<void> {
   await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
 }
 
+export function normalizeEmail(raw: unknown): string {
+  return String(raw || '').trim().toLowerCase();
+}
+
+export function isValidEmail(email: string): boolean {
+  if (!email || email.length > 254) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+export function parseSuperAdminEmails(env: Env): string[] {
+  const raw = String(env.SUPER_ADMIN_EMAIL || '');
+  if (!raw.trim()) return [];
+  return raw
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+export function isSuperAdminIdentity(env: Env, email?: string | null, username?: string | null): boolean {
+  const list = parseSuperAdminEmails(env);
+  if (!list.length) return false;
+  const e = (email || '').trim().toLowerCase();
+  const u = (username || '').trim().toLowerCase();
+  return Boolean((e && list.includes(e)) || (u && list.includes(u)));
+}
+
+export function normalizeRole(raw: string | null | undefined): UserRole {
+  return raw === 'super_admin' ? 'super_admin' : 'user';
+}
+
+export function normalizeStatus(raw: string | null | undefined): UserStatus {
+  if (raw === 'pending' || raw === 'disabled' || raw === 'active') return raw;
+  return 'active';
+}
+
+export function deriveAuthMethod(hasPassword: boolean, hasGoogle: boolean): 'password' | 'google' | 'both' {
+  if (hasPassword && hasGoogle) return 'both';
+  if (hasGoogle) return 'google';
+  return 'password';
+}
+
+export async function promoteSuperAdminIfNeeded(
+  env: Env,
+  row: { id: string; email?: string | null; username?: string | null; role: string; status: string }
+): Promise<{ role: UserRole; status: UserStatus }> {
+  const role = normalizeRole(row.role);
+  const status = normalizeStatus(row.status);
+  if (isSuperAdminIdentity(env, row.email, row.username) && (role !== 'super_admin' || status !== 'active')) {
+    const now = nowIso();
+    await env.DB.prepare(
+      "UPDATE users SET role = 'super_admin', status = 'active', approved_at = COALESCE(approved_at, ?), approved_by = COALESCE(approved_by, 'super_admin_env') WHERE id = ?"
+    )
+      .bind(now, row.id)
+      .run();
+    return { role: 'super_admin', status: 'active' };
+  }
+  return { role, status };
+}
+
+export async function isRegistrationEnabled(env: Env): Promise<boolean> {
+  const row = await env.DB.prepare("SELECT value FROM site_settings WHERE key = 'registration_enabled'").first<{
+    value: string;
+  }>();
+  if (!row) return true;
+  return row.value !== '0' && row.value.toLowerCase() !== 'false';
+}
+
+export function isGoogleEnabled(env: Env): boolean {
+  return Boolean(String(env.GOOGLE_CLIENT_ID || '').trim() && String(env.GOOGLE_CLIENT_SECRET || '').trim());
+}
+
+/**
+ * 單一條件式 UPDATE 原子扣抵註冊邀請碼（避免併發超用）。
+ */
+export async function consumeRegistrationInvite(
+  env: Env,
+  rawCode: string
+): Promise<{ ok: true; code: string } | { ok: false; error: string }> {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!code) return { ok: false, error: '請輸入註冊邀請碼。' };
+  const now = nowIso();
+  const res = await env.DB.prepare(
+    `UPDATE registration_invites
+     SET used_count = used_count + 1
+     WHERE code = ?
+       AND revoked_at IS NULL
+       AND (expires_at IS NULL OR expires_at > ?)
+       AND used_count < max_uses`
+  )
+    .bind(code, now)
+    .run();
+
+  const changes = Number(res.meta?.changes ?? 0);
+  if (changes === 1) {
+    return { ok: true, code };
+  }
+
+  const inv = await env.DB.prepare(
+    'SELECT code, max_uses, used_count, expires_at, revoked_at FROM registration_invites WHERE code = ?'
+  )
+    .bind(code)
+    .first<{ code: string; max_uses: number; used_count: number; expires_at: string | null; revoked_at: string | null }>();
+
+  if (!inv) return { ok: false, error: '找不到這個註冊邀請碼，請確認輸入是否正確。' };
+  if (inv.revoked_at) return { ok: false, error: '這個註冊邀請碼已被作廢。' };
+  if (inv.expires_at && inv.expires_at <= now) return { ok: false, error: '這個註冊邀請碼已過期。' };
+  if (inv.used_count >= inv.max_uses) return { ok: false, error: '這個註冊邀請碼已達使用次數上限。' };
+  return { ok: false, error: '這個註冊邀請碼目前無法使用。' };
+}
+
+export async function rollbackRegistrationInvite(env: Env, code: string): Promise<void> {
+  await env.DB.prepare('UPDATE registration_invites SET used_count = MAX(0, used_count - 1) WHERE code = ?')
+    .bind(code)
+    .run();
+}
+
 export async function ensureHouseholdDefaults(env: Env, householdId: string): Promise<void> {
   const now = nowIso();
   await env.DB.batch([
@@ -126,24 +254,41 @@ export async function ensureHouseholdDefaults(env: Env, householdId: string): Pr
   ]);
 }
 
+interface SessionUserRow {
+  id: string;
+  username: string;
+  display_name: string;
+  email: string | null;
+  password_hash: string;
+  google_sub: string | null;
+  role: string;
+  status: string;
+  active_household_id: string | null;
+  created_at: string;
+  expires_at: string;
+}
+
 export async function getAuthContext(request: Request, env: Env): Promise<AuthContext | null> {
   const token = getCookie(request, SESSION_COOKIE);
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare(
-    `SELECT u.id, u.username, u.display_name, u.role, u.active_household_id, u.created_at, s.expires_at
+    `SELECT u.id, u.username, u.display_name, u.email, u.password_hash, u.google_sub,
+            u.role, u.status, u.active_household_id, u.created_at, s.expires_at
      FROM sessions s
      JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = ?`
   )
     .bind(tokenHash)
-    .first<UserRecord & { expires_at: string }>();
+    .first<SessionUserRow>();
 
   if (!row) return null;
   if (row.expires_at < nowIso()) {
     await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(tokenHash).run();
     return null;
   }
+
+  const promoted = await promoteSuperAdminIfNeeded(env, row);
 
   const hhRes = await env.DB.prepare(
     `SELECT h.id, h.name, h.invite_code, h.created_by, hm.role
@@ -156,37 +301,19 @@ export async function getAuthContext(request: Request, env: Env): Promise<AuthCo
     .all<HouseholdRecord>();
 
   const households = hhRes.results || [];
-  let active = households.find((h) => h.id === row.active_household_id) || households[0];
-
-  if (!active) {
-    // 備援：若帳號沒有任何家庭群組，自動建立個人家庭空間
-    const hhId = randomId(12);
-    const inv = generateInviteCode();
-    const now = nowIso();
-    await env.DB.batch([
-      env.DB.prepare('INSERT INTO households (id, name, invite_code, created_by, created_at) VALUES (?, ?, ?, ?, ?)').bind(
-        hhId,
-        `${row.display_name}的家`,
-        inv,
-        row.id,
-        now
-      ),
-      env.DB.prepare(
-        'INSERT INTO household_members (household_id, user_id, role, joined_at) VALUES (?, ?, ?, ?)'
-      ).bind(hhId, row.id, 'owner', now),
-      env.DB.prepare('UPDATE users SET active_household_id = ? WHERE id = ?').bind(hhId, row.id),
-    ]);
-    await ensureHouseholdDefaults(env, hhId);
-    active = { id: hhId, name: `${row.display_name}的家`, invite_code: inv, created_by: row.id, role: 'owner' };
-    households.push(active);
-  }
+  const active: HouseholdRecord | null =
+    households.find((h) => h.id === row.active_household_id) || households[0] || null;
 
   const user: UserRecord = {
     id: row.id,
     username: row.username,
     display_name: row.display_name,
-    role: row.role,
-    active_household_id: active.id,
+    email: row.email || null,
+    role: promoted.role,
+    status: promoted.status,
+    has_password: Boolean(row.password_hash && row.password_hash.trim() !== ''),
+    has_google: Boolean(row.google_sub && row.google_sub.trim() !== ''),
+    active_household_id: active ? active.id : null,
     created_at: row.created_at,
   };
 

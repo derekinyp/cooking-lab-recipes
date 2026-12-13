@@ -218,6 +218,37 @@
   box-sizing: border-box;
 }
 
+.top-acct-dot.is-pending {
+  background: #e9a841;
+}
+
+.top-admin-link {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid #d5b879;
+  background: rgba(213, 184, 121, 0.16);
+  color: #fff9e9;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.top-admin-link:hover,
+.top-admin-link[aria-current="page"] {
+  background: #d5b879;
+  border-color: #d5b879;
+  color: #203c35;
+}
+
 .top-acct-name {
   max-width: 7em;
   overflow: hidden;
@@ -276,6 +307,12 @@ body:not(.zd) .zd-top-in {
     padding: 0 11px;
     font-size: 0.84rem;
     gap: 5px;
+  }
+  .top-admin-link {
+    order: 2;
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 0.8rem;
   }
   .top-acct-full {
     display: none;

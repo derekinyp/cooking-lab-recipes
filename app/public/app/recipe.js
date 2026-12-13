@@ -348,6 +348,7 @@
       menuBtn.disabled = true;
       try {
         await ZDApp.menuCard.ready();
+        if (ZDApp.requireActive && !ZDApp.requireActive('加入菜單卡', { needFamily: true })) return;
         if (ZDApp.menuCard.has(KEY)) {
           await ZDApp.menuCard.remove(KEY);
           ZDApp.showToast('已從菜單卡移除', { timeout: 2800 });
@@ -428,7 +429,7 @@
   }
 
   function queueSyncState() {
-    if (!ZDApp.isLoggedIn()) return;
+    if (!(ZDApp.isActive ? ZDApp.isActive() : ZDApp.isLoggedIn())) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async function () {
       try {
@@ -445,25 +446,20 @@
   }
 
   if (favBtn) {
-    favBtn.addEventListener('click', function () {
+    favBtn.addEventListener('click', async function () {
+      await ZDApp.authReady();
+      if (ZDApp.requireActive && !ZDApp.requireActive('收藏食譜')) return;
       isFav = !isFav;
       renderFav();
-      if (ZDApp.isLoggedIn()) {
-        if (ZDApp.setFav) {
-          ZDApp.setFav(KEY, isFav, { skipApi: true });
-        } else if (ZDApp.getFavorites && ZDApp.syncSnap) {
-          var favs = ZDApp.getFavorites().filter(function (s) { return s !== KEY; });
-          if (isFav) favs.push(KEY);
-          ZDApp.syncSnap({ favorites: favs });
-        }
-        queueSyncState();
-        ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
-      } else {
-        // 未登入：收藏記在這支手機上，登入後會自動搬到帳號
-        if (ZDApp.setFav) ZDApp.setFav(KEY, isFav);
-        else ZDApp.favLocal.set(KEY, isFav);
-        ZDApp.toast(isFav ? '已收藏（存在這支手機，登入後可跨裝置同步）' : '已取消收藏');
+      if (ZDApp.setFav) {
+        ZDApp.setFav(KEY, isFav, { skipApi: true });
+      } else if (ZDApp.getFavorites && ZDApp.syncSnap) {
+        var favs = ZDApp.getFavorites().filter(function (s) { return s !== KEY; });
+        if (isFav) favs.push(KEY);
+        ZDApp.syncSnap({ favorites: favs });
       }
+      queueSyncState();
+      ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
     });
   }
 
@@ -520,7 +516,7 @@
   var fridgeUsed = [];
   async function loadFridgeUsed() {
     var row = document.getElementById('log-fridge-row');
-    if (!row || !ZDApp.isLoggedIn()) return;
+    if (!row || !(ZDApp.hasHousehold && ZDApp.hasHousehold())) return;
     try {
       var res = await ZDApp.api('/api/fridge/for-recipe/' + encodeURIComponent(KEY));
       fridgeUsed = res.items || [];
@@ -591,17 +587,33 @@
     }
 
     var au = await ZDApp.authReady();
+    var active = ZDApp.isActive ? ZDApp.isActive() : Boolean(au && au.authenticated);
+    var pending = ZDApp.isPending ? ZDApp.isPending() : false;
     var authBox = document.getElementById('cook-log-auth');
     var guestBox = document.getElementById('cook-log-guest');
-    if (authBox) authBox.hidden = !au.authenticated;
-    if (guestBox) guestBox.hidden = Boolean(au.authenticated);
+    if (authBox) authBox.hidden = !active;
+    if (guestBox) {
+      guestBox.hidden = active;
+      if (pending) {
+        guestBox.innerHTML =
+          '<p class="intro">您的帳號目前<strong>等待管理員審核開通</strong>，開通後即可記錄專屬自己的做菜日誌、星級評分與個人備註。</p>' +
+          '<p><a class="zd-btn zd-btn--secondary" href="/account?reason=pending">查看審核狀態</a></p>';
+      } else if (!active) {
+        var nextUrl = encodeURIComponent(location.pathname + location.search);
+        guestBox.innerHTML =
+          '<p class="intro">登入並開通帳號後，可以在每道食譜記錄<strong>專屬自己的做菜日誌、星級評分、調味微調備註</strong>，並跨手機與平板同步步驟勾選與常用份量。</p>' +
+          '<p><a class="zd-btn zd-btn--primary" href="/account?next=' + nextUrl + '&reason=login">前往登入／註冊</a></p>';
+      }
+    }
 
-    if (!au.authenticated) {
-      isFav = ZDApp.favLocal.has(KEY);
+    if (!active) {
+      isFav = false;
       renderFav();
       return;
     }
-    loadFridgeUsed();
+    if (ZDApp.hasHousehold && ZDApp.hasHousehold()) {
+      loadFridgeUsed();
+    }
     try {
       var res = await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/state');
       if (res.state) {

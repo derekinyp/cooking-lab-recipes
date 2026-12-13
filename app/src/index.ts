@@ -1,17 +1,23 @@
+import { classifyAccess, enforceAccess } from './lib/access.ts';
 import { getAuthContext } from './lib/auth.ts';
-import { json, redirect, Router } from './lib/router.ts';
+import { NO_STORE_HEADERS } from './lib/layout.ts';
+import { json, Router } from './lib/router.ts';
+import { registerAdminRoutes } from './routes/admin.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
 import { registerBootstrapRoutes } from './routes/bootstrap.ts';
 import { registerExploreRoutes } from './routes/explore.ts';
 import { registerFridgeRoutes } from './routes/fridge.ts';
+import { registerGoogleAuthRoutes } from './routes/google.ts';
 import { registerPageRoutes } from './routes/pages.ts';
 import { registerRecipeRoutes } from './routes/recipes.ts';
 import { registerShoppingRoutes } from './routes/shopping.ts';
-import type { Env } from './types.ts';
+import type { AuthContext, Env } from './types.ts';
 
 function buildRouter(): Router {
   const router = new Router();
   registerAuthRoutes(router);
+  registerGoogleAuthRoutes(router);
+  registerAdminRoutes(router);
   registerBootstrapRoutes(router);
   registerRecipeRoutes(router);
   registerShoppingRoutes(router);
@@ -22,6 +28,12 @@ function buildRouter(): Router {
 }
 
 const router = buildRouter();
+
+function withNoStore(res: Response): Response {
+  const headers = new Headers(res.headers);
+  headers.set('cache-control', NO_STORE_HEADERS['cache-control']);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
 
 export async function handleRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
@@ -38,41 +50,49 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     }
   }
 
-  // 靜態資源優先交給 Cloudflare Workers Static Assets（不消耗 Worker 動態邏輯）
-  if ((pathname.startsWith('/assets/') || pathname.startsWith('/app/')) && env.ASSETS) {
+  // 公開靜態資源直接交給 Workers Static Assets（不消耗 D1）
+  if (
+    (pathname.startsWith('/assets/') ||
+      pathname.startsWith('/app/') ||
+      pathname.startsWith('/favicon') ||
+      pathname.startsWith('/manifest')) &&
+    env.ASSETS
+  ) {
     return env.ASSETS.fetch(request);
   }
 
-  const matched = router.match(request.method, pathname);
-  if (!matched) {
-    if (env.ASSETS) {
-      const assetRes = await env.ASSETS.fetch(request);
-      if (assetRes.status !== 404) return assetRes;
-    }
-    return pathname.startsWith('/api/')
-      ? json({ error: 'API 路徑不存在。' }, 404)
-      : new Response('找不到這個頁面', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  }
-
   try {
-    const auth = await getAuthContext(request, env);
+    // 在任何 ASSETS.fetch（含 /explore/* 靜態頁與資料檔）與 router 之前，先集中執行分級門禁
+    const accessLevel = classifyAccess(request.method, pathname, env);
+    let auth: AuthContext | null = null;
+    let authLoaded = false;
 
-    // 若管理員於環境變數開啟 REQUIRE_LOGIN=true，未登入導向 /account
-    const requireLogin = String(env.REQUIRE_LOGIN || '').toLowerCase() === 'true';
-    const isPublicAuthPath =
-      pathname === '/account' ||
-      pathname === '/robots.txt' ||
-      pathname === '/api/auth/me' ||
-      pathname === '/api/bootstrap' ||
-      pathname === '/api/auth/login' ||
-      pathname === '/api/auth/register' ||
-      pathname === '/api/auth/logout';
-
-    if (requireLogin && !auth && !isPublicAuthPath) {
-      return pathname.startsWith('/api/') ? json({ error: '請先登入。' }, 401) : redirect('/account');
+    if (accessLevel !== 'public') {
+      auth = await getAuthContext(request, env);
+      authLoaded = true;
+      const blocked = enforceAccess(accessLevel, auth, request, url);
+      if (blocked) return blocked;
     }
 
-    return await matched.handler({ request, env, url, params: matched.params, auth });
+    const matched = router.match(request.method, pathname);
+    if (!matched) {
+      if (env.ASSETS) {
+        const assetRes = await env.ASSETS.fetch(request);
+        if (assetRes.status !== 404) {
+          return accessLevel !== 'public' ? withNoStore(assetRes) : assetRes;
+        }
+      }
+      return pathname.startsWith('/api/')
+        ? json({ error: 'API 路徑不存在。' }, 404)
+        : new Response('找不到這個頁面', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+
+    if (!authLoaded) {
+      auth = await getAuthContext(request, env);
+    }
+
+    const res = await matched.handler({ request, env, url, params: matched.params, auth });
+    return accessLevel !== 'public' ? withNoStore(res) : res;
   } catch (err) {
     console.error('[worker error]', err);
     const msg = err instanceof Error ? err.message : '系統發生未預期的錯誤';

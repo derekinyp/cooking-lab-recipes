@@ -78,7 +78,7 @@ export function pageCacheHeaders(env: Env): Record<string, string> {
  * 3) 未登入若有本機菜單卡 zd_menu_card_v1，同樣於首幀前畫好角標。
  */
 const TOPBAR_SNAP_SCRIPT =
-  "<script>(function(){try{var b=document.getElementById('zd-boot'),d=b?JSON.parse(b.textContent||'null'):null,s=null;try{s=JSON.parse(localStorage.getItem('zd-snap-v1')||'null');}catch(e){}var au=d&&d.auth&&d.auth.user?{n:d.auth.user.display_name||d.auth.user.username||'我',h:(d.auth.household&&d.auth.household.name)||''}:(s&&s.auth&&s.auth.n?s.auth:null);if(au){var disp=String(au.n||'我').trim(),ch=Array.from(disp)[0]||'我',hh=String(au.h||'').trim(),ttl=hh?disp+'・'+hh:disp;document.querySelectorAll('[data-acct]').forEach(function(a){a.classList.add('is-in');a.title=ttl;a.setAttribute('aria-label',ttl+'（帳號與家庭同步）');a.textContent='';var av=document.createElement('span');av.className='top-acct-avatar';av.setAttribute('aria-hidden','true');av.textContent=ch;var dt=document.createElement('span');dt.className='top-acct-dot';dt.setAttribute('aria-hidden','true');av.appendChild(dt);var nm=document.createElement('span');nm.className='top-acct-name';nm.textContent=disp;a.appendChild(av);a.appendChild(nm);});}var cnt=0;if(d&&d.menuCard&&d.menuCard.state&&Array.isArray(d.menuCard.state.selected_slugs)){cnt=d.menuCard.state.selected_slugs.length;}else if(s&&typeof s.mc==='number'){cnt=s.mc;}else{try{var loc=JSON.parse(localStorage.getItem('zd_menu_card_v1')||'null');if(loc&&Array.isArray(loc.slugs))cnt=loc.slugs.length;}catch(e){}}if(cnt>0){document.querySelectorAll('[data-menu-count]').forEach(function(el){el.textContent=String(cnt);el.hidden=false;});}}catch(e){}})();</script>";
+  "<script>(function(){try{var b=document.getElementById('zd-boot'),d=b?JSON.parse(b.textContent||'null'):null,s=null;try{s=JSON.parse(localStorage.getItem('zd-snap-v1')||'null');}catch(e){}var au=d&&d.auth&&d.auth.user?{n:d.auth.user.display_name||d.auth.user.username||'我',h:(d.auth.household&&d.auth.household.name)||'',st:d.auth.user.status||'active'}:(s&&s.auth&&s.auth.n?s.auth:null);if(au){var disp=String(au.n||'我').trim(),ch=Array.from(disp)[0]||'我',hh=String(au.h||'').trim(),ttl=au.st==='pending'?disp+'・審核中':(hh?disp+'・'+hh:disp);document.querySelectorAll('[data-acct]').forEach(function(a){a.classList.add('is-in');a.title=ttl;a.setAttribute('aria-label',ttl+'（帳號與家庭同步）');a.textContent='';var av=document.createElement('span');av.className='top-acct-avatar';av.setAttribute('aria-hidden','true');av.textContent=ch;var dt=document.createElement('span');dt.className='top-acct-dot'+(au.st==='pending'?' is-pending':'');dt.setAttribute('aria-hidden','true');av.appendChild(dt);var nm=document.createElement('span');nm.className='top-acct-name';nm.textContent=disp;a.appendChild(av);a.appendChild(nm);});}var cnt=0;if(d&&d.menuCard&&d.menuCard.authenticated&&d.menuCard.state&&Array.isArray(d.menuCard.state.selected_slugs)){cnt=d.menuCard.state.selected_slugs.length;}else if(s&&s.auth&&typeof s.mc==='number'){cnt=s.mc;}if(cnt>0){document.querySelectorAll('[data-menu-count]').forEach(function(el){el.textContent=String(cnt);el.hidden=false;});}}catch(e){}})();</script>";
 
 /**
  * 全站單一共用頂欄元件（Worker 動態頁與 /explore/ 靜態三頁都呼叫此函式）。
@@ -110,7 +110,7 @@ export function renderTopBar(activePath?: string): string {
 </div></header>${TOPBAR_SNAP_SCRIPT}`;
 }
 
-export const ASSET_VERSION = '6';
+export const ASSET_VERSION = '7';
 
 function withAssetV(url: string): string {
   return url.includes('?') ? url : `${url}?v=${ASSET_VERSION}`;

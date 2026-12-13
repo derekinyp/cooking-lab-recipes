@@ -1,7 +1,7 @@
 import { ingredientNote, seasoningNote, techniqueNote } from '../lib/basics_notes.ts';
 import { esc } from '../lib/escape.ts';
 import { EXPLORE_BASICS_SECTIONS, renderExploreTabs } from '../lib/explore_tabs.ts';
-import { pageCacheHeaders, renderPage } from '../lib/layout.ts';
+import { NO_STORE_HEADERS, renderPage } from '../lib/layout.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
 
@@ -343,7 +343,7 @@ ${tech}
         scripts: ['/app/basics.js'],
       }),
       200,
-      pageCacheHeaders(env)
+      NO_STORE_HEADERS
     );
   });
 }

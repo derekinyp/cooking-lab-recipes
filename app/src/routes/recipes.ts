@@ -4,7 +4,7 @@ import { json, readBody, type Router } from '../lib/router.ts';
 import type { AuthContext, Env } from '../types.ts';
 
 export async function queryUserFavorites(env: Env, auth: AuthContext | null): Promise<string[]> {
-  if (!auth) return [];
+  if (!auth || auth.user.status !== 'active') return [];
   const res = await env.DB.prepare('SELECT recipe_slug FROM user_recipe_state WHERE user_id = ? AND is_favorite = 1 ORDER BY updated_at DESC')
     .bind(auth.user.id)
     .all<{ recipe_slug: string }>();
@@ -276,10 +276,10 @@ export function registerRecipeRoutes(router: Router): void {
     const res = await env.DB.prepare(sql).bind(...binds).all<RecipeListRow>();
     const allRows = res.results || [];
 
-    // 載入個人收藏與煮過次數（若有登入）
+    // 載入個人收藏與煮過次數（僅限已開通登入者）
     const favSet = new Set<string>();
     const cookCounts = new Map<string, number>();
-    if (auth) {
+    if (auth && auth.user.status === 'active') {
       const [favRes, logRes] = await Promise.all([
         env.DB.prepare('SELECT recipe_slug FROM user_recipe_state WHERE user_id = ? AND is_favorite = 1')
           .bind(auth.user.id)
@@ -382,11 +382,10 @@ export function registerRecipeRoutes(router: Router): void {
     });
   });
 
-  // 取得個人在某道食譜的狀態與做菜紀錄（個人私密，依 user_id 隔離）
+  // 取得個人在某道食譜的狀態與做菜紀錄（個人私密，依 user_id 隔離；門禁已要求 active）
   router.get('/api/recipes/:slug/state', async ({ params, env, auth }) => {
-    if (!auth) {
-      return json({ authenticated: false, state: null, logs: [] });
-    }
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (auth.user.status !== 'active') return json({ error: '帳號等待管理員審核開通。', code: 'ACCOUNT_PENDING' }, 403);
     const slug = params.slug;
     const [st, logsRes] = await Promise.all([
       env.DB.prepare(
@@ -424,7 +423,8 @@ export function registerRecipeRoutes(router: Router): void {
 
   // 儲存個人食譜狀態（份量、步驟勾選、個人常駐備註、收藏）
   router.put('/api/recipes/:slug/state', async ({ params, request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入以跨裝置同步個人食譜狀態。' }, 401);
+    if (!auth) return json({ error: '請先登入以跨裝置同步個人食譜狀態。', code: 'AUTH_REQUIRED' }, 401);
+    if (auth.user.status !== 'active') return json({ error: '帳號等待管理員審核開通。', code: 'ACCOUNT_PENDING' }, 403);
     const slug = params.slug;
     const body = await readBody<{
       scale?: number;
@@ -470,7 +470,8 @@ export function registerRecipeRoutes(router: Router): void {
 
   // 新增個人做菜紀錄
   router.post('/api/recipes/:slug/logs', async ({ params, request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入以記錄個人做菜日誌。' }, 401);
+    if (!auth) return json({ error: '請先登入以記錄個人做菜日誌。', code: 'AUTH_REQUIRED' }, 401);
+    if (auth.user.status !== 'active') return json({ error: '帳號等待管理員審核開通。', code: 'ACCOUNT_PENDING' }, 403);
     const slug = params.slug;
     const body = await readBody<{
       cooked_date?: string;
@@ -502,7 +503,8 @@ export function registerRecipeRoutes(router: Router): void {
   });
 
   router.delete('/api/cook-logs/:id', async ({ params, env, auth }) => {
-    if (!auth) return json({ error: '請先登入。' }, 401);
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (auth.user.status !== 'active') return json({ error: '帳號等待管理員審核開通。', code: 'ACCOUNT_PENDING' }, 403);
     await env.DB.prepare('DELETE FROM cook_logs WHERE id = ? AND user_id = ?')
       .bind(params.id, auth.user.id)
       .run();

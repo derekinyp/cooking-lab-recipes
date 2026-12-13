@@ -117,6 +117,7 @@ def main() -> int:
     env = os.environ.copy()
     env["PORT"] = str(PORT)
     env["LOCAL_SQLITE_DB"] = str(tmp_db)
+    env["SUPER_ADMIN_EMAIL"] = "ac-desktop@example.com,ac-mobile@example.com,ac-auth@example.com"
     proc = subprocess.Popen(
         ["node", "--experimental-strip-types", "app/scripts/local-preview.ts"],
         cwd=str(ROOT),
@@ -172,11 +173,24 @@ def main() -> int:
                 )
                 return errs
 
+            def setup_active_user(ctx, username: str, email: str, display_name: str, hh_name: str):
+                reg = ctx.request.post(
+                    f"{BASE}/api/auth/register",
+                    data={"username": username, "email": email, "display_name": display_name, "password": "password123"},
+                )
+                assert reg.status == 201, f"註冊測試帳號失敗：{reg.status} {reg.text()}"
+                hh = ctx.request.post(f"{BASE}/api/household/create", data={"name": hh_name})
+                assert hh.status == 201, f"建立測試家庭失敗：{hh.status} {hh.text()}"
+
             def verify_viewport(mode_label: str, mobile: bool, take_shot: bool):
                 ctx = new_ctx(mobile=mobile)
                 page = ctx.new_page()
                 errs = attach_errors(page, mode_label)
                 try:
+                    u_email = "ac-mobile@example.com" if mobile else "ac-desktop@example.com"
+                    u_name = "pw_ac_mob" if mobile else "pw_ac_desk"
+                    setup_active_user(ctx, u_name, u_email, "凍廚測試", "凍廚測試家")
+
                     # 1. 先到 /fridge 放入「雞腿」與「紅蘿蔔」（實點主食材加入流程）
                     page.goto(f"{BASE}/fridge", wait_until="load")
                     wait_ready(page)
@@ -185,20 +199,17 @@ def main() -> int:
                     page.locator("#fr-q").fill("紅蘿蔔")
                     page.locator("#fr-add").click()
                     page.wait_for_function(
-                        "() => { const a = JSON.parse(localStorage.getItem('zd_fridge_v2') || '[]'); return a.length >= 2; }",
+                        "() => document.querySelectorAll('#fr-tbody tr').length >= 2",
                         timeout=4000,
                     )
+                    wait_ready(page)
 
                     # 2. 加入用到它們的菜（三杯雞 + 白菜滷）並開啟 /menu
-                    page.evaluate("""() => {
-                      localStorage.setItem('zd_menu_card_v1', JSON.stringify({
-                        slugs: ['sanbei_ji', 'baicai_lu'],
-                        people: { sanbei_ji: 2, baicai_lu: 3 },
-                        bought: {},
-                        staples: {},
-                        custom: []
-                      }));
-                    }""")
+                    put_mc = ctx.request.put(
+                        f"{BASE}/api/shopping/state",
+                        data={"selected_slugs": ["sanbei_ji", "baicai_lu"], "dish_people": {"sanbei_ji": 2, "baicai_lu": 3}},
+                    )
+                    assert put_mc.status == 200
                     page.goto(f"{BASE}/menu", wait_until="load")
                     wait_ready(page)
                     page.wait_for_selector("#mc-groups .sl-fridge-have", timeout=6000)
@@ -323,11 +334,7 @@ def main() -> int:
                 page = ctx.new_page()
                 errs = attach_errors(page, "auth-autocheck")
                 try:
-                    reg = ctx.request.post(
-                        f"{BASE}/api/auth/register",
-                        data={"username": "pw_ac_u", "display_name": "凍廚", "password": "password123", "household_name": "凍廚家"},
-                    )
-                    assert reg.status == 201
+                    setup_active_user(ctx, "pw_ac_u", "ac-auth@example.com", "凍廚", "凍廚家")
                     assert ctx.request.put(f"{BASE}/api/fridge/state", data={"items": ["雞腿", "蒜頭"]}).status == 200
                     assert ctx.request.put(
                         f"{BASE}/api/shopping/state",

@@ -198,7 +198,8 @@
     }
     var disp = String(authState.user.display_name || authState.user.username || '我').trim();
     var hh = (authState.household && authState.household.name) ? String(authState.household.name).trim() : '';
-    var slugs = mc.state.slugs.slice();
+    var st = authState.user.status || 'active';
+    var slugs = hasHousehold() ? mc.state.slugs.slice() : [];
     var snap = {
       v: 1,
       auth: {
@@ -206,11 +207,13 @@
         u: authState.user.username || '',
         ch: Array.from(disp)[0] || '我',
         h: hh,
+        st: st,
+        r: authState.user.role || 'user',
       },
       mc: slugs.length,
       menuSlugs: slugs,
-      fridge: Array.isArray(opts.fridge) ? opts.fridge.slice() : remoteFridge.items.slice(),
-      favorites: Array.isArray(opts.favorites) ? opts.favorites.slice() : remoteFavorites.slice(),
+      fridge: hasHousehold() ? (Array.isArray(opts.fridge) ? opts.fridge.slice() : remoteFridge.items.slice()) : [],
+      favorites: isActive() ? (Array.isArray(opts.favorites) ? opts.favorites.slice() : remoteFavorites.slice()) : [],
     };
     lsSet(SNAP_KEY, JSON.stringify(snap));
   }
@@ -222,25 +225,110 @@
     household: null,
     households: [],
     members: [],
-    meta: { hasUsers: true, requireRegistrationCode: false },
+    meta: { hasUsers: true, registrationEnabled: true, googleEnabled: false },
     offline: false,
   };
 
+  function isActive() {
+    return Boolean(authState.authenticated && authState.user && authState.user.status === 'active');
+  }
+
+  function isPending() {
+    return Boolean(authState.authenticated && authState.user && authState.user.status === 'pending');
+  }
+
+  function hasHousehold() {
+    return Boolean(isActive() && authState.household);
+  }
+
+  function isSuperAdmin() {
+    return Boolean(isActive() && authState.user && authState.user.role === 'super_admin');
+  }
+
+  function sanitizeNext(raw, fallback) {
+    var fb = fallback || '/account';
+    var s = String(raw || '').trim();
+    if (!s || s.charAt(0) !== '/' || s.indexOf('//') === 0 || s.indexOf('/\\') === 0) return fb;
+    if (/[\\\r\n\0]/.test(s)) return fb;
+    try {
+      var u = new URL(s, location.origin);
+      if (u.origin !== location.origin) return fb;
+      return u.pathname + u.search + u.hash;
+    } catch (e) {
+      return fb;
+    }
+  }
+
+  function buildAccountUrl(reason, nextPath) {
+    var params = new URLSearchParams();
+    var target = sanitizeNext(nextPath || (location.pathname + location.search), '/');
+    if (target && target !== '/account') params.set('next', target);
+    if (reason) params.set('reason', reason);
+    return '/account?' + params.toString();
+  }
+
+  function requireActive(actionLabel, opts) {
+    opts = opts || {};
+    var act = actionLabel || '使用此功能';
+    if (!authState.authenticated || !authState.user) {
+      showToast('請先登入才能' + act, { timeout: 2400 });
+      if (hasDom) location.assign(buildAccountUrl('login'));
+      return false;
+    }
+    if (authState.user.status === 'pending') {
+      showToast('帳號審核中，開通後才能' + act, { timeout: 2600 });
+      if (hasDom) location.assign(buildAccountUrl('pending'));
+      return false;
+    }
+    if (authState.user.status === 'disabled') {
+      showToast('此帳號已停用，請聯絡管理員', { timeout: 2600 });
+      if (hasDom) location.assign('/account?reason=disabled');
+      return false;
+    }
+    if (opts.needFamily && !authState.household) {
+      showToast('請先建立或加入家庭群組，再' + act, { timeout: 2600 });
+      if (hasDom) location.assign(buildAccountUrl('family'));
+      return false;
+    }
+    return true;
+  }
+
   function renderAccountButtons() {
     if (!hasDom) return;
+    var showAdmin = isSuperAdmin();
+    document.querySelectorAll('.zd-top-in').forEach(function (bar) {
+      var existing = bar.querySelector('[data-admin-link]');
+      if (showAdmin) {
+        if (!existing) {
+          var adm = document.createElement('a');
+          adm.className = 'top-admin-link';
+          adm.href = '/admin';
+          adm.setAttribute('data-admin-link', '1');
+          adm.textContent = '管理後台';
+          if (location.pathname === '/admin') adm.setAttribute('aria-current', 'page');
+          var acct = bar.querySelector('[data-acct]');
+          if (acct) bar.insertBefore(adm, acct);
+          else bar.appendChild(adm);
+        }
+      } else if (existing) {
+        existing.remove();
+      }
+    });
+
     document.querySelectorAll('[data-acct]').forEach(function (a) {
       if (authState.authenticated && authState.user) {
         var disp = String(authState.user.display_name || authState.user.username || '我').trim();
         var hh = (authState.household && authState.household.name) ? String(authState.household.name).trim() : '';
         var firstChar = Array.from(disp)[0] || '我';
-        var fullTitle = hh ? disp + '・' + hh : disp;
+        var pending = authState.user.status === 'pending';
+        var fullTitle = pending ? disp + '・審核中' : (hh ? disp + '・' + hh : disp);
         a.classList.add('is-in');
         a.title = fullTitle;
         a.setAttribute('aria-label', fullTitle + '（帳號與家庭同步）');
         a.innerHTML =
           '<span class="top-acct-avatar" aria-hidden="true">' +
           esc(firstChar) +
-          '<span class="top-acct-dot" aria-hidden="true"></span></span>' +
+          '<span class="top-acct-dot' + (pending ? ' is-pending' : '') + '" aria-hidden="true"></span></span>' +
           '<span class="top-acct-name">' + esc(disp) + '</span>';
       } else {
         a.classList.remove('is-in');
@@ -254,7 +342,7 @@
   function applyBootstrapPayload(payload) {
     bootData = payload || null;
     var au = payload && payload.auth;
-    var meta = (payload && payload.meta) || { hasUsers: true, requireRegistrationCode: false };
+    var meta = (payload && payload.meta) || { hasUsers: true, registrationEnabled: true, googleEnabled: false };
     if (au && au.authenticated && au.user) {
       authState = {
         loaded: true,
@@ -266,17 +354,25 @@
         meta: meta,
         offline: false,
       };
-      if (payload.fridge && Array.isArray(payload.fridge.items)) {
+      if (hasHousehold() && payload.fridge && Array.isArray(payload.fridge.items)) {
         remoteFridge = {
           items: payload.fridge.items.slice(),
           item_times: payload.fridge.item_times || {},
         };
+      } else {
+        remoteFridge = { items: [], item_times: {} };
       }
-      if (Array.isArray(payload.favorites)) {
+      if (isActive() && Array.isArray(payload.favorites)) {
         remoteFavorites = payload.favorites.slice();
+      } else {
+        remoteFavorites = [];
       }
-      if (payload.menuCard && payload.menuCard.authenticated) {
+      if (hasHousehold() && payload.menuCard && payload.menuCard.authenticated) {
         applyServerMc(payload.menuCard);
+      } else {
+        mc.state = normMc({});
+        mc.dishes = [];
+        mc.customRemote = [];
       }
       renderAccountButtons();
       writeSnap();
@@ -295,6 +391,9 @@
       hasSnapAuth = false;
       remoteFavorites = [];
       remoteFridge = { items: [], item_times: {} };
+      mc.state = normMc({});
+      mc.dishes = [];
+      mc.customRemote = [];
       clearSnap();
       renderAccountButtons();
       notifyFav({ external: true });
@@ -607,9 +706,7 @@
     });
   }
   function persistMc() {
-    if (!isLoggedIn()) {
-      writeMcLocal();
-      touchRev();
+    if (!hasHousehold()) {
       return Promise.resolve();
     }
     mc.pending++;
@@ -629,7 +726,7 @@
         function (e) {
           mc.pending--;
           showToast(e.message || '菜單卡同步失敗');
-          if (mc.pending === 0) return reloadMc().then(notifyMc);
+          if (mc.pending === 0 && hasHousehold()) return reloadMc().then(notifyMc);
         }
       );
     return mc.chain;
@@ -641,11 +738,7 @@
   if (typeof window !== 'undefined' && window.addEventListener) {
     var resyncFromOtherTab = function () {
       if (mc.pending > 0) return;
-      if (!isLoggedIn()) {
-        mc.state = readMcLocal();
-        notifyMc();
-        return;
-      }
+      if (!hasHousehold()) return;
       reloadMc().then(notifyMc);
     };
     window.addEventListener('storage', function (e) {
@@ -653,7 +746,7 @@
       if (!e.key || e.key === FAV_KEY || e.key === SNAP_KEY) {
         if (e.key === SNAP_KEY || !e.key) {
           var s = readSnap();
-          if (s && s.auth && Array.isArray(s.favorites)) remoteFavorites = s.favorites.slice();
+          if (s && s.auth && s.auth.st !== 'pending' && Array.isArray(s.favorites)) remoteFavorites = s.favorites.slice();
         }
         notifyFav({ external: true });
       }
@@ -669,11 +762,12 @@
       }
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && isLoggedIn()) reloadMc().then(notifyMc);
+      if (document.visibilityState === 'visible' && hasHousehold()) reloadMc().then(notifyMc);
     });
   }
 
   function reloadMc() {
+    if (!hasHousehold()) return Promise.resolve();
     return api('/api/shopping/state').then(function (res) {
       if (res.authenticated) applyServerMc(res);
     }).catch(function () {});
@@ -681,17 +775,10 @@
   function loadMc() {
     if (mc.loadP) return mc.loadP;
     mc.loadP = bootstrapReady().then(function (boot) {
-      if (!authState.authenticated) {
-        var loc = readMcLocal();
-        if (!loc.slugs.length && authState.offline) {
-          var snap = lsJson(MC_OFFLINE_SNAP_KEY, null);
-          if (snap && snap.state) {
-            mc.state = normMc(snap.state);
-            if (Array.isArray(snap.customRemote)) mc.customRemote = snap.customRemote;
-            return;
-          }
-        }
-        mc.state = loc;
+      if (!hasHousehold()) {
+        mc.state = normMc({});
+        mc.dishes = [];
+        mc.customRemote = [];
         return;
       }
       if (boot && boot.menuCard && boot.menuCard.authenticated) {
@@ -706,7 +793,7 @@
         }
         return;
       }
-      // 初次登入時若雲端菜單卡為空、本機有挑菜，自動上傳並清掉本機那份
+      // 初次登入時若雲端菜單卡為空、本機有舊版暫存挑菜，自動上傳並清掉本機那份
       var local = readMcLocal();
       if (!mc.state.slugs.length && local.slugs.length) {
         var customLocal = local.custom;
@@ -888,10 +975,10 @@
   };
 
   function favList() {
-    if (authState.authenticated || (!authState.loaded && hasSnapAuth)) {
+    if (isActive() || (!authState.loaded && hasSnapAuth)) {
       return remoteFavorites.slice();
     }
-    return favLocal.list();
+    return [];
   }
 
   function isFav(slug) {
@@ -953,34 +1040,33 @@
     var next = Boolean(on);
     if (!slug) return Promise.resolve(false);
     var run = function () {
-      if (isLoggedIn()) {
-        var list = remoteFavorites.filter(function (s) { return s !== slug; });
-        if (next) list.push(slug);
-        remoteFavorites = list;
-        writeSnap();
-        notifyFav({ slug: slug, isFav: next });
-        if (opts.skipApi) return Promise.resolve(next);
-        return api('/api/recipes/' + encodeURIComponent(slug) + '/state', {
-          method: 'PUT',
-          body: { is_favorite: next },
-        }).then(
-          function () {
-            return next;
-          },
-          function (err) {
-            var rb = remoteFavorites.filter(function (s) { return s !== slug; });
-            if (!next) rb.push(slug);
-            remoteFavorites = rb;
-            writeSnap();
-            notifyFav({ slug: slug, isFav: !next });
-            showToast((err && err.message) || '收藏同步失敗');
-            throw err;
-          }
-        );
+      if (!isActive()) {
+        requireActive('收藏食譜');
+        return Promise.resolve(null);
       }
-      favLocal.set(slug, next);
+      var list = remoteFavorites.filter(function (s) { return s !== slug; });
+      if (next) list.push(slug);
+      remoteFavorites = list;
+      writeSnap();
       notifyFav({ slug: slug, isFav: next });
-      return Promise.resolve(next);
+      if (opts.skipApi) return Promise.resolve(next);
+      return api('/api/recipes/' + encodeURIComponent(slug) + '/state', {
+        method: 'PUT',
+        body: { is_favorite: next },
+      }).then(
+        function () {
+          return next;
+        },
+        function (err) {
+          var rb = remoteFavorites.filter(function (s) { return s !== slug; });
+          if (!next) rb.push(slug);
+          remoteFavorites = rb;
+          writeSnap();
+          notifyFav({ slug: slug, isFav: !next });
+          showToast((err && err.message) || '收藏同步失敗');
+          throw err;
+        }
+      );
     };
     if (!authState.loaded && !opts.skipBootWait) {
       return bootstrapReady().then(run);
@@ -991,6 +1077,10 @@
   function toggleFav(slug, opts) {
     if (!slug) return Promise.resolve(false);
     var run = function () {
+      if (!isActive()) {
+        requireActive('收藏食譜');
+        return Promise.resolve(null);
+      }
       return setFav(slug, !isFav(slug), Object.assign({}, opts, { skipBootWait: true }));
     };
     if (!authState.loaded) {
@@ -1077,6 +1167,7 @@
     menuCard
       .ready()
       .then(function () {
+        if (!requireActive('加入菜單卡', { needFamily: true })) return;
         if (menuCard.has(slug)) {
           return menuCard.remove(slug).then(function () {
             showToast('已從菜單卡移除', { timeout: 2800 });
@@ -1139,20 +1230,17 @@
     else window.addEventListener('load', doReg);
   }
 
-  // 腳本載入當下同步讀取 #zd-boot（個人頁 SSR）或 zd-snap-v1／本機菜單卡，確保後續頁面腳本第一時間就拿到狀態
+  // 腳本載入當下同步讀取 #zd-boot（個人頁 SSR）或 zd-snap-v1，確保後續頁面腳本第一時間就拿到狀態
   var inlineBoot = readInlineBoot();
   if (inlineBoot) {
     applyBootstrapPayload(inlineBoot);
   } else if (hasDom) {
     var preSnap = readSnap();
     if (preSnap && preSnap.auth) {
-      hasSnapAuth = true;
-      if (Array.isArray(preSnap.menuSlugs)) mc.state = normMc({ slugs: preSnap.menuSlugs });
-      if (Array.isArray(preSnap.favorites)) remoteFavorites = preSnap.favorites.slice();
-      if (Array.isArray(preSnap.fridge)) remoteFridge.items = preSnap.fridge.slice();
-    } else {
-      var pre = readMcLocal();
-      if (pre.slugs.length) mc.state = pre;
+      hasSnapAuth = preSnap.auth.st !== 'pending';
+      if (hasSnapAuth && Array.isArray(preSnap.menuSlugs)) mc.state = normMc({ slugs: preSnap.menuSlugs });
+      if (hasSnapAuth && Array.isArray(preSnap.favorites)) remoteFavorites = preSnap.favorites.slice();
+      if (hasSnapAuth && Array.isArray(preSnap.fridge)) remoteFridge.items = preSnap.fridge.slice();
     }
   }
 
@@ -1166,7 +1254,7 @@
     menuCard.ready().then(function () {
       notifyMc();
       syncFavButtons(document);
-      if (isLoggedIn()) favLocal.uploadAll();
+      if (isActive()) favLocal.uploadAll();
     });
     registerSw();
   }
@@ -1182,6 +1270,12 @@
     esc: esc,
     tagHtml: tagHtml,
     isLoggedIn: isLoggedIn,
+    isActive: isActive,
+    isPending: isPending,
+    hasHousehold: hasHousehold,
+    isSuperAdmin: isSuperAdmin,
+    sanitizeNext: sanitizeNext,
+    requireActive: requireActive,
     getAuth: getAuth,
     getBoot: getBoot,
     getFavorites: getFavorites,

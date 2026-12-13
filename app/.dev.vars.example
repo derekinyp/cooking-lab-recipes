@@ -1,0 +1,12 @@
+# 振達廚房 Cloudflare Workers 本機開發環境變數範例（複製為 .dev.vars 使用，勿提交至 Git）
+# 線上環境請以 `npx wrangler secret put <名稱>` 設定。
+
+# 超級管理員 Email（可多個，以逗號分隔；不分大小寫）
+SUPER_ADMIN_EMAIL=admin@example.com
+
+# Google OAuth 2.0 憑證（於 Google Cloud Console 建立 Web 應用程式用戶端取得）
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# 選填：自訂授權重新導向 URI；未設定時自動使用 <目前網站 origin>/api/auth/google/callback
+# GOOGLE_REDIRECT_URI=https://your-domain.workers.dev/api/auth/google/callback

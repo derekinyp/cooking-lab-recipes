@@ -121,6 +121,7 @@ def main() -> int:
     env = os.environ.copy()
     env["PORT"] = str(PORT)
     env["LOCAL_SQLITE_DB"] = str(tmp_db)
+    env["SUPER_ADMIN_EMAIL"] = "batch-desktop@example.com,batch-mobile@example.com,batch-auth@example.com"
     proc = subprocess.Popen(
         ["node", "--experimental-strip-types", "app/scripts/local-preview.ts"],
         cwd=str(ROOT),
@@ -176,27 +177,38 @@ def main() -> int:
                 )
                 return errs
 
+            def setup_active_user(ctx, username: str, email: str, display_name: str, hh_name: str):
+                reg = ctx.request.post(
+                    f"{BASE}/api/auth/register",
+                    data={"username": username, "email": email, "display_name": display_name, "password": "password123"},
+                )
+                assert reg.status == 201, f"註冊測試帳號失敗：{reg.status} {reg.text()}"
+                hh = ctx.request.post(f"{BASE}/api/household/create", data={"name": hh_name})
+                assert hh.status == 201, f"建立測試家庭失敗：{hh.status} {hh.text()}"
+
             def verify_viewport(mode_label: str, mobile: bool, shot_filename: str):
                 ctx = new_ctx(mobile=mobile)
                 page = ctx.new_page()
                 errs = attach_errors(page, mode_label)
                 try:
+                    u_email = "batch-mobile@example.com" if mobile else "batch-desktop@example.com"
+                    u_name = "pw_batch_mob" if mobile else "pw_batch_desk"
+                    setup_active_user(ctx, u_name, u_email, "批廚測試", "批廚測試家")
+
                     # 0. 空菜單時批次控制項應隱藏
                     page.goto(f"{BASE}/menu", wait_until="load")
                     wait_ready(page)
                     assert page.locator("#mc-batch-ppl").is_hidden(), f"[{mode_label}] 菜單為空時批次人份控制項應隱藏"
 
                     # 1. 寫入 3 道人份不同的菜（2、4、2 人份 → 最常見為 2 人份）與冰箱食材
-                    page.evaluate("""() => {
-                      localStorage.setItem('zd_menu_card_v1', JSON.stringify({
-                        slugs: ['sanbei_ji', 'baicai_lu', 'mapo_doufu'],
-                        people: { sanbei_ji: 2, baicai_lu: 4, mapo_doufu: 2 },
-                        bought: {},
-                        staples: {},
-                        custom: []
-                      }));
-                      localStorage.setItem('zd_fridge_v2', JSON.stringify(['蒜頭', '雞腿']));
-                    }""")
+                    assert ctx.request.put(
+                        f"{BASE}/api/shopping/state",
+                        data={
+                            "selected_slugs": ["sanbei_ji", "baicai_lu", "mapo_doufu"],
+                            "dish_people": {"sanbei_ji": 2, "baicai_lu": 4, "mapo_doufu": 2},
+                        },
+                    ).status == 200
+                    assert ctx.request.put(f"{BASE}/api/fridge/state", data={"items": ["蒜頭", "雞腿"]}).status == 200
                     page.reload(wait_until="load")
                     wait_ready(page)
                     page.wait_for_selector("#mc-groups .sl-row", timeout=6000)
@@ -223,7 +235,8 @@ def main() -> int:
                     for _ in range(4):
                         page.locator("#mc-batch-inc").click()
                     assert page.locator("#mc-batch-val").inner_text().strip() == "6 人份", f"[{mode_label}] 步進後應顯示 6 人份"
-                    page.locator("#mc-batch-apply").click()
+                    with page.expect_response(lambda r: "/api/shopping/state" in r.url and r.request.method == "PUT" and r.status == 200):
+                        page.locator("#mc-batch-apply").click()
                     page.wait_for_function(
                         """() => {
                           const els = [...document.querySelectorAll('#mc-list [data-ppl]')];
@@ -314,11 +327,7 @@ def main() -> int:
                 page = ctx.new_page()
                 errs = attach_errors(page, "auth-sync")
                 try:
-                    reg = ctx.request.post(
-                        f"{BASE}/api/auth/register",
-                        data={"username": "pw_batch_u", "display_name": "批廚", "password": "password123", "household_name": "批廚家"},
-                    )
-                    assert reg.status == 201
+                    setup_active_user(ctx, "pw_batch_u", "batch-auth@example.com", "批廚", "批廚家")
                     put = ctx.request.put(
                         f"{BASE}/api/shopping/state",
                         data={

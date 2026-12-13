@@ -49,7 +49,7 @@ async function loadShoppingDishes(env: Env, slugs: string[]): Promise<unknown[]>
 
 
 export async function queryShoppingState(env: Env, auth: AuthContext | null) {
-  if (!auth) {
+  if (!auth || auth.user.status !== 'active' || !auth.household) {
     return {
       authenticated: false,
       state: { selected_slugs: [] as string[], people: 2, staples_on: {}, bought: {}, dish_people: {}, skip: {}, version: 0 },
@@ -57,12 +57,13 @@ export async function queryShoppingState(env: Env, auth: AuthContext | null) {
       custom_items: [] as unknown[],
     };
   }
+  const hh = auth.household;
 
   const [st, customRes, ext] = await Promise.all([
     env.DB.prepare(
       'SELECT selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at FROM shopping_state WHERE household_id = ?'
     )
-      .bind(auth.household.id)
+      .bind(hh.id)
       .first<{
         selected_slugs_json: string;
         people: number;
@@ -75,9 +76,9 @@ export async function queryShoppingState(env: Env, auth: AuthContext | null) {
     env.DB.prepare(
       'SELECT id, name, category, qty, checked, added_by, updated_at FROM shopping_custom_items WHERE household_id = ? ORDER BY checked ASC, created_at ASC'
     )
-      .bind(auth.household.id)
+      .bind(hh.id)
       .all(),
-    loadExt(env, auth.household.id),
+    loadExt(env, hh.id),
   ]);
 
   const selected = parseJson<string[]>(st?.selected_slugs_json, []);
@@ -85,7 +86,7 @@ export async function queryShoppingState(env: Env, auth: AuthContext | null) {
 
   return {
     authenticated: true,
-    household: { id: auth.household.id, name: auth.household.name },
+    household: { id: hh.id, name: hh.name },
     state: {
       selected_slugs: selected,
       people: st?.people ?? 2,
@@ -127,12 +128,16 @@ export function registerShoppingRoutes(router: Router): void {
 
   // 取得家庭共享買菜清單狀態 + 對應已選食譜資料 + 手動新增日用品
   router.get('/api/shopping/state', async ({ env, auth }) => {
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     return json(await queryShoppingState(env, auth));
   });
 
   // 更新家庭共享買菜清單狀態
   router.put('/api/shopping/state', async ({ request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入以同步家庭買菜清單。' }, 401);
+    if (!auth) return json({ error: '請先登入以同步家庭買菜清單。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
+    const hhId = auth.household.id;
     const body = await readBody<{
       selected_slugs?: string[];
       people?: number;
@@ -145,7 +150,7 @@ export function registerShoppingRoutes(router: Router): void {
     const cur = await env.DB.prepare(
       'SELECT selected_slugs_json, people, staples_on_json, bought_json, version FROM shopping_state WHERE household_id = ?'
     )
-      .bind(auth.household.id)
+      .bind(hhId)
       .first<{
         selected_slugs_json: string;
         people: number;
@@ -169,7 +174,7 @@ export function registerShoppingRoutes(router: Router): void {
         : parseJson<Record<string, boolean>>(cur?.bought_json, {});
     const nextVer = (cur?.version || 0) + 1;
     const now = nowIso();
-    const ext = await loadExt(env, auth.household.id);
+    const ext = await loadExt(env, hhId);
     const dishPeople = cleanDishPeople(body.dish_people !== undefined ? body.dish_people : ext.dish_people, selected);
     const skip = body.skip !== undefined ? cleanFlags(body.skip) : ext.skip;
 
@@ -180,7 +185,7 @@ export function registerShoppingRoutes(router: Router): void {
          skip_json = excluded.skip_json,
          updated_at = excluded.updated_at`
     )
-      .bind(auth.household.id, JSON.stringify(dishPeople), JSON.stringify(skip), now)
+      .bind(hhId, JSON.stringify(dishPeople), JSON.stringify(skip), now)
       .run();
 
     await env.DB.prepare(
@@ -196,7 +201,7 @@ export function registerShoppingRoutes(router: Router): void {
          updated_at = excluded.updated_at`
     )
       .bind(
-        auth.household.id,
+        hhId,
         JSON.stringify(selected),
         people,
         JSON.stringify(staplesOn),
@@ -227,7 +232,9 @@ export function registerShoppingRoutes(router: Router): void {
 
   // 手動新增非食譜採買項目（牛奶、水果、衛生紙等）
   router.post('/api/shopping/custom', async ({ request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入。' }, 401);
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
+    const hhId = auth.household.id;
     const body = await readBody<{ name?: string; qty?: string; category?: string }>(request);
     const name = String(body.name || '').trim().slice(0, 80);
     if (!name) return json({ error: '請輸入要買的項目名稱。' }, 400);
@@ -240,11 +247,11 @@ export function registerShoppingRoutes(router: Router): void {
       env.DB.prepare(
         `INSERT INTO shopping_custom_items (id, household_id, name, category, qty, checked, added_by, created_at, updated_at)
          VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)`
-      ).bind(id, auth.household.id, name, category, qty, auth.user.display_name, now, now),
+      ).bind(id, hhId, name, category, qty, auth.user.display_name, now, now),
       env.DB.prepare('UPDATE shopping_state SET version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?').bind(
         auth.user.display_name,
         now,
-        auth.household.id
+        hhId
       ),
     ]);
 
@@ -252,10 +259,12 @@ export function registerShoppingRoutes(router: Router): void {
   });
 
   router.patch('/api/shopping/custom/:id', async ({ params, request, env, auth }) => {
-    if (!auth) return json({ error: '請先登入。' }, 401);
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
+    const hhId = auth.household.id;
     const body = await readBody<{ checked?: boolean; name?: string; qty?: string }>(request);
     const cur = await env.DB.prepare('SELECT id, name, qty, checked FROM shopping_custom_items WHERE id = ? AND household_id = ?')
-      .bind(params.id, auth.household.id)
+      .bind(params.id, hhId)
       .first<{ id: string; name: string; qty: string; checked: number }>();
     if (!cur) return json({ error: '找不到這個項目。' }, 404);
 
@@ -267,11 +276,11 @@ export function registerShoppingRoutes(router: Router): void {
     await env.DB.batch([
       env.DB.prepare(
         'UPDATE shopping_custom_items SET name = ?, qty = ?, checked = ?, updated_at = ? WHERE id = ? AND household_id = ?'
-      ).bind(name, qty, checked, now, params.id, auth.household.id),
+      ).bind(name, qty, checked, now, params.id, hhId),
       env.DB.prepare('UPDATE shopping_state SET version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?').bind(
         auth.user.display_name,
         now,
-        auth.household.id
+        hhId
       ),
     ]);
 
@@ -279,17 +288,19 @@ export function registerShoppingRoutes(router: Router): void {
   });
 
   router.delete('/api/shopping/custom/:id', async ({ params, env, auth }) => {
-    if (!auth) return json({ error: '請先登入。' }, 401);
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
+    const hhId = auth.household.id;
     const now = nowIso();
     await env.DB.batch([
       env.DB.prepare('DELETE FROM shopping_custom_items WHERE id = ? AND household_id = ?').bind(
         params.id,
-        auth.household.id
+        hhId
       ),
       env.DB.prepare('UPDATE shopping_state SET version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?').bind(
         auth.user.display_name,
         now,
-        auth.household.id
+        hhId
       ),
     ]);
     return json({ ok: true });
@@ -297,10 +308,12 @@ export function registerShoppingRoutes(router: Router): void {
 
   // 一鍵清除已買的自訂項目與已勾選標記（保留「冰箱已有但手動取消勾選」的 false 覆寫記錄）
   router.post('/api/shopping/clear-bought', async ({ env, auth }) => {
-    if (!auth) return json({ error: '請先登入。' }, 401);
+    if (!auth) return json({ error: '請先登入。', code: 'AUTH_REQUIRED' }, 401);
+    if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
+    const hhId = auth.household.id;
     const now = nowIso();
     const cur = await env.DB.prepare('SELECT bought_json FROM shopping_state WHERE household_id = ?')
-      .bind(auth.household.id)
+      .bind(hhId)
       .first<{ bought_json: string }>();
     const prevBought = parseJson<Record<string, boolean>>(cur?.bought_json, {});
     const keepOverrides: Record<string, boolean> = {};
@@ -308,10 +321,10 @@ export function registerShoppingRoutes(router: Router): void {
       if (v === false) keepOverrides[k] = false;
     }
     await env.DB.batch([
-      env.DB.prepare('DELETE FROM shopping_custom_items WHERE household_id = ? AND checked = 1').bind(auth.household.id),
+      env.DB.prepare('DELETE FROM shopping_custom_items WHERE household_id = ? AND checked = 1').bind(hhId),
       env.DB.prepare(
         'UPDATE shopping_state SET bought_json = ?, version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?'
-      ).bind(JSON.stringify(keepOverrides), auth.user.display_name, now, auth.household.id),
+      ).bind(JSON.stringify(keepOverrides), auth.user.display_name, now, hhId),
     ]);
     return json({ ok: true });
   });

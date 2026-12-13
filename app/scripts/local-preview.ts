@@ -1,21 +1,32 @@
 /**
  * 本地免 Wrangler 預覽伺服器（使用 Node 22 內建 http + node:sqlite），
  * 方便還沒設定 Cloudflare D1 帳號前先在本機完整體驗動態網站！
- * 用法：node --experimental-strip-types app/scripts/local-preview.ts
+ * 用法：PORT=8787 SUPER_ADMIN_EMAIL=admin@example.com node --experimental-strip-types app/scripts/local-preview.ts
  */
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { handleRequest } from '../src/index.ts';
 import type { D1Database, D1PreparedStatement, Env } from '../src/types.ts';
+import { ensureLocalAuthMigration } from './migrate-local.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(APP_DIR, 'public');
-const DB_PATH = process.env.LOCAL_SQLITE_DB || path.join(APP_DIR, '.sync-cache', 'test.sqlite');
+const DEFAULT_SRC_DB = path.join(APP_DIR, '.sync-cache', 'test.sqlite');
 const PORT = Number(process.env.PORT || 8787);
+
+// 若未指定 LOCAL_SQLITE_DB，自動複製 test.sqlite 到暫存檔，絕不修改原始 test.sqlite
+let dbPath = process.env.LOCAL_SQLITE_DB || '';
+let tmpDirCreated: string | null = null;
+if (!dbPath) {
+  tmpDirCreated = fs.mkdtempSync(path.join(os.tmpdir(), 'zd-preview-'));
+  dbPath = path.join(tmpDirCreated, 'preview.sqlite');
+  fs.copyFileSync(DEFAULT_SRC_DB, dbPath);
+}
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -46,8 +57,8 @@ function createSqliteD1(sqlite: DatabaseSync): D1Database {
         return { success: true, results };
       },
       async run() {
-        sqlite.prepare(query).run(...(bound as never[]));
-        return { success: true };
+        const info = sqlite.prepare(query).run(...(bound as never[])) as { changes?: number | bigint };
+        return { success: true, meta: { changes: Number(info?.changes ?? 0) } };
       },
     };
   }
@@ -74,9 +85,16 @@ function createSqliteD1(sqlite: DatabaseSync): D1Database {
   };
 }
 
-const sqlite = new DatabaseSync(DB_PATH);
+const sqlite = new DatabaseSync(dbPath);
+ensureLocalAuthMigration(sqlite);
+
 const env: Env = {
   DB: createSqliteD1(sqlite),
+  SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL || '',
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
+  GOOGLE_REDIRECT_URI: process.env.GOOGLE_REDIRECT_URI || '',
+  REQUIRE_LOGIN: process.env.REQUIRE_LOGIN || 'false',
   ASSETS: {
     async fetch(input: RequestInfo | URL): Promise<Response> {
       const u = new URL(typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url);
@@ -109,7 +127,13 @@ const server = http.createServer(async (req, res) => {
     const url = `http://localhost:${PORT}${req.url || '/'}`;
     const webRes = await handleRequest(new Request(url, { method: req.method, headers, body }), env);
     res.statusCode = webRes.status;
-    webRes.headers.forEach((v, k) => res.setHeader(k, v));
+    const setCookies = typeof webRes.headers.getSetCookie === 'function' ? webRes.headers.getSetCookie() : [];
+    webRes.headers.forEach((v, k) => {
+      if (k.toLowerCase() !== 'set-cookie') res.setHeader(k, v);
+    });
+    if (setCookies.length) {
+      res.setHeader('set-cookie', setCookies);
+    }
     const buf = Buffer.from(await webRes.arrayBuffer());
     res.end(buf);
   } catch (err) {
@@ -118,6 +142,26 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+function cleanup() {
+  try {
+    sqlite.close();
+  } catch {}
+  if (tmpDirCreated) {
+    try {
+      fs.rmSync(tmpDirCreated, { recursive: true, force: true });
+    } catch {}
+  }
+}
+
+process.on('SIGINT', () => {
+  cleanup();
+  process.exit(0);
+});
+process.on('SIGTERM', () => {
+  cleanup();
+  process.exit(0);
+});
+
 server.listen(PORT, () => {
-  console.log(`[local-preview] 振達廚房動態版已啟動於 http://localhost:${PORT} (DB: ${DB_PATH})`);
+  console.log(`[local-preview] 振達廚房動態版已啟動於 http://localhost:${PORT} (DB: ${dbPath})`);
 });
