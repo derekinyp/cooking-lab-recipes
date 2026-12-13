@@ -123,6 +123,7 @@
   // ---------------- 菜單卡：登入存家庭雲端（/api/shopping/state），未登入存本機 zd_menu_card_v1 ----------------
   // 資料形狀：{ slugs: [菜], people: { 菜: 份數 }, bought: { 食材代號: true }, staples: { 食材代號: true }, custom: [自訂項目（只有未登入時存這裡）] }
   var MC_KEY = 'zd_menu_card_v1';
+ var MC_REV_KEY = 'zd_menu_card_rev_v1';
   var DEFAULT_PEOPLE = 2;
   var mc = { state: normMc({}), dishes: [], loadP: null, chain: Promise.resolve(), pending: 0, listeners: [], customRemote: [] };
 
@@ -177,6 +178,8 @@
   function updateBadges() {
     if (typeof document === 'undefined') return;
     var n = mc.state.slugs.length;
+    try { if (root.__ZD_MENU_COUNT__ !== n) document.dispatchEvent(new CustomEvent('cooking:menu-updated', { detail: { count: n } })); } catch (e) {}
+    root.__ZD_MENU_COUNT__ = n;
     document.querySelectorAll('[data-menu-count]').forEach(function (b) {
       b.textContent = String(n);
       b.hidden = !(n > 0);
@@ -195,6 +198,7 @@
   function persistMc() {
     if (!isLoggedIn()) {
       writeMcLocal();
+      touchRev();
       return Promise.resolve();
     }
     mc.pending++;
@@ -208,6 +212,7 @@
           if (mc.pending === 0) {
             applyServerMc(res);
             notifyMc();
+            touchRev();
           }
         },
         function (e) {
@@ -218,6 +223,31 @@
       );
     return mc.chain;
   }
+  function touchRev() {
+    try { localStorage.setItem(MC_REV_KEY, String(Date.now()) + Math.random().toString(36).slice(2, 6)); } catch (e) {}
+  }
+  // 跨分頁：其他分頁改了菜單卡，這一頁立刻重新讀取並更新角標
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    var resyncFromOtherTab = function () {
+      if (mc.pending > 0) return;
+      if (!isLoggedIn()) {
+        mc.state = readMcLocal();
+        notifyMc();
+        return;
+      }
+      reloadMc().then(notifyMc);
+    };
+    window.addEventListener('storage', function (e) {
+      if (!e.key || e.key === MC_KEY || e.key === MC_REV_KEY) resyncFromOtherTab();
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { mc.loadP = null; loadMc().then(notifyMc); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && isLoggedIn()) reloadMc().then(notifyMc);
+    });
+  }
+
   function reloadMc() {
     return api('/api/shopping/state').then(function (res) {
       if (res.authenticated) applyServerMc(res);
@@ -380,7 +410,7 @@
     },
   };
 
-  // ---------------- 菜色卡片（首頁、冰箱出菜共用同一份） ----------------
+  // ---------------- 菜色卡片（首頁、清冰箱共用同一份） ----------------
   function menuAddBtn(slug) {
     var on = menuCard.has(slug);
     return (
@@ -388,7 +418,7 @@
       (on ? '已在菜單卡' : '加入菜單卡') + '</button>'
     );
   }
-  // d：/api/recipes 回傳的一筆菜；opts.need：冰箱出菜的「可直接開煮／缺 N 樣：…」；opts.menuBtn === false 不放加入菜單卡按鈕
+  // d：/api/recipes 回傳的一筆菜；opts.need：清冰箱的「可直接開煮／缺 N 樣：…」；opts.menuBtn === false 不放加入菜單卡按鈕
   function cardHtml(d, opts) {
     opts = opts || {};
     var thumb = d.thumb_url

@@ -132,7 +132,7 @@ export function registerRecipeRoutes(router: Router): void {
     const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
     const pageSize = Math.min(60, Math.max(6, Number(url.searchParams.get('pageSize') || 24) || 24));
 
-    // slugs=a,b,c：只取指定的幾道菜的卡片資料（菜單卡、冰箱出菜、本機收藏篩選用），順序照給的順序
+    // slugs=a,b,c：只取指定的幾道菜的卡片資料（菜單卡、清冰箱、本機收藏篩選用），順序照給的順序
     const slugList = splitParam(url, 'slugs').slice(0, 60);
     const bySlugsOnly = url.searchParams.has('slugs');
 

@@ -246,7 +246,7 @@ table.mx td{padding:0;text-align:center}
   .sb-navwrap{flex:1 1 100%}
 }
 
-/* ---- 菜餚的秘密：兩層分頁列（和 /explore/basics 共用同一份樣式，app/public/app/app.css 內有相同一段） ---- */
+/* ---- 料理學：兩層分頁列（和 /explore/basics 共用同一份樣式，app/public/app/app.css 內有相同一段） ---- */
 .xt{background:#e8efe6;border-bottom:1px solid var(--line,#dddfd4)}
 .xt-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;flex-direction:column;gap:8px}
 .xt-l1,.xt-l2{display:flex;flex-wrap:wrap;gap:6px}

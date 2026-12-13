@@ -19,7 +19,7 @@
     var host = document.getElementById('atlas-top');
     var cur = host.getAttribute('data-page');
     var p = PAGES.filter(function (x) { return x.id === cur; })[0] || PAGES[0];
-    host.innerHTML = '<header class="top"><div class="wrap"><div class="top-in"><div><div class="eyebrow">振達廚房 · 菜餚的秘密</div>' +
+    host.innerHTML = '<header class="top"><div class="wrap"><div class="top-in"><div><div class="eyebrow">振達廚房 · 料理學</div>' +
       '<h1>' + esc(p.title) + '</h1><p class="sub">' + esc(p.sub) + '</p></div>' +
       '<button type="button" class="top-btn" data-open-glossary>烹調詞彙小字典</button></div></div></header>';
   }
@@ -137,9 +137,21 @@
       try { var m = JSON.parse(localStorage.getItem('zd_menu_card_v1') || 'null'); return m && Array.isArray(m.slugs) ? m.slugs.length : 0; } catch (e) { return 0; }
     }
     setBadge(localCount());
+    var exploreLoggedIn = false;
+    window.addEventListener('storage', function (e) {
+      if (e.key && e.key !== 'zd_menu_card_v1' && e.key !== 'zd_menu_card_rev_v1') return;
+      if (!exploreLoggedIn) { setBadge(localCount()); return; }
+      fetch('/api/shopping/state', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
+        if (st && st.state && Array.isArray(st.state.selected_slugs)) setBadge(st.state.selected_slugs.length);
+      }).catch(function () {});
+    });
+    document.addEventListener('cooking:menu-updated', function (e) {
+      if (e.detail && typeof e.detail.count === 'number') setBadge(e.detail.count);
+    });
     fetch('/api/auth/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var a = nav.querySelector('.sb-acct');
       if (d && d.authenticated && d.user && d.household && a) {
+        exploreLoggedIn = true;
         a.textContent = d.user.display_name + '・' + d.household.name; a.classList.add('is-in');
         return fetch('/api/shopping/state', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
           if (st && st.state && Array.isArray(st.state.selected_slugs)) setBadge(st.state.selected_slugs.length);

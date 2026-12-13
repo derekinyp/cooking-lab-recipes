@@ -328,7 +328,7 @@ function shoppingHtml(groups: ShopGroup[]): string {
     '<div class="card shop"><div class="shop-groups">' + out.join('') + '</div>' +
     '<div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary copy-shop">複製清單</button><span class="shop-msg" role="status" aria-live="polite"></span></div>' +
     '<p class="zd-small">同一樣材料在不同步驟用到的量已經加總；選幾人份也會一起換算。複製清單只會帶走還沒打勾的項目。肉、魚請攤商或看包裝上的重量，不用秤。</p>' +
-    '<p class="zd-small shop-menu-hint">想一次買好幾道菜？加入菜單卡，在菜單卡看合併清單。</p></div>'
+    '<p class="zd-small shop-menu-hint">想一次備齊好幾道菜？加入菜單卡，合併後的清單都在那裡。</p></div>'
   );
 }
 
@@ -619,7 +619,7 @@ const PICK_CHIP =
 
 const JUMP: [string, string][] = [
   ['ing-h', '材料'],
-  ['shop-h', '購物清單'],
+  ['shop-h', '這道菜的購物清單'],
   ['flow-h', '流程圖'],
   ['steps-h', '做菜步驟'],
   ['src-h', '參考食譜'],
@@ -672,7 +672,7 @@ export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): stri
     `  ${ingredientsHtml(d.ings)}`,
     '</section>',
     `${twoHtml(d.two)}`,
-    `<section class="block" aria-labelledby="shop-h"><h2 class="h2" id="shop-h">購物清單</h2>${shoppingHtml(d.shop)}</section>`,
+    `<section class="block" aria-labelledby="shop-h"><h2 class="h2" id="shop-h">這道菜的購物清單</h2>${shoppingHtml(d.shop)}</section>`,
     '<section class="block" aria-labelledby="flow-h"><h2 class="h2" id="flow-h">流程圖：材料怎麼變成一道菜</h2>',
     '  <p class="lead">由上往下看。每個方塊是一個步驟（點方塊可以跳到那一步），線表示做好的東西交給下一步。<span class="legend"><span class="lg lg-step">主菜步驟</span><span class="lg lg-sub">醬料或配料（子食譜）</span></span></p>',
     `  <figure class="card flow"><p class="flow-hint">← 左右滑動看完整流程圖 →</p><div class="flow-scroll" style="--flow-min:${Math.trunc(W)}px">${svg}</div></figure>`,

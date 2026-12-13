@@ -5,7 +5,7 @@ import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
 
 /**
- * /explore/basics：菜餚的秘密 ›「2. 基礎構成」。
+ * /explore/basics：料理學 ›「2. 基礎構成」。
  * 食材大類（dim_ingredients.category ＋ 各食材被幾道菜用到）、調味料（原 /seasonings 頁整段搬來）、
  * 刀工與基本做法（dim_techniques 的 phase／tech_group ＋ 各做法被幾道菜用到）。D1 全部只讀。
  */
@@ -82,7 +82,7 @@ async function ingredientsSection(env: Env): Promise<string> {
     })
     .join('');
   return `<section class="block" id="ingredients" aria-labelledby="ingredients-h">
-  <h2 class="h2" id="ingredients-h">食材大類</h2>
+  <h2 class="h2" id="ingredients-h">食材結構</h2>
   <p class="lead">網站食譜用到的食材，依性質分成 ${byCat.size} 大類。每一類列出最常被用到的幾樣，後面的數字是有幾道菜會用到它。</p>
   <div class="bs-grid">${cards}</div>
 </section>`;
@@ -170,7 +170,7 @@ export function registerExploreRoutes(router: Router): void {
     const toc = EXPLORE_BASICS_SECTIONS.map((t) => `<a href="${t.href}">${esc(t.label)}</a>`).join('');
     const body = `<main class="wrap" id="basics">
 <header class="hero card">
-  <p class="zd-kicker">菜餚的秘密・2. 基礎構成</p>
+  <p class="zd-kicker">料理學・二、基礎構成</p>
   <h1 class="dish-name">一道菜是怎麼組起來的</h1>
   <p class="intro">不管哪個菜系，一道家常菜都離不開三樣東西：食材、調味料，和切、炒、煮、蒸這些基本做法。先把這三塊看懂，再看各地菜系的差別就容易多了。</p>
   <nav class="jump" aria-label="本頁目錄">${toc}</nav>
@@ -181,7 +181,7 @@ ${tech}
 </main>`;
     return html(
       renderPage({
-        title: '基礎構成：食材、調味料、刀工與做法｜振達廚房 · 菜餚的秘密',
+        title: '基礎構成：食材、調味料、刀工與做法｜振達廚房 · 料理學',
         activePath: '/explore/',
         auth,
         body,

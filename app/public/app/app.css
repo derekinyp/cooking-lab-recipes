@@ -160,7 +160,7 @@
   border-color: var(--color-brand-default);
 }
 
-/* 菜色卡片（首頁、冰箱出菜共用）：支援底部「加入菜單卡」按鈕與「缺什麼要買」標示 */
+/* 菜色卡片（首頁、清冰箱共用）：支援底部「加入菜單卡」按鈕與「缺什麼要買」標示 */
 .dish-grid .dish-card {
   display: flex;
   flex-direction: column;
@@ -649,7 +649,7 @@ a.tag-pick-link:focus-visible {
   margin-top: 0;
 }
 
-/* ───────── 冰箱出菜（/fridge）───────── */
+/* ───────── 清冰箱（/fridge）───────── */
 .fr-addrow .zd-btn {
   min-height: 52px;
   flex: 0 0 auto;
@@ -703,7 +703,7 @@ a.tag-pick-link:focus-visible {
   color: var(--color-signal-watch-text);
 }
 
-/* ───────── 菜餚的秘密：兩層分頁列與 /explore/basics ───────── */
+/* ───────── 料理學：兩層分頁列與 /explore/basics ───────── */
 .xt {
   background: #e8efe6;
   border-bottom: 1px solid var(--line, #dddfd4);

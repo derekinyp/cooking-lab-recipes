@@ -96,11 +96,13 @@ def check_nav_on_page(page, url_path: str) -> None:
     )
     header_text = page.evaluate("() => { const h = document.querySelector('header.top, header.sb'); return h ? h.textContent : ''; }")
     assert "全部菜色" not in header_text, f"{url_path} 頂欄不應有「← 全部菜色」膠囊"
+    for old in ["菜餚", "好菜", "發動配適", "冰箱出菜", "菜餚總覽"]:
+        assert old not in header_text, f"{url_path} 頂欄不應殘留「{old}」"
     assert page.locator(".top-back, .sb-back").count() == 0, f"{url_path} 不應有返回鍵元素"
     main_items = [x for x in items if not x["acct"]]
     acct_items = [x for x in items if x["acct"]]
     got_labels = [x["text"] for x in main_items]
-    want_labels = ["首頁", "冰箱出菜", "菜單卡", "菜餚的秘密"]
+    want_labels = ["食譜庫", "料理學", "清冰箱", "菜單卡"]
     assert got_labels == want_labels, f"{url_path} 導覽主入口應為 {want_labels}，實得 {got_labels}"
     assert len(acct_items) == 1 and "登入" in acct_items[0]["text"], f"{url_path} 應有帳號登入膠囊，實得 {acct_items}"
 
@@ -259,7 +261,7 @@ def main() -> int:
             run_case("a. 首頁篩選連鎖", case_a)
 
             # ----------------------------------------------------------------
-            # b. 冰箱出菜 + fridge-desktop.png
+            # b. 清冰箱 + fridge-desktop.png
             # ----------------------------------------------------------------
             def case_b():
                 ctx = new_ctx(mobile=False)
@@ -285,7 +287,7 @@ def main() -> int:
                     page.wait_for_selector("#fr-table tbody tr")
                     assert page.locator("#fr-table tbody tr").count() == 2, "重新整理後資料表應保留 2 列"
 
-                    # 按「發動配適搜尋」
+                    # 按「看看能煮什麼」
                     page.click("#fr-go")
                     page.wait_for_selector("#fr-out .dish-grid .dish-card")
                     cards = page.locator("#fr-out .dish-grid .dish-card")
@@ -306,7 +308,7 @@ def main() -> int:
                 finally:
                     ctx.close()
 
-            run_case("b. 冰箱出菜", case_b)
+            run_case("b. 清冰箱", case_b)
 
             # ----------------------------------------------------------------
             # c. 菜單卡 + menu-desktop.png
@@ -547,7 +549,7 @@ def main() -> int:
                     page.wait_for_selector("#mc-list .mc-item")
                     page.screenshot(path=str(SHOT_DIR / "menu-mobile.png"), full_page=True)
 
-                    # 冰箱出菜手機版（資料表＋搜尋結果＋缺什麼要買）→ fridge-mobile.png
+                    # 清冰箱手機版（資料表＋搜尋結果＋缺什麼要買）→ fridge-mobile.png
                     page.goto(f"{BASE}/fridge", wait_until="load")
                     wait_ready(page)
                     page.wait_for_selector("#fr-quick .fr-q-b")
@@ -567,7 +569,7 @@ def main() -> int:
             run_case("f. 手機 390×844 廚房工具列與版面", case_f)
 
             # ----------------------------------------------------------------
-            # g. 菜餚的秘密 + explore screenshots (desktop & mobile)
+            # g. 料理學 + explore screenshots (desktop & mobile)
             # ----------------------------------------------------------------
             def case_g():
                 ctx = new_ctx(mobile=False)
@@ -617,7 +619,7 @@ def main() -> int:
                 finally:
                     mctx.close()
 
-            run_case("g. 菜餚的秘密與轉址／404", case_g)
+            run_case("g. 料理學與轉址／404", case_g)
 
             # ----------------------------------------------------------------
             # h. 導覽（恰好 4 個主入口＋登入膠囊）
@@ -636,6 +638,91 @@ def main() -> int:
                     ctx.close()
 
             run_case("h. 全站導覽 4 主入口與帳號膠囊", case_h)
+
+            # ----------------------------------------------------------------
+            # i. 菜單卡動態角標（0 隱藏、1→2→3、切頁含 /explore/、移除／清空、跨分頁）
+            # ----------------------------------------------------------------
+            def case_i():
+                def expect_badge(pg, n, where):
+                    try:
+                        pg.wait_for_function(
+                            """(n) => { const b = document.querySelector('[data-menu-count]'); if (!b) return false; const hid = b.hidden || getComputedStyle(b).display === 'none'; return n === 0 ? hid : (!hid && b.textContent.trim() === String(n)); }""",
+                            arg=n, timeout=8000,
+                        )
+                    except Exception:
+                        got = pg.evaluate("() => { const b = document.querySelector('[data-menu-count]'); return b ? [b.hidden, b.textContent.trim()] : null; }")
+                        raise AssertionError(f"{where} 角標應為 {n}（0 時隱藏），實得 {got}")
+
+                def nav_one_line(pg, where):
+                    tops = pg.evaluate("""() => { const nav = document.querySelector('.top-nav, .sb-nav'); return [...nav.querySelectorAll('a')].map(a => Math.round(a.getBoundingClientRect().top)); }""")
+                    assert max(tops) - min(tops) <= 2, f"{where} 頂欄換行了：{tops}"
+
+                for mobile in (False, True):
+                    tag = "手機" if mobile else "桌機"
+                    ctx = new_ctx(mobile=mobile)
+                    page = ctx.new_page()
+                    errs = attach_error_tracker(page)
+                    try:
+                        page.goto(f"{BASE}/", wait_until="load")
+                        wait_ready(page)
+                        expect_badge(page, 0, tag + " 食譜庫（初始）")
+                        page.wait_for_selector("[data-menu-add]")
+                        btns = page.locator("[data-menu-add]")
+                        slugs = [btns.nth(i).get_attribute("data-menu-add") for i in range(btns.count())]
+                        assert len(slugs) >= 3, "食譜庫應至少有 3 張卡片可加入菜單卡"
+                        for i in range(3):
+                            page.locator(f'[data-menu-add="{slugs[i]}"]').click()
+                            expect_badge(page, i + 1, f"{tag} 食譜庫加入第 {i+1} 道")
+                        nav_one_line(page, tag + " 食譜庫")
+                        page.evaluate("() => window.scrollTo(0, 0)")
+                        page.wait_for_timeout(400)
+                        page.screenshot(path=str(SHOT_DIR / ("nav-badge-mobile.png" if mobile else "nav-badge-desktop.png")))
+
+                        for path_str in ["/explore/", "/explore/cn8.html", "/explore/west20.html", "/explore/basics", "/fridge", "/menu", f"/recipes/{slugs[0]}"]:
+                            page.goto(f"{BASE}{path_str}", wait_until="load")
+                            wait_ready(page)
+                            expect_badge(page, 3, f"{tag} {path_str}")
+                            check_nav_on_page(page, path_str)
+                            nav_one_line(page, tag + " " + path_str)
+
+                        # 詳頁移出一道 → 2
+                        page.click("#btn-add-menu")
+                        expect_badge(page, 2, tag + " 詳頁移出")
+
+                        # /menu 移除一道 → 1
+                        page.goto(f"{BASE}/menu", wait_until="load")
+                        wait_ready(page)
+                        page.wait_for_selector("#mc-list .mc-item")
+                        page.locator("#mc-list .mc-item").first.locator("button[data-rm]").click()
+                        expect_badge(page, 1, tag + " 菜單卡移除")
+
+                        # 跨分頁：另一個分頁在食譜庫移除最後一道，這一頁角標即時歸零
+                        other = ctx.new_page()
+                        other.goto(f"{BASE}/", wait_until="load")
+                        wait_ready(other)
+                        expect_badge(other, 1, tag + " 另一分頁")
+                        other.locator("[data-menu-add].is-on").first.click()
+                        expect_badge(other, 0, tag + " 另一分頁移除")
+                        expect_badge(page, 0, tag + " 菜單卡分頁同步歸零")
+                        other.close()
+
+                        # 再加 2 道後在 /menu 清空 → 0 隱藏
+                        page.goto(f"{BASE}/", wait_until="load")
+                        wait_ready(page)
+                        page.wait_for_selector("[data-menu-add]")
+                        for i in range(2):
+                            page.locator(f'[data-menu-add="{slugs[i]}"]').click()
+                            expect_badge(page, i + 1, f"{tag} 再加入第 {i+1} 道")
+                        page.goto(f"{BASE}/menu", wait_until="load")
+                        wait_ready(page)
+                        page.wait_for_selector("#mc-clear")
+                        page.click("#mc-clear")
+                        expect_badge(page, 0, tag + " 清空菜單卡")
+                        assert not errs, f"有 JS 錯誤：{errs}"
+                    finally:
+                        ctx.close()
+
+            run_case("i. 菜單卡動態角標", case_i)
 
             browser.close()
     finally:

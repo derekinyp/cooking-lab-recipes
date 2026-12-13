@@ -121,10 +121,10 @@ async function runTests() {
   assert.deepEqual(
     NAV_ITEMS.map((n) => [n.href, n.label]),
     [
-      ['/', '首頁'],
-      ['/fridge', '冰箱出菜'],
+      ['/', '食譜庫'],
+      ['/explore/', '料理學'],
+      ['/fridge', '清冰箱'],
       ['/menu', '菜單卡'],
-      ['/explore/', '菜餚的秘密'],
     ],
     '頂部導覽必須恰好為 4 個主入口'
   );
@@ -134,6 +134,14 @@ async function runTests() {
     assert.equal(r.status, 200, `頁面 ${p} 應回傳 200`);
     assert.ok(r.text.includes('name="robots" content="noindex,nofollow"'), `頁面 ${p} 必須含 noindex`);
     assert.ok(r.text.includes('data-menu-count'), `頁面 ${p} 導覽必須帶菜單卡徽章 data-menu-count`);
+    {
+      const navHtml = (r.text.match(/<nav class="top-nav"[\s\S]*?<\/nav>/) || [''])[0];
+      const labels = [...navHtml.matchAll(/<a class="top-conv[^"]*"[^>]*>([^<]*)/g)].map((m) => m[1]);
+      assert.deepEqual(labels.slice(0, 4), ['食譜庫', '料理學', '清冰箱', '菜單卡'], `頁面 ${p} 頂欄順序與名稱不正確：${labels.join('、')}`);
+      assert.equal(labels.length, 5, `頁面 ${p} 頂欄應為 4 主入口＋帳號膠囊`);
+      assert.ok(/<span class="nav-badge" data-menu-count hidden>0<\/span>/.test(navHtml), `頁面 ${p} 菜單卡角標初始應隱藏`);
+      for (const old of ['菜餚', '好菜', '發動配適', '冰箱出菜', '菜餚總覽']) assert.ok(!r.text.includes(old), `頁面 ${p} 不應殘留「${old}」`);
+    }
     assert.ok(r.text.includes('登入／家庭同步'), `頁面 ${p} 導覽必須含帳號膠囊`);
     assert.ok(!r.text.includes('top-back') && !((r.text.match(/<header class="top">[\s\S]*?<\/header>/) || [''])[0]).includes('全部菜色'), `頁面 ${p} 頂欄不應有「← 全部菜色」`);
     for (const n of NAV_ITEMS) {
@@ -141,12 +149,26 @@ async function runTests() {
     }
   }
 
-  // /fridge：冰箱出菜結構（資料表、發動配適搜尋、結果區、無一週菜單連結）
+  // 職人飲食誌文案：各區塊新標題
+  {
+    const home = await req('GET', '/');
+    assert.ok(home.text.includes('>尋味</label>') && home.text.includes('道家常菜'), '食譜庫應有「尋味」與「道家常菜」');
+    const fr2 = await req('GET', '/fridge');
+    assert.ok(fr2.text.includes('>現有食材</th>') && !fr2.text.includes('發動配適'), '清冰箱應有「現有食材」表頭，且不再有「發動配適搜尋」');
+    const mc = await req('GET', '/menu');
+    for (const t of ['這一餐，想煮哪幾道？', '這次要煮的', '採買清單', '另外要添購的', '買齊了，生鮮入庫']) assert.ok(mc.text.includes(t), '菜單卡應有「' + t + '」');
+    const bs2 = await req('GET', '/explore/basics');
+    assert.ok(bs2.text.includes('一、菜系總覽') && bs2.text.includes('二、基礎構成') && bs2.text.includes('>食材結構</h2>'), '料理學分頁與段落名稱應為新文案');
+    const dt = await req('GET', '/recipes/sanbei_ji');
+    assert.ok(dt.text.includes('id="shop-h">這道菜的購物清單</h2>'), '詳頁購物清單標題應為「這道菜的購物清單」');
+  }
+
+  // /fridge：清冰箱結構（資料表、發動配適搜尋、結果區、無一週菜單連結）
   {
     const fr = await req('GET', '/fridge');
-    assert.ok(fr.text.includes('<title>冰箱出菜｜振達廚房</title>'), '/fridge 標題應為冰箱出菜');
+    assert.ok(fr.text.includes('<title>清冰箱｜振達廚房</title>'), '/fridge 標題應為清冰箱');
     assert.ok(fr.text.includes('id="fr-table"'), '/fridge 必須有 #fr-table 資料表');
-    assert.ok(fr.text.includes('id="fr-go"') && fr.text.includes('發動配適搜尋'), '/fridge 必須有「發動配適搜尋」按鈕');
+    assert.ok(fr.text.includes('id="fr-go"') && fr.text.includes('看看能煮什麼'), '/fridge 必須有「看看能煮什麼」按鈕');
     assert.ok(fr.text.includes('id="fr-out"'), '/fridge 必須有 #fr-out 結果區');
     assert.ok(!fr.text.includes('排一週菜單') && !fr.text.includes('/week-menu'), '/fridge 不應再連到一週菜單');
   }
@@ -159,11 +181,11 @@ async function runTests() {
     assert.ok(!mn.text.includes('type="search"') && !mn.text.includes('id="dyn-finder"'), '/menu 不得放挑菜器或搜尋框');
   }
 
-  // /explore/basics：菜餚的秘密 › 2. 基礎構成（食材大類、調味料 id="seasonings"、刀工與基本做法、兩層分頁列）
+  // /explore/basics：料理學 › 2. 基礎構成（食材大類、調味料 id="seasonings"、刀工與基本做法、兩層分頁列）
   {
     const bs = await req('GET', '/explore/basics');
     assert.ok(bs.text.includes('id="explore-tabs"'), '/explore/basics 應有兩層分頁列');
-    assert.ok(bs.text.includes('id="ingredients"') && bs.text.includes('食材大類'));
+    assert.ok(bs.text.includes('id="ingredients"') && bs.text.includes('食材結構'));
     assert.ok(bs.text.includes('id="seasonings"') && bs.text.includes('調味料'));
     assert.ok(bs.text.includes('id="techniques"') && bs.text.includes('刀工與基本做法'));
     assert.ok(!/甲魚|田雞|青蛙/.test(bs.text), '/explore/basics 不可出現禁止詞');
@@ -177,12 +199,18 @@ async function runTests() {
       assert.equal(onDisk, renderExplorePage(pg), pg.file + ' 與 scripts/explore-pages.ts 產生的內容不一致，請重跑產生器');
       assert.ok(onDisk.includes('name="robots" content="noindex,nofollow"'), pg.file + ' 必須含 noindex');
       assert.ok(onDisk.includes('/assets/zd-1.2.1/fonts/fonts.css'), pg.file + ' 字型要沿用網站字型');
-      assert.ok(onDisk.includes('振達廚房 · 菜餚的秘密'), pg.file + ' title 應含「振達廚房 · 菜餚的秘密」');
+      assert.ok(onDisk.includes('振達廚房 · 料理學'), pg.file + ' title 應含「振達廚房 · 料理學」');
       assert.ok(onDisk.includes('id="explore-tabs"'), pg.file + ' 應含兩層分頁列');
       assert.ok(onDisk.includes('data-menu-count'), pg.file + ' 應含菜單卡徽章');
       assert.ok(!onDisk.includes('全部菜色') && !onDisk.includes('sb-back'), pg.file + ' 頂欄不應有「← 全部菜色」');
       for (const n of NAV_ITEMS) {
         assert.ok(onDisk.includes('href="' + n.href + '"') && onDisk.includes(n.label), pg.file + ' 頂欄缺 ' + n.label);
+      }
+      {
+        const navHtml = (onDisk.match(/<nav class="sb-nav"[\s\S]*?<\/nav>/) || [''])[0];
+        const labels = [...navHtml.matchAll(/<a class="sb-pill[^"]*"[^>]*>([^<]*)/g)].map((m) => m[1]);
+        assert.deepEqual(labels, ['食譜庫', '料理學', '清冰箱', '菜單卡', '登入／家庭同步'], pg.file + ' 頂欄順序與名稱不正確：' + labels.join('、'));
+        for (const old of ['菜餚', '好菜', '發動配適', '冰箱出菜', '菜餚總覽']) assert.ok(!onDisk.includes(old), pg.file + ' 不應殘留「' + old + '」');
       }
       assert.equal((onDisk.match(/aria-current="page"/g) || []).length, 1, pg.file + ' 頂欄只能有一個目前頁');
     }

@@ -30,7 +30,7 @@ export interface PageOptions {
   ogImage?: string;
   /** 加在 <body class="zd"> 後面的額外 class（例如食譜頁的 has-dock） */
   bodyClass?: string;
-  /** 放在頂欄正下方、主內容之前的 HTML（例如菜餚的秘密兩層分頁列） */
+  /** 放在頂欄正下方、主內容之前的 HTML（例如料理學兩層分頁列） */
   belowHeader?: string;
 }
 
@@ -43,16 +43,16 @@ export interface NavItem {
 
 // 頂部導覽：4 個主入口（另有帳號膠囊）。/explore/ 靜態三頁的頂欄（scripts/explore-pages.ts）共用這份清單。
 export const NAV_ITEMS: NavItem[] = [
-  { href: '/', label: '首頁' },
-  { href: '/fridge', label: '冰箱出菜' },
+  { href: '/', label: '食譜庫' },
+  { href: '/explore/', label: '料理學' },
+  { href: '/fridge', label: '清冰箱' },
   { href: '/menu', label: '菜單卡', badge: true },
-  { href: '/explore/', label: '菜餚的秘密' },
 ];
 
 export const NAV_BADGE_HTML = '<span class="nav-badge" data-menu-count hidden>0</span>';
 
 export function renderPage(opts: PageOptions): string {
-  const desc = opts.description || '成就一桌好菜，溫暖全家的胃';
+  const desc = opts.description || '一桌家常，溫暖日常';
   const navLinks = NAV_ITEMS.map((item) => {
     const cur = opts.activePath === item.href ? ' aria-current="page"' : '';
     return `<a class="top-conv" href="${item.href}"${cur}>${esc(item.label)}${item.badge ? NAV_BADGE_HTML : ''}</a>`;
@@ -102,7 +102,7 @@ export function renderPage(opts: PageOptions): string {
 </div></header>
 ${opts.belowHeader || ''}
 ${opts.body}
-<footer class="zd-footer">振達廚房・食譜｜食譜整理自公開來源，各頁底部附參考連結</footer>
+<footer class="zd-footer">振達廚房・職人飲食誌｜食譜整理自公開來源，各頁底部附參考連結</footer>
 <div id="zd-toast" class="zd-toast" role="status" aria-live="polite" hidden></div>
 <script src="/app/common.js"></script>
 ${scripts}

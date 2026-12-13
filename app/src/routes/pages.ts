@@ -129,7 +129,7 @@ export function registerPageRoutes(router: Router): void {
   router.get('/new.html', () => redirect('/', 301));
   router.get('/new', () => redirect('/', 301));
   router.get('/conversions.html', () => redirect('/conversions', 301));
-  // v2：買菜清單與一週菜單併進「菜單卡」，調味料搬進「菜餚的秘密 › 基礎構成」
+  // v2：買菜清單與一週菜單併進「菜單卡」，調味料搬進「料理學 › 基礎構成」
   for (const old of ['/shopping', '/shopping.html', '/week-menu', '/week-menu.html']) router.get(old, () => redirect('/menu', 301));
   for (const old of ['/seasonings', '/seasonings.html']) router.get(old, () => redirect('/explore/basics#seasonings', 301));
 
@@ -187,12 +187,12 @@ export function registerPageRoutes(router: Router): void {
 
     const body = `<main class="wrap">
 <header class="hero card home-hero">
-  <p class="zd-kicker">${facetsMeta.total} 道代表菜</p>
+  <p class="zd-kicker">${facetsMeta.total} 道家常菜</p>
   <h1 class="dish-name">今天做哪一道？</h1>
-  <p class="intro">台灣家庭的日常菜，從白菜滷、三杯雞到義大利麵。每道都有材料、購物清單、流程圖、步驟計時與個人做菜筆記。</p>
+  <p class="intro">從白菜滷、三杯雞到一盤義大利麵，都是台灣家庭餐桌上的日常。每道都附材料、購物清單、流程圖、步驟計時與你的做菜筆記。</p>
 </header>
-<section class="finder card" id="dyn-finder" aria-label="找菜">
-  <label class="finder-h" for="q">找菜</label>
+<section class="finder card" id="dyn-finder" aria-label="尋味">
+  <label class="finder-h" for="q">尋味</label>
   <div class="search-row">
     <input id="q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="輸入菜名、別名、變化做法、食材或拼音，例如：高麗菜、可樂雞翅、luroufan">
     <button type="button" class="search-clear" id="q-clear" hidden>清除</button>
@@ -378,8 +378,8 @@ ${convDialog}
     const body = `<main class="wrap mc-main" id="mc-app">
 <header class="hero card">
   <p class="zd-kicker">菜單卡${auth ? `・${esc(auth.household.name)}共享` : ''}</p>
-  <h1 class="dish-name">今天要煮哪幾道？</h1>
-  <p class="intro">在首頁或食譜頁按「加入菜單卡」，這裡就會把挑好的菜整理成一張採買清單，相同的食材自動合併、依賣場分區。${
+  <h1 class="dish-name">這一餐，想煮哪幾道？</h1>
+  <p class="intro">在食譜庫或食譜頁按「加入菜單卡」，這裡會把挑好的菜收成一張採買清單，相同的食材自動合併，依賣場分區排好。${
     auth
       ? '菜單卡已啟用家庭雲端同步：家人用各自的手機打勾，這裡會一起更新。'
       : `目前存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能和家人共用同一張菜單卡。`
@@ -388,20 +388,20 @@ ${convDialog}
 
 <section class="card mc-card" id="mc-dishes" aria-labelledby="mc-dishes-h">
   <div class="app-between">
-    <h2 class="finder-h" id="mc-dishes-h">已挑的菜<span class="sl-n" id="mc-n"></span></h2>
+    <h2 class="finder-h" id="mc-dishes-h">這次要煮的<span class="sl-n" id="mc-n"></span></h2>
     <button type="button" class="zd-btn zd-btn--secondary" id="mc-clear" hidden>清空菜單卡</button>
   </div>
   <div class="mc-empty" id="mc-empty" hidden>
-    <p class="finder-tip">菜單卡還是空的。先到首頁挑幾道想煮的菜，按「加入菜單卡」就會出現在這裡。</p>
-    <a class="zd-btn zd-btn--primary" href="/">到首頁挑菜</a>
+    <p class="finder-tip">菜單卡還是空的。先到食譜庫挑幾道想煮的菜，按「加入菜單卡」就會出現在這裡。</p>
+    <a class="zd-btn zd-btn--primary" href="/">到食譜庫挑菜</a>
   </div>
-  <ul class="mc-list" id="mc-list" aria-label="已挑的菜"></ul>
+  <ul class="mc-list" id="mc-list" aria-label="這次要煮的"></ul>
   <p class="zd-small" id="mc-status" role="status" aria-live="polite"></p>
 </section>
 
 <section class="card mc-card" id="mc-shop" aria-labelledby="mc-shop-h">
   <div class="app-between">
-    <h2 class="finder-h" id="mc-shop-h">要買的材料<span class="sl-n" id="mc-shopn"></span></h2>
+    <h2 class="finder-h" id="mc-shop-h">採買清單<span class="sl-n" id="mc-shopn"></span></h2>
     <span class="zd-small" id="mc-sync-meta"></span>
   </div>
   <p class="finder-tip" id="mc-scale" hidden></p>
@@ -414,18 +414,18 @@ ${convDialog}
   </details>
 
   <div class="app-custom-box" id="mc-custom-box">
-    <h3 class="ing-h">其他日用品／自訂採買項目</h3>
+    <h3 class="ing-h">另外要添購的</h3>
     <form id="mc-custom-form" class="app-inline-form">
       <input type="text" id="mc-custom-name" class="app-input" placeholder="例如：鮮奶、衛生紙、奇異果" maxlength="80" required>
       <input type="text" id="mc-custom-qty" class="app-input app-input-sm" placeholder="數量（選填）" maxlength="40">
-      <button type="submit" class="zd-btn zd-btn--primary">加入項目</button>
+      <button type="submit" class="zd-btn zd-btn--primary">加進去</button>
     </form>
     <ul class="shop-list" id="mc-custom-list"></ul>
   </div>
 
   <div class="sl-restock" id="mc-restock" hidden>
     <p class="finder-tip" id="mc-restock-msg"></p>
-    <button type="button" class="zd-btn zd-btn--primary" id="mc-restock-btn">買好了，把生鮮放進冰箱</button>
+    <button type="button" class="zd-btn zd-btn--primary" id="mc-restock-btn">買齊了，生鮮入庫</button>
   </div>
 
   <div class="shop-actions">
@@ -447,13 +447,13 @@ ${convDialog}
     );
   });
 
-  // 4. 冰箱出菜：先把冰箱裡有的食材記在資料表，按「發動配適搜尋」才比對
+  // 4. 清冰箱：先把冰箱裡有的食材記在資料表，按「發動配適搜尋」才比對
   router.get('/fridge', async ({ auth }) => {
     const body = `<main class="wrap">
 <header class="hero card">
-  <p class="zd-kicker">冰箱出菜${auth ? `・${esc(auth.household.name)}共享庫存` : ''}</p>
+  <p class="zd-kicker">清冰箱${auth ? `・${esc(auth.household.name)}共享庫存` : ''}</p>
   <h1 class="dish-name">冰箱裡有什麼？</h1>
-  <p class="intro">把手邊的肉、魚、蛋、豆腐、主食和主要蔬菜記在下面的清單，按「發動配適搜尋」，就會列出現在能直接開煮、只缺 1 樣、缺 2 樣的菜，還會告訴你缺的是什麼。${
+  <p class="intro">把手邊的肉、魚、蛋、豆腐、主食和主要蔬菜記在下面的清單，按「看看能煮什麼」，就會列出現在能直接開煮、只缺 1 樣、缺 2 樣的菜，還會告訴你缺的是什麼。${
     auth ? '冰箱清單會自動雲端保存，全家同步。' : '清單先存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能全家共用、換手機也在。'
   }</p>
 </header>
@@ -471,12 +471,12 @@ ${convDialog}
     <p class="finder-tip" id="fr-haveempty">冰箱還是空的，先加幾樣食材吧。</p>
     <div class="zd-table-wrap card fr-table-wrap">
       <table class="zd-table fr-table" id="fr-table">
-        <thead><tr><th scope="col">冰箱裡的食材</th><th scope="col" class="fr-th-act">操作</th></tr></thead>
+        <thead><tr><th scope="col">現有食材</th><th scope="col" class="fr-th-act">操作</th></tr></thead>
         <tbody id="fr-tbody"></tbody>
       </table>
     </div>
     <div class="shop-actions fr-go-row">
-      <button type="button" class="zd-btn zd-btn--primary fr-go" id="fr-go">發動配適搜尋</button>
+      <button type="button" class="zd-btn zd-btn--primary fr-go" id="fr-go">看看能煮什麼</button>
       <button type="button" class="zd-btn zd-btn--secondary" id="fr-clear" hidden>全部清空</button>
     </div>
   </section>
@@ -486,7 +486,7 @@ ${convDialog}
 
     return html(
       renderPage({
-        title: '冰箱出菜｜振達廚房',
+        title: '清冰箱｜振達廚房',
         activePath: '/fridge',
         auth,
         body,

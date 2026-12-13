@@ -1,4 +1,4 @@
-/* 冰箱出菜：上半部是「我的冰箱」食材資料表，按「發動配適搜尋」才比對，下半部用首頁同一份菜色卡片列出結果。
+/* 清冰箱：上半部是「我的冰箱」食材資料表，按「看看能煮什麼」才比對，下半部用首頁同一份菜色卡片列出結果。
  * 食材比對規則在 /assets/fridge.js（ZDFridge）；卡片在 /app/common.js（ZDApp.cardHtml）。
  * 登入：冰箱清單存家庭雲端（/api/fridge/state）；未登入：存這支瀏覽器 localStorage（zd_fridge_v2）。 */
 (function () {
@@ -11,7 +11,7 @@
   var q = $('fr-q'), sug = $('fr-sug'), msg = $('fr-msg'), tbody = $('fr-tbody'), out = $('fr-out');
   var data = null;
   var chosen = [];            // 冰箱裡的食材（entries 的編號）
-  var results = null;         // 上次「發動配適搜尋」的結果：[{d, miss}]，依 直接開煮 → 缺 1 樣 → 缺 2 樣
+  var results = null;         // 上次「看看能煮什麼」的結果：[{d, miss}]，依 直接開煮 → 缺 1 樣 → 缺 2 樣
   var shown = 0;
   var stale = false;          // 食材有變動、結果還是舊的
   var cardCache = {};         // slug → /api/recipes 回傳的卡片資料
@@ -138,7 +138,7 @@
     out.textContent = '';
     if (!results) return;
     if (!results.list.length) {
-      var p = el('p', 'card fr-card', '用這幾樣還找不到只缺兩樣以內的菜。多加幾樣食材，或換個主食材再按一次「發動配適搜尋」。');
+      var p = el('p', 'card fr-card', '用這幾樣還找不到只缺兩樣以內的菜。多加幾樣食材，或換個主食材再按一次「看看能煮什麼」。');
       p.id = 'fr-none';
       out.appendChild(p);
       return;
@@ -148,7 +148,7 @@
     var head = el('p', 'result-n', '找到 ' + results.list.length + ' 道：可直接開煮 ' + cnt[0] + ' 道、缺 1 樣 ' + cnt[1] + ' 道、缺 2 樣 ' + cnt[2] + ' 道');
     head.id = 'fr-count';
     sec.appendChild(head);
-    var staleP = el('p', 'finder-tip fr-stale', '冰箱食材有變動，結果可能已經不準，請再按一次「發動配適搜尋」。');
+    var staleP = el('p', 'finder-tip fr-stale', '冰箱食材有變動，結果可能已經不準，請再按一次「看看能煮什麼」。');
     staleP.id = 'fr-stale';
     staleP.hidden = true;
     sec.appendChild(staleP);
@@ -210,10 +210,10 @@
     q.focus();
   }
 
-  // ---------- 發動配適搜尋 ----------
+  // ---------- 看看能煮什麼 ----------
   async function go() {
     if (!chosen.length) {
-      msg.textContent = '冰箱還是空的，先加入幾樣食材再按「發動配適搜尋」。';
+      msg.textContent = '冰箱還是空的，先加入幾樣食材再按「看看能煮什麼」。';
       out.textContent = '';
       results = null;
       return;

@@ -12,9 +12,9 @@ import { esc } from '../src/lib/escape.ts';
 import { renderExploreTabs, type ExploreTab } from '../src/lib/explore_tabs.ts';
 
 export const EXPLORE_PAGES = [
-  { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '看懂菜系：前導總覽｜振達廚房 · 菜餚的秘密' },
-  { id: 'cn8', file: 'cn8.html', script: 'page-cn8.js', title: '中華八大菜系互動地圖｜振達廚房 · 菜餚的秘密' },
-  { id: 'west20', file: 'west20.html', script: 'page-west20.js', title: '歐美與其他 20 菜系互動地圖｜振達廚房 · 菜餚的秘密' },
+  { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '看懂菜系：前導總覽｜振達廚房 · 料理學' },
+  { id: 'cn8', file: 'cn8.html', script: 'page-cn8.js', title: '中華八大菜系互動地圖｜振達廚房 · 料理學' },
+  { id: 'west20', file: 'west20.html', script: 'page-west20.js', title: '歐美與其他 20 菜系互動地圖｜振達廚房 · 料理學' },
 ] as const;
 
 export function renderSiteBar(): string {

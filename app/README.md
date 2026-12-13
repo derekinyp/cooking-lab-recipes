@@ -9,9 +9,9 @@
 - **圖片與字型**：`app/scripts/prepare-assets.mjs` 直接從 `site/static/` 複製進 Workers Static Assets 免費託管（靜態請求免費無上限、免開 R2、免綁信用卡）。
 - **四主入口（v2 精簡聚焦改版）**：
   - **首頁（`/`）**：全站唯一逛菜挑菜入口，支援關鍵字、別名、變化做法、分類篩選、家常精選、收藏與分頁。
-  - **冰箱出菜（`/fridge`）**：維護「我的冰箱」食材資料表，按下「發動配適搜尋」比對可直接開煮／缺 1 樣／缺 2 樣的菜色。
+  - **清冰箱（`/fridge`）**：維護「我的冰箱」食材資料表，按下「發動配適搜尋」比對可直接開煮／缺 1 樣／缺 2 樣的菜色。
   - **菜單卡（`/menu`）**：像購物車一樣管理已挑菜色與各自份數，自動合併依賣場分區的採買清單；沿用 `shopping_state`／`shopping_state_ext` 與 `shopping_custom_items`（未登入存在 `localStorage`）。舊網址 `/shopping`、`/shopping.html`、`/week-menu`、`/week-menu.html` 均 301 轉址至此。
-  - **菜餚的秘密（`/explore/`）**：兩層分頁列整合「1. 總覽」（前導總覽、中華八大、世界二十大三靜態頁，由 `scripts/explore-pages.ts` 同步頂欄）與「2. 基礎構成」（`/explore/basics`，D1 只讀呈現食材大類、調味料與刀工基本做法）。舊網址 `/seasonings`、`/seasonings.html` 301 轉址至 `/explore/basics#seasonings`。
+  - **料理學（`/explore/`）**：兩層分頁列整合「1. 總覽」（前導總覽、中華八大、世界二十大三靜態頁，由 `scripts/explore-pages.ts` 同步頂欄）與「2. 基礎構成」（`/explore/basics`，D1 只讀呈現食材大類、調味料與刀工基本做法）。舊網址 `/seasonings`、`/seasonings.html` 301 轉址至 `/explore/basics#seasonings`。
   - **食譜詳頁（`/recipes/:slug`）**：純動態套版（`src/lib/recipe_detail.ts`），附 900px 斷點三鍵廚房工具列（螢幕恆亮／收藏／加入菜單卡）、量匙換算彈窗（`/conversions` 保留直連）、單菜購物清單、流程圖、步驟計時器與個人做菜日誌。
 - **多帳號與家庭群組**：
   - **家庭共享**（同一個家庭邀請碼的成員即時同步）：菜單卡（含採買清單與自訂項目）、冰箱庫存。

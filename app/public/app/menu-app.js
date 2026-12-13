@@ -135,7 +135,7 @@
       if (shopCountEl) shopCountEl.textContent = '';
       if (scaleEl) scaleEl.hidden = true;
       if (groupsEl) {
-        groupsEl.innerHTML = '<p class="finder-tip">菜單卡目前沒有菜色；先到<a href="/">首頁</a>挑幾道菜，就會自動整理出採買清單。</p>';
+        groupsEl.innerHTML = '<p class="finder-tip">菜單卡目前沒有菜色；先到<a href="/">食譜庫</a>挑幾道菜，就會自動整理出採買清單。</p>';
       }
       if (stapBox) stapBox.hidden = true;
       if (stapListEl) stapListEl.innerHTML = '';
