@@ -862,6 +862,88 @@ def main() -> int:
 
             run_case("i. 角標定寬、跨頁同步與 Service Worker", case_i)
 
+            # ----------------------------------------------------------------
+            # j. 頂欄內層與主內容欄左右切齊（1920×1080）、1024／1280／390 頂欄不換行不擠壓
+            # ----------------------------------------------------------------
+            ALIGN_JS = """() => {
+              const q = (s) => document.querySelector(s);
+              const R = (e) => { const b = e.getBoundingClientRect(); return [b.left, b.right]; };
+              const wrap = q('main.wrap'), wc = getComputedStyle(wrap), wb = wrap.getBoundingClientRect();
+              const brand = q('.zd-top-brand').getBoundingClientRect();
+              const acct = q('.top-acct').getBoundingClientRect();
+              const pills = [...document.querySelectorAll('.zd-top-nav .zd-top-pill')];
+              const pillTops = new Set(pills.map((e) => Math.round(e.getBoundingClientRect().top)));
+              const clipped = pills.filter((e) => { const cs = getComputedStyle(e); const clips = cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis'; return clips && e.scrollWidth > e.clientWidth + 1; }).map((e) => e.textContent.trim());
+              const nav = q('.zd-top-nav').getBoundingClientRect();
+              return {
+                bar: R(q('.zd-top')), topIn: R(q('.zd-top-in')), wrap: R(wrap),
+                brandL: brand.left, acctR: acct.right,
+                contentL: wb.left + parseFloat(wc.paddingLeft),
+                contentR: wb.right - parseFloat(wc.paddingRight),
+                pillRows: pillTops.size, clipped,
+                brandNavOverlap: brand.right > nav.left + 0.5 && Math.abs(brand.top - nav.top) < 20,
+                navAcctOverlap: nav.right > acct.left + 0.5 && Math.abs(nav.top - acct.top) < 20,
+                overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+                badge: (() => { const b = q('[data-menu-count]'); return b && !b.hidden ? b.textContent.trim() : '0'; })(),
+              };
+            }"""
+            LOGIN_MOCK = """() => { const a = document.querySelector('.top-acct'); a.classList.add('is-in'); a.innerHTML = '<span class="top-acct-avatar" aria-hidden="true">振<span class="top-acct-dot" aria-hidden="true"></span></span><span class="top-acct-name">振達的家庭廚房</span>'; }"""
+
+            def case_j():
+                paths = ["/", "/explore/", "/explore/cn8.html", "/explore/west20.html", "/explore/basics", "/fridge", "/menu", "/recipes/sanbei_ji"]
+                sizes = [(1920, 1080), (1280, 800), (1024, 768), (390, 844)]
+                for (w, h) in sizes:
+                    ctx = browser.new_context(
+                        viewport={"width": w, "height": h},
+                        is_mobile=(w == 390), has_touch=(w == 390), locale="zh-TW",
+                    )
+                    ctx.add_init_script(WAKELOCK_STUB)
+                    page = ctx.new_page()
+                    errs = attach_error_tracker(page)
+                    try:
+                        # 先在首頁加入 3 道菜，讓菜單卡角標出現
+                        page.goto(f"{BASE}/", wait_until="load")
+                        wait_ready(page)
+                        page.wait_for_selector("[data-menu-add]")
+                        btns = page.locator("[data-menu-add]")
+                        for i in range(3):
+                            btns.nth(i).click()
+                        page.wait_for_timeout(200)
+                        for login in (False, True):
+                            for path_str in paths:
+                                page.goto(f"{BASE}{path_str}", wait_until="load")
+                                wait_ready(page, extra_ms=100)
+                                if login:
+                                    page.evaluate(LOGIN_MOCK)
+                                m = page.evaluate(ALIGN_JS)
+                                tag = f"{w}×{h} {'登入' if login else '未登入'} {path_str}"
+                                assert m["badge"] == "3", f"{tag} 菜單卡角標應為 3，實得 {m['badge']}"
+                                assert abs(m["bar"][0]) <= 0.5 and abs(m["bar"][1] - w) <= 0.5, f"{tag} 頂欄背景條應滿版：{m['bar']}"
+                                assert abs(m["topIn"][0] - m["wrap"][0]) <= 1 and abs(m["topIn"][1] - m["wrap"][1]) <= 1, (
+                                    f"{tag} 頂欄內層 {m['topIn']} 未與主內容欄 {m['wrap']} 左右切齊"
+                                )
+                                assert abs(m["brandL"] - m["contentL"]) <= 1, f"{tag} Logo 左緣 {m['brandL']} 未對齊內容左緣 {m['contentL']}"
+                                if not (path_str.startswith("/recipes/") and 900 <= w <= 1120):
+                                    assert abs(m["acctR"] - m["contentR"]) <= 1, f"{tag} 登入鈕右緣 {m['acctR']} 未對齊內容右緣 {m['contentR']}"
+                                assert m["pillRows"] == 1, f"{tag} 頂欄 4 主入口換行"
+                                assert not m["clipped"], f"{tag} 頂欄文字被截斷：{m['clipped']}"
+                                assert not m["brandNavOverlap"] and not m["navAcctOverlap"], f"{tag} 頂欄元素互相擠壓"
+                                assert not m["overflowX"], f"{tag} 出現橫向捲動"
+                                if w >= 761:
+                                    tops = page.evaluate("() => [...document.querySelectorAll('.zd-top-in > *')].map(e => Math.round(e.getBoundingClientRect().top))")
+                                    assert max(tops) - min(tops) <= 4, f"{tag} 桌機頂欄不應換成兩行：{tops}"
+                        # 清掉菜單卡，避免影響其他情境
+                        page.goto(f"{BASE}/", wait_until="load")
+                        wait_ready(page)
+                        btns = page.locator("[data-menu-add]")
+                        for i in range(3):
+                            btns.nth(i).click()
+                        assert not errs, f"{w}×{h} 有 JS 錯誤：{errs}"
+                    finally:
+                        ctx.close()
+
+            run_case("j. 頂欄內層對齊主內容欄（1920）與 1024／1280／390 不換行", case_j)
+
             browser.close()
     finally:
         proc.terminate()

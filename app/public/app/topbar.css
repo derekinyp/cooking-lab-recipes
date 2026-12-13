@@ -13,6 +13,8 @@
 .zd-top-in {
   box-sizing: border-box;
   width: 100%;
+  /* 內層收進與下方主內容欄 main.wrap（site.css：max-width 960px）相同的置中寬度；深綠背景條仍滿版 */
+  max-width: 960px;
   margin: 0 auto;
   padding: 10px 24px;
   display: flex;
@@ -226,6 +228,19 @@
 .zd-top a:focus-visible {
   outline: 3px solid #b8c8ae;
   outline-offset: 2px;
+}
+
+/* /explore/ 靜態三頁（body 不帶 .zd）主內容欄 main.wrap 為 max-width 1240px（atlas-theme.css），頂欄內層跟著放寬 */
+body:not(.zd) .zd-top-in {
+  max-width: 1240px;
+}
+
+/* /explore/ 靜態三頁手機（≤600px）主內容左右留白 14px，頂欄內層同步 */
+@media (max-width: 600px) {
+  body:not(.zd) .zd-top-in {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
 }
 
 @media (max-width: 960px) {
