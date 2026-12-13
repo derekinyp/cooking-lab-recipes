@@ -156,6 +156,7 @@ export interface DetailData {
   burners?: string;
   cooker?: number;
   two?: TwoData;
+  /** 舊資料裡的「上桌」小段（網站已不顯示，欄位保留是為了相容同步進來的資料） */
   serving?: string[];
   notes?: NotesData;
   also?: [string, string][];
@@ -326,7 +327,8 @@ function shoppingHtml(groups: ShopGroup[]): string {
   return (
     '<div class="card shop"><div class="shop-groups">' + out.join('') + '</div>' +
     '<div class="shop-actions"><button type="button" class="zd-btn zd-btn--secondary copy-shop">複製清單</button><span class="shop-msg" role="status" aria-live="polite"></span></div>' +
-    '<p class="zd-small">同一樣材料在不同步驟用到的量已經加總；選幾人份也會一起換算。複製清單只會帶走還沒打勾的項目。肉、魚請攤商或看包裝上的重量，不用秤。</p></div>'
+    '<p class="zd-small">同一樣材料在不同步驟用到的量已經加總；選幾人份也會一起換算。複製清單只會帶走還沒打勾的項目。肉、魚請攤商或看包裝上的重量，不用秤。</p>' +
+    '<p class="zd-small shop-menu-hint">想一次買好幾道菜？加入菜單卡，在菜單卡看合併清單。</p></div>'
   );
 }
 
@@ -553,14 +555,6 @@ function cookHtml(d: DetailData): string {
 
 // ------------------------------------------------------------------ 其餘段落
 
-function servingHtml(lis: string[] | undefined): string {
-  if (!lis || lis.length === 0) return '';
-  return (
-    '<section class="block" aria-labelledby="sv-h"><h2 class="h2" id="sv-h">上桌：成品該有的樣子</h2>' +
-    `<ul class="card plain-list">${lis.map((x) => `<li>${pyEsc(x)}</li>`).join('')}</ul></section>`
-  );
-}
-
 function notesHtml(nt: NotesData | undefined): string {
   if (!nt) return '';
   let parts = '';
@@ -672,9 +666,9 @@ export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): stri
     `  ${prep}`,
     `  <nav class="jump" aria-label="跳到">${jump}</nav>`,
     '</header>',
-    '<section class="block" aria-labelledby="ing-h"><h2 class="h2" id="ing-h">準備材料</h2>',
+    '<section class="block" aria-labelledby="ing-h"><div class="h2-row"><h2 class="h2" id="ing-h">準備材料</h2><button type="button" class="zd-btn zd-btn--secondary conv-btn" id="btn-conv" aria-haspopup="dialog" aria-controls="conv-dialog">量匙換算</button></div>',
     `  <div class="scale" role="group" aria-label="要做幾人份"><span class="scale-k">份量</span>${scaleBtns}</div>`,
-    '  <p class="zd-small scale-note">選幾人份會一起換算材料和購物清單；火候和時間不變，份量變多時記得換大一點的鍋。公克數旁的「約…」是不用秤也能抓的目測量，<a href="/conversions">看量匙換算</a>。</p>',
+    '  <p class="zd-small scale-note">選幾人份會一起換算材料和購物清單；火候和時間不變，份量變多時記得換大一點的鍋。公克數旁的「約…」是不用秤也能抓的目測量，<button type="button" class="linkish" data-open-conv>看量匙換算</button>。</p>',
     `  ${ingredientsHtml(d.ings)}`,
     '</section>',
     `${twoHtml(d.two)}`,
@@ -687,7 +681,6 @@ export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): stri
     '  <p class="lead steps-lead">做完一步就打勾，下一步會自動展開；點步驟名稱可以展開或收起。</p>',
     `  ${cookHtml(d)}`,
     '</section>',
-    `${servingHtml(d.serving)}`,
     `${notesSection}`,
     `<section class="block" aria-labelledby="src-h"><h2 class="h2" id="src-h">參考食譜</h2><div class="card notes">${sourcesHtml(d.srcs)}<p class="zd-small">本頁做法整理自以上公開食譜，份量與時間已依家庭廚房調整。</p></div></section>`,
     `${alsoHtml(d.also)}${likeHtml(d.like)}`,

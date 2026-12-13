@@ -37,22 +37,16 @@ let total = 0;
 // 設計規範 zd-1.2.1（tokens.css、components.css、Noto Sans TC / Figtree 字型子集）
 total += copyRecursive(path.join(ROOT_DIR, 'site', 'assets', 'zd-1.2.1'), path.join(DEST, 'zd-1.2.1'));
 
-// 既有樣式、拼音表、純演算法模組（shopping.js / fridge.js / weekly.js / find.js / nav.js）
+// 既有樣式與 Worker 頁面實際會載入的純演算法模組（shopping.js：買菜合併；fridge.js：冰箱比對；nav.js：導覽列）
 const staticFiles = [
   'site.css',
-  'pinyin.json',
-  'find.js',
   'shopping.js',
   'fridge.js',
-  'weekly.js',
   'nav.js',
 ];
 for (const f of staticFiles) {
   total += copyRecursive(path.join(ROOT_DIR, 'site', 'static', f), path.join(DEST, f));
 }
-
-// Fuse.js
-total += copyRecursive(path.join(ROOT_DIR, 'site', 'vendor', 'fuse.min.js'), path.join(DEST, 'fuse.min.js'));
 
 // 圖示與食譜照片（WebP 原圖、縮圖與 LINE 分享用 .og.jpg 都在 site/static/photos，免 R2、免綁信用卡）
 total += copyRecursive(path.join(ROOT_DIR, 'site', 'static', 'icons'), path.join(DEST, 'icons'));

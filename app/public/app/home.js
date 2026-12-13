@@ -113,30 +113,6 @@
     state.page = Math.max(1, Number(p.get('page') || 1) || 1);
   }
 
-  function cardHtml(d) {
-    var thumb = d.thumb_url
-      ? '<img class="dc-photo" src="' + ZDApp.esc(d.thumb_url) + '" width="640" height="480" alt="' + ZDApp.esc(d.name) + '" decoding="async" loading="lazy">'
-      : '';
-    var badges = '';
-    if (d.is_favorite) badges += ' ★';
-    var pick = (d.collections || []).indexOf('家常精選') >= 0 ? '<span class="zd-signal tag tag-pick">家常精選</span>' : '';
-    if (d.cook_count > 0) badges += ' ・煮過 ' + d.cook_count + ' 次';
-    var kicker = d.region_label + (d.course ? '・' + d.course : '') + badges;
-    var meta = d.card_meta + (d.variant_count > 0 ? '・含 ' + d.variant_count + ' 種變化做法' : '');
-    return (
-      '<li class="dish-card card' + (d.has_photo ? ' has-photo' : '') + '" data-slug="' + ZDApp.esc(d.slug) + '">' +
-      '<a href="/recipes/' + ZDApp.esc(d.slug) + '">' +
-      thumb +
-      '<p class="zd-kicker">' + ZDApp.esc(kicker) + '</p>' +
-      '<h2 class="h2 dc-name">' + ZDApp.esc(d.name) + '</h2>' +
-      '<p class="dc-tag">' + ZDApp.tagHtml(d.time_tag) + pick + '</p>' +
-      '<p class="dc-intro">' + ZDApp.esc(d.card_text) + '</p>' +
-      '<p class="zd-small dc-meta">' + ZDApp.esc(meta) + '</p>' +
-      '<p class="zd-small dc-hit"' + (d.why ? '' : ' hidden') + '>' + ZDApp.esc(d.why || '') + '</p>' +
-      '</a></li>'
-    );
-  }
-
   function renderPager(page, totalPages) {
     if (totalPages <= 1) {
       pagerEl.innerHTML = '';
@@ -170,8 +146,17 @@
       history.replaceState(null, '', qs ? '/?' + qs : '/');
     }
     try {
-      var data = await ZDApp.api('/api/recipes?' + params.toString());
-      grid.innerHTML = data.items.map(cardHtml).join('');
+      // 「只看我的收藏」：登入看帳號收藏；未登入看這支手機上收藏的菜（用 slugs 指定）
+      var apiParams = new URLSearchParams(params);
+      if (favBox && favBox.checked && !ZDApp.isLoggedIn()) {
+        apiParams.delete('fav');
+        apiParams.set('slugs', ZDApp.favLocal.list().join(','));
+      }
+      var data = await ZDApp.api('/api/recipes?' + apiParams.toString());
+      grid.innerHTML = data.items.map(function (d) {
+        return ZDApp.cardHtml(d);
+      }).join('');
+      ZDApp.syncMenuButtons(grid);
       noneEl.hidden = data.total > 0;
       resN.textContent = '找到 ' + data.total + ' 道（第 ' + data.page + ' / ' + data.totalPages + ' 頁）';
       var nSel = boxes.filter(function (b) {

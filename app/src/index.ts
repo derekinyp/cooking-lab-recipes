@@ -1,12 +1,11 @@
 import { getAuthContext } from './lib/auth.ts';
 import { json, redirect, Router } from './lib/router.ts';
-import { registerAnalyticsRoutes } from './routes/analytics.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
+import { registerExploreRoutes } from './routes/explore.ts';
 import { registerFridgeRoutes } from './routes/fridge.ts';
 import { registerPageRoutes } from './routes/pages.ts';
 import { registerRecipeRoutes } from './routes/recipes.ts';
 import { registerShoppingRoutes } from './routes/shopping.ts';
-import { registerWeeklyRoutes } from './routes/weekly.ts';
 import type { Env } from './types.ts';
 
 function buildRouter(): Router {
@@ -14,9 +13,8 @@ function buildRouter(): Router {
   registerAuthRoutes(router);
   registerRecipeRoutes(router);
   registerShoppingRoutes(router);
-  registerWeeklyRoutes(router);
   registerFridgeRoutes(router);
-  registerAnalyticsRoutes(router);
+  registerExploreRoutes(router);
   registerPageRoutes(router);
   return router;
 }

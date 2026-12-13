@@ -81,7 +81,10 @@ const env: Env = {
     async fetch(input: RequestInfo | URL): Promise<Response> {
       const u = new URL(typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url);
       const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
-      const full = path.resolve(PUBLIC_DIR, rel);
+      let full = path.resolve(PUBLIC_DIR, rel);
+      if (full.startsWith(PUBLIC_DIR) && fs.existsSync(full) && fs.statSync(full).isDirectory()) {
+        full = path.join(full, 'index.html');
+      }
       if (!full.startsWith(PUBLIC_DIR) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
         return new Response('Not Found', { status: 404 });
       }

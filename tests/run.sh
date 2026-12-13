@@ -67,6 +67,8 @@ run test_shopping_cards.py  python3 tests/test_shopping_cards.py
 run test_also_like.py       python3 tests/test_also_like.py
 run test_stable_ids.py       python3 tests/test_stable_ids.py
 run test_explore_links.py   python3 tests/test_explore_links.py
+run prepare_app_assets      npm --prefix app run prepare:assets
+run pw_site_v2.py           python3 tests/pw_site_v2.py
 run test_gate_freeze.py     python3 tests/test_gate_freeze.py
 if [ -f /workspace/cooking-system/pipeline/tools/lint_recipe.py ]; then
   run "lint_recipe.py --published" python3 /workspace/cooking-system/pipeline/tools/lint_recipe.py --published --site "$ROOT" --vocab "$ROOT/vocab"

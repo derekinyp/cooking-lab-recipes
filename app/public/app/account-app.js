@@ -99,7 +99,7 @@
       '<button type="button" class="zd-btn zd-btn--secondary" id="btn-logout">登出</button></div>' +
       switchHtml +
       '<hr class="app-hr">' +
-      '<p class="app-label">家庭邀請碼（分享給家人註冊或加入即可共用買菜清單、一週菜單與冰箱）：</p>' +
+      '<p class="app-label">家庭邀請碼（分享給家人註冊或加入即可共用菜單卡與冰箱）：</p>' +
       '<div class="app-row"><span class="app-invite-code" id="inv-code">' + ZDApp.esc(hh.invite_code) + '</span>' +
       '<button type="button" class="zd-btn zd-btn--secondary" id="btn-copy-inv">複製邀請碼</button>' +
       (hh.role === 'owner' ? '<button type="button" class="zd-btn zd-btn--secondary" id="btn-rot-inv">重新產生</button>' : '') +

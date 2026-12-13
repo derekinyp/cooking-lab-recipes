@@ -19,12 +19,9 @@
     var host = document.getElementById('atlas-top');
     var cur = host.getAttribute('data-page');
     var p = PAGES.filter(function (x) { return x.id === cur; })[0] || PAGES[0];
-    host.innerHTML = '<header class="top"><div class="wrap"><div class="top-in"><div><div class="eyebrow">振達廚房 · 菜系研究</div>' +
+    host.innerHTML = '<header class="top"><div class="wrap"><div class="top-in"><div><div class="eyebrow">振達廚房 · 菜餚的秘密</div>' +
       '<h1>' + esc(p.title) + '</h1><p class="sub">' + esc(p.sub) + '</p></div>' +
-      '<button type="button" class="top-btn" data-open-glossary>烹調詞彙小字典</button></div>' +
-      '<nav class="tabs" aria-label="菜系研究分頁">' + PAGES.map(function (x) {
-        return '<a href="' + x.href + '"' + (x.id === cur ? ' aria-current="page"' : '') + '>' + esc(x.tab) + '</a>';
-      }).join('') + '</nav></div></header>';
+      '<button type="button" class="top-btn" data-open-glossary>烹調詞彙小字典</button></div></div></header>';
   }
 
   var G = null, RE = null, BY = {};
@@ -132,9 +129,22 @@
     var nav = document.getElementById('sb-nav'); if (!nav) return;
     var cur = nav.querySelector('[aria-current="page"]');
     if (cur && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    // 菜單卡數量徽章：未登入讀本機 zd_menu_card_v1；已登入讀家庭共享的菜單卡（只讀，不寫入）
+    function setBadge(n) {
+      nav.querySelectorAll('[data-menu-count]').forEach(function (b) { b.textContent = String(n); b.hidden = !(n > 0); });
+    }
+    function localCount() {
+      try { var m = JSON.parse(localStorage.getItem('zd_menu_card_v1') || 'null'); return m && Array.isArray(m.slugs) ? m.slugs.length : 0; } catch (e) { return 0; }
+    }
+    setBadge(localCount());
     fetch('/api/auth/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       var a = nav.querySelector('.sb-acct');
-      if (d && d.authenticated && d.user && d.household && a) { a.textContent = d.user.display_name + '・' + d.household.name; a.classList.add('is-in'); }
+      if (d && d.authenticated && d.user && d.household && a) {
+        a.textContent = d.user.display_name + '・' + d.household.name; a.classList.add('is-in');
+        return fetch('/api/shopping/state', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (st) {
+          if (st && st.state && Array.isArray(st.state.selected_slugs)) setBadge(st.state.selected_slugs.length);
+        });
+      }
     }).catch(function () {});
   })();
   var glReady = loadJSON('/explore/data/glossary.json').then(buildIndex);

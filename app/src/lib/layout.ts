@@ -29,23 +29,35 @@ export interface PageOptions {
   body: string;
   scripts?: string[];
   ogImage?: string;
+  /** 加在 <body class="zd"> 後面的額外 class（例如食譜頁的 has-dock） */
+  bodyClass?: string;
+  /** 放在頂欄正下方、主內容之前的 HTML（例如菜餚的秘密兩層分頁列） */
+  belowHeader?: string;
 }
 
-export const NAV_ITEMS = [
-  { href: '/week-menu', label: '一週菜單' },
-  { href: '/shopping', label: '買菜清單' },
-  { href: '/fridge', label: '冰箱找菜' },
-  { href: '/seasonings', label: '調味料' },
-  { href: '/conversions', label: '量匙換算' },
-  { href: '/explore/', label: '菜系分析' },
+export interface NavItem {
+  href: string;
+  label: string;
+  /** 帶數量徽章（菜單卡上有幾道菜；0 時隱藏，由 /app/common.js 更新） */
+  badge?: boolean;
+}
+
+// 頂部導覽：4 個主入口（另有帳號膠囊）。/explore/ 靜態三頁的頂欄（scripts/explore-pages.ts）共用這份清單。
+export const NAV_ITEMS: NavItem[] = [
+  { href: '/', label: '首頁' },
+  { href: '/fridge', label: '冰箱出菜' },
+  { href: '/menu', label: '菜單卡', badge: true },
+  { href: '/explore/', label: '菜餚的秘密' },
 ];
+
+export const NAV_BADGE_HTML = '<span class="nav-badge" data-menu-count hidden>0</span>';
 
 export function renderPage(opts: PageOptions): string {
   const desc = opts.description || '成就一桌好菜，溫暖全家的胃';
   const back = opts.backLink !== false ? '<a class="top-back" href="/">← 全部菜色</a>' : '';
   const navLinks = NAV_ITEMS.map((item) => {
     const cur = opts.activePath === item.href ? ' aria-current="page"' : '';
-    return `<a class="top-conv" href="${item.href}"${cur}>${esc(item.label)}</a>`;
+    return `<a class="top-conv" href="${item.href}"${cur}>${esc(item.label)}${item.badge ? NAV_BADGE_HTML : ''}</a>`;
   }).join('');
 
   const accountPill = opts.auth
@@ -78,7 +90,7 @@ export function renderPage(opts: PageOptions): string {
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/app/app.css">
 </head>
-<body class="zd" data-logged-in="${opts.auth ? '1' : '0'}" data-user="${esc(opts.auth?.user.display_name || '')}" data-household="${esc(opts.auth?.household.name || '')}">
+<body class="zd${opts.bodyClass ? ' ' + esc(opts.bodyClass) : ''}" data-logged-in="${opts.auth ? '1' : '0'}" data-user="${esc(opts.auth?.user.display_name || '')}" data-household="${esc(opts.auth?.household.name || '')}">
 <header class="top"><div class="top-in">
   <a class="brand-lockup" href="/">
     ${BRAND_MARK}
@@ -91,6 +103,7 @@ export function renderPage(opts: PageOptions): string {
   <div class="top-navwrap"><nav class="top-nav" aria-label="主選單">${navLinks}${accountPill}</nav></div>
   <script src="/assets/nav.js" defer></script>
 </div></header>
+${opts.belowHeader || ''}
 ${opts.body}
 <footer class="zd-footer">振達廚房・食譜｜食譜整理自公開來源，各頁底部附參考連結</footer>
 <div id="zd-toast" class="zd-toast" role="status" aria-live="polite" hidden></div>

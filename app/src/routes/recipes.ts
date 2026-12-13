@@ -132,8 +132,19 @@ export function registerRecipeRoutes(router: Router): void {
     const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
     const pageSize = Math.min(60, Math.max(6, Number(url.searchParams.get('pageSize') || 24) || 24));
 
+    // slugs=a,b,c：只取指定的幾道菜的卡片資料（菜單卡、冰箱出菜、本機收藏篩選用），順序照給的順序
+    const slugList = splitParam(url, 'slugs').slice(0, 60);
+    const bySlugsOnly = url.searchParams.has('slugs');
+
     const whereParts = ['r.is_published = 1', 'r.is_dish = 1'];
     const binds: unknown[] = [];
+    if (bySlugsOnly) {
+      if (!slugList.length) whereParts.push('1 = 0');
+      else {
+        whereParts.push(`r.slug IN (${slugList.map(() => '?').join(',')})`);
+        binds.push(...slugList);
+      }
+    }
 
     if (q) {
       const qNoSpace = q.toLowerCase().replace(/\s+/g, '');
@@ -206,6 +217,11 @@ export function registerRecipeRoutes(router: Router): void {
       filtered.sort((a, b) => (b.r.total_min ?? 0) - (a.r.total_min ?? 0) || a.r.order_idx - b.r.order_idx);
     } else if (sort === 'cooked') {
       filtered.sort((a, b) => (cookCounts.get(b.r.slug) || 0) - (cookCounts.get(a.r.slug) || 0) || a.r.order_idx - b.r.order_idx);
+    }
+
+    if (bySlugsOnly) {
+      const order = new Map(slugList.map((sl, i) => [sl, i] as const));
+      filtered.sort((a, b) => (order.get(a.r.slug) ?? 0) - (order.get(b.r.slug) ?? 0));
     }
 
     const total = filtered.length;

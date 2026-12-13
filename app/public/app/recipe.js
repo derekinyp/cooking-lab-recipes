@@ -265,37 +265,128 @@
     body.appendChild(wrap);
   });
 
-  // ---------------- 保持螢幕恆亮（Wake Lock API） ----------------
-  var wakeLock = null;
+  // ---------------- 廚房工具列（#kt-dock）：保持螢幕恆亮／收藏／加入菜單卡 ----------------
+  // 三顆按鈕的 aria-pressed 與 class is-on 永遠同步；文字放在 .kt-label 裡（電腦版收合時只顯示圖示）。
+  var dock = document.getElementById('kt-dock');
   var wakeBtn = document.getElementById('btn-wakelock');
-  if (wakeBtn) {
-    if (!('wakeLock' in navigator)) {
-      wakeBtn.hidden = true;
-    } else {
-      wakeBtn.addEventListener('click', async function () {
-        try {
-          if (wakeLock) {
-            await wakeLock.release();
-            wakeLock = null;
-            wakeBtn.setAttribute('aria-pressed', 'false');
-            wakeBtn.textContent = '保持螢幕恆亮';
-            ZDApp.toast('已關閉螢幕恆亮');
-          } else {
-            wakeLock = await navigator.wakeLock.request('screen');
-            wakeBtn.setAttribute('aria-pressed', 'true');
-            wakeBtn.textContent = '螢幕恆亮中';
-            ZDApp.toast('廚房模式：螢幕將保持恆亮');
-            wakeLock.addEventListener('release', function () {
-              wakeLock = null;
-              wakeBtn.setAttribute('aria-pressed', 'false');
-              wakeBtn.textContent = '保持螢幕恆亮';
-            });
+  var favBtn = document.getElementById('btn-fav');
+  var menuBtn = document.getElementById('btn-add-menu');
+
+  function setBtn(btn, on, textOn, textOff) {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('is-on', !!on);
+    var lab = btn.querySelector('.kt-label');
+    if (lab) lab.textContent = on ? textOn : textOff;
+  }
+
+  // 保持螢幕恆亮（Wake Lock API）。恆亮開著時整條工具列加 is-awake，維持高對比實色。
+  var wakeLock = null;
+  var wakeWanted = false;
+  function renderWake() {
+    setBtn(wakeBtn, wakeWanted, '螢幕恆亮中', '保持螢幕恆亮');
+    if (dock) dock.classList.toggle('is-awake', wakeWanted);
+  }
+  function requestWake() {
+    return navigator.wakeLock.request('screen').then(function (lock) {
+      wakeLock = lock;
+      if (lock && lock.addEventListener) {
+        lock.addEventListener('release', function () {
+          if (wakeLock === lock) wakeLock = null;
+          // 系統在頁面可見狀態下主動釋放鎖定時恢復按鈕；若只是切到背景分頁，回來時 visibilitychange 會再要一次
+          if (document.visibilityState === 'visible' && wakeWanted) {
+            wakeWanted = false;
+            renderWake();
           }
-        } catch (e) {
-          ZDApp.toast('此裝置目前無法啟用螢幕恆亮');
+        });
+      }
+    });
+  }
+  if (wakeBtn) {
+    wakeBtn.addEventListener('click', async function () {
+      if (!navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+        ZDApp.toast('這個瀏覽器不支援螢幕恆亮');
+        return;
+      }
+      try {
+        if (wakeWanted) {
+          wakeWanted = false;
+          var cur = wakeLock;
+          wakeLock = null;
+          if (cur && cur.release) await cur.release();
+          renderWake();
+          ZDApp.toast('已關閉螢幕恆亮');
+        } else {
+          await requestWake();
+          wakeWanted = true;
+          renderWake();
+          ZDApp.toast('廚房模式：螢幕將保持恆亮');
         }
-      });
+      } catch (e) {
+        wakeWanted = false;
+        renderWake();
+        ZDApp.toast('這個裝置目前無法啟用螢幕恆亮');
+      }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && wakeWanted && !wakeLock && navigator.wakeLock) {
+        requestWake().catch(function () {});
+      }
+    });
+  }
+
+  // 加入菜單卡（再按一次移除）
+  function renderMenuBtn() {
+    setBtn(menuBtn, ZDApp.menuCard.has(KEY), '已在菜單卡', '加入菜單卡');
+  }
+  if (menuBtn) {
+    ZDApp.menuCard.ready().then(renderMenuBtn);
+    ZDApp.menuCard.onChange(renderMenuBtn);
+    menuBtn.addEventListener('click', async function () {
+      menuBtn.disabled = true;
+      try {
+        await ZDApp.menuCard.ready();
+        if (ZDApp.menuCard.has(KEY)) {
+          await ZDApp.menuCard.remove(KEY);
+          ZDApp.toast('已從菜單卡移除');
+        } else {
+          await ZDApp.menuCard.add(KEY);
+          ZDApp.toast('已加入菜單卡', { href: '/menu', text: '看菜單卡' });
+        }
+      } catch (e) {
+        ZDApp.toast(e.message || '菜單卡暫時無法使用');
+      } finally {
+        menuBtn.disabled = false;
+        renderMenuBtn();
+      }
+    });
+  }
+
+  // ---------------- 量匙換算彈窗 ----------------
+  var convDlg = document.getElementById('conv-dialog');
+  function openConv() {
+    if (!convDlg) return;
+    if (typeof convDlg.showModal === 'function') {
+      if (!convDlg.open) convDlg.showModal();
+    } else {
+      convDlg.setAttribute('open', '');
     }
+  }
+  function closeConv() {
+    if (!convDlg) return;
+    if (typeof convDlg.close === 'function') convDlg.close();
+    else convDlg.removeAttribute('open');
+  }
+  document.querySelectorAll('#btn-conv, [data-open-conv]').forEach(function (b) {
+    b.addEventListener('click', openConv);
+  });
+  if (convDlg) {
+    var convClose = document.getElementById('conv-close');
+    if (convClose) convClose.addEventListener('click', closeConv);
+    // 點背景（對話框外面那一圈）也關閉；Esc 由瀏覽器處理
+    convDlg.addEventListener('click', function (e) {
+      if (e.target === convDlg) closeConv();
+    });
   }
 
   // ---------------- 複製單道菜購物清單 ----------------
@@ -318,54 +409,7 @@
     });
   }
 
-  // ---------------- 加入家庭買菜清單 ----------------
-  var addShopBtn = document.getElementById('btn-add-shop');
-  if (addShopBtn) {
-    addShopBtn.addEventListener('click', async function () {
-      if (!ZDApp.isLoggedIn()) {
-        location.href = '/shopping#d=' + encodeURIComponent(KEY);
-        return;
-      }
-      try {
-        await ZDApp.api('/api/weekly/push-shopping', { method: 'POST', body: { slugs: [KEY], merge: true } });
-        ZDApp.toast('已加入家庭共享買菜清單！');
-      } catch (e) {
-        ZDApp.toast(e.message);
-      }
-    });
-  }
-
-  // ---------------- 排進本週某一天 ----------------
-  var addWeekBtn = document.getElementById('btn-add-week');
-  var addWeekBox = document.getElementById('add-week-box');
-  if (addWeekBtn && addWeekBox) {
-    var daySel = document.getElementById('add-week-day');
-    // 預設選今天（台灣時間；週一＝0）
-    var twDay = new Date(Date.now() + 8 * 3600 * 1000).getUTCDay();
-    if (daySel) daySel.value = String((twDay + 6) % 7);
-    addWeekBtn.addEventListener('click', function () {
-      if (!ZDApp.isLoggedIn()) {
-        ZDApp.toast('請先登入，才能把菜排進家庭的一週菜單');
-        return;
-      }
-      addWeekBox.hidden = !addWeekBox.hidden;
-      addWeekBtn.setAttribute('aria-expanded', addWeekBox.hidden ? 'false' : 'true');
-    });
-    document.getElementById('btn-add-week-go').addEventListener('click', async function () {
-      try {
-        var res = await ZDApp.api('/api/weekly/add-dish', { method: 'POST', body: { slug: KEY, day: Number(daySel.value) } });
-        var dayName = daySel.options[daySel.selectedIndex].text;
-        ZDApp.toast(res.already ? '這道菜本週' + dayName + '已經排了' : '已排進本週' + dayName + (res.was_off ? '（那天改回要煮）' : ''));
-        var link = document.getElementById('add-week-link');
-        if (link) link.textContent = '看一週菜單（已排在' + dayName + '）';
-      } catch (e) {
-        ZDApp.toast(e.message);
-      }
-    });
-  }
-
   // ---------------- 雲端個人狀態同步、收藏與做菜日誌 ----------------
-  var favBtn = document.getElementById('btn-fav');
   var noteEl = document.getElementById('personal-note');
   var saveNoteBtn = document.getElementById('btn-save-note');
   var noteStatus = document.getElementById('note-status');
@@ -378,9 +422,7 @@
   }
 
   function renderFav() {
-    if (!favBtn) return;
-    favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
-    favBtn.textContent = isFav ? '★ 已收藏' : '☆ 收藏這道菜';
+    setBtn(favBtn, isFav, '已收藏', '加入收藏');
   }
 
   function queueSyncState() {
@@ -402,14 +444,16 @@
 
   if (favBtn) {
     favBtn.addEventListener('click', function () {
-      if (!ZDApp.isLoggedIn()) {
-        ZDApp.toast('請先登入以收藏食譜');
-        return;
-      }
       isFav = !isFav;
       renderFav();
-      queueSyncState();
-      ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
+      if (ZDApp.isLoggedIn()) {
+        queueSyncState();
+        ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
+      } else {
+        // 未登入：收藏記在這支手機上，登入後會自動搬到帳號
+        ZDApp.favLocal.set(KEY, isFav);
+        ZDApp.toast(isFav ? '已收藏（存在這支手機，登入後可跨裝置同步）' : '已取消收藏');
+      }
     });
   }
 
@@ -520,7 +564,11 @@
     var localScale = parseFloat(store.get('zd-scale-' + KEY) || '1');
     if (localScale !== 1) applyScale(localScale, false);
 
-    if (!ZDApp.isLoggedIn()) return;
+    if (!ZDApp.isLoggedIn()) {
+      isFav = ZDApp.favLocal.has(KEY);
+      renderFav();
+      return;
+    }
     try {
       var res = await ZDApp.api('/api/recipes/' + encodeURIComponent(KEY) + '/state');
       if (res.state) {

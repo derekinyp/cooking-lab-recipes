@@ -7,19 +7,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND_MARK, NAV_ITEMS } from '../src/lib/layout.ts';
+import { BRAND_MARK, NAV_BADGE_HTML, NAV_ITEMS } from '../src/lib/layout.ts';
 import { esc } from '../src/lib/escape.ts';
+import { renderExploreTabs, type ExploreTab } from '../src/lib/explore_tabs.ts';
 
 export const EXPLORE_PAGES = [
-  { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '看懂菜系：前導總覽｜振達廚房 · 菜系研究' },
-  { id: 'cn8', file: 'cn8.html', script: 'page-cn8.js', title: '中華八大菜系互動地圖｜振達廚房 · 菜系研究' },
-  { id: 'west20', file: 'west20.html', script: 'page-west20.js', title: '歐美與其他 20 菜系互動地圖｜振達廚房 · 菜系研究' },
+  { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '看懂菜系：前導總覽｜振達廚房 · 菜餚的秘密' },
+  { id: 'cn8', file: 'cn8.html', script: 'page-cn8.js', title: '中華八大菜系互動地圖｜振達廚房 · 菜餚的秘密' },
+  { id: 'west20', file: 'west20.html', script: 'page-west20.js', title: '歐美與其他 20 菜系互動地圖｜振達廚房 · 菜餚的秘密' },
 ] as const;
 
 export function renderSiteBar(): string {
   const links = NAV_ITEMS.map((n) => {
     const cur = n.href === '/explore/' ? ' aria-current="page"' : '';
-    return `<a class="sb-pill" href="${n.href}"${cur}>${esc(n.label)}</a>`;
+    return `<a class="sb-pill" href="${n.href}"${cur}>${esc(n.label)}${n.badge ? NAV_BADGE_HTML : ''}</a>`;
   }).join('');
   return `<header class="sb"><div class="sb-in">
   <a class="sb-brand" href="/">${BRAND_MARK.replace('class="brand-mark"', 'class="sb-mark"')}<span class="sb-name">振達廚房</span><span class="sb-en">ChenTa&#39;s Kitchen</span></a>
@@ -44,6 +45,7 @@ export function renderExplorePage(p: (typeof EXPLORE_PAGES)[number]): string {
 </head>
 <body>
 ${renderSiteBar()}
+${renderExploreTabs(p.id as ExploreTab)}
 <div id="atlas-top" data-page="${p.id}"></div>
 <main class="wrap" id="app"></main>
 <noscript><p class="wrap">這一頁需要啟用 JavaScript。</p></noscript>
