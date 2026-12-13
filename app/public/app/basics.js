@@ -1,4 +1,4 @@
-/* /explore/basics：基礎構成膠囊說明浮層（桌機 hover／鍵盤 focus 顯示，手機第一次輕點顯示、再點或點連結跳轉） */
+/* /explore/basics：基礎構成膠囊說明浮層（桌機 hover／鍵盤 focus 顯示、點擊跳轉；手機／觸控採標準 Toggle：輕點展開、再點同一顆收合，點浮層內「查看相關食譜 →」跳轉） */
 (function () {
   var root = document.getElementById('basics');
   if (!root || !window.ZDApp) return;
@@ -30,6 +30,7 @@
     var el = ensurePop();
     if (curChip && curChip !== chip) {
       curChip.classList.remove('is-pop-open');
+      curChip.setAttribute('aria-expanded', 'false');
       curChip.removeAttribute('aria-describedby');
     }
     var title = chip.getAttribute('data-bs-title') || '';
@@ -54,6 +55,7 @@
     curChip = chip;
     pinned = Boolean(pin);
     chip.classList.add('is-pop-open');
+    chip.setAttribute('aria-expanded', 'true');
     chip.setAttribute('aria-describedby', 'bs-pop');
 
     var rect = chip.getBoundingClientRect();
@@ -76,6 +78,7 @@
     if (pop) pop.hidden = true;
     if (curChip) {
       curChip.classList.remove('is-pop-open');
+      curChip.setAttribute('aria-expanded', 'false');
       curChip.removeAttribute('aria-describedby');
     }
     curChip = null;
@@ -117,7 +120,7 @@
     }
   });
 
-  // 手機／觸控裝置：第一次輕點先顯示說明浮層（含「查看相關食譜 →」連結），再點同一顆才跳轉；桌機直接點擊跳轉
+  // 手機／觸控裝置採標準 Toggle：第一次輕點展開說明浮層（含「查看相關食譜 →」連結），再點同一顆收合；桌機 hover 開浮層、點擊直接跳轉
   var lastPointerType = 'mouse';
   root.addEventListener('pointerdown', function (e) {
     if (e.pointerType) lastPointerType = e.pointerType;
@@ -128,11 +131,11 @@
     if (!chip) return;
     var isTouch = lastPointerType === 'touch' || !finePointer;
     if (isTouch) {
+      e.preventDefault();
       if (curChip === chip && pinned && pop && !pop.hidden) {
-        // 第二次輕點同一顆，允許預設連結跳轉
+        hidePop();
         return;
       }
-      e.preventDefault();
       showPop(chip, true);
     }
   });

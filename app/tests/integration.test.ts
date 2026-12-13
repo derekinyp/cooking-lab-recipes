@@ -191,7 +191,8 @@ async function runTests() {
   // 職人飲食誌文案：各區塊新標題與細修文案
   {
     const home = await req('GET', '/');
-    assert.ok(home.text.includes('>尋味</label>') && home.text.includes('道家常菜'), '食譜庫應有「尋味」與「道家常菜」');
+    assert.ok(!home.text.includes('尋味') && home.text.includes('道家常菜'), '食譜庫不應再出現「尋味」，並保留「道家常菜」');
+    assert.ok(home.text.includes('id="f-quick-n">159<'), '首頁 SSR 30 分鐘上桌道數應為 159（total_min <= 30）');
     assert.ok(!home.text.includes('從白菜滷、三杯雞到一盤義大利麵'), '首頁 Hero 不應再有兩行說明');
     assert.ok(home.text.includes('placeholder="搜尋菜名、食材或拼音，如：高麗菜"'), '首頁搜尋框 placeholder 應縮短為 390px 完整顯示版');
     assert.ok(home.text.includes('分類篩選') && !home.text.includes('用分類找'), '首頁篩選應改為「分類篩選」');
@@ -201,7 +202,10 @@ async function runTests() {
     assert.ok(!home.text.includes('tag-pick') && !home.text.includes('>家常精選<'), '首頁卡片不應再顯示「家常精選」晶片');
     const fr2 = await req('GET', '/fridge');
     assert.ok(fr2.text.includes('>現有食材</th>') && !fr2.text.includes('發動配適'), '清冰箱應有「現有食材」表頭，且不再有「發動配適搜尋」');
+    assert.ok(!fr2.text.includes('把手邊的肉、魚、蛋、豆腐'), '清冰箱 Hero 不應再有長段說明');
+    assert.ok(fr2.text.includes('常用食材') && /<ul class="fr-quick" id="fr-quick"><li>/.test(fr2.text), '清冰箱 SSR 必須直出常用食材膠囊清單');
     const mc = await req('GET', '/menu');
+    assert.ok(!mc.text.includes('在食譜庫或食譜頁按「加入菜單卡」，這裡會把挑好的菜收成一張採買清單'), '菜單卡 Hero 不應再有長段說明');
     for (const t of ['這一餐，想煮哪幾道？', '這次要煮的', '採買清單', '另外要添購的', '先勾選買到的生鮮', '家裡常備的先不列', '隱藏已買']) assert.ok(mc.text.includes(t), '菜單卡應有「' + t + '」');
     const bs2 = await req('GET', '/explore/basics');
     assert.ok(bs2.text.includes('一、菜系總覽') && bs2.text.includes('二、基礎構成'), '料理學分頁名稱應為新文案');
@@ -527,16 +531,15 @@ async function runTests() {
   {
     const q30 = await req('GET', '/api/recipes?quick=30&pageSize=60');
     assert.equal(q30.status, 200);
-    assert.equal(q30.json.total, 323, '30 分鐘上桌（hands_on_min <= 30）應為 323 道，實得 ' + q30.json.total);
-    assert.equal(q30.json.quickCount, 323);
+    assert.equal(q30.json.total, 159, '30 分鐘上桌（嚴格 total_min <= 30）應為 159 道，實得 ' + q30.json.total);
+    assert.equal(q30.json.quickCount, 159);
     assert.equal(q30.json.hasMore, true);
     for (const it of q30.json.items) {
-      const m = it.hands_on_min ?? it.total_min;
-      assert.ok(m !== null && m <= 30, it.slug + ' 動手時間應 <= 30，實得 ' + m);
+      assert.ok(it.total_min !== null && it.total_min <= 30, it.slug + ' 總時間應 <= 30，實得 ' + it.total_min);
     }
 
     const q30Alt = await req('GET', '/api/recipes?maxHandsOn=30&pageSize=24');
-    assert.equal(q30Alt.json.total, 323, 'maxHandsOn=30 應與 quick=30 一致');
+    assert.equal(q30Alt.json.total, 159, 'maxHandsOn=30 應與 quick=30 一致');
 
     // 與分類篩選連動計算 quickCount
     const chuanQuick = await req('GET', '/api/recipes?grp=' + encodeURIComponent('中華八大菜系/川菜') + '&pageSize=60');
@@ -633,6 +636,10 @@ async function runTests() {
       assert.equal(rIn.headers.get('cache-control'), 'private, no-store', `${p}（已登入）必須 private, no-store`);
       assert.ok(rIn.text.includes('<script id="zd-boot" type="application/json">'), `${p}（已登入）必須內嵌 #zd-boot`);
       assert.ok(rIn.text.includes('林小廚') && rIn.text.includes('sanbei_ji'), `${p}（已登入）#zd-boot 應帶入個人資料`);
+      if (p === '/fridge') {
+        assert.ok(rIn.text.includes('id="fr-haven">（1 樣）<'), '/fridge（已登入）SSR 應直出冰箱數量');
+        assert.ok(/<tbody id="fr-tbody"><tr[^>]*data-name="番茄"/.test(rIn.text), '/fridge（已登入）SSR 應直出冰箱食材列');
+      }
 
       const rOut = await req('GET', p);
       assert.equal(rOut.status, 200, `${p}（未登入）應回 200`);
@@ -651,12 +658,12 @@ async function runTests() {
       assert.ok((ra.headers.get('cache-control') || '').includes('no-store'), `${apiPath} 必須 no-store`);
     }
 
-    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-3 且 precache 檔案全存在
+    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-4 且 precache 檔案全存在
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200, '/sw.js 應回 200');
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'), '/sw.js content-type 應為 application/javascript');
     assert.equal(sw.headers.get('cache-control'), 'no-cache', '/sw.js Cache-Control 應為 no-cache');
-    assert.ok(sw.text.includes("zd-v2-polish-3"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-3');
+    assert.ok(sw.text.includes("zd-v2-polish-4"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-4');
     assert.ok(sw.text.includes('CACHE_VERSION') && sw.text.includes('skipWaiting') && sw.text.includes('clients.claim'), '/sw.js 缺核心生命週期');
     const preUrls = [...sw.text.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]).filter((u) => u !== '/api/' && u !== '/sw.js' && u !== '/account' && u !== '/app/' && u !== '/assets/' && u !== '/explore/');
     for (const u of preUrls) {

@@ -150,13 +150,12 @@ export function registerPageRoutes(router: Router): void {
         variant_count: number | null;
         hands_on_min: number | null;
       }>(),
-      // 實查 D1（465 道上架家常菜）：hands_on_min 覆蓋率 465/465（100%），<= 30 分鐘共 323 道；為空時退回 total_min
+      // 實查 D1（465 道上架家常菜）：嚴格以總時間 total_min <= 30 判斷（total_min 為空不算入），共 159 道
       env.DB.prepare(
         `SELECT COUNT(*) AS n
          FROM recipes r
-         LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
          WHERE r.is_published = 1 AND r.is_dish = 1
-           AND COALESCE(rt.hands_on_min, r.total_min) <= 30`
+           AND r.total_min IS NOT NULL AND r.total_min <= 30`
       ).first<{ n: number }>(),
     ]);
 
@@ -172,7 +171,7 @@ export function registerPageRoutes(router: Router): void {
       .join('');
 
     const quickBtn =
-      '<button type="button" class="tool-pill" id="f-quick" aria-pressed="false" title="動手時間 30 分鐘以內即可上桌">' +
+      '<button type="button" class="tool-pill" id="f-quick" aria-pressed="false" title="總時間 30 分鐘內即可上桌">' +
       '<span class="tool-pill-t">30 分鐘上桌</span>' +
       '<span class="tool-pill-n" id="f-quick-n">' +
       (quickRow?.n ?? 0) +
@@ -184,12 +183,12 @@ export function registerPageRoutes(router: Router): void {
       '<span class="tool-pill-t">我的收藏</span></button>';
 
     const body = `<main class="wrap">
-<header class="hero card home-hero">
+<header class="hero card home-hero hero--compact">
   <p class="zd-kicker">${facetsMeta.total} 道家常菜</p>
   <h1 class="dish-name">今天做哪一道？</h1>
 </header>
-<section class="finder card" id="dyn-finder" aria-label="尋味">
-  <label class="finder-h" for="q">尋味</label>
+<section class="finder card" id="dyn-finder" aria-label="搜尋與篩選食譜">
+  <label class="zd-visually-hidden" for="q">搜尋食譜</label>
   <div class="search-row">
     <input id="q" class="search-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="搜尋菜名、食材或拼音，如：高麗菜">
     <button type="button" class="search-clear" id="q-clear" hidden>清除</button>
@@ -374,10 +373,14 @@ ${convDialog}
   router.get('/menu', async ({ env, auth }) => {
     const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
     const body = `<main class="wrap mc-main" id="mc-app">
-<header class="hero card">
-  <p class="zd-kicker">菜單卡<span id="mc-hh-kicker"></span></p>
-  <h1 class="dish-name">這一餐，想煮哪幾道？</h1>
-  <p class="intro">在食譜庫或食譜頁按「加入菜單卡」，這裡會把挑好的菜收成一張採買清單，相同的食材自動合併，依賣場分區排好。<span id="mc-sync-intro">目前存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能和家人共用同一張菜單卡。</span></p>
+<header class="hero card hero--compact">
+  <div class="hero-compact-row">
+    <div>
+      <p class="zd-kicker">菜單卡<span id="mc-hh-kicker">${auth ? `・${esc(auth.household.name)}共享` : ''}</span></p>
+      <h1 class="dish-name">這一餐，想煮哪幾道？</h1>
+    </div>
+    <p class="hero-sync-note" id="mc-sync-intro"${auth ? ' hidden' : ''}>存在本機；<a href="/account">登入</a>可全家共用</p>
+  </div>
 </header>
 
 <section class="card mc-card" id="mc-dishes" aria-labelledby="mc-dishes-h">
@@ -447,18 +450,82 @@ ${convDialog}
   });
 
   // 4. 清冰箱：先把冰箱裡有的食材記在資料表，按「看看能煮什麼」才比對
-  // 個人頁一律 private, no-store；有有效 session 時內嵌 #zd-boot 避免初次載入閃跳。
+  // 個人頁一律 private, no-store；SSR 直出常用食材（#fr-quick），已登入時一併直出冰箱清單，
+  // 未登入時於首幀前以同步 inline script 預畫 localStorage 清單，消除載入後跳動。
   router.get('/fridge', async ({ env, auth }) => {
-    const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
+    const [bootData, fridgeBlob] = await Promise.all([
+      auth ? buildBootstrapPayload(env, auth) : Promise.resolve(undefined),
+      getBlob<{ entries?: Array<{ n: string }>; quick?: number[] }>(env, 'fridge_data', {}),
+    ]);
+
+    const entries = Array.isArray(fridgeBlob.entries) ? fridgeBlob.entries : [];
+    const quickIndices = Array.isArray(fridgeBlob.quick) ? fridgeBlob.quick : [];
+    const idxByName = new Map<string, number>();
+    entries.forEach((e, idx) => {
+      if (e && e.n && !idxByName.has(e.n)) idxByName.set(e.n, idx);
+    });
+
+    const ssrItems: string[] = auth && bootData?.fridge?.items ? bootData.fridge.items : [];
+    const ssrTimes: Record<string, string> = auth && bootData?.fridge?.item_times ? bootData.fridge.item_times : {};
+    const ssrSet = new Set(ssrItems);
+
+    const formatAgeTw = (iso?: string): string => {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      const offset = 8 * 3600 * 1000;
+      const nowDay = Math.floor((Date.now() + offset) / 86400000);
+      const itemDay = Math.floor((d.getTime() + offset) / 86400000);
+      const diff = nowDay - itemDay;
+      if (diff <= 0) return '今天入庫';
+      if (diff === 1) return '昨天入庫';
+      return `${diff} 天前入庫`;
+    };
+
+    const quickHtml = quickIndices
+      .map((idx) => {
+        const entry = entries[idx];
+        if (!entry || !entry.n) return '';
+        const on = ssrSet.has(entry.n);
+        return `<li><button type="button" class="fr-q-b${on ? ' on' : ''}" data-i="${idx}" data-name="${esc(entry.n)}" aria-pressed="${on ? 'true' : 'false'}">${esc(entry.n)}</button></li>`;
+      })
+      .join('');
+
+    const delIconSvg =
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+    const tbodyHtml = ssrItems
+      .map((name) => {
+        const idx = idxByName.get(name);
+        const idxAttr = idx !== undefined ? ` data-i="${idx}"` : '';
+        const delAttr = idx !== undefined ? ` data-del="${idx}"` : '';
+        const age = formatAgeTw(ssrTimes[name]);
+        const ageHtml = age ? `<span class="fr-item-age">${esc(age)}</span>` : '';
+        return `<tr${idxAttr} data-name="${esc(name)}"><td class="fr-td-n"><div class="fr-item-cell"><span class="fr-item-name">${esc(name)}</span>${ageHtml}</div></td><td class="fr-td-act"><button type="button" class="fr-del-btn"${delAttr} data-del-name="${esc(name)}" aria-label="刪除 ${esc(name)}" title="刪除 ${esc(name)}">${delIconSvg}</button></td></tr>`;
+      })
+      .join('');
+
+    const hasItems = ssrItems.length > 0;
+    const havenText = hasItems ? `（${ssrItems.length} 樣）` : '';
+
+    // 未登入時清單存在本機 localStorage：於首次繪製前同步將清單寫進表格並點亮常用食材，避免先空後跳（CLS ≈ 0）
+    const guestPrepaintScript = auth
+      ? ''
+      : `<script>(function(){try{var raw=localStorage.getItem('zd_fridge_v2');var items=raw?JSON.parse(raw):[];if(!Array.isArray(items)||!items.length)return;var times={};try{var tm=JSON.parse(localStorage.getItem('zd_fridge_times_v1')||'{}');if(tm&&typeof tm==='object')times=tm;}catch(e){}var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();function fmt(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d.getTime()))return '';var diff=Math.round((today-new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime())/86400000);return diff<=0?'今天入庫':diff===1?'昨天入庫':diff+' 天前入庫';}var tb=document.getElementById('fr-tbody'),hn=document.getElementById('fr-haven'),em=document.getElementById('fr-haveempty'),tw=document.getElementById('fr-table-wrap'),cl=document.getElementById('fr-clear'),qk=document.getElementById('fr-quick');if(!tb)return;var seen={},clean=[];items.forEach(function(x){var s=String(x||'').trim();if(s&&!seen[s]){seen[s]=1;clean.push(s);}});if(!clean.length)return;var frag=document.createDocumentFragment();clean.forEach(function(nm){var tr=document.createElement('tr');tr.dataset.name=nm;var td1=document.createElement('td');td1.className='fr-td-n';var cell=document.createElement('div');cell.className='fr-item-cell';var sp=document.createElement('span');sp.className='fr-item-name';sp.textContent=nm;cell.appendChild(sp);var age=fmt(times[nm]);if(age){var sa=document.createElement('span');sa.className='fr-item-age';sa.textContent=age;cell.appendChild(sa);}td1.appendChild(cell);tr.appendChild(td1);var td2=document.createElement('td');td2.className='fr-td-act';var btn=document.createElement('button');btn.type='button';btn.className='fr-del-btn';btn.dataset.delName=nm;btn.setAttribute('aria-label','刪除 '+nm);btn.title='刪除 '+nm;btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';td2.appendChild(btn);tr.appendChild(td2);frag.appendChild(tr);});tb.appendChild(frag);if(hn)hn.textContent='（'+clean.length+' 樣）';if(em)em.hidden=true;if(tw)tw.hidden=false;if(cl)cl.hidden=false;if(qk){qk.querySelectorAll('.fr-q-b[data-name]').forEach(function(b){if(seen[b.dataset.name]){b.classList.add('on');b.setAttribute('aria-pressed','true');}});}}catch(e){}})();</script>`;
+
     const body = `<main class="wrap">
-<header class="hero card">
-  <p class="zd-kicker">清冰箱<span id="fr-hh-kicker"></span></p>
-  <h1 class="dish-name">冰箱裡有什麼？</h1>
-  <p class="intro">把手邊的肉、魚、蛋、豆腐、主食和主要蔬菜記在下面的清單，按「看看能煮什麼」，就會列出現在能直接開煮、只缺 1 樣、缺 2 樣的菜，還會告訴你缺的是什麼。<span id="fr-sync-intro">清單先存在這支手機（瀏覽器）裡；<a href="/account">登入帳號</a>就能全家共用、換手機也在。</span></p>
+<header class="hero card hero--compact">
+  <div class="hero-compact-row">
+    <div>
+      <p class="zd-kicker">清冰箱<span id="fr-hh-kicker">${auth ? `・${esc(auth.household.name)}共享庫存` : ''}</span></p>
+      <h1 class="dish-name">冰箱裡有什麼？</h1>
+    </div>
+    <p class="hero-sync-note" id="fr-sync-intro"${auth ? ' hidden' : ''}>存在本機；<a href="/account">登入</a>可全家共用</p>
+  </div>
 </header>
 <div id="fr-app">
   <section class="card fr-card" aria-labelledby="fr-have-h">
-    <h2 class="finder-h" id="fr-have-h">我的冰箱<span class="fr-n" id="fr-haven"></span></h2>
+    <h2 class="finder-h" id="fr-have-h">我的冰箱<span class="fr-n" id="fr-haven">${havenText}</span></h2>
     <div class="search-row fr-addrow">
       <input id="fr-q" class="search-in" type="search" autocomplete="off" enterkeyhint="done" placeholder="輸入食材，例如：雞腿、番茄、豆腐" aria-label="輸入要加入冰箱的食材" aria-controls="fr-sug">
       <button type="button" class="zd-btn zd-btn--primary" id="fr-add">新增</button>
@@ -466,21 +533,21 @@ ${convDialog}
     <ul class="fr-sug" id="fr-sug" aria-label="符合的食材"></ul>
     <p class="finder-tip" id="fr-msg" role="status" aria-live="polite"></p>
     <p class="fr-quick-h">常用食材，點一下就加入</p>
-    <ul class="fr-quick" id="fr-quick"></ul>
-    <p class="finder-tip" id="fr-haveempty">冰箱還是空的，先加幾樣食材吧。</p>
-    <div class="zd-table-wrap card fr-table-wrap">
+    <ul class="fr-quick" id="fr-quick">${quickHtml}</ul>
+    <p class="finder-tip" id="fr-haveempty"${hasItems ? ' hidden' : ''}>冰箱還是空的，先加幾樣食材吧。</p>
+    <div class="zd-table-wrap card fr-table-wrap" id="fr-table-wrap"${hasItems ? '' : ' hidden'}>
       <table class="zd-table fr-table" id="fr-table">
         <thead><tr><th scope="col">現有食材</th><th scope="col" class="fr-th-act">移除</th></tr></thead>
-        <tbody id="fr-tbody"></tbody>
+        <tbody id="fr-tbody">${tbodyHtml}</tbody>
       </table>
     </div>
     <div class="shop-actions fr-go-row">
       <button type="button" class="zd-btn zd-btn--primary fr-go" id="fr-go">看看能煮什麼</button>
-      <button type="button" class="zd-btn zd-btn--secondary" id="fr-clear" hidden>全部清空</button>
+      <button type="button" class="zd-btn zd-btn--secondary" id="fr-clear"${hasItems ? '' : ' hidden'}>全部清空</button>
     </div>
   </section>
   <section id="fr-out" aria-live="polite"></section>
-</div>
+</div>${guestPrepaintScript}
 </main>`;
 
     return html(

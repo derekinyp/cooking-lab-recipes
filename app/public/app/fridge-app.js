@@ -86,12 +86,34 @@
 
   function renderQuick() {
     var ul = $('fr-quick');
+    if (!ul || !data) return;
+    var existing = ul.querySelectorAll('.fr-q-b');
+    var reuse = existing.length === data.quick.length;
+    if (reuse) {
+      for (var k = 0; k < data.quick.length; k++) {
+        if (Number(existing[k].dataset.i) !== data.quick[k]) {
+          reuse = false;
+          break;
+        }
+      }
+    }
+    if (reuse) {
+      // 沿用 SSR 已渲染的膠囊 DOM，只原地同步選取狀態，避免清空重畫造成閃爍或 CLS
+      for (var j = 0; j < data.quick.length; j++) {
+        var idx = data.quick[j];
+        var on = chosen.indexOf(idx) >= 0;
+        existing[j].classList.toggle('on', on);
+        existing[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      return;
+    }
     ul.textContent = '';
     data.quick.forEach(function (i) {
       var on = chosen.indexOf(i) >= 0;
       var li = el('li'), b = el('button', 'fr-q-b' + (on ? ' on' : ''), data.entries[i].n);
       b.type = 'button';
       b.dataset.i = i;
+      b.dataset.name = data.entries[i].n;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       li.appendChild(b);
       ul.appendChild(li);
@@ -99,33 +121,68 @@
   }
 
   function renderTable() {
-    tbody.textContent = '';
-    chosen.forEach(function (i) {
+    if (!data) return;
+    var desired = chosen.map(function (i) {
       var name = data.entries[i].n;
-      var age = ZDApp.fridgeTimes.formatAge(getItemTime(name));
-      var tr = el('tr');
-      tr.dataset.i = i;
-      var tdName = el('td', 'fr-td-n');
-      var cell = el('div', 'fr-item-cell');
-      cell.appendChild(el('span', 'fr-item-name', name));
-      if (age) cell.appendChild(el('span', 'fr-item-age', age));
-      tdName.appendChild(cell);
-      tr.appendChild(tdName);
-
-      var td = el('td', 'fr-td-act');
-      var b = el('button', 'fr-del-btn');
-      b.type = 'button';
-      b.dataset.del = i;
-      b.setAttribute('aria-label', '刪除 ' + name);
-      b.title = '刪除 ' + name;
-      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-      td.appendChild(b);
-      tr.appendChild(td);
-      tbody.appendChild(tr);
+      return { i: i, name: name, age: ZDApp.fridgeTimes.formatAge(getItemTime(name)) };
     });
-    $('fr-haven').textContent = chosen.length ? '（' + chosen.length + ' 樣）' : '';
+    var existingRows = tbody.querySelectorAll('tr');
+    var sameDom = existingRows.length === desired.length;
+    if (sameDom) {
+      for (var r = 0; r < desired.length; r++) {
+        var tr0 = existingRows[r];
+        var nmEl = tr0.querySelector('.fr-item-name');
+        var ageEl = tr0.querySelector('.fr-item-age');
+        var curName = nmEl ? nmEl.textContent : '';
+        var curAge = ageEl ? ageEl.textContent : '';
+        if (curName !== desired[r].name || curAge !== desired[r].age) {
+          sameDom = false;
+          break;
+        }
+      }
+    }
+    if (sameDom) {
+      // 沿用 SSR 或首幀預畫的表格列，只補齊 data-i / data-del 索引屬性，不動 DOM 結構
+      for (var k = 0; k < desired.length; k++) {
+        existingRows[k].dataset.i = desired[k].i;
+        existingRows[k].dataset.name = desired[k].name;
+        var delBtn = existingRows[k].querySelector('.fr-del-btn');
+        if (delBtn) {
+          delBtn.dataset.del = desired[k].i;
+          delBtn.dataset.delName = desired[k].name;
+        }
+      }
+    } else {
+      tbody.textContent = '';
+      desired.forEach(function (row) {
+        var tr = el('tr');
+        tr.dataset.i = row.i;
+        tr.dataset.name = row.name;
+        var tdName = el('td', 'fr-td-n');
+        var cell = el('div', 'fr-item-cell');
+        cell.appendChild(el('span', 'fr-item-name', row.name));
+        if (row.age) cell.appendChild(el('span', 'fr-item-age', row.age));
+        tdName.appendChild(cell);
+        tr.appendChild(tdName);
+
+        var td = el('td', 'fr-td-act');
+        var b = el('button', 'fr-del-btn');
+        b.type = 'button';
+        b.dataset.del = row.i;
+        b.dataset.delName = row.name;
+        b.setAttribute('aria-label', '刪除 ' + row.name);
+        b.title = '刪除 ' + row.name;
+        b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+        td.appendChild(b);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+    }
+    var nextHaven = chosen.length ? '（' + chosen.length + ' 樣）' : '';
+    if ($('fr-haven').textContent !== nextHaven) $('fr-haven').textContent = nextHaven;
     $('fr-haveempty').hidden = chosen.length > 0;
-    $('fr-table').closest('.fr-table-wrap').hidden = chosen.length === 0;
+    var wrap = $('fr-table-wrap') || $('fr-table').closest('.fr-table-wrap');
+    if (wrap) wrap.hidden = chosen.length === 0;
     $('fr-clear').hidden = chosen.length === 0;
   }
 
@@ -280,18 +337,30 @@
   }
 
   // ---------- 事件 ----------
-  sug.addEventListener('click', function (e) { var b = e.target.closest('.fr-sug-b'); if (b) { add(b.dataset.i); q.focus(); } });
+  sug.addEventListener('click', function (e) { if (!data) return; var b = e.target.closest('.fr-sug-b'); if (b) { add(b.dataset.i); q.focus(); } });
   $('fr-quick').addEventListener('click', function (e) {
+    if (!data) return;
     var b = e.target.closest('.fr-q-b');
     if (!b) return;
     var i = Number(b.dataset.i);
     if (chosen.indexOf(i) >= 0) remove(i); else add(i);
   });
-  tbody.addEventListener('click', function (e) { var b = e.target.closest('[data-del]'); if (b) remove(b.dataset.del); });
+  tbody.addEventListener('click', function (e) {
+    if (!data) return;
+    var b = e.target.closest('.fr-del-btn');
+    if (!b) return;
+    if (b.dataset.del !== undefined && b.dataset.del !== '') {
+      remove(b.dataset.del);
+    } else if (b.dataset.delName) {
+      var idx = namesToChosen([b.dataset.delName])[0];
+      if (idx !== undefined) remove(idx);
+    }
+  });
   out.addEventListener('click', function (e) { if (e.target.closest('#fr-more')) showMore(); });
-  $('fr-add').addEventListener('click', addTyped);
-  $('fr-go').addEventListener('click', go);
+  $('fr-add').addEventListener('click', function () { if (data) addTyped(); });
+  $('fr-go').addEventListener('click', function () { if (data) go(); });
   $('fr-clear').addEventListener('click', function () {
+    if (!data) return;
     var prevChosen = chosen.slice();
     var prevTimes = ZDApp.fridgeTimes.all();
     chosen = [];
@@ -309,9 +378,9 @@
       });
     }
   });
-  q.addEventListener('input', renderSug);
+  q.addEventListener('input', function () { if (data) renderSug(); });
   q.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); addTyped(); }
+    if (e.key === 'Enter') { e.preventDefault(); if (data) addTyped(); }
   });
 
   async function init() {
@@ -320,7 +389,7 @@
       var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
       if (boot && boot.auth && boot.auth.authenticated && boot.auth.household) {
         if (hhKickerEl) hhKickerEl.textContent = '・' + boot.auth.household.name + '共享庫存';
-        if (syncIntroEl) syncIntroEl.textContent = '冰箱清單會自動雲端保存，全家同步。';
+        if (syncIntroEl) syncIntroEl.hidden = true;
         if (boot.fridge && boot.fridge.item_times) serverTimes = boot.fridge.item_times;
       }
 
@@ -329,7 +398,9 @@
       var res = both[1];
       if (au && au.authenticated && au.household) {
         if (hhKickerEl) hhKickerEl.textContent = '・' + au.household.name + '共享庫存';
-        if (syncIntroEl) syncIntroEl.textContent = '冰箱清單會自動雲端保存，全家同步。';
+        if (syncIntroEl) syncIntroEl.hidden = true;
+      } else if (syncIntroEl) {
+        syncIntroEl.hidden = false;
       }
       data = res.data;
       serverTimes = res.item_times || serverTimes || {};

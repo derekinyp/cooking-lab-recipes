@@ -87,6 +87,7 @@ button.barrow:hover,button.barrow.on{background:var(--soft)}
 .mapfoot{color:var(--muted);font-size:.78rem;margin:8px 0 0}
 /* ---- 詳情卡 ---- */
 .detail{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.detail[hidden],.duel-body[hidden],.quiz .ans[hidden],#subs[hidden],#rank-panel[hidden],#rank-bars[hidden]{display:none}
 .dhead{padding:16px 22px;background:color-mix(in srgb,var(--c) 7%,white);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .badge{background:var(--c);color:#fff;font-size:1.4rem;font-weight:700;padding:4px 13px;border-radius:8px}
 .dhead h2{margin:0;font-size:1.2rem;line-height:1.4}
@@ -162,10 +163,15 @@ table.cmp th{background:var(--soft)}
 .gl-item b{color:var(--ink);margin-right:6px}
 /* ---- 前導頁 ---- */
 .hero{padding:16px 20px;font-size:1rem}
-.kcard{padding:14px 16px;border-top:4px solid var(--green)}
+.kcard{padding:14px 16px;border-top:4px solid var(--green);display:flex;flex-direction:column}
 .kcard .k{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--top);color:var(--top-ink);font-weight:700;font-size:1.05rem}
 .kcard h3{margin:8px 0 4px;font-size:1.05rem}
 .kcard p{margin:0 0 8px;font-size:.9rem}
+.kcard-why{margin:0 0 10px;font-size:.88rem;line-height:1.6;color:var(--ink)}
+.kcard-pair{margin:auto 0 0;padding-top:9px;border-top:1px dashed color-mix(in srgb,var(--kc,var(--line)) 40%,transparent);display:grid;gap:6px}
+.kcard-row{margin:0;font-size:.85rem;line-height:1.55}
+.kcard-row dt{display:inline;font-weight:700;color:var(--kink,var(--ink))}
+.kcard-row dd{display:inline;margin:0;color:var(--ink)}
 .kcard li{font-size:.85rem;color:var(--muted)}
 .kcard ul{margin:0;padding-left:18px}
 .entry{display:block;padding:18px 20px;text-decoration:none;color:inherit;border-left:5px solid var(--green)}

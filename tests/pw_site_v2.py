@@ -739,7 +739,7 @@ def main() -> int:
                         wait_ready(page)
                         if w == 1920:
                             sw_res = ctx.request.get(f"{BASE}/sw.js")
-                            assert sw_res.status == 200 and "zd-v2-polish-3" in sw_res.text()
+                            assert sw_res.status == 200 and "zd-v2-polish-4" in sw_res.text()
                         btns = page.locator("[data-menu-add]")
                         for i in range(3):
                             btns.nth(i).click()

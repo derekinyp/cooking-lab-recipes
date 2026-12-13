@@ -56,18 +56,12 @@ const FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time', 'col'] as 
 const FACET_PARAM: Record<string, string> = { col: 'collection' };
 
 /**
- * 「30 分鐘上桌」判斷條件：以動手時間 hands_on_min <= 30 為主；
- * 若 hands_on_min 為空則退回 total_min <= 30。
- * 實查資料庫（465 道上架家常菜）：hands_on_min 覆蓋率 465 / 465（100%），
- * hands_on_min <= 30 共 323 道，退回 total_min 後同為 323 道（total_min <= 30 為 159 道）。
+ * 「30 分鐘上桌」判斷條件：嚴格以總時間 total_min <= 30 判斷（total_min 為空不算入）。
+ * 實查資料庫（465 道上架家常菜）：total_min 覆蓋率 465 / 465（100%），
+ * total_min <= 30 共 159 道（先前以動手時間 hands_on_min <= 30 計為 323 道，會混入久燉菜）。
  */
-function effectiveHandsOnMin(r: { hands_on_min: number | null; total_min: number | null }): number | null {
-  return r.hands_on_min ?? r.total_min ?? null;
-}
-
-function isQuickRecipe(r: { hands_on_min: number | null; total_min: number | null }, maxMin = 30): boolean {
-  const m = effectiveHandsOnMin(r);
-  return m !== null && m <= maxMin;
+function isQuickRecipe(r: { total_min: number | null }, maxMin = 30): boolean {
+  return r.total_min !== null && r.total_min <= maxMin;
 }
 
 function splitParam(url: URL, key: string): string[] {
@@ -153,7 +147,7 @@ export function registerRecipeRoutes(router: Router): void {
     for (const k of FACET_KEYS) sel[k] = splitParam(url, FACET_PARAM[k] || k);
     const favOnly = url.searchParams.get('fav') === '1';
     const quickRaw = url.searchParams.get('quick') || url.searchParams.get('maxHandsOn') || '';
-    const maxHandsOn =
+    const maxTotalMin =
       quickRaw === '1' || quickRaw === 'true'
         ? 30
         : Number(quickRaw) > 0
@@ -276,10 +270,10 @@ export function registerRecipeRoutes(router: Router): void {
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
-    // 與目前搜尋／分類／收藏條件連動的「30 分鐘上桌」符合道數
+    // 與目前搜尋／分類／收藏條件連動的「30 分鐘上桌」符合道數（嚴格以 total_min <= 30 計算）
     const quickCount = baseParsed.filter((item) => matchFacet(item.facets, sel) && isQuickRecipe(item.r, 30)).length;
 
-    const parsed = maxHandsOn > 0 ? baseParsed.filter((item) => isQuickRecipe(item.r, maxHandsOn)) : baseParsed;
+    const parsed = maxTotalMin > 0 ? baseParsed.filter((item) => isQuickRecipe(item.r, maxTotalMin)) : baseParsed;
 
     // 動態計算各分類選項的即時件數（電商式 cross-facet counts）
     const facetCounts: Record<string, Record<string, number>> = {};

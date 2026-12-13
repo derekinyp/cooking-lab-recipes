@@ -79,7 +79,7 @@ interface IngredientRow {
 function renderPillLink(href: string, label: string, count: number, note: string): string {
   return (
     `<li class="bs-chip-li">` +
-    `<a class="bs-chip bs-chip--link" href="${esc(href)}" data-bs-title="${esc(label)}" data-bs-note="${esc(note)}" data-bs-count="${count}">` +
+    `<a class="bs-chip bs-chip--link" href="${esc(href)}" aria-expanded="false" data-bs-title="${esc(label)}" data-bs-note="${esc(note)}" data-bs-count="${count}">` +
     `<span class="bs-chip-t">${esc(label)}</span><span class="bs-chip-n">${count} 道</span>` +
     `</a></li>`
   );

@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderTopBar } from '../src/lib/layout.ts';
+import { ASSET_VERSION, renderTopBar } from '../src/lib/layout.ts';
 import { esc } from '../src/lib/escape.ts';
 import { renderExploreTabs, type ExploreTab } from '../src/lib/explore_tabs.ts';
 
@@ -26,12 +26,12 @@ export function renderExplorePage(p: (typeof EXPLORE_PAGES)[number]): string {
 <meta name="theme-color" content="#203C35">
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(p.title)}</title>
-<link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/assets/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2" sizes="180x180">
+<link rel="icon" href="/assets/icons/favicon.svg?v=${ASSET_VERSION}" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=${ASSET_VERSION}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=${ASSET_VERSION}" sizes="180x180">
 <link rel="stylesheet" href="/assets/zd-1.2.1/fonts/fonts.css">
-<link rel="stylesheet" href="/app/topbar.css">
-<link rel="stylesheet" href="/explore/css/atlas-theme.css">
+<link rel="stylesheet" href="/app/topbar.css?v=${ASSET_VERSION}">
+<link rel="stylesheet" href="/explore/css/atlas-theme.css?v=${ASSET_VERSION}">
 </head>
 <body>
 ${renderTopBar('/explore/')}
@@ -39,9 +39,9 @@ ${renderExploreTabs(p.id as ExploreTab)}
 <div id="atlas-top" data-page="${p.id}"></div>
 <main class="wrap" id="app"></main>
 <noscript><p class="wrap">這一頁需要啟用 JavaScript。</p></noscript>
-<script src="/app/common.js"></script>
-<script src="/explore/js/atlas-shell.js"></script>
-<script src="/explore/js/${p.script}"></script>
+<script src="/app/common.js?v=${ASSET_VERSION}"></script>
+<script src="/explore/js/atlas-shell.js?v=${ASSET_VERSION}"></script>
+<script src="/explore/js/${p.script}?v=${ASSET_VERSION}"></script>
 </body>
 </html>
 `;

@@ -7,9 +7,11 @@
     { id: 'west20', href: '/explore/west20', tab: '歐美 20 菜系', title: '歐美與其他 20 菜系互動地圖', sub: '從法國到秘魯，用油醬料做法比一比。' }
   ];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var ASSET_V = '4';
   var cache = {};
   function getText(url) {
-    if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
+    var fetchUrl = url.indexOf('?') >= 0 ? url : url + '?v=' + ASSET_V;
+    if (!cache[url]) cache[url] = fetch(fetchUrl).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
     return cache[url];
   }
   function loadJSON(url) { return getText(url).then(JSON.parse); }
@@ -68,15 +70,15 @@
     var t = BY[btn.getAttribute('data-term')]; if (!t) return;
     clearTimeout(hideTimer);
     if (!pop) { pop = document.createElement('div'); pop.className = 'tip-pop'; pop.setAttribute('role', 'tooltip'); pop.id = 'tip-pop'; document.body.appendChild(pop); }
-    if (popFor && popFor !== btn) popFor.setAttribute('aria-expanded', 'false');
+    if (popFor && popFor !== btn) { popFor.setAttribute('aria-expanded', 'false'); popFor.classList.remove('on'); }
     pop.innerHTML = '<b>' + esc(t.t) + '</b>' + esc(t.x) + '<br><small>' + esc(t.cat) + '</small>';
-    pop.hidden = false; popFor = btn; pinned = !!pin; btn.setAttribute('aria-expanded', 'true');
+    pop.hidden = false; popFor = btn; pinned = !!pin; btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
     var r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(300, vw - 24);
     pop.style.maxWidth = w + 'px'; pop.style.width = w + 'px';
     var left = Math.max(12, Math.min(r.left, vw - w - 12)) + window.scrollX;
     pop.style.left = left + 'px'; pop.style.top = (r.bottom + window.scrollY + 6) + 'px';
   }
-  function hideTip() { if (pop) pop.hidden = true; if (popFor) popFor.setAttribute('aria-expanded', 'false'); popFor = null; pinned = false; }
+  function hideTip() { if (pop) pop.hidden = true; if (popFor) { popFor.setAttribute('aria-expanded', 'false'); popFor.classList.remove('on'); } popFor = null; pinned = false; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.term-tip');
     if (b) { e.preventDefault(); if (popFor === b && pinned) hideTip(); else showTip(b, true); return; }
@@ -113,7 +115,16 @@
       gl.addEventListener('click', function (e) {
         if (e.target === gl || e.target.closest('[data-close]')) return closeGlossary();
         var p = e.target.closest('[data-cat]');
-        if (p) { cat = p.getAttribute('data-cat'); gl.querySelectorAll('[data-cat]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === p)); }); draw(); }
+        if (p) {
+          var nextCat = p.getAttribute('data-cat');
+          cat = (cat === nextCat && nextCat !== '全部') ? '全部' : nextCat;
+          gl.querySelectorAll('[data-cat]').forEach(function (x) {
+            var on = x.getAttribute('data-cat') === cat;
+            x.setAttribute('aria-pressed', String(on));
+            x.classList.toggle('on', on);
+          });
+          draw();
+        }
       });
       gl.querySelector('input').addEventListener('input', function (e) { q = e.target.value.trim(); draw(); });
       draw();

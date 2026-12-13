@@ -616,7 +616,9 @@
     var au = ZDApp.getAuth ? ZDApp.getAuth() : { authenticated: false };
     if (au.authenticated && au.household) {
       if (hhKickerEl) hhKickerEl.textContent = '・' + au.household.name + '共享';
-      if (syncIntroEl) syncIntroEl.textContent = '菜單卡已啟用家庭雲端同步：家人用各自的手機打勾，這裡會一起更新。';
+      if (syncIntroEl) syncIntroEl.hidden = true;
+    } else if (syncIntroEl) {
+      syncIntroEl.hidden = false;
     }
     var updatedDishes = false;
     (ZDApp.menuCard.dishes() || []).forEach(function (d) {

@@ -1,16 +1,18 @@
 /* 振達廚房輕量 Service Worker：App Shell 離線快取，讓超市地下室重整 /menu 也能從 localStorage 完整呈現 */
-const CACHE_VERSION = 'zd-v2-polish-3';
+const CACHE_VERSION = 'zd-v2-polish-4';
 
 const PRECACHE_URLS = [
   '/menu',
-  '/app/topbar.css',
-  '/app/app.css',
-  '/app/common.js',
-  '/app/home.js',
-  '/app/basics.js',
-  '/app/menu-app.js',
-  '/assets/site.css',
-  '/assets/shopping.js',
+  '/app/topbar.css?v=4',
+  '/app/app.css?v=4',
+  '/app/common.js?v=4',
+  '/app/home.js?v=4',
+  '/app/basics.js?v=4',
+  '/app/menu-app.js?v=4',
+  '/app/fridge-app.js?v=4',
+  '/assets/site.css?v=4',
+  '/assets/shopping.js?v=4',
+  '/assets/fridge.js?v=4',
   '/assets/nav.js',
   '/assets/zd-1.2.1/tokens.css',
   '/assets/zd-1.2.1/components.css',

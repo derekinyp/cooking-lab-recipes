@@ -110,9 +110,15 @@ export function renderTopBar(activePath?: string): string {
 </div></header>${TOPBAR_SNAP_SCRIPT}`;
 }
 
+export const ASSET_VERSION = '4';
+
+function withAssetV(url: string): string {
+  return url.includes('?') ? url : `${url}?v=${ASSET_VERSION}`;
+}
+
 export function renderPage(opts: PageOptions): string {
   const desc = opts.description || '一桌家常，溫暖日常';
-  const scripts = (opts.scripts || []).map((src) => `<script src="${esc(src)}"></script>`).join('\n');
+  const scripts = (opts.scripts || []).map((src) => `<script src="${esc(withAssetV(src))}"></script>`).join('\n');
   const ogImg = opts.ogImage || '/assets/icons/og-image.png';
 
   return `<!doctype html>
@@ -124,9 +130,9 @@ export function renderPage(opts: PageOptions): string {
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(opts.title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="/assets/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2" sizes="180x180">
+<link rel="icon" href="/assets/icons/favicon.svg?v=${ASSET_VERSION}" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=${ASSET_VERSION}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=${ASSET_VERSION}" sizes="180x180">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="振達廚房">
@@ -136,9 +142,9 @@ export function renderPage(opts: PageOptions): string {
 <link rel="stylesheet" href="/assets/zd-1.2.1/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/zd-1.2.1/tokens.css">
 <link rel="stylesheet" href="/assets/zd-1.2.1/components.css">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/app/topbar.css">
-<link rel="stylesheet" href="/app/app.css">${opts.bootData !== undefined ? `\n<script id="zd-boot" type="application/json">${safeJsonForScript(opts.bootData)}</script>` : ''}
+<link rel="stylesheet" href="/assets/site.css?v=${ASSET_VERSION}">
+<link rel="stylesheet" href="/app/topbar.css?v=${ASSET_VERSION}">
+<link rel="stylesheet" href="/app/app.css?v=${ASSET_VERSION}">${opts.bootData !== undefined ? `\n<script id="zd-boot" type="application/json">${safeJsonForScript(opts.bootData)}</script>` : ''}
 </head>
 <body class="zd${opts.bodyClass ? ' ' + esc(opts.bodyClass) : ''}">
 ${renderTopBar(opts.activePath)}
@@ -146,7 +152,7 @@ ${opts.belowHeader || ''}
 ${opts.body}
 <footer class="zd-footer">振達廚房・職人飲食誌｜食譜整理自公開來源，各頁底部附參考連結</footer>
 <div id="zd-toast" class="zd-toast" role="status" aria-live="polite" hidden></div>
-<script src="/app/common.js"></script>
+<script src="/app/common.js?v=${ASSET_VERSION}"></script>
 ${scripts}
 </body>
 </html>`;
