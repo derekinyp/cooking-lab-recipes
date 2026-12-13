@@ -1,6 +1,7 @@
 import { getAuthContext } from './lib/auth.ts';
 import { json, redirect, Router } from './lib/router.ts';
 import { registerAuthRoutes } from './routes/auth.ts';
+import { registerBootstrapRoutes } from './routes/bootstrap.ts';
 import { registerExploreRoutes } from './routes/explore.ts';
 import { registerFridgeRoutes } from './routes/fridge.ts';
 import { registerPageRoutes } from './routes/pages.ts';
@@ -11,6 +12,7 @@ import type { Env } from './types.ts';
 function buildRouter(): Router {
   const router = new Router();
   registerAuthRoutes(router);
+  registerBootstrapRoutes(router);
   registerRecipeRoutes(router);
   registerShoppingRoutes(router);
   registerFridgeRoutes(router);
@@ -61,6 +63,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       pathname === '/account' ||
       pathname === '/robots.txt' ||
       pathname === '/api/auth/me' ||
+      pathname === '/api/bootstrap' ||
       pathname === '/api/auth/login' ||
       pathname === '/api/auth/register' ||
       pathname === '/api/auth/logout';

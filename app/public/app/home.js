@@ -6,16 +6,33 @@
   var qIn = document.getElementById('q');
   var qClear = document.getElementById('q-clear');
   var sortSel = document.getElementById('f-sort');
-  var favBox = document.getElementById('f-fav');
+  var quickBtn = document.getElementById('f-quick');
+  var quickCountEl = document.getElementById('f-quick-n');
+  var favBtn = document.getElementById('f-fav');
+  var appliedBar = document.getElementById('applied-bar');
   var resN = document.getElementById('result-n');
   var fboxN = document.getElementById('fbox-n');
   var noneEl = document.getElementById('none-hit');
-  var pagerEl = document.getElementById('pager');
+  var statusEl = document.getElementById('feed-status');
+  var sentinelEl = document.getElementById('feed-sentinel');
   var goBtn = document.getElementById('f-go');
   var resetBtn = document.getElementById('f-reset');
   var boxes = Array.prototype.slice.call(finder.querySelectorAll('input[type=checkbox][name]'));
 
-  var state = { page: 1, timer: null };
+  var PAGE_SIZE = 24;
+  var state = {
+    page: 1,
+    total: 0,
+    loaded: 0,
+    hasMore: true,
+    loading: false,
+    reqSeq: 0,
+    timer: null,
+    quick: false,
+    fav: false,
+    basics: { ingredient: '', seasoning: '', technique: '' },
+    appliedMeta: [],
+  };
 
   function parentVal(v) {
     var i = v.indexOf('/');
@@ -70,16 +87,55 @@
     });
   }
 
-  var FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time', 'col'];
-  // 網址參數：收錄標籤對外叫 collection（例如 /?collection=家常精選）
-  var PARAM = { col: 'collection' };
+  function syncPills() {
+    if (quickBtn) {
+      quickBtn.setAttribute('aria-pressed', state.quick ? 'true' : 'false');
+      quickBtn.classList.toggle('is-on', state.quick);
+    }
+    if (favBtn) {
+      favBtn.setAttribute('aria-pressed', state.fav ? 'true' : 'false');
+      favBtn.classList.toggle('is-on', state.fav);
+    }
+  }
 
-  function buildParams() {
+  function renderAppliedBar() {
+    if (!appliedBar) return;
+    var list = state.appliedMeta || [];
+    if (!list.length) {
+      appliedBar.hidden = true;
+      appliedBar.innerHTML = '';
+      return;
+    }
+    appliedBar.hidden = false;
+    appliedBar.innerHTML = list
+      .map(function (it) {
+        return (
+          '<span class="applied-chip">已套用：<strong>' +
+          ZDApp.esc(it.label) +
+          '</strong>' +
+          '<button type="button" class="applied-x" data-clear-basic="' +
+          ZDApp.esc(it.type) +
+          '" aria-label="清除「' +
+          ZDApp.esc(it.label) +
+          '」條件">✕</button></span>'
+        );
+      })
+      .join('');
+  }
+
+  var FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time'];
+
+  function buildParams(pageNum) {
     var p = new URLSearchParams();
     var q = qIn.value.trim();
     if (q) p.set('q', q);
     if (sortSel && sortSel.value && sortSel.value !== 'default') p.set('sort', sortSel.value);
-    if (favBox && favBox.checked) p.set('fav', '1');
+    if (state.quick) p.set('quick', '30');
+    if (state.fav) p.set('fav', '1');
+    if (state.basics.ingredient) p.set('ingredient', state.basics.ingredient);
+    if (state.basics.seasoning) p.set('seasoning', state.basics.seasoning);
+    if (state.basics.technique) p.set('technique', state.basics.technique);
+
     var groups = {};
     FACET_KEYS.forEach(function (k) {
       groups[k] = [];
@@ -88,10 +144,10 @@
       if (b.checked && groups[b.name]) groups[b.name].push(b.value);
     });
     Object.keys(groups).forEach(function (k) {
-      if (groups[k].length) p.set(PARAM[k] || k, groups[k].join(','));
+      if (groups[k].length) p.set(k, groups[k].join(','));
     });
-    if (state.page > 1) p.set('page', String(state.page));
-    p.set('pageSize', '24');
+    if (pageNum > 1) p.set('page', String(pageNum));
+    p.set('pageSize', String(PAGE_SIZE));
     return p;
   }
 
@@ -99,9 +155,15 @@
     var p = new URLSearchParams(location.search);
     if (p.get('q')) qIn.value = p.get('q');
     if (sortSel && p.get('sort')) sortSel.value = p.get('sort');
-    if (favBox && p.get('fav') === '1') favBox.checked = true;
+    var qk = p.get('quick') || p.get('maxHandsOn') || '';
+    if (qk === '30' || qk === '1' || qk === 'true' || Number(qk) > 0) state.quick = true;
+    if (p.get('fav') === '1') state.fav = true;
+    // 舊網址 /?collection=家常精選：靜默忽略，保持正常瀏覽不壞掉
+    state.basics.ingredient = (p.get('ingredient') || '').trim();
+    state.basics.seasoning = (p.get('seasoning') || '').trim();
+    state.basics.technique = (p.get('technique') || '').trim();
     FACET_KEYS.forEach(function (k) {
-      var vals = (p.get(PARAM[k] || k) || '').split(',').filter(Boolean);
+      var vals = (p.get(k) || '').split(',').filter(Boolean);
       vals.forEach(function (v) {
         var b = boxOf(k, v);
         if (b) {
@@ -110,60 +172,88 @@
         }
       });
     });
-    state.page = Math.max(1, Number(p.get('page') || 1) || 1);
+    syncPills();
   }
 
-  function renderPager(page, totalPages) {
-    if (totalPages <= 1) {
-      pagerEl.innerHTML = '';
+  function updateFeedStatus() {
+    if (!statusEl) return;
+    if (state.loading) {
+      statusEl.textContent = '載入中…';
+      statusEl.hidden = false;
       return;
     }
-    var html = '';
-    if (page > 1) html += '<button type="button" class="zd-btn zd-btn--secondary" data-p="' + (page - 1) + '">上一頁</button>';
-    var start = Math.max(1, page - 2);
-    var end = Math.min(totalPages, page + 2);
-    for (var i = start; i <= end; i++) {
-      html +=
-        '<button type="button" class="zd-btn zd-btn--secondary' +
-        (i === page ? ' is-cur' : '') +
-        '" data-p="' +
-        i +
-        '">' +
-        i +
-        '</button>';
+    if (state.total === 0) {
+      statusEl.textContent = '';
+      statusEl.hidden = true;
+      return;
     }
-    if (page < totalPages) html += '<button type="button" class="zd-btn zd-btn--secondary" data-p="' + (page + 1) + '">下一頁</button>';
-    pagerEl.innerHTML = html;
+    if (!state.hasMore) {
+      statusEl.textContent = '已顯示全部 ' + state.total + ' 道家常菜';
+      statusEl.hidden = false;
+      return;
+    }
+    statusEl.textContent = '';
+    statusEl.hidden = true;
   }
 
-  async function run(pushUrl) {
-    var params = buildParams();
+  async function fetchPage(pageNum, append, pushUrl) {
+    if (append && (state.loading || !state.hasMore)) return;
+    var seq = ++state.reqSeq;
+    state.loading = true;
+    if (append) updateFeedStatus();
+
+    var params = buildParams(pageNum);
     qClear.hidden = !qIn.value.trim();
     if (pushUrl) {
       var clean = new URLSearchParams(params);
       clean.delete('pageSize');
+      clean.delete('page');
       var qs = clean.toString();
       history.replaceState(null, '', qs ? '/?' + qs : '/');
     }
+
     try {
-      // 「只看我的收藏」：登入看帳號收藏；未登入看這支手機上收藏的菜（用 slugs 指定）
+      // 「我的收藏」：登入看帳號收藏；未登入看這支手機上收藏的菜（用 slugs 指定）
       var apiParams = new URLSearchParams(params);
-      if (favBox && favBox.checked && !ZDApp.isLoggedIn()) {
+      if (state.fav && !ZDApp.isLoggedIn()) {
         apiParams.delete('fav');
         apiParams.set('slugs', ZDApp.favLocal.list().join(','));
       }
       var data = await ZDApp.api('/api/recipes?' + apiParams.toString());
-      grid.innerHTML = data.items.map(function (d) {
-        return ZDApp.cardHtml(d);
-      }).join('');
+      // 競態保護：若使用者在請求回來前已切換條件，丟棄舊結果
+      if (seq !== state.reqSeq) return;
+
+      var cardsHtml = (data.items || [])
+        .map(function (d) {
+          return ZDApp.cardHtml(d);
+        })
+        .join('');
+      if (append) {
+        grid.insertAdjacentHTML('beforeend', cardsHtml);
+      } else {
+        grid.innerHTML = cardsHtml;
+      }
       ZDApp.syncMenuButtons(grid);
-      noneEl.hidden = data.total > 0;
-      resN.textContent = '找到 ' + data.total + ' 道（第 ' + data.page + ' / ' + data.totalPages + ' 頁）';
+
+      state.page = data.page || pageNum;
+      state.total = data.total || 0;
+      state.loaded = append ? state.loaded + (data.items || []).length : (data.items || []).length;
+      state.hasMore = Boolean(data.hasMore) && state.loaded < state.total && (data.items || []).length > 0;
+      state.appliedMeta = Array.isArray(data.appliedFilters) ? data.appliedFilters : [];
+      state.loading = false;
+
+      renderAppliedBar();
+      noneEl.hidden = state.total > 0;
+      resN.textContent = '找到 ' + state.total + ' 道';
+      if (quickCountEl && typeof data.quickCount === 'number') {
+        quickCountEl.textContent = String(data.quickCount);
+      }
+
       var nSel = boxes.filter(function (b) {
-        return b.checked && b.name !== 'col';
+        return b.checked;
       }).length;
-      fboxN.textContent = nSel ? '已選 ' + nSel + ' 項，剩 ' + data.total + ' 道' : '';
-      if (goBtn) goBtn.textContent = '看結果（' + data.total + ' 道）';
+      fboxN.textContent = nSel ? '已選 ' + nSel + ' 項，剩 ' + state.total + ' 道' : '';
+      if (goBtn) goBtn.textContent = '看結果（' + state.total + ' 道）';
 
       // 更新各分類選項的即時件數
       boxes.forEach(function (b) {
@@ -176,67 +266,140 @@
         lab.classList.toggle('zero', cnt === 0);
       });
 
-      renderPager(data.page, data.totalPages);
+      updateFeedStatus();
+      // 若剛載完但哨兵仍在視口附近（例如高螢幕且首頁卡片不多），再檢查一次是否需要續載
+      if (state.hasMore) checkScrollFallback();
     } catch (e) {
+      if (seq !== state.reqSeq) return;
+      state.loading = false;
+      updateFeedStatus();
       ZDApp.toast(e.message);
     }
   }
 
+  function resetAndRun(pushUrl) {
+    state.page = 1;
+    state.loaded = 0;
+    state.hasMore = true;
+    state.loading = false;
+    return fetchPage(1, false, pushUrl);
+  }
+
+  function loadNext() {
+    if (state.loading || !state.hasMore) return;
+    fetchPage(state.page + 1, true, false);
+  }
+
+  function checkScrollFallback() {
+    if (!sentinelEl || state.loading || !state.hasMore) return;
+    var rect = sentinelEl.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 320) {
+      loadNext();
+    }
+  }
+
+  // Infinite Scroll：優先使用 IntersectionObserver，不支援時退回 scroll 事件
+  if (sentinelEl) {
+    if (typeof IntersectionObserver === 'function') {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              loadNext();
+              break;
+            }
+          }
+        },
+        { rootMargin: '320px 0px' }
+      );
+      io.observe(sentinelEl);
+    }
+    var scrollTick = false;
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (scrollTick) return;
+        scrollTick = true;
+        requestAnimationFrame(function () {
+          scrollTick = false;
+          checkScrollFallback();
+        });
+      },
+      { passive: true }
+    );
+  }
+
   qIn.addEventListener('input', function () {
     clearTimeout(state.timer);
-    state.page = 1;
     state.timer = setTimeout(function () {
-      run(true);
+      resetAndRun(true);
     }, 180);
   });
   qClear.addEventListener('click', function () {
     qIn.value = '';
-    state.page = 1;
-    run(true);
+    resetAndRun(true);
     qIn.focus();
   });
-  if (sortSel)
+  if (sortSel) {
     sortSel.addEventListener('change', function () {
-      state.page = 1;
-      run(true);
+      resetAndRun(true);
     });
-  if (favBox)
-    favBox.addEventListener('change', function () {
-      state.page = 1;
-      run(true);
+  }
+  if (quickBtn) {
+    quickBtn.addEventListener('click', function () {
+      state.quick = !state.quick;
+      syncPills();
+      resetAndRun(true);
     });
+  }
+  if (favBtn) {
+    favBtn.addEventListener('click', function () {
+      state.fav = !state.fav;
+      syncPills();
+      resetAndRun(true);
+    });
+  }
+  if (appliedBar) {
+    appliedBar.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-clear-basic]');
+      if (!btn) return;
+      var type = btn.getAttribute('data-clear-basic');
+      if (type && type in state.basics) {
+        state.basics[type] = '';
+        resetAndRun(true);
+      }
+    });
+  }
   boxes.forEach(function (b) {
     b.addEventListener('change', function () {
       syncTree(b);
-      state.page = 1;
-      run(true);
+      resetAndRun(true);
     });
   });
-  if (goBtn)
+  if (goBtn) {
     goBtn.addEventListener('click', function () {
       document.getElementById('fbox').open = false;
       grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-  if (resetBtn)
+  }
+  if (resetBtn) {
     resetBtn.addEventListener('click', function () {
       boxes.forEach(function (b) {
         b.checked = false;
         b.indeterminate = false;
       });
-      if (favBox) favBox.checked = false;
-      state.page = 1;
-      run(true);
+      state.quick = false;
+      state.fav = false;
+      state.basics.ingredient = '';
+      state.basics.seasoning = '';
+      state.basics.technique = '';
+      syncPills();
+      resetAndRun(true);
     });
-  pagerEl.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-p]');
-    if (!b) return;
-    state.page = Number(b.dataset.p);
-    run(true);
-    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  }
 
   restoreFromUrl();
-  run(false);
+  resetAndRun(false);
   ZDApp.authReady().then(function (au) {
     if (au && au.authenticated && sortSel && !sortSel.querySelector('option[value="cooked"]')) {
       var opt = document.createElement('option');
@@ -246,12 +409,12 @@
       var p = new URLSearchParams(location.search);
       if (p.get('sort') === 'cooked') {
         sortSel.value = 'cooked';
-        run(false);
+        resetAndRun(false);
         return;
       }
     }
-    if (au && au.authenticated && favBox && favBox.checked) {
-      run(false);
+    if (au && au.authenticated && state.fav) {
+      resetAndRun(false);
     }
   });
 })();

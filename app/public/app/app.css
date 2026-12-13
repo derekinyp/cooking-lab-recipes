@@ -108,7 +108,122 @@
   justify-content: space-between;
 }
 .app-toolbar {
-  margin: 10px 0 6px;
+  margin: 12px 0 8px;
+  gap: 8px 10px;
+}
+.app-toolbar .app-sort {
+  margin-left: auto;
+  max-width: 100%;
+}
+.app-toolbar .app-select {
+  max-width: 100%;
+}
+.tool-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill, 999px);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface-default);
+  color: var(--color-text-default);
+  font: inherit;
+  font-size: var(--zd-font-body);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.tool-pill:hover {
+  border-color: var(--color-brand-default);
+  background: var(--color-surface-sunken);
+}
+.tool-pill.is-on,
+.tool-pill[aria-pressed="true"] {
+  border-color: var(--color-brand-default);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-default);
+}
+.tool-pill-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--zd-font-label);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.tool-pill.is-on .tool-pill-n,
+.tool-pill[aria-pressed="true"] .tool-pill-n {
+  background: var(--color-brand-default);
+  color: var(--color-text-on-brand);
+}
+
+/* 從料理學跳轉而來的已套用篩選條件 */
+.applied-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.applied-bar[hidden] {
+  display: none !important;
+}
+.applied-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 13px;
+  border-radius: 999px;
+  background: #dcebe2;
+  border: 1.5px solid #235749;
+  color: #203c35;
+  font-size: var(--zd-font-small);
+  line-height: 1.3;
+}
+.applied-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(32, 60, 53, 0.12);
+  color: #203c35;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.applied-x:hover {
+  background: #203c35;
+  color: #fff9e9;
+}
+
+@media (max-width: 480px) {
+  .tool-pill {
+    padding: 0 12px;
+    font-size: var(--zd-font-small);
+  }
+  .app-toolbar .app-sort {
+    margin-left: 0;
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
 }
 .app-wrap {
   gap: 12px;
@@ -182,23 +297,19 @@
   margin: 16px 0;
 }
 
-/* 分頁列 */
-.app-pager {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin: 22px 0 10px;
+/* 無限捲動底部狀態與哨兵 */
+.feed-status {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin: 16px 0 6px;
+  min-height: 24px;
 }
-.app-pager button {
-  min-width: 40px;
-  min-height: 40px;
+.feed-status[hidden] {
+  display: none !important;
 }
-.app-pager .is-cur {
-  background: var(--color-brand-default);
-  color: var(--color-text-on-brand);
-  border-color: var(--color-brand-default);
+.feed-sentinel {
+  width: 100%;
+  height: 2px;
 }
 
 /* 菜色卡片（首頁、清冰箱共用）：支援底部「加入菜單卡」按鈕與「缺什麼要買」標示 */
@@ -220,32 +331,15 @@
   color: var(--color-brand-default);
 }
 
-/* 家常精選：卡片與食譜頁標籤晶片，首頁篩選晶片 */
+/* 卡片與食譜頁時間標籤列（客觀動手時間標示） */
 .dc-tag {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
-.zd-signal.tag-pick {
-  color: var(--color-brand-default);
-  background: var(--color-brand-tint);
-}
-.zd-signal.tag-pick::before {
-  content: "★";
-  content: "★" / "";
-  color: var(--color-brand-default);
-}
-a.tag-pick-link {
-  text-decoration: none;
-  border: 1px solid transparent;
-}
-a.tag-pick-link:hover,
-a.tag-pick-link:focus-visible {
-  border-color: var(--color-brand-default);
-  text-decoration: underline;
-}
-.fopt-pick {
-  font-weight: var(--weight-bold);
+.zd-signal.tag-hands {
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunken);
 }
 
 /* ───────── 食譜詳頁：廚房工具列（#kt-dock，900px 斷點）───────── */
@@ -900,7 +994,10 @@ a.tag-pick-link:focus-visible {
   border-bottom: 1px solid var(--line, #dddfd4);
 }
 .xt-in {
-  max-width: 1240px;
+  box-sizing: border-box;
+  width: 100%;
+  /* Worker 動態頁（body.zd，如 /explore/basics）與頂欄 .zd-top-in、主內容 main.wrap 對齊 960px */
+  max-width: 960px;
   margin: 0 auto;
   padding: 10px 24px;
   display: flex;
@@ -1009,21 +1106,82 @@ a.tag-pick-link:focus-visible {
   flex-wrap: wrap;
   gap: 6px;
 }
+.bs-chip-li {
+  display: inline-flex;
+}
 .bs-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: var(--color-surface-sunken);
   border: 1px solid var(--color-border-default);
   font-size: var(--zd-font-small);
   font-weight: var(--weight-bold);
+  color: var(--color-text-default);
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.bs-chip--link:hover,
+.bs-chip--link:focus-visible,
+.bs-chip--link.is-pop-open {
+  background: #dcebe2;
+  border-color: #235749;
+  color: #203c35;
 }
 .bs-chip-n {
   font-size: var(--zd-font-caption);
   font-weight: var(--weight-regular);
   color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bs-pop {
+  position: absolute;
+  z-index: 80;
+  max-width: 310px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffefa;
+  border: 1.5px solid #9ab9aa;
+  box-shadow: 0 10px 28px rgba(32, 48, 42, 0.22);
+  color: var(--color-text-default);
+  font-size: var(--zd-font-small);
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+.bs-pop[hidden] {
+  display: none !important;
+}
+.bs-pop-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.bs-pop-head strong {
+  color: #203c35;
+  font-size: 0.98rem;
+}
+.bs-pop-n {
+  font-size: var(--zd-font-caption);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.bs-pop-note {
+  margin: 0 0 8px;
+  color: var(--color-text-default);
+}
+.bs-pop-go {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--weight-bold);
+  color: #1e6d60;
+  text-decoration: none;
+}
+.bs-pop-go:hover {
+  text-decoration: underline;
 }
 .bs-sec {
   margin-top: var(--space-5);

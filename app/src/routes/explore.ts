@@ -1,20 +1,38 @@
+import { ingredientNote, seasoningNote, techniqueNote } from '../lib/basics_notes.ts';
 import { esc } from '../lib/escape.ts';
-import { renderExploreTabs, EXPLORE_BASICS_SECTIONS } from '../lib/explore_tabs.ts';
+import { EXPLORE_BASICS_SECTIONS, renderExploreTabs } from '../lib/explore_tabs.ts';
 import { pageCacheHeaders, renderPage } from '../lib/layout.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
 
 /**
- * /explore/basics：料理學 ›「2. 基礎構成」。
- * 食材大類（dim_ingredients.category ＋ 各食材被幾道菜用到）、調味料（原 /seasonings 頁整段搬來）、
- * 刀工與基本做法（dim_techniques 的 phase／tech_group ＋ 各做法被幾道菜用到）。D1 全部只讀。
+ * /explore/basics：料理學 ›「二、基礎構成」。
+ * 一、食材結構（dim_ingredients.category ＋ 代表食材膠囊）、
+ * 二、調味料（依分類卡片＋代表調味料膠囊，與前後兩區視覺統一）、
+ * 三、刀工與基本做法（dim_techniques 的 phase／tech_group ＋ 做法膠囊）。
+ * 每一顆膠囊均附特色說明浮層，點擊可帶參數跳轉至食譜庫 / 套用篩選。D1 全部只讀。
  */
 
 // 公開頁面不顯示的字（甲魚、蛙類、蟲類相關；例如「蟲草」是菇菌類，一律不列出以免誤會）
 const HIDDEN_NAME = /甲魚|鱉|青蛙|田雞|蛙|蟲|蛹|蟬|蠶|蟋蟀|蝗/;
 
 // 食材大類的顯示順序；調味料、耗材、水不算「食材大類」（調味料另有專屬段落）
-const CATEGORY_ORDER = ['肉品', '海鮮', '蛋與乳製品', '豆製品', '蔬菜', '水果', '米麵與澱粉', '乾貨', '罐頭與加工品', '冷凍', '香辛料', '油品', '湯底與高湯', '酒與飲品'];
+const CATEGORY_ORDER = [
+  '肉品',
+  '海鮮',
+  '蛋與乳製品',
+  '豆製品',
+  '蔬菜',
+  '水果',
+  '米麵與澱粉',
+  '乾貨',
+  '罐頭與加工品',
+  '冷凍',
+  '香辛料',
+  '油品',
+  '湯底與高湯',
+  '酒與飲品',
+];
 const CATEGORY_NOTE: Record<string, string> = {
   肉品: '豬、牛、羊、雞、鴨等',
   海鮮: '魚、蝦、貝、花枝等',
@@ -50,21 +68,42 @@ interface SeasoningBlob {
   }>;
 }
 
-async function ingredientsSection(env: Env): Promise<string> {
+interface IngredientRow {
+  id: string;
+  zh: string;
+  alt_json: string;
+  category: string;
+  n: number;
+}
+
+function renderPillLink(href: string, label: string, count: number, note: string): string {
+  return (
+    `<li class="bs-chip-li">` +
+    `<a class="bs-chip bs-chip--link" href="${esc(href)}" data-bs-title="${esc(label)}" data-bs-note="${esc(note)}" data-bs-count="${count}">` +
+    `<span class="bs-chip-t">${esc(label)}</span><span class="bs-chip-n">${count} 道</span>` +
+    `</a></li>`
+  );
+}
+
+async function loadIngredientCounts(env: Env): Promise<IngredientRow[]> {
   const res = await env.DB.prepare(
-    `SELECT i.id AS id, i.zh AS zh, i.category AS category,
+    `SELECT i.id AS id, i.zh AS zh, i.alt_json AS alt_json, i.category AS category,
             COUNT(DISTINCT CASE WHEN r.slug IS NOT NULL THEN ri.recipe_slug END) AS n
      FROM dim_ingredients i
      LEFT JOIN recipe_ingredients ri ON ri.concept_id = i.id
      LEFT JOIN recipes r ON r.slug = ri.recipe_slug AND r.is_published = 1 AND r.is_dish = 1
      WHERE i.alias_of IS NULL
-     GROUP BY i.id, i.zh, i.category`
-  ).all<{ id: string; zh: string; category: string; n: number }>();
-  const byCat = new Map<string, Array<{ zh: string; n: number }>>();
-  for (const r of res.results || []) {
+     GROUP BY i.id, i.zh, i.alt_json, i.category`
+  ).all<IngredientRow>();
+  return res.results || [];
+}
+
+function ingredientsSection(allIng: IngredientRow[]): string {
+  const byCat = new Map<string, Array<{ id: string; zh: string; n: number }>>();
+  for (const r of allIng) {
     if (!CATEGORY_ORDER.includes(r.category) || HIDDEN_NAME.test(r.zh)) continue;
     if (!byCat.has(r.category)) byCat.set(r.category, []);
-    byCat.get(r.category)!.push({ zh: r.zh, n: r.n });
+    byCat.get(r.category)!.push({ id: r.id, zh: r.zh, n: r.n });
   }
   const cards = CATEGORY_ORDER.filter((c) => byCat.has(c))
     .map((c) => {
@@ -72,23 +111,28 @@ async function ingredientsSection(env: Env): Promise<string> {
       const used = list.filter((x) => x.n > 0);
       used.sort((a, b) => b.n - a.n || a.zh.localeCompare(b.zh, 'zh-Hant'));
       const reps = used.slice(0, 10);
-      const chips = reps.map((x) => `<li class="bs-chip">${esc(x.zh)}<span class="bs-chip-n">${x.n} 道</span></li>`).join('');
+      if (!reps.length) return '';
+      const chips = reps
+        .map((x) => renderPillLink(`/?ingredient=${encodeURIComponent(x.id)}`, x.zh, x.n, ingredientNote(x.id, c)))
+        .join('');
       return `<article class="card bs-cat" data-cat="${esc(c)}">
   <h3 class="h3 bs-cat-h">${esc(c)}<span class="bs-cat-n">${list.length} 種</span></h3>
   <p class="zd-small bs-cat-d">${esc(CATEGORY_NOTE[c] || '')}</p>
-  <p class="bs-rep-h">代表食材（最常出現在食譜裡的）</p>
+  <p class="bs-rep-h">代表食材（懸停看說明，點擊看相關食譜）</p>
   <ul class="bs-chips">${chips}</ul>
 </article>`;
     })
+    .filter(Boolean)
     .join('');
+
   return `<section class="block" id="ingredients" aria-labelledby="ingredients-h">
-  <h2 class="h2" id="ingredients-h">食材結構</h2>
-  <p class="lead">網站食譜用到的食材，依性質分成 ${byCat.size} 大類。每一類列出最常被用到的幾樣，後面的數字是有幾道菜會用到它。</p>
+  <h2 class="h2" id="ingredients-h">一、食材結構</h2>
+  <p class="lead">網站食譜用到的食材，依性質分成 ${byCat.size} 大類。每一類列出最常被用到的幾樣，懸停或輕點可看特色與用法，點擊就能直接篩出相關家常菜。</p>
   <div class="bs-grid">${cards}</div>
 </section>`;
 }
 
-async function seasoningsSection(env: Env): Promise<string> {
+async function seasoningsSection(env: Env, allIng: IngredientRow[]): Promise<string> {
   const row = await env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'seasonings'").first<{ json: string }>();
   let data: SeasoningBlob = {};
   try {
@@ -96,30 +140,65 @@ async function seasoningsSection(env: Env): Promise<string> {
   } catch {
     data = {};
   }
+
+  // 建立中文名／別名 → dim_ingredients 對應表，取得精準代號與食譜道數
+  const byZh = new Map<string, IngredientRow>();
+  const byAlt = new Map<string, IngredientRow>();
+  for (const r of allIng) {
+    byZh.set(r.zh, r);
+    try {
+      const alts = JSON.parse(r.alt_json || '[]') as string[];
+      for (const a of alts) {
+        if (typeof a === 'string' && a && !byAlt.has(a)) byAlt.set(a, r);
+      }
+    } catch {}
+  }
+
   const secs = data.sections || [];
-  const jump = secs.map((s) => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join('');
-  const inner = secs
-    .map(
-      (s) => `<div class="bs-sec" id="${esc(s.id)}"><h3 class="h3">${esc(s.title)}</h3>
-${s.intro ? `<p class="lead">${esc(s.intro)}</p>` : ''}
-${s.groups
-  .map(
-    (g) => `<div class="season-g" id="${esc(g.id)}"><h4 class="ing-h">${esc(g.title)}</h4>
-<div class="zd-table-wrap card season-table-wrap"><table class="zd-table season-table">
-<thead><tr><th>調味料名</th><th>中國說法</th><th>主成分</th></tr></thead><tbody>
-${g.items.map((it) => `<tr><td>${esc(it.name)}</td><td class="cn-eq">${esc(it.cn)}</td><td>${esc(it.composition)}</td></tr>`).join('')}
-</tbody></table></div></div>`
-  )
-  .join('')}
-</div>`
-    )
+  const subBlocks = secs
+    .map((s) => {
+      const cards = s.groups
+        .map((g) => {
+          const matched: Array<{ id: string; name: string; n: number; note: string }> = [];
+          for (const it of g.items) {
+            if (HIDDEN_NAME.test(it.name)) continue;
+            const hit = byZh.get(it.name) || byAlt.get(it.name);
+            if (!hit || hit.n <= 0) continue;
+            matched.push({
+              id: hit.id,
+              name: it.name,
+              n: hit.n,
+              note: seasoningNote(hit.id, it.composition, it.cn),
+            });
+          }
+          if (!matched.length) return '';
+          matched.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'zh-Hant'));
+          const chips = matched
+            .map((x) => renderPillLink(`/?seasoning=${encodeURIComponent(x.id)}`, x.name, x.n, x.note))
+            .join('');
+          return `<article class="card bs-cat" id="${esc(g.id)}" data-sea-group="${esc(g.id)}">
+  <h4 class="h3 bs-cat-h">${esc(g.title)}<span class="bs-cat-n">${matched.length} 種</span></h4>
+  <p class="bs-rep-h">代表調味料（懸停看說明，點擊看相關食譜）</p>
+  <ul class="bs-chips">${chips}</ul>
+</article>`;
+        })
+        .filter(Boolean)
+        .join('');
+      if (!cards) return '';
+      return `<div class="bs-sec" id="${esc(s.id)}">
+  <h3 class="h3">${esc(s.title)}</h3>
+  ${s.intro ? `<p class="lead">${esc(s.intro)}</p>` : ''}
+  <div class="bs-grid">${cards}</div>
+</div>`;
+    })
+    .filter(Boolean)
     .join('');
+
   return `<section class="block" id="seasonings" aria-labelledby="seasonings-h">
-  <h2 class="h2" id="seasonings-h">調味料</h2>
-  ${data.intro ? `<p class="lead">${esc(data.intro)}</p>` : ''}
-  ${jump ? `<nav class="jump" aria-label="調味料分類">${jump}</nav>` : ''}
-  ${inner}
-  ${data.note ? `<p class="zd-small">${esc(data.note)}</p>` : ''}
+  <h2 class="h2" id="seasonings-h">二、調味料</h2>
+  <p class="lead">${esc(data.intro || '日常必備與各菜系代表調味料，依風味與出處分組。每顆膠囊都標出館內有幾道菜用到，點了就能直接篩出食譜。')}</p>
+  ${subBlocks}
+  ${data.note ? `<p class="zd-small" style="margin-top:var(--space-4)">${esc(data.note)}</p>` : ''}
 </section>`;
 }
 
@@ -133,9 +212,13 @@ async function techniquesSection(env: Env): Promise<string> {
      GROUP BY t.id, t.zh, t.phase, t.tech_group
      ORDER BY t.id`
   ).all<{ id: string; zh: string; phase: string; grp: string; n: number }>();
-  const rows = (res.results || []).filter((r) => !HIDDEN_NAME.test(r.zh));
-  const chip = (t: { zh: string; n: number }) => `<li class="bs-chip">${esc(t.zh)}${t.n > 0 ? `<span class="bs-chip-n">${t.n} 道</span>` : ''}</li>`;
+
+  // 只呈現館內確有食譜對應的做法（n > 0），確保每一顆膠囊點擊都能列出對應家常菜
+  const rows = (res.results || []).filter((r) => r.n > 0 && !HIDDEN_NAME.test(r.zh));
+  const chip = (t: { id: string; zh: string; phase: string; n: number }) =>
+    renderPillLink(`/?technique=${encodeURIComponent(t.id)}`, t.zh, t.n, techniqueNote(t.id, t.phase));
   const sortT = (a: { zh: string; n: number }, b: { zh: string; n: number }) => b.n - a.n || a.zh.localeCompare(b.zh, 'zh-Hant');
+
   const blocks = PHASE_ORDER.map((ph) => {
     const list = rows.filter((r) => r.phase === ph);
     if (!list.length) return '';
@@ -146,7 +229,9 @@ async function techniquesSection(env: Env): Promise<string> {
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g)!.push(r);
     }
-    const named = [...groups.entries()].filter(([g]) => g).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'zh-Hant'));
+    const named = [...groups.entries()]
+      .filter(([g]) => g)
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'zh-Hant'));
     const plain = groups.get('') || [];
     const groupHtml = named
       .map(([g, items]) => `<div class="bs-tg"><h4 class="ing-h">${esc(g)}類</h4><ul class="bs-chips">${items.sort(sortT).map(chip).join('')}</ul></div>`)
@@ -156,9 +241,10 @@ async function techniquesSection(env: Env): Promise<string> {
       : '';
     return `<article class="card bs-phase" data-phase="${ph}"><h3 class="h3">${esc(title)}<span class="bs-cat-n">${list.length} 種</span></h3><p class="zd-small">${esc(desc)}</p>${groupHtml}${plainHtml}</article>`;
   }).join('');
+
   return `<section class="block" id="techniques" aria-labelledby="techniques-h">
-  <h2 class="h2" id="techniques-h">刀工與基本做法</h2>
-  <p class="lead">一道菜的步驟，其實都是這些基本動作排列組合：先備料，再加熱，最後收尾。後面的數字是有幾道菜用到這個動作。</p>
+  <h2 class="h2" id="techniques-h">三、刀工與基本做法</h2>
+  <p class="lead">一道菜的步驟，其實都是這些基本動作排列組合：先備料，再加熱，最後收尾。懸停或輕點看做法要點，點擊就能看運用這項技法的家常菜。</p>
   <div class="bs-stack">${blocks}</div>
 </section>`;
 }
@@ -166,7 +252,9 @@ async function techniquesSection(env: Env): Promise<string> {
 export function registerExploreRoutes(router: Router): void {
   router.get('/explore/basics.html', () => redirect('/explore/basics', 301));
   router.get('/explore/basics', async ({ env }) => {
-    const [ing, sea, tech] = await Promise.all([ingredientsSection(env), seasoningsSection(env), techniquesSection(env)]);
+    const allIng = await loadIngredientCounts(env);
+    const [sea, tech] = await Promise.all([seasoningsSection(env, allIng), techniquesSection(env)]);
+    const ing = ingredientsSection(allIng);
     const toc = EXPLORE_BASICS_SECTIONS.map((t) => `<a href="${t.href}">${esc(t.label)}</a>`).join('');
     const body = `<main class="wrap" id="basics">
 <header class="hero card">
@@ -185,6 +273,7 @@ ${tech}
         activePath: '/explore/',
         body,
         belowHeader: renderExploreTabs('basics'),
+        scripts: ['/app/basics.js'],
       }),
       200,
       pageCacheHeaders(env)

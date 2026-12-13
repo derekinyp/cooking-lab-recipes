@@ -43,14 +43,15 @@ Atlas.ready(function () {
     function pairOf(a, b) { return D.pairs.filter(function (p) { return (p.a === a && p.b === b) || (p.a === b && p.b === a); })[0]; }
     function defaultRival(n) { var p = D.pairs.filter(function (p) { return p.deep && (p.a === n || p.b === n); })[0]; return p ? (p.a === n ? p.b : p.a) : order.filter(function (x) { return x !== n; })[0]; }
 
+    var KEY_CLS = ['key-fat', 'key-base', 'key-ingr', 'key-method'];
     function renderDetail() {
       var c = C[cur], el = app.querySelector('#detail');
       el.style.setProperty('--c', c.color);
       var fp = D.hdr.map(function (h, i) { var v = c.scores[i]; return '<div class="barrow"><span class="lab">' + E(h) + '</span><span class="track"><span class="bar" style="display:block;width:' + Math.round(v * 100) + '%"></span></span><span class="v small">' + Atlas.level(v) + '</span></div>'; }).join('');
       el.innerHTML = '<div class="dhead"><span class="badge">' + E(cur.charAt(0)) + '</span><div><div class="loc">' + E(c.loc) + '</div><h2>' + E(cur) + '｜' + E(c.short) + '</h2></div></div>' +
         '<div class="dbody"><div class="soul"><b>一句話抓住靈魂：</b>' + E(c.soul) + '</div>' +
-        '<div class="dgrid" style="margin-top:16px"><div><h3>四個面向看' + E(cur) + '</h3><div class="dims">' +
-        c.dims.map(function (t, i) { return '<div class="dim"><h4>' + E(D.dimNames[i]) + '</h4><p>' + E(t) + '</p></div>'; }).join('') + '</div>' +
+        '<div class="dgrid" style="margin-top:16px"><div><h3>四把鑰匙看' + E(cur) + '</h3><div class="dims">' +
+        c.dims.map(function (t, i) { return '<div class="dim ' + (KEY_CLS[i] || '') + '"><h4>' + E(D.dimNames[i]) + '</h4><p>' + E(t) + '</p></div>'; }).join('') + '</div>' +
         '<h3>5 道代表名菜</h3><div class="dishes">' + c.dishes.map(function (d) { return '<div class="dish"><b>' + E(d.n) + (d.slug ? '' : '<span class="pending">待補收錄</span>') + '</b><span>' + E(d.t) + '</span>' + (d.slug ? '<div>' + Atlas.recipeLink(d.slug, '看食譜：' + (d.as || d.n)) + '</div>' : '') + '</div>'; }).join('') + '</div></div>' +
         '<aside class="side"><h3>12 種風味指紋</h3><p class="muted small" style="margin:-4px 0 8px">長條越長，這種味道越突出。</p><div class="bars">' + fp + '</div>' +
         '<h3>最好認的線索</h3><div>' + c.keys.map(function (k) { return '<span class="tag">' + E(k) + '</span>'; }).join('') + '</div>' +

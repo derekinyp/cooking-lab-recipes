@@ -2,16 +2,28 @@
   var root = document.getElementById('account-app');
   if (!root || !window.ZDApp) return;
 
-  async function render() {
-    var me = await ZDApp.api('/api/auth/me');
+  function renderFromBoot(boot) {
     var h1 = document.getElementById('acct-h1');
-    if (!me.authenticated) {
+    var au = boot && boot.auth;
+    if (!au || !au.authenticated) {
+      var meta = (boot && boot.meta) || { hasUsers: true, requireRegistrationCode: false };
       if (h1) h1.textContent = '登入或建立帳號';
-      renderLoggedOut(me);
+      renderLoggedOut(meta);
     } else {
-      if (h1) h1.textContent = '你好，' + me.user.display_name;
-      renderLoggedIn(me);
+      if (h1) h1.textContent = '你好，' + au.user.display_name;
+      renderLoggedIn(au);
     }
+  }
+
+  async function render() {
+    // 帶有效 session 時 Worker 已同步內嵌 #zd-boot，第一時間立即渲染不閃跳
+    var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
+    if (boot && boot.auth && boot.auth.authenticated) {
+      renderFromBoot(boot);
+      return;
+    }
+    var payload = await ZDApp.bootstrapReady();
+    renderFromBoot(payload);
   }
 
   function renderLoggedOut(me) {
@@ -49,6 +61,7 @@
           method: 'POST',
           body: { username: document.getElementById('l-user').value, password: document.getElementById('l-pass').value },
         });
+        if (ZDApp.clearSnap) ZDApp.clearSnap();
         location.reload();
       } catch (ex) {
         err.textContent = ex.message;
@@ -72,6 +85,7 @@
             registration_code: rc ? rc.value : undefined,
           },
         });
+        if (ZDApp.clearSnap) ZDApp.clearSnap();
         location.reload();
       } catch (ex) {
         err.textContent = ex.message;
@@ -124,6 +138,7 @@
       '</div>';
 
     document.getElementById('btn-logout').addEventListener('click', async function () {
+      if (ZDApp.clearSnap) ZDApp.clearSnap();
       await ZDApp.api('/api/auth/logout', { method: 'POST' });
       location.reload();
     });
@@ -144,6 +159,7 @@
     if (sw) {
       sw.addEventListener('change', async function () {
         await ZDApp.api('/api/household/switch', { method: 'POST', body: { household_id: sw.value } });
+        if (ZDApp.clearSnap) ZDApp.clearSnap();
         location.reload();
       });
     }
@@ -151,6 +167,7 @@
       e.preventDefault();
       try {
         await ZDApp.api('/api/household/join', { method: 'POST', body: { invite_code: document.getElementById('j-code').value } });
+        if (ZDApp.clearSnap) ZDApp.clearSnap();
         location.reload();
       } catch (ex) {
         ZDApp.toast(ex.message);
@@ -160,6 +177,7 @@
       e.preventDefault();
       try {
         await ZDApp.api('/api/household/create', { method: 'POST', body: { name: document.getElementById('c-name').value } });
+        if (ZDApp.clearSnap) ZDApp.clearSnap();
         location.reload();
       } catch (ex) {
         ZDApp.toast(ex.message);

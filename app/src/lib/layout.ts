@@ -1,5 +1,5 @@
 import type { AuthContext, Env } from '../types.ts';
-import { esc } from './escape.ts';
+import { esc, safeJsonForScript } from './escape.ts';
 
 export const BRAND_MARK =
   '<svg class="brand-mark" viewBox="0 0 120 88" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
@@ -39,6 +39,8 @@ export interface PageOptions {
   bodyClass?: string;
   /** 放在頂欄正下方、主內容之前的 HTML（例如料理學兩層分頁列） */
   belowHeader?: string;
+  /** 僅限個人頁（/menu、/fridge、/account）帶有效 session 時注入的同步啟動 JSON（公開頁絕不傳入） */
+  bootData?: unknown;
 }
 
 export interface NavItem {
@@ -70,8 +72,18 @@ export function pageCacheHeaders(env: Env): Record<string, string> {
 }
 
 /**
+ * 頂欄緊接的極短同步腳本（0ms、First Paint 前執行，Worker 動態頁與 /explore/ 靜態頁共用）：
+ * 1) 個人頁若已內嵌 #zd-boot，立即以伺服器權威資料繪製頭像、姓名、綠點與菜單卡角標；
+ * 2) 公開頁讀 localStorage 快照 zd-snap-v1（純顯示資料）同步預畫，再由 common.js 背景 /api/bootstrap 校對；
+ * 3) 未登入若有本機菜單卡 zd_menu_card_v1，同樣於首幀前畫好角標。
+ */
+const TOPBAR_SNAP_SCRIPT =
+  "<script>(function(){try{var b=document.getElementById('zd-boot'),d=b?JSON.parse(b.textContent||'null'):null,s=null;try{s=JSON.parse(localStorage.getItem('zd-snap-v1')||'null');}catch(e){}var au=d&&d.auth&&d.auth.user?{n:d.auth.user.display_name||d.auth.user.username||'我',h:(d.auth.household&&d.auth.household.name)||''}:(s&&s.auth&&s.auth.n?s.auth:null);if(au){var disp=String(au.n||'我').trim(),ch=Array.from(disp)[0]||'我',hh=String(au.h||'').trim(),ttl=hh?disp+'・'+hh:disp;document.querySelectorAll('[data-acct]').forEach(function(a){a.classList.add('is-in');a.title=ttl;a.setAttribute('aria-label',ttl+'（帳號與家庭同步）');a.textContent='';var av=document.createElement('span');av.className='top-acct-avatar';av.setAttribute('aria-hidden','true');av.textContent=ch;var dt=document.createElement('span');dt.className='top-acct-dot';dt.setAttribute('aria-hidden','true');av.appendChild(dt);var nm=document.createElement('span');nm.className='top-acct-name';nm.textContent=disp;a.appendChild(av);a.appendChild(nm);});}var cnt=0;if(d&&d.menuCard&&d.menuCard.state&&Array.isArray(d.menuCard.state.selected_slugs)){cnt=d.menuCard.state.selected_slugs.length;}else if(s&&typeof s.mc==='number'){cnt=s.mc;}else{try{var loc=JSON.parse(localStorage.getItem('zd_menu_card_v1')||'null');if(loc&&Array.isArray(loc.slugs))cnt=loc.slugs.length;}catch(e){}}if(cnt>0){document.querySelectorAll('[data-menu-count]').forEach(function(el){el.textContent=String(cnt);el.hidden=false;});}}catch(e){}})();</script>";
+
+/**
  * 全站單一共用頂欄元件（Worker 動態頁與 /explore/ 靜態三頁都呼叫此函式）。
- * 一律輸出無個人狀態的未登入佔位，登入後由 /app/common.js 呼叫 /api/auth/me 即時改寫 [data-acct]。
+ * 一律輸出無個人狀態的未登入佔位，後方緊接極短同步腳本於 First Paint 前依 #zd-boot 或 zd-snap-v1 預畫，
+ * 再由 /app/common.js 呼叫 /api/bootstrap 靜默校對。
  */
 export function renderTopBar(activePath?: string): string {
   const navLinks = NAV_ITEMS.map((item) => {
@@ -95,7 +107,7 @@ export function renderTopBar(activePath?: string): string {
   </a>
   <nav class="zd-top-nav" aria-label="主選單">${navLinks}</nav>
   ${acctBtn}
-</div></header>`;
+</div></header>${TOPBAR_SNAP_SCRIPT}`;
 }
 
 export function renderPage(opts: PageOptions): string {
@@ -126,7 +138,7 @@ export function renderPage(opts: PageOptions): string {
 <link rel="stylesheet" href="/assets/zd-1.2.1/components.css">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/app/topbar.css">
-<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/app.css">${opts.bootData !== undefined ? `\n<script id="zd-boot" type="application/json">${safeJsonForScript(opts.bootData)}</script>` : ''}
 </head>
 <body class="zd${opts.bodyClass ? ' ' + esc(opts.bodyClass) : ''}">
 ${renderTopBar(opts.activePath)}

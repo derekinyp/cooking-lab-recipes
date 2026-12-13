@@ -612,14 +612,34 @@
     });
   });
 
+  function syncHeaderAndBootDishes() {
+    var au = ZDApp.getAuth ? ZDApp.getAuth() : { authenticated: false };
+    if (au.authenticated && au.household) {
+      if (hhKickerEl) hhKickerEl.textContent = '・' + au.household.name + '共享';
+      if (syncIntroEl) syncIntroEl.textContent = '菜單卡已啟用家庭雲端同步：家人用各自的手機打勾，這裡會一起更新。';
+    }
+    var updatedDishes = false;
+    (ZDApp.menuCard.dishes() || []).forEach(function (d) {
+      if (d && d.s) {
+        shopDishMap[d.s] = d;
+        updatedDishes = true;
+      }
+    });
+    if (updatedDishes) saveDishCaches();
+  }
+
   async function init() {
     try {
-      await ZDApp.menuCard.ready();
-      var au = ZDApp.getAuth ? ZDApp.getAuth() : { authenticated: false };
-      if (au.authenticated && au.household) {
-        if (hhKickerEl) hhKickerEl.textContent = '・' + au.household.name + '共享';
-        if (syncIntroEl) syncIntroEl.textContent = '菜單卡已啟用家庭雲端同步：家人用各自的手機打勾，這裡會一起更新。';
+      // 若 Worker 已內嵌 #zd-boot，第一時間同步渲染，不先空白再跳
+      var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
+      if (boot && boot.auth && boot.auth.authenticated) {
+        syncHeaderAndBootDishes();
+        renderAll(ZDApp.menuCard.get());
       }
+
+      await ZDApp.menuCard.ready();
+      syncHeaderAndBootDishes();
+
       // 先嘗試抓最新 shopping_meta，離線時沿用 localStorage 快取
       try {
         var freshMeta = await ZDApp.api('/api/shopping/meta');
@@ -628,15 +648,6 @@
           ZDApp.store.set(META_CACHE_KEY, JSON.stringify(meta));
         }
       } catch (e) {}
-
-      var updatedDishes = false;
-      (ZDApp.menuCard.dishes() || []).forEach(function (d) {
-        if (d && d.s) {
-          shopDishMap[d.s] = d;
-          updatedDishes = true;
-        }
-      });
-      if (updatedDishes) saveDishCaches();
 
       var st = ZDApp.menuCard.get();
       await ensureDishData(st.slugs || []);

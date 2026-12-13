@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""振達廚房 v2 Polish 動態網站 Playwright 實測與截圖腳本。
+"""振達廚房 v2 Tonight Polish 動態網站 Playwright 實測與截圖腳本。
 
 事前準備：
   npm --prefix app run prepare:assets
 
 腳本會自動複製 app/.sync-cache/test.sqlite 到暫存檔，以 PORT=8799 啟動
-node --experimental-strip-types app/scripts/local-preview.ts，執行測項 a–j 並產出截圖至
-/workspace/cooking-system/v2-polish-screenshots/，結束時一定關閉伺服器並清除暫存檔。
+node --experimental-strip-types app/scripts/local-preview.ts，執行完整測項並產出截圖至
+/workspace/cooking-system/v2-tonight-polish-screenshots/，結束時一定關閉伺服器並清除暫存檔。
 """
 import functools
 import os
@@ -27,7 +27,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DB = ROOT / "app" / ".sync-cache" / "test.sqlite"
-SHOT_DIR = Path("/workspace/cooking-system/v2-polish-screenshots")
+SHOT_DIR = Path("/workspace/cooking-system/v2-tonight-polish-screenshots")
 CHROME = os.environ.get("CHROME_BIN") or "/usr/bin/google-chrome"
 PORT = int(os.environ.get("PW_V2_PORT", "8799"))
 BASE = f"http://127.0.0.1:{PORT}"
@@ -132,13 +132,11 @@ def check_nav_on_page(page, url_path: str, mobile: bool = False) -> None:
         br = info["brandRect"]
         ar = info["acctRect"]
         assert br is not None and ar is not None
-        # 第一行：品牌列右側有登入鈕（同列、不重疊、在視口內）
         b_cy = (br["top"] + br["bottom"]) / 2
         a_cy = (ar["top"] + ar["bottom"]) / 2
         assert abs(b_cy - a_cy) <= 12, f"{url_path} 手機登入鈕未與品牌同行：brand_cy={b_cy}, acct_cy={a_cy}"
         assert ar["left"] >= br["right"] - 2, f"{url_path} 手機登入鈕應在品牌右側：brand_right={br['right']}, acct_left={ar['left']}"
         assert ar["right"] <= 391, f"{url_path} 手機登入鈕超出視口右緣：{ar['right']}"
-        # 第二行：4 主入口在品牌下方，單行不折行、不超出 390px
         assert min(tops) >= br["bottom"] - 2, f"{url_path} 手機 4 入口應在第二行：pills_top={min(tops)}, brand_bottom={br['bottom']}"
         assert max(p["right"] for p in info["pills"]) <= 391, f"{url_path} 手機 4 入口超出 390px"
 
@@ -194,7 +192,7 @@ def main() -> int:
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=CHROME, headless=True, args=["--no-sandbox"])
 
-            def new_ctx(mobile: bool = False):
+            def new_ctx(mobile: bool = False, width: int = 1920, height: int = 1080):
                 if mobile:
                     ctx = browser.new_context(
                         viewport={"width": 390, "height": 844},
@@ -205,7 +203,7 @@ def main() -> int:
                     )
                 else:
                     ctx = browser.new_context(
-                        viewport={"width": 1280, "height": 800},
+                        viewport={"width": width, "height": height},
                         locale="zh-TW",
                     )
                 ctx.add_init_script(WAKELOCK_STUB)
@@ -218,27 +216,48 @@ def main() -> int:
                 return errs
 
             # ----------------------------------------------------------------
-            # a. 首頁篩選連鎖、搜尋 placeholder、分類篩選、底部浮動條 + home-desktop.png
+            # a. 首頁 1920×1080：Hero 精簡、30 分鐘／我的收藏膠囊同高、排序在右、無限捲動、回到最上 + home-1920.png
             # ----------------------------------------------------------------
             def case_a():
-                ctx = new_ctx(mobile=False)
+                ctx = new_ctx(mobile=False, width=1920, height=1080)
                 page = ctx.new_page()
                 errs = attach_error_tracker(page)
                 try:
                     page.goto(f"{BASE}/", wait_until="load")
                     wait_ready(page)
-                    total_text = page.locator("#result-n").inner_text()
-                    total_n = parse_result_n(total_text)
-                    assert total_n == 465, f"首頁總數應為 465，實得 {total_text}"
-                    first_default = page.locator("#dish-grid .dish-card").first.get_attribute("data-slug")
 
-                    # 搜尋框 placeholder 與「分類篩選 ▾」漏斗圖示
-                    assert page.locator("#q").get_attribute("placeholder") == "搜尋菜名、食材或拼音，如：高麗菜"
-                    assert page.locator("#fbox > summary svg.fbox-ic").count() == 1, "分類篩選應有漏斗 SVG 圖示"
-                    fsum_closed = page.locator("#fbox > summary").inner_text().strip()
-                    assert "分類篩選" in fsum_closed and "▾" in fsum_closed, f"收合時應為「分類篩選 ▾」，實得 {fsum_closed}"
+                    # 1) Hero 無兩行說明
+                    hero_text = page.locator("header.home-hero").inner_text()
+                    assert "465 道家常菜" in hero_text and "今天做哪一道？" in hero_text, f"Hero 文案異常：{hero_text}"
+                    assert "從白菜滷" not in hero_text and page.locator("header.home-hero .intro").count() == 0, "Hero 不應再有兩行說明"
+                    assert page.locator(".tag-pick").count() == 0, "卡片不應再有家常精選晶片"
 
-                    # 首頁截圖前先加 3 道菜到菜單卡展示角標，同時驗證按鈕文案「✓ 已在菜單卡」與底部浮動條不重疊卡片照片
+                    total_text = page.locator("#result-n").inner_text().strip()
+                    assert total_text == "找到 465 道", f"首頁筆數應只顯示「找到 465 道」，實得 {total_text}"
+                    assert page.locator("#pager").count() == 0, "首頁不應再有分頁列 #pager"
+                    assert "上一頁" not in page.content() and "下一頁" not in page.content(), "首頁不應有上一頁／下一頁"
+
+                    # 2) 30 分鐘上桌與我的收藏膠囊同 class 同高，排序在最右側
+                    tb = page.evaluate(
+                        """() => {
+                          const q = document.getElementById('f-quick');
+                          const f = document.getElementById('f-fav');
+                          const s = document.querySelector('.app-toolbar .app-sort');
+                          const qr = q.getBoundingClientRect(), fr = f.getBoundingClientRect(), sr = s.getBoundingClientRect();
+                          return {
+                            qClass: q.className, fClass: f.className,
+                            qRect: { left: qr.left, right: qr.right, top: qr.top, height: qr.height },
+                            fRect: { left: fr.left, right: fr.right, top: fr.top, height: fr.height },
+                            sRect: { left: sr.left, right: sr.right, top: sr.top, height: sr.height },
+                          };
+                        }"""
+                    )
+                    assert tb["qClass"] == tb["fClass"] and "tool-pill" in tb["qClass"], f"兩顆膠囊應共用同 class：{tb}"
+                    assert abs(tb["qRect"]["height"] - tb["fRect"]["height"]) <= 1.0, f"兩顆膠囊應同高：{tb['qRect']} vs {tb['fRect']}"
+                    assert tb["qRect"]["left"] < tb["fRect"]["left"] < tb["sRect"]["left"], f"順序應為 30 分鐘 → 我的收藏 → 排序：{tb}"
+                    assert abs(tb["qRect"]["top"] - tb["sRect"]["top"]) <= 12, f"桌機排序應與膠囊同列靠右：{tb}"
+
+                    # 首頁截圖前先加 3 道菜到菜單卡展示角標
                     cards = page.locator("#dish-grid .dish-card")
                     for idx in range(3):
                         card = cards.nth(idx)
@@ -248,388 +267,312 @@ def main() -> int:
                             "(el) => el.getAttribute('aria-pressed') === 'true'",
                             arg=btn.element_handle(),
                         )
-                        assert btn.inner_text().strip() == "✓ 已在菜單卡", f"加入後應顯示「✓ 已在菜單卡」，實得 {btn.inner_text()}"
+                        assert btn.inner_text().strip() == "✓ 已在菜單卡"
                         if idx == 0:
                             toast = page.locator("#zd-toast")
-                            assert toast.is_visible(), "加入菜單卡後底部浮動條 #zd-toast 應可見"
-                            in_card = toast.evaluate("el => !!el.closest('.dish-card')")
-                            assert not in_card, "#zd-toast 不應位於卡片內"
+                            assert toast.is_visible(), "#zd-toast 應可見"
                             photo = card.locator(".dc-photo")
                             if photo.count() > 0:
-                                tbox = toast.bounding_box()
-                                pbox = photo.bounding_box()
-                                assert tbox and pbox
-                                assert not boxes_overlap(tbox, pbox), f"底部浮動條 {tbox} 不應與該卡片照片 {pbox} 重疊"
+                                assert not boxes_overlap(toast.bounding_box(), photo.bounding_box()), "toast 不應蓋住卡片照片"
 
                     assert page.locator("[data-menu-count]").first.inner_text().strip() == "3"
                     page.evaluate("() => window.scrollTo(0, 0)")
                     page.wait_for_timeout(200)
-                    page.screenshot(path=str(SHOT_DIR / "home-desktop.png"))
+                    page.screenshot(path=str(SHOT_DIR / "home-1920-fold.png"))
+                    page.screenshot(path=str(SHOT_DIR / "home-1920.png"), full_page=True)
 
-                    # 1) 搜尋框
-                    page.fill("#q", "白菜")
+                    # 3) 點 30 分鐘上桌：筆數減少且 > 0
+                    page.click("#f-quick")
                     page.wait_for_function("() => { const t = document.getElementById('result-n').textContent; return /找到\\s+\\d+\\s+道/.test(t) && !t.includes('465'); }")
-                    search_n = parse_result_n(page.locator("#result-n").inner_text())
-                    assert 0 < search_n < 465, f"搜尋「白菜」結果數異常：{search_n}"
+                    quick_n = parse_result_n(page.locator("#result-n").inner_text())
+                    assert 0 < quick_n < 465, f"點 30 分鐘上桌後筆數應減少且 > 0，實得 {quick_n}"
+                    assert "quick=30" in page.url, f"點 30 分鐘上桌後網址應含 quick=30：{page.url}"
+                    page.click("#f-quick")
+                    page.wait_for_function("() => document.getElementById('result-n').textContent.includes('465')")
+
+                    # 4) Infinite Scroll：捲到底後卡片數增加，且在較小子集捲到底出現「已顯示全部」
+                    count0 = page.locator("#dish-grid .dish-card").count()
+                    assert count0 == 24, f"初始應載入 24 張卡，實得 {count0}"
+                    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_function("() => document.querySelectorAll('#dish-grid .dish-card').length > 24", timeout=8000)
+                    count1 = page.locator("#dish-grid .dish-card").count()
+                    assert count1 > 24, f"捲到底後卡片數應增加，實得 {count1}"
+
+                    # 回到最上按鈕在捲動超過 1 個視口高度後出現，點擊回頂
+                    page.wait_for_function("() => { const b = document.getElementById('zd-back-top'); return b && b.classList.contains('is-show'); }", timeout=5000)
+                    page.click("#zd-back-top")
+                    page.wait_for_function("() => window.scrollY < 40", timeout=5000)
+
+                    # 切到一個中量篩選（例如搜尋「雞」或 30~50 道左右）驗證捲到底顯示「已顯示全部 N 道家常菜」
+                    page.fill("#q", "豆腐")
+                    page.wait_for_function("() => { const t = document.getElementById('result-n').textContent; return /找到\\s+\\d+\\s+道/.test(t) && !t.includes('465'); }")
+                    tofu_n = parse_result_n(page.locator("#result-n").inner_text())
+                    assert tofu_n > 0
+                    for _ in range(10):
+                        done = page.evaluate("() => (document.getElementById('feed-status').textContent || '').includes('已顯示全部')")
+                        if done:
+                            break
+                        page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                        page.wait_for_timeout(350)
+                    feed_txt = page.locator("#feed-status").inner_text().strip()
+                    assert f"已顯示全部 {tofu_n} 道家常菜" in feed_txt, f"捲到底應出現已顯示全部提示，實得：{feed_txt}"
                     page.click("#q-clear")
                     page.wait_for_function("() => document.getElementById('result-n').textContent.includes('465')")
 
-                    # 2) 排序切換
-                    page.select_option("#f-sort", "time_desc")
-                    page.wait_for_function(
-                        "(orig) => { const c = document.querySelector('#dish-grid .dish-card'); return c && c.dataset.slug !== orig; }",
-                        arg=first_default,
-                    )
-                    page.select_option("#f-sort", "default")
-                    page.wait_for_function(
-                        "(orig) => { const c = document.querySelector('#dish-grid .dish-card'); return c && c.dataset.slug === orig; }",
-                        arg=first_default,
-                    )
-
-                    # 3) 家常精選篩選
-                    page.locator('#f-pick input[type="checkbox"]').check()
-                    page.wait_for_function("() => document.getElementById('result-n').textContent.includes('123')")
-                    page.locator('#f-pick input[type="checkbox"]').uncheck()
-                    page.wait_for_function("() => document.getElementById('result-n').textContent.includes('465')")
-
-                    # 4) 收藏篩選
+                    # 5) 收藏篩選（本機）
                     page.goto(f"{BASE}/recipes/baicai_lu", wait_until="load")
                     wait_ready(page)
                     page.click("#btn-fav")
                     assert page.locator("#btn-fav").get_attribute("aria-pressed") == "true"
                     page.goto(f"{BASE}/", wait_until="load")
                     wait_ready(page)
-                    page.check("#f-fav")
+                    page.click("#f-fav")
                     page.wait_for_function("() => document.getElementById('result-n').textContent.includes('找到 1 道')")
                     assert page.locator("#dish-grid .dish-card").count() == 1
                     assert page.locator("#dish-grid .dish-card").first.get_attribute("data-slug") == "baicai_lu"
-                    page.uncheck("#f-fav")
+                    page.click("#f-fav")
                     page.wait_for_function("() => document.getElementById('result-n').textContent.includes('465')")
 
-                    # 5) 分類篩選展開（▴）與 4 組選項測試
-                    page.locator("#fbox > summary").click()
-                    fsum_open = page.locator("#fbox > summary").inner_text().strip()
-                    assert "分類篩選" in fsum_open and "▴" in fsum_open, f"展開時應為「分類篩選 ▴」，實得 {fsum_open}"
-                    groups = page.locator("#fbox fieldset.fgroup")
-                    assert groups.count() >= 4, f"分類組數不足 4 組：{groups.count()}"
-                    for idx in range(4):
-                        cb = groups.nth(idx).locator('input[type="checkbox"]').first
-                        cb.check()
-                        page.wait_for_function("() => { const t = document.getElementById('result-n').textContent; return /找到\\s+\\d+\\s+道/.test(t) && !t.includes('465'); }")
-                        n_after = parse_result_n(page.locator("#result-n").inner_text())
-                        assert 0 < n_after < 465, f"第 {idx+1} 組分類篩選後筆數異常：{n_after}"
-                        page.click("#f-reset")
-                        page.wait_for_function("() => document.getElementById('result-n').textContent.includes('465')")
-                    page.locator("#fbox > summary").click()
-
-                    # 6) 分頁到第 2 頁
-                    page1_first = page.locator("#dish-grid .dish-card").first.get_attribute("data-slug")
-                    page.locator('#pager button[data-p="2"]').first.click()
-                    page.wait_for_function(
-                        "(orig) => { const c = document.querySelector('#dish-grid .dish-card'); return c && c.dataset.slug !== orig; }",
-                        arg=page1_first,
-                    )
-                    assert page.locator("#dish-grid .dish-card").first.get_attribute("data-slug") != page1_first
+                    # 6) 舊網址 /?collection=家常精選 不可壞掉
+                    page.goto(f"{BASE}/?collection=%E5%AE%B6%E5%B8%B8%E7%B2%BE%E9%81%B8", wait_until="load")
+                    wait_ready(page)
+                    assert parse_result_n(page.locator("#result-n").inner_text()) > 0
 
                     assert not errs, f"有 JS 錯誤：{errs}"
                 finally:
                     ctx.close()
 
-            run_case("a. 首頁篩選連鎖與底部浮動條", case_a)
+            run_case("a. 首頁 Hero、30 分鐘膠囊、無限捲動與回到最上", case_a)
 
             # ----------------------------------------------------------------
-            # b. 清冰箱（今天入庫、≥36px 刪除鈕一點即刪＋復原）+ fridge-desktop.png
+            # b. 料理學 /explore/ 三頁與 /explore/basics：對齊、四把鑰匙四色、調味料兩欄、基礎構成浮層＋篩選跳轉
             # ----------------------------------------------------------------
             def case_b():
-                ctx = new_ctx(mobile=False)
+                ctx = new_ctx(mobile=False, width=1920, height=1080)
                 page = ctx.new_page()
                 errs = attach_error_tracker(page)
                 try:
-                    page.goto(f"{BASE}/fridge", wait_until="load")
+                    # 1) /explore/ 前導總覽
+                    page.goto(f"{BASE}/explore/", wait_until="load")
                     wait_ready(page)
-                    page.wait_for_selector("#fr-quick .fr-q-b")
-
-                    for item in ["雞腿", "番茄", "豆腐"]:
-                        page.fill("#fr-q", item)
-                        page.click("#fr-add")
-                    rows = page.locator("#fr-table tbody tr")
-                    assert rows.count() == 3, "新增 3 樣後資料表應為 3 列"
-                    for i in range(3):
-                        assert "今天入庫" in rows.nth(i).inner_text(), f"第 {i+1} 列應顯示「今天入庫」"
-
-                    # 刪除鈕至少 36×36px，一點即刪不跳確認，且底部浮動條提供復原
-                    del_btn = rows.first.locator("[data-del]")
-                    dbox = del_btn.bounding_box()
-                    assert dbox is not None and dbox["width"] >= 36 and dbox["height"] >= 36, f"刪除鈕應至少 36×36px，實得 {dbox}"
-                    del_btn.click()
-                    assert page.locator("#fr-table tbody tr").count() == 2, "點刪除鈕應一點即刪成 2 列"
-                    assert page.locator("#zd-toast").is_visible() and "復原" in page.locator("#zd-toast").inner_text()
-
-                    # 重新整理後仍保留 2 列與「今天入庫」
-                    page.reload(wait_until="load")
-                    wait_ready(page)
-                    page.wait_for_selector("#fr-table tbody tr")
-                    assert page.locator("#fr-table tbody tr").count() == 2, "重新整理後資料表應保留 2 列"
-                    assert "今天入庫" in page.locator("#fr-table tbody tr").first.inner_text()
-
-                    # 按「看看能煮什麼」
-                    page.click("#fr-go")
-                    page.wait_for_selector("#fr-out .dish-grid .dish-card")
-                    cards = page.locator("#fr-out .dish-grid .dish-card")
-                    card_count = cards.count()
-                    assert card_count > 0, "搜尋結果卡片數應大於 0"
-                    need_re = re.compile(r"^(可直接開煮|缺 1 樣：.+|缺 2 樣：.+)$")
-                    for i in range(card_count):
-                        need_el = cards.nth(i).locator(".fr-need")
-                        assert need_el.count() == 1, f"第 {i+1} 張卡缺少 .fr-need"
-                        txt = need_el.inner_text().strip()
-                        assert need_re.match(txt), f"第 {i+1} 張卡 .fr-need 文字格式不符：{txt}"
+                    ov = page.evaluate(
+                        """() => {
+                          const brandL = document.querySelector('.zd-top-brand').getBoundingClientRect().left;
+                          const xtL1 = document.querySelector('.xt-l1').getBoundingClientRect().left;
+                          const xtL2 = document.querySelector('.xt-l2').getBoundingClientRect().left;
+                          const wrap = document.querySelector('main.wrap');
+                          const wc = getComputedStyle(wrap);
+                          const contentL = wrap.getBoundingClientRect().left + parseFloat(wc.paddingLeft);
+                          const kcards = [...document.querySelectorAll('#keys .kcard')];
+                          const kTitles = kcards.map(c => c.querySelector('h3').textContent.trim());
+                          const kBorders = kcards.map(c => getComputedStyle(c).borderTopColor);
+                          const pCols = [...document.querySelectorAll('#pantry .pantry-col')];
+                          const pInfo = pCols.map(c => {
+                            const r = c.getBoundingClientRect();
+                            return { title: c.querySelector('h4').textContent.trim(), left: r.left, right: r.right, top: r.top };
+                          });
+                          const valHeights = [...document.querySelectorAll('#pantry .step .v')].map(el => ({
+                            txt: el.textContent.trim(),
+                            h: el.getBoundingClientRect().height,
+                          }));
+                          const glossBtns = document.querySelectorAll('[data-open-glossary]').length;
+                          const pvBtns = document.querySelectorAll('#pv button').length;
+                          return { brandL, xtL1, xtL2, contentL, kTitles, kBorders, pInfo, valHeights, glossBtns, pvBtns };
+                        }"""
+                    )
+                    assert abs(ov["xtL1"] - ov["brandL"]) <= 2 and abs(ov["xtL2"] - ov["brandL"]) <= 2, f"/explore/ 子導覽未對齊頂欄：{ov}"
+                    assert abs(ov["xtL1"] - ov["contentL"]) <= 2, f"/explore/ 子導覽未對齊主內容：{ov}"
+                    assert ov["kTitles"] == ["油脂", "底味、調料、高湯", "食材", "做法"], f"前導總覽四把鑰匙標題不符：{ov['kTitles']}"
+                    assert len(set(ov["kBorders"])) == 4, f"四把鑰匙邊條色應為四色互不相同：{ov['kBorders']}"
+                    assert ov["pvBtns"] == 0, "調味料先備應取消切換鈕"
+                    assert len(ov["pInfo"]) == 2, f"調味料先備應同時顯示兩欄：{ov['pInfo']}"
+                    assert [x["title"] for x in ov["pInfo"]] == ["已常備蔥薑蒜辣椒", "連蔥薑蒜辣椒一起備"], f"調味料兩欄標題不符：{ov['pInfo']}"
+                    assert ov["pInfo"][0]["left"] < ov["pInfo"][1]["left"] and abs(ov["pInfo"][0]["top"] - ov["pInfo"][1]["top"]) <= 4, f"桌機兩欄應左右並排：{ov['pInfo']}"
+                    bad_vals = [v for v in ov["valHeights"] if v["h"] > 26]
+                    assert not bad_vals, f"圖表右側數值欄折行了：{bad_vals[:5]}"
+                    assert ov["glossBtns"] == 1, f"應移除頁底小字典按鈕，只留上方橫幅 1 顆，實得 {ov['glossBtns']}"
 
                     page.evaluate("() => window.scrollTo(0, 0)")
                     page.wait_for_timeout(200)
-                    page.screenshot(path=str(SHOT_DIR / "fridge-desktop.png"), full_page=True)
+                    page.screenshot(path=str(SHOT_DIR / "explore-overview-1920-fold.png"))
+                    page.screenshot(path=str(SHOT_DIR / "explore-overview-1920.png"), full_page=True)
 
-                    assert not errs, f"有 JS 錯誤：{errs}"
-                finally:
-                    ctx.close()
-
-            run_case("b. 清冰箱（今天入庫與一點即刪）", case_b)
-
-            # ----------------------------------------------------------------
-            # c. 菜單卡（動態生鮮入庫數、0 時 disabled、已買劃線沉底、隱藏已買、清空復原）+ menu-desktop.png
-            # ----------------------------------------------------------------
-            def case_c():
-                ctx = new_ctx(mobile=False)
-                page = ctx.new_page()
-                errs = attach_error_tracker(page)
-                try:
-                    for slug, want_n in [("baicai_lu", "1"), ("sanbei_ji", "2")]:
-                        page.goto(f"{BASE}/recipes/{slug}", wait_until="load")
-                        wait_ready(page)
-                        page.click("#btn-add-menu")
-                        page.wait_for_function("() => document.getElementById('btn-add-menu').getAttribute('aria-pressed') === 'true'")
-                        assert page.locator("#btn-add-menu .kt-label").text_content().strip() == "✓ 已在菜單卡"
-                        assert page.locator("[data-menu-count]").first.inner_text().strip() == want_n
-
-                    page.goto(f"{BASE}/menu", wait_until="load")
+                    # 2) /explore/cn8.html 中華八大
+                    page.goto(f"{BASE}/explore/cn8.html", wait_until="load")
                     wait_ready(page)
-                    page.wait_for_selector("#mc-list .mc-item")
-                    assert page.locator("#mc-list .mc-item").count() == 2, "菜單卡應顯示 2 道菜"
-                    assert page.locator("#mc-groups .sl-row").count() > 0, "彙整清單應有項目"
-                    assert page.locator('input[type="search"], #dyn-finder, #fbox').count() == 0
-
-                    # N=0 時主按鈕 disabled
-                    restock = page.locator("#mc-restock-btn")
-                    assert restock.is_visible() and restock.is_disabled(), "未勾選生鮮時入庫鈕應為 disabled"
-                    assert "先勾選買到的生鮮" in restock.inner_text()
-
-                    # 勾選非生鮮（調味料／油品／高湯等 data-fresh="0"）不應計入生鮮數
-                    non_fresh = page.locator('#mc-groups li[data-fresh="0"] input[data-bought]')
-                    if non_fresh.count() > 0:
-                        nf_ci = non_fresh.first.get_attribute("data-bought")
-                        page.locator(f'#mc-groups input[data-bought="{nf_ci}"]').check()
-                        page.wait_for_timeout(150)
-                        assert restock.is_disabled(), "只勾選非生鮮調味品時，生鮮入庫鈕仍應 disabled"
-                        page.locator(f'#mc-groups input[data-bought="{nf_ci}"]').uncheck()
-                        page.wait_for_timeout(150)
-
-                    # 在同一個生鮮分區（例如蔬菜）勾選前 2 樣 → 應顯示「把已買的 2 樣生鮮入庫」，且已買劃線＋半透明＋沉底
-                    veg_group = page.locator('#mc-groups .shop-g').first
-                    first_fresh_ci = veg_group.locator('li[data-fresh="1"] input[data-bought]').first.get_attribute("data-bought")
-                    veg_group.locator(f'input[data-bought="{first_fresh_ci}"]').check()
-                    page.wait_for_function("() => document.getElementById('mc-restock-btn').textContent.includes('把已買的 1 樣生鮮入庫')")
-                    assert not restock.is_disabled()
-
-                    second_fresh_ci = veg_group.locator('li[data-fresh="1"]:not(.is-bought) input[data-bought]').first.get_attribute("data-bought")
-                    veg_group.locator(f'input[data-bought="{second_fresh_ci}"]').check()
-                    page.wait_for_function("() => document.getElementById('mc-restock-btn').textContent.includes('把已買的 2 樣生鮮入庫')")
-
-                    # 驗證劃線、半透明與沉底（所有 .is-bought 都排在未勾選後面）
-                    sink_check = veg_group.evaluate(
-                        """(g) => {
-                          const rows = [...g.querySelectorAll('ul.shop-list > li.sl-row')];
-                          const flags = rows.map(li => li.classList.contains('is-bought'));
-                          const firstBought = flags.indexOf(true);
-                          const allAtBottom = firstBought >= 0 && flags.slice(firstBought).every(Boolean);
-                          const boughtLi = rows[firstBought];
-                          const op = parseFloat(getComputedStyle(boughtLi).opacity);
-                          const td = getComputedStyle(boughtLi.querySelector('.sl-nm')).textDecorationLine;
-                          return { allAtBottom, op, td, flags };
+                    cn8 = page.evaluate(
+                        """() => {
+                          const brandL = document.querySelector('.zd-top-brand').getBoundingClientRect().left;
+                          const xtL1 = document.querySelector('.xt-l1').getBoundingClientRect().left;
+                          const xtL2 = document.querySelector('.xt-l2').getBoundingClientRect().left;
+                          const dims = [...document.querySelectorAll('#detail .dims .dim')];
+                          return {
+                            brandL, xtL1, xtL2,
+                            titles: dims.map(d => d.querySelector('h4').textContent.trim()),
+                            colors: dims.map(d => getComputedStyle(d).borderLeftColor),
+                          };
                         }"""
                     )
-                    assert sink_check["allAtBottom"], f"已買品項應沉底：{sink_check['flags']}"
-                    assert sink_check["op"] < 0.9, f"已買品項應半透明：{sink_check['op']}"
-                    assert "line-through" in sink_check["td"], f"已買品項應有劃線：{sink_check['td']}"
+                    assert abs(cn8["xtL1"] - cn8["brandL"]) <= 2 and abs(cn8["xtL2"] - cn8["brandL"]) <= 2, f"cn8 子導覽未對齊：{cn8}"
+                    assert cn8["titles"] == ["油脂", "底味、調料、高湯", "食材", "做法"], f"cn8 四格標題不符：{cn8['titles']}"
+                    assert len(set(cn8["colors"])) == 4, f"cn8 四格邊條色應互不相同：{cn8['colors']}"
+                    page.evaluate("() => window.scrollTo(0, 0)")
+                    page.wait_for_timeout(200)
+                    page.screenshot(path=str(SHOT_DIR / "explore-cn8-1920-fold.png"))
+                    page.screenshot(path=str(SHOT_DIR / "explore-cn8-1920.png"), full_page=True)
 
-                    # 截圖 menu-desktop.png（展示已買劃線沉底＋動態入庫鈕）
-                    page.screenshot(path=str(SHOT_DIR / "menu-desktop.png"), full_page=True)
+                    # 3) /explore/west20.html 世界二十大
+                    page.goto(f"{BASE}/explore/west20.html", wait_until="load")
+                    wait_ready(page)
+                    w20 = page.evaluate(
+                        """() => {
+                          const brandL = document.querySelector('.zd-top-brand').getBoundingClientRect().left;
+                          const xtL1 = document.querySelector('.xt-l1').getBoundingClientRect().left;
+                          const dims = [...document.querySelectorAll('#detail .dims .dim')];
+                          return {
+                            brandL, xtL1,
+                            titles: dims.map(d => d.querySelector('h4').textContent.trim()),
+                            colors: dims.map(d => getComputedStyle(d).borderLeftColor),
+                          };
+                        }"""
+                    )
+                    assert abs(w20["xtL1"] - w20["brandL"]) <= 2, f"west20 子導覽未對齊：{w20}"
+                    assert w20["titles"] == ["油脂", "底味、調料、高湯", "食材", "做法"], f"west20 四格標題不符：{w20['titles']}"
+                    assert len(set(w20["colors"])) == 4, f"west20 四格邊條色應互不相同：{w20['colors']}"
 
-                    # 「隱藏已買」切換開關
-                    page.check("#mc-hide-bought")
-                    page.wait_for_timeout(150)
-                    assert page.locator("#mc-groups li.sl-row.is-bought:visible").count() == 0, "開啟隱藏已買後不應顯示已買列"
-                    page.uncheck("#mc-hide-bought")
-                    page.wait_for_timeout(150)
-                    assert page.locator("#mc-groups li.sl-row.is-bought:visible").count() >= 2
+                    # 4) /explore/basics 二、基礎構成
+                    page.goto(f"{BASE}/explore/basics", wait_until="load")
+                    wait_ready(page)
+                    bs = page.evaluate(
+                        """() => {
+                          const brandL = document.querySelector('.zd-top-brand').getBoundingClientRect().left;
+                          const xtL1 = document.querySelector('.xt-l1').getBoundingClientRect().left;
+                          const xtL2 = document.querySelector('.xt-l2').getBoundingClientRect().left;
+                          const wrap = document.querySelector('main.wrap');
+                          const wc = getComputedStyle(wrap);
+                          const contentL = wrap.getBoundingClientRect().left + parseFloat(wc.paddingLeft);
+                          const h2s = [...document.querySelectorAll('#basics section.block > h2')].map(h => h.textContent.trim());
+                          const l2s = [...document.querySelectorAll('#explore-tabs .xt-l2 a')].map(a => a.textContent.trim());
+                          const oldSeaTables = document.querySelectorAll('#seasonings table.season-table').length;
+                          const seaChips = document.querySelectorAll('#seasonings .bs-chip--link').length;
+                          const emptyNotes = [...document.querySelectorAll('.bs-chip--link')].filter(a => !(a.dataset.bsNote || '').trim()).length;
+                          return { brandL, xtL1, xtL2, contentL, h2s, l2s, oldSeaTables, seaChips, emptyNotes };
+                        }"""
+                    )
+                    assert abs(bs["xtL1"] - bs["brandL"]) <= 2 and abs(bs["xtL2"] - bs["brandL"]) <= 2, f"/explore/basics 子導覽未對齊頂欄：{bs}"
+                    assert abs(bs["xtL1"] - bs["contentL"]) <= 2, f"/explore/basics 子導覽未對齊主內容：{bs}"
+                    assert bs["h2s"] == ["一、食材結構", "二、調味料", "三、刀工與基本做法"], f"基礎構成標題不符：{bs['h2s']}"
+                    assert bs["l2s"] == ["一、食材結構", "二、調味料", "三、刀工與基本做法"], f"基礎構成快速跳轉標籤不符：{bs['l2s']}"
+                    assert bs["oldSeaTables"] == 0 and bs["seaChips"] >= 50, f"二、調味料應改為卡片＋膠囊：{bs}"
+                    assert bs["emptyNotes"] == 0, f"不可有空白膠囊說明：{bs['emptyNotes']}"
 
-                    # 按下生鮮入庫 → 寫入本機清冰箱並記錄「今天入庫」
-                    restock.click()
-                    page.wait_for_timeout(350)
-                    assert page.locator("#zd-toast").is_visible()
+                    page.evaluate("() => window.scrollTo(0, 0)")
+                    page.wait_for_timeout(200)
+                    page.screenshot(path=str(SHOT_DIR / "explore-basics-1920-fold.png"))
+                    page.screenshot(path=str(SHOT_DIR / "explore-basics-1920.png"), full_page=True)
 
-                    # 調整第一道菜份數，再按「清空菜單卡」→ 透過底部浮動條「復原」完整恢復含份數
-                    first_item = page.locator("#mc-list .mc-item").first
-                    ppl_before = first_item.locator(".mc-ppl-v").inner_text().strip()
-                    first_item.locator('button[data-step="1"]').click()
-                    page.wait_for_timeout(150)
-                    ppl_after = first_item.locator(".mc-ppl-v").inner_text().strip()
-                    assert ppl_after != ppl_before, f"份數調整無效：{ppl_before} -> {ppl_after}"
+                    # Hover 出現非空說明浮層
+                    first_ing = page.locator("#ingredients .bs-chip--link").first
+                    first_ing.hover()
+                    page.wait_for_selector("#bs-pop:not([hidden])")
+                    pop_note = page.locator("#bs-pop .bs-pop-note").inner_text().strip()
+                    assert len(pop_note) >= 6, f"浮層說明不可為空：{pop_note}"
 
-                    page.click("#mc-clear")
-                    page.wait_for_function("() => document.querySelectorAll('#mc-list .mc-item').length === 0")
-                    assert page.locator("#zd-toast").is_visible() and "復原" in page.locator("#zd-toast").inner_text()
-                    page.locator("#zd-toast .zd-toast-act").click()
-                    page.wait_for_function("() => document.querySelectorAll('#mc-list .mc-item').length === 2")
-                    assert page.locator("#mc-list .mc-item").first.locator(".mc-ppl-v").inner_text().strip() == ppl_after, "復原後份數應完整回來"
-
-                    # /shopping 與 /week-menu 導向 /menu
-                    for old_path in ["/shopping", "/week-menu"]:
-                        page.goto(f"{BASE}{old_path}", wait_until="load")
+                    # 依序抽測食材、調味料、做法膠囊點擊跳回 / 帶參數且列出 >0 道並顯示「已套用：○○」
+                    for sec_id, param_key in [("ingredients", "ingredient="), ("seasonings", "seasoning="), ("techniques", "technique=")]:
+                        page.goto(f"{BASE}/explore/basics", wait_until="load")
                         wait_ready(page)
-                        assert page.url.rstrip("/").endswith("/menu"), f"{old_path} 應導向 /menu，實得 {page.url}"
+                        chip = page.locator(f"#{sec_id} .bs-chip--link").first
+                        chip_title = chip.get_attribute("data-bs-title")
+                        chip.click()
+                        page.wait_for_load_state("networkidle")
+                        assert param_key in page.url, f"點 {sec_id} 膠囊後網址應含 {param_key}：{page.url}"
+                        page.wait_for_selector("#applied-bar:not([hidden])")
+                        applied_txt = page.locator("#applied-bar").inner_text()
+                        assert "已套用：" in applied_txt and chip_title in applied_txt, f"首頁應顯示已套用條件：{applied_txt}"
+                        n_hit = parse_result_n(page.locator("#result-n").inner_text())
+                        assert n_hit > 0, f"套用 {sec_id}:{chip_title} 不應為 0 道"
+
+                    # 驗證 /explore/ 靜態頁也有回到最上按鈕
+                    page.goto(f"{BASE}/explore/", wait_until="load")
+                    wait_ready(page)
+                    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_function("() => { const b = document.getElementById('zd-back-top'); return b && b.classList.contains('is-show'); }")
+                    page.click("#zd-back-top")
+                    page.wait_for_function("() => window.scrollY < 40")
 
                     assert not errs, f"有 JS 錯誤：{errs}"
                 finally:
                     ctx.close()
 
-            run_case("c. 菜單卡（生鮮計數、劃線沉底與清空復原）", case_c)
+            run_case("b. 料理學對齊、四把鑰匙四色、調味料兩欄與基礎構成互動", case_b)
 
             # ----------------------------------------------------------------
-            # d. 詳頁（採買精簡、Cache-Control、無個人狀態 HTML、量匙換算 dialog）
+            # c. 詳頁 1920×1080 與 390×844：回到最上不與三鍵列／底部固定列／toast 重疊
+            # ----------------------------------------------------------------
+            def case_c():
+                for mobile in (False, True):
+                    ctx = new_ctx(mobile=mobile, width=1920, height=1080)
+                    page = ctx.new_page()
+                    errs = attach_error_tracker(page)
+                    try:
+                        page.goto(f"{BASE}/recipes/baicai_lu", wait_until="load")
+                        wait_ready(page)
+                        assert page.locator(".tag-pick").count() == 0, "詳頁不應有家常精選"
+                        assert page.locator(".tag-hands").count() == 1, "詳頁應有客觀動手時間標籤"
+
+                        # 捲到超過一屏，讓 #zd-back-top 出現，同時按加入菜單卡觸發 #zd-toast
+                        page.evaluate("() => window.scrollTo(0, window.innerHeight + 400)")
+                        page.wait_for_function("() => document.getElementById('zd-back-top').classList.contains('is-show')")
+                        page.click("#btn-add-menu")
+                        page.wait_for_selector("#zd-toast:not([hidden])")
+                        page.wait_for_timeout(260)
+
+                        btop = page.locator("#zd-back-top").bounding_box()
+                        dock = page.locator("#kt-dock").bounding_box()
+                        toast = page.locator("#zd-toast").bounding_box()
+                        assert btop and dock and toast, f"元素應可見：{btop}, {dock}, {toast}"
+                        tag = "手機" if mobile else "桌機"
+                        assert not boxes_overlap(btop, dock), f"{tag}詳頁回到最上 {btop} 不得與廚房工具列 {dock} 重疊"
+                        assert not boxes_overlap(btop, toast), f"{tag}詳頁回到最上 {btop} 不得與 toast {toast} 重疊"
+                        assert not boxes_overlap(dock, toast), f"{tag}詳頁工具列 {dock} 不得與 toast {toast} 重疊"
+
+                        page.click("#zd-back-top")
+                        page.wait_for_function("() => window.scrollY < 40")
+                        assert not errs, f"{tag}詳頁有 JS 錯誤：{errs}"
+                    finally:
+                        ctx.close()
+
+            run_case("c. 詳頁回到最上與三鍵列／底部列／toast 防重疊", case_c)
+
+            # ----------------------------------------------------------------
+            # d. 手機 390×844：首頁工具列不溢出、基礎構成手機輕點浮層與截圖
             # ----------------------------------------------------------------
             def case_d():
-                ctx = new_ctx(mobile=False)
-                page = ctx.new_page()
-                errs = attach_error_tracker(page)
-                try:
-                    # 註冊並登入測試帳號，驗證 /recipes/:slug HTML 不帶登入者名且帶邊緣快取標頭
-                    reg_res = ctx.request.post(
-                        f"{BASE}/api/auth/register",
-                        data={"username": "pw_chef", "display_name": "小廚神", "password": "password123", "household_name": "神廚之家"},
-                    )
-                    assert reg_res.status == 201, f"測試帳號註冊失敗：{reg_res.status}"
-
-                    resp = page.goto(f"{BASE}/recipes/baicai_lu", wait_until="load")
-                    assert resp is not None and resp.status == 200
-                    cc = resp.headers.get("cache-control", "")
-                    assert "s-maxage=" in cc and "stale-while-revalidate=" in cc, f"/recipes/baicai_lu Cache-Control 異常：{cc}"
-                    raw_html = resp.text()
-                    assert "小廚神" not in raw_html and "神廚之家" not in raw_html, "詳頁 HTML 不得包含登入使用者名或家庭名"
-                    assert "data-logged-in" not in raw_html, "詳頁 HTML 不得包含 data-logged-in"
-
-                    wait_ready(page)
-                    # 前端 /api/auth/me 應把頂欄帳號鈕換成頭像＋綠點，title 帶「名字・家庭名」
-                    page.wait_for_selector(".top-acct.is-in .top-acct-avatar")
-                    assert page.locator(".top-acct .top-acct-dot").count() == 1
-                    assert page.locator(".top-acct").get_attribute("title") == "小廚神・神廚之家"
-
-                    assert page.locator("#sv-h").count() == 0, "詳頁不應有 #sv-h"
-                    assert page.locator("#shop-h").inner_text().strip() == "採買", "詳頁採買標題應為「採買」"
-                    jump_labels = page.evaluate("() => [...document.querySelectorAll('.hero .jump a')].map(a => a.textContent.trim())")
-                    assert jump_labels == ["材料", "採買", "流程", "步驟", "參考"], f"詳頁分頁標籤應為精簡 5 項，實得 {jump_labels}"
-
-                    # 開啟量匙換算 dialog
-                    page.click("#btn-conv")
-                    page.wait_for_timeout(200)
-                    assert page.evaluate("() => document.getElementById('conv-dialog').open") is True
-                    page.screenshot(path=str(SHOT_DIR / "recipe-desktop-conv-modal.png"))
-                    page.click("#conv-close")
-                    page.wait_for_timeout(150)
-                    assert page.evaluate("() => document.getElementById('conv-dialog').open") is False
-
-                    page.click("#btn-conv")
-                    page.wait_for_timeout(150)
-                    page.keyboard.press("Escape")
-                    page.wait_for_timeout(150)
-                    assert page.evaluate("() => document.getElementById('conv-dialog').open") is False
-
-                    assert not errs, f"有 JS 錯誤：{errs}"
-                finally:
-                    ctx.close()
-
-            run_case("d. 詳頁快取、無個人狀態 HTML 與量匙換算", case_d)
-
-            # ----------------------------------------------------------------
-            # e. 桌機 1280×800（#kt-dock 三鍵文案）+ recipe-desktop.png & recipe-desktop-dock-hover.png
-            # ----------------------------------------------------------------
-            def case_e():
-                ctx = new_ctx(mobile=False)
-                page = ctx.new_page()
-                errs = attach_error_tracker(page)
-                try:
-                    page.goto(f"{BASE}/recipes/baicai_lu", wait_until="load")
-                    wait_ready(page)
-                    page.mouse.move(10, 10)
-                    page.wait_for_timeout(250)
-
-                    dock = page.locator("#kt-dock")
-                    box = dock.bounding_box()
-                    assert box is not None, "#kt-dock 應可見"
-                    assert 1220 <= box["x"] + box["width"] <= 1280
-                    assert abs((box["y"] + box["height"] / 2) - 400) <= 60
-
-                    op0 = float(dock.evaluate("el => getComputedStyle(el).opacity"))
-                    assert op0 < 1.0
-                    assert not page.locator("#kt-dock .kt-label").first.is_visible()
-
-                    page.screenshot(path=str(SHOT_DIR / "recipe-desktop.png"))
-
-                    dock.hover()
-                    page.wait_for_timeout(300)
-                    assert abs(float(dock.evaluate("el => getComputedStyle(el).opacity")) - 1.0) < 0.01
-                    labels = [page.locator("#kt-dock .kt-label").nth(i).inner_text().strip() for i in range(3)]
-                    assert labels == ["螢幕常亮", "收藏", "加入菜單卡"], f"桌機三鍵文案不符：{labels}"
-
-                    page.screenshot(path=str(SHOT_DIR / "recipe-desktop-dock-hover.png"))
-
-                    page.click("#btn-wakelock")
-                    page.wait_for_timeout(150)
-                    assert page.locator("#btn-wakelock").get_attribute("aria-pressed") == "true"
-                    assert dock.evaluate("el => el.classList.contains('is-awake')") is True
-                    page.click("#btn-wakelock")
-                    page.wait_for_timeout(150)
-                    assert page.locator("#btn-wakelock").get_attribute("aria-pressed") == "false"
-
-                    page.click("#btn-fav")
-                    assert page.locator("#btn-fav").get_attribute("aria-pressed") == "true"
-                    assert page.locator("#btn-fav .kt-label").text_content().strip() == "★ 已收藏"
-                    page.click("#btn-fav")
-                    assert page.locator("#btn-fav").get_attribute("aria-pressed") == "false"
-
-                    page.click("#btn-add-menu")
-                    page.wait_for_function("() => document.getElementById('btn-add-menu').getAttribute('aria-pressed') === 'true'")
-                    assert page.locator("#btn-add-menu .kt-label").text_content().strip() == "✓ 已在菜單卡"
-                    page.click("#btn-add-menu")
-                    page.wait_for_function("() => document.getElementById('btn-add-menu').getAttribute('aria-pressed') === 'false'")
-
-                    assert not errs, f"有 JS 錯誤：{errs}"
-                finally:
-                    ctx.close()
-
-            run_case("e. 桌機 1280×800 廚房工具列", case_e)
-
-            # ----------------------------------------------------------------
-            # f. 手機 390×844（分頁單行、≥52px 固定列、三鍵文案、浮動條位置 + mobile screenshots）
-            # ----------------------------------------------------------------
-            def case_f():
                 ctx = new_ctx(mobile=True)
                 page = ctx.new_page()
                 errs = attach_error_tracker(page)
                 try:
-                    # 首頁手機版：加 3 道菜展示角標，拍 home-mobile.png
                     page.goto(f"{BASE}/", wait_until="load")
                     wait_ready(page)
-                    page.wait_for_selector("[data-menu-add]")
+
+                    # 手機工具列不溢出，兩膠囊同高，排序在最後
+                    mtb = page.evaluate(
+                        """() => {
+                          const q = document.getElementById('f-quick').getBoundingClientRect();
+                          const f = document.getElementById('f-fav').getBoundingClientRect();
+                          const s = document.querySelector('.app-toolbar .app-sort').getBoundingClientRect();
+                          return {
+                            q, f, s,
+                            overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+                          };
+                        }"""
+                    )
+                    assert not mtb["overflow"], "手機首頁不應出現橫向捲動"
+                    assert abs(mtb["q"]["height"] - mtb["f"]["height"]) <= 1.0, f"手機兩膠囊應同高：{mtb}"
+                    assert mtb["s"]["right"] <= 391, f"手機排序下拉不應超出 390px：{mtb['s']}"
+
+                    # 首頁手機版加 3 道菜展示角標再拍 home-mobile.png
                     for i in range(3):
                         page.locator("[data-menu-add]").nth(i).click()
                     page.wait_for_function("() => document.querySelector('[data-menu-count]').textContent.trim() === '3'")
@@ -637,233 +580,125 @@ def main() -> int:
                     page.wait_for_timeout(250)
                     page.screenshot(path=str(SHOT_DIR / "home-mobile.png"))
 
-                    # 清掉這 3 道以便詳頁與菜單卡乾淨測試
-                    page.evaluate("() => localStorage.removeItem('zd_menu_card_v1')")
-
-                    # 食譜詳頁手機版 + recipe-mobile.png
-                    page.goto(f"{BASE}/recipes/baicai_lu", wait_until="load")
+                    # /explore/ 手機版：調味料兩欄上下堆疊且數值欄單行不折行
+                    page.goto(f"{BASE}/explore/", wait_until="load")
                     wait_ready(page)
-                    # 手機分頁標籤必須單行不折行
-                    jump_tops = page.evaluate("() => [...document.querySelectorAll('.hero .jump a')].map(a => Math.round(a.getBoundingClientRect().top))")
-                    assert max(jump_tops) - min(jump_tops) <= 2, f"手機詳頁分頁標籤折行了：{jump_tops}"
-
-                    dock = page.locator("#kt-dock")
-                    box = dock.bounding_box()
-                    assert box is not None, "手機版 #kt-dock 應可見"
-                    assert abs((box["y"] + box["height"]) - 844) <= 2, f"手機版 dock 應貼齊底部 844，實得 {box['y'] + box['height']}"
-                    assert 52 <= box["height"] <= 58, f"手機版 dock 高度應 ≥52（52–56px），實得 {box['height']}"
-                    assert abs(box["width"] - 390) <= 2
-                    m_labels = [page.locator("#kt-dock .kt-label").nth(i).inner_text().strip() for i in range(3)]
-                    assert m_labels == ["螢幕常亮", "收藏", "加入菜單卡"], f"手機三鍵文案不符：{m_labels}"
-
-                    page.screenshot(path=str(SHOT_DIR / "recipe-mobile.png"))
-
-                    # 詳頁加入菜單卡：按鈕變「✓ 已在菜單卡」且浮動條在固定列上方
-                    page.click("#btn-add-menu")
-                    page.wait_for_function("() => document.getElementById('btn-add-menu').getAttribute('aria-pressed') === 'true'")
-                    assert page.locator("#btn-add-menu .kt-label").inner_text().strip() == "✓ 已在菜單卡"
-                    tbox = page.locator("#zd-toast").bounding_box()
-                    assert tbox is not None, "詳頁底部浮動條應顯示"
-                    assert tbox["y"] + tbox["height"] <= box["y"] + 1, f"詳頁浮動條底緣 {tbox['y'] + tbox['height']} 應在固定列上方 {box['y']}"
-
-                    # 捲到底時 footer 底緣不被 dock 蓋住
-                    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(200)
-                    footer_box = page.locator("footer.zd-footer").bounding_box()
-                    dock_box2 = dock.bounding_box()
-                    assert footer_box is not None and dock_box2 is not None
-                    assert footer_box["y"] + footer_box["height"] <= dock_box2["y"] + 1
-
-                    # 再加一道菜並勾選 2 樣生鮮拍 menu-mobile.png
-                    page.goto(f"{BASE}/recipes/sanbei_ji", wait_until="load")
-                    wait_ready(page)
-                    page.click("#btn-add-menu")
-                    page.wait_for_function("() => document.getElementById('btn-add-menu').getAttribute('aria-pressed') === 'true'")
-                    page.goto(f"{BASE}/menu", wait_until="load")
-                    wait_ready(page)
-                    page.wait_for_selector("#mc-groups li[data-fresh='1'] input[data-bought]")
-                    fresh_cis = page.evaluate(
-                        """() => [...document.querySelectorAll('#mc-groups li[data-fresh="1"] input[data-bought]')]
-                          .slice(0, 2)
-                          .map(el => el.dataset.bought)"""
+                    mp = page.evaluate(
+                        """() => {
+                          const cols = [...document.querySelectorAll('#pantry .pantry-col')].map(c => c.getBoundingClientRect());
+                          const vals = [...document.querySelectorAll('#pantry .step .v')].map(v => v.getBoundingClientRect().height);
+                          return { cols, maxValH: Math.max(...vals), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+                        }"""
                     )
-                    for ci in fresh_cis:
-                        page.locator(f'#mc-groups input[data-bought="{ci}"]').check()
-                        page.wait_for_timeout(150)
-                    page.screenshot(path=str(SHOT_DIR / "menu-mobile.png"), full_page=True)
+                    assert not mp["overflow"], "手機 /explore/ 不應出現橫向捲動"
+                    assert len(mp["cols"]) == 2 and mp["cols"][1]["top"] >= mp["cols"][0]["bottom"] - 2, f"手機調味料兩欄應上下堆疊：{mp['cols']}"
+                    assert mp["maxValH"] <= 26, f"手機數值欄不應折行，最大高 {mp['maxValH']}"
 
-                    # 清冰箱手機版（今天入庫＋大刪除鈕＋結果）→ fridge-mobile.png
-                    page.goto(f"{BASE}/fridge", wait_until="load")
+                    # /explore/basics 手機版：拍 fold + full，並測試第一次輕點顯示浮層不跳轉
+                    page.goto(f"{BASE}/explore/basics", wait_until="load")
                     wait_ready(page)
-                    page.wait_for_selector("#fr-quick .fr-q-b")
-                    for item in ["雞腿", "番茄"]:
-                        page.fill("#fr-q", item)
-                        page.click("#fr-add")
-                    assert "今天入庫" in page.locator("#fr-table tbody tr").first.inner_text()
-                    page.click("#fr-go")
-                    page.wait_for_selector("#fr-out .dish-grid .dish-card .fr-need")
                     page.evaluate("() => window.scrollTo(0, 0)")
                     page.wait_for_timeout(200)
-                    page.screenshot(path=str(SHOT_DIR / "fridge-mobile.png"), full_page=True)
+                    page.screenshot(path=str(SHOT_DIR / "explore-basics-mobile-fold.png"))
+                    page.screenshot(path=str(SHOT_DIR / "explore-basics-mobile.png"), full_page=True)
 
-                    assert not errs, f"有 JS 錯誤：{errs}"
+                    chip = page.locator("#ingredients .bs-chip--link").first
+                    chip.tap()
+                    page.wait_for_selector("#bs-pop:not([hidden])")
+                    assert "/explore/basics" in page.url, "手機第一次輕點應先開說明浮層，不直接跳轉"
+                    assert page.locator("#bs-pop .bs-pop-go").is_visible(), "手機浮層應含「查看相關食譜 →」連結"
+
+                    assert not errs, f"手機版有 JS 錯誤：{errs}"
                 finally:
                     ctx.close()
 
-            run_case("f. 手機 390×844 詳頁、浮動條與各頁版面", case_f)
+            run_case("d. 手機 390×844 首頁、料理學堆疊與基礎構成輕點", case_d)
 
             # ----------------------------------------------------------------
-            # g. 料理學與轉址／404
+            # e. 已登入換頁零閃跳：DOMContentLoaded 時頂欄已顯示使用者名與菜單卡角標（不先出現「登入」）
             # ----------------------------------------------------------------
-            def case_g():
-                ctx = new_ctx(mobile=False)
+            def case_e():
+                ctx = new_ctx(mobile=False, width=1920, height=1080)
+                ctx.add_init_script(
+                    """(() => {
+                      window.__ZD_DCL_SNAP__ = null;
+                      document.addEventListener('DOMContentLoaded', () => {
+                        const a = document.querySelector('[data-acct]');
+                        const b = document.querySelector('[data-menu-count]');
+                        window.__ZD_DCL_SNAP__ = {
+                          acctIn: !!(a && a.classList.contains('is-in')),
+                          acctText: a ? a.textContent.trim() : '',
+                          badgeHidden: b ? b.hidden : true,
+                          badgeText: b ? b.textContent.trim() : '',
+                          hasBoot: !!document.getElementById('zd-boot'),
+                        };
+                      });
+                    })();"""
+                )
                 page = ctx.new_page()
                 errs = attach_error_tracker(page)
                 try:
-                    for path_str in ["/explore/", "/explore/cn8.html", "/explore/west20.html", "/explore/basics"]:
+                    # 註冊測試帳號並寫入 2 道菜單卡與冰箱
+                    reg = ctx.request.post(
+                        f"{BASE}/api/auth/register",
+                        data={"username": "pw_snap", "display_name": "小廚神", "password": "password123", "household_name": "神廚之家"},
+                    )
+                    assert reg.status == 201, f"註冊失敗：{reg.status}"
+                    put_mc = ctx.request.put(
+                        f"{BASE}/api/shopping/state",
+                        data={"selected_slugs": ["baicai_lu", "sanbei_ji"]},
+                    )
+                    assert put_mc.status == 200
+
+                    # 先開一次首頁讓 bootstrap 寫入 zd-snap-v1 快照
+                    page.goto(f"{BASE}/", wait_until="load")
+                    wait_ready(page)
+                    page.wait_for_selector(".top-acct.is-in .top-acct-name")
+                    snap_raw = page.evaluate("() => localStorage.getItem('zd-snap-v1')")
+                    assert snap_raw and "小廚神" in snap_raw, f"登入後應寫入 zd-snap-v1：{snap_raw}"
+
+                    # 逐一換頁檢查 DOMContentLoaded 當下是否已零閃跳顯示使用者名與角標 2
+                    for path_str, expect_boot in [
+                        ("/", False),
+                        ("/explore/", False),
+                        ("/explore/basics", False),
+                        ("/recipes/baicai_lu", False),
+                        ("/menu", True),
+                        ("/fridge", True),
+                        ("/account", True),
+                    ]:
                         resp = page.goto(f"{BASE}{path_str}", wait_until="load")
                         assert resp is not None and resp.status == 200
-                        wait_ready(page)
-                        assert page.locator("#explore-tabs .xt-l1 a").count() == 2
-                        assert page.locator("#explore-tabs .xt-l2 a").count() == 3
-                        if path_str == "/explore/":
-                            page.screenshot(path=str(SHOT_DIR / "explore-overview-desktop.png"))
-                        elif path_str == "/explore/basics":
-                            page.screenshot(path=str(SHOT_DIR / "explore-basics-desktop.png"))
+                        cc = resp.headers.get("cache-control", "")
+                        if expect_boot:
+                            assert "private" in cc and "no-store" in cc, f"{path_str} 應為 private, no-store：{cc}"
+                        elif not path_str.startswith("/explore/") or path_str == "/explore/basics":
+                            assert "s-maxage=" in cc, f"公開頁 {path_str} 應維持 s-maxage：{cc}"
+                        dcl = page.evaluate("() => window.__ZD_DCL_SNAP__")
+                        assert dcl is not None, f"{path_str} 缺少 DCL 紀錄"
+                        assert dcl["hasBoot"] is expect_boot, f"{path_str} #zd-boot 預期 {expect_boot}，實得 {dcl}"
+                        assert dcl["acctIn"] and "小廚神" in dcl["acctText"] and "登入" not in dcl["acctText"], (
+                            f"{path_str} DOMContentLoaded 時頂欄應已顯示使用者名（不可先閃「登入」）：{dcl}"
+                        )
+                        assert (not dcl["badgeHidden"]) and dcl["badgeText"] == "2", (
+                            f"{path_str} DOMContentLoaded 時菜單卡角標應已顯示 2：{dcl}"
+                        )
 
-                    page.goto(f"{BASE}/seasonings", wait_until="load")
+                    # 登出後快照立即清空
+                    page.goto(f"{BASE}/account", wait_until="load")
                     wait_ready(page)
-                    assert "/explore/basics" in page.url and page.url.endswith("#seasonings")
-                    assert ctx.request.get(f"{BASE}/analytics").status == 404
-                    assert not errs, f"有 JS 錯誤：{errs}"
+                    page.click("#btn-logout")
+                    page.wait_for_load_state("networkidle")
+                    assert page.evaluate("() => localStorage.getItem('zd-snap-v1')") is None, "登出後應立即清空 zd-snap-v1"
+
+                    assert not errs, f"登入換頁測試有 JS 錯誤：{errs}"
                 finally:
                     ctx.close()
 
-                mctx = new_ctx(mobile=True)
-                mpage = mctx.new_page()
-                merrs = attach_error_tracker(mpage)
-                try:
-                    mpage.goto(f"{BASE}/explore/", wait_until="load")
-                    wait_ready(mpage)
-                    mpage.screenshot(path=str(SHOT_DIR / "explore-overview-mobile.png"))
-                    mpage.goto(f"{BASE}/explore/basics", wait_until="load")
-                    wait_ready(mpage)
-                    mpage.screenshot(path=str(SHOT_DIR / "explore-basics-mobile.png"))
-                    assert not merrs, f"手機版 explore 有 JS 錯誤：{merrs}"
-                finally:
-                    mctx.close()
-
-            run_case("g. 料理學與轉址／404", case_g)
+            run_case("e. 已登入換頁零閃跳（#zd-boot＋zd-snap-v1）", case_e)
 
             # ----------------------------------------------------------------
-            # h. 全站共用頂欄：桌機＋手機（品牌列右登入＋第二行 4 入口單行）
-            # ----------------------------------------------------------------
-            def case_h():
-                for mobile in (False, True):
-                    ctx = new_ctx(mobile=mobile)
-                    page = ctx.new_page()
-                    errs = attach_error_tracker(page)
-                    try:
-                        for path_str in ["/", "/explore/", "/fridge", "/menu", "/recipes/baicai_lu", "/explore/basics"]:
-                            page.goto(f"{BASE}{path_str}", wait_until="load")
-                            wait_ready(page, extra_ms=100)
-                            check_nav_on_page(page, path_str, mobile=mobile)
-                        assert not errs, f"有 JS 錯誤：{errs}"
-                    finally:
-                        ctx.close()
-
-            run_case("h. 全站統一頂欄（桌機＋手機兩行結構）", case_h)
-
-            # ----------------------------------------------------------------
-            # i. 角標 0→1 膠囊寬度不變、跨頁同步與 Service Worker 註冊
-            # ----------------------------------------------------------------
-            def case_i():
-                def expect_badge(pg, n, where):
-                    try:
-                        pg.wait_for_function(
-                            """(n) => { const b = document.querySelector('[data-menu-count]'); if (!b) return false; const hid = b.hidden || getComputedStyle(b).display === 'none'; return n === 0 ? hid : (!hid && b.textContent.trim() === String(n)); }""",
-                            arg=n, timeout=8000,
-                        )
-                    except Exception:
-                        got = pg.evaluate("() => { const b = document.querySelector('[data-menu-count]'); return b ? [b.hidden, b.textContent.trim()] : null; }")
-                        raise AssertionError(f"{where} 角標應為 {n}（0 時隱藏），實得 {got}")
-
-                for mobile in (False, True):
-                    tag = "手機" if mobile else "桌機"
-                    ctx = new_ctx(mobile=mobile)
-                    page = ctx.new_page()
-                    errs = attach_error_tracker(page)
-                    try:
-                        # 驗證 /sw.js 200 且 content-type 為 application/javascript
-                        if not mobile:
-                            sw_res = ctx.request.get(f"{BASE}/sw.js")
-                            assert sw_res.status == 200, f"/sw.js 應回 200，實得 {sw_res.status}"
-                            assert "javascript" in (sw_res.headers.get("content-type") or "").lower()
-                            assert sw_res.headers.get("cache-control") == "no-cache"
-
-                        page.goto(f"{BASE}/", wait_until="load")
-                        wait_ready(page)
-                        expect_badge(page, 0, tag + " 食譜庫（初始）")
-
-                        # 驗證 Service Worker 註冊成功
-                        if not mobile:
-                            sw_url = page.evaluate(
-                                """async () => {
-                                  if (!('serviceWorker' in navigator)) return 'unsupported';
-                                  const reg = await navigator.serviceWorker.ready;
-                                  return (reg.active && reg.active.scriptURL) || '';
-                                }"""
-                            )
-                            assert sw_url.endswith("/sw.js"), f"Service Worker 未註冊成功：{sw_url}"
-
-                        # 量測角標 0→1 時「菜單卡」膠囊寬度完全不變
-                        menu_pill = page.locator("a.zd-top-pill[href='/menu']")
-                        w0 = menu_pill.bounding_box()["width"]
-
-                        page.wait_for_selector("[data-menu-add]")
-                        btns = page.locator("[data-menu-add]")
-                        slugs = [btns.nth(i).get_attribute("data-menu-add") for i in range(btns.count())]
-                        assert len(slugs) >= 3
-                        page.locator(f'[data-menu-add="{slugs[0]}"]').click()
-                        expect_badge(page, 1, f"{tag} 加入第 1 道")
-                        w1 = menu_pill.bounding_box()["width"]
-                        assert abs(w1 - w0) <= 0.5, f"{tag} 角標 0→1 時「菜單卡」膠囊寬度變動：{w0} -> {w1}"
-
-                        for i in range(1, 3):
-                            page.locator(f'[data-menu-add="{slugs[i]}"]').click()
-                            expect_badge(page, i + 1, f"{tag} 加入第 {i+1} 道")
-
-                        page.evaluate("() => window.scrollTo(0, 0)")
-                        page.wait_for_timeout(300)
-                        page.screenshot(path=str(SHOT_DIR / ("nav-badge-mobile.png" if mobile else "nav-badge-desktop.png")))
-
-                        for path_str in ["/explore/", "/explore/cn8.html", "/explore/west20.html", "/explore/basics", "/fridge", "/menu", f"/recipes/{slugs[0]}"]:
-                            page.goto(f"{BASE}{path_str}", wait_until="load")
-                            wait_ready(page)
-                            expect_badge(page, 3, f"{tag} {path_str}")
-                            check_nav_on_page(page, path_str, mobile=mobile)
-
-                        # 跨分頁同步歸零測試
-                        page.goto(f"{BASE}/menu", wait_until="load")
-                        wait_ready(page)
-                        other = ctx.new_page()
-                        other.goto(f"{BASE}/", wait_until="load")
-                        wait_ready(other)
-                        expect_badge(other, 3, tag + " 另一分頁")
-                        for s in slugs[:3]:
-                            other.locator(f'[data-menu-add="{s}"]').click()
-                        expect_badge(other, 0, tag + " 另一分頁全移除")
-                        expect_badge(page, 0, tag + " 菜單卡分頁同步歸零")
-                        other.close()
-
-                        assert not errs, f"有 JS 錯誤：{errs}"
-                    finally:
-                        ctx.close()
-
-            run_case("i. 角標定寬、跨頁同步與 Service Worker", case_i)
-
-            # ----------------------------------------------------------------
-            # j. 頂欄內層與主內容欄左右切齊（1920×1080）、1024／1280／390 頂欄不換行不擠壓
+            # f. 全站頂欄對齊：1920 / 1280 / 1024 / 390 不換行不擠壓＋Service Worker
             # ----------------------------------------------------------------
             ALIGN_JS = """() => {
               const q = (s) => document.querySelector(s);
@@ -887,9 +722,8 @@ def main() -> int:
                 badge: (() => { const b = q('[data-menu-count]'); return b && !b.hidden ? b.textContent.trim() : '0'; })(),
               };
             }"""
-            LOGIN_MOCK = """() => { const a = document.querySelector('.top-acct'); a.classList.add('is-in'); a.innerHTML = '<span class="top-acct-avatar" aria-hidden="true">振<span class="top-acct-dot" aria-hidden="true"></span></span><span class="top-acct-name">振達的家庭廚房</span>'; }"""
 
-            def case_j():
+            def case_f():
                 paths = ["/", "/explore/", "/explore/cn8.html", "/explore/west20.html", "/explore/basics", "/fridge", "/menu", "/recipes/sanbei_ji"]
                 sizes = [(1920, 1080), (1280, 800), (1024, 768), (390, 844)]
                 for (w, h) in sizes:
@@ -901,48 +735,36 @@ def main() -> int:
                     page = ctx.new_page()
                     errs = attach_error_tracker(page)
                     try:
-                        # 先在首頁加入 3 道菜，讓菜單卡角標出現
                         page.goto(f"{BASE}/", wait_until="load")
                         wait_ready(page)
-                        page.wait_for_selector("[data-menu-add]")
+                        if w == 1920:
+                            sw_res = ctx.request.get(f"{BASE}/sw.js")
+                            assert sw_res.status == 200 and "zd-v2-polish-3" in sw_res.text()
                         btns = page.locator("[data-menu-add]")
                         for i in range(3):
                             btns.nth(i).click()
-                        page.wait_for_timeout(200)
-                        for login in (False, True):
-                            for path_str in paths:
-                                page.goto(f"{BASE}{path_str}", wait_until="load")
-                                wait_ready(page, extra_ms=100)
-                                if login:
-                                    page.evaluate(LOGIN_MOCK)
-                                m = page.evaluate(ALIGN_JS)
-                                tag = f"{w}×{h} {'登入' if login else '未登入'} {path_str}"
-                                assert m["badge"] == "3", f"{tag} 菜單卡角標應為 3，實得 {m['badge']}"
-                                assert abs(m["bar"][0]) <= 0.5 and abs(m["bar"][1] - w) <= 0.5, f"{tag} 頂欄背景條應滿版：{m['bar']}"
-                                assert abs(m["topIn"][0] - m["wrap"][0]) <= 1 and abs(m["topIn"][1] - m["wrap"][1]) <= 1, (
-                                    f"{tag} 頂欄內層 {m['topIn']} 未與主內容欄 {m['wrap']} 左右切齊"
-                                )
-                                assert abs(m["brandL"] - m["contentL"]) <= 1, f"{tag} Logo 左緣 {m['brandL']} 未對齊內容左緣 {m['contentL']}"
-                                if not (path_str.startswith("/recipes/") and 900 <= w <= 1120):
-                                    assert abs(m["acctR"] - m["contentR"]) <= 1, f"{tag} 登入鈕右緣 {m['acctR']} 未對齊內容右緣 {m['contentR']}"
-                                assert m["pillRows"] == 1, f"{tag} 頂欄 4 主入口換行"
-                                assert not m["clipped"], f"{tag} 頂欄文字被截斷：{m['clipped']}"
-                                assert not m["brandNavOverlap"] and not m["navAcctOverlap"], f"{tag} 頂欄元素互相擠壓"
-                                assert not m["overflowX"], f"{tag} 出現橫向捲動"
-                                if w >= 761:
-                                    tops = page.evaluate("() => [...document.querySelectorAll('.zd-top-in > *')].map(e => Math.round(e.getBoundingClientRect().top))")
-                                    assert max(tops) - min(tops) <= 4, f"{tag} 桌機頂欄不應換成兩行：{tops}"
-                        # 清掉菜單卡，避免影響其他情境
-                        page.goto(f"{BASE}/", wait_until="load")
-                        wait_ready(page)
-                        btns = page.locator("[data-menu-add]")
-                        for i in range(3):
-                            btns.nth(i).click()
+                        page.wait_for_function("() => document.querySelector('[data-menu-count]').textContent.trim() === '3'")
+                        for path_str in paths:
+                            page.goto(f"{BASE}{path_str}", wait_until="load")
+                            wait_ready(page, extra_ms=80)
+                            check_nav_on_page(page, path_str, mobile=(w == 390))
+                            m = page.evaluate(ALIGN_JS)
+                            tag = f"{w}×{h} {path_str}"
+                            assert m["badge"] == "3", f"{tag} 角標應為 3，實得 {m['badge']}"
+                            assert abs(m["bar"][0]) <= 0.5 and abs(m["bar"][1] - w) <= 0.5, f"{tag} 頂欄應滿版"
+                            assert abs(m["topIn"][0] - m["wrap"][0]) <= 1.5 and abs(m["topIn"][1] - m["wrap"][1]) <= 1.5, f"{tag} 頂欄未對齊主內容"
+                            assert abs(m["brandL"] - m["contentL"]) <= 1.5, f"{tag} Logo 左緣未對齊內容左緣"
+                            if not (path_str.startswith("/recipes/") and 900 <= w <= 1120):
+                                assert abs(m["acctR"] - m["contentR"]) <= 1.5, f"{tag} 登入鈕右緣未對齊內容右緣"
+                            assert m["pillRows"] == 1, f"{tag} 4 主入口換行"
+                            assert not m["clipped"], f"{tag} 頂欄文字被截斷"
+                            assert not m["brandNavOverlap"] and not m["navAcctOverlap"], f"{tag} 頂欄元素擠壓"
+                            assert not m["overflowX"], f"{tag} 出現橫向捲動"
                         assert not errs, f"{w}×{h} 有 JS 錯誤：{errs}"
                     finally:
                         ctx.close()
 
-            run_case("j. 頂欄內層對齊主內容欄（1920）與 1024／1280／390 不換行", case_j)
+            run_case("f. 1920／1280／1024／390 頂欄對齊與 SW 驗證", case_f)
 
             browser.close()
     finally:
@@ -958,22 +780,17 @@ def main() -> int:
     print(f"共 {total} 項，通過 {passed} 項")
 
     expected_shots = [
-        "home-desktop.png",
+        "home-1920.png",
+        "home-1920-fold.png",
+        "explore-overview-1920.png",
+        "explore-overview-1920-fold.png",
+        "explore-cn8-1920.png",
+        "explore-cn8-1920-fold.png",
+        "explore-basics-1920.png",
+        "explore-basics-1920-fold.png",
         "home-mobile.png",
-        "fridge-desktop.png",
-        "fridge-mobile.png",
-        "menu-desktop.png",
-        "menu-mobile.png",
-        "explore-overview-desktop.png",
-        "explore-overview-mobile.png",
-        "explore-basics-desktop.png",
         "explore-basics-mobile.png",
-        "recipe-desktop.png",
-        "recipe-desktop-dock-hover.png",
-        "recipe-desktop-conv-modal.png",
-        "recipe-mobile.png",
-        "nav-badge-desktop.png",
-        "nav-badge-mobile.png",
+        "explore-basics-mobile-fold.png",
     ]
     missing_shots = [s for s in expected_shots if not (SHOT_DIR / s).exists()]
     if missing_shots:

@@ -319,8 +319,72 @@ body:not(.zd) .zd-top-in {
   }
 }
 
+/* 全站「回到最上」按鈕（所有頁面皆載入 topbar.css 與 common.js） */
+.zd-back-top {
+  position: fixed;
+  right: 18px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 65;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid #34554b;
+  border-radius: 12px;
+  background: #203c35;
+  color: #fff9e9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(24, 38, 33, 0.24);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, bottom 0.2s ease, background-color 0.15s ease;
+}
+
+.zd-back-top.is-show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.zd-back-top:hover {
+  background: #2c4f46;
+  color: #ffffff;
+}
+
+.zd-back-top:focus-visible {
+  outline: 3px solid #b8c8ae;
+  outline-offset: 2px;
+}
+
+/* Toast 顯示時往上讓位，避免重疊 */
+body.has-toast .zd-back-top {
+  bottom: calc(20px + var(--zd-toast-lift, 74px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* 食譜詳頁手機版（≤899px）：避開底部 54px 固定三鍵列與 safe-area */
+@media (max-width: 899px) {
+  body.has-dock .zd-back-top {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-dock.has-toast .zd-back-top {
+    bottom: calc(68px + var(--zd-toast-lift, 74px) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 600px) {
+  .zd-back-top {
+    right: 12px;
+  }
+}
+
 @media print {
-  .zd-top {
+  .zd-top,
+  .zd-back-top {
     display: none;
   }
 }

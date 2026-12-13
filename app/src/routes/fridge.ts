@@ -70,25 +70,31 @@ export function fridgeItemsUsedBy(data: FridgeData, slug: string, items: string[
   });
 }
 
+export async function queryFridgeUserState(env: Env, auth: AuthContext | null) {
+  let items: string[] = [];
+  const item_times: Record<string, string> = {};
+  if (auth) {
+    const rows = await loadItemsWithTime(env, auth.household.id);
+    items = rows.map((r) => r.entry_name);
+    for (const r of rows) {
+      if (r.added_at) item_times[r.entry_name] = r.added_at;
+    }
+  }
+  return { items, item_times };
+}
+
 export function registerFridgeRoutes(router: Router): void {
   router.get('/api/fridge/state', async ({ env, auth }) => {
-    const blobRow = await env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'fridge_data'").first<{ json: string }>();
+    const [blobRow, userState] = await Promise.all([
+      env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'fridge_data'").first<{ json: string }>(),
+      queryFridgeUserState(env, auth),
+    ]);
     if (!blobRow) return json({ error: '尚未同步冰箱找菜資料。' }, 503);
-
-    let items: string[] = [];
-    const itemTimes: Record<string, string> = {};
-    if (auth) {
-      const rows = await loadItemsWithTime(env, auth.household.id);
-      items = rows.map((r) => r.entry_name);
-      for (const r of rows) {
-        if (r.added_at) itemTimes[r.entry_name] = r.added_at;
-      }
-    }
 
     return json({
       authenticated: Boolean(auth),
-      items,
-      item_times: itemTimes,
+      items: userState.items,
+      item_times: userState.item_times,
       data: parseJson(blobRow.json, {}),
     });
   });

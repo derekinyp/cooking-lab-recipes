@@ -621,9 +621,6 @@ function likeHtml(cards: LikeCard[] | undefined): string {
 
 // ------------------------------------------------------------------ 主函式
 
-const PICK_CHIP =
-  '<a class="zd-signal tag tag-pick tag-pick-link" href="/?collection=%E5%AE%B6%E5%B8%B8%E7%B2%BE%E9%81%B8" title="看全部家常精選">家常精選</a>';
-
 const JUMP: [string, string][] = [
   ['ing-h', '材料'],
   ['shop-h', '採買'],
@@ -632,7 +629,7 @@ const JUMP: [string, string][] = [
   ['src-h', '參考'],
 ];
 
-export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): string {
+export function renderRecipeDetail(d: DetailData, opts: { pick?: boolean; handsOnMin?: number | null } = {}): string {
   const photoHtml = d.photo
     ? '<figure class="dish-photo">' +
       `<img src="/assets/photos/${d.photo}" width="1152" height="864" ` +
@@ -641,9 +638,13 @@ export function renderRecipeDetail(d: DetailData, opts: { pick: boolean }): stri
     : '';
 
   const adaptedNote = d.adapted === '炸' ? '原為炸，家庭版改少油煎' : '';
+  const handsChip =
+    opts.handsOnMin && opts.handsOnMin > 0
+      ? `<span class="zd-signal zd-signal--na tag tag-hands">動手 ${opts.handsOnMin} 分</span>`
+      : '';
   const tagline =
     tagBadge(d.tag) +
-    (opts.pick ? PICK_CHIP : '') +
+    handsChip +
     (d.variant ? `<span class="variant">${pyEsc(d.variant)}</span>` : '') +
     (adaptedNote ? `<span class="variant">${pyEsc(adaptedNote)}</span>` : '');
   const prep = d.prep ? `<p class="prep"><b>先準備：</b>${pyEsc(d.prep)}</p>` : '';

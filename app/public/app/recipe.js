@@ -449,6 +449,11 @@
       isFav = !isFav;
       renderFav();
       if (ZDApp.isLoggedIn()) {
+        if (ZDApp.getFavorites && ZDApp.syncSnap) {
+          var favs = ZDApp.getFavorites().filter(function (s) { return s !== KEY; });
+          if (isFav) favs.push(KEY);
+          ZDApp.syncSnap({ favorites: favs });
+        }
         queueSyncState();
         ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
       } else {

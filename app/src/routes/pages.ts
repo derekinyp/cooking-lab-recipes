@@ -3,6 +3,7 @@ import { NO_STORE_HEADERS, pageCacheHeaders, renderPage } from '../lib/layout.ts
 import { renderRecipeDetail, type DetailData } from '../lib/recipe_detail.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
+import { buildBootstrapPayload } from './bootstrap.ts';
 
 const TAG_BADGE: Record<string, [string, string]> = {
   quick: ['平日可做（30 分鐘內）', 'ok'],
@@ -15,22 +16,14 @@ function tagBadgeHtml(tag: string): string {
   return `<span class="zd-signal zd-signal--${cls} tag">${esc(label)}</span>`;
 }
 
-const PICK_TAG = '家常精選';
-
-// 「家常精選」標籤晶片（卡片與食譜頁共用；link=true 時點了回首頁並只看家常精選）
-function pickChipHtml(link: boolean): string {
-  return link
-    ? '<a class="zd-signal tag tag-pick tag-pick-link" href="/?collection=' + encodeURIComponent(PICK_TAG) + '" title="看全部家常精選">' + PICK_TAG + '</a>'
-    : '<span class="zd-signal tag tag-pick">' + PICK_TAG + '</span>';
+function handsChipHtml(handsOnMin: number | null | undefined): string {
+  if (!handsOnMin || handsOnMin <= 0) return '';
+  return `<span class="zd-signal zd-signal--na tag tag-hands">動手 ${handsOnMin} 分</span>`;
 }
 
 // 卡片上的「加入菜單卡」小按鈕（點擊由 /app/common.js 統一處理）
 function menuAddBtnHtml(slug: string): string {
   return `<button type="button" class="zd-btn zd-btn--secondary dc-add" data-menu-add="${esc(slug)}" aria-pressed="false">加入菜單卡</button>`;
-}
-
-function hasPick(collectionJson: string | null | undefined): boolean {
-  return parseJson<string[]>(collectionJson, []).includes(PICK_TAG);
 }
 
 async function getBlob<T>(env: Env, key: string, fallback: T): Promise<T> {
@@ -133,29 +126,39 @@ export function registerPageRoutes(router: Router): void {
   for (const old of ['/shopping', '/shopping.html', '/week-menu', '/week-menu.html']) router.get(old, () => redirect('/menu', 301));
   for (const old of ['/seasonings', '/seasonings.html']) router.get(old, () => redirect('/explore/basics#seasonings', 301));
 
-  // 1. 首頁：動態找菜（D1 查詢 + 分頁，HTML 不帶個人狀態）
+  // 1. 首頁：動態找菜（D1 查詢 + 無限捲動，HTML 不帶個人狀態）
   router.get('/', async ({ env }) => {
     const facetsMeta = await getBlob<{ groups: FacetGroup[]; total: number }>(env, 'facets_meta', { groups: [], total: 0 });
-    const firstPage = await env.DB.prepare(
-      `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.has_photo, r.thumb_file,
-              rt.course, rt.variant_count, rt.collection_tags_json
-       FROM recipes r
-       LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
-       WHERE r.is_published = 1 AND r.is_dish = 1
-       ORDER BY r.order_idx ASC LIMIT 24`
-    ).all<{
-      slug: string;
-      name: string;
-      region_label: string;
-      card_text: string;
-      card_meta: string;
-      time_tag: string;
-      has_photo: number;
-      thumb_file: string;
-      course: string | null;
-      variant_count: number | null;
-      collection_tags_json: string | null;
-    }>();
+    const [firstPage, quickRow] = await Promise.all([
+      env.DB.prepare(
+        `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.has_photo, r.thumb_file,
+                rt.course, rt.variant_count, rt.hands_on_min
+         FROM recipes r
+         LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
+         WHERE r.is_published = 1 AND r.is_dish = 1
+         ORDER BY r.order_idx ASC LIMIT 24`
+      ).all<{
+        slug: string;
+        name: string;
+        region_label: string;
+        card_text: string;
+        card_meta: string;
+        time_tag: string;
+        has_photo: number;
+        thumb_file: string;
+        course: string | null;
+        variant_count: number | null;
+        hands_on_min: number | null;
+      }>(),
+      // 實查 D1（465 道上架家常菜）：hands_on_min 覆蓋率 465/465（100%），<= 30 分鐘共 323 道；為空時退回 total_min
+      env.DB.prepare(
+        `SELECT COUNT(*) AS n
+         FROM recipes r
+         LEFT JOIN recipe_taxonomy rt ON rt.recipe_slug = r.slug
+         WHERE r.is_published = 1 AND r.is_dish = 1
+           AND COALESCE(rt.hands_on_min, r.total_min) <= 30`
+      ).first<{ n: number }>(),
+    ]);
 
     const initialCards = (firstPage.results || [])
       .map((r) => {
@@ -164,32 +167,26 @@ export function registerPageRoutes(router: Router): void {
           : '';
         const kicker = [r.region_label, r.course || ''].filter(Boolean).join('・');
         const varHint = r.variant_count && r.variant_count > 0 ? `・含 ${r.variant_count} 種變化做法` : '';
-        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(kicker)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}${hasPick(r.collection_tags_json) ? pickChipHtml(false) : ''}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></a>${menuAddBtnHtml(r.slug)}</li>`;
+        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(kicker)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}${handsChipHtml(r.hands_on_min)}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></a>${menuAddBtnHtml(r.slug)}</li>`;
       })
       .join('');
 
-    const pickRow = await env.DB.prepare(
-      'SELECT COUNT(*) AS n FROM recipe_taxonomy rt JOIN recipes r ON r.slug = rt.recipe_slug WHERE r.is_published = 1 AND r.is_dish = 1 AND rt.collection_tags_json LIKE ?'
-    )
-      .bind('%"' + PICK_TAG + '"%')
-      .first<{ n: number }>();
-    const pickChip =
-      '<label class="fopt fopt-pick" id="f-pick" title="日常最常做、家裡就能上桌的菜"><input type="checkbox" name="col" value="' +
-      PICK_TAG +
-      '"> <span class="fopt-t">' +
-      PICK_TAG +
-      '</span><span class="fopt-n">' +
-      (pickRow?.n ?? 0) +
-      '</span></label>';
+    const quickBtn =
+      '<button type="button" class="tool-pill" id="f-quick" aria-pressed="false" title="動手時間 30 分鐘以內即可上桌">' +
+      '<span class="tool-pill-t">30 分鐘上桌</span>' +
+      '<span class="tool-pill-n" id="f-quick-n">' +
+      (quickRow?.n ?? 0) +
+      '</span></button>';
 
     // 登入：看帳號雲端的收藏；未登入：看這支手機／瀏覽器上收藏的菜（首頁程式依登入狀態自己判斷）
-    const favFilterBtn = '<label class="app-toggle"><input type="checkbox" id="f-fav"> <span>只看我的收藏</span></label>';
+    const favBtn =
+      '<button type="button" class="tool-pill" id="f-fav" aria-pressed="false" title="只看我收藏的菜">' +
+      '<span class="tool-pill-t">我的收藏</span></button>';
 
     const body = `<main class="wrap">
 <header class="hero card home-hero">
   <p class="zd-kicker">${facetsMeta.total} 道家常菜</p>
   <h1 class="dish-name">今天做哪一道？</h1>
-  <p class="intro">從白菜滷、三杯雞到一盤義大利麵，都是台灣家庭餐桌上的日常。每道都附材料、採買清單、流程圖、步驟計時與你的做菜筆記。</p>
 </header>
 <section class="finder card" id="dyn-finder" aria-label="尋味">
   <label class="finder-h" for="q">尋味</label>
@@ -198,6 +195,8 @@ export function registerPageRoutes(router: Router): void {
     <button type="button" class="search-clear" id="q-clear" hidden>清除</button>
   </div>
   <div class="app-toolbar">
+    ${quickBtn}
+    ${favBtn}
     <label class="app-sort">排序：
       <select id="f-sort" class="app-select">
         <option value="default">預設順序</option>
@@ -206,9 +205,8 @@ export function registerPageRoutes(router: Router): void {
         <option value="time_desc">總時間：長到短</option>
       </select>
     </label>
-    ${pickChip}
-    ${favFilterBtn}
   </div>
+  <div class="applied-bar" id="applied-bar" hidden aria-live="polite"></div>
   <details class="fbox fbox-filter" id="fbox"><summary class="fbox-s fbox-s--filter"><svg class="fbox-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span class="fbox-title">分類篩選</span><span class="fbox-caret-closed" aria-hidden="true">▾</span><span class="fbox-caret-open" aria-hidden="true">▴</span><span class="fbox-n" id="fbox-n"></span></summary>
     ${renderFacetHtml(facetsMeta.groups)}
     <div class="f-acts">
@@ -216,11 +214,12 @@ export function registerPageRoutes(router: Router): void {
       <button type="button" class="zd-btn zd-btn--secondary" id="f-reset">清除全部條件</button>
     </div>
   </details>
-  <p class="result-n" id="result-n" aria-live="polite">共 ${facetsMeta.total} 道</p>
+  <p class="result-n" id="result-n" aria-live="polite">找到 ${facetsMeta.total} 道</p>
 </section>
 <p class="none-hit card" id="none-hit" hidden>找不到相符的菜，試試少打幾個字，或清除篩選。</p>
 <ul class="dish-grid" id="dish-grid">${initialCards}</ul>
-<nav class="app-pager" id="pager" aria-label="分頁"></nav>
+<p class="feed-status zd-small" id="feed-status" aria-live="polite"></p>
+<div id="feed-sentinel" class="feed-sentinel" aria-hidden="true"></div>
 </main>`;
 
     return html(
@@ -272,22 +271,17 @@ export function registerPageRoutes(router: Router): void {
       );
     }
 
-    const taxRow = await env.DB.prepare('SELECT collection_tags_json FROM recipe_taxonomy WHERE recipe_slug = ?')
+    const taxRow = await env.DB.prepare('SELECT hands_on_min FROM recipe_taxonomy WHERE recipe_slug = ?')
       .bind(row.slug)
-      .first<{ collection_tags_json: string | null }>();
+      .first<{ hands_on_min: number | null }>();
     // 純動態套版：D1 只存結構化資料（detail_json），頁面由 lib/recipe_detail.ts 即時渲染；
     // 改外觀只改 Worker，D1 零寫入。detail_json 尚未同步（上線過渡期）時才退回舊的預烤 HTML。
-    const pick = hasPick(taxRow?.collection_tags_json);
     const detailData = parseJson<DetailData | null>(row.detail_json, null);
     let detailHtml: string;
     if (detailData && detailData.v) {
-      detailHtml = renderRecipeDetail(detailData, { pick });
+      detailHtml = renderRecipeDetail(detailData, { handsOnMin: taxRow?.hands_on_min ?? null });
     } else {
       detailHtml = row.detail_html;
-    }
-    if (!detailData && pick) {
-      // 標籤列（時間標籤後面）加上「家常精選」晶片；找不到標籤列就維持原樣
-      detailHtml = detailHtml.replace(/(<p class="tagline">\s*(?:<span class="zd-signal[^>]*>[^<]*<\/span>)?)/, (m) => m + pickChipHtml(true));
     }
 
     const convClient = await getBlob<unknown[]>(env, 'conv_client', []);
@@ -376,7 +370,9 @@ ${convDialog}
   });
 
   // 3. 菜單卡：像購物車。挑好的菜、每道的份數、合併後的採買清單都在這一頁（沒有挑菜器，挑菜回首頁）。
-  router.get('/menu', ({ env }) => {
+  // 個人頁一律 private, no-store；有有效 session 時內嵌 #zd-boot 避免初次載入閃跳。
+  router.get('/menu', async ({ env, auth }) => {
+    const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
     const body = `<main class="wrap mc-main" id="mc-app">
 <header class="hero card">
   <p class="zd-kicker">菜單卡<span id="mc-hh-kicker"></span></p>
@@ -442,15 +438,18 @@ ${convDialog}
         title: '菜單卡｜振達廚房',
         activePath: '/menu',
         body,
+        bootData,
         scripts: ['/assets/shopping.js', '/app/menu-app.js'],
       }),
       200,
-      pageCacheHeaders(env)
+      NO_STORE_HEADERS
     );
   });
 
   // 4. 清冰箱：先把冰箱裡有的食材記在資料表，按「看看能煮什麼」才比對
-  router.get('/fridge', async ({ env }) => {
+  // 個人頁一律 private, no-store；有有效 session 時內嵌 #zd-boot 避免初次載入閃跳。
+  router.get('/fridge', async ({ env, auth }) => {
+    const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
     const body = `<main class="wrap">
 <header class="hero card">
   <p class="zd-kicker">清冰箱<span id="fr-hh-kicker"></span></p>
@@ -489,10 +488,11 @@ ${convDialog}
         title: '清冰箱｜振達廚房',
         activePath: '/fridge',
         body,
+        bootData,
         scripts: ['/assets/fridge.js', '/app/fridge-app.js'],
       }),
       200,
-      pageCacheHeaders(env)
+      NO_STORE_HEADERS
     );
   });
 
@@ -514,8 +514,9 @@ ${convSourcesHtml(conv, true)}
     );
   });
 
-  // 9. 帳號與家庭群組管理頁（一律不快取）
-  router.get('/account', async () => {
+  // 9. 帳號與家庭群組管理頁（一律 private, no-store；有 session 時內嵌 #zd-boot）
+  router.get('/account', async ({ env, auth }) => {
+    const bootData = auth ? await buildBootstrapPayload(env, auth) : undefined;
     const body = `<main class="wrap">
 <header class="hero card">
   <p class="zd-kicker">帳號與家庭同步</p>
@@ -530,6 +531,7 @@ ${convSourcesHtml(conv, true)}
         title: '帳號與家庭群組｜振達廚房',
         activePath: '/account',
         body,
+        bootData,
         scripts: ['/app/account-app.js'],
       }),
       200,

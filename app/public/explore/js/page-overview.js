@@ -12,16 +12,17 @@ Atlas.ready(function () {
     var groupRows = L.groups.map(function (g, i) {
       return '<button type="button" class="barrow" data-g="' + i + '" aria-pressed="false" style="--c:#1e6d60"><span class="lab">' + E(g.name) + '</span><span class="track"><span class="bar" style="display:block;width:' + (g.n / max * 100).toFixed(1) + '%"></span></span><span class="v">' + g.n + '</span></button>';
     }).join('');
+    var KEY_CLS = ['key-fat', 'key-base', 'key-ingr', 'key-method'];
     app.innerHTML =
-      '<section class="sec" id="keys"><div class="kicker">01 / 看懂菜系的四把鑰匙</div><h2>油、醬、料、做法，決定一道菜的味道</h2><p class="lead">' + E(D.intro) + '</p><div class="grid4">' +
-      D.keys.map(function (k) { return '<div class="card kcard"><span class="k">' + E(k.k) + '</span><h3>' + E(k.title) + '</h3><p>' + E(k.x) + '</p><ul>' + k.eg.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
+      '<section class="sec" id="keys"><div class="kicker">01 / 看懂菜系的四把鑰匙</div><h2>油脂、底味調料高湯、食材、做法，決定一道菜的味道</h2><p class="lead">' + E(D.intro) + '</p><div class="grid4">' +
+      D.keys.map(function (k, i) { return '<div class="card kcard ' + (KEY_CLS[i] || '') + '"><span class="k">' + E(k.k) + '</span><h3>' + E(k.title) + '</h3><p>' + E(k.x) + '</p><ul>' + k.eg.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
       '</div></section>' +
       '<section class="sec" id="home"><div class="kicker">02 / 從自家餐桌看菜系</div><h2>我們家常煮的，是哪些菜系？</h2><p class="lead">以「振達廚房」目前上線的 ' + RC.total + ' 道菜計算；看到菜名就能點進食譜。</p>' +
       '<div class="grid2"><div class="card panel"><h3 style="margin:0 0 4px">各菜系有幾道</h3><p class="muted small" style="margin:0 0 10px">點一列，看裡面細分成哪些菜系。</p><div class="bars" id="groups">' + groupRows + '</div><div id="subs" class="bars" style="margin-top:12px"></div></div>' +
       '<div class="card panel"><h3 style="margin:0 0 4px">中式和西式廚房，差在哪？</h3><p class="muted small" style="margin:0 0 8px">' + E(D.contrastNote) + '</p>' +
       '<div class="legend"><span><i style="background:var(--sa)"></i>中式</span><span><i style="background:var(--sb)"></i>西式</span></div><div id="contrast"></div></div></div>' +
       '<div class="card panel subsec" id="pantry-box"><h3>調味料先備哪幾樣最划算？</h3><p class="muted small" style="margin:0 0 8px">一道菜要的調味料都齊了才算「能做」。點任一步，看補了這一樣就能做的菜；最下面是「再補哪一種最划算」。</p>' +
-      '<div class="pills" id="pv"><button type="button" class="pill" data-v="no" aria-pressed="true">蔥薑蒜辣椒家裡本來就有</button><button type="button" class="pill" data-v="with" aria-pressed="false">蔥薑蒜辣椒也要買</button></div><div id="pantry"></div></div>' +
+      '<div class="pantry-grid" id="pantry"></div></div>' +
       '<div class="card panel subsec" id="similar"><h3>哪些菜彼此相近</h3><p class="muted small" style="margin:0 0 8px">主料同類、做法相同的菜放在同一群，換著做比較不會重複。點一群看全部菜色。</p><div class="gcards" id="gcards"></div>' +
       '<p style="margin:10px 0 0"><button type="button" class="pill" id="gmore"></button></p><div class="rlist" id="glist" hidden></div></div>' +
       '<div class="card panel subsec" id="matrix"><h3>做法 × 主料：每一格有幾道菜</h3><p class="muted small" style="margin:0 0 4px">點有數字的格子，看這一格的菜。虛線框「還沒收」是常見但目前還沒有菜的組合。</p>' +
@@ -31,7 +32,7 @@ Atlas.ready(function () {
       '</section>' +
       '<section class="sec" id="go"><div class="kicker">03 / 選一張地圖開始</div><h2>選一張地圖開始</h2><p class="lead">看到不懂的烹調詞，點一下就有白話解說。</p><div class="grid2">' +
       D.entries.map(function (e) { return '<a class="card entry" href="' + E(e.href) + '"><span class="tag" style="--c:#1e6d60">' + E(e.tag) + '</span><h3>' + E(e.title) + '</h3><p>' + E(e.x) + '</p><span class="go">進入地圖 →</span></a>'; }).join('') +
-      '</div><p style="margin-top:14px"><button type="button" class="pill" data-open-glossary>打開「中式烹調詞彙小字典」</button></p></section>';
+      '</div></section>';
 
     // 菜系細分
     var gsel = -1;
@@ -52,44 +53,52 @@ Atlas.ready(function () {
         '<div class="small muted" style="margin:-3px 0 6px 7.2em">中式 ' + c.cn + ' 道・西式 ' + c.west + ' 道</div>';
     }).join('');
 
-    // 調味料（唯一區塊：先備順序＋點步驟看菜＋再補哪一種最划算）
-    var PV = 'no';
-    function pantry() {
-      var P = RC.pantry[PV], last = P.steps[P.steps.length - 1].cum, knee = P.steps[P.knee - 1];
-      var html = '<div class="callout">先備好<b>' + E(RC.pantry.base.join('、')) + '</b>（能做 ' + P.start + ' 道），再依序補到第 ' + P.knee + ' 樣「' + E(knee.name) + '」，就能做 <b>' + P.kneeCum + ' 道</b>，這是最划算的轉折點。</div><div class="steps" id="psteps">';
-      html += '<button type="button" class="step" data-step="0" aria-pressed="false" style="--c:#1e6d60"><span class="no">0</span><span>' + E(RC.pantry.base.join('')) + '</span><span class="track"><span class="bar" style="display:block;width:' + (P.start / last * 100).toFixed(1) + '%"></span></span><span class="v small">' + P.start + ' 道</span></button>';
+    // 調味料（兩欄同時顯示：左「已常備蔥薑蒜辣椒」、右「連蔥薑蒜辣椒一起備」）
+    var PANTRY_MODES = [
+      { id: 'no', title: '已常備蔥薑蒜辣椒' },
+      { id: 'with', title: '連蔥薑蒜辣椒一起備' }
+    ];
+    function renderPantryCol(mode) {
+      var P = RC.pantry[mode.id], last = P.steps[P.steps.length - 1].cum, knee = P.steps[P.knee - 1];
+      var html = '<div class="pantry-col" data-pmode="' + mode.id + '"><h4>' + E(mode.title) + '</h4>';
+      html += '<div class="callout">先備好<b>' + E(RC.pantry.base.join('、')) + '</b>（能做 ' + P.start + ' 道），再依序補到第 ' + P.knee + ' 樣「' + E(knee.name) + '」，就能做 <b>' + P.kneeCum + ' 道</b>，這是最划算的轉折點。</div><div class="steps" data-psteps="' + mode.id + '">';
+      html += '<button type="button" class="step" data-pmode="' + mode.id + '" data-step="0" aria-pressed="false" style="--c:#1e6d60"><span class="no">0</span><span>' + E(RC.pantry.base.join('')) + '</span><span class="track"><span class="bar" style="display:block;width:' + (P.start / last * 100).toFixed(1) + '%"></span></span><span class="v small">' + P.start + ' 道</span></button>';
       html += P.steps.map(function (s, i) {
         var cls = i === P.knee - 1 ? ' knee' : i >= P.knee ? ' after' : '';
-        return '<button type="button" class="step' + cls + '" data-step="' + (i + 1) + '" aria-pressed="false" style="--c:#1e6d60"><span class="no">' + (i + 1) + '</span><span>' + E(s.name) + '</span><span class="track"><span class="bar" style="display:block;width:' + (s.cum / last * 100).toFixed(1) + '%"></span></span><span class="v small">+' + s.new + '・' + s.cum + ' 道</span></button>';
+        return '<button type="button" class="step' + cls + '" data-pmode="' + mode.id + '" data-step="' + (i + 1) + '" aria-pressed="false" style="--c:#1e6d60"><span class="no">' + (i + 1) + '</span><span>' + E(s.name) + '</span><span class="track"><span class="bar" style="display:block;width:' + (s.cum / last * 100).toFixed(1) + '%"></span></span><span class="v small">+' + s.new + '・' + s.cum + ' 道</span></button>';
       }).join('');
-      html += '</div><p class="muted small" style="margin:8px 0 0">橘色是轉折點；之後每多買一樣，多做的菜就變少了。</p><div class="rlist" id="plist" hidden></div>';
-      html += '<h3 style="margin:16px 0 2px;font-size:1rem">再補哪一種最划算？</h3><p class="muted small" style="margin:0">每個膠囊是「再補這一樣，能多做幾道菜」，點開看是哪些菜。</p>';
+      html += '</div><p class="muted small" style="margin:8px 0 0">橘色是轉折點；之後每多買一樣，多做的菜就變少了。</p><div class="rlist" id="plist-' + mode.id + '" hidden></div>';
+      html += '<h5 style="margin:14px 0 2px;font-size:.95rem">再補哪一種最划算？</h5><p class="muted small" style="margin:0">每個膠囊是「再補這一樣，能多做幾道菜」，點開看是哪些菜。</p>';
       html += P.next.map(function (n, ni) {
         return '<div class="next-row"><div class="lbl">' + E(n.title) + (n.stage === 'common' ? '（鹽、糖、油、醬油＋米酒、醋、蠔油，能做 ' + P.common + ' 道）' : '') + '</div><div class="pills">' +
-          n.items.map(function (it, ii) { return '<button type="button" class="pill" data-next="' + ni + '-' + ii + '" aria-pressed="false">' + E(it.name) + ' +' + it.count + ' 道</button>'; }).join('') + '</div></div>';
-      }).join('') + '<div class="rlist" id="nlist" hidden></div>';
-      app.querySelector('#pantry').innerHTML = html;
+          n.items.map(function (it, ii) { return '<button type="button" class="pill" data-pmode="' + mode.id + '" data-next="' + ni + '-' + ii + '" aria-pressed="false">' + E(it.name) + ' +' + it.count + ' 道</button>'; }).join('') + '</div></div>';
+      }).join('') + '<div class="rlist" id="nlist-' + mode.id + '" hidden></div></div>';
+      return html;
     }
+    app.querySelector('#pantry').innerHTML = PANTRY_MODES.map(renderPantryCol).join('');
     app.querySelector('#pantry-box').addEventListener('click', function (e) {
-      var v = e.target.closest('[data-v]');
-      if (v) { app.querySelectorAll('#pv [data-v]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === v)); }); PV = v.getAttribute('data-v'); pantry(); return; }
-      var P = RC.pantry[PV];
       var st = e.target.closest('[data-step]');
       if (st) {
-        press(app.querySelector('#psteps'), st);
+        var modeId = st.getAttribute('data-pmode') || 'no';
+        var P = RC.pantry[modeId];
+        var scope = app.querySelector('[data-psteps="' + modeId + '"]');
+        if (scope) press(scope, st);
         var k = +st.getAttribute('data-step');
-        if (k === 0) openList(app.querySelector('#plist'), '只有' + RC.pantry.base.join('、') + '就能做的菜', P.startSlugs);
-        else openList(app.querySelector('#plist'), '補了「' + P.steps[k - 1].name + '」才能做的菜', P.steps[k - 1].slugs);
+        var plist = app.querySelector('#plist-' + modeId);
+        if (k === 0) openList(plist, '只有' + RC.pantry.base.join('、') + '就能做的菜', P.startSlugs);
+        else openList(plist, '補了「' + P.steps[k - 1].name + '」才能做的菜', P.steps[k - 1].slugs);
         return;
       }
       var nx = e.target.closest('[data-next]');
       if (nx) {
-        app.querySelectorAll('#pantry [data-next]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === nx)); });
-        var p = nx.getAttribute('data-next').split('-'), n = P.next[+p[0]], it = n.items[+p[1]];
-        openList(app.querySelector('#nlist'), n.title + '，再補「' + it.name + '」就能做的菜', it.slugs);
+        var mId = nx.getAttribute('data-pmode') || 'no';
+        var P2 = RC.pantry[mId];
+        var col = nx.closest('.pantry-col');
+        if (col) col.querySelectorAll('[data-next]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === nx)); });
+        var p = nx.getAttribute('data-next').split('-'), n = P2.next[+p[0]], it = n.items[+p[1]];
+        openList(app.querySelector('#nlist-' + mId), n.title + '，再補「' + it.name + '」就能做的菜', it.slugs);
       }
     });
-    pantry();
 
     // 相近菜群組
     var showAll = false;

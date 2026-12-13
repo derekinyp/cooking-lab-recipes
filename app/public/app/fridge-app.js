@@ -41,7 +41,9 @@
   // ---------- 儲存 ----------
   function save() {
     if (ZDApp.isLoggedIn()) {
-      ZDApp.api('/api/fridge/state', { method: 'PUT', body: { items: names() } }).catch(function (e) {
+      var list = names();
+      if (ZDApp.syncSnap) ZDApp.syncSnap({ fridge: list });
+      ZDApp.api('/api/fridge/state', { method: 'PUT', body: { items: list } }).catch(function (e) {
         ZDApp.showToast(e.message);
       });
     } else {
@@ -314,6 +316,14 @@
 
   async function init() {
     try {
+      // 若 Worker 已內嵌 #zd-boot，第一時間同步更新家庭共享標題與已知庫存狀態
+      var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
+      if (boot && boot.auth && boot.auth.authenticated && boot.auth.household) {
+        if (hhKickerEl) hhKickerEl.textContent = '・' + boot.auth.household.name + '共享庫存';
+        if (syncIntroEl) syncIntroEl.textContent = '冰箱清單會自動雲端保存，全家同步。';
+        if (boot.fridge && boot.fridge.item_times) serverTimes = boot.fridge.item_times;
+      }
+
       var both = await Promise.all([ZDApp.authReady(), ZDApp.api('/api/fridge/state')]);
       var au = both[0];
       var res = both[1];
@@ -322,10 +332,10 @@
         if (syncIntroEl) syncIntroEl.textContent = '冰箱清單會自動雲端保存，全家同步。';
       }
       data = res.data;
-      serverTimes = res.item_times || {};
+      serverTimes = res.item_times || serverTimes || {};
       var saved;
       if (ZDApp.isLoggedIn()) {
-        saved = res.items || [];
+        saved = res.items || (boot && boot.fridge && boot.fridge.items) || [];
         var local = ZDApp.store.json(LS_KEY, []);
         if (!saved.length && Array.isArray(local) && local.length) {
           saved = local;

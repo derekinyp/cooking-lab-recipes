@@ -7,6 +7,10 @@
   --shadow:0 3px 14px #2438310b;--green:#1e6d60;--pill:#dcebe2;--pill-ink:#235749;
   --map:#edf1ed;--map-line:#cdd7cd;--soft:#f3f4ee;--r:12px;
   --sa:#1e6d60;--sb:#c4512f; /* 1v1 兩系固定對比色（松綠 vs 磚橘） */
+  --key-fat:#B8862B;--key-fat-bg:#FAF4E6;--key-fat-ink:#7A5612;
+  --key-base:#A84A32;--key-base-bg:#FAF0EC;--key-base-ink:#843522;
+  --key-ingr:#3F7A52;--key-ingr-bg:#EDF5F0;--key-ingr-ink:#265536;
+  --key-method:#34507A;--key-method-bg:#EEF2F7;--key-method-ink:#233A5C;
   --c:#1e6d60}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
@@ -48,7 +52,7 @@ main{padding:8px 0 48px}
 .barrow .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track{height:10px;border-radius:6px;background:#e4e7df;overflow:hidden}
 .bar{height:100%;border-radius:6px;background:var(--c)}
-.barrow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.barrow .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 button.barrow{width:100%;background:none;border:0;padding:3px 4px;border-radius:6px;text-align:left}
 button.barrow:hover,button.barrow.on{background:var(--soft)}
 /* ---- 地圖版面 ---- */
@@ -97,6 +101,18 @@ button.barrow:hover,button.barrow.on{background:var(--soft)}
 .dim{border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:#fff}
 .dim h4{margin:0 0 4px;font-size:.95rem;color:var(--c)}
 .dim p{margin:0;font-size:.9rem;line-height:1.7}
+/* 四把鑰匙專屬代表色：油脂（琥珀金）、底味調料高湯（醬香磚紅）、食材（草本松綠）、做法（窯燒靛藍） */
+.key-fat{--kc:var(--key-fat);--kbg:var(--key-fat-bg);--kink:var(--key-fat-ink)}
+.key-base{--kc:var(--key-base);--kbg:var(--key-base-bg);--kink:var(--key-base-ink)}
+.key-ingr{--kc:var(--key-ingr);--kbg:var(--key-ingr-bg);--kink:var(--key-ingr-ink)}
+.key-method{--kc:var(--key-method);--kbg:var(--key-method-bg);--kink:var(--key-method-ink)}
+.kcard.key-fat,.kcard.key-base,.kcard.key-ingr,.kcard.key-method{border-top:4px solid var(--kc);background:var(--kbg)}
+.kcard.key-fat .k,.kcard.key-base .k,.kcard.key-ingr .k,.kcard.key-method .k{background:var(--kc);color:#fff}
+.kcard.key-fat h3,.kcard.key-base h3,.kcard.key-ingr h3,.kcard.key-method h3{color:var(--kink)}
+.dim.key-fat,.dim.key-base,.dim.key-ingr,.dim.key-method{border-left:4px solid var(--kc);background:var(--kbg)}
+.dim.key-fat h4,.dim.key-base h4,.dim.key-ingr h4,.dim.key-method h4{color:var(--kink)}
+.pill.key-fat,.pill.key-base,.pill.key-ingr,.pill.key-method{border-left:4px solid var(--kc)}
+.pill.key-fat[aria-pressed=true],.pill.key-base[aria-pressed=true],.pill.key-ingr[aria-pressed=true],.pill.key-method[aria-pressed=true]{background:var(--kbg);border-color:var(--kc);color:var(--kink)}
 .side{background:#f8f8f3;border:1px solid var(--line);border-radius:10px;padding:14px}
 .dishes{display:grid;gap:8px}
 .dish{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#fff}
@@ -158,9 +174,13 @@ table.cmp th{background:var(--soft)}
 .entry p{margin:0;font-size:.9rem}
 .entry .go{display:inline-block;margin-top:10px;font-weight:700;color:var(--green)}
 .panel{padding:16px 18px}
+.pantry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.pantry-col{min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fbfbf7}
+.pantry-col h4{margin:0 0 8px;font-size:1.02rem;color:var(--green)}
 .steps{display:grid;gap:5px}
-.step{display:grid;grid-template-columns:2em 5.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:.86rem}
+.step{display:grid;grid-template-columns:1.8em minmax(4.2em,5.8em) minmax(44px,1fr) max-content;gap:8px;align-items:center;font-size:.86rem}
 .step .no{color:var(--muted);text-align:right}
+.step .v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;min-width:6.4em}
 .step.knee{font-weight:700}
 .step.knee .bar{background:#c4512f}
 .step.after{opacity:.55}
@@ -185,7 +205,11 @@ table.cmp th{background:var(--soft)}
   .dims,.vs,.grid4{grid-template-columns:1fr}
   .dhead,.dbody{padding-left:14px;padding-right:14px}
   .barrow{grid-template-columns:6em minmax(0,1fr) 2.8em}
-  .step{grid-template-columns:1.6em 4.6em minmax(0,1fr) 3.6em}
+  .step{grid-template-columns:1.5em minmax(3.8em,4.8em) minmax(32px,1fr) max-content;gap:6px}
+  .step .v{min-width:5.6em}
+}
+@media (max-width:760px){
+  .pantry-grid{grid-template-columns:1fr}
 }
 .chips.mobile-only{display:none}
 @media (max-width:900px){.chips.mobile-only{display:flex}}
@@ -225,7 +249,7 @@ table.mx td{padding:0;text-align:center}
 
 /* ---- 料理學：兩層分頁列（和 /explore/basics 共用同一份樣式，app/public/app/app.css 內有相同一段） ---- */
 .xt{background:#e8efe6;border-bottom:1px solid var(--line,#dddfd4)}
-.xt-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;flex-direction:column;gap:8px}
+.xt-in{box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;flex-direction:column;gap:8px}
 .xt-l1,.xt-l2{display:flex;flex-wrap:wrap;gap:6px}
 .xt-t{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--green,#1e6d60);background:var(--panel,#fffefa);color:var(--green,#1e6d60);font-size:1rem;font-weight:700;text-decoration:none}
 .xt-t:hover{background:#dcebe2}
@@ -235,3 +259,4 @@ table.mx td{padding:0;text-align:center}
 .xt-s[aria-current]{background:#dcebe2;border-color:#235749;color:#235749}
 .xt a:focus-visible{outline:3px solid #236e63;outline-offset:2px}
 @media (max-width:760px){.xt-in{padding:8px 12px}.xt-t{flex:1;justify-content:center;padding:0 10px}}
+@media (max-width:600px){.xt-in{padding-left:14px;padding-right:14px}}

@@ -46,13 +46,17 @@ Atlas.ready(function () {
       svg.querySelectorAll('.reg').forEach(function (p) { var id = p.getAttribute('data-cuisine'); p.classList.toggle('active', id === cur); p.classList.toggle('dim', dim(id)); p.setAttribute('aria-pressed', String(id === cur)); });
       svg.querySelectorAll('.pin').forEach(function (p) { p.classList.toggle('dim', dim(p.getAttribute('data-cuisine'))); });
     }
+    var KEY_CLS = ['key-fat', 'key-base', 'key-ingr', 'key-method'];
+    var DIM_NAMES = (D.dimNames && D.dimNames.length === 4) ? D.dimNames : ['油脂', '底味、調料、高湯', '食材', '做法'];
     function renderDetail() {
       var c = C[cur], el = app.querySelector('#detail'); el.style.setProperty('--c', c.color);
-      var dims = [['油與芳香基底', c.base], ['招牌醬料與風味', c.soul], ['招牌做法', c.tech]]; if (c.note) dims.push(['在地差異', c.note]);
+      var dims = (c.dims && c.dims.length === 4)
+        ? DIM_NAMES.map(function (label, i) { return [label, c.dims[i], KEY_CLS[i] || '']; })
+        : [['油脂', c.base, 'key-fat'], ['底味、調料、高湯', c.soul, 'key-base'], ['食材', c.note || '', 'key-ingr'], ['做法', c.tech, 'key-method']];
       var hi = c.hi.filter(function (h) { return M[h]; }).map(function (h) { return [h, M[h][idx(cur)], avg(h, cur)]; });
       el.innerHTML = '<div class="dhead"><span class="badge">' + E(c.sh) + '</span><div><div class="loc">' + E(D.blocks[c.block].name) + '</div><h2>' + E(c.zh) + '</h2></div></div>' +
         '<div class="dbody"><div class="soul"><b>一句話抓住靈魂：</b>' + E(c.motto) + '</div><div class="dgrid" style="margin-top:16px"><div><h3>四把鑰匙看' + E(c.sh) + '</h3><div class="dims">' +
-        dims.map(function (d) { return '<div class="dim"><h4>' + E(d[0]) + '</h4><p>' + E(d[1]) + '</p></div>'; }).join('') + '</div>' +
+        dims.map(function (d) { return '<div class="dim ' + d[2] + '"><h4>' + E(d[0]) + '</h4><p>' + E(d[1]) + '</p></div>'; }).join('') + '</div>' +
         '<h3>5 道代表菜</h3><div class="dishes">' + c.dishes.map(function (d) { return '<div class="dish"><b>' + E(d.zh) + (d.slug ? '' : '<span class="pending">待補收錄</span>') + '</b><span>' + E(d.orig) + (d.region ? '・' + E(d.region) : '') + '</span>' + (d.slug ? '<div>' + Atlas.recipeLink(d.slug, '看食譜：' + (d.as || d.zh)) + '</div>' : '') + '</div>'; }).join('') + '</div></div>' +
         '<aside class="side"><h3>比別人更愛用</h3><div class="legend"><span><i style="background:var(--sa)"></i>' + E(c.sh) + '</span><span><i style="background:var(--sb)"></i>其他 19 系平均</span></div>' +
         hi.map(function (h) { return '<div class="dbar"><span>' + E(h[0]) + '</span><div class="tr"><div class="a" style="width:' + Math.max(h[1], 1) + '%"></div><div class="b" style="width:' + Math.max(h[2], 1).toFixed(0) + '%"></div></div></div>'; }).join('') +
@@ -67,7 +71,7 @@ Atlas.ready(function () {
       var rows = K.map(function (id, i) { return [id, M[clue][i]]; }).sort(function (a, b) { return b[1] - a[1]; });
       var mx = Math.max(1, rows[0][1]);
       el.innerHTML = '<div class="kicker">02 / 四把鑰匙排行</div><h2 style="margin:2px 0 4px;font-size:1.42rem">選一個線索，看哪一系最愛用</h2><p class="lead" style="margin:0 0 10px;color:var(--muted);font-size:.92rem">數字是每 100 道菜裡大約有幾道用到。點一列可切換到該菜系。</p>' +
-        '<div class="pills" id="ktabs" role="tablist">' + D.keys.map(function (k, i) { return '<button type="button" role="tab" class="pill" data-k="' + i + '" aria-selected="' + (i === keyTab) + '" aria-pressed="' + (i === keyTab) + '">' + E(k.name) + '</button>'; }).join('') + '</div>' +
+        '<div class="pills" id="ktabs" role="tablist">' + D.keys.map(function (k, i) { return '<button type="button" role="tab" class="pill ' + (KEY_CLS[i] || '') + '" data-k="' + i + '" aria-selected="' + (i === keyTab) + '" aria-pressed="' + (i === keyTab) + '">' + E(k.name) + '</button>'; }).join('') + '</div>' +
         '<div class="chips" id="clues">' + key.cols.map(function (c) { return '<button type="button" class="chip' + (c === clue ? ' active' : '') + '" data-clue="' + E(c) + '" style="--c:#1e6d60" aria-pressed="' + (c === clue) + '">' + E(c) + '</button>'; }).join('') + '</div>' +
         '<div class="bars">' + rows.map(function (r) { var c = C[r[0]]; return '<button type="button" class="barrow' + (r[0] === cur ? ' on' : '') + '" data-c="' + r[0] + '" style="--c:' + c.color + '"><span class="lab">' + E(c.sh) + '</span><span class="track"><span class="bar" style="display:block;width:' + (r[1] / mx * 100).toFixed(1) + '%"></span></span><span class="v">' + r[1] + '</span></button>'; }).join('') + '</div>';
     }

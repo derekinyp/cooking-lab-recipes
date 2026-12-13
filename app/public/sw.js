@@ -1,11 +1,13 @@
 /* 振達廚房輕量 Service Worker：App Shell 離線快取，讓超市地下室重整 /menu 也能從 localStorage 完整呈現 */
-const CACHE_VERSION = 'zd-v2-polish-2';
+const CACHE_VERSION = 'zd-v2-polish-3';
 
 const PRECACHE_URLS = [
   '/menu',
   '/app/topbar.css',
   '/app/app.css',
   '/app/common.js',
+  '/app/home.js',
+  '/app/basics.js',
   '/app/menu-app.js',
   '/assets/site.css',
   '/assets/shopping.js',
@@ -48,7 +50,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok && url.pathname !== '/account') {
+          const cc = (res && res.headers && res.headers.get('cache-control')) || '';
+          if (res && res.ok && !cc.includes('no-store') && url.pathname !== '/account') {
             const copy = res.clone();
             caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy)).catch(() => {});
           }

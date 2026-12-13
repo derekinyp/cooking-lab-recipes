@@ -1,7 +1,7 @@
 import { randomId } from '../lib/auth.ts';
 import { nowIso, parseJson } from '../lib/escape.ts';
 import { json, readBody, type Router } from '../lib/router.ts';
-import type { Env } from '../types.ts';
+import type { AuthContext, Env } from '../types.ts';
 
 async function loadExt(env: Env, householdId: string) {
   const row = await env.DB.prepare('SELECT dish_people_json, skip_json FROM shopping_state_ext WHERE household_id = ?')
@@ -47,6 +47,61 @@ async function loadShoppingDishes(env: Env, slugs: string[]): Promise<unknown[]>
   return clean.map((s) => bySlug.get(s)).filter(Boolean);
 }
 
+
+export async function queryShoppingState(env: Env, auth: AuthContext | null) {
+  if (!auth) {
+    return {
+      authenticated: false,
+      state: { selected_slugs: [] as string[], people: 2, staples_on: {}, bought: {}, dish_people: {}, skip: {}, version: 0 },
+      dishes: [] as unknown[],
+      custom_items: [] as unknown[],
+    };
+  }
+
+  const [st, customRes, ext] = await Promise.all([
+    env.DB.prepare(
+      'SELECT selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at FROM shopping_state WHERE household_id = ?'
+    )
+      .bind(auth.household.id)
+      .first<{
+        selected_slugs_json: string;
+        people: number;
+        staples_on_json: string;
+        bought_json: string;
+        version: number;
+        updated_by: string | null;
+        updated_at: string;
+      }>(),
+    env.DB.prepare(
+      'SELECT id, name, category, qty, checked, added_by, updated_at FROM shopping_custom_items WHERE household_id = ? ORDER BY checked ASC, created_at ASC'
+    )
+      .bind(auth.household.id)
+      .all(),
+    loadExt(env, auth.household.id),
+  ]);
+
+  const selected = parseJson<string[]>(st?.selected_slugs_json, []);
+  const dishes = await loadShoppingDishes(env, selected);
+
+  return {
+    authenticated: true,
+    household: { id: auth.household.id, name: auth.household.name },
+    state: {
+      selected_slugs: selected,
+      people: st?.people ?? 2,
+      staples_on: parseJson<Record<string, boolean>>(st?.staples_on_json, {}),
+      bought: parseJson<Record<string, boolean>>(st?.bought_json, {}),
+      dish_people: ext.dish_people,
+      skip: ext.skip,
+      version: st?.version ?? 1,
+      updated_by: st?.updated_by || '',
+      updated_at: st?.updated_at || '',
+    },
+    dishes,
+    custom_items: customRes.results || [],
+  };
+}
+
 export function registerShoppingRoutes(router: Router): void {
   // 買菜共用字典（cats, con, merge, small；不含全部 386 道菜，大幅縮減載入體積）
   router.get('/api/shopping/meta', async ({ env }) => {
@@ -72,57 +127,7 @@ export function registerShoppingRoutes(router: Router): void {
 
   // 取得家庭共享買菜清單狀態 + 對應已選食譜資料 + 手動新增日用品
   router.get('/api/shopping/state', async ({ env, auth }) => {
-    if (!auth) {
-      return json({
-        authenticated: false,
-        state: { selected_slugs: [], people: 2, staples_on: {}, bought: {}, dish_people: {}, skip: {}, version: 0 },
-        dishes: [],
-        custom_items: [],
-      });
-    }
-
-    const [st, customRes, ext] = await Promise.all([
-      env.DB.prepare(
-        'SELECT selected_slugs_json, people, staples_on_json, bought_json, version, updated_by, updated_at FROM shopping_state WHERE household_id = ?'
-      )
-        .bind(auth.household.id)
-        .first<{
-          selected_slugs_json: string;
-          people: number;
-          staples_on_json: string;
-          bought_json: string;
-          version: number;
-          updated_by: string | null;
-          updated_at: string;
-        }>(),
-      env.DB.prepare(
-        'SELECT id, name, category, qty, checked, added_by, updated_at FROM shopping_custom_items WHERE household_id = ? ORDER BY checked ASC, created_at ASC'
-      )
-        .bind(auth.household.id)
-        .all(),
-      loadExt(env, auth.household.id),
-    ]);
-
-    const selected = parseJson<string[]>(st?.selected_slugs_json, []);
-    const dishes = await loadShoppingDishes(env, selected);
-
-    return json({
-      authenticated: true,
-      household: { id: auth.household.id, name: auth.household.name },
-      state: {
-        selected_slugs: selected,
-        people: st?.people ?? 2,
-        staples_on: parseJson<Record<string, boolean>>(st?.staples_on_json, {}),
-        bought: parseJson<Record<string, boolean>>(st?.bought_json, {}),
-        dish_people: ext.dish_people,
-        skip: ext.skip,
-        version: st?.version ?? 1,
-        updated_by: st?.updated_by || '',
-        updated_at: st?.updated_at || '',
-      },
-      dishes,
-      custom_items: customRes.results || [],
-    });
+    return json(await queryShoppingState(env, auth));
   });
 
   // 更新家庭共享買菜清單狀態

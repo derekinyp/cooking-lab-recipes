@@ -1,6 +1,15 @@
 import { randomId } from '../lib/auth.ts';
 import { nowIso, parseJson } from '../lib/escape.ts';
 import { json, readBody, type Router } from '../lib/router.ts';
+import type { AuthContext, Env } from '../types.ts';
+
+export async function queryUserFavorites(env: Env, auth: AuthContext | null): Promise<string[]> {
+  if (!auth) return [];
+  const res = await env.DB.prepare('SELECT recipe_slug FROM user_recipe_state WHERE user_id = ? AND is_favorite = 1 ORDER BY updated_at DESC')
+    .bind(auth.user.id)
+    .all<{ recipe_slug: string }>();
+  return (res.results || []).map((r) => r.recipe_slug);
+}
 
 interface RecipeListRow {
   slug: string;
@@ -43,8 +52,23 @@ interface SearchRec {
 
 const FACET_KEYS = ['ing', 'course', 'grp', 'tech', 'flavor', 'time', 'col'] as const;
 
-// 網址參數名稱：收錄標籤（col）對外叫 collection，例如 /api/recipes?collection=家常精選
+// 網址參數名稱：收錄標籤（col）對外叫 collection（保留舊網址相容）
 const FACET_PARAM: Record<string, string> = { col: 'collection' };
+
+/**
+ * 「30 分鐘上桌」判斷條件：以動手時間 hands_on_min <= 30 為主；
+ * 若 hands_on_min 為空則退回 total_min <= 30。
+ * 實查資料庫（465 道上架家常菜）：hands_on_min 覆蓋率 465 / 465（100%），
+ * hands_on_min <= 30 共 323 道，退回 total_min 後同為 323 道（total_min <= 30 為 159 道）。
+ */
+function effectiveHandsOnMin(r: { hands_on_min: number | null; total_min: number | null }): number | null {
+  return r.hands_on_min ?? r.total_min ?? null;
+}
+
+function isQuickRecipe(r: { hands_on_min: number | null; total_min: number | null }, maxMin = 30): boolean {
+  const m = effectiveHandsOnMin(r);
+  return m !== null && m <= maxMin;
+}
 
 function splitParam(url: URL, key: string): string[] {
   const out: string[] = [];
@@ -122,12 +146,23 @@ function scoreMatch(rec: SearchRec, qRaw: string): { tier: number; why: string }
 }
 
 export function registerRecipeRoutes(router: Router): void {
-  // 動態首頁找菜 API（支援關鍵字、別名、變化形、簡體、拼音、六軸篩選、排序、收藏篩選與分頁）
+  // 動態首頁找菜 API（支援關鍵字、別名、變化形、簡體、拼音、六軸篩選、30 分鐘上桌、基礎構成篩選、排序、收藏與捲動分頁）
   router.get('/api/recipes', async ({ url, env, auth }) => {
     const q = (url.searchParams.get('q') || '').trim();
     const sel: Record<string, string[]> = {};
     for (const k of FACET_KEYS) sel[k] = splitParam(url, FACET_PARAM[k] || k);
     const favOnly = url.searchParams.get('fav') === '1';
+    const quickRaw = url.searchParams.get('quick') || url.searchParams.get('maxHandsOn') || '';
+    const maxHandsOn =
+      quickRaw === '1' || quickRaw === 'true'
+        ? 30
+        : Number(quickRaw) > 0
+          ? Math.min(180, Math.round(Number(quickRaw)))
+          : 0;
+    const ingParam = (url.searchParams.get('ingredient') || '').trim();
+    const seaParam = (url.searchParams.get('seasoning') || '').trim();
+    const techParam = (url.searchParams.get('technique') || '').trim();
+
     const sort = url.searchParams.get('sort') || 'default';
     const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
     const pageSize = Math.min(60, Math.max(6, Number(url.searchParams.get('pageSize') || 24) || 24));
@@ -138,6 +173,8 @@ export function registerRecipeRoutes(router: Router): void {
 
     const whereParts = ['r.is_published = 1', 'r.is_dish = 1'];
     const binds: unknown[] = [];
+    const appliedFilters: Array<{ type: 'ingredient' | 'seasoning' | 'technique'; value: string; label: string }> = [];
+
     if (bySlugsOnly) {
       if (!slugList.length) whereParts.push('1 = 0');
       else {
@@ -150,6 +187,54 @@ export function registerRecipeRoutes(router: Router): void {
       const qNoSpace = q.toLowerCase().replace(/\s+/g, '');
       whereParts.push('(LOWER(r.name) LIKE ? OR r.search_blob LIKE ?)');
       binds.push(`%${qNoSpace}%`, `%${qNoSpace}%`);
+    }
+
+    // 來自 /explore/basics 的精準篩選：ingredient / seasoning（對齊 dim_ingredients 與 recipe_ingredients）
+    async function addIngredientFilter(type: 'ingredient' | 'seasoning', val: string) {
+      if (!val) return;
+      const dim = await env.DB.prepare(
+        `SELECT id, zh FROM dim_ingredients WHERE (id = ? OR zh = ?) AND alias_of IS NULL LIMIT 1`
+      )
+        .bind(val, val)
+        .first<{ id: string; zh: string }>();
+      if (dim) {
+        whereParts.push(
+          `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND ri.concept_id = ?)`
+        );
+        binds.push(dim.id);
+        appliedFilters.push({ type, value: dim.id, label: dim.zh });
+      } else {
+        // 若直接傳文字且未對上 dim_ingredients，退回比對 recipe_ingredients.label
+        whereParts.push(
+          `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND (ri.concept_id = ? OR ri.label LIKE ?))`
+        );
+        binds.push(val, `%${val}%`);
+        appliedFilters.push({ type, value: val, label: val });
+      }
+    }
+
+    if (ingParam) await addIngredientFilter('ingredient', ingParam);
+    if (seaParam) await addIngredientFilter('seasoning', seaParam);
+
+    if (techParam) {
+      const dimT = await env.DB.prepare(
+        `SELECT id, zh FROM dim_techniques WHERE id = ? OR zh = ? LIMIT 1`
+      )
+        .bind(techParam, techParam)
+        .first<{ id: string; zh: string }>();
+      if (dimT) {
+        whereParts.push(
+          `EXISTS (SELECT 1 FROM recipe_steps rs WHERE rs.recipe_slug = r.slug AND rs.technique_id = ?)`
+        );
+        binds.push(dimT.id);
+        appliedFilters.push({ type: 'technique', value: dimT.id, label: dimT.zh });
+      } else {
+        whereParts.push(
+          `EXISTS (SELECT 1 FROM recipe_steps rs WHERE rs.recipe_slug = r.slug AND rs.technique_id = ?)`
+        );
+        binds.push(techParam);
+        appliedFilters.push({ type: 'technique', value: techParam, label: techParam });
+      }
     }
 
     const sql = `SELECT r.slug, r.name, r.region_label, r.card_text, r.card_meta, r.time_tag, r.total_min, r.servings,
@@ -180,7 +265,7 @@ export function registerRecipeRoutes(router: Router): void {
     }
 
     // 計算每個項目的搜尋分層與 facets
-    const parsed = allRows
+    const baseParsed = allRows
       .map((r) => {
         const facets = parseJson<Record<string, string[]>>(r.facets_json, {});
         const rec = parseJson<SearchRec>(r.search_json, { s: r.slug, n: r.name });
@@ -190,6 +275,11 @@ export function registerRecipeRoutes(router: Router): void {
         return { r, facets, hit: hit! };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
+
+    // 與目前搜尋／分類／收藏條件連動的「30 分鐘上桌」符合道數
+    const quickCount = baseParsed.filter((item) => matchFacet(item.facets, sel) && isQuickRecipe(item.r, 30)).length;
+
+    const parsed = maxHandsOn > 0 ? baseParsed.filter((item) => isQuickRecipe(item.r, maxHandsOn)) : baseParsed;
 
     // 動態計算各分類選項的即時件數（電商式 cross-facet counts）
     const facetCounts: Record<string, Record<string, number>> = {};
@@ -253,9 +343,12 @@ export function registerRecipeRoutes(router: Router): void {
 
     return json({
       total,
+      quickCount,
       page: safePage,
       pageSize,
       totalPages,
+      hasMore: start + items.length < total,
+      appliedFilters,
       items,
       facetCounts,
     });

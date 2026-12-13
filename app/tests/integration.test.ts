@@ -170,6 +170,7 @@ async function runTests() {
     assert.ok(r.text.includes('/app/topbar.css'), `頁面 ${p} 應載入共用 /app/topbar.css`);
     assert.ok(r.text.includes('data-menu-count'), `頁面 ${p} 導覽必須帶菜單卡徽章 data-menu-count`);
     assert.ok(!r.text.includes('data-logged-in') && !r.text.includes('data-user='), `頁面 ${p} HTML 不得含個人狀態屬性`);
+    assert.ok(r.text.includes('zd-snap-v1'), `頁面 ${p} 頂欄應帶 0ms 快照同步腳本`);
     {
       const headerHtml = (r.text.match(/<header class="zd-top">[\s\S]*?<\/header>/) || [''])[0];
       assert.ok(headerHtml.length > 0, `頁面 ${p} 必須使用共用 <header class="zd-top">`);
@@ -191,17 +192,27 @@ async function runTests() {
   {
     const home = await req('GET', '/');
     assert.ok(home.text.includes('>尋味</label>') && home.text.includes('道家常菜'), '食譜庫應有「尋味」與「道家常菜」');
+    assert.ok(!home.text.includes('從白菜滷、三杯雞到一盤義大利麵'), '首頁 Hero 不應再有兩行說明');
     assert.ok(home.text.includes('placeholder="搜尋菜名、食材或拼音，如：高麗菜"'), '首頁搜尋框 placeholder 應縮短為 390px 完整顯示版');
     assert.ok(home.text.includes('分類篩選') && !home.text.includes('用分類找'), '首頁篩選應改為「分類篩選」');
+    assert.ok(home.text.includes('id="f-quick"') && home.text.includes('30 分鐘上桌'), '首頁應有「30 分鐘上桌」膠囊');
+    assert.ok(home.text.includes('id="f-fav"') && home.text.includes('我的收藏'), '首頁應有「我的收藏」膠囊');
+    assert.ok(!home.text.includes('id="pager"') && home.text.includes('id="feed-sentinel"'), '首頁應改為無限捲動哨兵，無分頁列');
+    assert.ok(!home.text.includes('tag-pick') && !home.text.includes('>家常精選<'), '首頁卡片不應再顯示「家常精選」晶片');
     const fr2 = await req('GET', '/fridge');
     assert.ok(fr2.text.includes('>現有食材</th>') && !fr2.text.includes('發動配適'), '清冰箱應有「現有食材」表頭，且不再有「發動配適搜尋」');
     const mc = await req('GET', '/menu');
     for (const t of ['這一餐，想煮哪幾道？', '這次要煮的', '採買清單', '另外要添購的', '先勾選買到的生鮮', '家裡常備的先不列', '隱藏已買']) assert.ok(mc.text.includes(t), '菜單卡應有「' + t + '」');
     const bs2 = await req('GET', '/explore/basics');
-    assert.ok(bs2.text.includes('一、菜系總覽') && bs2.text.includes('二、基礎構成') && bs2.text.includes('>食材結構</h2>'), '料理學分頁與段落名稱應為新文案');
+    assert.ok(bs2.text.includes('一、菜系總覽') && bs2.text.includes('二、基礎構成'), '料理學分頁名稱應為新文案');
+    assert.ok(bs2.text.includes('>一、食材結構</h2>') && bs2.text.includes('>二、調味料</h2>') && bs2.text.includes('>三、刀工與基本做法</h2>'), '基礎構成三大標題應為一、二、三');
+    assert.ok(!bs2.text.includes('season-table'), '二、調味料應改為卡片＋膠囊，不再用舊表格');
+    assert.ok(bs2.text.includes('/?ingredient=') && bs2.text.includes('/?seasoning=') && bs2.text.includes('/?technique='), '基礎構成膠囊應連結至食譜庫篩選參數');
     const dt = await req('GET', '/recipes/sanbei_ji');
     assert.ok(dt.text.includes('id="shop-h">採買</h2>'), '詳頁採買標題應為「採買」');
     assert.ok(!dt.text.includes('這道菜的購物清單'), '詳頁不應再使用「這道菜的購物清單」');
+    assert.ok(!dt.text.includes('tag-pick') && !dt.text.includes('>家常精選<'), '詳頁不應再顯示「家常精選」晶片');
+    assert.ok(dt.text.includes('tag-hands'), '詳頁應顯示客觀動手時間標示');
     assert.ok(dt.text.includes('螢幕常亮') && !dt.text.includes('保持螢幕恆亮'), '詳頁應統一為「螢幕常亮」');
     const jumpHtml = (dt.text.match(/<nav class="jump"[\s\S]*?<\/nav>/) || [''])[0];
     const jumpLabels = [...jumpHtml.matchAll(/<a[^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
@@ -512,48 +523,52 @@ async function runTests() {
   assert.equal(rdVar.status, 301);
   assert.equal(rdVar.headers.get('location'), '/recipes/lu_jitui#also-h', '變化形舊網址應導向代表菜頁底 #also-h');
 
-  console.log('9) 測試「家常精選」標籤：篩選 API、首頁篩選晶片與卡片標示、食譜頁標籤...');
-  const pickQ = encodeURIComponent('家常精選');
-  const pickAll = await req('GET', '/api/recipes?collection=' + pickQ + '&pageSize=60');
-  assert.equal(pickAll.status, 200);
-  assert.equal(pickAll.json.total, 123, '家常精選應為 123 道，實得 ' + pickAll.json.total);
-  const pickSlugs = new Set<string>();
-  for (let pg = 1; pg <= pickAll.json.totalPages; pg++) {
-    const rr = await req('GET', '/api/recipes?collection=' + pickQ + '&pageSize=60&page=' + pg);
-    for (const it of rr.json.items) {
-      assert.ok(it.collections.includes('家常精選'), it.slug + ' 的卡片資料應帶「家常精選」');
-      pickSlugs.add(it.slug);
+  console.log('9) 測試「30 分鐘上桌」與基礎構成篩選（ingredient / seasoning / technique）及舊網址相容...');
+  {
+    const q30 = await req('GET', '/api/recipes?quick=30&pageSize=60');
+    assert.equal(q30.status, 200);
+    assert.equal(q30.json.total, 323, '30 分鐘上桌（hands_on_min <= 30）應為 323 道，實得 ' + q30.json.total);
+    assert.equal(q30.json.quickCount, 323);
+    assert.equal(q30.json.hasMore, true);
+    for (const it of q30.json.items) {
+      const m = it.hands_on_min ?? it.total_min;
+      assert.ok(m !== null && m <= 30, it.slug + ' 動手時間應 <= 30，實得 ' + m);
+    }
+
+    const q30Alt = await req('GET', '/api/recipes?maxHandsOn=30&pageSize=24');
+    assert.equal(q30Alt.json.total, 323, 'maxHandsOn=30 應與 quick=30 一致');
+
+    // 與分類篩選連動計算 quickCount
+    const chuanQuick = await req('GET', '/api/recipes?grp=' + encodeURIComponent('中華八大菜系/川菜') + '&pageSize=60');
+    assert.ok(chuanQuick.json.quickCount > 0 && chuanQuick.json.quickCount <= chuanQuick.json.total);
+
+    // 基礎構成三類參數：ingredient / seasoning / technique
+    const rIng = await req('GET', '/api/recipes?ingredient=' + encodeURIComponent('ing/pork_belly'));
+    assert.equal(rIng.status, 200);
+    assert.ok(rIng.json.total > 0, 'ingredient=ing/pork_belly 應查到 > 0 道');
+    assert.equal(rIng.json.appliedFilters[0].label, '五花肉');
+
+    const rSea = await req('GET', '/api/recipes?seasoning=' + encodeURIComponent('ing/soy_sauce'));
+    assert.equal(rSea.status, 200);
+    assert.ok(rSea.json.total > 0, 'seasoning=ing/soy_sauce 應查到 > 0 道');
+    assert.equal(rSea.json.appliedFilters[0].label, '醬油');
+
+    const rTech = await req('GET', '/api/recipes?technique=' + encodeURIComponent('tech/stir_fry'));
+    assert.equal(rTech.status, 200);
+    assert.ok(rTech.json.total > 0, 'technique=tech/stir_fry 應查到 > 0 道');
+    assert.equal(rTech.json.appliedFilters[0].label, '炒');
+
+    // 舊網址 /?collection=家常精選 不報錯
+    const oldCol = await req('GET', '/?collection=' + encodeURIComponent('家常精選'));
+    assert.equal(oldCol.status, 200);
+
+    // 詳頁不再有「家常精選」晶片
+    for (const s of ['hong_shao_hua_shui', 'sanbei_ji', 'xue_dong_shao_bai']) {
+      const rp = await req('GET', '/recipes/' + s);
+      assert.equal(rp.status, 200);
+      assert.ok(!rp.text.includes('tag-pick-link') && !rp.text.includes('>家常精選<'), s + ' 不應再有家常精選');
     }
   }
-  assert.equal(pickSlugs.size, 123);
-  for (const s of ['hong_shao_hua_shui', 'fu_ru_shao_rou', 'hua_chao_li_ji_rou_si', 'xia_ren_wei_mian', 'sanbei_ji']) {
-    assert.ok(pickSlugs.has(s), '家常精選應包含 ' + s);
-  }
-  assert.ok(!pickSlugs.has('xue_dong_shao_bai'), '家常精選不應包含 xue_dong_shao_bai');
-
-  const pickSh = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + encodeURIComponent('中式地方菜/上海本幫菜') + '&pageSize=60');
-  const shOnly = await req('GET', '/api/recipes?grp=' + encodeURIComponent('中式地方菜/上海本幫菜') + '&pageSize=60');
-  assert.ok(pickSh.json.total > 0 && pickSh.json.total <= shOnly.json.total);
-  const pickWest = await req('GET', '/api/recipes?collection=' + pickQ + '&grp=' + encodeURIComponent('西式／異國料理'));
-  assert.equal(pickWest.json.total, 0);
-  assert.equal(pickSh.json.facetCounts.col['家常精選'], pickSh.json.total);
-  assert.equal(all.json.facetCounts.col['家常精選'], 123);
-
-  const home2 = await req('GET', '/');
-  assert.ok(/id="f-pick"[^>]*><input type="checkbox" name="col" value="家常精選"> <span class="fopt-t">家常精選<\/span><span class="fopt-n">123<\/span>/.test(home2.text), '首頁缺「家常精選」篩選晶片');
-  assert.ok(home2.text.includes('tag tag-pick">家常精選</span>'), '首頁第一頁卡片應有家常精選標示');
-  const homeJs = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'home.js'), 'utf8');
-  const commonJs = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'common.js'), 'utf8');
-  assert.ok(homeJs.includes("col: 'collection'") && commonJs.includes('tag-pick'), 'home.js 與 common.js 應支援 collection 網址參數與家常精選卡片標示');
-
-  for (const s of ['hong_shao_hua_shui', 'sanbei_ji', 'fu_ru_shao_rou', 'hua_chao_li_ji_rou_si', 'xia_ren_wei_mian']) {
-    const rp = await req('GET', '/recipes/' + s);
-    assert.equal(rp.status, 200);
-    assert.equal((rp.text.match(/tag-pick-link/g) || []).length, 1, s + ' 食譜頁應剛好有一個家常精選標籤');
-    assert.ok(rp.text.includes('href="/?collection=%E5%AE%B6%E5%B8%B8%E7%B2%BE%E9%81%B8"'));
-  }
-  const noPick = await req('GET', '/recipes/xue_dong_shao_bai');
-  assert.ok(!noPick.text.includes('tag-pick-link') && !noPick.text.includes('>家常精選<'));
 
   console.log('10) 測試 465 道食譜純動態套版（無上桌區塊、有廚房工具列與量匙換算）...');
   const dyn = sqlite.prepare('SELECT slug, detail_json, detail_html FROM recipes WHERE is_published = 1 AND is_dish = 1').all() as Array<{ slug: string; detail_json: string; detail_html: string }>;
@@ -569,22 +584,61 @@ async function runTests() {
     }
   }
 
-  console.log('11) 測試快取標頭（Cache-Control）、HTML 無個人狀態、以及 /sw.js...');
+  console.log('11) 測試 /api/bootstrap、個人頁 #zd-boot、公開頁快取標頭、以及 /sw.js...');
   {
-    // 建立一個名稱獨一無二的使用者，驗證登入後抓頁面 HTML 完全不帶個人狀態
+    // 未登入 /api/bootstrap
+    const bootGuest = await req('GET', '/api/bootstrap');
+    assert.equal(bootGuest.status, 200);
+    assert.ok((bootGuest.headers.get('cache-control') || '').includes('no-store'), '/api/bootstrap 必須 no-store');
+    assert.equal(bootGuest.json.auth, null, '未登入 bootstrap.auth 應為 null');
+    assert.ok(Array.isArray(bootGuest.json.favorites) && bootGuest.json.favorites.length === 0);
+    assert.ok(Array.isArray(bootGuest.json.fridge.items) && bootGuest.json.fridge.items.length === 0);
+    assert.ok(Array.isArray(bootGuest.json.menuCard.state.selected_slugs) && bootGuest.json.menuCard.state.selected_slugs.length === 0);
+
+    // 建立一個名稱獨一無二的使用者並寫入菜單卡、冰箱、收藏，驗證 bootstrap 與 SSR 隔離
     const regC = await req('POST', '/api/auth/register', {
       body: { username: 'chef_lin', display_name: '林小廚', password: 'password789', household_name: '林家小館' },
     });
     assert.equal(regC.status, 201);
     const cookieC = extractCookie(regC.headers);
+    await req('PUT', '/api/shopping/state', { cookie: cookieC, body: { selected_slugs: ['sanbei_ji'] } });
+    await req('PUT', '/api/fridge/state', { cookie: cookieC, body: { items: ['番茄'] } });
+    await req('PUT', '/api/recipes/sanbei_ji/state', { cookie: cookieC, body: { is_favorite: true } });
 
-    for (const p of ['/recipes/baicai_lu', '/', '/menu', '/fridge', '/explore/basics', '/conversions']) {
+    // 已登入 /api/bootstrap：四塊完整 + no-store
+    const bootAuthed = await req('GET', '/api/bootstrap', { cookie: cookieC });
+    assert.equal(bootAuthed.status, 200);
+    assert.ok((bootAuthed.headers.get('cache-control') || '').includes('no-store'), '已登入 /api/bootstrap 必須 no-store');
+    assert.equal(bootAuthed.json.auth.authenticated, true);
+    assert.equal(bootAuthed.json.auth.user.display_name, '林小廚');
+    assert.deepEqual(bootAuthed.json.menuCard.state.selected_slugs, ['sanbei_ji']);
+    assert.deepEqual(bootAuthed.json.fridge.items, ['番茄']);
+    assert.deepEqual(bootAuthed.json.favorites, ['sanbei_ji']);
+
+    // 公開頁：即使帶 session cookie，HTML 完全不帶個人狀態且維持邊緣 s-maxage
+    for (const p of ['/recipes/baicai_lu', '/', '/explore/basics', '/conversions']) {
       const r = await req('GET', p, { cookie: cookieC });
       assert.equal(r.status, 200, `${p} 應回 200`);
       const cc = r.headers.get('cache-control') || '';
       assert.ok(cc.includes('public') && cc.includes('max-age=60') && cc.includes('s-maxage=3600') && cc.includes('stale-while-revalidate=86400'), `${p} Cache-Control 異常：${cc}`);
+      assert.ok(!r.text.includes('id="zd-boot"'), `${p} 公開頁不可內嵌 #zd-boot`);
       assert.ok(!r.text.includes('林小廚') && !r.text.includes('林家小館'), `${p} HTML 不得包含登入使用者或家庭名稱`);
       assert.ok(!r.text.includes('data-logged-in') && !r.text.includes('data-user=') && !r.text.includes('data-household='), `${p} HTML 不得包含個人狀態 data-* 屬性`);
+    }
+
+    // 個人頁（/menu、/fridge、/account）：帶 session 含 #zd-boot + private, no-store；未登入不含個人資料且仍為 private, no-store
+    for (const p of ['/menu', '/fridge', '/account']) {
+      const rIn = await req('GET', p, { cookie: cookieC });
+      assert.equal(rIn.status, 200, `${p}（已登入）應回 200`);
+      assert.equal(rIn.headers.get('cache-control'), 'private, no-store', `${p}（已登入）必須 private, no-store`);
+      assert.ok(rIn.text.includes('<script id="zd-boot" type="application/json">'), `${p}（已登入）必須內嵌 #zd-boot`);
+      assert.ok(rIn.text.includes('林小廚') && rIn.text.includes('sanbei_ji'), `${p}（已登入）#zd-boot 應帶入個人資料`);
+
+      const rOut = await req('GET', p);
+      assert.equal(rOut.status, 200, `${p}（未登入）應回 200`);
+      assert.equal(rOut.headers.get('cache-control'), 'private, no-store', `${p}（未登入）必須 private, no-store`);
+      assert.ok(!rOut.text.includes('id="zd-boot"'), `${p}（未登入）不可內嵌個人 #zd-boot`);
+      assert.ok(!rOut.text.includes('林小廚'), `${p}（未登入）不可出現其他使用者資料`);
     }
 
     // REQUIRE_LOGIN=true 時 /recipes/:slug 應為 private, no-store
@@ -592,19 +646,17 @@ async function runTests() {
     assert.equal(rPriv.status, 200);
     assert.equal(rPriv.headers.get('cache-control'), 'private, no-store', 'REQUIRE_LOGIN=true 時詳頁不得公開快取');
 
-    // /account 與 /api/* 一律 no-store
-    const rAcct = await req('GET', '/account', { cookie: cookieC });
-    assert.ok((rAcct.headers.get('cache-control') || '').includes('no-store'), '/account 必須 no-store');
-    for (const apiPath of ['/api/auth/me', '/api/shopping/meta', '/api/shopping/state', '/api/fridge/state', '/api/recipes?pageSize=6']) {
+    for (const apiPath of ['/api/auth/me', '/api/bootstrap', '/api/shopping/meta', '/api/shopping/state', '/api/fridge/state', '/api/recipes?pageSize=6']) {
       const ra = await req('GET', apiPath, { cookie: cookieC });
       assert.ok((ra.headers.get('cache-control') || '').includes('no-store'), `${apiPath} 必須 no-store`);
     }
 
-    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，且 precache 檔案全存在
+    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-3 且 precache 檔案全存在
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200, '/sw.js 應回 200');
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'), '/sw.js content-type 應為 application/javascript');
     assert.equal(sw.headers.get('cache-control'), 'no-cache', '/sw.js Cache-Control 應為 no-cache');
+    assert.ok(sw.text.includes("zd-v2-polish-3"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-3');
     assert.ok(sw.text.includes('CACHE_VERSION') && sw.text.includes('skipWaiting') && sw.text.includes('clients.claim'), '/sw.js 缺核心生命週期');
     const preUrls = [...sw.text.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]).filter((u) => u !== '/api/' && u !== '/sw.js' && u !== '/account' && u !== '/app/' && u !== '/assets/' && u !== '/explore/');
     for (const u of preUrls) {

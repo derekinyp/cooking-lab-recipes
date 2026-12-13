@@ -14,33 +14,39 @@ import {
 import { nowIso } from '../lib/escape.ts';
 import { json, readBody, type Router } from '../lib/router.ts';
 
+import type { AuthContext, Env } from '../types.ts';
+
+export async function queryAuthPayload(env: Env, auth: AuthContext | null) {
+  if (!auth) {
+    const userCount = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first<{ n: number }>();
+    return {
+      authenticated: false as const,
+      hasUsers: (userCount?.n || 0) > 0,
+      requireRegistrationCode: Boolean(env.REGISTRATION_CODE),
+    };
+  }
+  const members = await env.DB.prepare(
+    `SELECT u.id, u.username, u.display_name, hm.role, hm.joined_at
+     FROM household_members hm
+     JOIN users u ON u.id = hm.user_id
+     WHERE hm.household_id = ?
+     ORDER BY hm.joined_at ASC`
+  )
+    .bind(auth.household.id)
+    .all();
+
+  return {
+    authenticated: true as const,
+    user: auth.user,
+    household: auth.household,
+    households: auth.households,
+    members: members.results || [],
+  };
+}
+
 export function registerAuthRoutes(router: Router): void {
   router.get('/api/auth/me', async ({ env, auth }) => {
-    const userCount = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first<{ n: number }>();
-    if (!auth) {
-      return json({
-        authenticated: false,
-        hasUsers: (userCount?.n || 0) > 0,
-        requireRegistrationCode: Boolean(env.REGISTRATION_CODE),
-      });
-    }
-    const members = await env.DB.prepare(
-      `SELECT u.id, u.username, u.display_name, hm.role, hm.joined_at
-       FROM household_members hm
-       JOIN users u ON u.id = hm.user_id
-       WHERE hm.household_id = ?
-       ORDER BY hm.joined_at ASC`
-    )
-      .bind(auth.household.id)
-      .all();
-
-    return json({
-      authenticated: true,
-      user: auth.user,
-      household: auth.household,
-      households: auth.households,
-      members: members.results || [],
-    });
+    return json(await queryAuthPayload(env, auth));
   });
 
   router.post('/api/auth/register', async ({ request, env }) => {

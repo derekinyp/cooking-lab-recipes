@@ -19,9 +19,9 @@ export const EXPLORE_OVERVIEW_TABS = [
 ] as const;
 
 export const EXPLORE_BASICS_SECTIONS = [
-  { id: 'ingredients', href: '#ingredients', label: '食材結構' },
-  { id: 'seasonings', href: '#seasonings', label: '調味料' },
-  { id: 'techniques', href: '#techniques', label: '刀工與基本做法' },
+  { id: 'ingredients', href: '#ingredients', label: '一、食材結構' },
+  { id: 'seasonings', href: '#seasonings', label: '二、調味料' },
+  { id: 'techniques', href: '#techniques', label: '三、刀工與基本做法' },
 ] as const;
 
 export function renderExploreTabs(active: ExploreTab): string {
