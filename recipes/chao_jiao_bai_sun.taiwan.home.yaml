@@ -11,7 +11,7 @@ recipe:
   variant: 台式家常版
   summary: 茭白筍先汆燙定型，再和肉片、紅蘿蔔大火快炒，起鍋前勾一層薄芡，筍塊軟中帶脆、湯汁薄亮。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 家常快炒、以鹽、雞粉與米酒調味的台灣家庭菜, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese.home, basis: 家常快炒、以鹽、雞精與米酒調味的台灣家庭菜, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 台灣自助餐與便當常見的筍類家常菜, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：茭白筍 300 公克、肉片 50 公克，以蔬菜每人份 100–150 公克估算約 2 人份，搭配其他菜色更剛好。}
   status: cross_checked
@@ -87,9 +87,9 @@ ingredients:
   qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 雞精1小匙, evidence: S1, status: sourced}
 - id: i_cooking_wine
   concept: ing/cooking_wine
   label: 米酒

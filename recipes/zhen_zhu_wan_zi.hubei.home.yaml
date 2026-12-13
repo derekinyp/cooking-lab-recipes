@@ -93,7 +93,7 @@ ingredients:
   qty: {value: 0.17, unit: tsp, raw_text: "糖1/6茶匙", evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
   qty: {value: 0.17, unit: tsp, raw_text: "雞精1/6茶匙", evidence: S1, status: sourced}
 - id: i_water

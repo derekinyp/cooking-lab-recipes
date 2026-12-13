@@ -6,7 +6,7 @@ recipe:
   dish_concept: dish/luo_bo_tang
   name: {zh_hant: 蘿蔔湯, zh_hans: 萝卜汤, en: Taiwanese Home-Style Radish Soup}
   variant: 台式家常版
-  summary: 白蘿蔔與紅蘿蔔切塊汆燙，和甜不辣在高湯裡煮到軟透，起鍋撒香菜、以鹽與雞粉調味，湯清味甜。
+  summary: 白蘿蔔與紅蘿蔔切塊汆燙，和甜不辣在高湯裡煮到軟透，起鍋撒香菜、以鹽與雞精調味，湯清味甜。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台式日常湯品，蘿蔔配甜不辣是台灣家庭常見煮法, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 食材組合與調味方式見於台灣食譜刊物, claim: primary, evidence: S1}
@@ -49,9 +49,9 @@ ingredients:
   qty: {value: 1, unit: tbsp, raw_text: 鹽1大匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tbsp, raw_text: 雞粉1大匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tbsp, raw_text: 雞精1大匙, evidence: S1, status: sourced}
 - id: i_pepper
   concept: ing/pepper
   label: 胡椒

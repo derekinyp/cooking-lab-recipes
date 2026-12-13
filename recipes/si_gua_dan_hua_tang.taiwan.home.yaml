@@ -22,7 +22,7 @@ recipe:
     level: C
     type: web
     accessed: '2026-12-03'
-    note: 主來源：材料為雞蛋 2 個、絲瓜 1 條、鹽少許、蒜末 1 小匙；作法為蒜末爆香後放絲瓜與水、加雞粉，湯滾淋蛋液、最後加鹽。
+    note: 主來源：材料為雞蛋 2 個、絲瓜 1 條、鹽少許、蒜末 1 小匙；作法為蒜末爆香後放絲瓜與水、加雞精，湯滾淋蛋液、最後加鹽。
   - id: S2
     title: Cookpad 台灣〈絲瓜蛋花湯〉
     url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/12536692"
@@ -59,9 +59,9 @@ ingredients:
   qty: {value: 500, unit: ml, raw_text: 放入絲瓜與水, evidence: S1, status: inferred, note: 補寫依據：來源只寫「水」未給份量；依每人份湯 250–300 毫升、2 人份估算 500 毫升。}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 2, unit: g, qualitative: 少許, raw_text: 加入少許的雞粉, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許的雞粉」未給數字，以約半小匙、2 公克估算。}
+  qty: {value: 2, unit: g, qualitative: 少許, raw_text: 加入少許的雞精, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許的雞精」未給數字，以約半小匙、2 公克估算。}
 - id: i_salt
   concept: ing/salt
   label: 鹽
@@ -110,7 +110,7 @@ actions:
   note: 補寫依據：來源未寫炒的火力與時間，依炒的常識以中大火 60–300 秒，取 120–180 秒。
 - id: a4
   technique: tech/combine
-  term: 放入水與雞粉，煮至湯滾
+  term: 放入水與雞精，煮至湯滾
   inputs: [s_luffa_soft, i_water, i_chicken_powder]
   outputs: [s_broth]
   tool: tool/wok

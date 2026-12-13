@@ -64,9 +64,9 @@ ingredients:
   qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以四分之一小匙估算。}
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞精少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以四分之一小匙估算。}
 states:
 - {id: s_greens, label: 小白菜段, role: intermediate}
 - {id: s_noodles_bowl, label: 麵與小白菜, role: intermediate}
@@ -98,7 +98,7 @@ actions:
   note: 補寫依據：煮麵時間依來源「約1分鐘」；汆燙小白菜只燙一下，時間含在這 1 分鐘內。
 - id: a3
   technique: tech/combine
-  term: 高湯煮滾，加入鹽與雞粉拌勻
+  term: 高湯煮滾，加入鹽與雞精拌勻
   inputs: [i_stock, i_salt, i_chicken_powder]
   outputs: [s_soup]
   tool: tool/stock_pot
@@ -106,7 +106,7 @@ actions:
     heat: {level: heat/high, raw: 煮滾, evidence: S1}
     duration: {min_s: 180, max_s: 180, raw: null, is_guide: true, status: inferred, evidence: null}
   completion:
-  - {observe: 高湯, target: 湯面滾動、鹽與雞粉完全化開, method: 目測}
+  - {observe: 高湯, target: 湯面滾動、鹽與雞精完全化開, method: 目測}
   note: 補寫依據：350㏄ 高湯以大火煮滾約 3 分鐘；火力依來源「把高湯煮滾」，時間依煮湯常識補寫。
 - id: a4
   technique: tech/combine

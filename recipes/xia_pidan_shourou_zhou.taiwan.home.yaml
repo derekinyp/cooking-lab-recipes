@@ -60,7 +60,7 @@ ingredients:
   - {id: i_salt_mar, concept: ing/salt, label: 鹽（醃蝦仁）, role: 調料, qty: {value: 0.25, unit: tbsp, raw_text: "鹽巴 1/4大湯匙", evidence: M, status: sourced, note: "M 原量。M 食材表列了『醃料』，但步驟沒寫醃哪樣（M 沒有肉）；本檔拿來醃蝦仁是推論"}}
   - {id: i_wp_mar, concept: ing/white_pepper_powder, label: 白胡椒粉（醃蝦仁）, role: 香料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "白胡椒粉 1/4大湯匙", evidence: M, status: sourced, note: "M 原量。不辣版：可省（推論）"}}
   - {id: i_salt, concept: ing/salt, label: 鹽（調味）, role: 調料, qty: {value: 0.75, unit: tbsp, raw_text: "鹽巴 3/4大湯匙", evidence: M, status: sourced, note: "M 原量。M 沒有鹹蛋黃和醬油醃肉，本檔兩者都帶鹹：先下一半試味（推論）"}}
-  - {id: i_chicken_powder, concept: ing/chicken_powder, label: 雞粉（可省）, role: 調料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "雞粉 1/4大湯匙", evidence: M, status: sourced, note: "M 原量"}}
+  - {id: i_chicken_powder, concept: ing/chicken_powder, label: 雞精（可省）, role: 調料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "雞精 1/4大湯匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 調料, qty: {value: 0.5, unit: tbsp, raw_text: "香油 半大湯匙", evidence: M, status: sourced, note: "M 原量"}}
   - {id: i_pepper_finish, concept: ing/white_pepper_powder, label: 胡椒粉（最後撒）, role: 香料, optional: true, qty: {value: 0.25, unit: tbsp, raw_text: "白胡椒粉 1/4大湯匙", evidence: M, status: sourced, note: "M 原量（白胡椒）；影片字幕『最後撒點黑胡椒』（量沒寫）。不辣版：胡椒最後各自在碗裡加"}}
 
@@ -193,7 +193,7 @@ actions:
     note: "M 這步加蝦仁、皮蛋、香菇；豬肉照影片同時下。皮蛋用剪的（影片轉述）"
   - id: a11
     technique: tech/season
-    term: 加青江菜、鹽、雞粉、香油拌勻；胡椒最後撒
+    term: 加青江菜、鹽、雞精、香油拌勻；胡椒最後撒
     inputs: [s_congee_full, s_bokchoy_cut, i_salt, i_chicken_powder, i_sesame, i_pepper_finish]
     outputs: [s_final]
     tool: tool/stock_pot
@@ -203,7 +203,7 @@ actions:
         target: 青江菜轉深綠、菜梗稍軟；試味後再補鹽，最後撒胡椒粉。
         method: 目測
         evidence: null
-    note: "M：加入青江菜、雞粉、鹽巴及香油攪拌均勻，起鍋前撒上白胡椒粉。影片：最後撒點黑胡椒。不辣版：胡椒最後各自在碗裡加；補寫依據：青江菜加入熱粥後以餘熱煮約 60–120 秒，至菜葉轉深綠、菜梗稍軟。"
+    note: "M：加入青江菜、雞精、鹽巴及香油攪拌均勻，起鍋前撒上白胡椒粉。影片：最後撒點黑胡椒。不辣版：胡椒最後各自在碗裡加；補寫依據：青江菜加入熱粥後以餘熱煮約 60–120 秒，至菜葉轉深綠、菜梗稍軟。"
 
 serving:
   completion:

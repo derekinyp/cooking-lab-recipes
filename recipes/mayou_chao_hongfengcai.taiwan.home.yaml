@@ -6,7 +6,7 @@ recipe:
   dish_concept: dish/mayou_chao_hongfengcai
   name: {zh_hant: 麻油炒紅鳳菜, zh_hans: 麻油炒红凤菜, en: Stir-Fried Gynura with Black Sesame Oil}
   variant: 台式家常版
-  summary: 黑麻油爆香薑絲，大火快炒紅鳳菜，起鍋前以鹽、雞粉與米酒調味。
+  summary: 黑麻油爆香薑絲，大火快炒紅鳳菜，起鍋前以鹽、雞精與米酒調味。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 以黑麻油與老薑爆香再快炒葉菜的台式家常做法, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 台灣家庭常見的滋補葉菜，常出現在家常餐桌與便當菜, claim: primary, evidence: S1}
@@ -44,9 +44,9 @@ ingredients:
   qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
 - id: i_bouillon
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以平日調味用量抓約 1/4 小匙，起鍋前試味道再增減。}
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞精少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」，以平日調味用量抓約 1/4 小匙，起鍋前試味道再增減。}
 - id: i_rice_wine
   concept: ing/cooking_wine
   label: 米酒

@@ -605,7 +605,7 @@ items:
   - {concept: ing/caramel_color, category: 調味料, seasoning: 基礎調味, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 糖色
   - {concept: ing/chicken_bouillon, category: 調味料, seasoning: 基礎調味, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 雞精
   - {concept: ing/chicken_bouillon_powder, category: 調味料, seasoning: 基礎調味, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 雞精粉
-  - {concept: ing/chicken_powder, category: 調味料, seasoning: 基礎調味, staple: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 雞粉
+  - {concept: ing/chicken_powder, category: 調味料, seasoning: 基礎調味, staple: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 雞精
   - {concept: ing/chili_oil, category: 調味料, seasoning: 醬料, compound: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 辣椒油
   - {concept: ing/chili_sauce, category: 調味料, seasoning: 醬料, compound: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 辣椒醬（台式／中式）
   - {concept: ing/chu_hou_sauce, category: 調味料, seasoning: 醬料, compound: true, taxon_l1: 調味與其他, taxon_l2: 調味料}  # 柱侯醬

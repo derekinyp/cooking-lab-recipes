@@ -11,7 +11,7 @@ recipe:
   variant: 台式家常版
   summary: 貢丸以清水煮滾，起鍋前用油蔥酥、白胡椒粉與蔥花提香，湯清味鮮、貢丸彈牙，是台灣餐桌最家常的一碗湯。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 以市售貢丸加清水煮成，僅用鹽、雞粉、油蔥酥與白胡椒粉調味的家常做法, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese.home, basis: 以市售貢丸加清水煮成，僅用鹽、雞精、油蔥酥與白胡椒粉調味的家常做法, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 貢丸湯為台灣小吃攤與家庭餐桌常見湯品，油蔥酥與白胡椒粉是其典型調味, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：來源為貢丸 6 顆，以每人 3 顆、湯量約 300 毫升計，約 2 人份。}
   status: cross_checked
@@ -29,7 +29,7 @@ recipe:
     level: C
     type: web
     accessed: '2026-12-03'
-    note: 佐證來源，出自《正港滷肉飯》；以高湯煮貢丸、以鹽與雞粉調味，佐證本菜調味組合，份量不採用。
+    note: 佐證來源，出自《正港滷肉飯》；以高湯煮貢丸、以鹽與雞精調味，佐證本菜調味組合，份量不採用。
   extracted_by: [doubao]
 ingredients:
 - id: i_pork_ball
@@ -54,9 +54,9 @@ ingredients:
   qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
 - id: i_chicken_bouillon
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 雞精1小匙, evidence: S1, status: sourced}
 - id: i_fried_shallot
   concept: ing/fried_shallot
   label: 油蔥酥

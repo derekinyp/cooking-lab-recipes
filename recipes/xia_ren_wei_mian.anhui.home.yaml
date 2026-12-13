@@ -95,7 +95,7 @@ ingredients:
     status: sourced
 - id: i_chicken_powder
   concept: ing/chicken_bouillon
-  label: 雞粉
+  label: 雞精
   role: 調料
   qty:
     value: 0.5
@@ -186,7 +186,7 @@ actions:
   note: 補寫依據：時間與火力依來源；燜的時候保持小火，湯面只冒小泡。
 - id: a5
   technique: tech/combine
-  term: 調入胡椒粉與雞粉，盛碗
+  term: 調入胡椒粉與雞精，盛碗
   inputs: [s_simmered, i_pepper, i_chicken_powder, i_tofu_sauce]
   outputs: [s_final]
   tool: tool/bowl

@@ -74,9 +74,9 @@ ingredients:
   qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.5, unit: tsp, raw_text: 雞粉1/2小匙, evidence: S1, status: sourced}
+  qty: {value: 0.5, unit: tsp, raw_text: 雞精1/2小匙, evidence: S1, status: sourced}
 - id: i_sugar
   concept: ing/white_sugar
   label: 冰糖

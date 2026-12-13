@@ -10,7 +10,7 @@ recipe:
   dish_concept: dish/yumi_dandan
   name: {zh_hant: 玉米蛋花湯, zh_hans: 玉米蛋花汤, en: Corn egg drop soup}
   variant: 台式家常版
-  summary: 清水加入玉米茸大火煮沸，以雞粉和鹽調味；太白粉用少許水調成糊勾芡，待湯再次燒開後淋入蛋液攪拌，最後調入白胡椒粉和芝麻油。
+  summary: 清水加入玉米茸大火煮沸，以雞精和鹽調味；太白粉用少許水調成糊勾芡，待湯再次燒開後淋入蛋液攪拌，最後調入白胡椒粉和芝麻油。
   cuisine:
     - {id: cuisine/taiwanese.home, basis: "編者分類（推論）：本庫把玉米蛋花湯列在台式家常；主來源 M 是品牌台灣官網，來源沒有主張菜系"}
     - {id: region/taiwan, basis: "編者分類（推論）：主來源是李錦記台灣官網；網站所在地不證明料理地域歸屬"}
@@ -24,7 +24,7 @@ recipe:
       level: A
       type: official
       accessed: 2026-11-27
-      note: "主來源。4 人份；準備 2 分鐘、烹煮 8 分鐘（原文分列）。材料：玉米茸 1 罐、雞蛋 2 個、清水 7 杯、生粉 3 湯匙；調味：李錦記鮮味雞粉 2 湯匙、芝麻油 2 茶匙、白胡椒粉適量、鹽適量。步驟：雞蛋打散成雞蛋液備用；鍋裡倒入清水加入玉米茸，大火煮沸，放入鮮味雞粉和鹽調味，用少許水將生粉調成糊狀勾芡使湯汁濃稠；待湯再次燒開後放入蛋液，攪拌後調入白胡椒粉和芝麻油即可。"
+      note: "主來源。4 人份；準備 2 分鐘、烹煮 8 分鐘（原文分列）。材料：玉米茸 1 罐、雞蛋 2 個、清水 7 杯、生粉 3 湯匙；調味：李錦記鮮味雞精 2 湯匙、芝麻油 2 茶匙、白胡椒粉適量、鹽適量。步驟：雞蛋打散成雞蛋液備用；鍋裡倒入清水加入玉米茸，大火煮沸，放入鮮味雞精和鹽調味，用少許水將生粉調成糊狀勾芡使湯汁濃稠；待湯再次燒開後放入蛋液，攪拌後調入白胡椒粉和芝麻油即可。"
     - id: S1
       title: "楊桃美食網〈玉米濃湯〉（出處《廚房粉類一次弄清楚》）"
       url: https://www.ytower.com.tw/recipe/F05-0222
@@ -54,7 +54,7 @@ ingredients:
   - {id: i_water, concept: ing/water, label: 清水, role: 液體, qty: {value: 7, unit: cup, raw_text: "清水7杯", evidence: M, status: sourced, note: "M 用清水，未用高湯；「杯」容量 M 沒定義，不換算"}}
   - {id: i_starch, concept: ing/starch, label: 太白粉, role: 芡粉, qty: {value: 3, unit: tbsp, raw_text: "生粉3湯匙", evidence: M, status: sourced, note: "M 只寫「生粉」，澱粉種類沒寫；vocab ing/starch 標太白粉／玉米粉。勾芡另需少許水，見 i_slurry_water"}}
   - {id: i_slurry_water, concept: ing/water, label: 勾芡用水, role: 液體, qty: {value: null, unit: null, qualitative: 少許, raw_text: "用少許水將生粉調成糊狀", evidence: M, status: sourced, note: "「少許」為 M 原文說法；實際水量 M 沒寫，不補數字"}}
-  - {id: i_chicken_powder, concept: ing/chicken_powder, label: 鮮味雞粉, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "李錦記鮮味雞粉2湯匙", evidence: M, status: sourced, note: "M 為品牌指定產品；替代為高湯或鹽的做法 M 沒寫"}}
+  - {id: i_chicken_powder, concept: ing/chicken_powder, label: 鮮味雞精, role: 調料, qty: {value: 2, unit: tbsp, raw_text: "李錦記鮮味雞精2湯匙", evidence: M, status: sourced, note: "M 為品牌指定產品；替代為高湯或鹽的做法 M 沒寫"}}
   - {id: i_sesame, concept: ing/sesame_oil, label: 芝麻油, role: 調料, qty: {value: 2, unit: tsp, raw_text: "芝麻油2茶匙", evidence: M, status: sourced}}
   - {id: i_pepper, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 調料, qty: {value: null, unit: null, qualitative: 適量, raw_text: "白胡椒粉適量", evidence: M, status: sourced}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: null, unit: null, qualitative: 適量, raw_text: "鹽適量", evidence: M, status: sourced}}
@@ -77,7 +77,7 @@ actions:
       - {observe: 蛋液, target: 打散成雞蛋液（M 步驟 1）, method: 目測, evidence: M}
   - id: a2
     technique: tech/boil
-    term: 鍋裡倒入清水加入玉米茸，大火煮沸，放入鮮味雞粉和鹽調味
+    term: 鍋裡倒入清水加入玉米茸，大火煮沸，放入鮮味雞精和鹽調味
     inputs: [i_water, i_corn, i_chicken_powder, i_salt]
     outputs: [s_soup_base]
     tool: tool/stock_pot
@@ -152,14 +152,14 @@ actions:
 serving:
   completion:
     - {observe: 上桌溫度與時限, target: 趁熱上桌；室溫放置不超過 2 小時，剩湯冷藏 3–4 天內吃完。, method: null, evidence: null, note: 補寫依據：依 USDA 食品安全指引，室溫存放上限 2 小時，剩菜冷藏 3–4 天。}
-  sensory_target: {color: 湯色淡黃，帶有玉米粒與蛋花。, taste: 玉米清甜，帶雞粉、白胡椒與芝麻油香。, texture: 湯汁略稠，蛋花柔嫩。}
+  sensory_target: {color: 湯色淡黃，帶有玉米粒與蛋花。, taste: 玉米清甜，帶雞精、白胡椒與芝麻油香。, texture: 湯汁略稠，蛋花柔嫩。}
 
 notes:
   weekday: "已補寫（2026-11-28）：份量、時間、火候、用量的補寫依據見 notes.time_basis 與各欄位 note"
   burners: "全程 1 口爐、1 只湯鍋（家庭安排，推論；M 只寫「鍋裡」，未指定鍋具與爐口數）"
   spicy_split: "M、S1、S2 都沒有辣椒、花椒、辣豆瓣，整鍋就是不辣那份，一鍋兩吃不需分流；白胡椒粉最後調入，不辣那份可少放或不放。要辣／麻者各自在碗裡另加（推論，無來源數字）"
   oven_airfryer: "三份來源都不用烤箱、氣炸鍋、蒸籠；本版廚具為湯鍋與調理碗，不需家庭改法"
-  no_scale: "無秤版：玉米茸用罐頭、蛋用顆數、水用杯、生粉與雞粉用湯匙、芝麻油用茶匙；杯、匙容量 M 沒定義，不換算克數"
+  no_scale: "無秤版：玉米茸用罐頭、蛋用顆數、水用杯、生粉與雞精用湯匙、芝麻油用茶匙；杯、匙容量 M 沒定義，不換算克數"
   compare: "S1（楊桃〈玉米濃湯〉，頁面分類標西式料理）：玉米醬 1 罐、雞蛋 1 顆、高湯 600㏄，小火加鹽、糖、白胡椒粉，太白粉水勾薄芡後熄火才加蛋液。S2（英語部落格）：高湯 5 cups、甜玉米 1 can、蛋 4 顆，另加薑、青蔥；勾芡煮 1 分鐘至濃稠；蛋液與青蔥綠色部分打勻，關火淋入蛋液、靜置 30 秒再拌；正文作法最後淋芝麻油並加剩餘青蔥，結構化食譜步驟只寫淋芝麻油。各家份量差異大，主體只用 M"
   missing: "已補寫（2026-11-28）：份量、時間、火候、用量的補寫依據見 notes.time_basis 與各欄位 note"
   total_min: '10'

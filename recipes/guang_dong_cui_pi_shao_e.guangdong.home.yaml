@@ -90,9 +90,9 @@ ingredients:
   qty: {value: 10, unit: g, raw_text: "白砂糖 10克", evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: "雞粉 1茶匙", evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: "雞精 1茶匙", evidence: S1, status: sourced}
 - id: i_chu_hou_sauce
   concept: ing/chu_hou_sauce
   label: 柱侯醬

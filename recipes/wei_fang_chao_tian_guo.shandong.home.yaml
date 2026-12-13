@@ -148,7 +148,7 @@ ingredients:
   qty: {value: 2, unit: tbsp, raw_text: 料酒適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「少量」，取兩大匙。}
 - id: i_chicken_bouillon
   concept: ing/chicken_bouillon
-  label: 雞粉
+  label: 雞精
   role: 調料
   qty: {value: 1, unit: tsp, raw_text: 雞精適量, evidence: S1, status: inferred, qualitative: 適量, note: 補寫依據：來源只寫「適量」，取一小匙。}
 - id: i_ginger
@@ -226,7 +226,7 @@ actions:
   note: 補寫依據：來源寫「切成條」，未寫寬度，取約 1 公分。
 - id: a6
   technique: tech/lu
-  term: 水煮滾後放入高湯、燉肉料包與陳皮，加鹽、米酒、雞粉煮成湯底
+  term: 水煮滾後放入高湯、燉肉料包與陳皮，加鹽、米酒、雞精煮成湯底
   inputs: [i_water, i_stock, i_spice_pack, i_chenpi, i_salt, i_wine, i_chicken_bouillon]
   outputs: [s_broth]
   tool: tool/stock_pot

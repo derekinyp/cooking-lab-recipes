@@ -101,9 +101,9 @@ ingredients:
   qty: {value: 15, unit: g, raw_text: 蛋液15g, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: g, raw_text: 雞粉1g, evidence: S1, status: sourced}
+  qty: {value: 1, unit: g, raw_text: 雞精1g, evidence: S1, status: sourced}
 - id: i_oyster_sauce
   concept: ing/oyster_sauce
   label: 蠔油

@@ -7,7 +7,7 @@
     { id: 'west20', href: '/explore/west20', tab: '歐美 20 菜系', title: '歐美與其他 20 菜系互動地圖', sub: '從法國到秘魯，用油醬料做法比一比。' }
   ];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var ASSET_V = '4';
+  var ASSET_V = '5';
   var cache = {};
   function getText(url) {
     var fetchUrl = url.indexOf('?') >= 0 ? url : url + '?v=' + ASSET_V;

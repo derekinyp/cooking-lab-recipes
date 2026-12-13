@@ -47,9 +47,9 @@ ingredients:
   qty: {value: 10, unit: g, raw_text: 韭菜10公克, evidence: S1, status: sourced}
 - id: i_bouillon
   concept: ing/chicken_powder
-  label: 鮮雞粉
+  label: 鮮雞精
   role: 調料
-  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鮮雞粉少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以半小匙估計。}
+  qty: {value: 0.5, unit: tsp, qualitative: 少許, raw_text: 鮮雞精少許, evidence: S1, status: inferred, note: 補寫依據：來源寫「少許」，以半小匙估計。}
 - id: i_white_pepper
   concept: ing/white_pepper
   label: 白胡椒粉

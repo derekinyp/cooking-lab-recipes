@@ -85,7 +85,7 @@ ingredients:
   qty: {value: 8, unit: g, raw_text: 鹽8克, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
   qty: {value: 3, unit: g, raw_text: 雞精3克, evidence: S1, status: sourced}
 - id: i_water
@@ -149,12 +149,12 @@ actions:
   note: 豆腐在盒內先劃好再下鍋，入鍋後輕推不翻攪，避免碎裂；火力與 5 分鐘照原文。
 - id: a5
   technique: tech/simmer
-  term: 加鹽與雞粉拌勻，灑上香菜與蔥花，起鍋盛碗。
+  term: 加鹽與雞精拌勻，灑上香菜與蔥花，起鍋盛碗。
   inputs: [s_tofu_soup, i_salt, i_chicken_powder, i_cilantro, i_scallion]
   outputs: [s_final]
   tool: tool/stock_pot
   params:
-    heat: {level: heat/low, raw: 最後加鹽、雞粉；灑入香菜和蔥花, evidence: S1}
+    heat: {level: heat/low, raw: 最後加鹽、雞精；灑入香菜和蔥花, evidence: S1}
     duration: {min_s: 120, max_s: 120, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 湯的味道, target: 鹹淡適中，喝得到魚湯鮮味, method: 試喝}

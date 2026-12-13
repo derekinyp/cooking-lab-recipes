@@ -59,9 +59,9 @@ ingredients:
   qty: {value: 2, unit: tbsp, raw_text: 紅糟2大匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+  qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4小匙, evidence: S1, status: sourced}
 - id: i_sugar
   concept: ing/rock_sugar
   label: 冰糖
@@ -137,7 +137,7 @@ actions:
   note: 火力依原文大火煮開後轉小火；15分鐘為原文數字，未改。
 - id: a5
   technique: tech/boil
-  term: 加入雞粉、冰糖、鹽與米酒，撈除湯面浮沫，下蔥段再煮2分鐘，盛碗。
+  term: 加入雞精、冰糖、鹽與米酒，撈除湯面浮沫，下蔥段再煮2分鐘，盛碗。
   inputs: [s_braised, i_chicken_powder, i_sugar, i_salt, i_wine, s_scallion_segments]
   outputs: [s_final]
   tool: tool/wok

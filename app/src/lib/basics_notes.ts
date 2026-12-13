@@ -191,6 +191,7 @@ export const SEASONING_NOTES: Record<string, string> = {
   'ing/starch_slurry_1to1': '1:1 調好的勾芡水，起鍋前分次淋入能讓湯汁緊密裹附食材。',
   'ing/msg': '純粹麩胺酸鮮味，微量點綴即可拉高清炒與湯品的鮮甜感。',
   'ing/chicken_powder': '結合雞肉鮮香與鹹味，適合快手炒菜、湯麵與蛋料理快速補鮮。',
+  'ing/chicken_bouillon': '結合雞肉鮮香與鹹味，適合快手炒菜、湯麵與蛋料理快速補鮮。',
   'ing/stock_light': '以肉骨或蔬果熬出的鮮味液體，取代清水讓燴煮燉湯滋味更飽滿。',
   'ing/white_pepper': '溫辛去腥且不留黑點，湯品、醃肉、羹湯與台式炸物最常使用。',
   'ing/black_pepper': '辛辣芳烈帶木質氣息，現磨搭配牛排、奶油醬與快炒黑胡椒料理極香。',
@@ -254,7 +255,7 @@ export const TECHNIQUE_NOTES: Record<string, string> = {
   'tech/combine': '開火前先把醬汁或粉漿調勻，下鍋一氣呵成不怕手忙腳亂燒焦。',
   'tech/blanch': '滾水或冷水起鍋短燙，去除肉類血水腥味，或讓青菜翠綠去澀。',
   'tech/marinate': '用鹽、酒、醬油或香料靜置入味，同時去腥並讓肉質更軟嫩多汁。',
-  'tech/mince': '細剁成末讓蔥薑蒜或肉餡釋出更多香氣與黏性，入味更均勻。',
+  'tech/mince': '細剁成末讓蔥、薑、蒜或肉餡釋出更多香氣與黏性，入味更均勻。',
   'tech/wash_soak': '浸泡乾貨回軟或洗去醃菜多餘鹽分，泡香菇、蝦米的水還能留作高湯。',
   'tech/smash': '用刀面拍裂蒜頭、老薑或小黃瓜，瞬間釋放精油香氣且更易吸汁。',
   'tech/crush': '壓碎香料籽、蒜瓣或堅果，讓表層裂開在加熱時迅速散香。',
@@ -272,7 +273,7 @@ export const TECHNIQUE_NOTES: Record<string, string> = {
 
   // cook
   'tech/stir_fry': '熱鍋快手翻炒，讓食材在短時間均勻受熱，保留清脆口感與鑊氣。',
-  'tech/aromatics': '用中小火把蔥薑蒜、乾辣椒或豆瓣炒出香氣，奠定整道菜的香味底層。',
+  'tech/aromatics': '用中小火把蔥、薑、蒜、乾辣椒或豆瓣炒出香氣，奠定整道菜的香味底層。',
   'tech/pan_fry': '鍋中放少許油中火煎至兩面金黃微焦，激發梅納反應香氣且不油膩。',
   'tech/boil': '以滾水或高湯加熱煮熟食材，乾淨俐落，適合湯品、麵食與水煮菜。',
   'tech/simmer': '轉小火維持水面微滾，讓肉質緩慢軟化並把高湯與香料滋味煮進去。',
@@ -348,12 +349,22 @@ const PHASE_FALLBACK: Record<string, string> = {
   finish: '起鍋前後的收尾手法，讓醬汁附著、香氣綻放並保持最佳上桌狀態。',
 };
 
-export function ingredientNote(id: string, category: string): string {
-  return INGREDIENT_NOTES[id] || SEASONING_NOTES[id] || CAT_FALLBACK[category] || '家常料理常用食材，點選可查看使用這項食材的食譜。';
+export function ingredientNote(idOrIds: string | string[], category: string): string {
+  const ids = Array.isArray(idOrIds) ? idOrIds : [idOrIds];
+  for (const id of ids) {
+    if (INGREDIENT_NOTES[id]) return INGREDIENT_NOTES[id];
+    if (SEASONING_NOTES[id]) return SEASONING_NOTES[id];
+  }
+  return CAT_FALLBACK[category] || '家常料理常用食材，點選可查看使用這項食材的食譜。';
 }
 
-export function seasoningNote(id: string, composition?: string, cn?: string): string {
-  const base = SEASONING_NOTES[id] || INGREDIENT_NOTES[id];
+export function seasoningNote(idOrIds: string | string[], composition?: string, cn?: string): string {
+  const ids = Array.isArray(idOrIds) ? idOrIds : [idOrIds];
+  let base: string | undefined;
+  for (const id of ids) {
+    base = SEASONING_NOTES[id] || INGREDIENT_NOTES[id];
+    if (base) break;
+  }
   const extras: string[] = [];
   if (composition && composition.trim() && composition !== '同') {
     extras.push(`主成分：${composition.trim()}`);

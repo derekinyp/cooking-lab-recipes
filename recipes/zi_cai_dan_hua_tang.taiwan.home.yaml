@@ -11,7 +11,7 @@ recipe:
   variant: 台式家常版
   summary: 以高湯為底，淋蛋推成蛋花，最後放紫菜與蔥花，湯清味鮮的台式家常湯品。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 以高湯加鹽與雞粉調味、蛋液淋成蛋花的家常煮法，是台灣家庭常見的湯品, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese.home, basis: 以高湯加鹽與雞精調味、蛋液淋成蛋花的家常煮法，是台灣家庭常見的湯品, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 楊桃美食網收錄的台式家常湯品，材料以高湯、雞蛋、紫菜與青蔥為主, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：高湯 500㏄，依每人份湯 250–300 毫升估算約 2 人份。}
   status: cross_checked
@@ -59,9 +59,9 @@ ingredients:
   qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4茶匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 精雞粉1茶匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 精雞精1茶匙, evidence: S1, status: sourced}
 - id: i_white_pepper
   concept: ing/white_pepper
   label: 胡椒粉
@@ -92,7 +92,7 @@ actions:
   note: 補寫依據：此為備料，來源未寫時間，依一般家庭打蛋與切蔥約 2–3 分鐘。
 - id: a2
   technique: tech/combine
-  term: 高湯燒開後加鹽與雞粉調味，轉小火維持小滾
+  term: 高湯燒開後加鹽與雞精調味，轉小火維持小滾
   inputs: [i_stock, i_salt, i_chicken_powder]
   outputs: [s_stock]
   tool: tool/stock_pot

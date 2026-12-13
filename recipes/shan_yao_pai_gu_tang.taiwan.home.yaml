@@ -12,7 +12,7 @@ recipe:
   summary: 排骨先汆燙去浮沫，加薑片小火慢燉，山藥與枸杞後下，湯清味甜、排骨軟嫩、山藥綿鬆。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台灣家庭常見的清燉湯品，排骨配山藥與枸杞, claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: 以米酒、雞粉、枸杞調味的台式家常湯品組合, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 以米酒、雞精、枸杞調味的台式家常湯品組合, claim: primary, evidence: S1}
   servings: {value: 4, status: inferred, note: 補寫依據：排骨 400 公克以每人 100 公克計約 4 人份，湯水 1200 毫升以每人 250–300 毫升計約 4–5 人份，取 4 人份。}
   status: cross_checked
   sources:
@@ -57,9 +57,9 @@ ingredients:
   qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+  qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4小匙, evidence: S1, status: sourced}
 - id: i_wine
   concept: ing/cooking_wine
   label: 米酒
@@ -121,7 +121,7 @@ actions:
   note: 補寫依據：來源未寫火力，依常識表煮 中火至中大火，取中火維持小滾。
 - id: a5
   technique: tech/combine
-  term: 加入鹽、雞粉、米酒，煮勻即完成。
+  term: 加入鹽、雞精、米酒，煮勻即完成。
   inputs: [s_soup_with_yam, i_salt, i_chicken_powder, i_wine]
   outputs: [s_final]
   tool: tool/stock_pot

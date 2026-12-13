@@ -386,7 +386,7 @@ def main() -> int:
                     assert len(set(ov["kBorders"])) == 4, f"四把鑰匙邊條色應為四色互不相同：{ov['kBorders']}"
                     assert ov["pvBtns"] == 0, "調味料先備應取消切換鈕"
                     assert len(ov["pInfo"]) == 2, f"調味料先備應同時顯示兩欄：{ov['pInfo']}"
-                    assert [x["title"] for x in ov["pInfo"]] == ["已常備蔥薑蒜辣椒", "連蔥薑蒜辣椒一起備"], f"調味料兩欄標題不符：{ov['pInfo']}"
+                    assert [x["title"] for x in ov["pInfo"]] == ["已常備蔥、薑、蒜、辣椒", "連蔥、薑、蒜、辣椒一起備"], f"調味料兩欄標題不符：{ov['pInfo']}"
                     assert ov["pInfo"][0]["left"] < ov["pInfo"][1]["left"] and abs(ov["pInfo"][0]["top"] - ov["pInfo"][1]["top"]) <= 4, f"桌機兩欄應左右並排：{ov['pInfo']}"
                     bad_vals = [v for v in ov["valHeights"] if v["h"] > 26]
                     assert not bad_vals, f"圖表右側數值欄折行了：{bad_vals[:5]}"
@@ -739,7 +739,7 @@ def main() -> int:
                         wait_ready(page)
                         if w == 1920:
                             sw_res = ctx.request.get(f"{BASE}/sw.js")
-                            assert sw_res.status == 200 and "zd-v2-polish-4" in sw_res.text()
+                            assert sw_res.status == 200 and "zd-v2-polish-5" in sw_res.text()
                         btns = page.locator("[data-menu-add]")
                         for i in range(3):
                             btns.nth(i).click()

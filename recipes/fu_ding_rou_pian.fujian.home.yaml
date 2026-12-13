@@ -49,9 +49,9 @@ ingredients:
   qty: {value: 1.5, unit: tsp, raw_text: 鹽 1.5 茶匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1.5, unit: tsp, raw_text: 雞粉 1.5 茶匙, evidence: S1, status: sourced}
+  qty: {value: 1.5, unit: tsp, raw_text: 雞精 1.5 茶匙, evidence: S1, status: sourced}
 - id: i_sugar
   concept: ing/white_sugar
   label: 砂糖
@@ -126,7 +126,7 @@ actions:
   note: 補寫依據：家中沒有調理機時，先切小塊再用菜刀反覆剁成泥；豬肉表面用紙巾擦乾，不沖洗。
 - id: a2
   technique: tech/combine
-  term: 肉泥放進大盆，加鹽、雞粉、砂糖與小蘇打拌勻，順時針攪拌 5 分鐘；再分 3 次加冰水，每次拌到水分吸收再加下一次。
+  term: 肉泥放進大盆，加鹽、雞精、砂糖與小蘇打拌勻，順時針攪拌 5 分鐘；再分 3 次加冰水，每次拌到水分吸收再加下一次。
   inputs: [s_pork_paste, i_salt, i_chicken_powder, i_sugar, i_baking_soda, i_ice_water]
   outputs: [s_seasoned_paste]
   tool: tool/bowl
@@ -160,7 +160,7 @@ actions:
   note: 補寫依據：來源只寫浮起就熟、未寫火力與時間；先大火把水煮滾，下肉片後轉中大火，約 3 至 10 分鐘浮起。
 - id: a5
   technique: tech/combine
-  term: 碗裡放撕碎的紫菜、雞粉、胡椒粉、醋、蔥花、香菜與麻油，沖入肉片和一點煮肉片的水，攪到調味化開；想吃辣的最後加辣椒。
+  term: 碗裡放撕碎的紫菜、雞精、胡椒粉、醋、蔥花、香菜與麻油，沖入肉片和一點煮肉片的水，攪到調味化開；想吃辣的最後加辣椒。
   inputs: [s_slices, i_seaweed, i_chicken_powder, i_white_pepper, i_vinegar, i_scallion, i_cilantro, i_sesame_oil, i_chili]
   outputs: [s_final]
   tool: tool/bowl

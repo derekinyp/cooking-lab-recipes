@@ -59,7 +59,7 @@ sections:
         title: 鮮味
         items:
           - {name: 味精, cn: 同, composition: 麩胺酸鈉}
-          - {name: 雞粉, cn: 同, composition: 鹽、雞肉萃取、味精}
+          - {name: 雞精, cn: 同, composition: 鹽、雞肉萃取、味精}
           - {name: 高湯, cn: 鮮湯, composition: 肉類、海鮮或蔬果}
 
       - id: pepper

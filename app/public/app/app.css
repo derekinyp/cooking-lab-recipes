@@ -371,7 +371,14 @@ body.zd main.wrap {
   height: 2px;
 }
 
-/* 菜色卡片（首頁、清冰箱共用）：支援底部「加入菜單卡」按鈕與「缺什麼要買」標示 */
+/* 菜色卡片（首頁、清冰箱共用）：統一四邊細邊框（移除左側深綠邊線），並支援底部「加入菜單卡」按鈕與「缺什麼要買」標示 */
+.dish-card {
+  border-left: 1px solid var(--color-border-default);
+}
+.dish-card::before {
+  content: none;
+  display: none;
+}
 .dish-grid .dish-card {
   display: flex;
   flex-direction: column;
@@ -930,6 +937,39 @@ body.zd main.wrap {
   height: 18px;
   accent-color: var(--color-brand-default);
 }
+/* 菜單卡採買清單：冰箱已有品項標示（溫潤醒目徽章＋柔和暖米底色，不影響勾選與其他品項） */
+.sl-row.is-in-fridge {
+  background: #faf3e3;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 4px 0;
+  border-bottom: 1px dashed #d8be89;
+}
+.sl-nm-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.sl-fridge-have {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edd7a6;
+  border: 1px solid #c99e48;
+  color: #63420a;
+  font-size: var(--zd-font-caption);
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .sl-row.is-in-fridge {
+    padding: 8px 8px;
+  }
+}
+
 /* 已勾選品項：劃線、半透明（JS 已自動沉底至該分區最後） */
 .sl-row.is-bought {
   opacity: 0.52;

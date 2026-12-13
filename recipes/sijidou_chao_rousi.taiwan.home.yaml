@@ -57,9 +57,9 @@ ingredients:
   qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
 - id: i_bouillon
   concept: ing/chicken_powder
-  label: 鮮雞粉
+  label: 鮮雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 鮮雞粉1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 鮮雞精1小匙, evidence: S1, status: sourced}
 - id: i_wine
   concept: ing/cooking_wine
   label: 米酒

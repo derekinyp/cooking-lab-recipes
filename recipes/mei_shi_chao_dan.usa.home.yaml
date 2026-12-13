@@ -6,7 +6,7 @@ recipe:
   dish_concept: dish/mei_shi_chao_dan
   name: {zh_hant: 美式炒蛋, zh_hans: 美式炒蛋, en: American-Style Scrambled Eggs}
   variant: 美式家常版
-  summary: 以鵪鶉蛋和雞蛋炒成的柔軟蛋塊，帶雞粉鮮味與黑胡椒香，適合當早餐。
+  summary: 以鵪鶉蛋和雞蛋炒成的柔軟蛋塊，帶雞精鮮味與黑胡椒香，適合當早餐。
   cuisine:
   - {id: cuisine/american, basis: 依清單歸為美國菜, claim: primary, evidence: S1}
   - {id: region/usa, basis: 依清單歸類的地區：美國, claim: primary, evidence: S1}
@@ -41,9 +41,9 @@ ingredients:
   qty: {value: 3, unit: piece, raw_text: 雞蛋 3 顆, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 雞粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以 1 小匙作為家庭操作基準。}
+  qty: {value: 1, unit: tsp, qualitative: 少許, raw_text: 雞精 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，以 1 小匙作為家庭操作基準。}
 - id: i_black_pepper
   concept: ing/black_pepper
   label: 黑胡椒
@@ -61,7 +61,7 @@ ingredients:
   role: 油脂
   qty: {value: 1, unit: tbsp, raw_text: 熱油鍋, evidence: S1, status: inferred, note: 補寫依據：來源只在作法提到熱油鍋，未列油量，以 1 大匙作為家用炒鍋基準。}
 states:
-- {id: s_quail_mix, label: 鵪鶉蛋雞粉液, role: intermediate}
+- {id: s_quail_mix, label: 鵪鶉蛋雞精液, role: intermediate}
 - {id: s_egg_white, label: 蛋白, role: intermediate}
 - {id: s_egg_yolk, label: 蛋黃, role: intermediate}
 - {id: s_egg_liquid, label: 鵪鶉蛋蛋白液, role: intermediate}
@@ -71,12 +71,12 @@ states:
 actions:
 - id: a1
   technique: tech/combine
-  term: 拌合鵪鶉蛋與雞粉
+  term: 拌合鵪鶉蛋與雞精
   inputs: [i_quail_eggs, i_chicken_powder]
   outputs: [s_quail_mix]
   tool: tool/bowl
   completion:
-  - {observe: 鵪鶉蛋液, target: 雞粉拌勻、沒有結塊, method: 目測}
+  - {observe: 鵪鶉蛋液, target: 雞精拌勻、沒有結塊, method: 目測}
 - id: a2
   technique: tech/combine
   term: 分開三顆雞蛋的蛋黃與蛋白
@@ -95,7 +95,7 @@ actions:
   - {observe: 鵪鶉蛋液與蛋白, target: 拌合均勻, method: 目測}
 - id: a4
   technique: tech/combine
-  term: 蛋黃加水與雞粉打散
+  term: 蛋黃加水與雞精打散
   inputs: [s_egg_yolk, i_water, i_chicken_powder]
   outputs: [s_yolk_mix]
   tool: tool/bowl

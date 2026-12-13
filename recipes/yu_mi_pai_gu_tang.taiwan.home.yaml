@@ -9,9 +9,9 @@ recipe:
     zh_hans: 玉米排骨汤
     en: "Corn and Pork Rib Soup, Taiwanese Home Style"
   variant: 台式家常版
-  summary: 排骨先汆燙去腥，再與玉米段、白木耳同鍋慢煮，起鍋前用鹽、胡椒粉與雞粉調味，湯清味甜。
+  summary: 排骨先汆燙去腥，再與玉米段、白木耳同鍋慢煮，起鍋前用鹽、胡椒粉與雞精調味，湯清味甜。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 以排骨、玉米與白木耳清煮，調味只用鹽、胡椒粉與雞粉，是台灣家庭常做的日常湯品, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese.home, basis: 以排骨、玉米與白木耳清煮，調味只用鹽、胡椒粉與雞精，是台灣家庭常做的日常湯品, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 楊桃美食網為台灣食譜網站，材料與單位採公克、㏄、小匙等台灣家庭用法, claim: primary, evidence: S1}
   servings: {value: 3, status: inferred, note: 補寫依據：排骨300公克依每人100–120公克估算約2.5–3人，水量1000毫升依每份250–300毫升估算約3.3–4人，取3人份。}
   status: cross_checked
@@ -22,7 +22,7 @@ recipe:
     level: C
     type: web
     accessed: '2026-12-03'
-    note: 主來源：排骨300公克、玉米1條、白木耳10公克、水1000㏄，調味為鹽1/2小匙、胡椒粉少許、雞粉1/4小匙；作法分汆燙、切料、煮湯三段，時間寫明3分鐘、20分鐘、30分鐘。
+    note: 主來源：排骨300公克、玉米1條、白木耳10公克、水1000㏄，調味為鹽1/2小匙、胡椒粉少許、雞精1/4小匙；作法分汆燙、切料、煮湯三段，時間寫明3分鐘、20分鐘、30分鐘。
   - id: S2
     title: 楊桃美食網〈玉米排骨湯〉
     url: "https://www.ytower.com.tw/recipe/A02-1149"
@@ -64,9 +64,9 @@ ingredients:
   qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 胡椒粉少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫「少許」未給數字，以1/4小匙估算，可依口味增減。}
 - id: i_chicken_bouillon
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+  qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4小匙, evidence: S1, status: sourced}
 states:
 - {id: s_blanched_ribs, label: 汆燙後的排骨, role: intermediate}
 - {id: s_corn_sections, label: 切段的玉米, role: intermediate}
@@ -137,7 +137,7 @@ actions:
   note: 補寫依據：來源未另寫這段的火力，沿用前段的小火；時間照來源。
 - id: a6
   technique: tech/combine
-  term: 加入鹽、胡椒粉與雞粉拌勻。
+  term: 加入鹽、胡椒粉與雞精拌勻。
   inputs: [s_soup_base, i_salt, i_pepper, i_chicken_bouillon]
   outputs: [s_final]
   tool: tool/stock_pot

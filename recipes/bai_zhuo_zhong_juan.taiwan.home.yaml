@@ -75,9 +75,9 @@ ingredients:
   qty: {value: 2, unit: tbsp, raw_text: 涼開水2大匙, evidence: S1, status: sourced}
 - id: i_bouillon
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4茶匙, evidence: S1, status: sourced}
+  qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4茶匙, evidence: S1, status: sourced}
 states:
 - {id: s_squid_cut, label: 切花中卷, role: intermediate}
 - {id: s_aromatics, label: 薑絲、蔥絲與辣椒絲, role: intermediate}

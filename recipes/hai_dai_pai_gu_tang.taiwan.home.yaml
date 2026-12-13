@@ -9,10 +9,10 @@ recipe:
     zh_hans: 海带排骨汤
     en: "Pork Rib and Kelp Soup, Taiwanese Home Style"
   variant: 台式家常版
-  summary: 排骨汆燙後與水小火慢燉，再下冬瓜、海帶、薑末與蔥段續煮，起鍋前以米酒、鹽和雞粉調味，湯清料多的台式家常湯品。
+  summary: 排骨汆燙後與水小火慢燉，再下冬瓜、海帶、薑末與蔥段續煮，起鍋前以米酒、鹽和雞精調味，湯清料多的台式家常湯品。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 台式家庭以排骨配海帶、冬瓜的清湯做法，常見於家常餐桌與小吃店的湯品, claim: primary, evidence: S1}
-  - {id: region/taiwan, basis: 來源為台灣食譜網站收錄的中式家常湯品，調味以米酒、鹽、雞粉為主, claim: primary, evidence: S1}
+  - {id: region/taiwan, basis: 來源為台灣食譜網站收錄的中式家常湯品，調味以米酒、鹽、雞精為主, claim: primary, evidence: S1}
   servings: {value: 4, status: inferred, note: 補寫依據：排骨 400 公克以每人約 100 公克估算為 4 人份，湯量與海帶、冬瓜合計足夠 4 人分食。}
   status: cross_checked
   sources:
@@ -74,9 +74,9 @@ ingredients:
   qty: {value: 1, unit: tsp, raw_text: 鹽1小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 雞粉少許, evidence: S1, status: sourced}
+  qty: {value: 1, unit: g, qualitative: 少許, raw_text: 雞精少許, evidence: S1, status: sourced}
 states:
 - {id: s_pork_blanched, label: 汆燙排骨, role: intermediate}
 - {id: s_veg_cut, label: 切好的冬瓜與海帶, role: intermediate}

@@ -28,7 +28,7 @@ Atlas.ready(function () {
     }).join('');
     var KEY_CLS = ['key-fat', 'key-base', 'key-ingr', 'key-method'];
     app.innerHTML =
-      '<section class="sec" id="keys"><div class="kicker">01 / 看懂菜系的四把鑰匙</div><h2>油脂、底味調料高湯、食材、做法，決定一道菜的味道</h2><p class="lead">' + E(D.intro) + '</p><div class="grid4">' +
+      '<section class="sec" id="keys"><div class="kicker">01 / 看懂菜系的四把鑰匙</div><h2>油脂、底味調料高湯、食材、做法，決定一道菜的味道</h2><p class="lead">' + E(D.intro) + '</p><div class="grid4 kgrid">' +
       D.keys.map(function (k, i) {
         return '<div class="card kcard ' + (KEY_CLS[i] || '') + '">' +
           '<span class="k">' + E(k.k) + '</span>' +
@@ -45,14 +45,14 @@ Atlas.ready(function () {
       '<div class="grid2"><div class="card panel"><h3 style="margin:0 0 4px">各菜系有幾道</h3><p class="muted small" style="margin:0 0 10px">點一列，看裡面細分成哪些菜系；再點同一列可收合。</p><div class="bars" id="groups">' + groupRows + '</div><div id="subs" class="bars" style="margin-top:12px" hidden></div></div>' +
       '<div class="card panel"><h3 style="margin:0 0 4px">中式和西式廚房，差在哪？</h3><p class="muted small" style="margin:0 0 8px">' + E(D.contrastNote) + '</p>' +
       '<div class="legend"><span><i style="background:var(--sa)"></i>中式</span><span><i style="background:var(--sb)"></i>西式</span></div><div id="contrast"></div></div></div>' +
-      '<div class="card panel subsec" id="pantry-box"><h3>調味料先備哪幾樣最划算？</h3><p class="muted small" style="margin:0 0 8px">一道菜要的調味料都齊了才算「能做」。點任一步看補了這一樣就能做的菜，再點一次可收合；最下面是「再補哪一種最划算」。</p>' +
+      '<div class="card panel subsec" id="pantry-box"><h3>調味料先備哪幾樣最划算？</h3><p class="muted small" style="margin:0 0 8px">一道菜要的調味料都齊了才算「能做」，左右兩欄各列前 10 名。點任一步看補了這一樣就能做的菜，再點一次可收合；最下面是「再補哪一種最划算」。</p>' +
       '<div class="pantry-grid" id="pantry"></div></div>' +
-      '<div class="card panel subsec" id="similar"><h3>哪些菜彼此相近</h3><p class="muted small" style="margin:0 0 8px">主料同類、做法相同的菜放在同一群，換著做比較不會重複。點一群看全部菜色，再點一次可收合。</p><div class="gcards" id="gcards"></div>' +
-      '<p style="margin:10px 0 0"><button type="button" class="pill" id="gmore" aria-pressed="false" aria-expanded="false"></button></p><div class="rlist" id="glist" hidden></div></div>' +
+      '<div class="card panel subsec" id="combos"><h3>常見組合</h3><p class="muted small" style="margin:0 0 4px">最常一起出現的調味料，以及最常見的做菜順序。點一個組合看有哪些菜，再點一次可收合。</p><div id="cbody"></div><div class="rlist" id="clist" hidden></div></div>' +
       '<div class="card panel subsec" id="matrix"><h3>做法 × 主料：每一格有幾道菜</h3><p class="muted small" style="margin:0 0 4px">點有數字的格子看這一格的菜，再點一次可收合。虛線框「還沒收」是常見但目前還沒有菜的組合。</p>' +
       '<div class="mx-legend"><span><i style="background:color-mix(in srgb,#1e6d60 20%,white)"></i>少</span><span><i style="background:#1e6d60"></i>多</span><span><i style="border:1.5px dashed #c4512f;background:#fdf3ef"></i>還沒收</span><span>－ 沒有菜</span></div>' +
       '<div class="tbl-wrap" id="mxwrap"></div><div class="rlist" id="mxlist" hidden></div></div>' +
-      '<div class="card panel subsec" id="combos"><h3>常見組合</h3><p class="muted small" style="margin:0 0 4px">最常一起出現的調味料，以及最常見的做菜順序。點一個組合看有哪些菜，再點一次可收合。</p><div id="cbody"></div><div class="rlist" id="clist" hidden></div></div>' +
+      '<div class="card panel subsec" id="similar"><h3>哪些菜彼此相近</h3><p class="muted small" style="margin:0 0 8px">主料同類、做法相同的菜放在同一群，換著做比較不會重複。點一群看全部菜色，再點一次可收合。</p><div class="gcards" id="gcards"></div>' +
+      '<p style="margin:10px 0 0"><button type="button" class="pill" id="gmore" aria-pressed="false" aria-expanded="false"></button></p><div class="rlist" id="glist" hidden></div></div>' +
       '</section>' +
       '<section class="sec" id="go"><div class="kicker">03 / 選一張地圖開始</div><h2>選一張地圖開始</h2><p class="lead">看到不懂的烹調詞，點一下就有白話解說。</p><div class="grid2">' +
       D.entries.map(function (e) { return '<a class="card entry" href="' + E(e.href) + '"><span class="tag" style="--c:#1e6d60">' + E(e.tag) + '</span><h3>' + E(e.title) + '</h3><p>' + E(e.x) + '</p><span class="go">進入地圖 →</span></a>'; }).join('') +
@@ -79,19 +79,31 @@ Atlas.ready(function () {
         '<div class="small muted" style="margin:-3px 0 6px 7.2em">中式 ' + c.cn + ' 道・西式 ' + c.west + ' 道</div>';
     }).join('');
 
-    // 調味料（兩欄同時顯示：左「已常備蔥薑蒜辣椒」、右「連蔥薑蒜辣椒一起備」；步驟條與補買膠囊皆標準 Toggle）
+    // 調味料（兩欄同時顯示：左「已常備蔥、薑、蒜、辣椒」、右「連蔥、薑、蒜、辣椒一起備」，各列前 10 名；步驟條與補買膠囊皆標準 Toggle）
     var PANTRY_MODES = [
-      { id: 'no', title: '已常備蔥薑蒜辣椒' },
-      { id: 'with', title: '連蔥薑蒜辣椒一起備' }
+      { id: 'no', title: '已常備蔥、薑、蒜、辣椒' },
+      { id: 'with', title: '連蔥、薑、蒜、辣椒一起備' }
     ];
+    var AROMATICS = { '蔥': 1, '薑': 1, '蒜': 1, '辣椒': 1 };
     function renderPantryCol(mode) {
-      var P = RC.pantry[mode.id], last = P.steps[P.steps.length - 1].cum, knee = P.steps[P.knee - 1];
+      var P = RC.pantry[mode.id];
+      var steps = P.steps.slice(0, 10);
+      var last = steps[steps.length - 1].cum;
+      var kneeIdx = Math.min(P.knee, steps.length) - 1;
+      var knee = steps[kneeIdx];
       var html = '<div class="pantry-col" data-pmode="' + mode.id + '"><h4>' + E(mode.title) + '</h4>';
-      html += '<div class="callout">先備好<b>' + E(RC.pantry.base.join('、')) + '</b>（能做 ' + P.start + ' 道），再依序補到第 ' + P.knee + ' 樣「' + E(knee.name) + '」，就能做 <b>' + P.kneeCum + ' 道</b>，這是最划算的轉折點。</div><div class="steps" data-psteps="' + mode.id + '">';
-      html += '<button type="button" class="step" data-pmode="' + mode.id + '" data-step="0" aria-pressed="false" aria-expanded="false" aria-controls="plist-' + mode.id + '" style="--c:#1e6d60"><span class="no">0</span><span>' + E(RC.pantry.base.join('')) + '</span><span class="track"><span class="bar" style="display:block;width:' + (P.start / last * 100).toFixed(1) + '%"></span></span><span class="v small">' + P.start + ' 道</span></button>';
-      html += P.steps.map(function (s, i) {
-        var cls = i === P.knee - 1 ? ' knee' : i >= P.knee ? ' after' : '';
-        return '<button type="button" class="step' + cls + '" data-pmode="' + mode.id + '" data-step="' + (i + 1) + '" aria-pressed="false" aria-expanded="false" aria-controls="plist-' + mode.id + '" style="--c:#1e6d60"><span class="no">' + (i + 1) + '</span><span>' + E(s.name) + '</span><span class="track"><span class="bar" style="display:block;width:' + (s.cum / last * 100).toFixed(1) + '%"></span></span><span class="v small">+' + s.new + '・' + s.cum + ' 道</span></button>';
+      if (mode.id === 'with') {
+        html += '<p class="pantry-legend small"><span class="arom-swatch" aria-hidden="true"></span>暖琥珀底色標示「蔥、薑、蒜、辣椒」辛香基底（相較左欄多出的項目）</p>';
+      }
+      html += '<div class="callout">先備好<b>' + E(RC.pantry.base.join('、')) + '</b>（能做 ' + P.start + ' 道），再依序補到第 ' + (kneeIdx + 1) + ' 樣「' + E(knee.name) + '」，就能做 <b>' + knee.cum + ' 道</b>，這是最划算的轉折點。</div><div class="steps" data-psteps="' + mode.id + '">';
+      html += '<button type="button" class="step is-base" data-pmode="' + mode.id + '" data-step="0" aria-pressed="false" aria-expanded="false" aria-controls="plist-' + mode.id + '" style="--c:#1e6d60"><span class="no">0</span><span>' + E(RC.pantry.base.join('')) + '</span><span class="track"><span class="bar" style="display:block;width:' + (P.start / last * 100).toFixed(1) + '%"></span></span><span class="v small">' + P.start + ' 道</span></button>';
+      html += steps.map(function (s, i) {
+        var isArom = mode.id === 'with' && !!AROMATICS[s.name];
+        var cls = ' is-ranked' + (i === kneeIdx ? ' knee' : i > kneeIdx ? ' after' : '') + (isArom ? ' is-aromatic' : '');
+        var nameHtml = isArom
+          ? '<span class="step-name"><span>' + E(s.name) + '</span><em class="arom-tag">辛香</em></span>'
+          : '<span>' + E(s.name) + '</span>';
+        return '<button type="button" class="step' + cls + '" data-pmode="' + mode.id + '" data-step="' + (i + 1) + '" aria-pressed="false" aria-expanded="false" aria-controls="plist-' + mode.id + '" style="--c:#1e6d60"><span class="no">' + (i + 1) + '</span>' + nameHtml + '<span class="track"><span class="bar" style="display:block;width:' + (s.cum / last * 100).toFixed(1) + '%"></span></span><span class="v small">+' + s.new + '・' + s.cum + ' 道</span></button>';
       }).join('');
       html += '</div><p class="muted small" style="margin:8px 0 0">橘色是轉折點；之後每多買一樣，多做的菜就變少了。</p><div class="rlist" id="plist-' + mode.id + '" hidden></div>';
       html += '<h5 style="margin:14px 0 2px;font-size:.95rem">再補哪一種最划算？</h5><p class="muted small" style="margin:0">每個膠囊是「再補這一樣，能多做幾道菜」，點開看是哪些菜，再點一次可收合。</p>';

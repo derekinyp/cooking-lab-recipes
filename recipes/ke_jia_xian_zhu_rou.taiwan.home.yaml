@@ -23,7 +23,7 @@ recipe:
     level: C
     type: web
     accessed: '2026-12-03'
-    note: 主來源：五花肉 2 條以醬油露、蒜泥、米酒、黑胡椒、五香粉、鹽、雞粉、糖與水醃一天，蒸後烤或油炸至金黃，附白醋蒜泥沾醬。
+    note: 主來源：五花肉 2 條以醬油露、蒜泥、米酒、黑胡椒、五香粉、鹽、雞精、糖與水醃一天，蒸後烤或油炸至金黃，附白醋蒜泥沾醬。
   - id: S2
     title: 楊桃美食網〈客家鹹豬肉〉
     url: "https://www.ytower.com.tw/recipe/iframe-recipe.asp?seq=A02-614"
@@ -70,9 +70,9 @@ ingredients:
   qty: {value: 2, unit: tsp, raw_text: 鹽2小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 雞精1小匙, evidence: S1, status: sourced}
 - id: i_sugar
   concept: ing/white_sugar
   label: 糖
@@ -112,7 +112,7 @@ states:
 actions:
 - id: a1
   technique: tech/marinate
-  term: 五花肉用紙巾擦乾表面水分，與拌勻的醬油露、蒜泥、米酒、黑胡椒、五香粉、鹽、雞粉、糖、水一起抹勻，放進冰箱醃約一天。
+  term: 五花肉用紙巾擦乾表面水分，與拌勻的醬油露、蒜泥、米酒、黑胡椒、五香粉、鹽、雞精、糖、水一起抹勻，放進冰箱醃約一天。
   inputs: [i_pork, i_soy_sauce, i_garlic_grated, i_rice_wine, i_black_pepper, i_five_spice, i_salt, i_chicken_powder, i_sugar, i_water]
   outputs: [s_marinated]
   tool: tool/bowl

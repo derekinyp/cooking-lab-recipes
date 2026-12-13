@@ -73,7 +73,56 @@ interface IngredientRow {
   zh: string;
   alt_json: string;
   category: string;
+  slugs: Set<string>;
   n: number;
+}
+
+interface MergedPill {
+  ids: string[];
+  name: string;
+  slugs: Set<string>;
+  n: number;
+  note: string;
+}
+
+// 通用「同名合併」：同一清單裡 zh 相同的多個概念合併為單一膠囊，連結以逗號串接、道數取不重複聯集
+function mergeByName(
+  rows: Array<{ id: string; name: string; slugs: Set<string>; note?: string }>,
+  noteFn: (ids: string[]) => string
+): MergedPill[] {
+  const byName = new Map<string, { members: Array<{ id: string; count: number; note?: string }>; slugs: Set<string> }>();
+  for (const r of rows) {
+    if (r.slugs.size <= 0) continue;
+    let bucket = byName.get(r.name);
+    if (!bucket) {
+      bucket = { members: [], slugs: new Set<string>() };
+      byName.set(r.name, bucket);
+    }
+    if (!bucket.members.some((m) => m.id === r.id)) {
+      bucket.members.push({ id: r.id, count: r.slugs.size, note: r.note });
+    }
+    for (const s of r.slugs) bucket.slugs.add(s);
+  }
+  const out: MergedPill[] = [];
+  for (const [name, bucket] of byName.entries()) {
+    if (bucket.slugs.size <= 0) continue;
+    bucket.members.sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+    const ids = bucket.members.map((m) => m.id);
+    const firstNote = bucket.members.find((m) => m.note)?.note;
+    out.push({
+      ids,
+      name,
+      slugs: bucket.slugs,
+      n: bucket.slugs.size,
+      note: firstNote || noteFn(ids),
+    });
+  }
+  out.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'zh-Hant'));
+  return out;
+}
+
+function encodeIdList(ids: string[]): string {
+  return ids.map((id) => encodeURIComponent(id)).join(',');
 }
 
 function renderPillLink(href: string, label: string, count: number, note: string): string {
@@ -88,35 +137,41 @@ function renderPillLink(href: string, label: string, count: number, note: string
 async function loadIngredientCounts(env: Env): Promise<IngredientRow[]> {
   const res = await env.DB.prepare(
     `SELECT i.id AS id, i.zh AS zh, i.alt_json AS alt_json, i.category AS category,
-            COUNT(DISTINCT CASE WHEN r.slug IS NOT NULL THEN ri.recipe_slug END) AS n
+            GROUP_CONCAT(DISTINCT CASE WHEN r.slug IS NOT NULL THEN ri.recipe_slug END) AS slugs_csv
      FROM dim_ingredients i
      LEFT JOIN recipe_ingredients ri ON ri.concept_id = i.id
      LEFT JOIN recipes r ON r.slug = ri.recipe_slug AND r.is_published = 1 AND r.is_dish = 1
      WHERE i.alias_of IS NULL
      GROUP BY i.id, i.zh, i.alt_json, i.category`
-  ).all<IngredientRow>();
-  return res.results || [];
+  ).all<{ id: string; zh: string; alt_json: string; category: string; slugs_csv: string | null }>();
+  return (res.results || []).map((r) => {
+    const slugs = new Set<string>(r.slugs_csv ? r.slugs_csv.split(',').filter(Boolean) : []);
+    return { id: r.id, zh: r.zh, alt_json: r.alt_json, category: r.category, slugs, n: slugs.size };
+  });
 }
 
 function ingredientsSection(allIng: IngredientRow[]): string {
-  const byCat = new Map<string, Array<{ id: string; zh: string; n: number }>>();
+  const byCat = new Map<string, IngredientRow[]>();
   for (const r of allIng) {
     if (!CATEGORY_ORDER.includes(r.category) || HIDDEN_NAME.test(r.zh)) continue;
     if (!byCat.has(r.category)) byCat.set(r.category, []);
-    byCat.get(r.category)!.push({ id: r.id, zh: r.zh, n: r.n });
+    byCat.get(r.category)!.push(r);
   }
   const cards = CATEGORY_ORDER.filter((c) => byCat.has(c))
     .map((c) => {
       const list = byCat.get(c)!;
-      const used = list.filter((x) => x.n > 0);
-      used.sort((a, b) => b.n - a.n || a.zh.localeCompare(b.zh, 'zh-Hant'));
-      const reps = used.slice(0, 10);
+      const uniqueTotal = new Set(list.map((r) => r.zh)).size;
+      const merged = mergeByName(
+        list.map((r) => ({ id: r.id, name: r.zh, slugs: r.slugs })),
+        (ids) => ingredientNote(ids, c)
+      );
+      const reps = merged.slice(0, 10);
       if (!reps.length) return '';
       const chips = reps
-        .map((x) => renderPillLink(`/?ingredient=${encodeURIComponent(x.id)}`, x.zh, x.n, ingredientNote(x.id, c)))
+        .map((x) => renderPillLink(`/?ingredient=${encodeIdList(x.ids)}`, x.name, x.n, x.note))
         .join('');
       return `<article class="card bs-cat" data-cat="${esc(c)}">
-  <h3 class="h3 bs-cat-h">${esc(c)}<span class="bs-cat-n">${list.length} 種</span></h3>
+  <h3 class="h3 bs-cat-h">${esc(c)}<span class="bs-cat-n">${uniqueTotal} 種</span></h3>
   <p class="zd-small bs-cat-d">${esc(CATEGORY_NOTE[c] || '')}</p>
   <p class="bs-rep-h">代表食材（懸停看說明，點擊看相關食譜）</p>
   <ul class="bs-chips">${chips}</ul>
@@ -141,15 +196,19 @@ async function seasoningsSection(env: Env, allIng: IngredientRow[]): Promise<str
     data = {};
   }
 
-  // 建立中文名／別名 → dim_ingredients 對應表，取得精準代號與食譜道數
-  const byZh = new Map<string, IngredientRow>();
-  const byAlt = new Map<string, IngredientRow>();
+  // 建立中文名／別名 → dim_ingredients 對應表（保留所有同名概念供聯集合併）
+  const byZh = new Map<string, IngredientRow[]>();
+  const byAlt = new Map<string, IngredientRow[]>();
   for (const r of allIng) {
-    byZh.set(r.zh, r);
+    if (!byZh.has(r.zh)) byZh.set(r.zh, []);
+    byZh.get(r.zh)!.push(r);
     try {
       const alts = JSON.parse(r.alt_json || '[]') as string[];
       for (const a of alts) {
-        if (typeof a === 'string' && a && !byAlt.has(a)) byAlt.set(a, r);
+        if (typeof a === 'string' && a) {
+          if (!byAlt.has(a)) byAlt.set(a, []);
+          byAlt.get(a)!.push(r);
+        }
       }
     } catch {}
   }
@@ -159,22 +218,30 @@ async function seasoningsSection(env: Env, allIng: IngredientRow[]): Promise<str
     .map((s) => {
       const cards = s.groups
         .map((g) => {
-          const matched: Array<{ id: string; name: string; n: number; note: string }> = [];
+          const rawMatched: Array<{ id: string; name: string; slugs: Set<string>; note?: string }> = [];
           for (const it of g.items) {
             if (HIDDEN_NAME.test(it.name)) continue;
-            const hit = byZh.get(it.name) || byAlt.get(it.name);
-            if (!hit || hit.n <= 0) continue;
-            matched.push({
-              id: hit.id,
-              name: it.name,
-              n: hit.n,
-              note: seasoningNote(hit.id, it.composition, it.cn),
-            });
+            const hits = byZh.get(it.name) || byAlt.get(it.name) || [];
+            const activeHits = hits.filter((h) => h.n > 0);
+            if (!activeHits.length) continue;
+            const note = seasoningNote(
+              activeHits.map((h) => h.id),
+              it.composition,
+              it.cn
+            );
+            for (const hit of activeHits) {
+              rawMatched.push({
+                id: hit.id,
+                name: it.name,
+                slugs: hit.slugs,
+                note,
+              });
+            }
           }
+          const matched = mergeByName(rawMatched, (ids) => seasoningNote(ids));
           if (!matched.length) return '';
-          matched.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'zh-Hant'));
           const chips = matched
-            .map((x) => renderPillLink(`/?seasoning=${encodeURIComponent(x.id)}`, x.name, x.n, x.note))
+            .map((x) => renderPillLink(`/?seasoning=${encodeIdList(x.ids)}`, x.name, x.n, x.note))
             .join('');
           return `<article class="card bs-cat" id="${esc(g.id)}" data-sea-group="${esc(g.id)}">
   <h4 class="h3 bs-cat-h">${esc(g.title)}<span class="bs-cat-n">${matched.length} 種</span></h4>

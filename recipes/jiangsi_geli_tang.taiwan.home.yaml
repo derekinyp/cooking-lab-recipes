@@ -6,7 +6,7 @@ recipe:
   dish_concept: dish/jiangsi_geli_tang
   name: {zh_hant: 薑絲蛤蜊湯, zh_hans: 姜丝蛤蜊汤, en: Ginger and clam soup}
   variant: 台式家常版
-  summary: 蛤蜊泡水吐沙洗淨；水以中火煮開，下蛤蜊與薑絲續煮至再次滾開且蛤蜊打開，加鹽、米酒、鮮雞粉、白胡椒粉煮勻，熄火撒上蔥末的台式清湯。
+  summary: 蛤蜊泡水吐沙洗淨；水以中火煮開，下蛤蜊與薑絲續煮至再次滾開且蛤蜊打開，加鹽、米酒、鮮雞精、白胡椒粉煮勻，熄火撒上蔥末的台式清湯。
   cuisine:
     - {id: cuisine/taiwanese.home, basis: "主來源 M 為台灣平台中式家常一鍋到底湯品（#中式家常 #一鍋到底）（編者分類）", claim: primary, evidence: M}
     - {id: region/taiwan, basis: "主來源為台灣食譜平台楊桃美食網；平台本身不單獨證明料理地域歸屬，此為編者分類", claim: primary, evidence: M}
@@ -23,14 +23,14 @@ recipe:
       level: C
       type: web
       accessed: 2026-11-27
-      note: "主來源。材料：蛤蜊300公克、薑絲10公克、蔥末5公克、水600㏄；調味料：鹽1/4小匙、米酒1大匙、鮮雞粉少許、白胡椒粉少許。作法：1. 蛤蜊泡水吐沙後洗淨備用。2. 將水倒入鍋中以中火煮開，放入作法1和薑絲續煮至再次滾開且蛤蜊打開，加入所有調味料煮勻，熄火撒上蔥末即可。頁面標籤：#中式家常 #快速上桌 #30 分鐘內 #新手入門 #一鍋到底。"
+      note: "主來源。材料：蛤蜊300公克、薑絲10公克、蔥末5公克、水600㏄；調味料：鹽1/4小匙、米酒1大匙、鮮雞精少許、白胡椒粉少許。作法：1. 蛤蜊泡水吐沙後洗淨備用。2. 將水倒入鍋中以中火煮開，放入作法1和薑絲續煮至再次滾開且蛤蜊打開，加入所有調味料煮勻，熄火撒上蔥末即可。頁面標籤：#中式家常 #快速上桌 #30 分鐘內 #新手入門 #一鍋到底。"
     - id: S1
       title: "楊桃美食網〈薑絲蛤蜊湯(1)〉（出處《簡餐變好吃撇步大公開》）"
       url: https://www.ytower.com.tw/recipe/B02-0319
       level: C
       type: web
       accessed: 2026-11-27
-      note: "對照。材料：蛤蜊200公克、薑絲15公克、水600㏄；調味料：鹽1小匙、雞粉1小匙、米酒1大匙。作法：1. 蛤蜊泡水吐砂備用。2. 取鍋，放入作法1蛤蜊、薑絲、水煮至沸騰。3. 加入所有調味料拌勻即可。頁面標籤：#中式家常 #快速上桌 #30 分鐘內 #新手入門 #一鍋到底。"
+      note: "對照。材料：蛤蜊200公克、薑絲15公克、水600㏄；調味料：鹽1小匙、雞精1小匙、米酒1大匙。作法：1. 蛤蜊泡水吐砂備用。2. 取鍋，放入作法1蛤蜊、薑絲、水煮至沸騰。3. 加入所有調味料拌勻即可。頁面標籤：#中式家常 #快速上桌 #30 分鐘內 #新手入門 #一鍋到底。"
     - id: S2
       title: "Rasa Malaysia〈Ginger and Clam Soup〉（作者 Bee Yinn Low，2017-05-19 發布，2026-06-11 更新）"
       url: https://rasamalaysia.com/ginger-and-clam-soup/comment-page-3/
@@ -54,7 +54,7 @@ ingredients:
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 600, unit: ml, raw_text: "水600㏄", evidence: M, status: sourced, note: "M 原量；㏄ 照原文保留，等同毫升。此為煮湯用水"}}
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鹽1/4小匙", evidence: M, status: sourced}}
   - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 1, unit: tbsp, raw_text: "米酒1大匙", evidence: M, status: sourced}}
-  - {id: i_powder, concept: ing/chicken_powder, label: 鮮雞粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鮮雞粉少許", evidence: M, status: inferred, note: "M 原量；vocab ing/chicken_powder 中文名為雞粉，「鮮雞粉」為別名（見 D）；補寫依據：水 600 毫升煮成約 3 人份清湯，雞粉以一般家庭做法先加 1/4 小匙提鮮。", qualitative: 少許}}
+  - {id: i_powder, concept: ing/chicken_powder, label: 鮮雞精, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: "鮮雞精少許", evidence: M, status: inferred, note: "M 原量；vocab ing/chicken_powder 中文名為雞精，「鮮雞精」為別名（見 D）；補寫依據：水 600 毫升煮成約 3 人份清湯，雞精以一般家庭做法先加 1/4 小匙提鮮。", qualitative: 少許}}
   - {id: i_wp, concept: ing/white_pepper_powder, label: 白胡椒粉, role: 香料, qty: {value: 0.125, unit: tsp, raw_text: "白胡椒粉少許", evidence: M, status: inferred, note: 補寫依據：白胡椒粉以一般家庭做法先加 1/8 小匙提香，不蓋過蛤蜊味。, qualitative: 少許}}
 
 states:
@@ -117,7 +117,7 @@ actions:
     completion:
       - {observe: 湯的鹹度, target: 調味煮勻（M 作法2）, method: 試吃（判斷方式為推論，M 原文沒寫）, evidence: M}
       - {observe: 蔥末, target: 熄火後撒上蔥末（M 作法2）, method: 目測, evidence: M}
-    note: "米酒、鮮雞粉、白胡椒粉都在蛤蜊打開後才下（M 作法2）；蔥末在熄火後撒，不下鍋煮；補寫依據：調味後以小火煮約 30–60 秒讓味道混合，熄火撒蔥末。"
+    note: "米酒、鮮雞精、白胡椒粉都在蛤蜊打開後才下（M 作法2）；蔥末在熄火後撒，不下鍋煮；補寫依據：調味後以小火煮約 30–60 秒讓味道混合，熄火撒蔥末。"
 
     params:
       heat:

@@ -120,9 +120,9 @@ ingredients:
   qty: {value: 2, unit: tsp, raw_text: 糖2小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 雞粉1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 雞精1小匙, evidence: S1, status: sourced}
 - id: i_salt
   concept: ing/salt
   label: 鹽

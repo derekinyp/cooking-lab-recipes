@@ -38,6 +38,7 @@
   var META_CACHE_KEY = 'zd_mc_meta_cache_v1';
   var DISHES_CACHE_KEY = 'zd_mc_dishes_cache_v1';
   var CARDS_CACHE_KEY = 'zd_mc_cards_cache_v1';
+  var FRIDGE_DATA_CACHE_KEY = 'zd_mc_fridge_data_cache_v1';
   var FRIDGE_LS_KEY = 'zd_fridge_v2';
 
   var meta = ZDApp.store.json(META_CACHE_KEY, null);
@@ -46,7 +47,67 @@
   var lastMerged = null;
   var lastBoughtFreshKeys = [];
   var hideBought = false;
-  var cachedFridgeData = null;
+  var cachedFridgeData = ZDApp.store.json(FRIDGE_DATA_CACHE_KEY, null);
+  var fridgeItems = [];
+  var fridgeLoadedFromServer = false;
+
+  function readGuestFridgeItems() {
+    var arr = ZDApp.store.json(FRIDGE_LS_KEY, []);
+    return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+  }
+
+  function currentFridgeItems() {
+    if (ZDApp.isLoggedIn() || fridgeLoadedFromServer) return fridgeItems;
+    return readGuestFridgeItems();
+  }
+
+  // 若有同名調味料（例如 ing/chicken_powder 與 ing/chicken_bouillon 皆叫「雞精」），顯示前合併為一列，避免重複出現
+  function dedupeSameNameSeasonings(res) {
+    if (!res) return;
+    var shownNames = Object.create(null);
+    (res.groups || []).forEach(function (g) {
+      if (g.mode !== 1) return;
+      var byName = Object.create(null);
+      var mergedItems = [];
+      g.items.forEach(function (r) {
+        var existing = byName[r.name];
+        if (existing) {
+          existing.opt = existing.opt && r.opt;
+          (r.dishes || []).forEach(function (d) {
+            if (existing.dishes.indexOf(d) < 0) existing.dishes.push(d);
+          });
+        } else {
+          byName[r.name] = r;
+          mergedItems.push(r);
+          shownNames[r.name] = r;
+        }
+      });
+      g.items = mergedItems;
+    });
+    if (Array.isArray(res.staples)) {
+      var seenStaple = Object.create(null);
+      var cleanStaples = [];
+      res.staples.forEach(function (r) {
+        if (shownNames[r.name]) {
+          var target = shownNames[r.name];
+          (r.dishes || []).forEach(function (d) {
+            if (target.dishes.indexOf(d) < 0) target.dishes.push(d);
+          });
+          return;
+        }
+        if (seenStaple[r.name]) {
+          var prev = seenStaple[r.name];
+          (r.dishes || []).forEach(function (d) {
+            if (prev.dishes.indexOf(d) < 0) prev.dishes.push(d);
+          });
+          return;
+        }
+        seenStaple[r.name] = r;
+        cleanStaples.push(r);
+      });
+      res.staples = cleanStaples;
+    }
+  }
 
   function say(msg) {
     if (statusEl) statusEl.textContent = msg || '';
@@ -215,7 +276,12 @@
     });
 
     var merged = ZDApp.shopMerge(Z, meta, dishes, slugs, st.staples || {}, 0, dishPeople);
+    dedupeSameNameSeasonings(merged.res);
     lastMerged = merged;
+
+    var fridgeIndex = ZDApp.buildFridgeIndex
+      ? ZDApp.buildFridgeIndex(cachedFridgeData, currentFridgeItems())
+      : { concepts: {}, names: {}, count: 0 };
 
     if (scaleEl) {
       scaleEl.hidden = false;
@@ -237,13 +303,14 @@
           totalItems++;
           var isDone = !!boughtMap[r.ci];
           var fresh = isFreshItem(meta, g, r);
+          var inFridge = ZDApp.fridgeMatchRow ? ZDApp.fridgeMatchRow(fridgeIndex, merged.data, r) : false;
           if (isDone && fresh) {
             boughtFreshCount++;
             ZDApp.rowKeys(merged.data, r).forEach(function (k) {
               if (boughtFreshKeys.indexOf(k) < 0) boughtFreshKeys.push(k);
             });
           }
-          (isDone ? checked : unchecked).push({ r: r, checked: isDone, fresh: fresh });
+          (isDone ? checked : unchecked).push({ r: r, checked: isDone, fresh: fresh, inFridge: inFridge });
         });
 
         var ordered = unchecked.concat(checked);
@@ -260,12 +327,13 @@
               : '<span class="sl-for">用在：' + ZDApp.esc(r.dishes.join('、')) + '</span>';
             var amt = Z.amountText(merged.data, r);
             var rowHide = hideBought && isDone ? ' hidden' : '';
+            var fridgeBadge = entry.inFridge ? '<span class="sl-fridge-have">冰箱已有・請確認</span>' : '';
             return (
-              '<li class="sl-row' + (isDone ? ' is-bought' : '') + '" data-fresh="' + (entry.fresh ? '1' : '0') + '"' + rowHide + '>' +
+              '<li class="sl-row' + (isDone ? ' is-bought' : '') + (entry.inFridge ? ' is-in-fridge' : '') + '" data-fresh="' + (entry.fresh ? '1' : '0') + '"' + (entry.inFridge ? ' data-in-fridge="1"' : '') + rowHide + '>' +
               '<label>' +
               '<input type="checkbox" data-bought="' + ZDApp.esc(r.ci) + '"' + (isDone ? ' checked' : '') + '>' +
               '<span class="sl-name">' +
-              '<span class="sl-nm">' + ZDApp.esc(r.name + (r.opt ? '（可省）' : '')) + '</span>' +
+              '<span class="sl-nm-row"><span class="sl-nm">' + ZDApp.esc(r.name + (r.opt ? '（可省）' : '')) + '</span>' + fridgeBadge + '</span>' +
               sub +
               '</span>' +
               '</label>' +
@@ -520,6 +588,10 @@
         if (ZDApp.isLoggedIn()) {
           var res = await ZDApp.api('/api/fridge/restock', { method: 'POST', body: { keys: lastBoughtFreshKeys } });
           var added = res.added || [];
+          if (Array.isArray(res.items)) {
+            fridgeItems = res.items.slice();
+            fridgeLoadedFromServer = true;
+          }
           if (added.length) {
             ZDApp.fridgeTimes.touchMany(added);
             ZDApp.showToast('已收進家庭冰箱：' + added.join('、'), { actionLabel: '看清冰箱', actionHref: '/fridge' });
@@ -530,6 +602,7 @@
           if (!cachedFridgeData) {
             var frRes = await ZDApp.api('/api/fridge/state');
             cachedFridgeData = frRes && frRes.data ? frRes.data : null;
+            if (cachedFridgeData) ZDApp.store.set(FRIDGE_DATA_CACHE_KEY, JSON.stringify(cachedFridgeData));
           }
           if (!cachedFridgeData) throw new Error('暫時無法載入冰箱食材資料');
           var curItems = ZDApp.store.json(FRIDGE_LS_KEY, []);
@@ -630,11 +703,34 @@
     if (updatedDishes) saveDishCaches();
   }
 
+  async function loadFridgeState() {
+    var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
+    if (boot && boot.auth && boot.auth.authenticated && boot.fridge && Array.isArray(boot.fridge.items)) {
+      fridgeItems = boot.fridge.items.slice();
+      fridgeLoadedFromServer = true;
+    }
+    try {
+      var frRes = await ZDApp.api('/api/fridge/state');
+      if (frRes && frRes.data) {
+        cachedFridgeData = frRes.data;
+        ZDApp.store.set(FRIDGE_DATA_CACHE_KEY, JSON.stringify(cachedFridgeData));
+      }
+      if (frRes && (frRes.authenticated || ZDApp.isLoggedIn()) && Array.isArray(frRes.items)) {
+        fridgeItems = frRes.items.slice();
+        fridgeLoadedFromServer = true;
+      }
+    } catch (e) {}
+  }
+
   async function init() {
     try {
-      // 若 Worker 已內嵌 #zd-boot，第一時間同步渲染，不先空白再跳
+      // 若 Worker 已內嵌 #zd-boot，第一時間同步渲染（含冰箱狀態），不先空白再跳
       var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
       if (boot && boot.auth && boot.auth.authenticated) {
+        if (boot.fridge && Array.isArray(boot.fridge.items)) {
+          fridgeItems = boot.fridge.items.slice();
+          fridgeLoadedFromServer = true;
+        }
         syncHeaderAndBootDishes();
         renderAll(ZDApp.menuCard.get());
       }
@@ -642,14 +738,18 @@
       await ZDApp.menuCard.ready();
       syncHeaderAndBootDishes();
 
-      // 先嘗試抓最新 shopping_meta，離線時沿用 localStorage 快取
-      try {
-        var freshMeta = await ZDApp.api('/api/shopping/meta');
-        if (freshMeta && freshMeta.cats) {
-          meta = freshMeta;
-          ZDApp.store.set(META_CACHE_KEY, JSON.stringify(meta));
-        }
-      } catch (e) {}
+      // 並行抓最新 shopping_meta 與冰箱資料／庫存（離線時沿用 localStorage 快取）
+      await Promise.all([
+        ZDApp.api('/api/shopping/meta')
+          .then(function (freshMeta) {
+            if (freshMeta && freshMeta.cats) {
+              meta = freshMeta;
+              ZDApp.store.set(META_CACHE_KEY, JSON.stringify(meta));
+            }
+          })
+          .catch(function () {}),
+        loadFridgeState(),
+      ]);
 
       var st = ZDApp.menuCard.get();
       await ensureDishData(st.slugs || []);

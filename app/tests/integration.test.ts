@@ -556,6 +556,19 @@ async function runTests() {
     assert.ok(rSea.json.total > 0, 'seasoning=ing/soy_sauce 應查到 > 0 道');
     assert.equal(rSea.json.appliedFilters[0].label, '醬油');
 
+    // 多 id 逗號 OR 聯集篩選（雞精：chicken_powder + chicken_bouillon）與 /explore/basics 合併膠囊道數一致
+    const rChicken = await req('GET', '/api/recipes?seasoning=' + encodeURIComponent('ing/chicken_powder') + ',' + encodeURIComponent('ing/chicken_bouillon'));
+    assert.equal(rChicken.status, 200);
+    assert.equal(rChicken.json.total, 29, '雞精聯集（chicken_powder + chicken_bouillon）應為 29 道，實得 ' + rChicken.json.total);
+    assert.equal(rChicken.json.appliedFilters.length, 1);
+    assert.equal(rChicken.json.appliedFilters[0].label, '雞精', 'appliedFilters 應只顯示一次「雞精」');
+    const basicsHtml = (await req('GET', '/explore/basics')).text;
+    assert.ok(!basicsHtml.includes('雞粉'), '/explore/basics 不應出現「雞粉」');
+    assert.ok(basicsHtml.includes('data-bs-title="雞精"'), '/explore/basics 應包含合併後的「雞精」膠囊');
+    const chickenPillMatches = [...basicsHtml.matchAll(/data-bs-title="雞精"[^>]*data-bs-count="(\d+)"/g)];
+    assert.equal(chickenPillMatches.length, 1, '/explore/basics 應只有 1 顆合併後的「雞精」膠囊');
+    assert.equal(Number(chickenPillMatches[0][1]), rChicken.json.total, '「雞精」膠囊道數應與首頁篩選道數相等');
+
     const rTech = await req('GET', '/api/recipes?technique=' + encodeURIComponent('tech/stir_fry'));
     assert.equal(rTech.status, 200);
     assert.ok(rTech.json.total > 0, 'technique=tech/stir_fry 應查到 > 0 道');
@@ -658,12 +671,12 @@ async function runTests() {
       assert.ok((ra.headers.get('cache-control') || '').includes('no-store'), `${apiPath} 必須 no-store`);
     }
 
-    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-4 且 precache 檔案全存在
+    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-5 且 precache 檔案全存在
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200, '/sw.js 應回 200');
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'), '/sw.js content-type 應為 application/javascript');
     assert.equal(sw.headers.get('cache-control'), 'no-cache', '/sw.js Cache-Control 應為 no-cache');
-    assert.ok(sw.text.includes("zd-v2-polish-4"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-4');
+    assert.ok(sw.text.includes("zd-v2-polish-5"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-5');
     assert.ok(sw.text.includes('CACHE_VERSION') && sw.text.includes('skipWaiting') && sw.text.includes('clients.claim'), '/sw.js 缺核心生命週期');
     const preUrls = [...sw.text.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]).filter((u) => u !== '/api/' && u !== '/sw.js' && u !== '/account' && u !== '/app/' && u !== '/assets/' && u !== '/explore/');
     for (const u of preUrls) {

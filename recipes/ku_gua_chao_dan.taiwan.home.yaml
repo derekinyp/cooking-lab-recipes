@@ -11,7 +11,7 @@ recipe:
   variant: 台式家常版
   summary: 苦瓜先抓鹽去苦，再與炒至八分熟的蛋一起拌炒，清苦回甘、蛋香軟嫩。
   cuisine:
-  - {id: cuisine/taiwanese.home, basis: 以苦瓜、雞蛋與蒜末家常拌炒，調味只用雞粉，屬台灣家庭日常菜, claim: primary, evidence: S1}
+  - {id: cuisine/taiwanese.home, basis: 以苦瓜、雞蛋與蒜末家常拌炒，調味只用雞精，屬台灣家庭日常菜, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 主來源為台灣食譜網站的家庭版本, claim: primary, evidence: S1}
   servings: {value: 2, status: inferred, note: 補寫依據：苦瓜 1 條約 300 公克，依蔬菜每人份 100–150 公克估算，約 2 人份。}
   status: cross_checked
@@ -22,7 +22,7 @@ recipe:
     level: C
     type: web
     accessed: '2026-12-03'
-    note: 主來源；份量與步驟均依此份，材料為苦瓜 1 條、雞蛋 3 顆、蒜頭 3 顆、雞粉少許。
+    note: 主來源；份量與步驟均依此份，材料為苦瓜 1 條、雞蛋 3 顆、蒜頭 3 顆、雞精少許。
   - id: S2
     title: Cookpad 台灣〈苦瓜炒蛋〉
     url: "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/23857202"
@@ -49,9 +49,9 @@ ingredients:
   qty: {value: 3, unit: clove, raw_text: 蒜頭 3 顆, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞粉 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，換算約 1/4 小匙。}
+  qty: {value: 0.25, unit: tsp, qualitative: 少許, raw_text: 雞精 少許, evidence: S1, status: inferred, note: 補寫依據：來源只寫少許，換算約 1/4 小匙。}
 - id: i_salt
   concept: ing/salt
   label: 鹽巴
@@ -136,7 +136,7 @@ actions:
   note: 補寫依據：來源未記炒苦瓜的火力與時間；炒青菜依常識以中大火 120–180 秒。
 - id: a7
   technique: tech/combine
-  term: 倒回蛋拌炒，以雞粉調味
+  term: 倒回蛋拌炒，以雞精調味
   inputs: [s_melon_stirred, s_egg_soft, i_chicken_powder]
   outputs: [s_final]
   tool: tool/wok
@@ -145,7 +145,7 @@ actions:
     duration: {min_s: 60, max_s: 90, raw: null, is_guide: true, status: inferred}
   completion:
   - {observe: 蛋與苦瓜, target: 拌勻、蛋全熟且苦瓜翠綠, method: 目測與試吃}
-  note: 補寫依據：來源只寫拌勻並以雞粉調味即可，未記火力與時間；拌炒依常識以中火 60–90 秒，蛋熟為準。
+  note: 補寫依據：來源只寫拌勻並以雞精調味即可，未記火力與時間；拌炒依常識以中火 60–90 秒，蛋熟為準。
 serving:
   completion:
   - {observe: 上桌溫度與時限, target: 現炒趁熱上桌，當餐吃完, method: null, evidence: null, note: 補寫依據：家常熱炒現做現吃，放久苦瓜會出水變軟。}

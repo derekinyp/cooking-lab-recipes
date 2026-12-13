@@ -24,6 +24,7 @@
     page: 1,
     total: 0,
     loaded: 0,
+    lastBatchCount: 0,
     hasMore: true,
     loading: false,
     reqSeq: 0,
@@ -235,10 +236,12 @@
       }
       ZDApp.syncMenuButtons(grid);
 
+      var batchCount = (data.items || []).length;
       state.page = data.page || pageNum;
       state.total = data.total || 0;
-      state.loaded = append ? state.loaded + (data.items || []).length : (data.items || []).length;
-      state.hasMore = Boolean(data.hasMore) && state.loaded < state.total && (data.items || []).length > 0;
+      state.loaded = append ? state.loaded + batchCount : batchCount;
+      state.lastBatchCount = batchCount;
+      state.hasMore = Boolean(data.hasMore) && state.loaded < state.total && batchCount > 0;
       state.appliedMeta = Array.isArray(data.appliedFilters) ? data.appliedFilters : [];
       state.loading = false;
 
@@ -267,8 +270,11 @@
       });
 
       updateFeedStatus();
-      // 若剛載完但哨兵仍在視口附近（例如高螢幕且首頁卡片不多），再檢查一次是否需要續載
-      if (state.hasMore) checkScrollFallback();
+      updatePreloadObserver();
+      // 若使用者已捲動至預載門檻附近或哨兵已進入視口，立即續載下一批
+      if (state.hasMore && (window.scrollY > 0 || (sentinelEl && sentinelEl.getBoundingClientRect().top <= window.innerHeight))) {
+        checkScrollFallback();
+      }
     } catch (e) {
       if (seq !== state.reqSeq) return;
       state.loading = false;
@@ -280,8 +286,13 @@
   function resetAndRun(pushUrl) {
     state.page = 1;
     state.loaded = 0;
+    state.lastBatchCount = 0;
     state.hasMore = true;
     state.loading = false;
+    if (io && observedCard) {
+      io.unobserve(observedCard);
+      observedCard = null;
+    }
     return fetchPage(1, false, pushUrl);
   }
 
@@ -290,18 +301,54 @@
     fetchPage(state.page + 1, true, false);
   }
 
-  function checkScrollFallback() {
-    if (!sentinelEl || state.loading || !state.hasMore) return;
-    var rect = sentinelEl.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 320) {
-      loadNext();
+  // 取得背景預載目標卡：定位在最新一批已載卡片約一半的位置，讓使用者滑到約 50% 就提前抓下一批
+  function getPreloadTarget() {
+    var cards = grid.children;
+    if (!cards.length) return null;
+    var batchLen = state.lastBatchCount > 0 ? state.lastBatchCount : Math.min(PAGE_SIZE, cards.length);
+    var offset = Math.max(1, Math.ceil(batchLen / 2));
+    var idx = Math.max(0, cards.length - offset);
+    return cards[idx] || null;
+  }
+
+  var io = null;
+  var observedCard = null;
+  function updatePreloadObserver() {
+    if (!io) return;
+    if (observedCard) {
+      io.unobserve(observedCard);
+      observedCard = null;
+    }
+    if (!state.hasMore) return;
+    var target = getPreloadTarget();
+    if (target) {
+      observedCard = target;
+      io.observe(target);
     }
   }
 
-  // Infinite Scroll：優先使用 IntersectionObserver，不支援時退回 scroll 事件
+  function checkScrollFallback() {
+    if (state.loading || !state.hasMore) return;
+    var target = getPreloadTarget();
+    if (target) {
+      var trect = target.getBoundingClientRect();
+      if (trect.top <= window.innerHeight + 200) {
+        loadNext();
+        return;
+      }
+    }
+    if (sentinelEl) {
+      var rect = sentinelEl.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 600) {
+        loadNext();
+      }
+    }
+  }
+
+  // Infinite Scroll：以 IntersectionObserver 監看倒數約一半卡片位置＋底部哨兵，並輔以 scroll 檢查
   if (sentinelEl) {
     if (typeof IntersectionObserver === 'function') {
-      var io = new IntersectionObserver(
+      io = new IntersectionObserver(
         function (entries) {
           for (var i = 0; i < entries.length; i++) {
             if (entries[i].isIntersecting) {
@@ -310,7 +357,7 @@
             }
           }
         },
-        { rootMargin: '320px 0px' }
+        { rootMargin: '0px 0px 200px 0px' }
       );
       io.observe(sentinelEl);
     }

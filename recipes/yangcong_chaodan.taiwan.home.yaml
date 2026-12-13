@@ -9,7 +9,7 @@ recipe:
     zh_hans: 洋葱炒蛋
     en: "Onion and Egg Stir-Fry, Taiwanese Home Style"
   variant: 台式家常版
-  summary: 洋蔥切粗絲炒軟，拌入先炒至凝固的蛋塊，以鹽、雞粉與黑胡椒調味，鹹香帶甜，是平日快速上桌的配飯菜。
+  summary: 洋蔥切粗絲炒軟，拌入先炒至凝固的蛋塊，以鹽、雞精與黑胡椒調味，鹹香帶甜，是平日快速上桌的配飯菜。
   cuisine:
   - {id: cuisine/taiwanese.home, basis: 洋蔥與蛋分開炒再合拌的台式家常熱炒, claim: primary, evidence: S1}
   - {id: region/taiwan, basis: 台灣美食網站收錄的家庭常備菜, claim: primary, evidence: S1}
@@ -47,9 +47,9 @@ ingredients:
   qty: {value: 0.5, unit: tsp, raw_text: 鹽1/2小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_bouillon_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.5, unit: tsp, raw_text: 雞粉1/2小匙, evidence: S1, status: sourced}
+  qty: {value: 0.5, unit: tsp, raw_text: 雞精1/2小匙, evidence: S1, status: sourced}
 - id: i_black_pepper
   concept: ing/black_pepper
   label: 黑胡椒粉
@@ -111,7 +111,7 @@ actions:
   note: 補寫依據：來源未寫火力與時間，依炒洋蔥至軟常用中大火 120–180 秒補寫。
 - id: a5
   technique: tech/stir_fry
-  term: 加入水 2 大匙與鹽、雞粉、黑胡椒粉拌炒，再放回炒蛋拌勻
+  term: 加入水 2 大匙與鹽、雞精、黑胡椒粉拌炒，再放回炒蛋拌勻
   inputs: [s_onion_cooked, s_egg_cooked, i_water, i_salt, i_chicken_powder, i_black_pepper]
   outputs: [s_final]
   tool: tool/wok

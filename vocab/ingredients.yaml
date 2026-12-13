@@ -117,7 +117,7 @@ concepts:
   - {id: ing/salted_egg_yolk, zh: 鹹蛋黃, alt: [鹹鴨蛋黃], note: "粥 2026-11-21"}
   - {id: ing/bok_choy, zh: 青江菜, alt: [湯匙菜], note: "粥 2026-11-21"}
   - {id: ing/pork_sliced, zh: 豬肉片, alt: [火鍋肉片, 瘦肉片], note: "粥 2026-11-21；部位未指定"}
-  - {id: ing/chicken_powder, zh: 雞粉, alt: [], note: "粥 2026-11-21"}
+  - {id: ing/chicken_powder, zh: 雞精, alt: [雞粉], note: "粥 2026-11-21"}
   - {id: ing/shiitake_fresh, zh: 鮮香菇, alt: [], note: "粥 2026-11-21"}
   # ── P2 白醬義大利麵 B 版（愛料理雞肉蘑菇，2026-11-21）──
   - {id: ing/chicken_breast, zh: 雞胸肉, alt: [雞胸], broader: ing/chicken_thigh_breast, note: "P2 白醬義大利麵 B 版"}

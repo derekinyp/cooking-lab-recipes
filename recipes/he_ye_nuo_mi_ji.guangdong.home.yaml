@@ -76,12 +76,12 @@ ingredients:
   concept: ing/salt
   label: 鹽
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞精 各1小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder_1
   concept: ing/chicken_powder
-  label: 鮮雞粉
+  label: 鮮雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞精 各1小匙, evidence: S1, status: sourced}
 - id: i_sugar_1
   concept: ing/white_sugar
   label: 糖
@@ -116,12 +116,12 @@ ingredients:
   concept: ing/salt
   label: 鹽
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞精 各1小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder_2
   concept: ing/chicken_powder
-  label: 鮮雞粉
+  label: 鮮雞精
   role: 調料
-  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞粉 各1小匙, evidence: S1, status: sourced}
+  qty: {value: 1, unit: tsp, raw_text: 鹽、鮮雞精 各1小匙, evidence: S1, status: sourced}
 - id: i_sugar_2
   concept: ing/white_sugar
   label: 糖

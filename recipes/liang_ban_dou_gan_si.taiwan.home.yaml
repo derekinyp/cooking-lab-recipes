@@ -24,7 +24,7 @@ ingredients:
 - {id: i_chili, concept: ing/chili_fresh, label: 辣椒絲, role: 香料, optional: true, qty: {value: 10, unit: g, raw_text: "辣椒絲10公克", evidence: S1, status: sourced}, note: "來源預設拌入；家常預設不辣，改為另放小碟自取。"}
 - {id: i_garlic, concept: ing/garlic, label: 蒜末, role: 香料, qty: {value: 10, unit: g, raw_text: 蒜末10公克, evidence: S1, status: sourced}}
 - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}}
-- {id: i_chicken_powder, concept: ing/chicken_powder, label: 雞粉, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}}
+- {id: i_chicken_powder, concept: ing/chicken_powder, label: 雞精, role: 調料, qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4小匙, evidence: S1, status: sourced}}
 - {id: i_sugar, concept: ing/white_sugar, label: 細砂糖, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: 細砂糖1/2小匙, evidence: S1, status: sourced}}
 - {id: i_vinegar, concept: ing/white_vinegar, label: 白醋, role: 調料, qty: {value: 1, unit: tsp, raw_text: 白醋1小匙, evidence: S1, status: sourced}}
 - {id: i_sesame_oil, concept: ing/sesame_oil, label: 香油, role: 油脂, qty: {value: 1, unit: tbsp, raw_text: 香油1大匙, evidence: S1, status: sourced}}
@@ -69,7 +69,7 @@ actions:
   note: "補寫依據：來源寫汆燙一下、未給秒數，依汆燙常識取 20–40 秒，避免久燙變軟。"
 - id: a4
   technique: tech/liangban
-  term: "取一個大碗，放入燙好的豆干絲、蔬菜、蒜末、鹽、雞粉、細砂糖、白醋與香油，拌勻。"
+  term: "取一個大碗，放入燙好的豆干絲、蔬菜、蒜末、鹽、雞精、細砂糖、白醋與香油，拌勻。"
   inputs: [s_tofu_blanched, s_veg_blanched, i_garlic, i_salt, i_chicken_powder, i_sugar, i_vinegar, i_sesame_oil]
   outputs: [s_seasoned]
   tool: tool/bowl

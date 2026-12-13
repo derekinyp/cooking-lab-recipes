@@ -51,7 +51,7 @@ ingredients:
   concept: ing/stock_light
   label: 高湯
   role: 液體
-  qty: {value: 700, unit: ml, raw_text: 高湯700ＣＣ, evidence: S1, status: sourced, note: 補寫依據：家中沒有現成高湯時，可用 700 毫升清水加上來源列的一點雞粉調成。}
+  qty: {value: 700, unit: ml, raw_text: 高湯700ＣＣ, evidence: S1, status: sourced, note: 補寫依據：家中沒有現成高湯時，可用 700 毫升清水加上來源列的一點雞精調成。}
 - id: i_fried_shallot
   concept: ing/fried_shallot
   label: 油蔥酥
@@ -69,9 +69,9 @@ ingredients:
   qty: {value: 0.25, unit: tsp, raw_text: 鹽1/4小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+  qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4小匙, evidence: S1, status: sourced}
 - id: i_rock_sugar
   concept: ing/rock_sugar
   label: 冰糖
@@ -113,7 +113,7 @@ actions:
   note: 補寫依據：來源只寫「汆燙一下」，依汆燙常識補為大火 1–2 分鐘，燙太久會變硬。
 - id: a3
   technique: tech/simmer
-  term: 高湯煮滾後下豬血，再次滾起後加入鹽、雞粉、冰糖與白胡椒粉煮入味
+  term: 高湯煮滾後下豬血，再次滾起後加入鹽、雞精、冰糖與白胡椒粉煮入味
   inputs: [i_stock, s_blanched, i_salt, i_chicken_powder, i_rock_sugar, i_pepper]
   outputs: [s_soup]
   tool: tool/stock_pot

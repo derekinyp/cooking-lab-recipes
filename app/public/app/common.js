@@ -377,6 +377,99 @@
     return keys;
   }
 
+  // ---------------- 冰箱食材正規化與比對（供 /menu 採買清單比對「冰箱已有」，不影響 /fridge 輸出） ----------------
+  var FRIDGE_SYNONYM_GROUPS = [
+    { names: ['蒜', '蒜頭', '大蒜', '蒜瓣', '蒜仁', '蒜末', '蒜泥'], keys: ['ing/garlic', 'ing/garlic_minced', 'ing/garlic_paste'] },
+    { names: ['蔥', '青蔥', '青葱', '葱', '蔥段', '蔥花', '蔥白', '蔥綠'], keys: ['ing/scallion', 'ing/scallion_white', 'ing/scallion_green', 'ing/green_onion'] },
+    { names: ['薑', '姜', '生薑', '老薑', '嫩薑', '子薑', '薑片', '薑絲', '薑末'], keys: ['ing/ginger', 'ing/old_ginger', 'ing/tender_ginger', 'ing/ginger_slice', 'ing/ginger_shred'] },
+    { names: ['辣椒', '紅辣椒', '生辣椒', '新鮮辣椒', '朝天椒'], keys: ['ing/chili_fresh'] },
+    { names: ['番茄', '蕃茄', '牛番茄', '西紅柿'], keys: ['ing/tomato'] },
+    { names: ['紅蘿蔔', '胡蘿蔔'], keys: ['ing/carrot'] },
+    { names: ['馬鈴薯', '洋芋', '土豆'], keys: ['ing/potato'] },
+    { names: ['高麗菜', '甘藍', '捲心菜'], keys: ['ing/cabbage'] },
+    { names: ['大白菜', '包心白菜', '山東白菜', '白菜'], keys: ['ing/napa_cabbage'] },
+    { names: ['雞蛋', '蛋'], keys: ['ing/egg', 'ing/egg_yolk', 'ing/egg_white', 'ing/boiled_egg', 'ing/poached_egg'] },
+    { names: ['五花肉', '三層肉', '豬五花'], keys: ['ing/pork_belly'] },
+    { names: ['豆腐', '板豆腐', '嫩豆腐', '石膏豆腐', '老豆腐', '大豆腐'], keys: ['ing/tofu', 'ing/firm_tofu', 'ing/silken_tofu', 'ing/tofu_gypsum', 'ing/grilled_tofu'] },
+  ];
+
+  function normIngName(s) {
+    if (root.ZDFridge && typeof root.ZDFridge.norm === 'function') return root.ZDFridge.norm(s);
+    return String(s || '').replace(/\s+/g, '').toLowerCase();
+  }
+
+  function buildFridgeIndex(fdata, fridgeNames) {
+    var haveConcepts = Object.create(null);
+    var haveNames = Object.create(null);
+    var list = Array.isArray(fridgeNames) ? fridgeNames : [];
+    if (!list.length) return { concepts: haveConcepts, names: haveNames, count: 0 };
+
+    var entryByNorm = Object.create(null);
+    if (fdata && Array.isArray(fdata.entries)) {
+      fdata.entries.forEach(function (e) {
+        if (!e || !e.n) return;
+        var all = [e.n].concat(Array.isArray(e.a) ? e.a : []);
+        all.forEach(function (nm) {
+          var k = normIngName(nm);
+          if (!k) return;
+          if (!entryByNorm[k]) entryByNorm[k] = [];
+          entryByNorm[k].push(e);
+        });
+      });
+    }
+    var conByNorm = Object.create(null);
+    if (fdata && Array.isArray(fdata.con)) {
+      fdata.con.forEach(function (c) {
+        if (!c || !c.n || !c.k) return;
+        var k = normIngName(c.n);
+        if (!k) return;
+        if (!conByNorm[k]) conByNorm[k] = [];
+        conByNorm[k].push(c.k);
+      });
+    }
+
+    list.forEach(function (raw) {
+      var q = normIngName(raw);
+      if (!q) return;
+      haveNames[q] = true;
+
+      var matchedEntries = entryByNorm[q];
+      if (matchedEntries) {
+        matchedEntries.forEach(function (e) {
+          haveNames[normIngName(e.n)] = true;
+          (e.a || []).forEach(function (a) { haveNames[normIngName(a)] = true; });
+          (e.cv || []).forEach(function (cid) { haveConcepts[cid] = true; });
+        });
+      }
+
+      var matchedCons = conByNorm[q];
+      if (matchedCons) {
+        matchedCons.forEach(function (cid) { haveConcepts[cid] = true; });
+      }
+
+      FRIDGE_SYNONYM_GROUPS.forEach(function (grp) {
+        var hit = grp.names.some(function (nm) { return normIngName(nm) === q; });
+        if (hit) {
+          grp.names.forEach(function (nm) { haveNames[normIngName(nm)] = true; });
+          grp.keys.forEach(function (cid) { haveConcepts[cid] = true; });
+        }
+      });
+    });
+
+    return { concepts: haveConcepts, names: haveNames, count: list.length };
+  }
+
+  function fridgeMatchRow(index, metaData, row) {
+    if (!index || !index.count || !row) return false;
+    var keys = rowKeys(metaData, row);
+    for (var i = 0; i < keys.length; i++) {
+      if (index.concepts[keys[i]]) return true;
+    }
+    var nm = normIngName(row.name);
+    if (nm && index.names[nm]) return true;
+    return false;
+  }
+
   // ---------------- 冰箱入庫時間（獨立 key，與舊 localStorage／同步 API 完全向下相容） ----------------
   var FRIDGE_TIME_KEY = 'zd_fridge_times_v1';
   var fridgeTimes = {
@@ -918,6 +1011,9 @@
     syncSnap: syncSnap,
     shopMerge: shopMerge,
     rowKeys: rowKeys,
+    normIngName: normIngName,
+    buildFridgeIndex: buildFridgeIndex,
+    fridgeMatchRow: fridgeMatchRow,
     menuCard: menuCard,
     favLocal: favLocal,
     fridgeTimes: fridgeTimes,

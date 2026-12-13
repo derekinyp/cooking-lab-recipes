@@ -105,7 +105,7 @@ ingredients:
   qty: {value: 150, unit: ml, raw_text: Water 150 mL, evidence: S1, status: sourced}
 - id: i_bouillon
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
   qty: {value: 2, unit: tsp, raw_text: Lee Kum Kee Chicken Bouillon Powder 2 tsp, evidence: S1, status: sourced}
 - id: i_sugar
@@ -185,7 +185,7 @@ actions:
   note: 補寫依據：來源只寫炒到香，未寫火力與時間，依爆香常識以中火 1–2 分鐘。
 - id: a4
   technique: tech/combine
-  term: 關火，把在來米粉、雞粉、砂糖、鹽與白胡椒粉分次撒入煮好的蘿蔔料，邊拌邊加水，拌成沒有粉粒的粉漿
+  term: 關火，把在來米粉、雞精、砂糖、鹽與白胡椒粉分次撒入煮好的蘿蔔料，邊拌邊加水，拌成沒有粉粒的粉漿
   inputs: [s_turnip_cooked, s_filling, i_rice_flour, i_water, i_bouillon, i_sugar, i_salt, i_white_pepper]
   outputs: [s_batter]
   tool: tool/wok

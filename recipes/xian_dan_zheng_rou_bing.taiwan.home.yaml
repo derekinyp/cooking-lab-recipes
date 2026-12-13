@@ -74,9 +74,9 @@ ingredients:
   qty: {value: 0.25, unit: tsp, raw_text: 糖1/4小匙, evidence: S1, status: sourced}
 - id: i_chicken_powder
   concept: ing/chicken_powder
-  label: 雞粉
+  label: 雞精
   role: 調料
-  qty: {value: 0.25, unit: tsp, raw_text: 雞粉1/4小匙, evidence: S1, status: sourced}
+  qty: {value: 0.25, unit: tsp, raw_text: 雞精1/4小匙, evidence: S1, status: sourced}
 states:
 - {id: s_salted_egg_chopped, label: 切碎的鹹蛋, role: intermediate}
 - {id: s_yolk_whole, label: 完整鹹蛋黃, role: intermediate}
@@ -96,7 +96,7 @@ actions:
   note: 補寫依據：來源未寫處理時間，依一般家庭備料抓約2分鐘；切碎的鹹蛋和完整蛋黃分開放，後面才好分別使用。
 - id: a2
   technique: tech/combine
-  term: 豬絞肉、切碎的鹹蛋、蒜末、蔥末與蠔油、米酒、糖、雞粉同方向拌到帶黏性。
+  term: 豬絞肉、切碎的鹹蛋、蒜末、蔥末與蠔油、米酒、糖、雞精同方向拌到帶黏性。
   inputs: [i_pork, s_salted_egg_chopped, i_garlic, i_scallion_chopped, i_oyster_sauce, i_rice_wine, i_sugar, i_chicken_powder]
   outputs: [s_pork_mixture]
   tool: tool/bowl

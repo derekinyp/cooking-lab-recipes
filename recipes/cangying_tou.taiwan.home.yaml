@@ -26,7 +26,7 @@ recipe:
       level: C
       type: web
       accessed: 2026-11-27
-      note: "主來源。材料：絞肉100公克、韭菜花200公克、蒜末30公克、豆豉50公克、辣椒片30公克；調味料：鹽1/2小匙、糖1小匙、水60㏄、雞粉1小匙、米酒1/2小匙、醬油1小匙、香油適量；油2大匙；步驟3 大火炒至收汁；頁面標籤 #中式家常 #快速上桌 #30 分鐘內 #一鍋到底。頁面標註出處為出版書《點菜率最高的聚餐下飯菜》，該書本身未親自開啟，故來源層級記網頁 C。"
+      note: "主來源。材料：絞肉100公克、韭菜花200公克、蒜末30公克、豆豉50公克、辣椒片30公克；調味料：鹽1/2小匙、糖1小匙、水60㏄、雞精1小匙、米酒1/2小匙、醬油1小匙、香油適量；油2大匙；步驟3 大火炒至收汁；頁面標籤 #中式家常 #快速上桌 #30 分鐘內 #一鍋到底。頁面標註出處為出版書《點菜率最高的聚餐下飯菜》，該書本身未親自開啟，故來源層級記網頁 C。"
     - id: S1
       title: "楊桃美食網〈蒼蠅頭(7)〉"
       url: https://www.ytower.com.tw/recipe/F02-0751
@@ -60,7 +60,7 @@ ingredients:
   - {id: i_salt, concept: ing/salt, label: 鹽, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "鹽1/2小匙", evidence: M, status: sourced}}
   - {id: i_sugar, concept: ing/white_sugar, label: 糖, role: 調料, qty: {value: 1, unit: tsp, raw_text: "糖1小匙", evidence: M, status: sourced}}
   - {id: i_water, concept: ing/water, label: 水, role: 液體, qty: {value: 60, unit: ml, raw_text: "水60㏄", evidence: M, status: sourced, note: "原文單位 ㏄，對應單位 id ml；未另行換算"}}
-  - {id: i_powder, concept: ing/chicken_powder, label: 雞粉, role: 調料, qty: {value: 1, unit: tsp, raw_text: "雞粉1小匙", evidence: M, status: sourced}}
+  - {id: i_powder, concept: ing/chicken_powder, label: 雞精, role: 調料, qty: {value: 1, unit: tsp, raw_text: "雞精1小匙", evidence: M, status: sourced}}
   - {id: i_wine, concept: ing/cooking_wine, label: 米酒, role: 調料, qty: {value: 0.5, unit: tsp, raw_text: "米酒1/2小匙", evidence: M, status: sourced}}
   - {id: i_soy, concept: ing/soy_sauce, label: 醬油, role: 調料, qty: {value: 1, unit: tsp, raw_text: "醬油1小匙", evidence: M, status: sourced}}
   - {id: i_sesame, concept: ing/sesame_oil, label: 香油, role: 調料, optional: true, qty: {value: 1, unit: tsp, raw_text: "香油適量", evidence: M, status: inferred, note: 補寫依據：一般家庭做法以 1 小匙香油提香，少量淋入即可。, qualitative: 適量}}

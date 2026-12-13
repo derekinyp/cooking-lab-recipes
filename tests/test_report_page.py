@@ -201,7 +201,7 @@ with sync_playwright() as p:
         ok(sec14.locator('button, details, input, select').count() == 0, f'{label}: 新區塊不應有互動元件')
         w, n = f14['variants']['with'], f14['variants']['no']
         for must in (f"能做 {w['knee_cum']} 道", f"只能做 {w['common_cum']} 道", f"能做 {n['common_cum']} 道", f"能做 {n['knee_cum']} 道",
-                     f"手邊共 {w['knee_items']} 種", f"手邊共 {n['knee_items']} 種", '雞粉', '白醋'):
+                     f"手邊共 {w['knee_items']} 種", f"手邊共 {n['knee_items']} 種", '雞精', '白醋'):
             ok(must in s14, f'{label}: 新區塊缺「{must}」')
         for bw in ('貪婪', '合併', '演算法', 'p 值', 'q 值', '信賴區間', '顯著', '★', '逐步加入一種能讓', '採買品項'):
             ok(bw not in s14, f'{label}: 新區塊不應出現「{bw}」')

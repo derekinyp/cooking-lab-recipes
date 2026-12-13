@@ -143,6 +143,7 @@ groups:
     name: 雞精
     members:
       - {code: ing/chicken_bouillon_powder, why: 雞精粉，同一樣東西}
+      - {code: ing/chicken_powder, why: 雞粉，台灣通稱雞精，同一樣東西（2026-12-13 振達統一用語）}
 
 bundles:
   - {code: ing/aromatics, expand_to: [ing/scallion, ing/ginger, ing/garlic], why: 蔥薑蒜＝蔥＋薑＋蒜}
@@ -161,7 +162,6 @@ kept_separate:   # 考慮過，但不合併（不同商品／不同風味）
   - 紹興酒 與 米酒：不同的酒。
   - 醬油 與 醬油膏、蔭油（老抽、深色醬油）、薄口醬油：不同商品。
   - 冰糖、黑糖、黃片糖、麥芽糖、蜂蜜 與 砂糖：不同的糖。
-  - 雞粉 與 雞精：食譜標籤互相混用，但商品不同，保留獨立。
   - 蒜粉：乾燥粉末，與新鮮蒜不同。
   - 乾薑：乾燥的薑，與新鮮薑不同。
   - 紅蔥頭：與蔥不同。

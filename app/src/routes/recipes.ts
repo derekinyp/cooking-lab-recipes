@@ -183,27 +183,61 @@ export function registerRecipeRoutes(router: Router): void {
       binds.push(`%${qNoSpace}%`, `%${qNoSpace}%`);
     }
 
-    // 來自 /explore/basics 的精準篩選：ingredient / seasoning（對齊 dim_ingredients 與 recipe_ingredients）
+    // 來自 /explore/basics 的精準篩選：ingredient / seasoning（對齊 dim_ingredients 與 recipe_ingredients；支援逗號分隔多 id 取 OR 聯集）
     async function addIngredientFilter(type: 'ingredient' | 'seasoning', val: string) {
       if (!val) return;
-      const dim = await env.DB.prepare(
-        `SELECT id, zh FROM dim_ingredients WHERE (id = ? OR zh = ?) AND alias_of IS NULL LIMIT 1`
-      )
-        .bind(val, val)
-        .first<{ id: string; zh: string }>();
-      if (dim) {
+      const parts = Array.from(new Set(val.split(',').map((s) => s.trim()).filter(Boolean)));
+      if (!parts.length) return;
+      if (parts.length === 1) {
+        const single = parts[0];
+        const dim = await env.DB.prepare(
+          `SELECT id, zh FROM dim_ingredients WHERE (id = ? OR zh = ?) AND alias_of IS NULL LIMIT 1`
+        )
+          .bind(single, single)
+          .first<{ id: string; zh: string }>();
+        if (dim) {
+          whereParts.push(
+            `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND ri.concept_id = ?)`
+          );
+          binds.push(dim.id);
+          appliedFilters.push({ type, value: dim.id, label: dim.zh });
+        } else {
+          // 若直接傳文字且未對上 dim_ingredients，退回比對 recipe_ingredients.label
+          whereParts.push(
+            `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND (ri.concept_id = ? OR ri.label LIKE ?))`
+          );
+          binds.push(single, `%${single}%`);
+          appliedFilters.push({ type, value: single, label: single });
+        }
+        return;
+      }
+
+      const resolvedIds: string[] = [];
+      const labels: string[] = [];
+      for (const part of parts) {
+        const dim = await env.DB.prepare(
+          `SELECT id, zh FROM dim_ingredients WHERE (id = ? OR zh = ?) AND alias_of IS NULL LIMIT 1`
+        )
+          .bind(part, part)
+          .first<{ id: string; zh: string }>();
+        if (dim) {
+          if (!resolvedIds.includes(dim.id)) resolvedIds.push(dim.id);
+          if (!labels.includes(dim.zh)) labels.push(dim.zh);
+        } else {
+          if (!resolvedIds.includes(part)) resolvedIds.push(part);
+          if (!labels.includes(part)) labels.push(part);
+        }
+      }
+      if (resolvedIds.length) {
         whereParts.push(
-          `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND ri.concept_id = ?)`
+          `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND ri.concept_id IN (${resolvedIds.map(() => '?').join(',')}))`
         );
-        binds.push(dim.id);
-        appliedFilters.push({ type, value: dim.id, label: dim.zh });
-      } else {
-        // 若直接傳文字且未對上 dim_ingredients，退回比對 recipe_ingredients.label
-        whereParts.push(
-          `EXISTS (SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_slug = r.slug AND (ri.concept_id = ? OR ri.label LIKE ?))`
-        );
-        binds.push(val, `%${val}%`);
-        appliedFilters.push({ type, value: val, label: val });
+        binds.push(...resolvedIds);
+        appliedFilters.push({
+          type,
+          value: resolvedIds.join(','),
+          label: labels.join('、'),
+        });
       }
     }
 
