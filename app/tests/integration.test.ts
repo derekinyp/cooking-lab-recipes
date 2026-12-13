@@ -200,6 +200,9 @@ async function runTests() {
     assert.ok(home.text.includes('id="f-fav"') && home.text.includes('我的收藏'), '首頁應有「我的收藏」膠囊');
     assert.ok(!home.text.includes('id="pager"') && home.text.includes('id="feed-sentinel"'), '首頁應改為無限捲動哨兵，無分頁列');
     assert.ok(!home.text.includes('tag-pick') && !home.text.includes('>家常精選<'), '首頁卡片不應再顯示「家常精選」晶片');
+    assert.ok(home.text.includes('class="dc-fav"') && home.text.includes('data-fav-toggle='), '首頁 SSR 卡片應含收藏星星按鈕');
+    assert.ok(home.text.includes("zd_fav_local_v1") && home.text.includes("zd-snap-v1"), '首頁 SSR 應含首幀前套用收藏星星狀態的同步腳本');
+    assert.ok(!/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<button\b/.test(home.text), '首頁 HTML 不可把 <button> 巢狀在 <a> 內');
     const fr2 = await req('GET', '/fridge');
     assert.ok(fr2.text.includes('>現有食材</th>') && !fr2.text.includes('發動配適'), '清冰箱應有「現有食材」表頭，且不再有「發動配適搜尋」');
     assert.ok(!fr2.text.includes('把手邊的肉、魚、蛋、豆腐'), '清冰箱 Hero 不應再有長段說明');
@@ -238,6 +241,7 @@ async function runTests() {
     const mn = await req('GET', '/menu');
     assert.ok(mn.text.includes('<title>菜單卡｜振達廚房</title>'));
     assert.ok(mn.text.includes('id="mc-list"') && mn.text.includes('id="mc-groups"') && mn.text.includes('/app/menu-app.js'));
+    assert.ok(mn.text.includes('id="mc-batch-ppl"') && mn.text.includes('全部設為') && mn.text.includes('id="mc-batch-apply"'), '/menu 應包含「全部設為 N 人份」批次調整控制項');
     assert.ok(!mn.text.includes('type="search"') && !mn.text.includes('id="dyn-finder"'), '/menu 不得放挑菜器或搜尋框');
   }
 
@@ -408,7 +412,7 @@ async function runTests() {
     body: {
       selected_slugs: ['baicai_lu', 'sanbei_ji'],
       dish_people: { baicai_lu: 4, sanbei_ji: 2, ignored_slug: 5 },
-      bought: { 'ing/napa_cabbage': true },
+      bought: { 'ing/napa_cabbage': true, 'ing/garlic': false },
       staples_on: { 'ing/soy_sauce': true },
     },
   });
@@ -424,6 +428,7 @@ async function runTests() {
   assert.deepEqual(menuViewB.json.state.selected_slugs, ['baicai_lu', 'sanbei_ji']);
   assert.deepEqual(menuViewB.json.state.dish_people, { baicai_lu: 4, sanbei_ji: 2 });
   assert.equal(menuViewB.json.state.bought['ing/napa_cabbage'], true);
+  assert.equal(menuViewB.json.state.bought['ing/garlic'], false, '冰箱已有手動取消勾選覆寫應保留於 bought');
   assert.equal(menuViewB.json.custom_items.length, 1);
   assert.equal(menuViewB.json.custom_items[0].name, '鮮奶');
 
@@ -442,7 +447,7 @@ async function runTests() {
     vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'common.js'), 'utf8'), ctx);
     vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'public', 'assets', 'shopping.js'), 'utf8'), ctx);
     const Z = ctx.ZDShop, ZA = ctx.ZDApp;
-    assert.ok(Z && ZA && ZA.shopMerge && ZA.menuCard && ZA.cardHtml, '共用模組（shopMerge/menuCard/cardHtml）應正確載入');
+    assert.ok(Z && ZA && ZA.shopMerge && ZA.menuCard && ZA.menuCard.setAllPeople && ZA.cardHtml, '共用模組（shopMerge/menuCard/setAllPeople/cardHtml）應正確載入');
     const smeta = (await req('GET', '/api/shopping/meta')).json;
     const sd = (await req('GET', '/api/shopping/dishes?slugs=yanduxian,sanbei_ji')).json.dishes;
     const amounts = (data: any, res: any) =>
@@ -671,12 +676,12 @@ async function runTests() {
       assert.ok((ra.headers.get('cache-control') || '').includes('no-store'), `${apiPath} 必須 no-store`);
     }
 
-    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-5 且 precache 檔案全存在
+    // /sw.js 回傳 200、application/javascript、Cache-Control: no-cache，版本升至 zd-v2-polish-6 且 precache 檔案全存在
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200, '/sw.js 應回 200');
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'), '/sw.js content-type 應為 application/javascript');
     assert.equal(sw.headers.get('cache-control'), 'no-cache', '/sw.js Cache-Control 應為 no-cache');
-    assert.ok(sw.text.includes("zd-v2-polish-5"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-5');
+    assert.ok(sw.text.includes("zd-v2-polish-6"), '/sw.js CACHE_VERSION 應升至 zd-v2-polish-6');
     assert.ok(sw.text.includes('CACHE_VERSION') && sw.text.includes('skipWaiting') && sw.text.includes('clients.claim'), '/sw.js 缺核心生命週期');
     const preUrls = [...sw.text.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]).filter((u) => u !== '/api/' && u !== '/sw.js' && u !== '/account' && u !== '/app/' && u !== '/assets/' && u !== '/explore/');
     for (const u of preUrls) {

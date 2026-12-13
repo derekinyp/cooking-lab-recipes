@@ -176,6 +176,54 @@
     syncPills();
   }
 
+  function updateNoneHit() {
+    if (!noneEl) return;
+    noneEl.hidden = state.total > 0;
+    if (state.total > 0) return;
+    var hasOther =
+      Boolean(qIn.value.trim()) ||
+      state.quick ||
+      Boolean(state.basics.ingredient || state.basics.seasoning || state.basics.technique) ||
+      boxes.some(function (b) { return b.checked; });
+    noneEl.textContent =
+      state.fav && !hasOther
+        ? '目前還沒有收藏的菜，點菜名右側的星星就能收藏。'
+        : '找不到相符的菜，試試少打幾個字，或清除篩選。';
+  }
+
+  function updateCountUi() {
+    updateNoneHit();
+    resN.textContent = '找到 ' + state.total + ' 道';
+    var nSel = boxes.filter(function (b) {
+      return b.checked;
+    }).length;
+    fboxN.textContent = nSel ? '已選 ' + nSel + ' 項，剩 ' + state.total + ' 道' : '';
+    if (goBtn) goBtn.textContent = '看結果（' + state.total + ' 道）';
+    updateFeedStatus();
+    updatePreloadObserver();
+  }
+
+  function removeCardFromFavList(slug) {
+    if (!state.fav || !slug) return;
+    var cards = grid.querySelectorAll('.dish-card');
+    var removed = false;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute('data-slug') === slug) {
+        cards[i].remove();
+        removed = true;
+      }
+    }
+    if (!removed) return;
+    state.total = Math.max(0, state.total - 1);
+    state.loaded = Math.max(0, Math.min(state.loaded - 1, grid.children.length));
+    state.lastBatchCount = Math.max(0, state.lastBatchCount - 1);
+    if (!state.hasMore) state.total = grid.children.length;
+    updateCountUi();
+    if (state.hasMore && grid.children.length < PAGE_SIZE) {
+      checkScrollFallback();
+    }
+  }
+
   function updateFeedStatus() {
     if (!statusEl) return;
     if (state.loading) {
@@ -226,7 +274,7 @@
 
       var cardsHtml = (data.items || [])
         .map(function (d) {
-          return ZDApp.cardHtml(d);
+          return ZDApp.cardHtml(d, { favBtn: true });
         })
         .join('');
       if (append) {
@@ -235,6 +283,7 @@
         grid.innerHTML = cardsHtml;
       }
       ZDApp.syncMenuButtons(grid);
+      if (ZDApp.syncFavButtons) ZDApp.syncFavButtons(grid);
 
       var batchCount = (data.items || []).length;
       state.page = data.page || pageNum;
@@ -246,17 +295,9 @@
       state.loading = false;
 
       renderAppliedBar();
-      noneEl.hidden = state.total > 0;
-      resN.textContent = '找到 ' + state.total + ' 道';
       if (quickCountEl && typeof data.quickCount === 'number') {
         quickCountEl.textContent = String(data.quickCount);
       }
-
-      var nSel = boxes.filter(function (b) {
-        return b.checked;
-      }).length;
-      fboxN.textContent = nSel ? '已選 ' + nSel + ' 項，剩 ' + state.total + ' 道' : '';
-      if (goBtn) goBtn.textContent = '看結果（' + state.total + ' 道）';
 
       // 更新各分類選項的即時件數
       boxes.forEach(function (b) {
@@ -269,8 +310,7 @@
         lab.classList.toggle('zero', cnt === 0);
       });
 
-      updateFeedStatus();
-      updatePreloadObserver();
+      updateCountUi();
       // 若使用者已捲動至預載門檻附近或哨兵已進入視口，立即續載下一批
       if (state.hasMore && (window.scrollY > 0 || (sentinelEl && sentinelEl.getBoundingClientRect().top <= window.innerHeight))) {
         checkScrollFallback();
@@ -442,6 +482,52 @@
       state.basics.technique = '';
       syncPills();
       resetAndRun(true);
+    });
+  }
+
+  // 收藏星星按鈕事件委派（涵蓋首屏 SSR 與無限捲動後續載入的卡片）
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-fav-toggle]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (btn.disabled) return;
+    var slug = btn.getAttribute('data-fav-toggle');
+    if (!slug) return;
+    btn.disabled = true;
+    ZDApp.toggleFav(slug)
+      .then(function (on) {
+        if (on) {
+          ZDApp.toast(
+            ZDApp.isLoggedIn()
+              ? '已加入個人收藏'
+              : '已收藏（存在這支手機，登入後可跨裝置同步）'
+          );
+        } else {
+          ZDApp.toast('已取消收藏');
+          if (state.fav) {
+            removeCardFromFavList(slug);
+          }
+        }
+      })
+      .catch(function () {})
+      .then(function () {
+        btn.disabled = false;
+      });
+  });
+
+  if (ZDApp.onFavChange) {
+    ZDApp.onFavChange(function (ev) {
+      if (!state.fav || !ev) return;
+      if (ev.slug && ev.isFav === false) {
+        removeCardFromFavList(ev.slug);
+      } else if (ev.external) {
+        // 跨分頁或 bfcache 返回時，移除已取消收藏的卡片
+        Array.prototype.slice.call(grid.querySelectorAll('.dish-card[data-slug]')).forEach(function (card) {
+          var s = card.getAttribute('data-slug');
+          if (s && !ZDApp.isFav(s)) removeCardFromFavList(s);
+        });
+      }
     });
   }
 

@@ -295,15 +295,23 @@ export function registerShoppingRoutes(router: Router): void {
     return json({ ok: true });
   });
 
-  // 一鍵清除已買的自訂項目與已勾選標記
+  // 一鍵清除已買的自訂項目與已勾選標記（保留「冰箱已有但手動取消勾選」的 false 覆寫記錄）
   router.post('/api/shopping/clear-bought', async ({ env, auth }) => {
     if (!auth) return json({ error: '請先登入。' }, 401);
     const now = nowIso();
+    const cur = await env.DB.prepare('SELECT bought_json FROM shopping_state WHERE household_id = ?')
+      .bind(auth.household.id)
+      .first<{ bought_json: string }>();
+    const prevBought = parseJson<Record<string, boolean>>(cur?.bought_json, {});
+    const keepOverrides: Record<string, boolean> = {};
+    for (const [k, v] of Object.entries(prevBought)) {
+      if (v === false) keepOverrides[k] = false;
+    }
     await env.DB.batch([
       env.DB.prepare('DELETE FROM shopping_custom_items WHERE household_id = ? AND checked = 1').bind(auth.household.id),
       env.DB.prepare(
-        "UPDATE shopping_state SET bought_json = '{}', version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?"
-      ).bind(auth.user.display_name, now, auth.household.id),
+        'UPDATE shopping_state SET bought_json = ?, version = version + 1, updated_by = ?, updated_at = ? WHERE household_id = ?'
+      ).bind(JSON.stringify(keepOverrides), auth.user.display_name, now, auth.household.id),
     ]);
     return json({ ok: true });
   });

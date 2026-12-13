@@ -449,7 +449,9 @@
       isFav = !isFav;
       renderFav();
       if (ZDApp.isLoggedIn()) {
-        if (ZDApp.getFavorites && ZDApp.syncSnap) {
+        if (ZDApp.setFav) {
+          ZDApp.setFav(KEY, isFav, { skipApi: true });
+        } else if (ZDApp.getFavorites && ZDApp.syncSnap) {
           var favs = ZDApp.getFavorites().filter(function (s) { return s !== KEY; });
           if (isFav) favs.push(KEY);
           ZDApp.syncSnap({ favorites: favs });
@@ -458,8 +460,21 @@
         ZDApp.toast(isFav ? '已加入個人收藏' : '已取消收藏');
       } else {
         // 未登入：收藏記在這支手機上，登入後會自動搬到帳號
-        ZDApp.favLocal.set(KEY, isFav);
+        if (ZDApp.setFav) ZDApp.setFav(KEY, isFav);
+        else ZDApp.favLocal.set(KEY, isFav);
         ZDApp.toast(isFav ? '已收藏（存在這支手機，登入後可跨裝置同步）' : '已取消收藏');
+      }
+    });
+  }
+
+  if (ZDApp.onFavChange) {
+    ZDApp.onFavChange(function (ev) {
+      if (!ev || !ev.slug || ev.slug === KEY) {
+        var next = ZDApp.isFav(KEY);
+        if (next !== isFav) {
+          isFav = next;
+          renderFav();
+        }
       }
     });
   }
@@ -570,6 +585,10 @@
   async function initState() {
     var localScale = parseFloat(store.get('zd-scale-' + KEY) || '1');
     if (localScale !== 1) applyScale(localScale, false);
+    if (ZDApp.isFav) {
+      isFav = ZDApp.isFav(KEY);
+      renderFav();
+    }
 
     var au = await ZDApp.authReady();
     var authBox = document.getElementById('cook-log-auth');

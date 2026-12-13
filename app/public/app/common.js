@@ -166,6 +166,7 @@
   var SNAP_KEY = 'zd-snap-v1';
   var bootData = null;
   var bootPromise = null;
+  var hasSnapAuth = false;
   var remoteFavorites = [];
   var remoteFridge = { items: [], item_times: {} };
 
@@ -279,6 +280,7 @@
       }
       renderAccountButtons();
       writeSnap();
+      notifyFav({ external: true });
     } else {
       authState = {
         loaded: true,
@@ -290,10 +292,12 @@
         meta: meta,
         offline: false,
       };
+      hasSnapAuth = false;
       remoteFavorites = [];
       remoteFridge = { items: [], item_times: {} };
       clearSnap();
       renderAccountButtons();
+      notifyFav({ external: true });
     }
     return payload;
   }
@@ -646,9 +650,23 @@
     };
     window.addEventListener('storage', function (e) {
       if (!e.key || e.key === MC_KEY || e.key === MC_REV_KEY) resyncFromOtherTab();
+      if (!e.key || e.key === FAV_KEY || e.key === SNAP_KEY) {
+        if (e.key === SNAP_KEY || !e.key) {
+          var s = readSnap();
+          if (s && s.auth && Array.isArray(s.favorites)) remoteFavorites = s.favorites.slice();
+        }
+        notifyFav({ external: true });
+      }
     });
     window.addEventListener('pageshow', function (e) {
-      if (e.persisted) { mc.loadP = null; bootPromise = null; loadMc().then(notifyMc); }
+      if (e.persisted) {
+        mc.loadP = null;
+        bootPromise = null;
+        loadMc().then(function () {
+          notifyMc();
+          notifyFav({ external: true });
+        });
+      }
     });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible' && isLoggedIn()) reloadMc().then(notifyMc);
@@ -768,9 +786,24 @@
         s.people[slug] = n;
       });
     },
-    setBought: function (key, on) {
+    setAllPeople: function (n) {
+      n = Math.min(60, Math.max(1, Math.round(Number(n)) || 1));
+      return mcMutate(function (s) {
+        if (!s.slugs.length) return false;
+        var changed = false;
+        s.slugs.forEach(function (slug) {
+          if (s.people[slug] !== n) {
+            s.people[slug] = n;
+            changed = true;
+          }
+        });
+        if (!changed) return false;
+      });
+    },
+    setBought: function (key, on, opts) {
       return mcMutate(function (s) {
         if (on) s.bought[key] = true;
+        else if (opts && opts.inFridge) s.bought[key] = false;
         else delete s.bought[key];
       });
     },
@@ -782,7 +815,11 @@
     },
     clearBought: function () {
       return mcMutate(function (s) {
-        s.bought = {};
+        var next = {};
+        Object.keys(s.bought || {}).forEach(function (k) {
+          if (s.bought[k] === false) next[k] = false;
+        });
+        s.bought = next;
       });
     },
     clear: function () {
@@ -814,8 +851,9 @@
     },
   };
 
-  // ---------------- 本機收藏（未登入用；登入後第一次載入會上傳到帳號再清掉本機那份） ----------------
+  // ---------------- 本機收藏與統一收藏狀態（未登入存 zd_fav_local_v1；登入同步 API 與 zd-snap-v1） ----------------
   var FAV_KEY = 'zd_fav_local_v1';
+  var favListeners = [];
   var favLocal = {
     list: function () {
       var a = lsJson(FAV_KEY, []);
@@ -839,12 +877,129 @@
           });
         }, Promise.resolve())
         .then(function () {
+          a.forEach(function (slug) {
+            if (remoteFavorites.indexOf(slug) < 0) remoteFavorites.push(slug);
+          });
           lsDel(FAV_KEY);
+          if (authState.authenticated) writeSnap();
+          notifyFav({ external: true });
         });
     },
   };
 
-  // ---------------- 菜色卡片（首頁、清冰箱共用同一份） ----------------
+  function favList() {
+    if (authState.authenticated || (!authState.loaded && hasSnapAuth)) {
+      return remoteFavorites.slice();
+    }
+    return favLocal.list();
+  }
+
+  function isFav(slug) {
+    if (!slug) return false;
+    return favList().indexOf(slug) >= 0;
+  }
+
+  function favStarSvg() {
+    return (
+      '<svg class="dc-fav-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>' +
+      '</svg>'
+    );
+  }
+
+  function favBtnHtml(slug, name, on) {
+    var nm = name || '';
+    var label = (on ? '取消收藏' : '收藏') + (nm ? ' ' + nm : '');
+    return (
+      '<button type="button" class="dc-fav' + (on ? ' is-on' : '') + '" data-fav-toggle="' + esc(slug) + '" data-fav-name="' + esc(nm) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+      favStarSvg() +
+      '</button>'
+    );
+  }
+
+  function syncFavButtons(scope) {
+    if (!hasDom) return;
+    (scope || document).querySelectorAll('[data-fav-toggle]').forEach(function (b) {
+      var slug = b.getAttribute('data-fav-toggle');
+      if (!slug) return;
+      var on = isFav(slug);
+      var nm = b.getAttribute('data-fav-name') || '';
+      var label = (on ? '取消收藏' : '收藏') + (nm ? ' ' + nm : '');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    });
+  }
+
+  function notifyFav(detail) {
+    syncFavButtons(document);
+    try {
+      if (hasDom) document.dispatchEvent(new CustomEvent('cooking:fav-updated', { detail: detail || {} }));
+    } catch (e) {}
+    favListeners.forEach(function (fn) {
+      try {
+        fn(detail || {});
+      } catch (e) {}
+    });
+  }
+
+  function onFavChange(fn) {
+    if (typeof fn === 'function') favListeners.push(fn);
+  }
+
+  function setFav(slug, on, opts) {
+    opts = opts || {};
+    var next = Boolean(on);
+    if (!slug) return Promise.resolve(false);
+    var run = function () {
+      if (isLoggedIn()) {
+        var list = remoteFavorites.filter(function (s) { return s !== slug; });
+        if (next) list.push(slug);
+        remoteFavorites = list;
+        writeSnap();
+        notifyFav({ slug: slug, isFav: next });
+        if (opts.skipApi) return Promise.resolve(next);
+        return api('/api/recipes/' + encodeURIComponent(slug) + '/state', {
+          method: 'PUT',
+          body: { is_favorite: next },
+        }).then(
+          function () {
+            return next;
+          },
+          function (err) {
+            var rb = remoteFavorites.filter(function (s) { return s !== slug; });
+            if (!next) rb.push(slug);
+            remoteFavorites = rb;
+            writeSnap();
+            notifyFav({ slug: slug, isFav: !next });
+            showToast((err && err.message) || '收藏同步失敗');
+            throw err;
+          }
+        );
+      }
+      favLocal.set(slug, next);
+      notifyFav({ slug: slug, isFav: next });
+      return Promise.resolve(next);
+    };
+    if (!authState.loaded && !opts.skipBootWait) {
+      return bootstrapReady().then(run);
+    }
+    return run();
+  }
+
+  function toggleFav(slug, opts) {
+    if (!slug) return Promise.resolve(false);
+    var run = function () {
+      return setFav(slug, !isFav(slug), Object.assign({}, opts, { skipBootWait: true }));
+    };
+    if (!authState.loaded) {
+      return bootstrapReady().then(run);
+    }
+    return run();
+  }
+
+  // ---------------- 菜色卡片（首頁、清冰箱共用同一份；星星鈕以 opts.favBtn 控制，確保 /fridge 畫面不變） ----------------
   function menuAddBtn(slug) {
     var on = menuCard.has(slug);
     return (
@@ -854,17 +1009,39 @@
   }
   function cardHtml(d, opts) {
     opts = opts || {};
+    var showFav = Boolean(opts.favBtn);
     var thumb = d.thumb_url
       ? '<img class="dc-photo" src="' + esc(d.thumb_url) + '" width="640" height="480" alt="' + esc(d.name) + '" decoding="async" loading="lazy">'
       : '';
     var badges = '';
-    if (d.is_favorite) badges += ' ★';
+    if (!showFav && d.is_favorite) badges += ' ★';
     if (d.cook_count > 0) badges += ' ・煮過 ' + d.cook_count + ' 次';
     var kicker = (d.region_label || '') + (d.course ? '・' + d.course : '') + badges;
     var meta = (d.card_meta || '') + (d.variant_count > 0 ? '・含 ' + d.variant_count + ' 種變化做法' : '');
     var need = opts.need
       ? '<p class="fr-need' + (opts.needMiss ? ' fr-need--miss' : ' fr-need--ok') + '">' + esc(opts.need) + '</p>'
       : '';
+    if (showFav) {
+      var favOn = authState.loaded ? isFav(d.slug) : (Boolean(d.is_favorite) || isFav(d.slug));
+      return (
+        '<li class="dish-card card has-fav' + (d.has_photo ? ' has-photo' : '') + (opts.need ? ' has-need' : '') + '" data-slug="' + esc(d.slug) + '">' +
+        '<div class="dc-body">' +
+        thumb +
+        '<p class="zd-kicker">' + esc(kicker) + '</p>' +
+        '<div class="dc-head">' +
+        '<h2 class="h2 dc-name"><a class="dc-link" href="/recipes/' + esc(d.slug) + '">' + esc(d.name) + '</a></h2>' +
+        favBtnHtml(d.slug, d.name, favOn) +
+        '</div>' +
+        '<p class="dc-tag">' + tagHtml(d.time_tag) + handsHtml(d.hands_on_min) + '</p>' +
+        '<p class="dc-intro">' + esc(d.card_text) + '</p>' +
+        '<p class="zd-small dc-meta">' + esc(meta) + '</p>' +
+        '<p class="zd-small dc-hit"' + (d.why ? '' : ' hidden') + '>' + esc(d.why || '') + '</p>' +
+        need +
+        '</div>' +
+        (opts.menuBtn === false ? '' : menuAddBtn(d.slug)) +
+        '</li>'
+      );
+    }
     return (
       '<li class="dish-card card' + (d.has_photo ? ' has-photo' : '') + (opts.need ? ' has-need' : '') + '" data-slug="' + esc(d.slug) + '">' +
       '<a href="/recipes/' + esc(d.slug) + '">' +
@@ -968,8 +1145,9 @@
     applyBootstrapPayload(inlineBoot);
   } else if (hasDom) {
     var preSnap = readSnap();
-    if (preSnap && preSnap.auth && Array.isArray(preSnap.menuSlugs)) {
-      mc.state = normMc({ slugs: preSnap.menuSlugs });
+    if (preSnap && preSnap.auth) {
+      hasSnapAuth = true;
+      if (Array.isArray(preSnap.menuSlugs)) mc.state = normMc({ slugs: preSnap.menuSlugs });
       if (Array.isArray(preSnap.favorites)) remoteFavorites = preSnap.favorites.slice();
       if (Array.isArray(preSnap.fridge)) remoteFridge.items = preSnap.fridge.slice();
     } else {
@@ -983,9 +1161,11 @@
       updateBadges();
       syncMenuButtons(document);
     }
+    syncFavButtons(document);
     mountBackToTop();
     menuCard.ready().then(function () {
       notifyMc();
+      syncFavButtons(document);
       if (isLoggedIn()) favLocal.uploadAll();
     });
     registerSw();
@@ -1016,6 +1196,11 @@
     fridgeMatchRow: fridgeMatchRow,
     menuCard: menuCard,
     favLocal: favLocal,
+    isFav: isFav,
+    setFav: setFav,
+    toggleFav: toggleFav,
+    onFavChange: onFavChange,
+    syncFavButtons: syncFavButtons,
     fridgeTimes: fridgeTimes,
     cardHtml: cardHtml,
     syncMenuButtons: syncMenuButtons,

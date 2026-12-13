@@ -110,7 +110,7 @@ export function renderTopBar(activePath?: string): string {
 </div></header>${TOPBAR_SNAP_SCRIPT}`;
 }
 
-export const ASSET_VERSION = '5';
+export const ASSET_VERSION = '6';
 
 function withAssetV(url: string): string {
   return url.includes('?') ? url : `${url}?v=${ASSET_VERSION}`;

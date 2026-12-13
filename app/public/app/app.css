@@ -387,6 +387,114 @@ body.zd main.wrap {
   flex: 1 1 auto;
   height: auto;
 }
+/* 食譜庫（/）菜卡：覆蓋連結結構＋菜名右側收藏星星（不影響 /fridge 原結構） */
+.dish-card.has-fav .dc-body {
+  position: relative;
+  flex: 1 1 auto;
+  padding: var(--space-5);
+  color: var(--color-text-default);
+}
+.dish-card.has-fav.has-photo .dc-body {
+  padding-top: 0;
+}
+.dish-card.has-fav .dc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+.dish-card.has-fav .dc-head .dc-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.dish-card.has-fav a.dc-link {
+  display: inline;
+  padding: 0;
+  height: auto;
+  color: inherit;
+  text-decoration: none;
+}
+.dish-card.has-fav a.dc-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.dish-card.has-fav a.dc-link:focus-visible {
+  color: var(--color-brand-default);
+  outline: 2px solid var(--color-brand-default);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (hover: hover) {
+  .dish-card.has-fav .dc-body:hover:not(:has(.dc-fav:hover)) .dc-link,
+  .dish-card.has-fav a.dc-link:hover {
+    color: var(--color-brand-default);
+  }
+}
+.dc-fav {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: -6px -8px -6px 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b7c74;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+@media (hover: hover) {
+  .dc-fav:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-brand-default);
+  }
+}
+.dc-fav:active {
+  transform: scale(0.92);
+}
+.dc-fav:focus-visible {
+  outline: 2px solid var(--color-brand-default);
+  outline-offset: 2px;
+}
+.dc-fav-ic {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.14s ease;
+}
+.dc-fav.is-on,
+.dc-fav[aria-pressed="true"] {
+  color: #c28014;
+}
+@media (hover: hover) {
+  .dc-fav.is-on:hover,
+  .dc-fav[aria-pressed="true"]:hover {
+    background: #fbf1dc;
+    color: #a6690c;
+  }
+}
+.dc-fav.is-on .dc-fav-ic,
+.dc-fav[aria-pressed="true"] .dc-fav-ic {
+  fill: currentColor;
+}
 .dc-add {
   margin: 0 var(--space-5) var(--space-5);
   min-height: 44px;
@@ -773,6 +881,62 @@ body.zd main.wrap {
   padding: 16px 20px;
   margin: 0 0 14px;
 }
+.mc-dishes-head {
+  gap: 10px 14px;
+}
+.mc-dishes-head .finder-h {
+  margin: 0;
+}
+.mc-dishes-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-left: auto;
+}
+.mc-batch-ppl {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 4px 6px 4px 12px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border-default);
+}
+.mc-batch-ppl[hidden] {
+  display: none !important;
+}
+.mc-batch-label {
+  font-size: var(--zd-font-small);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.mc-batch-apply {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--zd-font-small);
+  border-radius: var(--radius-pill, 999px);
+  border-color: var(--color-brand-default);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-default);
+}
+.mc-batch-apply:hover:not(:disabled) {
+  background: var(--color-brand-default);
+  color: var(--color-text-on-brand);
+}
+@media (max-width: 600px) {
+  .mc-dishes-tools {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mc-batch-ppl {
+    padding: 4px 6px 4px 10px;
+    gap: 6px;
+  }
+}
 .mc-empty {
   padding: var(--space-3) 0 var(--space-1);
   display: flex;
@@ -970,10 +1134,16 @@ body.zd main.wrap {
   }
 }
 
-/* 已勾選品項：劃線、半透明（JS 已自動沉底至該分區最後） */
+/* 已勾選品項：劃線、半透明（JS 已自動沉底至該分區最後）；冰箱已有項目保持徽章易讀 */
 .sl-row.is-bought {
   opacity: 0.52;
   transition: opacity 0.16s ease;
+}
+.sl-row.is-in-fridge.is-bought {
+  opacity: 0.78;
+}
+.sl-row.is-bought label input:checked + .sl-name {
+  text-decoration: none;
 }
 .sl-row.is-bought .sl-nm,
 .sl-row.is-bought .sl-amt {

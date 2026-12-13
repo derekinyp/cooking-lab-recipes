@@ -28,7 +28,7 @@ Atlas.ready(function () {
     }).join('');
     var KEY_CLS = ['key-fat', 'key-base', 'key-ingr', 'key-method'];
     app.innerHTML =
-      '<section class="sec" id="keys"><div class="kicker">01 / 看懂菜系的四把鑰匙</div><h2>油脂、底味調料高湯、食材、做法，決定一道菜的味道</h2><p class="lead">' + E(D.intro) + '</p><div class="grid4 kgrid">' +
+      '<section class="sec" id="keys"><div class="kicker">01 / 風味的四把鑰匙</div><h2 style="margin:2px 0 14px">油、底、材、法，讀懂一道菜的來處</h2><div class="grid4 kgrid">' +
       D.keys.map(function (k, i) {
         return '<div class="card kcard ' + (KEY_CLS[i] || '') + '">' +
           '<span class="k">' + E(k.k) + '</span>' +
@@ -41,20 +41,20 @@ Atlas.ready(function () {
         '</div>';
       }).join('') +
       '</div></section>' +
-      '<section class="sec" id="home"><div class="kicker">02 / 從自家餐桌看菜系</div><h2>我們家常煮的，是哪些菜系？</h2><p class="lead">以「振達廚房」目前上線的 ' + RC.total + ' 道菜計算；看到菜名就能點進食譜。</p>' +
-      '<div class="grid2"><div class="card panel"><h3 style="margin:0 0 4px">各菜系有幾道</h3><p class="muted small" style="margin:0 0 10px">點一列，看裡面細分成哪些菜系；再點同一列可收合。</p><div class="bars" id="groups">' + groupRows + '</div><div id="subs" class="bars" style="margin-top:12px" hidden></div></div>' +
-      '<div class="card panel"><h3 style="margin:0 0 4px">中式和西式廚房，差在哪？</h3><p class="muted small" style="margin:0 0 8px">' + E(D.contrastNote) + '</p>' +
+      '<section class="sec" id="home"><div class="kicker">02 / 振達廚房的風味版圖</div><h2 style="margin:2px 0 14px">' + L.total + ' 道家常菜的餐桌側寫</h2>' +
+      '<div class="grid2"><div class="card panel"><h3 style="margin:0 0 10px">本站上線分類</h3><div class="bars" id="groups">' + groupRows + '</div><div id="subs" class="bars" style="margin-top:12px" hidden></div></div>' +
+      '<div class="card panel"><h3 style="margin:0 0 4px">東西廚房的風味分水嶺</h3><p class="muted small" style="margin:0 0 8px">' + E(D.contrastNote || '每 100 道菜的使用比例') + '</p>' +
       '<div class="legend"><span><i style="background:var(--sa)"></i>中式</span><span><i style="background:var(--sb)"></i>西式</span></div><div id="contrast"></div></div></div>' +
-      '<div class="card panel subsec" id="pantry-box"><h3>調味料先備哪幾樣最划算？</h3><p class="muted small" style="margin:0 0 8px">一道菜要的調味料都齊了才算「能做」，左右兩欄各列前 10 名。點任一步看補了這一樣就能做的菜，再點一次可收合；最下面是「再補哪一種最划算」。</p>' +
+      '<div class="card panel subsec" id="pantry-box"><h3 style="margin:0 0 10px">常備調味的黃金順序</h3>' +
       '<div class="pantry-grid" id="pantry"></div></div>' +
-      '<div class="card panel subsec" id="combos"><h3>常見組合</h3><p class="muted small" style="margin:0 0 4px">最常一起出現的調味料，以及最常見的做菜順序。點一個組合看有哪些菜，再點一次可收合。</p><div id="cbody"></div><div class="rlist" id="clist" hidden></div></div>' +
-      '<div class="card panel subsec" id="matrix"><h3>做法 × 主料：每一格有幾道菜</h3><p class="muted small" style="margin:0 0 4px">點有數字的格子看這一格的菜，再點一次可收合。虛線框「還沒收」是常見但目前還沒有菜的組合。</p>' +
+      '<div class="card panel subsec" id="combos"><h3 style="margin:0 0 10px">經典味型與常見工序</h3><div id="cbody"></div><div class="rlist" id="clist" hidden></div></div>' +
+      '<div class="card panel subsec" id="matrix"><h3 style="margin:0 0 8px">火候 × 主料矩陣</h3>' +
       '<div class="mx-legend"><span><i style="background:color-mix(in srgb,#1e6d60 20%,white)"></i>少</span><span><i style="background:#1e6d60"></i>多</span><span><i style="border:1.5px dashed #c4512f;background:#fdf3ef"></i>還沒收</span><span>－ 沒有菜</span></div>' +
       '<div class="tbl-wrap" id="mxwrap"></div><div class="rlist" id="mxlist" hidden></div></div>' +
-      '<div class="card panel subsec" id="similar"><h3>哪些菜彼此相近</h3><p class="muted small" style="margin:0 0 8px">主料同類、做法相同的菜放在同一群，換著做比較不會重複。點一群看全部菜色，再點一次可收合。</p><div class="gcards" id="gcards"></div>' +
+      '<div class="card panel subsec" id="similar"><h3 style="margin:0 0 10px">同源變奏：相近菜色群組</h3><div class="gcards" id="gcards"></div>' +
       '<p style="margin:10px 0 0"><button type="button" class="pill" id="gmore" aria-pressed="false" aria-expanded="false"></button></p><div class="rlist" id="glist" hidden></div></div>' +
       '</section>' +
-      '<section class="sec" id="go"><div class="kicker">03 / 選一張地圖開始</div><h2>選一張地圖開始</h2><p class="lead">看到不懂的烹調詞，點一下就有白話解說。</p><div class="grid2">' +
+      '<section class="sec" id="go"><div class="kicker">03 / 深入菜系地圖</div><h2 style="margin:2px 0 14px">打開地圖，走進各地餐桌</h2><div class="grid2">' +
       D.entries.map(function (e) { return '<a class="card entry" href="' + E(e.href) + '"><span class="tag" style="--c:#1e6d60">' + E(e.tag) + '</span><h3>' + E(e.title) + '</h3><p>' + E(e.x) + '</p><span class="go">進入地圖 →</span></a>'; }).join('') +
       '</div></section>';
 
@@ -106,7 +106,7 @@ Atlas.ready(function () {
         return '<button type="button" class="step' + cls + '" data-pmode="' + mode.id + '" data-step="' + (i + 1) + '" aria-pressed="false" aria-expanded="false" aria-controls="plist-' + mode.id + '" style="--c:#1e6d60"><span class="no">' + (i + 1) + '</span>' + nameHtml + '<span class="track"><span class="bar" style="display:block;width:' + (s.cum / last * 100).toFixed(1) + '%"></span></span><span class="v small">+' + s.new + '・' + s.cum + ' 道</span></button>';
       }).join('');
       html += '</div><p class="muted small" style="margin:8px 0 0">橘色是轉折點；之後每多買一樣，多做的菜就變少了。</p><div class="rlist" id="plist-' + mode.id + '" hidden></div>';
-      html += '<h5 style="margin:14px 0 2px;font-size:.95rem">再補哪一種最划算？</h5><p class="muted small" style="margin:0">每個膠囊是「再補這一樣，能多做幾道菜」，點開看是哪些菜，再點一次可收合。</p>';
+      html += '<h5 style="margin:14px 0 6px;font-size:.95rem">再補一樣，多解鎖幾道菜？</h5>';
       html += P.next.map(function (n, ni) {
         return '<div class="next-row"><div class="lbl">' + E(n.title) + (n.stage === 'common' ? '（鹽、糖、油、醬油＋米酒、醋、蠔油，能做 ' + P.common + ' 道）' : '') + '</div><div class="pills">' +
           n.items.map(function (it, ii) { return '<button type="button" class="pill" data-pmode="' + mode.id + '" data-next="' + ni + '-' + ii + '" aria-pressed="false" aria-expanded="false" aria-controls="nlist-' + mode.id + '">' + E(it.name) + ' +' + it.count + ' 道</button>'; }).join('') + '</div></div>';

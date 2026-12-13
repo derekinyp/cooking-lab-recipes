@@ -456,23 +456,24 @@ def main() -> int:
                         )
                     assert by_name["蒜"]["bg"] != by_name["大白菜"]["bg"], "冰箱已有品項應有柔和區分底色"
 
-                    # 確認原本勾選操作仍正常（以穩定 data-bought 鎖定，因勾選後會自動沉底重排）
+                    # 確認冰箱已有品項預設自動打勾，且可手動取消再重新勾選（以穩定 data-bought 鎖定）
                     first_in_fridge = page.locator('#mc-groups .sl-row.is-in-fridge input[type="checkbox"]').first
                     ci_key = first_in_fridge.get_attribute("data-bought")
                     assert ci_key, "應有 data-bought 屬性"
                     target_cb = page.locator(f'#mc-groups input[type="checkbox"][data-bought="{ci_key}"]')
-                    target_cb.click()
-                    page.wait_for_function(
-                        "(k) => { const el = document.querySelector('#mc-groups input[data-bought=\"' + k + '\"]'); return el && el.checked; }",
-                        arg=ci_key,
-                    )
-                    assert target_cb.is_checked(), "冰箱已有品項仍應可正常勾選"
+                    assert target_cb.is_checked(), "冰箱已有品項預設應自動打勾"
                     target_cb.click()
                     page.wait_for_function(
                         "(k) => { const el = document.querySelector('#mc-groups input[data-bought=\"' + k + '\"]'); return el && !el.checked; }",
                         arg=ci_key,
                     )
-                    assert not target_cb.is_checked()
+                    assert not target_cb.is_checked(), "冰箱已有品項應可手動取消勾選"
+                    target_cb.click()
+                    page.wait_for_function(
+                        "(k) => { const el = document.querySelector('#mc-groups input[data-bought=\"' + k + '\"]'); return el && el.checked; }",
+                        arg=ci_key,
+                    )
+                    assert target_cb.is_checked(), "冰箱已有品項應可重新勾選"
 
                     page.evaluate("() => { const r = document.getElementById('mc-shop').getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - 96)); }")
                     page.wait_for_timeout(120)

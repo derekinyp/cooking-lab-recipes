@@ -26,6 +26,12 @@ function menuAddBtnHtml(slug: string): string {
   return `<button type="button" class="zd-btn zd-btn--secondary dc-add" data-menu-add="${esc(slug)}" aria-pressed="false">加入菜單卡</button>`;
 }
 
+// 食譜庫菜卡菜名右側的收藏星星按鈕（預設空心，首屏前由 inline 腳本依 localStorage 同步套用已收藏狀態）
+function favStarBtnHtml(slug: string, name: string): string {
+  const label = `收藏 ${name}`;
+  return `<button type="button" class="dc-fav" data-fav-toggle="${esc(slug)}" data-fav-name="${esc(name)}" aria-pressed="false" aria-label="${esc(label)}" title="${esc(label)}"><svg class="dc-fav-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>`;
+}
+
 async function getBlob<T>(env: Env, key: string, fallback: T): Promise<T> {
   const row = await env.DB.prepare('SELECT json FROM app_blobs WHERE key = ?').bind(key).first<{ json: string }>();
   return parseJson<T>(row?.json, fallback);
@@ -166,9 +172,12 @@ export function registerPageRoutes(router: Router): void {
           : '';
         const kicker = [r.region_label, r.course || ''].filter(Boolean).join('・');
         const varHint = r.variant_count && r.variant_count > 0 ? `・含 ${r.variant_count} 種變化做法` : '';
-        return `<li class="dish-card card${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><a href="/recipes/${esc(r.slug)}">${thumb}<p class="zd-kicker">${esc(kicker)}</p><h2 class="h2 dc-name">${esc(r.name)}</h2><p class="dc-tag">${tagBadgeHtml(r.time_tag)}${handsChipHtml(r.hands_on_min)}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></a>${menuAddBtnHtml(r.slug)}</li>`;
+        return `<li class="dish-card card has-fav${r.has_photo ? ' has-photo' : ''}" data-slug="${esc(r.slug)}"><div class="dc-body">${thumb}<p class="zd-kicker">${esc(kicker)}</p><div class="dc-head"><h2 class="h2 dc-name"><a class="dc-link" href="/recipes/${esc(r.slug)}">${esc(r.name)}</a></h2>${favStarBtnHtml(r.slug, r.name)}</div><p class="dc-tag">${tagBadgeHtml(r.time_tag)}${handsChipHtml(r.hands_on_min)}</p><p class="dc-intro">${esc(r.card_text)}</p><p class="zd-small dc-meta">${esc(r.card_meta + varHint)}</p><p class="zd-small dc-hit" hidden></p></div>${menuAddBtnHtml(r.slug)}</li>`;
       })
       .join('');
+
+    // 首屏 SSR 菜卡於首次繪製前同步讀取 zd-snap-v1／zd_fav_local_v1，立即套上已收藏實心星避免閃爍
+    const homeFavPrepaintScript = `<script>(function(){try{var s=null;try{s=JSON.parse(localStorage.getItem('zd-snap-v1')||'null');}catch(e){}var list=s&&s.auth&&Array.isArray(s.favorites)?s.favorites:null;if(!list){try{var loc=JSON.parse(localStorage.getItem('zd_fav_local_v1')||'null');if(Array.isArray(loc))list=loc;}catch(e){}}if(!list||!list.length)return;var set={};for(var i=0;i<list.length;i++)if(typeof list[i]==='string')set[list[i]]=1;var g=document.getElementById('dish-grid');if(!g)return;g.querySelectorAll('.dc-fav[data-fav-toggle]').forEach(function(b){var slug=b.getAttribute('data-fav-toggle');if(slug&&set[slug]){b.classList.add('is-on');b.setAttribute('aria-pressed','true');var nm=b.getAttribute('data-fav-name')||'';var lb=nm?'取消收藏 '+nm:'取消收藏';b.setAttribute('aria-label',lb);b.title=lb;}});}catch(e){}})();</script>`;
 
     const quickBtn =
       '<button type="button" class="tool-pill" id="f-quick" aria-pressed="false" title="總時間 30 分鐘內即可上桌">' +
@@ -216,7 +225,7 @@ export function registerPageRoutes(router: Router): void {
   <p class="result-n" id="result-n" aria-live="polite">找到 ${facetsMeta.total} 道</p>
 </section>
 <p class="none-hit card" id="none-hit" hidden>找不到相符的菜，試試少打幾個字，或清除篩選。</p>
-<ul class="dish-grid" id="dish-grid">${initialCards}</ul>
+<ul class="dish-grid" id="dish-grid">${initialCards}</ul>${homeFavPrepaintScript}
 <p class="feed-status zd-small" id="feed-status" aria-live="polite"></p>
 <div id="feed-sentinel" class="feed-sentinel" aria-hidden="true"></div>
 </main>`;
@@ -384,9 +393,20 @@ ${convDialog}
 </header>
 
 <section class="card mc-card" id="mc-dishes" aria-labelledby="mc-dishes-h">
-  <div class="app-between">
+  <div class="app-between mc-dishes-head">
     <h2 class="finder-h" id="mc-dishes-h">這次要煮的<span class="sl-n" id="mc-n"></span></h2>
-    <button type="button" class="zd-btn zd-btn--secondary" id="mc-clear" hidden>清空菜單卡</button>
+    <div class="mc-dishes-tools">
+      <div class="mc-batch-ppl" id="mc-batch-ppl" hidden>
+        <span class="mc-batch-label">全部設為</span>
+        <div class="mc-ppl" role="group" aria-label="全部設為幾人份">
+          <button type="button" class="mc-ppl-b" id="mc-batch-dec" aria-label="減少全部人份">−</button>
+          <span class="mc-ppl-v" id="mc-batch-val">2 人份</span>
+          <button type="button" class="mc-ppl-b" id="mc-batch-inc" aria-label="增加全部人份">＋</button>
+        </div>
+        <button type="button" class="zd-btn zd-btn--secondary mc-batch-apply" id="mc-batch-apply">套用</button>
+      </div>
+      <button type="button" class="zd-btn zd-btn--secondary" id="mc-clear" hidden>清空菜單卡</button>
+    </div>
   </div>
   <div class="mc-empty" id="mc-empty" hidden>
     <p class="finder-tip">菜單卡還是空的。先到食譜庫挑幾道想煮的菜，按「加入菜單卡」就會出現在這裡。</p>

@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   var PAGES = [
-    { id: 'overview', href: '/explore/', tab: '前導總覽', title: '看懂菜系：從自家餐桌出發', sub: '先看自家餐桌，再學會分辨菜系。' },
+    { id: 'overview', href: '/explore/', tab: '前導總覽', title: '風味地圖：從自家餐桌讀懂菜系', sub: '' },
     { id: 'cn8', href: '/explore/cn8', tab: '中華八大菜系', title: '中華八大菜系互動地圖', sub: '點地圖看八系的招牌味道與代表菜。' },
     { id: 'west20', href: '/explore/west20', tab: '歐美 20 菜系', title: '歐美與其他 20 菜系互動地圖', sub: '從法國到秘魯，用油醬料做法比一比。' }
   ];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var ASSET_V = '5';
+  var ASSET_V = '7';
   var cache = {};
   function getText(url) {
     var fetchUrl = url.indexOf('?') >= 0 ? url : url + '?v=' + ASSET_V;
@@ -22,7 +22,7 @@
     var cur = host.getAttribute('data-page');
     var p = PAGES.filter(function (x) { return x.id === cur; })[0] || PAGES[0];
     host.innerHTML = '<header class="top"><div class="wrap"><div class="top-in"><div><div class="eyebrow">振達廚房 · 料理學</div>' +
-      '<h1>' + esc(p.title) + '</h1><p class="sub">' + esc(p.sub) + '</p></div>' +
+      '<h1>' + esc(p.title) + '</h1>' + (p.sub ? '<p class="sub">' + esc(p.sub) + '</p>' : '') + '</div>' +
       '<button type="button" class="top-btn" data-open-glossary>烹調詞彙小字典</button></div></div></header>';
   }
 

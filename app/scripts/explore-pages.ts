@@ -11,8 +11,10 @@ import { ASSET_VERSION, renderTopBar } from '../src/lib/layout.ts';
 import { esc } from '../src/lib/escape.ts';
 import { renderExploreTabs, type ExploreTab } from '../src/lib/explore_tabs.ts';
 
+export const EXPLORE_ASSET_VERSION = '7';
+
 export const EXPLORE_PAGES = [
-  { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '看懂菜系：前導總覽｜振達廚房 · 料理學' },
+  { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '風味地圖：從自家餐桌讀懂菜系｜振達廚房 · 料理學' },
   { id: 'cn8', file: 'cn8.html', script: 'page-cn8.js', title: '中華八大菜系互動地圖｜振達廚房 · 料理學' },
   { id: 'west20', file: 'west20.html', script: 'page-west20.js', title: '歐美與其他 20 菜系互動地圖｜振達廚房 · 料理學' },
 ] as const;
@@ -31,7 +33,7 @@ export function renderExplorePage(p: (typeof EXPLORE_PAGES)[number]): string {
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=${ASSET_VERSION}" sizes="180x180">
 <link rel="stylesheet" href="/assets/zd-1.2.1/fonts/fonts.css">
 <link rel="stylesheet" href="/app/topbar.css?v=${ASSET_VERSION}">
-<link rel="stylesheet" href="/explore/css/atlas-theme.css?v=${ASSET_VERSION}">
+<link rel="stylesheet" href="/explore/css/atlas-theme.css?v=${EXPLORE_ASSET_VERSION}">
 </head>
 <body>
 ${renderTopBar('/explore/')}
@@ -40,8 +42,8 @@ ${renderExploreTabs(p.id as ExploreTab)}
 <main class="wrap" id="app"></main>
 <noscript><p class="wrap">這一頁需要啟用 JavaScript。</p></noscript>
 <script src="/app/common.js?v=${ASSET_VERSION}"></script>
-<script src="/explore/js/atlas-shell.js?v=${ASSET_VERSION}"></script>
-<script src="/explore/js/${p.script}?v=${ASSET_VERSION}"></script>
+<script src="/explore/js/atlas-shell.js?v=${EXPLORE_ASSET_VERSION}"></script>
+<script src="/explore/js/${p.script}?v=${EXPLORE_ASSET_VERSION}"></script>
 </body>
 </html>
 `;

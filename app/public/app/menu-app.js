@@ -11,6 +11,11 @@
   var listEl = $('mc-list');
   var emptyEl = $('mc-empty');
   var clearBtn = $('mc-clear');
+  var batchWrapEl = $('mc-batch-ppl');
+  var batchDecBtn = $('mc-batch-dec');
+  var batchValEl = $('mc-batch-val');
+  var batchIncBtn = $('mc-batch-inc');
+  var batchApplyBtn = $('mc-batch-apply');
   var countEl = $('mc-n');
   var statusEl = $('mc-status');
   var shopCountEl = $('mc-shopn');
@@ -45,8 +50,10 @@
   var shopDishMap = ZDApp.store.json(DISHES_CACHE_KEY, {}) || {};
   var cardMap = ZDApp.store.json(CARDS_CACHE_KEY, {}) || {};
   var lastMerged = null;
+  var lastEffectiveBought = {};
   var lastBoughtFreshKeys = [];
   var hideBought = false;
+  var batchPeople = 2;
   var cachedFridgeData = ZDApp.store.json(FRIDGE_DATA_CACHE_KEY, null);
   var fridgeItems = [];
   var fridgeLoadedFromServer = false;
@@ -195,12 +202,51 @@
     if (updated) saveDishCaches();
   }
 
+  function computeDefaultBatchPeople(st) {
+    var slugs = (st && st.slugs) || [];
+    if (!slugs.length) return 2;
+    var counts = Object.create(null);
+    var order = [];
+    slugs.forEach(function (slug) {
+      var n = peopleOf(st, slug);
+      if (!(n in counts)) {
+        counts[n] = 0;
+        order.push(n);
+      }
+      counts[n]++;
+    });
+    var best = order[0];
+    var bestCnt = counts[best];
+    for (var i = 1; i < order.length; i++) {
+      var val = order[i];
+      if (counts[val] > bestCnt) {
+        best = val;
+        bestCnt = counts[val];
+      }
+    }
+    return Math.min(60, Math.max(1, Math.round(best) || 2));
+  }
+
+  function renderBatchControl(hasDishes) {
+    if (!batchWrapEl) return;
+    batchWrapEl.hidden = !hasDishes;
+    if (!hasDishes) return;
+    var n = Math.min(60, Math.max(1, Math.round(Number(batchPeople)) || 2));
+    batchPeople = n;
+    if (batchValEl) batchValEl.textContent = n + ' 人份';
+    if (batchDecBtn) batchDecBtn.disabled = n <= 1;
+    if (batchIncBtn) batchIncBtn.disabled = n >= 60;
+    if (batchApplyBtn) batchApplyBtn.setAttribute('aria-label', '將菜單卡全部菜色設為 ' + n + ' 人份');
+  }
+
   function renderDishes(st) {
     var slugs = st.slugs || [];
     if (countEl) countEl.textContent = slugs.length ? '（' + slugs.length + ' 道）' : '';
     if (emptyEl) emptyEl.hidden = slugs.length > 0;
     if (clearBtn) clearBtn.hidden = slugs.length === 0;
     if (listEl) listEl.hidden = slugs.length === 0;
+    batchPeople = computeDefaultBatchPeople(st);
+    renderBatchControl(slugs.length > 0);
 
     if (!listEl) return;
     listEl.innerHTML = slugs
@@ -245,6 +291,7 @@
     }
     if (!slugs.length) {
       lastMerged = null;
+      lastEffectiveBought = {};
       lastBoughtFreshKeys = [];
       if (shopCountEl) shopCountEl.textContent = '';
       if (hideWrapEl) hideWrapEl.hidden = true;
@@ -260,6 +307,7 @@
 
     if (!meta) {
       lastMerged = null;
+      lastEffectiveBought = {};
       lastBoughtFreshKeys = [];
       if (groupsEl) {
         groupsEl.innerHTML = '<p class="finder-tip">目前離線且尚未快取食材字典，連上網路後會自動補齊採買清單。</p>';
@@ -293,24 +341,29 @@
     var boughtFreshKeys = [];
     var boughtFreshCount = 0;
     var boughtMap = st.bought || {};
+    var effectiveBought = {};
 
     var groupsHtml = merged.res.groups
       .map(function (g) {
-        // 已勾選品項自動排到該分區最後（沉底），未勾選保持原順序
+        // 已勾選品項（含冰箱已有預設自動打勾者）自動排到該分區最後（沉底），未勾選保持原順序
         var unchecked = [];
         var checked = [];
         g.items.forEach(function (r) {
           totalItems++;
-          var isDone = !!boughtMap[r.ci];
           var fresh = isFreshItem(meta, g, r);
           var inFridge = ZDApp.fridgeMatchRow ? ZDApp.fridgeMatchRow(fridgeIndex, merged.data, r) : false;
-          if (isDone && fresh) {
+          // 冰箱已有項目預設自動打勾，除非使用者明確手動取消（boughtMap[r.ci] === false）
+          var isDone = inFridge ? boughtMap[r.ci] !== false : boughtMap[r.ci] === true;
+          var isAutoFridge = inFridge && boughtMap[r.ci] !== false && boughtMap[r.ci] !== true;
+          if (isDone) effectiveBought[r.ci] = true;
+          // 只有原本不在冰箱、使用者勾為已買的生鮮才計入待入庫
+          if (isDone && fresh && !inFridge) {
             boughtFreshCount++;
             ZDApp.rowKeys(merged.data, r).forEach(function (k) {
               if (boughtFreshKeys.indexOf(k) < 0) boughtFreshKeys.push(k);
             });
           }
-          (isDone ? checked : unchecked).push({ r: r, checked: isDone, fresh: fresh, inFridge: inFridge });
+          (isDone ? checked : unchecked).push({ r: r, checked: isDone, fresh: fresh, inFridge: inFridge, autoFridge: isAutoFridge });
         });
 
         var ordered = unchecked.concat(checked);
@@ -329,9 +382,9 @@
             var rowHide = hideBought && isDone ? ' hidden' : '';
             var fridgeBadge = entry.inFridge ? '<span class="sl-fridge-have">冰箱已有・請確認</span>' : '';
             return (
-              '<li class="sl-row' + (isDone ? ' is-bought' : '') + (entry.inFridge ? ' is-in-fridge' : '') + '" data-fresh="' + (entry.fresh ? '1' : '0') + '"' + (entry.inFridge ? ' data-in-fridge="1"' : '') + rowHide + '>' +
+              '<li class="sl-row' + (isDone ? ' is-bought' : '') + (entry.inFridge ? ' is-in-fridge' : '') + '" data-fresh="' + (entry.fresh ? '1' : '0') + '"' + (entry.inFridge ? ' data-in-fridge="1"' : '') + (entry.autoFridge ? ' data-auto-fridge="1"' : '') + rowHide + '>' +
               '<label>' +
-              '<input type="checkbox" data-bought="' + ZDApp.esc(r.ci) + '"' + (isDone ? ' checked' : '') + '>' +
+              '<input type="checkbox" data-bought="' + ZDApp.esc(r.ci) + '"' + (entry.inFridge ? ' data-in-fridge="1"' : '') + (isDone ? ' checked' : '') + '>' +
               '<span class="sl-name">' +
               '<span class="sl-nm-row"><span class="sl-nm">' + ZDApp.esc(r.name + (r.opt ? '（可省）' : '')) + '</span>' + fridgeBadge + '</span>' +
               sub +
@@ -346,6 +399,8 @@
         return '<div class="shop-g" data-cat="' + ZDApp.esc(g.cat) + '"' + groupHide + '><h3 class="ing-h">' + ZDApp.esc(g.cat) + '</h3><ul class="shop-list">' + rowsHtml + '</ul></div>';
       })
       .join('');
+
+    lastEffectiveBought = effectiveBought;
 
     if (hideWrapEl) hideWrapEl.hidden = totalItems === 0;
     if (groupsEl) {
@@ -465,6 +520,43 @@
     });
   }
 
+  // 批次人份控制：全部設為 − N 人份 + 並按「套用」一次套用到菜單卡所有菜色
+  if (batchDecBtn) {
+    batchDecBtn.addEventListener('click', function () {
+      if (batchPeople <= 1) return;
+      batchPeople = Math.max(1, batchPeople - 1);
+      renderBatchControl(true);
+    });
+  }
+  if (batchIncBtn) {
+    batchIncBtn.addEventListener('click', function () {
+      if (batchPeople >= 60) return;
+      batchPeople = Math.min(60, batchPeople + 1);
+      renderBatchControl(true);
+    });
+  }
+  if (batchApplyBtn) {
+    batchApplyBtn.addEventListener('click', function () {
+      var st = ZDApp.menuCard.get();
+      if (!st.slugs.length) return;
+      var target = Math.min(60, Math.max(1, Math.round(Number(batchPeople)) || 2));
+      batchApplyBtn.disabled = true;
+      ZDApp.menuCard
+        .setAllPeople(target)
+        .then(function (changed) {
+          var msg = changed
+            ? '已將全部 ' + st.slugs.length + ' 道菜設為 ' + target + ' 人份。'
+            : '全部 ' + st.slugs.length + ' 道菜已是 ' + target + ' 人份。';
+          say(msg);
+          ZDApp.showToast(changed ? '已全部設為 ' + target + ' 人份' : '全部已是 ' + target + ' 人份', { timeout: 2600 });
+        })
+        .catch(function () {})
+        .then(function () {
+          batchApplyBtn.disabled = false;
+        });
+    });
+  }
+
   // 清空菜單卡：先清空，底部浮動條提供 8 秒內「復原」（完整還原菜色、份數與勾選）
   if (clearBtn) {
     clearBtn.addEventListener('click', function () {
@@ -496,7 +588,7 @@
     groupsEl.addEventListener('change', function (e) {
       var cb = e.target.closest('[data-bought]');
       if (!cb) return;
-      ZDApp.menuCard.setBought(cb.dataset.bought, cb.checked);
+      ZDApp.menuCard.setBought(cb.dataset.bought, cb.checked, { inFridge: cb.dataset.inFridge === '1' });
     });
   }
 
@@ -634,7 +726,7 @@
       var st = ZDApp.menuCard.get();
       var parts = [];
       if (lastMerged) {
-        parts.push(Z.toText(lastMerged.data, lastMerged.res, st.bought || {}));
+        parts.push(Z.toText(lastMerged.data, lastMerged.res, lastEffectiveBought));
       }
       var customUnchecked = getCustomItems(st).filter(function (it) { return !it.checked; });
       if (customUnchecked.length) {
