@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""產生振達廚房 CT 圖示與 og:image（胡桃木底、樺木字；Figtree 800、Noto Sans TC 700）。
+"""產生振達廚房 CT 圖示與 og:image（圖示：頂欄同款松綠 #203C35 底、米白 #FFF9E9 字；og:image 維持原配色；Figtree 800、Noto Sans TC 700）。
 用法：python3 tools/build_ct_icons.py
 輸出：site/static/icons/
 """
@@ -16,8 +16,13 @@ SRC = Path('/workspace/design-system/fonts/src')
 OUT = ROOT / 'site' / 'static' / 'icons'
 TMP = Path('/tmp/zd-ct-fonts')
 
-WALNUT = (0x6B, 0x4A, 0x2E)
-BIRCH = (0xFF, 0xFD, 0xF8)
+WALNUT = (0x6B, 0x4A, 0x2E)  # og:image 用
+BIRCH = (0xFF, 0xFD, 0xF8)  # og:image 用
+# 圖示底色與字色：對齊全站頂欄（topbar.css .zd-top background #203c35、color #fff9e9）
+ICON_BG = (0x20, 0x3C, 0x35)
+ICON_FG = (0xFF, 0xF9, 0xE9)
+ICON_BG_HEX = '#203C35'
+ICON_FG_HEX = '#FFF9E9'
 CANVAS = (0xF6, 0xF1, 0xE7)
 BARK = (0x2A, 0x21, 0x1A)
 MUTED = (0x54, 0x48, 0x3D)
@@ -86,10 +91,10 @@ def favicon_svg(fig_path):
     d_t = glyph_path(font, 'T', letter_h, x0 + c_w + tracking, baseline)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">'
-        f'<!-- 振達廚房 CT 圖示：胡桃木 {WALNUT_HEX} 底、樺木 {BIRCH_HEX} 字（Figtree 800 轉 path） -->'
-        f'<rect width="{size}" height="{size}" rx="14" fill="{WALNUT_HEX}"/>'
-        f'<path fill="{BIRCH_HEX}" d="{d_c}"/>'
-        f'<path fill="{BIRCH_HEX}" d="{d_t}"/>'
+        f'<!-- 振達廚房 CT 圖示：頂欄同款松綠 {ICON_BG_HEX} 底、米白 {ICON_FG_HEX} 字（Figtree 800 轉 path） -->'
+        f'<rect width="{size}" height="{size}" rx="14" fill="{ICON_BG_HEX}"/>'
+        f'<path fill="{ICON_FG_HEX}" d="{d_c}"/>'
+        f'<path fill="{ICON_FG_HEX}" d="{d_t}"/>'
         f'</svg>\n'
     )
 
@@ -98,13 +103,15 @@ def font_obj(path, size):
     return ImageFont.truetype(str(path), size=size)
 
 
-def draw_ct_mark(img, box, fig_path, radius_ratio=14 / 64):
-    """Draw walnut rounded-square CT mark into `box` (x, y, size) on img."""
+def draw_ct_mark(img, box, fig_path, radius_ratio=14 / 64, bg=None, fg=None):
+    """Draw rounded-square CT mark into `box` (x, y, size) on img（預設 og:image 配色；圖示傳 bg/fg）。"""
+    bg = WALNUT if bg is None else bg
+    fg = BIRCH if fg is None else fg
     x, y, size = box
     r = int(round(size * radius_ratio))
     overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
-    d.rounded_rectangle((x, y, x + size, y + size), radius=r, fill=WALNUT + (255,))
+    d.rounded_rectangle((x, y, x + size, y + size), radius=r, fill=bg + (255,))
     if img.mode != 'RGBA':
         base = img.convert('RGBA')
         base.alpha_composite(overlay)
@@ -127,19 +134,19 @@ def draw_ct_mark(img, box, fig_path, radius_ratio=14 / 64):
     cx0 = x + (size - w) / 2 - bbox_c[0]
     # vertical center using cap-ish bbox
     cy = y + (size - (bbox_c[3] - bbox_c[1])) / 2 - bbox_c[1]
-    draw.text((cx0, cy), 'C', font=font, fill=BIRCH)
+    draw.text((cx0, cy), 'C', font=font, fill=fg)
     tx = cx0 + (bbox_c[2] - bbox_c[0]) + gap
-    draw.text((tx, cy), 'T', font=font, fill=BIRCH)
+    draw.text((tx, cy), 'T', font=font, fill=fg)
 
 
 def square_icon(fig_path, size, rounded=True):
-    img = Image.new('RGB', (size, size), WALNUT)
+    img = Image.new('RGB', (size, size), ICON_BG)
     if rounded:
         # start transparent and draw rounded rect
         img = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-        draw_ct_mark(img, (0, 0, size), fig_path)
+        draw_ct_mark(img, (0, 0, size), fig_path, bg=ICON_BG, fg=ICON_FG)
         return img
-    draw_ct_mark(img, (0, 0, size), fig_path, radius_ratio=0)
+    draw_ct_mark(img, (0, 0, size), fig_path, radius_ratio=0, bg=ICON_BG, fg=ICON_FG)
     return img
 
 
@@ -202,16 +209,16 @@ def main():
     (OUT / 'favicon.svg').write_text(favicon_svg(fig), encoding='utf-8')
 
     # apple-touch: full-bleed square (iOS rounds it)
-    apple = Image.new('RGB', (180, 180), WALNUT)
-    draw_ct_mark(apple, (0, 0, 180), fig, radius_ratio=0)
+    apple = Image.new('RGB', (180, 180), ICON_BG)
+    draw_ct_mark(apple, (0, 0, 180), fig, radius_ratio=0, bg=ICON_BG, fg=ICON_FG)
     apple.save(OUT / 'apple-touch-icon.png', 'PNG')
 
-    icon192 = Image.new('RGB', (192, 192), WALNUT)
-    draw_ct_mark(icon192, (0, 0, 192), fig, radius_ratio=0)
+    icon192 = Image.new('RGB', (192, 192), ICON_BG)
+    draw_ct_mark(icon192, (0, 0, 192), fig, radius_ratio=0, bg=ICON_BG, fg=ICON_FG)
     icon192.save(OUT / 'icon-192.png', 'PNG')
 
-    icon512 = Image.new('RGB', (512, 512), WALNUT)
-    draw_ct_mark(icon512, (0, 0, 512), fig, radius_ratio=0)
+    icon512 = Image.new('RGB', (512, 512), ICON_BG)
+    draw_ct_mark(icon512, (0, 0, 512), fig, radius_ratio=0, bg=ICON_BG, fg=ICON_FG)
     icon512.save(OUT / 'icon-512.png', 'PNG')
 
     # favicon pngs

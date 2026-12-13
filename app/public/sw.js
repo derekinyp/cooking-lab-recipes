@@ -1,5 +1,5 @@
 /* 振達廚房輕量 Service Worker：App Shell 離線快取，讓超市地下室重整 /menu 也能從 localStorage 完整呈現 */
-const CACHE_VERSION = 'zd-v2-polish-1';
+const CACHE_VERSION = 'zd-v2-polish-2';
 
 const PRECACHE_URLS = [
   '/menu',
