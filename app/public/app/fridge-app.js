@@ -93,7 +93,8 @@
     var ul = $('fr-quick');
     if (!ul || !data) return;
     var existing = ul.querySelectorAll('.fr-q-b');
-    var reuse = existing.length === data.quick.length;
+    var groups = data.quickGroups || [{ label: '常用食材', items: data.quick }];
+    var reuse = existing.length === data.quick.length && ul.querySelectorAll('.fr-q-group').length === groups.length;
     if (reuse) {
       for (var k = 0; k < data.quick.length; k++) {
         if (Number(existing[k].dataset.i) !== data.quick[k]) {
@@ -113,15 +114,22 @@
       return;
     }
     ul.textContent = '';
-    data.quick.forEach(function (i) {
-      var on = chosen.indexOf(i) >= 0;
-      var li = el('li'), b = el('button', 'fr-q-b' + (on ? ' on' : ''), data.entries[i].n);
-      b.type = 'button';
-      b.dataset.i = i;
-      b.dataset.name = data.entries[i].n;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      li.appendChild(b);
-      ul.appendChild(li);
+    groups.forEach(function (group) {
+      var wrap = el('li', 'fr-q-group');
+      wrap.appendChild(el('span', 'fr-q-label', group.label));
+      var list = el('ul', 'fr-q-items');
+      group.items.forEach(function (i) {
+        var on = chosen.indexOf(i) >= 0;
+        var li = el('li'), b = el('button', 'fr-q-b' + (on ? ' on' : ''), data.entries[i].n);
+        b.type = 'button';
+        b.dataset.i = i;
+        b.dataset.name = data.entries[i].n;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      wrap.appendChild(list);
+      ul.appendChild(wrap);
     });
   }
 

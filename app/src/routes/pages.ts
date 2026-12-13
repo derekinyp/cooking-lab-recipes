@@ -510,13 +510,14 @@ ${convDialog}
       return `${diff} 天前入庫`;
     };
 
-    const quickHtml = quickIndices
-      .map((idx) => {
+    const quickGroups = Array.isArray(fridgeBlob.quickGroups) ? fridgeBlob.quickGroups : [{ label: '常用食材', items: quickIndices }];
+    const quickHtml = quickGroups
+      .map((group) => `<li class="fr-q-group"><span class="fr-q-label">${esc(group.label)}</span><ul class="fr-q-items">${group.items.map((idx) => {
         const entry = entries[idx];
         if (!entry || !entry.n) return '';
         const on = ssrSet.has(entry.n);
         return `<li><button type="button" class="fr-q-b${on ? ' on' : ''}" data-i="${idx}" data-name="${esc(entry.n)}" aria-pressed="${on ? 'true' : 'false'}">${esc(entry.n)}</button></li>`;
-      })
+      }).join('')}</ul></li>`)
       .join('');
 
     const delIconSvg =

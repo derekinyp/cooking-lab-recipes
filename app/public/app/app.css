@@ -64,6 +64,10 @@
 /* 食譜庫、清冰箱、菜單卡：精簡上半部 Hero 與卡片留白 */
 body.zd main.wrap {
   padding-top: 16px;
+  padding-bottom: 16px;
+}
+body.zd main.adm-main {
+  padding-bottom: 24px;
 }
 .hero.hero--compact {
   padding: 14px 20px;
@@ -106,6 +110,10 @@ body.zd main.wrap {
 @media (max-width: 760px) {
   body.zd main.wrap {
     padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  body.zd main.adm-main {
+    padding-bottom: 24px;
   }
   .hero.hero--compact {
     padding: 12px 16px;
@@ -118,6 +126,36 @@ body.zd main.wrap {
     padding: 12px 14px;
     margin-bottom: 14px;
   }
+}
+
+/* 清冰箱常用食材依料理基礎分組，組內膠囊可自然換行 */
+.fr-quick > .fr-q-group {
+  flex: 1 1 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.fr-q-label {
+  flex: 0 0 5.5em;
+  color: var(--color-text-muted);
+  font-size: var(--zd-font-label);
+  font-weight: 700;
+}
+.fr-q-items {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 420px) {
+  .fr-quick > .fr-q-group { gap: 4px 8px; }
+  .fr-q-label { flex-basis: 100%; }
 }
 
 /* 全站頁尾：寬度與左右留白完全對齊上方 main.wrap（960px，桌機 24px / ≤760px 12px） */

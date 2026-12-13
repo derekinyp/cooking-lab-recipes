@@ -11,7 +11,7 @@ import { ASSET_VERSION, renderTopBar } from '../src/lib/layout.ts';
 import { esc } from '../src/lib/escape.ts';
 import { renderExploreTabs, type ExploreTab } from '../src/lib/explore_tabs.ts';
 
-export const EXPLORE_ASSET_VERSION = '8';
+export const EXPLORE_ASSET_VERSION = '9';
 
 export const EXPLORE_PAGES = [
   { id: 'overview', file: 'index.html', script: 'page-overview.js', title: '風味地圖：從自家餐桌讀懂菜系｜振達廚房 · 料理學' },

@@ -888,13 +888,13 @@ async function runTests() {
     assert.equal(acctOut.headers.get('cache-control'), 'private, no-store');
     assert.ok(!acctOut.text.includes('id="zd-boot"'));
 
-    // /sw.js 版本升至 zd-v2-fridge-fix-1，不快取 /explore、/menu、/fridge、/admin、/account，且 precache 全回 200
+    // /sw.js 版本升至 zd-v2-fridge-fix-2，不快取 /explore、/menu、/fridge、/admin、/account，且 precache 全回 200
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200);
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'));
     assert.equal(sw.headers.get('cache-control'), 'no-cache');
-    assert.ok(sw.text.includes('zd-v2-fridge-fix-1'), '/sw.js CACHE_VERSION 應升至 zd-v2-fridge-fix-1');
-    assert.ok(!sw.text.includes('?v=7'), '/sw.js PRECACHE_URLS 不應殘留 ?v=7');
+    assert.ok(sw.text.includes('zd-v2-fridge-fix-2'), '/sw.js CACHE_VERSION 應升至 zd-v2-fridge-fix-2');
+    assert.ok(!sw.text.includes('?v=8'), '/sw.js PRECACHE_URLS 不應殘留 ?v=8');
     assert.ok(!sw.text.includes("'/menu',\n") && !sw.text.includes("url.pathname.startsWith('/explore/')"), '/sw.js 不應再快取 /menu 或 /explore/');
     const preBlock = (sw.text.match(/const PRECACHE_URLS = \[([\s\S]*?)\];/) || ['', ''])[1];
     const preUrls = [...preBlock.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]);
@@ -1266,7 +1266,7 @@ async function runTests() {
     // 9a. /fridge SSR 與 /api/fridge/state 常用食材不含分類學詞彙與重複項
     const fridgePage = await req('GET', '/fridge', { cookie: adminCookie });
     assert.equal(fridgePage.status, 200);
-    const quickUl = (fridgePage.text.match(/<ul class="fr-quick" id="fr-quick">([\s\S]*?)<\/ul>/) || ['', ''])[1];
+    const quickUl = (fridgePage.text.match(/<ul class="fr-quick" id="fr-quick">([\s\S]*?)<p class="finder-tip" id="fr-haveempty"/) || ['', ''])[1];
     const quickLabels = [...quickUl.matchAll(/data-name="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(quickLabels.length >= 20, '常用食材膠囊數量異常');
     assert.equal(new Set(quickLabels).size, quickLabels.length, '常用食材膠囊不得重複');
@@ -1278,6 +1278,16 @@ async function runTests() {
       assert.ok(!/甲魚|鱉|青蛙|田雞|蛙|蟲|蛹|蟬|蠶|蟋蟀|蝗/.test(lbl), `常用食材不得含禁收詞：${lbl}`);
     }
     assert.ok(quickLabels.includes('中卷') && quickLabels.includes('蚵仔') && quickLabels.includes('冬菇'), '常用食材應含 中卷、蚵仔、冬菇');
+    const quickGroupHtml = [...quickUl.matchAll(/<li class="fr-q-group"><span class="fr-q-label">([^<]+)<\/span><ul class="fr-q-items">([\s\S]*?)<\/ul><\/li>/g)];
+    const expectedGroups = ['肉品', '海鮮', '豆製品', '其他常用'];
+    assert.deepEqual(quickGroupHtml.map((m) => m[1]), expectedGroups, '常用食材四組標籤順序錯誤');
+    const expectedQuickOrder = [
+      ['豬肉','雞肉','五花肉','牛肉','雞腿','豬絞肉','雞胸肉','香腸','培根片','火腿'],
+      ['蝦','黃魚','鱔魚清肉','中卷','白肉魚片','蛤蜊','蚵仔','貽貝'],
+      ['豆腐','板豆腐','嫩豆腐','豆干','豆腐皮','炸豆包'],
+      ['雞蛋','馬鈴薯','米','麵條','義大利麵','番茄','冬菇','大白菜'],
+    ];
+    assert.deepEqual(quickGroupHtml.map((m) => [...m[2].matchAll(/data-name="([^"]+)"/g)].map((x) => x[1])), expectedQuickOrder, '常用食材組內排序錯誤');
 
     const fridgeState = await req('GET', '/api/fridge/state', { cookie: adminCookie });
     assert.equal(fridgeState.status, 200);
@@ -1289,6 +1299,18 @@ async function runTests() {
     }
     const apiQuickLabels = fdata.quick.map((idx: number) => fdata.entries[idx]?.n);
     assert.deepEqual(apiQuickLabels, quickLabels, 'SSR 與 API 常用食材順序與名稱必須完全一致');
+    const quickCounts: Record<string, number> = {};
+    for (const group of expectedQuickOrder) for (const name of group) {
+      const entry = fdata.entries.find((e: any) => e.n === name);
+      const count = fdata.dishes.filter((dish: any) => {
+        const needed = new Set((dish.N || []).flatMap((key: string) => fdata.needs[key]?.c || []));
+        return entry.cv.some((key: string) => needed.has(key));
+      }).length;
+      quickCounts[name] = count;
+    }
+    assert.deepEqual(expectedQuickOrder.map((g) => g.map((n) => quickCounts[n])), [
+      [89,59,38,35,33,25,23,4,2,1], [31,13,12,10,9,9,6,3], [15,8,7,4,4,3], [26,24,21,15,12,10,9,8],
+    ], '常用食材道數應符合主料需求交集的本機資料量測');
 
     // 9b. 配對與輸入建議驗證（中卷／蚵仔／冬菇）
     const frCtx: any = { window: {} };
@@ -1314,6 +1336,16 @@ async function runTests() {
     }
     const mushDishes = ZF.match(fdata, [mushIdx]).flat().map((d: any) => d.n);
     assert.ok(mushDishes.length >= 1, `點「冬菇」應能配對到菜，實得 ${mushDishes.length} 道`);
+    for (const name of ['板豆腐','培根片','白肉魚片','中卷','蚵仔','貽貝','炸豆包','香腸']) {
+      const idx = entryNames.indexOf(name);
+      assert.ok(idx >= 0, `常用食材「${name}」必須是獨立 entry`);
+      const matched = ZF.match(fdata, [idx]).flat();
+      assert.ok(matched.length > 0, `點「${name}」應至少命中一道菜`);
+    }
+    const css = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'app.css'), 'utf8');
+    assert.match(css, /body\.zd main\.wrap\s*\{[^}]*padding-bottom:\s*16px/s, '桌機短頁 wrap 底距應收至 16px');
+    assert.match(css, /body\.zd main\.wrap\s*\{[^}]*padding-bottom:\s*12px/s, '手機短頁 wrap 底距應收至 12px');
+    assert.match(css, /body\.has-dock\s*\{[^}]*padding-bottom:\s*calc\(76px/s, '食譜頁 dock 底部空間需保留');
 
     for (const term of ['頭足類', '透抽', '小卷', '花枝', '魷魚']) {
       const hits = ZF.suggest(fdata, term, {}).map((i: number) => fdata.entries[i].n);
@@ -1463,7 +1495,7 @@ async function runTests() {
     );
 
     const exploreIndex = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'explore', 'index.html'), 'utf8');
-    assert.ok(exploreIndex.includes('/app/common.js?v=8') && exploreIndex.includes('data-admin-link'), '/explore/index.html 應同步升版至 v=8 並含管理後台首幀腳本');
+    assert.ok(exploreIndex.includes('/app/common.js?v=9') && exploreIndex.includes('data-admin-link'), '/explore/index.html 應同步升版至 v=9 並含管理後台首幀腳本');
   });
 
   console.log(`\n✅ 全部 ${passedCount} 大項端到端整合測試通過！`);

@@ -20,6 +20,7 @@ export interface FridgeDataLike {
   needs?: Record<string, { c: string[]; l: string }>;
   entries?: FridgeEntry[];
   quick?: number[];
+  quickGroups?: Array<{ label: string; items: number[] }>;
   dishes?: Array<{ s: string; n: string; N: string[]; r?: string; m?: string }>;
 }
 
@@ -55,6 +56,13 @@ const TAXONOMY_RULES: Record<string, RenameRule> = {
     extraAliases: ['菇類', '乾香菇', '花菇', '鮮菇'],
   },
 };
+
+const QUICK_GROUPS: Array<{ label: string; names: string[] }> = [
+  { label: '肉品', names: ['五花肉', '牛肉', '豬絞肉', '培根片', '雞肉', '雞腿', '火腿', '雞胸肉', '香腸', '豬肉'] },
+  { label: '海鮮', names: ['蝦', '蛤蜊', '中卷', '蚵仔', '白肉魚片', '鱔魚清肉', '黃魚', '貽貝'] },
+  { label: '豆製品', names: ['板豆腐', '豆干', '豆腐皮', '嫩豆腐', '豆腐', '炸豆包'] },
+  { label: '其他常用', names: ['雞蛋', '馬鈴薯', '番茄', '大白菜', '冬菇', '米', '麵條', '義大利麵'] },
+];
 
 export function normalizeFridgeName(raw: string): string {
   const s = String(raw || '').trim();
@@ -190,9 +198,24 @@ export function transformFridgeData<T extends FridgeDataLike>(raw: T): T {
     }
   }
 
+  const quickGroups = QUICK_GROUPS.map(({ label, names }) => ({
+    label,
+    items: names
+      .map((name) => ({ name, idx: newIdxByName.get(name) }))
+      .filter((x): x is { name: string; idx: number } => x.idx !== undefined)
+      .map(({ name, idx }) => ({ name, idx, count: (raw.dishes || []).reduce((count, dish) => {
+        const need = new Set((dish.N || []).flatMap((key) => raw.needs?.[key]?.c || []));
+        return count + (newEntries[idx].cv.some((key) => need.has(key)) ? 1 : 0);
+      }, 0) }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-Hant'))
+      .map(({ idx }) => idx),
+  })).map((g) => ({ label: g.label, items: g.items }));
+  const groupedQuick = quickGroups.flatMap((g) => g.items);
+
   return {
     ...raw,
     entries: newEntries,
-    ...(newQuick !== undefined ? { quick: newQuick } : {}),
+    quick: groupedQuick,
+    quickGroups,
   };
 }
