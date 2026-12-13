@@ -60,7 +60,9 @@
 
   function readGuestFridgeItems() {
     var arr = ZDApp.store.json(FRIDGE_LS_KEY, []);
-    return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+    if (!Array.isArray(arr)) return [];
+    if (ZDApp.normalizeFridgeNames) return ZDApp.normalizeFridgeNames(arr);
+    return arr.filter(function (x) { return typeof x === 'string' && x.trim(); });
   }
 
   function currentFridgeItems() {
@@ -798,7 +800,7 @@
   async function loadFridgeState() {
     var boot = ZDApp.getBoot ? ZDApp.getBoot() : null;
     if (boot && boot.auth && boot.auth.authenticated && boot.fridge && Array.isArray(boot.fridge.items)) {
-      fridgeItems = boot.fridge.items.slice();
+      fridgeItems = ZDApp.normalizeFridgeNames ? ZDApp.normalizeFridgeNames(boot.fridge.items) : boot.fridge.items.slice();
       fridgeLoadedFromServer = true;
     }
     try {
@@ -808,7 +810,7 @@
         ZDApp.store.set(FRIDGE_DATA_CACHE_KEY, JSON.stringify(cachedFridgeData));
       }
       if (frRes && (frRes.authenticated || ZDApp.isLoggedIn()) && Array.isArray(frRes.items)) {
-        fridgeItems = frRes.items.slice();
+        fridgeItems = ZDApp.normalizeFridgeNames ? ZDApp.normalizeFridgeNames(frRes.items) : frRes.items.slice();
         fridgeLoadedFromServer = true;
       }
     } catch (e) {}

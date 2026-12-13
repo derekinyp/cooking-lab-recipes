@@ -309,6 +309,9 @@
           var acct = bar.querySelector('[data-acct]');
           if (acct) bar.insertBefore(adm, acct);
           else bar.appendChild(adm);
+        } else {
+          if (location.pathname === '/admin') existing.setAttribute('aria-current', 'page');
+          else existing.removeAttribute('aria-current');
         }
       } else if (existing) {
         existing.remove();
@@ -480,7 +483,32 @@
     return keys;
   }
 
-  // ---------------- 冰箱食材正規化與比對（供 /menu 採買清單比對「冰箱已有」，不影響 /fridge 輸出） ----------------
+  // ---------------- 冰箱食材舊名稱相容與正規化（供 /fridge 與 /menu 採買清單比對「冰箱已有」） ----------------
+  var FRIDGE_LEGACY_NAMES = {
+    '頭足類': '中卷',
+    '貝類': '蚵仔',
+    '菇類': '冬菇',
+  };
+
+  function normalizeFridgeName(s) {
+    var v = String(s == null ? '' : s).trim();
+    if (!v) return '';
+    return Object.prototype.hasOwnProperty.call(FRIDGE_LEGACY_NAMES, v) ? FRIDGE_LEGACY_NAMES[v] : v;
+  }
+
+  function normalizeFridgeNames(arr) {
+    if (!Array.isArray(arr)) return [];
+    var seen = Object.create(null);
+    var out = [];
+    arr.forEach(function (item) {
+      var nm = normalizeFridgeName(item);
+      if (!nm || seen[nm]) return;
+      seen[nm] = true;
+      out.push(nm);
+    });
+    return out;
+  }
+
   var FRIDGE_SYNONYM_GROUPS = [
     { names: ['蒜', '蒜頭', '大蒜', '蒜瓣', '蒜仁', '蒜末', '蒜泥'], keys: ['ing/garlic', 'ing/garlic_minced', 'ing/garlic_paste'] },
     { names: ['蔥', '青蔥', '青葱', '葱', '蔥段', '蔥花', '蔥白', '蔥綠'], keys: ['ing/scallion', 'ing/scallion_white', 'ing/scallion_green', 'ing/green_onion'] },
@@ -504,7 +532,7 @@
   function buildFridgeIndex(fdata, fridgeNames) {
     var haveConcepts = Object.create(null);
     var haveNames = Object.create(null);
-    var list = Array.isArray(fridgeNames) ? fridgeNames : [];
+    var list = normalizeFridgeNames(fridgeNames);
     if (!list.length) return { concepts: haveConcepts, names: haveNames, count: 0 };
 
     var entryByNorm = Object.create(null);
@@ -582,12 +610,20 @@
     },
     get: function (name) {
       var m = fridgeTimes.all();
-      return typeof m[name] === 'string' ? m[name] : '';
+      var nm = normalizeFridgeName(name);
+      if (typeof m[nm] === 'string') return m[nm];
+      for (var oldKey in FRIDGE_LEGACY_NAMES) {
+        if (Object.prototype.hasOwnProperty.call(FRIDGE_LEGACY_NAMES, oldKey) && FRIDGE_LEGACY_NAMES[oldKey] === nm && typeof m[oldKey] === 'string') {
+          return m[oldKey];
+        }
+      }
+      return '';
     },
     touch: function (name, iso) {
-      if (!name) return;
+      var nm = normalizeFridgeName(name);
+      if (!nm) return;
       var m = fridgeTimes.all();
-      m[name] = iso || new Date().toISOString();
+      m[nm] = iso || new Date().toISOString();
       lsSet(FRIDGE_TIME_KEY, JSON.stringify(m));
     },
     touchMany: function (list, iso) {
@@ -595,16 +631,26 @@
       var m = fridgeTimes.all();
       var ts = iso || new Date().toISOString();
       list.forEach(function (name) {
-        if (name) m[name] = ts;
+        var nm = normalizeFridgeName(name);
+        if (nm) m[nm] = ts;
       });
       lsSet(FRIDGE_TIME_KEY, JSON.stringify(m));
     },
     remove: function (name) {
+      var nm = normalizeFridgeName(name);
       var m = fridgeTimes.all();
-      if (name in m) {
-        delete m[name];
-        lsSet(FRIDGE_TIME_KEY, JSON.stringify(m));
+      var dirty = false;
+      if (nm in m) {
+        delete m[nm];
+        dirty = true;
       }
+      for (var oldKey in FRIDGE_LEGACY_NAMES) {
+        if (Object.prototype.hasOwnProperty.call(FRIDGE_LEGACY_NAMES, oldKey) && FRIDGE_LEGACY_NAMES[oldKey] === nm && oldKey in m) {
+          delete m[oldKey];
+          dirty = true;
+        }
+      }
+      if (dirty) lsSet(FRIDGE_TIME_KEY, JSON.stringify(m));
     },
     clear: function () {
       lsDel(FRIDGE_TIME_KEY);
@@ -754,6 +800,7 @@
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) {
         mc.loadP = null;
+        bootData = null;
         bootPromise = null;
         loadMc().then(function () {
           notifyMc();
@@ -1286,6 +1333,8 @@
     shopMerge: shopMerge,
     rowKeys: rowKeys,
     normIngName: normIngName,
+    normalizeFridgeName: normalizeFridgeName,
+    normalizeFridgeNames: normalizeFridgeNames,
     buildFridgeIndex: buildFridgeIndex,
     fridgeMatchRow: fridgeMatchRow,
     menuCard: menuCard,

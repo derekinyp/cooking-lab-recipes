@@ -888,12 +888,13 @@ async function runTests() {
     assert.equal(acctOut.headers.get('cache-control'), 'private, no-store');
     assert.ok(!acctOut.text.includes('id="zd-boot"'));
 
-    // /sw.js 版本升至 zd-v2-auth-1，不快取 /explore、/menu、/fridge、/admin、/account，且 precache 全回 200
+    // /sw.js 版本升至 zd-v2-fridge-fix-1，不快取 /explore、/menu、/fridge、/admin、/account，且 precache 全回 200
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200);
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'));
     assert.equal(sw.headers.get('cache-control'), 'no-cache');
-    assert.ok(sw.text.includes('zd-v2-auth-1'), '/sw.js CACHE_VERSION 應升至 zd-v2-auth-1');
+    assert.ok(sw.text.includes('zd-v2-fridge-fix-1'), '/sw.js CACHE_VERSION 應升至 zd-v2-fridge-fix-1');
+    assert.ok(!sw.text.includes('?v=7'), '/sw.js PRECACHE_URLS 不應殘留 ?v=7');
     assert.ok(!sw.text.includes("'/menu',\n") && !sw.text.includes("url.pathname.startsWith('/explore/')"), '/sw.js 不應再快取 /menu 或 /explore/');
     const preBlock = (sw.text.match(/const PRECACHE_URLS = \[([\s\S]*?)\];/) || ['', ''])[1];
     const preUrls = [...preBlock.matchAll(/'(\/[^']+)'/g)].map((m) => m[1]);
@@ -1259,6 +1260,210 @@ async function runTests() {
     assert.equal(pendRow.google_sub, 'g-sub-pend-ok-01');
     assert.equal(pendRow.email, 'pending_linked_ok@example.com');
     assert.equal(pendRow.status, 'pending', '非 SUPER_ADMIN 的 pending 帳號綁定後仍應維持 pending');
+  });
+
+  await testSection('9) 測試清冰箱顯示層用詞對齊與舊名稱相容、頁尾對齊樣式、super_admin 首幀前管理後台連結...', async () => {
+    // 9a. /fridge SSR 與 /api/fridge/state 常用食材不含分類學詞彙與重複項
+    const fridgePage = await req('GET', '/fridge', { cookie: adminCookie });
+    assert.equal(fridgePage.status, 200);
+    const quickUl = (fridgePage.text.match(/<ul class="fr-quick" id="fr-quick">([\s\S]*?)<\/ul>/) || ['', ''])[1];
+    const quickLabels = [...quickUl.matchAll(/data-name="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(quickLabels.length >= 20, '常用食材膠囊數量異常');
+    assert.equal(new Set(quickLabels).size, quickLabels.length, '常用食材膠囊不得重複');
+    for (const bad of ['頭足類', '貝類', '菇類']) {
+      assert.ok(!quickLabels.includes(bad), `/fridge SSR 常用食材不應出現「${bad}」`);
+    }
+    for (const lbl of quickLabels) {
+      assert.ok(!lbl.endsWith('類'), `常用食材不應含「○○類」詞彙：${lbl}`);
+      assert.ok(!/甲魚|鱉|青蛙|田雞|蛙|蟲|蛹|蟬|蠶|蟋蟀|蝗/.test(lbl), `常用食材不得含禁收詞：${lbl}`);
+    }
+    assert.ok(quickLabels.includes('中卷') && quickLabels.includes('蚵仔') && quickLabels.includes('冬菇'), '常用食材應含 中卷、蚵仔、冬菇');
+
+    const fridgeState = await req('GET', '/api/fridge/state', { cookie: adminCookie });
+    assert.equal(fridgeState.status, 200);
+    const fdata = fridgeState.json.data;
+    const entryNames = fdata.entries.map((e: any) => e.n);
+    assert.equal(new Set(entryNames).size, entryNames.length, 'entries 不可有同名重複項');
+    for (const bad of ['頭足類', '貝類', '菇類']) {
+      assert.ok(!entryNames.includes(bad), `entries 不應再出現「${bad}」`);
+    }
+    const apiQuickLabels = fdata.quick.map((idx: number) => fdata.entries[idx]?.n);
+    assert.deepEqual(apiQuickLabels, quickLabels, 'SSR 與 API 常用食材順序與名稱必須完全一致');
+
+    // 9b. 配對與輸入建議驗證（中卷／蚵仔／冬菇）
+    const frCtx: any = { window: {} };
+    frCtx.window = frCtx;
+    vm.createContext(frCtx);
+    vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'public', 'assets', 'fridge.js'), 'utf8'), frCtx);
+    vm.runInContext(fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'common.js'), 'utf8'), frCtx);
+    const ZF = frCtx.ZDFridge;
+    const ZA = frCtx.ZDApp;
+
+    const squidIdx = entryNames.indexOf('中卷');
+    const oysterIdx = entryNames.indexOf('蚵仔');
+    const mushIdx = entryNames.indexOf('冬菇');
+    assert.ok(squidIdx >= 0 && oysterIdx >= 0 && mushIdx >= 0);
+
+    const squidDishes = ZF.match(fdata, [squidIdx]).flat().map((d: any) => d.n);
+    for (const want of ['芹菜炒中卷', '白灼中卷佐五味醬', '客家小炒', '西班牙炸魷魚圈', '加利西亞章魚']) {
+      assert.ok(squidDishes.includes(want), `點「中卷」應找到「${want}」，實得：${squidDishes.join('、')}`);
+    }
+    const oysterDishes = ZF.match(fdata, [oysterIdx]).flat().map((d: any) => d.n);
+    for (const want of ['蚵仔麵線', '蚵仔煎', '蚵嗲']) {
+      assert.ok(oysterDishes.includes(want), `點「蚵仔」應找到「${want}」，實得：${oysterDishes.join('、')}`);
+    }
+    const mushDishes = ZF.match(fdata, [mushIdx]).flat().map((d: any) => d.n);
+    assert.ok(mushDishes.length >= 1, `點「冬菇」應能配對到菜，實得 ${mushDishes.length} 道`);
+
+    for (const term of ['頭足類', '透抽', '小卷', '花枝', '魷魚']) {
+      const hits = ZF.suggest(fdata, term, {}).map((i: number) => fdata.entries[i].n);
+      assert.ok(hits.includes('中卷'), `搜尋「${term}」應找到「中卷」，實得：${hits.join('、')}`);
+      assert.equal(hits.filter((n: string) => n === '中卷').length, 1, `搜尋「${term}」不可重複出現「中卷」`);
+    }
+    for (const term of ['貝類', '牡蠣', '鮮蚵']) {
+      const hits = ZF.suggest(fdata, term, {}).map((i: number) => fdata.entries[i].n);
+      assert.ok(hits.includes('蚵仔'), `搜尋「${term}」應找到「蚵仔」`);
+      assert.equal(hits.filter((n: string) => n === '蚵仔').length, 1);
+    }
+    for (const term of ['菇類', '乾香菇']) {
+      const hits = ZF.suggest(fdata, term, {}).map((i: number) => fdata.entries[i].n);
+      assert.ok(hits.includes('冬菇'), `搜尋「${term}」應找到「冬菇」`);
+      assert.equal(hits.filter((n: string) => n === '冬菇').length, 1);
+    }
+
+    // 9c. 舊名稱相容：D1 既有 fridge_items、PUT /api/fridge/state、/api/bootstrap 與 /menu 交叉比對
+    const adminHhId = createHh.json.household.id;
+    sqlite.prepare('DELETE FROM fridge_items WHERE household_id = ?').run(adminHhId);
+    sqlite.prepare('INSERT INTO fridge_items (household_id, entry_name, added_by, added_at) VALUES (?, ?, ?, ?)').run(adminHhId, '頭足類', 'test', '2026-12-10T00:00:00.000Z');
+    sqlite.prepare('INSERT INTO fridge_items (household_id, entry_name, added_by, added_at) VALUES (?, ?, ?, ?)').run(adminHhId, '貝類', 'test', '2026-12-11T00:00:00.000Z');
+    sqlite.prepare('INSERT INTO fridge_items (household_id, entry_name, added_by, added_at) VALUES (?, ?, ?, ?)').run(adminHhId, '菇類', 'test', '2026-12-12T00:00:00.000Z');
+
+    const stLegacy = await req('GET', '/api/fridge/state', { cookie: adminCookie });
+    assert.deepEqual(stLegacy.json.items, ['中卷', '蚵仔', '冬菇'], '舊 D1 冰箱項目載入應自動轉為新名稱');
+    assert.equal(stLegacy.json.item_times['中卷'], '2026-12-10T00:00:00.000Z', '舊名稱入庫時間應保留至新名稱');
+
+    const bootLegacy = await req('GET', '/api/bootstrap', { cookie: adminCookie });
+    assert.deepEqual(bootLegacy.json.fridge.items, ['中卷', '蚵仔', '冬菇'], '/api/bootstrap 冰箱項目應轉為新名稱');
+
+    const putLegacy = await req('PUT', '/api/fridge/state', { cookie: adminCookie, body: { items: ['頭足類', '中卷', '貝類', '菇類'] } });
+    assert.equal(putLegacy.status, 200);
+    assert.deepEqual(putLegacy.json.items, ['中卷', '蚵仔', '冬菇'], 'PUT /api/fridge/state 收到舊名稱應正規化並去重');
+
+    const fIdx = ZA.buildFridgeIndex(fdata, ['頭足類', '貝類', '菇類']);
+    assert.equal(ZA.fridgeMatchRow(fIdx, {}, { ci: 'ing/squid', name: '中卷' }), true, '/menu 比對舊名頭足類應命中中卷');
+    assert.equal(ZA.fridgeMatchRow(fIdx, {}, { ci: 'ing/oyster', name: '蚵仔' }), true, '/menu 比對舊名貝類應命中蚵仔');
+    assert.equal(ZA.fridgeMatchRow(fIdx, {}, { ci: 'ing/dried_shiitake', name: '冬菇' }), true, '/menu 比對舊名菇類應命中冬菇');
+
+    // 9d. 頁尾對齊樣式檢查
+    const appCss = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'app', 'app.css'), 'utf8');
+    assert.ok(appCss.includes('body.zd .zd-footer') && appCss.includes('max-width: 960px'), 'app.css 應將 .zd-footer 對齊 960px');
+
+    // 9e. super_admin 首幀前同步腳本插入管理後台；一般使用者／pending／訪客不得顯示；公開頁 HTML 不外洩角色
+    const loginRegular = await req('POST', '/api/auth/login', { body: { identifier: 'inv_user_1', password: 'password123' } });
+    const regularCookie = extractCookie(loginRegular);
+
+    for (const p of ['/fridge', '/menu', '/account', '/admin', '/explore/basics']) {
+      const rAdm = await req('GET', p, { cookie: adminCookie });
+      assert.equal(rAdm.status, 200);
+      assert.ok(rAdm.text.includes('data-admin-link') && rAdm.text.includes('管理後台'), `${p} 頂欄首幀腳本應包含管理後台插入邏輯`);
+      assert.ok(rAdm.text.includes('"role":"super_admin"'), `${p} super_admin 的 #zd-boot 應帶 super_admin`);
+    }
+
+    // 模擬瀏覽器執行 TOPBAR_SNAP_SCRIPT：驗證 active super_admin 會插入 1 個管理後台連結，一般使用者／pending／訪客皆不會
+    function runTopbarSnap(htmlText: string, snapJson: string | null, pathname = '/fridge'): { adminLinks: number; acctLoggedIn: boolean } {
+      const bootM = htmlText.match(/<script id="zd-boot" type="application\/json">([\s\S]*?)<\/script>/);
+      const topM = htmlText.match(/<\/header><script>([\s\S]*?)<\/script>/);
+      assert.ok(topM, '頁面必須包含緊接在 </header> 後的 TOPBAR_SNAP_SCRIPT');
+      const created: any[] = [];
+      const acctEl: any = {
+        classList: { add: (c: string) => { if (c === 'is-in') acctEl._in = true; } },
+        _in: false,
+        title: '',
+        textContent: '',
+        setAttribute: () => {},
+        appendChild: () => {},
+      };
+      const barEl: any = {
+        children: [acctEl],
+        querySelector: (sel: string) => {
+          if (sel === '[data-admin-link]') return barEl.children.find((c: any) => c.attrs?.['data-admin-link']) || null;
+          if (sel === '[data-acct]') return acctEl;
+          return null;
+        },
+        insertBefore: (el: any, ref: any) => {
+          const i = barEl.children.indexOf(ref);
+          if (i >= 0) barEl.children.splice(i, 0, el);
+          else barEl.children.push(el);
+          created.push(el);
+        },
+        appendChild: (el: any) => {
+          barEl.children.push(el);
+          created.push(el);
+        },
+      };
+      const sandbox: any = {
+        location: { pathname },
+        localStorage: { getItem: (k: string) => (k === 'zd-snap-v1' ? snapJson : null) },
+        document: {
+          getElementById: (id: string) => (id === 'zd-boot' && bootM ? { textContent: bootM[1] } : null),
+          querySelectorAll: (sel: string) => {
+            if (sel === '.zd-top-in') return [barEl];
+            if (sel === '[data-acct]') return [acctEl];
+            return [];
+          },
+          createElement: (tag: string) => {
+            const node: any = {
+              tag,
+              className: '',
+              href: '',
+              textContent: '',
+              attrs: {} as Record<string, string>,
+              setAttribute: (k: string, v: string) => { node.attrs[k] = v; },
+              appendChild: () => {},
+              remove: () => {
+                const i = barEl.children.indexOf(node);
+                if (i >= 0) barEl.children.splice(i, 1);
+              },
+            };
+            return node;
+          },
+        },
+      };
+      vm.runInNewContext(topM[1], sandbox);
+      const adminLinks = barEl.children.filter((c: any) => c.attrs?.['data-admin-link'] && c.href === '/admin' && c.textContent === '管理後台').length;
+      return { adminLinks, acctLoggedIn: Boolean(acctEl._in) };
+    }
+
+    const resAdminFridge = runTopbarSnap(fridgePage.text, null, '/fridge');
+    assert.equal(resAdminFridge.adminLinks, 1, 'super_admin 在 /fridge 首幀前應立刻插入 1 個管理後台連結');
+    assert.equal(resAdminFridge.acctLoggedIn, true);
+
+    const regFridgePage = await req('GET', '/fridge', { cookie: regularCookie });
+    const resRegFridge = runTopbarSnap(regFridgePage.text, null, '/fridge');
+    assert.equal(resRegFridge.adminLinks, 0, '一般使用者在 /fridge 首幀前絕不可出現管理後台');
+    assert.equal(resRegFridge.acctLoggedIn, true);
+
+    const homeHtml = (await req('GET', '/', { cookie: adminCookie })).text;
+    assert.ok(!homeHtml.includes('id="zd-boot"') && !homeHtml.includes('振達站長'), '公開首頁 HTML 不得內嵌個人狀態');
+    assert.equal(runTopbarSnap(homeHtml, null, '/').adminLinks, 0, '訪客在公開首頁不可看到管理後台');
+    assert.equal(
+      runTopbarSnap(homeHtml, JSON.stringify({ auth: { n: '站長', r: 'super_admin', st: 'active' } }), '/').adminLinks,
+      1,
+      'super_admin 透過快照在公開首頁首幀前應看到管理後台'
+    );
+    assert.equal(
+      runTopbarSnap(homeHtml, JSON.stringify({ auth: { n: '待審', r: 'super_admin', st: 'pending' } }), '/').adminLinks,
+      0,
+      'pending 帳號不可看到管理後台'
+    );
+    assert.equal(
+      runTopbarSnap(homeHtml, JSON.stringify({ auth: { n: '一般', r: 'user', st: 'active' } }), '/').adminLinks,
+      0,
+      '一般帳號快照不可看到管理後台'
+    );
+
+    const exploreIndex = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'explore', 'index.html'), 'utf8');
+    assert.ok(exploreIndex.includes('/app/common.js?v=8') && exploreIndex.includes('data-admin-link'), '/explore/index.html 應同步升版至 v=8 並含管理後台首幀腳本');
   });
 
   console.log(`\n✅ 全部 ${passedCount} 大項端到端整合測試通過！`);

@@ -50,9 +50,14 @@
       ZDApp.store.set(LS_KEY, JSON.stringify(names()));
     }
   }
+  function normName(nm) {
+    return ZDApp.normalizeFridgeName ? ZDApp.normalizeFridgeName(nm) : String(nm || '').trim();
+  }
   function namesToChosen(list) {
     var res = [];
-    (list || []).forEach(function (nm) {
+    (list || []).forEach(function (raw) {
+      var nm = normName(raw);
+      if (!nm) return;
       data.entries.forEach(function (e, i) {
         if (e.n === nm && res.indexOf(i) < 0) res.push(i);
       });
@@ -417,6 +422,11 @@
       } else {
         saved = ZDApp.store.json(LS_KEY, []);
         if (!Array.isArray(saved)) saved = [];
+        var normalizedLocal = ZDApp.normalizeFridgeNames ? ZDApp.normalizeFridgeNames(saved) : saved;
+        if (JSON.stringify(normalizedLocal) !== JSON.stringify(saved)) {
+          ZDApp.store.set(LS_KEY, JSON.stringify(normalizedLocal));
+        }
+        saved = normalizedLocal;
       }
       if (!chosen.length) chosen = namesToChosen(saved);
       renderAll();

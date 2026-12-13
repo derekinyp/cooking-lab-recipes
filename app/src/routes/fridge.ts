@@ -1,4 +1,5 @@
 import { nowIso, parseJson } from '../lib/escape.ts';
+import { normalizeFridgeName, normalizeFridgeNames, transformFridgeData } from '../lib/fridge_display.ts';
 import { json, readBody, type Router } from '../lib/router.ts';
 import type { AuthContext, Env } from '../types.ts';
 
@@ -7,12 +8,14 @@ interface FridgeData {
   // 食材、主料需求都用穩定鍵（ing/xxx；需求鍵是擇一食材代號以「|」串起來），不用排序位置編號
   needs: Record<string, { c: string[]; l: string }>;
   entries: Array<{ n: string; a: string[]; cv: string[]; p: number }>;
+  quick?: number[];
   dishes: Array<{ s: string; n: string; N: string[] }>;
 }
 
 async function loadFridgeData(env: Env): Promise<FridgeData | null> {
   const row = await env.DB.prepare("SELECT json FROM app_blobs WHERE key = 'fridge_data'").first<{ json: string }>();
-  return row ? parseJson<FridgeData | null>(row.json, null) : null;
+  const parsed = row ? parseJson<FridgeData | null>(row.json, null) : null;
+  return parsed ? transformFridgeData(parsed) : null;
 }
 
 async function loadItemsWithTime(env: Env, householdId: string): Promise<Array<{ entry_name: string; added_at: string }>> {
@@ -24,15 +27,20 @@ async function loadItemsWithTime(env: Env, householdId: string): Promise<Array<{
 
 async function loadItems(env: Env, householdId: string): Promise<string[]> {
   const rows = await loadItemsWithTime(env, householdId);
-  return rows.map((r) => r.entry_name);
+  return normalizeFridgeNames(rows.map((r) => r.entry_name));
 }
 
 async function saveItems(env: Env, householdId: string, displayName: string, items: string[]) {
+  const normalized = normalizeFridgeNames(items);
   const prevRows = await loadItemsWithTime(env, householdId);
-  const prevTime = new Map(prevRows.map((r) => [r.entry_name, r.added_at]));
+  const prevTime = new Map<string, string>();
+  for (const r of prevRows) {
+    const nm = normalizeFridgeName(r.entry_name);
+    if (nm && r.added_at && !prevTime.has(nm)) prevTime.set(nm, r.added_at);
+  }
   const baseMs = Date.now();
   const stmts = [env.DB.prepare('DELETE FROM fridge_items WHERE household_id = ?').bind(householdId)];
-  items.forEach((name, idx) => {
+  normalized.forEach((name, idx) => {
     const ts = prevTime.get(name) || new Date(baseMs + idx).toISOString();
     stmts.push(
       env.DB.prepare('INSERT INTO fridge_items (household_id, entry_name, added_by, added_at) VALUES (?, ?, ?, ?)').bind(
@@ -64,20 +72,26 @@ export function fridgeItemsUsedBy(data: FridgeData, slug: string, items: string[
   if (!dish) return [];
   const need = new Set<string>();
   for (const ni of dish.N) for (const c of data.needs[ni]?.c || []) need.add(c);
-  return items.filter((name) => {
+  return normalizeFridgeNames(items).filter((name) => {
     const e = data.entries.find((x) => x.n === name);
     return Boolean(e && e.cv.some((c) => need.has(c)));
   });
 }
 
 export async function queryFridgeUserState(env: Env, auth: AuthContext | null) {
-  let items: string[] = [];
+  const items: string[] = [];
+  const seen = new Set<string>();
   const item_times: Record<string, string> = {};
   if (auth && auth.user.status === 'active' && auth.household) {
     const rows = await loadItemsWithTime(env, auth.household.id);
-    items = rows.map((r) => r.entry_name);
     for (const r of rows) {
-      if (r.added_at) item_times[r.entry_name] = r.added_at;
+      const nm = normalizeFridgeName(r.entry_name);
+      if (!nm) continue;
+      if (!seen.has(nm)) {
+        seen.add(nm);
+        items.push(nm);
+      }
+      if (r.added_at && !item_times[nm]) item_times[nm] = r.added_at;
     }
   }
   return { items, item_times };
@@ -93,11 +107,12 @@ export function registerFridgeRoutes(router: Router): void {
     ]);
     if (!blobRow) return json({ error: '尚未同步冰箱找菜資料。' }, 503);
 
+    const parsed = parseJson<FridgeData | Record<string, never>>(blobRow.json, {});
     return json({
       authenticated: true,
       items: userState.items,
       item_times: userState.item_times,
-      data: parseJson(blobRow.json, {}),
+      data: transformFridgeData(parsed),
     });
   });
 
@@ -105,9 +120,7 @@ export function registerFridgeRoutes(router: Router): void {
     if (!auth) return json({ error: '請先登入以跨裝置保存冰箱庫存。', code: 'AUTH_REQUIRED' }, 401);
     if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const body = await readBody<{ items?: string[] }>(request);
-    const items = Array.isArray(body.items)
-      ? Array.from(new Set(body.items.map((x) => String(x).trim()).filter(Boolean))).slice(0, 80)
-      : [];
+    const items = normalizeFridgeNames(body.items).slice(0, 80);
     const now = nowIso();
     await saveItems(env, auth.household.id, auth.user.display_name, items);
     return json({ ok: true, items, updated_at: now });
@@ -137,7 +150,7 @@ export function registerFridgeRoutes(router: Router): void {
     if (!auth) return json({ error: '請先登入，才能同步家庭冰箱。', code: 'AUTH_REQUIRED' }, 401);
     if (!auth.household) return json({ error: '請先建立或加入家庭群組。', code: 'FAMILY_REQUIRED' }, 409);
     const body = await readBody<{ items?: string[] }>(request);
-    const drop = new Set(Array.isArray(body.items) ? body.items.map(String) : []);
+    const drop = new Set(normalizeFridgeNames(body.items));
     const items = await loadItems(env, auth.household.id);
     const next = items.filter((x) => !drop.has(x));
     const removed = items.filter((x) => drop.has(x));

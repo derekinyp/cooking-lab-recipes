@@ -4,6 +4,7 @@ import { EXPLORE_BASICS_SECTIONS, renderExploreTabs } from '../lib/explore_tabs.
 import { NO_STORE_HEADERS, renderPage } from '../lib/layout.ts';
 import { html, redirect, type Router } from '../lib/router.ts';
 import type { Env } from '../types.ts';
+import { buildBootstrapPayload } from './bootstrap.ts';
 
 /**
  * /explore/basics：料理學 ›「二、基礎構成」。
@@ -318,8 +319,11 @@ async function techniquesSection(env: Env): Promise<string> {
 
 export function registerExploreRoutes(router: Router): void {
   router.get('/explore/basics.html', () => redirect('/explore/basics', 301));
-  router.get('/explore/basics', async ({ env }) => {
-    const allIng = await loadIngredientCounts(env);
+  router.get('/explore/basics', async ({ env, auth }) => {
+    const [allIng, bootData] = await Promise.all([
+      loadIngredientCounts(env),
+      auth ? buildBootstrapPayload(env, auth) : Promise.resolve(undefined),
+    ]);
     const [sea, tech] = await Promise.all([seasoningsSection(env, allIng), techniquesSection(env)]);
     const ing = ingredientsSection(allIng);
     const toc = EXPLORE_BASICS_SECTIONS.map((t) => `<a href="${t.href}">${esc(t.label)}</a>`).join('');
@@ -339,6 +343,7 @@ ${tech}
         title: '基礎構成：食材、調味料、刀工與做法｜振達廚房 · 料理學',
         activePath: '/explore/',
         body,
+        bootData,
         belowHeader: renderExploreTabs('basics'),
         scripts: ['/app/basics.js'],
       }),

@@ -120,6 +120,18 @@ body.zd main.wrap {
   }
 }
 
+/* 全站頁尾：寬度與左右留白完全對齊上方 main.wrap（960px，桌機 24px / ≤760px 12px） */
+body.zd .zd-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-5) var(--space-6);
+}
+@media (max-width: 760px) {
+  body.zd .zd-footer {
+    padding: 0 var(--space-3) var(--space-6);
+  }
+}
+
 /* 首頁搜尋框與分類篩選（漏斗圖示＋「分類篩選 ▾」） */
 .fbox-s--filter {
   gap: 8px;
@@ -608,7 +620,8 @@ body.zd main.wrap {
 }
 
 @media (min-width: 900px) and (max-width: 1120px) {
-  body.has-dock .wrap {
+  body.has-dock .wrap,
+  body.has-dock .zd-footer {
     padding-right: 78px;
   }
 }
