@@ -405,7 +405,7 @@ items:
   - {concept: ing/grilled_tofu, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 生鮮豆腐}  # 烤豆腐
   - {concept: ing/silken_tofu, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 生鮮豆腐}  # 嫩豆腐
   - {concept: ing/tofu, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 生鮮豆腐}  # 豆腐
-  - {concept: ing/tofu_gypsum, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 生鮮豆腐}  # 石膏豆腐
+  - {concept: ing/tofu_gypsum, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 生鮮豆腐}  # 板豆腐（原石膏豆腐，已併入 ing/firm_tofu）
   - {concept: ing/tofu_skin, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 油炸與乾燥豆製品}  # 豆腐皮
   - {concept: ing/vegetarian_meat, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 生鮮豆腐}  # 素肉
   - {concept: ing/wheat_gluten, category: 豆製品, taxon_l1: 豆腐豆乾, taxon_l2: 油炸與乾燥豆製品}  # 烤麩

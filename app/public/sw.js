@@ -1,19 +1,19 @@
 /* 振達廚房輕量 Service Worker：僅快取公開靜態資源；受保護路徑（/explore、/menu、/fridge、/admin、/account）一律 network-only 不快取 */
-const CACHE_VERSION = 'zd-v2-fridge-fix-2';
+const CACHE_VERSION = 'zd-v2-gypsum-shop-3';
 
 const PRECACHE_URLS = [
-  '/app/topbar.css?v=9',
-  '/app/app.css?v=9',
-  '/app/common.js?v=9',
-  '/app/home.js?v=9',
-  '/app/basics.js?v=9',
-  '/app/menu-app.js?v=9',
-  '/app/fridge-app.js?v=9',
-  '/app/account-app.js?v=9',
-  '/app/admin-app.js?v=9',
-  '/assets/site.css?v=9',
-  '/assets/shopping.js?v=9',
-  '/assets/fridge.js?v=9',
+  '/app/topbar.css?v=10',
+  '/app/app.css?v=10',
+  '/app/common.js?v=10',
+  '/app/home.js?v=10',
+  '/app/basics.js?v=10',
+  '/app/menu-app.js?v=10',
+  '/app/fridge-app.js?v=10',
+  '/app/account-app.js?v=10',
+  '/app/admin-app.js?v=10',
+  '/assets/site.css?v=10',
+  '/assets/shopping.js?v=10',
+  '/assets/fridge.js?v=10',
   '/assets/nav.js',
   '/assets/zd-1.2.1/tokens.css',
   '/assets/zd-1.2.1/components.css',

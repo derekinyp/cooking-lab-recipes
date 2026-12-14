@@ -62,7 +62,7 @@ recipe:
       by: codex
 
 ingredients:
-  - {id: i_tofu, concept: ing/tofu_gypsum, label: 豆腐（石膏豆腐）, role: 主料, qty: {value: 300, unit: g, raw_text: "豆腐                  300", evidence: S1, status: sourced}, note: "表 4：豆腐應選用石膏製作成的豆腐"}
+  - {id: i_tofu, concept: ing/firm_tofu, label: 豆腐（板豆腐）, role: 主料, qty: {value: 300, unit: g, raw_text: "豆腐                  300", evidence: S1, status: sourced}, note: "表 4：豆腐應選用石膏製作成的豆腐"}
   - {id: i_pork, concept: ing/pork, label: 豬肉, form: 片, role: 主料, qty: {value: 100, unit: g, raw_text: "猪肉                  100", evidence: S1, status: sourced}, note: "S1 只寫『猪肉』，未指定部位與肥瘦；肉片尺寸原文沒寫"}
   - {id: i_sprout, concept: ing/garlic_sprout, label: 蒜苗（青蒜）, role: 輔料, qty: {value: 20, unit: g, raw_text: "蒜苗                  20", evidence: S1, status: sourced}}
   - {id: i_douban, concept: ing/pixian_doubanjiang, label: 郫縣豆瓣醬, role: 調料, product: true, qty: {value: 35, unit: g, raw_text: "郫县豆瓣                35", evidence: S1, status: sourced}, note: "表 1 注：應先剁細，再入鍋炒香且油呈紅色；並應根據豆瓣含鹽量調整食鹽用量"}

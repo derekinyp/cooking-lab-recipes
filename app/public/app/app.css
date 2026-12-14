@@ -1931,3 +1931,32 @@ body.zd .zd-footer {
 #cook-log-guest[hidden] {
   display: none !important;
 }
+
+/* 2026-12-14 採買清單：長份量（例如「1 盒（約 300 公克）」）不凸出卡片右緣壓到隔壁欄。
+   量測後若份量放不下（名稱欄會被壓成直排），整段份量改放到名稱下方、靠右對齊（由 menu-app.js 加 .sl-amt-below）。 */
+#mc-groups .shop-list li.sl-row {
+  min-width: 0;
+}
+#mc-groups .shop-list li.sl-row > label {
+  min-width: 0;
+}
+#mc-groups .sl-row .ing-qty.sl-amt {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+#mc-groups .sl-row.sl-amt-below {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+#mc-groups .sl-row.sl-amt-below > label {
+  flex: 1 1 0;
+}
+#mc-groups .sl-row.sl-amt-below .ing-qty.sl-amt {
+  flex: 1 0 100%;
+  max-width: 100%;
+  padding-left: 30px;
+}

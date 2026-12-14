@@ -40,7 +40,7 @@ recipe:
       by: codex
 
 ingredients:
-  - {id: m_tofu, concept: ing/tofu_gypsum, label: 豆腐（石膏豆腐）, role: 主料, qty: {value: 400, unit: g, raw_text: "豆腐 400", evidence: S1, status: sourced}, note: "表 4：豆腐應選用石膏製作成的豆腐"}
+  - {id: m_tofu, concept: ing/firm_tofu, label: 豆腐（板豆腐）, role: 主料, qty: {value: 400, unit: g, raw_text: "豆腐 400", evidence: S1, status: sourced}, note: "表 4：豆腐應選用石膏製作成的豆腐"}
   - {id: m_garlic_sprout, concept: ing/garlic_sprout, label: 蒜苗, role: 輔料, qty: {value: 30, unit: g, raw_text: "蒜苗 30", evidence: S1, status: sourced}}
   - {id: m_douban, concept: ing/pixian_doubanjiang, label: 郫縣豆瓣, role: 調料, product: true, qty: {value: 40, unit: g, raw_text: "郫县豆瓣 40", evidence: S1, status: sourced}, note: "表 1 注 b：應先剁細再炒香、油呈紅色；應依豆瓣含鹽量調整食鹽用量"}
   - {id: m_garlic, concept: ing/garlic, label: 蒜末, form: 粒, role: 輔料, qty: {value: 20, unit: g, raw_text: "蒜米 20", evidence: S1, status: sourced}, note: "表 4 主要食材寫『大蒜』，表 D.8 寫『蒜米』；粒的大小原文沒寫"}

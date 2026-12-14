@@ -225,10 +225,10 @@ def main() -> int:
                     # 記錄批次調整前的採買清單份量與冰箱已有標示
                     shop_before = read_shop_amounts(page)
                     assert "帶骨雞腿塊" in shop_before and shop_before["帶骨雞腿塊"]["hasBadge"], f"[{mode_label}] 應含帶骨雞腿塊與冰箱已有徽章"
-                    assert "九層塔" in shop_before and "大白菜" in shop_before and "石膏豆腐" in shop_before, f"[{mode_label}] 採買清單缺預期食材：{list(shop_before.keys())}"
+                    assert "九層塔" in shop_before and "大白菜" in shop_before and "板豆腐" in shop_before, f"[{mode_label}] 採買清單缺預期食材：{list(shop_before.keys())}"
                     basil_before = parse_grams(shop_before["九層塔"]["amt"])
                     cabbage_before = parse_grams(shop_before["大白菜"]["amt"])
-                    tofu_before = parse_grams(shop_before["石膏豆腐"]["amt"])
+                    tofu_before = parse_grams(shop_before["板豆腐"]["amt"])
                     assert basil_before > 0 and cabbage_before > 0 and tofu_before > 0, f"[{mode_label}] 調整前克數異常：{shop_before}"
 
                     # 2. 操作「全部設為 6 人份」：由 2 按 ＋ 四次到 6，再按「套用」
@@ -251,7 +251,7 @@ def main() -> int:
                     shop_after = read_shop_amounts(page)
                     basil_after = parse_grams(shop_after["九層塔"]["amt"])
                     cabbage_after = parse_grams(shop_after["大白菜"]["amt"])
-                    tofu_after = parse_grams(shop_after["石膏豆腐"]["amt"])
+                    tofu_after = parse_grams(shop_after["板豆腐"]["amt"])
                     assert basil_after > basil_before * 2.5, (
                         f"[{mode_label}] 九層塔（三杯雞 2→6 人份）應增為約 3 倍：{basil_before} -> {basil_after}"
                     )
@@ -259,13 +259,13 @@ def main() -> int:
                         f"[{mode_label}] 大白菜（白菜滷 4→6 人份）應增為約 1.5 倍：{cabbage_before} -> {cabbage_after}"
                     )
                     assert tofu_after > tofu_before * 2.5, (
-                        f"[{mode_label}] 石膏豆腐（麻婆豆腐 2→6 人份）應增為約 3 倍：{tofu_before} -> {tofu_after}"
+                        f"[{mode_label}] 板豆腐（麻婆豆腐 2→6 人份）應增為約 3 倍：{tofu_before} -> {tofu_after}"
                     )
                     assert shop_after["帶骨雞腿塊"]["hasBadge"] and shop_after["帶骨雞腿塊"]["inFridge"], (
                         f"[{mode_label}] 批次調整後「冰箱已有・請確認」標示應維持：{shop_after['帶骨雞腿塊']}"
                     )
                     print(
-                        f"   [{mode_label}] 批次全部設為 6 人份：九層塔 {basil_before:g}g→{basil_after:g}g，大白菜 {cabbage_before:g}g→{cabbage_after:g}g，石膏豆腐 {tofu_before:g}g→{tofu_after:g}g"
+                        f"   [{mode_label}] 批次全部設為 6 人份：九層塔 {basil_before:g}g→{basil_after:g}g，大白菜 {cabbage_before:g}g→{cabbage_after:g}g，板豆腐 {tofu_before:g}g→{tofu_after:g}g"
                     )
 
                     if mobile:

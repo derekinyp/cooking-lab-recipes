@@ -458,7 +458,33 @@
         }
       }
     }
+    fitShoppingAmounts();
   }
+
+  // 2026-12-14：份量太長、和名稱同一行會把名稱欄壓成直排或凸出卡片時，把份量移到名稱下方靠右
+  function fitShoppingAmounts() {
+    if (!groupsEl) return;
+    var rows = groupsEl.querySelectorAll('.shop-list li.sl-row');
+    Array.prototype.forEach.call(rows, function (row) { row.classList.remove('sl-amt-below'); });
+    Array.prototype.forEach.call(rows, function (row) {
+      var amt = row.querySelector('.sl-amt');
+      var label = row.querySelector('label');
+      if (!amt || !label) return;
+      var rr = row.getBoundingClientRect();
+      if (!rr.width) return;
+      var cs = getComputedStyle(row);
+      var innerRight = rr.right - (parseFloat(cs.paddingRight) || 0) - (parseFloat(cs.borderRightWidth) || 0);
+      var ar = amt.getBoundingClientRect();
+      var nameEl = label.querySelector('.sl-nm') || label;
+      var squeezed = nameEl.getBoundingClientRect().width < 56;
+      if (ar.right > innerRight + 0.5 || squeezed) row.classList.add('sl-amt-below');
+    });
+  }
+  var fitShopTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(fitShopTimer);
+    fitShopTimer = setTimeout(fitShoppingAmounts, 120);
+  });
 
   function getCustomItems(st) {
     return ZDApp.isLoggedIn() ? (ZDApp.menuCard.customRemote() || []) : (st.custom || []);

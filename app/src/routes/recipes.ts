@@ -112,7 +112,11 @@ function scoreMatch(rec: SearchRec, qRaw: string): { tier: number; why: string }
     if (ax.toLowerCase().includes(q)) return { tier: 1, why: '' }; // 大陸說法可搜到但不顯示
   }
   for (const mi of rec.mi || []) {
-    if (mi.toLowerCase().includes(q)) return { tier: 1, why: `主要材料有「${mi}」` };
+    if (mi.toLowerCase().includes(q)) {
+      // 2026-12-14 振達指示：石膏豆腐改稱板豆腐；原名只作隱藏搜尋別名，命中理由一律顯示板豆腐
+      const shown = mi === '石膏豆腐' || mi === '石膏板豆腐' ? '板豆腐' : mi;
+      return { tier: 1, why: `主要材料有「${shown}」` };
+    }
   }
   for (const ing of rec.i || []) {
     if (ing.toLowerCase().includes(q)) return { tier: 3, why: `材料有「${ing}」` };

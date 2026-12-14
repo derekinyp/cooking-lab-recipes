@@ -888,12 +888,12 @@ async function runTests() {
     assert.equal(acctOut.headers.get('cache-control'), 'private, no-store');
     assert.ok(!acctOut.text.includes('id="zd-boot"'));
 
-    // /sw.js 版本升至 zd-v2-fridge-fix-2，不快取 /explore、/menu、/fridge、/admin、/account，且 precache 全回 200
+    // /sw.js 版本升至 zd-v2-gypsum-shop-3，不快取 /explore、/menu、/fridge、/admin、/account，且 precache 全回 200
     const sw = await req('GET', '/sw.js');
     assert.equal(sw.status, 200);
     assert.ok((sw.headers.get('content-type') || '').includes('application/javascript'));
     assert.equal(sw.headers.get('cache-control'), 'no-cache');
-    assert.ok(sw.text.includes('zd-v2-fridge-fix-2'), '/sw.js CACHE_VERSION 應升至 zd-v2-fridge-fix-2');
+    assert.ok(sw.text.includes('zd-v2-gypsum-shop-3'), '/sw.js CACHE_VERSION 應升至 zd-v2-gypsum-shop-3');
     assert.ok(!sw.text.includes('?v=8'), '/sw.js PRECACHE_URLS 不應殘留 ?v=8');
     assert.ok(!sw.text.includes("'/menu',\n") && !sw.text.includes("url.pathname.startsWith('/explore/')"), '/sw.js 不應再快取 /menu 或 /explore/');
     const preBlock = (sw.text.match(/const PRECACHE_URLS = \[([\s\S]*?)\];/) || ['', ''])[1];
@@ -1495,7 +1495,7 @@ async function runTests() {
     );
 
     const exploreIndex = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'explore', 'index.html'), 'utf8');
-    assert.ok(exploreIndex.includes('/app/common.js?v=9') && exploreIndex.includes('data-admin-link'), '/explore/index.html 應同步升版至 v=9 並含管理後台首幀腳本');
+    assert.ok(exploreIndex.includes('/app/common.js?v=10') && exploreIndex.includes('data-admin-link'), '/explore/index.html 應同步升版至 v=10 並含管理後台首幀腳本');
   });
 
   console.log(`\n✅ 全部 ${passedCount} 大項端到端整合測試通過！`);

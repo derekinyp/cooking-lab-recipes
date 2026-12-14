@@ -34,7 +34,7 @@ concepts:
   - {id: ing/celery, zh: 芹菜}
   - {id: ing/evoo, zh: 特級初榨橄欖油}
   # ── P1 新增（2026-11-20）：依據寫在 note；中菜依 DB51/T 1728（DB51）、西菜依各自來源 ──
-  - {id: ing/tofu_gypsum, zh: 石膏豆腐, alt: [石膏板豆腐], broader: ing/tofu, note: "DB51 表 4：豆腐應選用石膏製作成的豆腐"}
+  - {id: ing/tofu_gypsum, zh: 板豆腐, alt: [石膏豆腐, 石膏板豆腐], alias_of: ing/firm_tofu, broader: ing/firm_tofu, note: "2026-12-14 振達指示：石膏豆腐改稱板豆腐，已併入 ing/firm_tofu，保留此代號以免舊檔失效。原名只留作隱藏搜尋別名"}
   - {id: ing/beef_lean, zh: 淨瘦牛肉, alt: [淨瘦肉], broader: ing/beef, note: "DB51 表 4 麻婆豆腐：牛肉應選用淨瘦肉"}
   - {id: ing/garlic_sprout, zh: 蒜苗, alt: [青蒜, 蒜苗葉], note: DB51}
   - {id: ing/pixian_doubanjiang, zh: 郫縣豆瓣, alt: [豆瓣醬, 辣豆瓣], note: "DB51；產品標準 DB51/T 391"}
@@ -236,7 +236,7 @@ concepts:
   - {id: ing/scallion_white, zh: 蔥白, alt: [蔥白段], note: "京醬肉絲 2026-11-29"}
   - {id: ing/shacha_sauce, zh: 沙茶醬, alt: [沙茶], note: "沙茶牛肉 2026-11-29"}
   - {id: ing/red_carrot, zh: 紅蘿蔔, alt: [胡蘿蔔], alias_of: ing/carrot, broader: ing/carrot, note: "已併入 ing/carrot，保留此代號以免舊檔失效。原註：台式泡菜 2026-11-29"}
-  - {id: ing/firm_tofu, zh: 板豆腐, alt: [老豆腐, 硬豆腐], note: "椒鹽豆腐 2026-11-29"}
+  - {id: ing/firm_tofu, zh: 板豆腐, alt: [老豆腐, 硬豆腐, 石膏豆腐, 石膏板豆腐], note: "椒鹽豆腐 2026-11-29"}
   - {id: ing/olive_oil, zh: 橄欖油, alt: [純橄欖油], note: "椒鹽豆腐 2026-11-29"}
   - {id: ing/chicken_thigh, zh: 雞腿肉, alt: [去骨雞腿, 去骨雞腿肉], broader: ing/chicken_thigh_breast, note: "親子丼 2026-11-29；去骨雞腿肉"}
   - {id: ing/sake, zh: 清酒, alt: [日本酒], note: "親子丼 2026-11-29；日式料理用酒，與米酒不同"}
